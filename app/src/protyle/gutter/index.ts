@@ -64,7 +64,7 @@ import {
 } from "../wysiwyg/getBlock";
 import dayjs from "dayjs";
 import {fetchPost, fetchSyncPost} from "../../util/fetch";
-import {escapeAttr} from "../../util/escape";
+import {escapeAttr, escapeHtmlTextAndAttr} from "../../util/escape";
 import {confirmBlockRef} from "../../util/checkBlockRef";
 import {
     cancelSB,
@@ -84,8 +84,7 @@ import {mathRender} from "../render/mathRender";
 import {duplicateBlock} from "../wysiwyg/commonHotkey";
 import {isEncryptedBox, movePathTo, useShell} from "../../util/pathName";
 import {hintMoveBlock} from "../hint/extend";
-import {flashcardCreationMenu} from "../../card/makeCard";
-import {confirmFlashcardV2RemovalByBlocks, openFlashcardV2BlockScope, openFlashcardV2ManagementByBlocks} from "../../card/flashcardV2";
+import {flashcardBlockMenu} from "../../card/makeCard";
 import {transferBlockRef} from "../../menus/block";
 import {isMobile} from "../../util/functions";
 import {AIActions} from "../../ai/actions";
@@ -142,7 +141,8 @@ import {
     getGutterFixedContainerRect,
     getGutterMarginHeight,
     getGutterPaneRect,
-    getListGutterAnchorLeft
+    getListGutterAnchorLeft,
+    getMobileGutterSize
 } from "./layout";
 import {closeSubElement} from "../toolbar/subElementLifecycle";
 import {canShowGutterInsert, genGutterBlockButtonHTML} from "./button";
@@ -1452,21 +1452,7 @@ export class Gutter {
             }).element);
             const ids = selectsElement.filter((item) => item.getAttribute("data-type") !== "NodeThematicBreak")
                 .map((item) => item.getAttribute("data-node-id"));
-            window.siyuan.menus.menu.append(new MenuItem({
-                id: "flashcardManageSelectedBlocks",
-                label: window.siyuan.languages.flashcardManageSelectedBlocks,
-                icon: "iconList",
-                click: () => openFlashcardV2ManagementByBlocks(ids, window.siyuan.languages.flashcardManageSelectedBlocks),
-            }).element);
-            window.siyuan.menus.menu.append(new MenuItem(flashcardCreationMenu(ids)).element);
-            window.siyuan.menus.menu.append(new MenuItem({
-                id: "removeCard",
-                label: window.siyuan.languages.removeCard,
-                icon: "iconTrashcan",
-                click() {
-                    confirmFlashcardV2RemovalByBlocks(ids);
-                }
-            }).element);
+            window.siyuan.menus.menu.append(new MenuItem(flashcardBlockMenu(ids)).element);
         }
 
         if (protyle) {
@@ -2154,13 +2140,18 @@ export class Gutter {
                 submenu: [{
                     id: "tabsPositionTop",
                     label: window.siyuan.languages.tabsPositionTop,
-                    checked: (nodeElement.getAttribute("tabs-position") || "top") === "top",
+                    checked: nodeElement.getAttribute("tabs-position") !== "left" && nodeElement.getAttribute(Constants.CUSTOM_SY_TABS_WRAP) !== "true",
                     click: () => setTabsPosition(protyle, nodeElement as HTMLElement, "top"),
                 }, {
                     id: "tabsPositionLeft",
                     label: window.siyuan.languages.tabsPositionLeft,
                     checked: nodeElement.getAttribute("tabs-position") === "left",
                     click: () => setTabsPosition(protyle, nodeElement as HTMLElement, "left"),
+                }, {
+                    id: "tabsPositionWrap",
+                    label: window.siyuan.languages.tabsPositionWrap,
+                    checked: nodeElement.getAttribute("tabs-position") !== "left" && nodeElement.getAttribute(Constants.CUSTOM_SY_TABS_WRAP) === "true",
+                    click: () => setTabsPosition(protyle, nodeElement as HTMLElement, "wrap"),
                 }, {
                     id: "separator_tabsTask",
                     type: "separator",
@@ -2944,27 +2935,7 @@ export class Gutter {
             }).element);
         }
         if (type !== "NodeThematicBreak" && !window.siyuan.config.readonly && !isEncryptedBox(protyle.notebookId)) {
-            window.siyuan.menus.menu.append(new MenuItem(flashcardCreationMenu([id])).element);
-            window.siyuan.menus.menu.append(new MenuItem({
-                id: "flashcardReviewSubtree",
-                icon: "iconPlayOutline",
-                label: window.siyuan.languages.flashcardReviewSubtree,
-                click: () => openFlashcardV2BlockScope(protyle.app, id, type, "review"),
-            }).element);
-            window.siyuan.menus.menu.append(new MenuItem({
-                id: "flashcardManageSubtree",
-                icon: "iconList",
-                label: window.siyuan.languages.flashcardManageSubtree,
-                click: () => openFlashcardV2BlockScope(protyle.app, id, type, "manage"),
-            }).element);
-            window.siyuan.menus.menu.append(new MenuItem({
-                id: "removeCard",
-                icon: "iconTrashcan",
-                label: window.siyuan.languages.removeCard,
-                click() {
-                    confirmFlashcardV2RemovalByBlocks([id]);
-                }
-            }).element);
+            window.siyuan.menus.menu.append(new MenuItem(flashcardBlockMenu([id], {app: protyle.app, type})).element);
             window.siyuan.menus.menu.append(new MenuItem({id: "separator_5", type: "separator"}).element);
         }
 
@@ -3666,9 +3637,10 @@ export class Gutter {
                         } else if (rowElement.querySelector('[data-dtype="block"]')?.getAttribute("data-detached") === "true") {
                             iconAriaLabel = window.siyuan.languages.rowTip.substring(0, window.siyuan.languages.rowTip.lastIndexOf("<br"));
                         }
-                        html = `<button data-type="NodeAttributeViewRowMenu" data-node-id="${dataNodeId}" data-row-id="${rowElement.dataset.id}" data-group-id="${bodyElement.dataset.groupId || ""}" class="ariaLabel" data-position="parentW" aria-label="${iconAriaLabel}"><svg><use xlink:href="#iconDrag"></use></svg><span ${protyle.disabled ? "" : 'draggable="true" class="fn__grab"'}></span></button>`;
+                        const rowAttributes = `data-node-id="${escapeHtmlTextAndAttr(dataNodeId)}" data-row-id="${escapeHtmlTextAndAttr(rowElement.dataset.id)}" data-group-id="${escapeHtmlTextAndAttr(bodyElement.dataset.groupId || "")}"`;
+                        html = `<button data-type="NodeAttributeViewRowMenu" ${rowAttributes} class="ariaLabel" data-position="parentW" aria-label="${iconAriaLabel}"><svg><use xlink:href="#iconDrag"></use></svg><span ${protyle.disabled ? "" : 'draggable="true" class="fn__grab"'}></span></button>`;
                         if (!protyle.disabled) {
-                            html = `<button data-type="NodeAttributeViewRow" data-node-id="${dataNodeId}" data-row-id="${rowElement.dataset.id}" data-group-id="${bodyElement.dataset.groupId || ""}" class="ariaLabel" data-position="parentW" aria-label="${isMac() ? window.siyuan.languages.addBelowAbove : window.siyuan.languages.addBelowAbove.replace("⌥", "Alt+")}"><svg><use xlink:href="#iconAdd"></use></svg></button>${html}`;
+                            html = `<button data-type="NodeAttributeViewRow" ${rowAttributes} class="ariaLabel" data-position="parentW" aria-label="${isMac() ? window.siyuan.languages.addBelowAbove : window.siyuan.languages.addBelowAbove.replace("⌥", "Alt+")}"><svg><use xlink:href="#iconAdd"></use></svg></button>${html}`;
                         }
                         break;
                     }
@@ -3857,7 +3829,9 @@ data-type="fold" data-fold-id="${escapeAttr(dataNodeId)}"${viewOccurrenceID ? ` 
             !isGutterInsertStateMatched(insertElementCount, shouldRenderInsert);
         // 相同内容保留现有 DOM 防止抖动，但仍需继续更新位置 https://github.com/siyuan-note/siyuan/issues/12321
         const wasCompressed = this.element.style.width === "24px";
+        const mobile = isMobile();
         const previousScrollTop = this.element.scrollTop;
+        this.element.classList.remove("protyle-gutters--touch");
         this.element.classList.toggle("protyle-gutters--full", fullGutter);
         this.element.style.flexDirection = "";
         this.element.style.maxHeight = "";
@@ -3943,7 +3917,7 @@ data-type="fold" data-fold-id="${escapeAttr(dataNodeId)}"${viewOccurrenceID ? ` 
             this.element.style.width = "24px";
             let compressedHTML = "";
             Array.from(this.element.children).reverse().forEach((item, index) => {
-                if (index !== 0) {
+                if (!mobile && index !== 0) {
                     (item.firstElementChild as HTMLElement).style.height = "14px";
                 }
                 compressedHTML += item.outerHTML;
@@ -3973,15 +3947,8 @@ data-type="fold" data-fold-id="${escapeAttr(dataNodeId)}"${viewOccurrenceID ? ` 
             this.element.style.flexDirection = vertical ? "column" : "";
             this.element.style.width = `${Math.min(vertical ? buttonWidth : this.naturalWidth, viewportRight - viewportLeft)}px`;
             this.element.style.maxHeight = `${Math.max(0, viewportBottom - Math.max(contentTop, paneRect.top))}px`;
-            if (this.element.scrollHeight > this.element.clientHeight) {
-                this.element.style.overflowY = "auto";
-                this.element.dataset.scrollable = "true";
-                if (!shouldRenderContent) {
-                    this.element.scrollTop = previousScrollTop;
-                }
-            }
         }
-        if (!element.classList.contains("av__row")) {
+        if (!mobile && !element.classList.contains("av__row")) {
             const firstButtonHeight = fullGutter ? (this.element.firstElementChild as HTMLElement)?.offsetHeight : 0;
             // 提示块按整个标题栏居中，换行和折叠都不受正文高度影响。
             const titleRect = calloutHeader && !listItem ? calloutHeader.getBoundingClientRect() : null;
@@ -4004,14 +3971,40 @@ data-type="fold" data-fold-id="${escapeAttr(dataNodeId)}"${viewOccurrenceID ? ` 
         const foldElement = hasClosestByAttribute(element.parentElement, "fold", "1") as HTMLElement;
         const fixedContainerRect = getGutterFixedContainerRect(protyle.element);
         let top = Math.max(rect.top + marginHeight, contentTop, foldElement ? foldElement.getBoundingClientRect().top : 0);
-        if (fullGutter) {
+        if (mobile && buttonCount) {
+            const vertical = compressed || this.element.style.flexDirection === "column";
+            // 竖排可用所属容器的高度，横排只占当前行。引述块的层级缩进不能挤掉最左侧的按钮。
+            const container = vertical && !element.classList.contains("av__row") &&
+                gutterBlockElement.closest('[data-type="NodeListItem"], [data-type="NodeBlockquote"], [data-type="NodeCallout"]');
+            const bounds = container ? container.getBoundingClientRect() : rect;
+            top = Math.max(top, paneRect.top);
+            const height = Math.max(0, Math.min(bounds.bottom, viewportBottom) - top);
+            const available = Math.max(getNaturalLeft(0) + gutterGap - viewportLeft, Math.min(24, horizontalAnchorLeft - viewportLeft));
+            const size = getMobileGutterSize(available, height, buttonCount, vertical,
+                getEditorContextFontSize(this.element) * 1.625 + 8);
+            this.element.classList.add("protyle-gutters--touch");
+            this.element.style.flexDirection = vertical ? "column" : "";
+            this.element.style.setProperty("--gutter-touch-width", `${size.width}px`);
+            this.element.style.setProperty("--gutter-touch-height", `${size.rowHeight}px`);
+            this.element.style.maxHeight = `${height}px`;
+        }
+        if ((mobile || fullGutter) && this.element.scrollHeight > this.element.clientHeight) {
+            this.element.style.overflowY = "auto";
+            this.element.dataset.scrollable = "true";
+            if (!shouldRenderContent) {
+                this.element.scrollTop = previousScrollTop;
+            }
+        }
+        if (!mobile && fullGutter) {
             top = Math.max(contentTop, paneRect.top, Math.min(top, viewportBottom - this.element.clientHeight));
         }
         this.element.style.top = `${getFixedGutterPosition(top, fixedContainerRect?.top)}px`;
         // 压缩模式需加 2，否则和折叠标题无法对齐
         let left = compressed ? horizontalAnchorLeft - this.element.clientWidth - space / 2 + 3 - gutterGap :
             getNaturalLeft(this.element.clientWidth);
-        if (fullGutter) {
+        if (mobile) {
+            left = Math.max(viewportLeft, getNaturalLeft(this.element.clientWidth) + gutterGap);
+        } else if (fullGutter) {
             left = Math.max(viewportLeft, Math.min(left, viewportRight - this.element.clientWidth));
         }
         this.element.style.left = `${getFixedGutterPosition(left, fixedContainerRect?.left)}px`;

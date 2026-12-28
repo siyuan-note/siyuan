@@ -6,7 +6,7 @@
 		"id": "20220105101348-corstqc",
 		"title": "限制",
 		"type": "doc",
-		"updated": "20241010011131"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -15,37 +15,9 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20220105101409-es213ce",
-				"updated": "20241010011131"
+				"updated": "20261226081200"
 			},
 			"Children": [
-				{
-					"ID": "20220105101409-r9z7pa7",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220105101409-r9z7pa7",
-						"updated": "20220722230405"
-					},
-					"Children": [
-						{
-							"ID": "20220105101409-jfva42o",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220105101409-jfva42o",
-								"updated": "20220722230405"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "雲端最多保留 12 個手動上傳的備份快照"
-								}
-							]
-						}
-					]
-				},
 				{
 					"ID": "20220105101409-0c3wlyv",
 					"Type": "NodeListItem",
@@ -69,6 +41,34 @@
 								{
 									"Type": "NodeText",
 									"Data": "最多支援建立 7 個雲端同步目錄"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20220105101409-r9z7pa7",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20220105101409-r9z7pa7",
+						"updated": "20220722230405"
+					},
+					"Children": [
+						{
+							"ID": "20220105101409-jfva42o",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20220105101409-jfva42o",
+								"updated": "20220722230405"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "雲端最多保留 12 個手動上傳的備份快照"
 								}
 							]
 						}

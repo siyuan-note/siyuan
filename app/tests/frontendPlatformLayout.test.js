@@ -12,6 +12,21 @@ const browserCases = ({css, mobile, inboxDetailHTML}) => {
     style.textContent = css;
     document.head.append(style);
     document.documentElement.style.cssText = "--b3-toolbar-left-mac:74px;--b3-font-size:14px";
+    const panelClass = mobile ? "side-panel" : "layout-tab-container";
+    const rowClass = mobile ? "toolbar toolbar--dark" : "block__icons";
+    document.body.innerHTML = `<div class="${panelClass}" style="transform:none"><div class="fn__flex-1 b3-list--mobile">
+        <div data-type="sidebar-preRef"><div class="${rowClass}" style="height:44px">
+            <input type="search" class="b3-text-field search__label">
+        </div></div></div></div>`;
+    const panel = document.body.firstElementChild;
+    const search = panel.querySelector("input");
+    for (const width of [180, 232, 360]) {
+        panel.style.width = width + "px";
+        const field = search.getBoundingClientRect();
+        const row = search.parentElement.getBoundingClientRect();
+        check.equal(field.left - row.left, 8, "panel search left inset");
+        check.equal(row.right - field.right, 8, "panel search right inset");
+    }
     const cases = mobile ? [
         {frontend: "browser-mobile", platform: "android", inset: 32},
         {frontend: "mobile", platform: "android", inset: 0},
@@ -119,20 +134,22 @@ const browserCases = ({css, mobile, inboxDetailHTML}) => {
             }
         } else {
             document.body.innerHTML = `<div class="toolbar${frontend === "browser-desktop" ? " toolbar--browser" : ""}"></div>
-                <div class="sy__globalGraph fullscreen"><div class="block__icons">
+                <div class="graph sy__globalGraph fullscreen"><div class="block__icons">
                     <div class="block__logo block__logo--counter">Global Graph</div><div class="fn__flex-1"></div>
-                    <input class="b3-text-field search__label fn__size200"><span class="block__icon">S</span>
+                    <input class="b3-text-field search__label"><span class="block__icon">S</span>
                     <span class="fn__space"></span><span class="block__icon">R</span><div class="fn__space"></div>
                     <div class="block__icon">F</div><div class="fn__space"></div><div class="block__icon">M</div>
                     <span class="fn__space"></span><span class="block__icon">X</span></div></div>`;
             const input = document.querySelector("input");
             const padding = frontend === "browser-desktop" ? 8 :
                 (frontend === "desktop-window" ? (platform === "mac" ? 42 : 168) : (platform === "mac" ? 8 : 136.5));
-            check.equal(getComputedStyle(input).right, (frontend === "browser-desktop" || platform === "mac" ? 8 : 108) + "px", label);
+            const field = input.getBoundingClientRect();
+            const header = document.querySelector(".block__icons").getBoundingClientRect();
+            check.ok(field.top >= header.bottom, `${label} narrow graph search clears the title and window controls`);
+            check.equal(field.left - header.left, 8, label);
+            check.equal(header.right - field.right, 8, label);
             check.equal(getComputedStyle(document.querySelector(".block__icons")).paddingRight, padding + "px", label);
             if (frontend === "browser-desktop") {
-                check.ok(input.getBoundingClientRect().left >= document.querySelector(".block__logo").getBoundingClientRect().right,
-                    `${label} search does not cover the title in a narrow window`);
                 const toolbar = getComputedStyle(document.querySelector(".toolbar"));
                 check.equal(toolbar.paddingLeft, "5px", label);
                 check.equal(toolbar.paddingRight, "5px", label);

@@ -7,71 +7,20 @@
 		"id": "20261122113000-448rhte",
 		"title": "Горячие клавиши",
 		"type": "doc",
-		"updated": "20261205203940"
+		"updated": "20261226140651"
 	},
 	"Children": [
-		{
-			"ID": "20261122113000-foey621",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-foey621",
-				"updated": "20261205203940"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Обзор"
-				}
-			]
-		},
 		{
 			"ID": "20261122113000-6i66iq5",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-6i66iq5",
-				"updated": "20261205203940"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "В таблице ниже перечислены горячие клавиши по умолчанию; если вы настроили собственные комбинации, ориентируйтесь на экран настроек. По обе стороны от косой черты указаны клавиши для Windows/Linux и macOS соответственно; при использовании внешней клавиатуры на мобильных устройствах действуют поддерживаемые сочетания. В macOS команды "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Редактировать"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Отменить"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " и "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Редактировать"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Повторить"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " отменяют и повторяют изменения в редакторе документа или активном поле ввода."
+					"Data": "В таблицах указаны сочетания по умолчанию. Слева от косой черты приведены клавиши для Windows и Linux, справа — для macOS. Часть сочетаний работает на телефонах и планшетах с внешней клавиатурой."
 				}
 			]
 		},
@@ -80,7 +29,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-ege9b8n",
-				"updated": "20261126150544"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -103,7 +52,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " можно назначить несколько сочетаний клавиш для одного действия; нажатие правой кнопкой мыши по неосновному сочетанию сделает его основным. При совпадении сочетаний приоритет имеет текущая локальная область, затем общая область. Чтобы не мешать обычному вводу текста, нельзя назначать в качестве горячей клавиши одиночный символ или одиночный символ в сочетании с "
+					"Data": " одному действию можно назначить несколько сочетаний. Щёлкните правой кнопкой мыши по сочетанию, чтобы сделать его основным. При конфликте приоритет у активной области. Отдельный символ и его сочетание только с "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -112,7 +61,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". При редактировании горячих клавиш текущие результаты поиска сохраняются; список обновляется только после изменения поискового запроса или параметров фильтрации."
+					"Data": " зарезервированы для ввода текста."
 				}
 			]
 		},
@@ -122,7 +71,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-4ktz6x2",
-				"updated": "20261128162557"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -192,7 +141,7 @@
 			"Properties": {
 				"colgroup": "||",
 				"id": "20261122113000-7bajfbw",
-				"updated": "20261122171459"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -232,60 +181,6 @@
 											"Data": "Примечание"
 										}
 									]
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Показать/скрыть левую/правую/нижнюю док-панель"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "-"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Можно перейти в "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Настройки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Карта клавиш"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " для отдельной настройки"
 								}
 							]
 						}
@@ -550,6 +445,104 @@
 							"Children": [
 								{
 									"Type": "NodeText",
+									"Data": "Вернуться назад"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Ctrl"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "["
+								},
+								{
+									"Type": "NodeText",
+									"Data": " / "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "⌘["
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td"
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Двигаться вперёд"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Ctrl"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " / "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "⌘]"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td"
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
 									"Data": "Глобальный поиск"
 								}
 							]
@@ -721,7 +714,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Переключить режим редактирования"
+									"Data": "Переключить режим чтения по умолчанию"
 								}
 							]
 						},
@@ -774,6 +767,43 @@
 						{
 							"Type": "NodeTableCell",
 							"Data": "td"
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Синхронизировать сейчас"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "F9"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Главное окно"
+								}
+							]
 						}
 					]
 				},
@@ -1096,7 +1126,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Перейти к первой вкладке"
+									"Data": "Перейти к вкладке с 1-й по 8-ю"
 								}
 							]
 						},
@@ -1105,22 +1135,18 @@
 							"Data": "td",
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "Ctrl"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​+"
+									"Data": "+"
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "1"
+									"TextMarkTextContent": "1–8"
 								},
 								{
 									"Type": "NodeText",
@@ -1129,410 +1155,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘1"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td"
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Перейти ко второй вкладке"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "2"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘2"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td"
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Перейти к третьей вкладке"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "3"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘3"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td"
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Перейти к четвёртой вкладке"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "4"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘4"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td"
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Перейти к пятой вкладке"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "5"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘5"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td"
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Перейти к шестой вкладке"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "6"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘6"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td"
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Перейти к седьмой вкладке"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "7"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘7"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td"
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Перейти к восьмой вкладке"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "8"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘8"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
+									"TextMarkTextContent": "⌘1–8"
 								}
 							]
 						},
@@ -1728,384 +1351,6 @@
 						{
 							"Type": "NodeTableCell",
 							"Data": "td"
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Разделить экран с вкладкой вправо"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "-"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Можно перейти в "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Настройки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Карта клавиш"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " для настройки"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Разделить экран вправо и переместить вкладку"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "-"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Можно перейти в "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Настройки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Карта клавиш"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " для настройки"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Разделить экран с вкладкой вниз"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "-"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Можно перейти в "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Настройки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Карта клавиш"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " для настройки"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Разделить экран вниз и переместить вкладку"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "-"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Можно перейти в "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Настройки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Карта клавиш"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " для настройки"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Отменить разделение экрана"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "-"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Можно перейти в "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Настройки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Карта клавиш"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " для настройки"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Отменить все разделения экрана"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "-"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Можно перейти в "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Настройки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Карта клавиш"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " для настройки"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Переключить макет левой/правой/нижней панели"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "-"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Можно перейти в "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Настройки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Карта клавиш"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " для отдельной настройки"
-								}
-							]
 						}
 					]
 				},
@@ -2632,7 +1877,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Интервальное повторение карточек"
+									"Data": "Повторить предпочтительную колоду"
 								}
 							]
 						},
@@ -2917,60 +2162,6 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Увеличить / уменьшить / сбросить размер шрифта редактора"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "-"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Можно перейти в "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Настройки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Карта клавиш"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " для настройки"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
 									"Data": "Скрыть / показать окно"
 								}
 							]
@@ -3074,267 +2265,6 @@
 							"Data": "td"
 						}
 					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Выбор вверх / вниз"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "↑"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "↓"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Перемещение вверх и вниз при отображении списка подсказок"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Подставить выбранное содержимое"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Enter"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Завершить ввод выделенным элементом из списка"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Переместить документ"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "-"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Можно перейти в "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Настройки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Карта клавиш"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " для настройки"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Найти открытый документ в дереве"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "-"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Можно перейти в "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Настройки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Карта клавиш"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " для настройки"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Добавить в базу данных"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "-"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Можно перейти в "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Настройки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Карта клавиш"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " для настройки"
-								}
-							]
-						}
-					]
 				}
 			]
 		},
@@ -3344,7 +2274,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-pm26bjx",
-				"updated": "20261122113000"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -3358,12 +2288,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-ycyroo9",
-				"updated": "20261122113000"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "В настольной версии можно в "
+					"Data": "На компьютере меню переключения вкладок показывает только вкладки активной панели. Его можно открыть из палитры команд или назначить сочетание клавиш в разделе "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -3399,146 +2329,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " задать горячую клавишу для открытия меню переключения вкладок (по умолчанию не назначена). Меню отображает вкладки текущей активной области в том же порядке, что и на панели вкладок; выбор выполняется клавишами «Вверх»/«Вниз», переключение — Enter, закрытие — Esc. Эту команду также можно запустить из палитры команд."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-7bnda1l",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20261122113000-7bnda1l",
-				"updated": "20261126150544"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Контекстное меню"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-4xyubcy",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-4xyubcy",
-				"updated": "20261126150544"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "В разделе "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Настройки"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Карта клавиш"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Общее"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Открыть контекстное меню"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " изменить или отвязать горячую клавишу (по умолчанию Ctrl+/ в Windows/Linux и Cmd+/ в macOS). Она открывает контекстное меню для содержимого редактора, строки базы данных, результата поиска или элемента навигации в зависимости от текущего фокуса. Ввод / по-прежнему вызывает слеш-меню."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-3qudnaf",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20261122113000-3qudnaf",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Навигация с клавиатуры в окне настроек"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-m8qq1qp",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-m8qq1qp",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "В настольной версии в окне "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Настройки"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " из поля поиска нажмите "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Tab"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", чтобы последовательно переводить фокус на видимые категории, а затем перейти к элементам управления справа. Нажмите "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Shift+Tab"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " для перемещения назад и "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Enter"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " или "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Space"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " для открытия текущей выбранной категории."
+					"Data": "."
 				}
 			]
 		},
@@ -3547,7 +2338,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128162543-yb4pqxv",
-				"updated": "20261128162543"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -3562,12 +2353,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-cpc5146",
-				"updated": "20261128162557"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "В "
+					"Data": "Назначьте сочетания клавиш для команд «Предыдущая запись базы данных» и «Следующая запись базы данных» в разделе "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -3594,7 +2385,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " можно настроить «Предыдущая запись базы данных» и «Следующая запись базы данных», чтобы переключаться между записями в текущем предпросмотре согласно фильтрации и сортировке исходного представления. По умолчанию горячие клавиши не назначены; также поддерживается работа с внешней клавиатурой на мобильных устройствах. Переключение доступно при открытии предпросмотра из представления базы данных и останавливается при достижении первой или последней записи."
+					"Data": ". В предпросмотре, открытом из представления базы, переходы учитывают его фильтры и сортировку и останавливаются на первой и последней записях. На мобильном устройстве эти сочетания работают с внешней клавиатурой."
 				}
 			]
 		},
@@ -3604,62 +2395,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-t4srnrv",
-				"updated": "20261128162557"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "Документы"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-d8qgh97",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-d8qgh97",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Дерево документов загружается по мере необходимости; продолжайте прокрутку, чтобы просмотреть все доступные документы. В "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Настройки"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Документы"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Управление файлами"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Размер порции загрузки дерева документов"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " можно настроить объём одной загрузки — это не ограничивает общее число доступных для просмотра документов. Максимальное количество элементов в списке по-прежнему ограничивает список тегов и объединённый экспорт с поддокументами."
 				}
 			]
 		},
@@ -3678,74 +2419,6 @@
 			]
 		},
 		{
-			"ID": "20261122113000-ad3v69j",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-ad3v69j",
-				"updated": "20261128162557"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "По умолчанию документ открывается там, где вы остановились. Отключите "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Настройки"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Документы"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Поведение"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Восстанавливать последнюю позицию чтения"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", чтобы начинать с первой строки. В меню "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Больше"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Позиция открытия документа"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " можно выбрать для отдельного документа начало, последнюю позицию или общую настройку. Выбор синхронизируется с документом, а позицию чтения каждое устройство хранит отдельно. Ссылки на блоки, результаты поиска, восстановление вкладок и переходы вперёд и назад сохраняют свою позицию."
-				}
-			]
-		},
-		{
 			"ID": "20261122113000-5nrejdf",
 			"Type": "NodeTable",
 			"TableAligns": [
@@ -3756,7 +2429,7 @@
 			"Properties": {
 				"colgroup": "||",
 				"id": "20261122113000-5nrejdf",
-				"updated": "20261122171459"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -3868,73 +2541,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Выбор"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "↑"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "↓"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "→"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "←"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td"
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Выделить или снять выделение блока выше"
+									"Data": "Изменить выделение документов на строку вверх"
 								}
 							]
 						},
@@ -3981,34 +2588,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Клик"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘-клик"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ выберите документ, затем используйте горячую клавишу; удерживайте её для быстрого расширения выделения"
+									"Data": "Можно выделять документы за пределами видимой части дерева"
 								}
 							]
 						}
@@ -4024,7 +2604,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Выделить или снять выделение блока ниже"
+									"Data": "Изменить выделение документов на строку вниз"
 								}
 							]
 						},
@@ -4071,34 +2651,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Клик"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘-клик"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ выберите документ, затем используйте горячую клавишу; удерживайте её для быстрого расширения выделения"
+									"Data": "Можно выделять документы за пределами видимой части дерева"
 								}
 							]
 						}
@@ -4114,299 +2667,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Открыть"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Enter"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td"
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Удалить"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Delete"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td"
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Поиск"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "F"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘F"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeBr",
-									"Data": "br"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td"
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Замена"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "R"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘R"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td"
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Переименовать"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "F2"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td"
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Меню"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "/"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘/"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td"
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Интервальное повторение"
+									"Data": "Повторить карточки в текущей области"
 								}
 							]
 						},
@@ -4449,113 +2710,11 @@
 						},
 						{
 							"Type": "NodeTableCell",
-							"Data": "td"
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
 							"Data": "td",
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Переместить"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "-"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Можно перейти в "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Настройки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Карта клавиш"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " для настройки"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Найти открытый документ в дереве"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "-"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Можно перейти в "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Настройки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Карта клавиш"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " для настройки"
+									"Data": "Повторение по выбранному в дереве документу или блокноту"
 								}
 							]
 						}
@@ -4569,7 +2728,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-v175h3e",
-				"updated": "20261201172039"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -4584,7 +2743,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-wc3cef8",
-				"updated": "20261128162557"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -4608,7 +2767,7 @@
 			"Properties": {
 				"colgroup": "||",
 				"id": "20261122113000-9imaz0w",
-				"updated": "20261128162557"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -5236,6 +3395,64 @@
 						{
 							"Type": "NodeTableCell",
 							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Скопировать читаемый путь"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Ctrl"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Shift"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "P"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " / "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "⇧⌘P"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td"
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
 							"Properties": {
 								"colspan": "1"
 							},
@@ -5714,120 +3931,6 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Отменить"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Z"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘Z"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td"
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Повторить"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Y"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘Y"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td"
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
 									"Data": "Переименовать"
 								}
 							]
@@ -5867,7 +3970,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Использовать выделенное содержимое как название нового документа и сослаться на него"
+									"Data": "Создать дочерний документ с выделенным текстом в качестве названия и вставить ссылку"
 								}
 							]
 						},
@@ -5906,7 +4009,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Использовать выделенное содержимое как название нового документа и сослаться на него"
+									"Data": "Создать документ с названием из выделенного текста в заданном месте и вставить ссылку"
 								}
 							]
 						},
@@ -5953,39 +4056,18 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Место сохранения задаётся в разделе "
+									"Data": "См. "
 								},
 								{
 									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Настройки"
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261226081200-96s3s4g",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "место сохранения документов"
 								},
 								{
 									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Документы"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Новый документ"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Путь сохранения по умолчанию для документов, созданных по ссылке на блок"
+									"Data": ". Настройки блокнота имеют приоритет"
 								}
 							]
 						}
@@ -6001,7 +4083,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Использовать выделенный текст/блоки как содержимое нового документа"
+									"Data": "Создать дочерний документ с выделенным текстом или блоками в качестве содержимого"
 								}
 							]
 						},
@@ -6307,7 +4389,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Интервальное повторение"
+									"Data": "Повторить карточки в текущей области"
 								}
 							]
 						},
@@ -7021,54 +5103,6 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Вставить колонку слева"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td"
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td"
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Вставить колонку справа"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td"
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td"
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
 									"Data": "Переместить блок вверх"
 								}
 							]
@@ -7200,120 +5234,6 @@
 									"Data": "Поддерживается только для одного блока или смежно выделенных блоков"
 								}
 							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Выделить от начала строки до курсора"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Shift"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Home"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⇧⌘←"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td"
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Выделить от курсора до конца строки"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Shift"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "End"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⇧⌘→"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td"
 						}
 					]
 				},
@@ -7544,118 +5464,6 @@
 						{
 							"Type": "NodeTableCell",
 							"Data": "td"
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Переместить курсор в начало строки"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Home"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘←"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeBr",
-									"Data": "br"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeBr",
-									"Data": "br"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Переместить курсор в конец строки"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "End"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘→"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeBr",
-									"Data": "br"
-								}
-							]
 						}
 					]
 				},
@@ -8106,120 +5914,6 @@
 									"Data": " курсор остаётся на месте"
 								}
 							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Выделять по одному влево"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Shift"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "←"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⇧←"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td"
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Выделять по одному вправо"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Shift"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "→"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⇧→"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td"
 						}
 					]
 				},
@@ -8776,45 +6470,6 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Удалить"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Backspace"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td"
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
 									"Data": "Ссылка на блок"
 								}
 							]
@@ -9023,7 +6678,16 @@
 						},
 						{
 							"Type": "NodeTableCell",
-							"Data": "td"
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261122113000-gmse5nz",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "Включить слеш-меню на телефоне"
+								}
+							]
 						}
 					]
 				},
@@ -9037,7 +6701,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Вызвать меню"
+									"Data": "Открыть контекстное меню"
 								}
 							]
 						},
@@ -9084,7 +6748,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Если курсор внутри строчного элемента, открывается соответствующее функциональное меню; иначе — меню блока"
+									"Data": "Для текущего элемента, записи базы данных, результата поиска или пункта навигации"
 								}
 							]
 						}
@@ -9363,1099 +7027,6 @@
 							]
 						}
 					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Открыть во всплывающем окне"
-								},
-								{
-									"Type": "NodeBr",
-									"Data": "br"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "-"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Можно перейти в "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Настройки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Карта клавиш"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " для настройки; курсор должен находиться внутри элемента ссылки на блок"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Горизонтальная компоновка"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "-"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Можно перейти в "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Настройки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Карта клавиш"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " для настройки"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Вертикальная компоновка"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "-"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Можно перейти в "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Настройки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Карта клавиш"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " для настройки"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Копировать обычный текст"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "-"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Можно перейти в "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Настройки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Карта клавиш"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " для настройки"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Копировать форматированный текст / HTML"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "-"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Можно перейти в "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Настройки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Карта клавиш"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " для настройки"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Копировать текст *"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "-"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Можно перейти в "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Настройки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Карта клавиш"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " для настройки"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Копировать ID"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "-"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Можно перейти в "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Настройки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Карта клавиш"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " для настройки"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Копировать гиперссылку на блок (Markdown)"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "-"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Можно перейти в "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Настройки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Карта клавиш"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " для настройки"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Дублировать"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "-"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Для блока базы данных — "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Копировать как зеркальную копию"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​; перейдите в "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Настройки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Карта клавиш"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " для настройки"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Копировать как полную копию"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "-"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Доступно только для блоков базы данных; перейдите в "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Настройки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Карта клавиш"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " для настройки"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Преобразовать сетевые изображения в локальные"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "-"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Можно перейти в "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Настройки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Карта клавиш"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " для настройки"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Преобразовать сетевые файлы ресурсов в локальные"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "-"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Можно перейти в "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Настройки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Карта клавиш"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " для настройки"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Оптимизация форматирования"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "-"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Можно перейти в "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Настройки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Карта клавиш"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " для настройки"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Выйти из фокуса"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "-"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Можно перейти в "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Настройки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Карта клавиш"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " для настройки"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Переключить режим только для чтения"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "-"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Можно перейти в "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Настройки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Карта клавиш"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " для настройки"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Вызвать ИИ"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "-"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Можно перейти в "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Настройки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Карта клавиш"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " для настройки"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Справа налево (RTL)"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "-"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Можно перейти в "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Настройки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Карта клавиш"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " для настройки"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Слева направо (LTR)"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "-"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Можно перейти в "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Настройки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Карта клавиш"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " для настройки"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Написание с ИИ"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "-"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Можно перейти в "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Настройки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Карта клавиш"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " для настройки"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Открыть в новой вкладке"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "-"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Можно перейти в "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Настройки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Карта клавиш"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " для настройки"
-								}
-							]
-						}
-					]
 				}
 			]
 		},
@@ -10470,46 +7041,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "При копировании содержимого редактора или использовании функции «Копировать Markdown» сохраняются маркеры списков задач [/] (в процессе), [-] (отменено) и пользовательские статусы. При экспорте в Markdown сохраняется совместимость со стандартным форматом: нестандартные маркеры задач нормализуются в [X]."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-bhbj9xq",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261122113000-bhbj9xq",
-				"updated": "20261126150544"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Настройка слеш-меню и панели инструментов"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261122113000-8vu6nxx",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-8vu6nxx",
-				"updated": "20261126150544"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Введите / для открытия слеш-меню. Подробнее о настройке см. "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-gmse5nz",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "Настройка слеш-меню и панели инструментов"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "."
 				}
 			]
 		},
@@ -10573,7 +7104,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-p04ckf6",
-				"updated": "20261126195512"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -10593,7 +7124,7 @@
 			"Properties": {
 				"colgroup": "||",
 				"id": "20261122113000-igt3dum",
-				"updated": "20261126195512"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -10749,7 +7280,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Требуется выделить текст; по умолчанию используется статический текст ссылки, нажатие в списке кандидатов "
+									"Data": "По умолчанию сохраняется выделенный текст. При выборе блока удерживайте "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -10758,150 +7289,25 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​+"
+									"Data": " (в macOS — "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Enter"
+									"TextMarkTextContent": "⌘"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ или "
+									"Data": "), чтобы использовать "
 								},
 								{
 									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Клик"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ использует динамический текст ссылки"
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261122113000-pvaomg1",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "динамический текст"
 								}
 							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Полужирный"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "B"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘B"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td"
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Курсив"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "I"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘I"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td"
 						}
 					]
 				},
@@ -11266,7 +7672,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Подчёркнутый"
+									"Data": "Встроенная заметка"
 								}
 							]
 						},
@@ -11275,22 +7681,27 @@
 							"Data": "td",
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "Ctrl"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​+"
+									"Data": "+"
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "U"
+									"TextMarkTextContent": "Alt"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "M"
 								},
 								{
 									"Type": "NodeText",
@@ -11299,11 +7710,114 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘U"
+									"TextMarkTextContent": "⌥⌘M"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td"
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Сгруппированные пропуски"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Alt"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​"
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Z"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " / "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "⌥Z"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261122113000-l7t5898",
+									"TextMarkBlockRefSubtype": "d",
+									"TextMarkTextContent": "Флеш-карточки"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Очистить встроенные элементы"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Ctrl"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "\\"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " / "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "⌘\\"
 								}
 							]
 						},
@@ -11805,32 +8319,28 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "​"
+									"Data": "В начале строки введите "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "*"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " и нажмите "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "* "
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
+									"TextMarkTextContent": "Пробел"
 								}
 							]
 						},
 						{
 							"Type": "NodeTableCell",
 							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Соответствующие горячие клавиши см. ниже"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "; после настройки горячих клавиш также можно преобразовать выделенный блок ментальной карты в соответствующий список"
-								}
-							]
+							"Children": []
 						}
 					]
 				},
@@ -11854,32 +8364,28 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "​"
+									"Data": "В начале строки введите "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "1."
+								},
+								{
+									"Type": "NodeText",
+									"Data": " и нажмите "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "1. "
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
+									"TextMarkTextContent": "Пробел"
 								}
 							]
 						},
 						{
 							"Type": "NodeTableCell",
 							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Соответствующие горячие клавиши см. ниже"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "; после настройки горячих клавиш также можно преобразовать выделенный блок ментальной карты в соответствующий список"
-								}
-							]
+							"Children": []
 						}
 					]
 				},
@@ -11955,75 +8461,7 @@
 						{
 							"Type": "NodeTableCell",
 							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Соответствующие горячие клавиши см. ниже"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "; после настройки горячих клавиш также можно преобразовать выделенный блок ментальной карты в соответствующий список"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Блок ментальной карты"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Не назначено"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Вставить ментальную карту либо преобразовать выделенный список или список под курсором в ментальную карту; можно настроить в "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Настройки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Карта клавиш"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Редактор"
-								}
-							]
+							"Children": []
 						}
 					]
 				},
@@ -12081,12 +8519,7 @@
 						{
 							"Type": "NodeTableCell",
 							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Соответствующие горячие клавиши см. ниже"
-								}
-							]
+							"Children": []
 						}
 					]
 				}
@@ -12098,7 +8531,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-l7fwvwj",
-				"updated": "20261201155052"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -12117,7 +8550,7 @@
 			"Properties": {
 				"colgroup": "|",
 				"id": "20261122113000-frbxxhl",
-				"updated": "20261126172446"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -12234,7 +8667,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Заголовок 1-го уровня"
+									"Data": "Заголовки уровней 1–6"
 								}
 							]
 						},
@@ -12243,17 +8676,13 @@
 							"Data": "td",
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "Ctrl"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​+"
+									"Data": "+"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -12262,12 +8691,12 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​+"
+									"Data": "+"
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "1"
+									"TextMarkTextContent": "1–6"
 								},
 								{
 									"Type": "NodeText",
@@ -12276,321 +8705,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌥⌘1"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Заголовок 2-го уровня"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Alt"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "2"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌥⌘2"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Заголовок 3-го уровня"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Alt"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "3"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌥⌘3"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Заголовок 4-го уровня"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Alt"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "4"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌥⌘4"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Заголовок 5-го уровня"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Alt"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "5"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌥⌘5"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Заголовок 6-го уровня"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Alt"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "6"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌥⌘6"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
+									"TextMarkTextContent": "⌥⌘1–6"
 								}
 							]
 						}
@@ -12763,39 +8878,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-tsi17h1",
-				"updated": "20261201155052"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Чтобы превратить пункты списка в заголовки, выделите список или нужные пункты и нажмите сочетание для заголовка из таблицы выше. На компьютере и телефоне можно также выбрать "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Меню значка блока"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Преобразовать в"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Блок заголовка 1"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " или другой уровень. Начальный абзац или заголовок каждого выбранного пункта станет самостоятельным заголовком вне списка. Следующие абзацы и вложенные списки сохранят порядок."
+					"Data": "Чтобы превратить пункты списка в заголовки, выделите список или нужные пункты и нажмите сочетание для заголовка из таблицы выше. Начальный абзац или заголовок каждого выбранного пункта станет самостоятельным заголовком вне списка. Следующие абзацы и вложенные списки сохранят порядок."
 				}
 			]
 		},
@@ -12804,39 +8892,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201155052-7bphp0z",
-				"updated": "20261201155052"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Для обычного абзаца используйте его сочетание клавиш или выберите "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Меню значка блока"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Преобразовать в"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Блок абзаца"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". Чтобы убрать только список, сохранив типы блоков, выберите "
+					"Data": "Чтобы убрать только список, сохранив типы блоков, выберите "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -12887,7 +8948,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-io72lbb",
-				"updated": "20261126150544"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -12907,7 +8968,7 @@
 			"Properties": {
 				"colgroup": "||",
 				"id": "20261122113000-tpayh8n",
-				"updated": "20261126150544"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -13001,7 +9062,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Уменьшить отступ 1"
+									"Data": "Уменьшить отступ на один уровень"
 								}
 							]
 						},
@@ -13058,7 +9119,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Уменьшить отступ 2"
+									"Data": "Уменьшить отступ клавишей Backspace"
 								}
 							]
 						},
@@ -13079,7 +9140,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Начало строки"
+									"Data": "Только в начале строки"
 								}
 							]
 						}
@@ -13183,80 +9244,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "«К выполнению» и «В процессе» переключаются на «Выполнено», остальные статусы — на «К выполнению»; работает в редакторе и в блоках ментальных карт; настраивается в "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Настройки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Карта клавиш"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Редактор"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Блок списка"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "«К выполнению» и «В процессе» переключаются на «Выполнено», остальные статусы — на «К выполнению»"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Клик"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Список задач"
+									"Data": "Действует как нажатие на флажок. Задачи со статусом «К выполнению» или «В процессе» становятся выполненными, остальные возвращаются к статусу «К выполнению». Работает и в интеллект-картах"
 								}
 							]
 						}
@@ -13332,7 +9320,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261122113000-ob9sd9t",
-				"updated": "20261128035041"
+				"updated": "20261226122605"
 			},
 			"HeadingLevel": 3,
 			"Children": [
@@ -13347,62 +9335,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-oud2itz",
-				"updated": "20261122113000"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Нажмите Esc на холсте, чтобы вернуться к чтению и прокручивать документ колёсиком мыши. Если вы редактируете узел или перетаскиваете соединительную линию, Esc сначала завершит или отменит текущее действие; Esc также выходит из режима множественного выбора; в полноэкранном режиме Esc выходит из него."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-je0ktxf",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-je0ktxf",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Чтобы сдвинуть карту, тяните средней кнопкой мыши или правой с зажатой "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Ctrl"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " (на macOS — "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Command"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "). Перетаскивание левой кнопкой выделяет узлы, а при включении "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Больше"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Рука"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " сдвигает карту. На сенсорном экране коснитесь карты и проведите пальцем. Для перемещения узла сначала удерживайте его."
+					"Data": "Клавиша Esc на холсте возвращает режим чтения. Если вы редактируете узел, перетаскиваете линию связи, выбрали несколько узлов или включили полноэкранный режим, Esc сначала завершит это действие."
 				}
 			]
 		},
@@ -14332,6 +10270,23 @@
 			]
 		},
 		{
+			"ID": "20261226081200-nfc7gjz",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-nfc7gjz",
+				"updated": "20261226140651"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-ty90b78",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Перемещение и копирование группы узлов"
+				}
+			]
+		},
+		{
 			"ID": "20261122113000-ak3tdeq",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -14346,107 +10301,16 @@
 			]
 		},
 		{
-			"ID": "20261122113000-3pf8ss7",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-3pf8ss7",
-				"updated": "20261128035041"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Выделите несколько узлов рамкой на свободном месте холста. Удерживая "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Ctrl"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " ("
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Command"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " в macOS), добавляйте и убирайте узлы щелчком. На сенсорном экране выберите узел и нажмите "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Множественный выбор"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " внизу. Перетащите любой выделенный узел, чтобы переместить всю группу. Отпустите в центре другого узла, чтобы сделать группу дочерней, либо над ним или под ним, чтобы оставить на том же уровне, что и этот узел. Перемещение отменяется целиком."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-gbugtgv",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-gbugtgv",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Копируйте, вырезайте и вставляйте ветви через меню "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Больше"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " внизу или клавишами из таблицы. Сохраняются иерархия, стили, внутренние связи и целые обобщения. Корень вырезать нельзя. Если запись в буфер не удалась или он поддерживает только текст, исходные узлы останутся на месте. При редактировании узла содержимое вставляется в позицию курсора. Дождитесь загрузки изображений, прежде чем закончить редактирование."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-xxii4eb",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-xxii4eb",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "После выбора одного или нескольких узлов нажмите "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Обобщение"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " в нижнем меню узлов, чтобы создать все допустимые группировки за один раз (их также можно отменить одним действием), после чего сразу отредактировать первую новую сводку. Нажмите Esc на холсте для выхода из режима множественного выбора. При редактировании текста сводки Enter сохраняет, а Esc отменяет изменение текста. После выбора сводки Delete или Backspace удаляют её."
-				},
-				{
-					"Type": "NodeText",
-					"Data": "Когда открыта панель цвета или ширины, нажатие Esc закрывает панель и отменяет несохранённый предпросмотр ширины."
-				}
-			]
-		},
-		{
 			"ID": "20261122113000-kvpi2u0",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-kvpi2u0",
-				"updated": "20261122113000"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Когда маркер изменения размера ментальной карты получает фокус клавиатуры, клавиши со стрелками изменяют соответствующую ширину или высоту с шагом 10 px; удерживайте "
+					"Data": "Когда маркер изменения размера карты в фокусе, используйте стрелки для изменения размера. Удерживайте "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -14455,7 +10319,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " и нажимайте стрелки для изменения с шагом 1 px. Эти клавиши действуют только на текущий сфокусированный маркер размера. Нажмите "
+					"Data": " для точной настройки. Клавиша "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -14464,7 +10328,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " во время перетаскивания, чтобы отменить изменение размера."
+					"Data": " отменяет перетаскивание."
 				}
 			]
 		},
@@ -14474,53 +10338,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-psfkddo",
-				"updated": "20261201172039"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Таблица "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Ctrl"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​+"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "O"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " / "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "⌘O"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-6hy9oh7",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-6hy9oh7",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Нажатие клавиши со стрелкой на границе ячейки таблицы перемещает фокус в соседнюю ячейку; если в этом направлении ячейки нет, фокус переходит к соседнему содержимому документа за пределами таблицы. На границе документа фокус остаётся внутри ячейки."
+					"Data": "Таблицы"
 				}
 			]
 		},
@@ -14534,7 +10357,7 @@
 			"Properties": {
 				"colgroup": "|",
 				"id": "20261122113000-tmonqol",
-				"updated": "20261201172039"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -14564,182 +10387,6 @@
 											"Data": "Действие"
 										}
 									]
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Вставить строку сверху"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Можно перейти в "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Настройки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Карта клавиш"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " для настройки"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Вставить строку снизу"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Можно перейти в "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Настройки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Карта клавиш"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " для настройки"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Вставить столбец слева"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Можно перейти в "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Настройки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Карта клавиш"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " для настройки"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Вставить столбец справа"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Можно перейти в "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Настройки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Карта клавиш"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " для настройки"
 								}
 							]
 						}
@@ -15240,66 +10887,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-zvd5gf6",
-				"updated": "20261122171459"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Блок кода "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "```Enter"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " / "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "···Enter"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " / "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Ctrl"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​+"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Shift"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​+"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "K"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " / "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "⇧⌘K"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​"
+					"Data": "Блоки кода"
 				}
 			]
 		},
@@ -15531,7 +11124,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-zd64l6f",
-				"updated": "20261128162557"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -15545,12 +11138,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-qj87o05",
-				"updated": "20261128162557"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "В разделе "
+					"Data": "Сочетания клавиш для выносок из раздела "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -15586,7 +11179,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " можно отдельно назначить горячие клавиши для пяти типов блоков выноски: Note, Tip, Important, Warning и Caution (по умолчанию не назначены; также работают на мобильных устройствах при подключении внешней клавиатуры). Поведение аналогично горячей клавише блока цитаты: преобразует текущий или выделенные блоки, а при невозможности преобразования вставляет пустой блок выноски. Внутри блока выноски сочетание другого типа переключает его тип; сочетание того же типа отменяет блок выноски, если внутри только один несвёрнутый дочерний блок, а если дочерних блоков несколько или дочерний блок свёрнут — вставляет пустой блок выноски после текущего дочернего блока."
+					"Data": " работают и с внешней клавиатурой на мобильных устройствах. Сочетание преобразует текущий или выделенные блоки либо вставляет пустую выноску, если преобразование невозможно. Внутри выноски сочетание для другого типа меняет её вид. Повторное нажатие того же сочетания убирает обрамление, если внутри только один несвёрнутый блок. Иначе после текущего дочернего блока появляется пустая выноска."
 				}
 			]
 		},
@@ -15695,7 +11288,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261122113000-k3te62w",
-				"updated": "20261122113000"
+				"updated": "20261226122605"
 			},
 			"HeadingLevel": 3,
 			"Children": [
@@ -15710,42 +11303,21 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-bmkevfs",
-				"updated": "20261122113000"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Когда фокус находится на панели вкладок, клавиши «Влево» и «Вправо» перемещают фокус по верхним вкладкам, а «Вверх» и «Вниз» — по левым вкладкам; в основном тексте клавиши со стрелками сохраняют обычное поведение редактирования текста."
-				},
-				{
-					"Type": "NodeText",
-					"Data": "При редактировании заголовка вкладки нажмите "
+					"Data": "Стрелками вверх и вниз можно также перейти от соседнего блока к заголовку вкладки и её содержимому и обратно. Клавиша "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Enter"
+					"TextMarkTextContent": "Esc"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " или "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Tab"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", чтобы завершить редактирование и перейти к основному тексту; также можно нажать на основной текст."
-				},
-				{
-					"Type": "NodeText",
-					"Data": "Клавиши «Вверх» и «Вниз» перемещают фокус между соседними блоками, заголовком текущей вкладки и основным текстом; при нажатии клавиш «Влево» и «Вправо» в начале или конце заголовка вкладки курсор остаётся внутри заголовка."
-				},
-				{
-					"Type": "NodeText",
-					"Data": "При редактировании заголовка вкладки нажмите Esc, чтобы завершить редактирование и сохранить текущий текст."
+					"Data": " завершает правку заголовка и сохраняет текст."
 				}
 			]
 		},
@@ -15896,35 +11468,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-1yxhd54",
-				"updated": "20261122171459"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "Поиск"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-shw7gj7",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-shw7gj7",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "​"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "Примечание"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​: используйте горячие клавиши в интерфейсе поиска."
 				}
 			]
 		},
@@ -15938,7 +11487,7 @@
 			"Properties": {
 				"colgroup": "|",
 				"id": "20261122113000-xwqkrzs",
-				"updated": "20261122171459"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -15968,68 +11517,6 @@
 											"Data": "Действие"
 										}
 									]
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Навигация"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "↑"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "↓"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "PageUp"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "PageDown"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
 								}
 							]
 						}
@@ -16098,7 +11585,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Открыть / Открыть расположение файла"
+									"Data": "Открыть результат или показать файл ресурса в папке"
 								}
 							]
 						},
@@ -16152,16 +11639,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Клик"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
+									"Data": "Ещё раз нажмите на выбранный результат"
 								}
 							]
 						}
@@ -16246,41 +11724,6 @@
 							]
 						}
 					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Выйти из поиска"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Esc"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						}
-					]
 				}
 			]
 		},
@@ -16290,35 +11733,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-p2as8ru",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "PDF"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-p88u1nc",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-p88u1nc",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "​"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "Примечание"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​: для использования горячих клавиш фокус должен находиться на PDF; в противном случае нажмите на PDF."
+					"Data": "Просмотр PDF"
 				}
 			]
 		},
@@ -16332,7 +11752,7 @@
 			"Properties": {
 				"colgroup": "min-width: 60px;|min-width: 60px;",
 				"id": "20261122113000-vvgyi1o",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -16633,6 +12053,51 @@
 							"Children": [
 								{
 									"Type": "NodeText",
+									"Data": "Вернуть исходный масштаб PDF"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Ctrl"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "0"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " / "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "⌘0"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
 									"Data": "Увеличить"
 								}
 							]
@@ -16720,76 +12185,6 @@
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "⌘-"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Прокрутить вверх"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "↑"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Прокрутить вниз"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "↓"
 								},
 								{
 									"Type": "NodeText",
@@ -17282,7 +12677,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-cvmn30n",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -17297,7 +12692,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-t9njxfm",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -17316,7 +12711,7 @@
 			"Properties": {
 				"colgroup": "|",
 				"id": "20261122113000-4aixbam",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -17346,41 +12741,6 @@
 											"Data": "Действие"
 										}
 									]
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Открыть меню"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Клик"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
 								}
 							]
 						}
@@ -17536,41 +12896,6 @@
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "⇧-клик"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Переместить"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Перетаскивание"
 								},
 								{
 									"Type": "NodeText",
@@ -17747,7 +13072,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-aurxj3d",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -17767,7 +13092,7 @@
 			"Properties": {
 				"colgroup": "||",
 				"id": "20261122113000-a198qxh",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -17807,100 +13132,6 @@
 											"Data": "Примечание"
 										}
 									]
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Переместить"
-								},
-								{
-									"Type": "NodeBr",
-									"Data": "br"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Перетаскивание"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Значок элемента списка / маркер"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Открыть меню"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Клик"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Значок элемента списка / маркер"
 								}
 							]
 						}
@@ -18105,51 +13336,6 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Свернуть/развернуть текущий уровень"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Клик"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Значок сворачивания"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
 									"Data": "Свернуть/развернуть все вложенные уровни"
 								}
 							]
@@ -18211,7 +13397,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-tnrzpa6",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -18231,7 +13417,7 @@
 			"Properties": {
 				"colgroup": "||",
 				"id": "20261122113000-twkba11",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -18273,45 +13459,6 @@
 									]
 								}
 							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Открыть вкладку"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Клик"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td"
 						}
 					]
 				},
@@ -18557,44 +13704,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-kbsde2s",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "Панель документов"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-la2lpt9",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-la2lpt9",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Параметры "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Щелчок по значку документа"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " и "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Щелчок по заголовку родительского документа"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " задают действия в дереве документов и среди закреплённых документов. Если щелчок только раскрывает или сворачивает список, действие происходит сразу. Если двойной щелчок открывает родительский документ, после одиночного есть небольшая задержка. Родительский документ можно открыть и из его меню. Повторное нажатие стрелки во время загрузки отменяет раскрытие. Заголовок без дочерних документов сразу открывает документ."
 				}
 			]
 		},
@@ -18609,7 +13724,7 @@
 			"Properties": {
 				"colgroup": "||",
 				"id": "20261122113000-cg5urem",
-				"updated": "20261122113000"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -18651,45 +13766,6 @@
 									]
 								}
 							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Открыть вкладку"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Клик"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td"
 						}
 					]
 				},
@@ -18893,17 +13969,13 @@
 							"Data": "td",
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "Ctrl"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​+"
+									"Data": "+"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -18912,12 +13984,12 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​+"
+									"Data": "+"
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Клик"
+									"TextMarkTextContent": "Щелчок"
 								},
 								{
 									"Type": "NodeText",
@@ -18926,11 +13998,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌥⇧Щелчок"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
+									"TextMarkTextContent": "⇧⌘Щелчок"
 								}
 							]
 						},
@@ -19061,7 +14129,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "Создать ссылку на блок"
+									"Data": "Перетащить в текст, чтобы вставить ссылку на блок"
 								}
 							]
 						},
@@ -19112,7 +14180,14 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Переместить"
+									"Data": "Перетащить в текст, чтобы "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261122113000-2qmcwqh",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "преобразовать документ в заголовок"
 								}
 							]
 						},
@@ -19155,7 +14230,13 @@
 						},
 						{
 							"Type": "NodeTableCell",
-							"Data": "td"
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Исходный документ войдёт в состав целевого"
+								}
+							]
 						}
 					]
 				}
@@ -19297,7 +14378,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-yq8733z",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -19316,7 +14397,7 @@
 			"Properties": {
 				"colgroup": "|",
 				"id": "20261122113000-9pbfnwc",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -19346,41 +14427,6 @@
 											"Data": "Действие"
 										}
 									]
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Открыть вкладку"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Клик"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
 								}
 							]
 						}
@@ -19504,7 +14550,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-6dmku11",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -19523,7 +14569,7 @@
 			"Properties": {
 				"colgroup": "|",
 				"id": "20261122113000-sydwsgh",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -19553,41 +14599,6 @@
 											"Data": "Действие"
 										}
 									]
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Открыть вкладку"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Клик"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
 								}
 							]
 						}
@@ -19822,7 +14833,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-l5obq0z",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -19841,7 +14852,7 @@
 			"Properties": {
 				"colgroup": "|",
 				"id": "20261122113000-aw8enyw",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -19886,7 +14897,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Копирование и вставка"
+									"Data": "Вставить копию файла"
 								}
 							]
 						},
@@ -19896,61 +14907,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "C"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ → "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "V"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘C"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ → "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘V"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
+									"Data": "Перетащить или вставить файл"
 								}
 							]
 						}
@@ -19966,50 +14923,16 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Скопировать как файл ресурса и вставить"
-								},
-								{
-									"Type": "NodeBr",
-									"Data": "br"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
+									"Data": "Вставить ссылку "
 								},
 								{
 									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Перетаскивание"
+									"TextMarkType": "code",
+									"TextMarkTextContent": "file://"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Использовать абсолютный путь file:// и создать ссылку"
-								},
-								{
-									"Type": "NodeBr",
-									"Data": "br"
+									"Data": " на исходный файл"
 								}
 							]
 						},
@@ -20019,7 +14942,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "​"
+									"Data": "Перетащите файл с зажатой клавишей "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -20028,43 +14951,34 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​+"
+									"Data": " (на macOS "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Перетаскивание"
+									"TextMarkTextContent": "⌥"
 								},
 								{
 									"Type": "NodeText",
-									"Data": " / "
+									"Data": ") или скопируйте файл и нажмите "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌥Перетаскивание"
+									"TextMarkTextContent": "Ctrl+Shift+V"
 								},
 								{
 									"Type": "NodeText",
-									"Data": " / "
+									"Data": " (на macOS "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Копировать файл"
+									"TextMarkTextContent": "⇧⌘V"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ → "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Вставить как простой текст"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
+									"Data": "). В Linux доступно только перетаскивание"
 								}
 							]
 						}
@@ -20073,20 +14987,12 @@
 			]
 		},
 		{
-			"ID": "20261122113000-lj9dwbd",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-lj9dwbd",
-				"updated": "20261122113000"
-			}
-		},
-		{
 			"ID": "20261122113000-e7i77e4",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-e7i77e4",
-				"updated": "20261128162557"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -20096,30 +15002,34 @@
 			]
 		},
 		{
-			"ID": "20261122113000-nmuvhp1",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-nmuvhp1",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Следующие сочетания клавиш действуют только в автономном редакторе Markdown; отдельно указаны клавиши для Windows/Linux и macOS, они не изменяют горячие клавиши рабочего пространства."
-				}
-			]
-		},
-		{
 			"ID": "20261122113000-suoifnh",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-suoifnh",
-				"updated": "20261122113000"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "На мобильных устройствах можно использовать меню «Ещё» и переключатель режимов. При использовании внешней клавиатуры для создания, открытия, сохранения и сохранения как в iOS используется Cmd, а в Android и HarmonyOS — Ctrl; эти сочетания клавиш работают только тогда, когда фокус находится в автономном редакторе."
+					"Data": "Для создания, открытия и сохранения файлов на внешней клавиатуре используйте "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "⌘"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " в iOS и "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Ctrl"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " в Android и HarmonyOS."
 				}
 			]
 		},
@@ -20133,7 +15043,7 @@
 			],
 			"Properties": {
 				"id": "20261122113000-wi6fka5",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -20168,142 +15078,6 @@
 											"Data": "macOS"
 										}
 									]
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Новое окно"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl+N"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Cmd+N"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Открыть файл"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl+O"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Cmd+O"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Сохранить"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl+S"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Cmd+S"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Сохранить как"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl+Shift+S"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Cmd+Shift+S"
 								}
 							]
 						}

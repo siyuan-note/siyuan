@@ -813,6 +813,12 @@
     list-style-type: disc;
   }
 
+  li > ul,
+  li > ol {
+    padding-inline-start: var(--protyle-list-indent, revert-layer);
+    --list-item-offset: var(--protyle-list-indent, 2em);
+  }
+
   ul,
   ol {
     padding: revert-layer;
@@ -823,14 +829,14 @@
       padding-right: 0;
 
       & > li {
-        margin-left: 2em;
+        margin-left: var(--list-item-offset, 2em);
         margin-right: 0;
       }
 
       & > li[data-auto-list-direction="rtl"],
       & > li[dir="rtl"] {
         margin-left: 0;
-        margin-right: 2em;
+        margin-right: var(--list-item-offset, 2em);
       }
     }
   }

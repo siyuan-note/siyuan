@@ -6,7 +6,7 @@
 		"id": "20210615213222-vs5tzbd",
 		"title": "Data history",
 		"type": "doc",
-		"updated": "20261211132203"
+		"updated": "20261228111032"
 	},
 	"Children": [
 		{
@@ -14,7 +14,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128140431-ywhppg3",
-				"updated": "20261201174003"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -34,7 +34,7 @@
 			],
 			"Properties": {
 				"id": "20261201172039-iwrhvsz",
-				"updated": "20261201174003"
+				"updated": "20261228111032"
 			},
 			"Children": [
 				{
@@ -151,7 +151,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "The selected version replaces that file"
+									"Data": "The selected version usually replaces the current file"
 								}
 							]
 						}
@@ -320,12 +320,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128140431-ceheg3j",
-				"updated": "20261201172039"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Find an older version by document name in "
+					"Data": "To recover one passage and keep later edits, copy the passage from the preview in "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -343,7 +343,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Copy the missing paragraph from the preview into your current document to keep your newer edits."
+					"Data": "."
 				}
 			]
 		},
@@ -352,12 +352,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128140431-d0ee4ky",
-				"updated": "20261201172039"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "If the passage is missing from the preview, try an earlier version. Before restoring a whole document or snapshot, save a separate copy of newer work you want to keep."
+					"Data": "Before restoring a whole document or snapshot, save a separate copy of newer work you want to keep."
 				}
 			]
 		},
@@ -366,12 +366,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128140431-ro2xflc",
-				"updated": "20261128140431"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Unlock the original notebook before restoring an encrypted document. If the notebook was deleted, check the master password and key backups described below. After recovery, open the documents and attachments to check their contents."
+					"Data": "Unlock the original notebook before restoring an encrypted document. If the notebook was deleted, check the master password and key backups described below."
 				}
 			]
 		},
@@ -520,7 +520,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220615120326-oxyzckb",
-				"updated": "20261201172039"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -535,7 +535,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220615120326-dopr4db",
-				"updated": "20261016112108"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -550,7 +550,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20220501135308-30uwxvd",
-				"updated": "20261016112108"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -562,7 +562,7 @@
 					},
 					"Properties": {
 						"id": "20220501135308-kwaramc",
-						"updated": "20261016112108"
+						"updated": "20261226112200"
 					},
 					"Children": [
 						{
@@ -570,12 +570,21 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20220501135308-yr7v67z",
-								"updated": "20261016112108"
+								"updated": "20261226112200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Every 10 minutes, file history is generated for documents and files updated during that interval. The interval can be adjusted in "
+									"Data": "Scheduled history covers only changed files ("
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "-update"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "). Even with "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -611,7 +620,16 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": ", and the history folder uses the suffix -update"
+									"Data": " set to "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "0"
+								},
+								{
+									"Type": "NodeText",
+									"Data": ", the actions below still create file history"
 								}
 							]
 						}
@@ -663,7 +681,7 @@
 					},
 					"Properties": {
 						"id": "20220501135308-z09e5tv",
-						"updated": "20220503122549"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -671,12 +689,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20220501135308-pqw5kwp",
-								"updated": "20220503122549"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Deleting a notebook, document or asset ("
+									"Data": "Deleting a notebook or document ("
 								},
 								{
 									"Type": "NodeTextMark",
@@ -700,7 +718,7 @@
 					},
 					"Properties": {
 						"id": "20220501135308-0iyl6a6",
-						"updated": "20220830230820"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -708,7 +726,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20220501135308-9htfn1h",
-								"updated": "20220830230820"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -724,7 +742,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " ("
+									"Data": " or databases ("
 								},
 								{
 									"Type": "NodeTextMark",
@@ -796,7 +814,7 @@
 					},
 					"Properties": {
 						"id": "20230403114321-4rwhj6j",
-						"updated": "20240402174245"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -804,21 +822,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230403114321-tou7etc",
-								"updated": "20240402174245"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Using "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Search replace"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " ("
+									"Data": "Updating documents when replacing text in bulk, renaming an asset, removing a tag or changing a bookmark ("
 								},
 								{
 									"Type": "NodeTextMark",
@@ -878,7 +887,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220501135308-2rn9rgb",
-				"updated": "20261024163429"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -893,7 +902,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20220501135308-3azjqzh",
-				"updated": "20261016111431"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -905,7 +914,7 @@
 					},
 					"Properties": {
 						"id": "20220501135308-itmzgsj",
-						"updated": "20261016111431"
+						"updated": "20261226122605"
 					},
 					"Children": [
 						{
@@ -913,7 +922,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20220501135308-yvsiton",
-								"updated": "20261016111431"
+								"updated": "20261226122605"
 							},
 							"Children": [
 								{
@@ -927,7 +936,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " from the toolbar or press "
+									"Data": " with "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -945,7 +954,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": ", then select "
+									"Data": ". If "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -954,7 +963,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": ". If the list is empty, try "
+									"Data": " shows no records, try "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1005,25 +1014,12 @@
 			]
 		},
 		{
-			"ID": "20261109120000-hist02a",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261109120000-hist02a"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "The count beside each time group shows the number of file history entries matching the current search and filters, not the amount of text changed. Expand a group and scroll to the bottom to load more entries automatically."
-				}
-			]
-		},
-		{
 			"ID": "20210104091559-kgrtuyh",
 			"Type": "NodeHeading",
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210104091559-kgrtuyh",
-				"updated": "20261201172039"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1037,20 +1033,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220501133808-qv8l0rm",
-				"updated": "20261201172039"
+				"updated": "20261228111032"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Before confirming, check the filename and version date and save a separate copy of any newer work you need."
-				},
-				{
-					"Type": "NodeText",
-					"Data": " "
-				},
-				{
-					"Type": "NodeText",
-					"Data": "Use the rollback button beside a history record and confirm to overwrite the existing file. Preview the record first where available. Viewing or rolling back an encrypted document requires its original notebook to be present and unlocked. Restoring a deleted encrypted notebook is a separate recovery path and also needs matching notebook/global key backups and the master password; see "
+					"Data": "Rolling back can overwrite the current file. Save a separate copy of any newer work you need, then check the filename, date and preview if available. If you moved a document between unencrypted notebooks, restoring it from sync history creates a copy and leaves the moved document intact. To view or roll back an encrypted document, its original notebook must exist and be unlocked. If the notebook was deleted, you also need the master password and matching backups of the notebook and global keys. See "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1395,7 +1383,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220615120602-rhii2c7",
-				"updated": "20261016112108"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1459,12 +1447,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220615120602-3fqyf3h",
-				"updated": "20261016112108"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "To delete all file history, use "
+					"Data": "Keep any history needed to recover encrypted notebooks. "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1500,16 +1488,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " and its "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Purge"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " button. Alternatively, exit SiYuan before manually deleting "
+					"Data": " clears all file history. If you quit SiYuan and delete "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1518,7 +1497,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", then rebuild the history index in "
+					"Data": " manually, rebuild the history index in "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1527,7 +1506,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Do not delete history you still need for encrypted-notebook recovery."
+					"Data": " afterward."
 				}
 			]
 		},
@@ -1537,7 +1516,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220615120602-drz9hwc",
-				"updated": "20261211132203"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -1552,12 +1531,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220615120602-iya2886",
-				"updated": "20261211132203"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Initialize key"
+					"Data": "Set up a key for snapshots and sync"
 				}
 			]
 		},
@@ -1566,21 +1545,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220615120602-wipwu6g",
-				"updated": "20261016111431"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Before using snapshots for the first time, initialize "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Data repo key"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " in "
+					"Data": "Set up your key under "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1598,21 +1568,25 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Keep this repository key safe; it is separate from the encrypted-notebook master password and key backups."
-				}
-			]
-		},
-		{
-			"ID": "20220722002536-t7qdekm",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20220722002536-t7qdekm",
-				"updated": "20220722002536"
-			},
-			"Children": [
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Data repo"
+				},
 				{
 					"Type": "NodeText",
-					"Data": "There are three ways to initialize the key:"
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Data repo key"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". All devices need the same key to sync notes or open the same snapshot. Keep a separate copy. This key is independent of the master password and key backups for encrypted notebooks."
 				}
 			]
 		},
@@ -1622,7 +1596,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20220722002536-oh6do47",
-				"updated": "20220722002630"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1634,7 +1608,7 @@
 					},
 					"Properties": {
 						"id": "20220722002536-jl5euiu",
-						"updated": "20220722002536"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -1642,17 +1616,21 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20220722002536-6v0g14u",
-								"updated": "20220722002536"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
+									"Type": "NodeText",
+									"Data": "If you already have a key on another device, copy it and use "
+								},
+								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Import Key"
+									"TextMarkTextContent": "Import key"
 								},
 								{
 									"Type": "NodeText",
-									"Data": ": Copy the key string from another device to this paste and import"
+									"Data": " here"
 								}
 							]
 						}
@@ -1667,7 +1645,7 @@
 					},
 					"Properties": {
 						"id": "20220722002536-vtknbv8",
-						"updated": "20220722002630"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -1675,9 +1653,13 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20220722002536-ebch8kx",
-								"updated": "20220722002630"
+								"updated": "20261226081200"
 							},
 							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "For a new key, use "
+								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
@@ -1685,12 +1667,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": ": Use random text to generate the key, this method only needs to be executed once on one device, and other devices use "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Import key"
+									"Data": " on one device and import that key on the others"
 								}
 							]
 						}
@@ -1705,7 +1682,7 @@
 					},
 					"Properties": {
 						"id": "20220722002536-gwbslbg",
-						"updated": "20220722002536"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -1713,35 +1690,25 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20220722002536-iywk7i9",
-								"updated": "20220722002536"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
+									"Type": "NodeText",
+									"Data": "If you use "
+								},
+								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Generate key by passphrase"
+									"TextMarkTextContent": "Gen key by passphrase"
 								},
 								{
 									"Type": "NodeText",
-									"Data": ": Use a custom passphrase to generate the key, which requires the same passphrase on all devices"
+									"Data": ", enter the same passphrase on every device"
 								}
 							]
 						}
 					]
-				}
-			]
-		},
-		{
-			"ID": "20220722002536-k5ij0q6",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20220722002536-k5ij0q6",
-				"updated": "20261211132203"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "To sync or open the same snapshot across devices, use the same data repository key on each device."
 				}
 			]
 		},
@@ -1751,7 +1718,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220615120602-wp2lnbq",
-				"updated": "20261024203645"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -1761,169 +1728,43 @@
 			]
 		},
 		{
-			"ID": "20220615120602-5r3nl34",
-			"Type": "NodeList",
-			"ListData": {
-				"Typ": 1
-			},
-			"Properties": {
-				"id": "20220615120602-5r3nl34",
-				"updated": "20250115153528"
-			},
-			"Children": [
-				{
-					"ID": "20220615120602-a20qin2",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "MS4=",
-						"Num": 1
-					},
-					"Properties": {
-						"id": "20220615120602-a20qin2",
-						"updated": "20250115153528"
-					},
-					"Children": [
-						{
-							"ID": "20220615120602-k0xs8n5",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220615120602-k0xs8n5",
-								"updated": "20250115153528"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Click the "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Data History"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ button on the top toolbar or "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Alt"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "H"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ to open the data history interface"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20220615120602-fhbmyhz",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "Mi4=",
-						"Num": 2
-					},
-					"Properties": {
-						"id": "20220615120602-fhbmyhz",
-						"updated": "20220615120602"
-					},
-					"Children": [
-						{
-							"ID": "20220615120602-rh4nmca",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220615120602-rh4nmca",
-								"updated": "20220615120602"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Select "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Data snapshot"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20220615120602-dkrrocp",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "My4=",
-						"Num": 3
-					},
-					"Properties": {
-						"id": "20220615120602-dkrrocp",
-						"updated": "20220615120840"
-					},
-					"Children": [
-						{
-							"ID": "20220615120602-4hggbdj",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220615120602-4hggbdj",
-								"updated": "20220615120840"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Click "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Create Snapshot"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ", fill in "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Memo"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " and confirm"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
 			"ID": "20220615120602-dwulzmi",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220615120602-dwulzmi",
-				"updated": "20261016111431"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Use a detailed memo to identify a snapshot later. A memo does not protect it from cleanup; add a tag to snapshots you need to retain and keep an independent backup."
+					"Data": "When you create a snapshot under "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Data History"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Data snapshot"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", a memo helps you find it later. "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "A memo won’t protect a snapshot from cleanup."
+				},
+				{
+					"Type": "NodeText",
+					"Data": " To keep it, add a tag and make an independent backup."
 				}
 			]
 		},
@@ -1932,12 +1773,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024203645-1uu50u4",
-				"updated": "20261024203645"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "If an external program changes content while preserving both file size and modification time, use "
+					"Data": "Use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1964,7 +1805,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", enter a memo, and confirm. The check reads all local files included in snapshots and creates a snapshot when changes are found. Resources that have not been downloaded retain their existing versions and are not downloaded for the check. Large workspaces may take longer."
+					"Data": " if another program changes a file without changing its size or modification time. SiYuan reads all local files in the snapshot scope and creates a snapshot if it finds changes. Assets that haven’t been downloaded keep their previous versions."
 				}
 			]
 		},
@@ -1974,7 +1815,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220615120602-nzrp6gt",
-				"updated": "20261024164212"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -1984,57 +1825,16 @@
 			]
 		},
 		{
-			"ID": "20220615120602-13h2vpv",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20220615120602-13h2vpv",
-				"updated": "20260914101605"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Open "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Data History"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Data snapshot"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to browse local and cloud snapshots. Select "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Tagged snapshots"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to see the versions you tagged."
-				}
-			]
-		},
-		{
 			"ID": "20260914101605-ihg861m",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260914101605-ihg861m",
-				"updated": "20260914101605"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The preview shows the title and text at the time of the snapshot. Outside batch mode, select two local snapshots to compare them."
+					"Data": "Outside batch mode, select two local snapshots to compare them."
 				}
 			]
 		},
@@ -2043,12 +1843,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260927191121-n45rqtj",
-				"updated": "20261024164212"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Enter a file name or snapshot ID directly in the search box to search local snapshots. A hexadecimal ID of 7 to 40 characters is matched against snapshot ID prefixes, ignoring case."
+					"Data": "When you search local snapshots with 7 to 40 hexadecimal characters, SiYuan first checks snapshot ID prefixes, ignoring case. If no ID matches, it searches file names."
 				}
 			]
 		},
@@ -2072,7 +1872,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260914101605-wf8t6ol",
-				"updated": "20260914102430"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -2089,7 +1889,7 @@
 			},
 			"Properties": {
 				"id": "20260914101605-xg5sqge",
-				"updated": "20260914101605"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -2103,7 +1903,7 @@
 					},
 					"Properties": {
 						"id": "20260914101605-d2qjgki",
-						"updated": "20260914101605"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -2111,12 +1911,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260914101605-hvhwkmb",
-								"updated": "20260914101605"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Switch to "
+									"Data": "Under "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -2125,7 +1925,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " and click "
+									"Data": " - "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -2134,37 +1934,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " to show checkboxes"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260914101605-xjtvp83",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "Mi4=",
-						"Num": 2
-					},
-					"Properties": {
-						"id": "20260914101605-xjtvp83",
-						"updated": "20260914101605"
-					},
-					"Children": [
-						{
-							"ID": "20260914101605-i4bzcea",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260914101605-i4bzcea",
-								"updated": "20260914101605"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Select the local and cloud tags to remove; "
+									"Data": ", local and cloud selections are separate. "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -2173,7 +1943,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " selects only the tags in that pane’s current list, and the bottom bar shows the selected count for each source"
+									"Data": " applies only to tags currently listed in that pane"
 								}
 							]
 						}
@@ -2185,12 +1955,12 @@
 					"ListData": {
 						"Typ": 1,
 						"Delimiter": 46,
-						"Marker": "My4=",
-						"Num": 3
+						"Marker": "Mi4=",
+						"Num": 2
 					},
 					"Properties": {
 						"id": "20260914101605-mal6g06",
-						"updated": "20260914101605"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -2198,12 +1968,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260914101605-qmkphsk",
-								"updated": "20260914101605"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Click "
+									"Data": "Check both names and counts before using "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -2212,64 +1982,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": ", review the names and counts for both sources, and confirm; only explicitly selected tags are removed, without automatically removing same-named tags from the other source"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260914101605-rij64em",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "NC4=",
-						"Num": 4
-					},
-					"Properties": {
-						"id": "20260914101605-rij64em",
-						"updated": "20260914101605"
-					},
-					"Children": [
-						{
-							"ID": "20260914101605-5d6ebmk",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260914101605-5d6ebmk",
-								"updated": "20260914101605"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Review the result; failed or unverified items remain selected so you can click "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Delete selected tags"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " again to retry. Use "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Clear selection"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " to clear the selection or "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Done"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " to leave batch management"
+									"Data": ". An unselected tag with the same name on the other side is kept. Tags whose deletion could not be confirmed stay selected for retry"
 								}
 							]
 						}
@@ -2282,12 +1995,23 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260914101605-mzvd2cc",
-				"updated": "20260914102430"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Removing tags does not immediately delete snapshot data or automatically purge the repository. You can purge the local data repository separately to reclaim space; manual cloud cleanup is available only for S3, WebDAV, and local filesystem sync storage."
+					"Data": "Removing tags leaves snapshot data in place. To free space, "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20220615120602-nhnnujh",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "clean up snapshots"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " separately."
 				}
 			]
 		},
@@ -2297,7 +2021,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220615120602-cikdh3o",
-				"updated": "20261211131818"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -2311,13 +2035,9 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220615120602-zusc5xs",
-				"updated": "20261201172039"
+				"updated": "20261226122605"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Save any recent changes you want to keep elsewhere. Open the local snapshot and check its time and files. Confirming "
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -2325,7 +2045,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " overwrites the current data covered by the snapshot. Don’t copy repository files directly into "
+					"Data": " overwrites the current data covered by the snapshot. Save any recent work you want to keep separately and verify the snapshot’s time and files. Don’t copy repository files directly into "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2343,12 +2063,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261102161000-d285b6d",
-				"updated": "20261211131818"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Rolling back a snapshot pauses sync and keeps a backup of the previous state. SiYuan shows a message when rollback finishes. If it fails and sync remains paused, check your documents and attachments before following the prompt to resume sync."
+					"Data": "Rolling back a snapshot pauses sync and keeps a backup of the previous state. If it fails and sync remains paused, check your documents and attachments before resuming sync."
 				}
 			]
 		},
@@ -2358,12 +2078,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220615120602-nhnnujh",
-				"updated": "20261024164212"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Cleanup data snapshot"
+					"Data": "Clean up snapshots"
 				}
 			]
 		},
@@ -2372,12 +2092,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261016111431-bfqnv4v",
-				"updated": "20261024164212"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Local snapshots are cleaned up automatically according to "
+					"Data": "Adjust automatic local cleanup in "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2400,25 +2120,31 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Data repo"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
 					"TextMarkTextContent": "Local data repo purge"
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". The defaults are 180 retention days and 2 snapshots per day. Within that retention window, earlier days are thinned to the daily limit, while today’s snapshots and referenced snapshots, including tags, are retained by automatic cleanup."
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-raor55s",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-raor55s",
-				"updated": "20261024164212"
-			},
-			"Children": [
+					"Data": ". By default, SiYuan keeps up to two snapshots per past day for 180 days. It keeps all of today’s snapshots, the latest snapshot and tagged snapshots. "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20220708103401-mgydrfg",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Cloud backups"
+				},
 				{
 					"Type": "NodeText",
-					"Data": "These are local retention rules, not a promise to keep every snapshot for 180 days or a cloud-backup policy. Manual purge below removes all unreferenced snapshots regardless of this retention window."
+					"Data": " have separate retention rules."
 				}
 			]
 		},
@@ -2428,7 +2154,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20230422101614-mdijztr",
-				"updated": "20261016111431"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -2440,7 +2166,7 @@
 					},
 					"Properties": {
 						"id": "20230422101614-5lwp8u3",
-						"updated": "20261011203418"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -2448,12 +2174,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230422101614-5kvwhn7",
-								"updated": "20261011203418"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Click "
+									"Data": "Run "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -2480,119 +2206,16 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": ", or use "
+									"Data": " or from the settings above. "
 								},
 								{
 									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Settings"
+									"TextMarkType": "strong",
+									"TextMarkTextContent": "Manual cleanup ignores the retention period."
 								},
 								{
 									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Account & Sync"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Local data repo purge"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ", and confirm to delete all unreferenced local snapshots and related data objects. Referenced snapshots are those pointed to by references under repo/refs/:"
-								}
-							]
-						},
-						{
-							"ID": "20230422101614-ibwplih",
-							"Type": "NodeList",
-							"ListData": {},
-							"Properties": {
-								"id": "20230422101614-ibwplih",
-								"updated": "20230422102025"
-							},
-							"Children": [
-								{
-									"ID": "20230422101614-wqxklla",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20230422101614-wqxklla",
-										"updated": "20230422102025"
-									},
-									"Children": [
-										{
-											"ID": "20230422101614-uwv2229",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20230422101614-uwv2229",
-												"updated": "20230422102025"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "​"
-												},
-												{
-													"Type": "NodeTextMark",
-													"TextMarkType": "code",
-													"TextMarkTextContent": "latest"
-												},
-												{
-													"Type": "NodeText",
-													"Data": "​ points to the latest snapshot"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20230422101614-tgrdynv",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20230422101614-tgrdynv",
-										"updated": "20230422102023"
-									},
-									"Children": [
-										{
-											"ID": "20230422101614-tf542fs",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20230422101614-tf542fs",
-												"updated": "20230422102023"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "​"
-												},
-												{
-													"Type": "NodeTextMark",
-													"TextMarkType": "code",
-													"TextMarkTextContent": "tags/*"
-												},
-												{
-													"Type": "NodeText",
-													"Data": "​ point to manually tagged snapshots"
-												}
-											]
-										}
-									]
+									"Data": " It deletes all unreferenced snapshots and related data, keeping referenced snapshots such as the latest and tagged ones"
 								}
 							]
 						}
@@ -2634,90 +2257,128 @@
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-5gyfcdq",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-5gyfcdq",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Reset the data repository"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20230422101614-lxjcg2j",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20230422101614-lxjcg2j",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "Resetting removes every local snapshot, including tagged ones, deletes the local repository key and turns off sync."
 				},
 				{
-					"ID": "20230422101614-ht2yhm0",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230422101614-ht2yhm0",
-						"updated": "20261016111431"
-					},
-					"Children": [
-						{
-							"ID": "20230422101614-lxjcg2j",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230422101614-lxjcg2j",
-								"updated": "20261016111431"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Before resetting, choose "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Download all"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " in "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "block-ref",
-									"TextMarkTextContent": "Asset downloads",
-									"TextMarkBlockRefID": "20260905184908-022q2es",
-									"TextMarkBlockRefSubtype": "s"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " and wait for the download to finish. Save your repository key and back up the entire workspace. Use "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Settings"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Account & Sync"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Reset data repo"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " so SiYuan checks that all assets are present. Deleting "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "workspace/repo/"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " directly skips that check and removes every local snapshot, including tagged ones"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": " First select "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Download all"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " under "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260905184908-022q2es",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "asset downloads"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Wait for downloads to finish, save the key separately and back up the whole workspace."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-ev87gsd",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-ev87gsd",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Account & Sync"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Data repo"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Data repo key"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Reset data repo"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " so SiYuan checks that all assets are available locally. Deleting "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "repo/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " directly skips this check."
 				}
 			]
 		},
@@ -2727,7 +2388,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210928101257-l27t5uo",
-				"updated": "20260809232000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -2793,7 +2454,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20210928101257-apwzr8j",
-				"updated": "20211222190049"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -2805,7 +2466,7 @@
 					},
 					"Properties": {
 						"id": "20210928101257-9rghi7d",
-						"updated": "20211222190049"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -2813,17 +2474,21 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20210928101257-tjmd13g",
-								"updated": "20211222190049"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
+									"Type": "NodeText",
+									"Data": "The first line excludes an entire notebook. Replace "
+								},
+								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
-									"TextMarkTextContent": "20210808180117-6v0mkxr/**/*"
+									"TextMarkTextContent": "20210808180117-6v0mkxr"
 								},
 								{
 									"Type": "NodeText",
-									"Data": ": Ignore the data/20210808180117-6v0mkxr notebook"
+									"Data": " with your notebook ID"
 								}
 							]
 						}
@@ -2837,28 +2502,62 @@
 						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20210928101257-egaymco"
+						"id": "20210928101257-egaymco",
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
 							"ID": "20210928101257-jj2836a",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20210928101257-jj2836a"
+								"id": "20210928101257-jj2836a",
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
+									"Type": "NodeText",
+									"Data": "The second line excludes PDF files directly in "
+								},
+								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
-									"TextMarkTextContent": "assets/*.pdf"
+									"TextMarkTextContent": "data/assets/"
 								},
 								{
 									"Type": "NodeText",
-									"Data": ": ignore PDF files under data/assets/"
+									"Data": ", leaving subfolders untouched"
 								}
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"ID": "20261228111032-2jlt13d",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261228111032-2jlt13d",
+				"updated": "20261228111032"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Ignored files stay on this device and are left out of new snapshots. Keep the rules file in sync so other devices can use the same rules. Upgrade new devices running SiYuan 3.9.0 before syncing. On the first two-way sync, an empty workspace in that version can clear the cloud rules."
+				}
+			]
+		},
+		{
+			"ID": "20261228111032-cxghoo7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261228111032-cxghoo7",
+				"updated": "20261228111032"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "To include a file again, change the rules and finish syncing on the device with the version you want to keep. Then sync the other devices. If a local copy differs when a device applies the new rules, you can recover it from file history on that device."
 				}
 			]
 		},
@@ -2868,52 +2567,44 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220807180431-h2gd37z",
-				"updated": "20220807180440"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "Note"
+					"Type": "NodeText",
+					"Data": "Which files do snapshots skip?"
 				}
 			]
 		},
 		{
-			"ID": "20220807180431-4175cz3",
-			"Type": "NodeList",
-			"ListData": {},
+			"ID": "20220807180431-8hzorql",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20220807180431-4175cz3",
-				"updated": "20220807180431"
+				"id": "20220807180431-8hzorql",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"ID": "20220807180431-97qvi51",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220807180431-97qvi51",
-						"updated": "20220807180431"
-					},
-					"Children": [
-						{
-							"ID": "20220807180431-8hzorql",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220807180431-8hzorql",
-								"updated": "20220807180431"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Symlinks and hidden files are not snapshotted"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "Snapshots skip symbolic links, hidden files and files ending in "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".tmp"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Folders starting with a dot are usually skipped, except for "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".siyuan"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},
@@ -2922,7 +2613,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261110190000-e77fae5",
-				"updated": "20261201155052"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -2937,7 +2628,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261110190000-4350115",
-				"updated": "20261201155052"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -2969,7 +2660,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " and find the plugin by display name or package name. For an uninstalled plugin, enter its full package name. Select a snapshot to inspect and preview its program and data files separately."
+					"Data": " and find the plugin by display name or package name. For an uninstalled plugin, enter its full package name."
 				}
 			]
 		},

@@ -85,6 +85,7 @@ func TestPublishSearchCountExclusion(t *testing.T) {
 	model.Conf.Export.Store(conf.NewExport())
 	searchSettings := conf.NewSearch()
 	searchSettings.DatabaseBlock = true
+	searchSettings.EmbedBlock = true
 	model.Conf.Search.Store(searchSettings)
 	model.Conf.NotebookCrypto = conf.NewNotebookCrypto()
 	model.Conf.Sync.Store(conf.NewSync())
@@ -149,13 +150,21 @@ func TestPublishSearchCountExclusion(t *testing.T) {
 		node.AppendChild(&ast.Node{Type: ast.NodeText, Tokens: []byte(text)})
 		return node
 	}
-	addDoc(publicID, "Public", "publiccanary", &ast.Node{Type: ast.NodeAttributeView, ID: carrierID, AttributeViewID: databaseID},
+	embed := &ast.Node{Type: ast.NodeBlockQueryEmbed, ID: ast.NewNodeID()}
+	embed.AppendChild(&ast.Node{Type: ast.NodeBlockQueryEmbedScript})
+	section := newTextBlock(ast.NewNodeID(), "Published section", ast.NodeHeading)
+	addDoc(publicID, "Public", "publiccanary", section, embed, &ast.Node{Type: ast.NodeAttributeView, ID: carrierID, AttributeViewID: databaseID},
 		newTextBlock(restrictedBlockID, "unpublishedparagraph", ast.NodeParagraph),
 		newTextBlock(restrictedHeadingID, "unpublishedheading", ast.NodeHeading),
 		newTextBlock(headingChildID, "unpublishedchild", ast.NodeParagraph))
 	addDoc(hiddenID, "Hidden", "hiddencanary")
 	addDoc(disabledID, "Disabled", "disabledcanary")
 	addDoc(passwordID, "Password", "passwordcanary")
+	sql.FlushQueue()
+	const embedText = "derivedembedtext"
+	if err := model.UpdateEmbedBlock(embed.ID, embedText); err != nil {
+		t.Fatal(err)
+	}
 	sql.FlushQueue()
 
 	if err := model.SetPublishAccess(model.PublishAccess{
@@ -166,6 +175,24 @@ func TestPublishSearchCountExclusion(t *testing.T) {
 		{ID: restrictedHeadingID, Visible: true, Disable: true},
 	}); err != nil {
 		t.Fatal(err)
+	}
+
+	ctx, _ := gin.CreateTestContext(httptest.NewRecorder())
+	ctx.Request = httptest.NewRequest(http.MethodGet, "/", nil)
+	access := model.GetPublishAccess()
+	for _, id := range []string{restrictedBlockID, restrictedHeadingID, headingChildID} {
+		if model.CheckBlockIdAccessableByPublishAccess(ctx, access, id) {
+			t.Fatalf("restricted block %s was accessible", id)
+		}
+	}
+	results := model.GetEmbedBlockForPublish(ctx, access, embed.ID, []string{carrierID, restrictedBlockID, restrictedHeadingID, headingChildID}, 0, false)
+	if len(results) != 1 || results[0].Block.ID != carrierID {
+		t.Fatalf("unexpected published embed results: %+v", results)
+	}
+
+	results = model.GetEmbedBlockForPublish(ctx, access, embed.ID, []string{section.ID}, 0, false)
+	if len(results) != 1 || !strings.Contains(results[0].Block.Content, "Published section") || strings.Contains(results[0].Block.Content, "unpublishedparagraph") {
+		t.Fatal("published section did not preserve the allowed heading and exclude its disabled child")
 	}
 
 	post := func(role model.Role, payload string, handler gin.HandlerFunc) *httptest.ResponseRecorder {
@@ -180,7 +207,7 @@ func TestPublishSearchCountExclusion(t *testing.T) {
 	}
 	search := func(role model.Role, query string, method int) (blocksLen, matchedBlockCount, matchedRootCount, pageCount int, body string) {
 		t.Helper()
-		payload := fmt.Sprintf(`{"query":%q,"method":%d,"types":{"document":true,"heading":true,"paragraph":true,"databaseBlock":true},"page":1,"pageSize":32}`, query, method)
+		payload := fmt.Sprintf(`{"query":%q,"method":%d,"types":{"document":true,"heading":true,"paragraph":true,"databaseBlock":true,"embedBlock":true},"page":1,"pageSize":32}`, query, method)
 		recorder := post(role, payload, fullTextSearchBlock)
 
 		var response struct {
@@ -229,6 +256,8 @@ func TestPublishSearchCountExclusion(t *testing.T) {
 		name, query, adminResultID string
 		method                     int
 	}{
+		{"embed content", embedText, embed.ID, 0},
+		{"embed ID", embed.ID, embed.ID, 0},
 		{"keyword", cellText, carrierID, 0},
 		{"query syntax", cellText, carrierID, 1},
 		{"regular expression", cellText, carrierID, 3},
@@ -238,11 +267,11 @@ func TestPublishSearchCountExclusion(t *testing.T) {
 		t.Run(test.name, func(t *testing.T) {
 			blocks, matches, roots, pages, body := search(model.RoleReader, test.query, test.method)
 			if blocks != 0 || matches != 0 || roots != 0 || pages != 0 || strings.Contains(body, cellText) || strings.Contains(body, carrierID) {
-				t.Fatalf("reader search returned database index data: %s", body)
+				t.Fatalf("reader search returned derived index data: %s", body)
 			}
 			blocks, matches, roots, pages, body = search(model.RoleAdministrator, test.query, test.method)
 			if blocks == 0 || matches == 0 || roots == 0 || pages == 0 || !strings.Contains(body, test.adminResultID) {
-				t.Fatalf("administrator search lost the database match: %s", body)
+				t.Fatalf("administrator search lost the index match: %s", body)
 			}
 		})
 	}

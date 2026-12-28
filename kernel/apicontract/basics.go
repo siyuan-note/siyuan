@@ -74,9 +74,26 @@ type RemoveTagRequest struct {
 	Label string `json:"label"`
 }
 
+type TagReferenceRequest struct {
+	// DirectOnly 仅检查是否直接使用，跳过重命名预览。
+	DirectOnly bool   `json:"directOnly" api:"optional"`
+	Label      string `json:"label"`
+}
+type TagReferenceInfo struct {
+	// TargetIDs 为排序后的关联文档集合，Blocked 为无法安全重命名的文档标题。仅检查直接使用时两者为空。
+	TargetIDs []string `json:"targetIDs"`
+	Blocked   []string `json:"blocked"`
+	Direct    bool     `json:"direct"`
+	Documents int      `json:"documents"`
+}
+
 type RenameTagRequest struct {
-	OldLabel string `json:"oldLabel"`
-	NewLabel string `json:"newLabel" api:"trim"`
+	// TargetIDs 可选，传入预览返回的完整有序 ID 列表，集合变化时拒绝写入。
+	TargetIDs []string `json:"targetIDs" api:"optional"`
+	// Documents 可选，提供后在写入前核对受影响的文档数。
+	Documents *int   `json:"documents" api:"optional,nullable"`
+	OldLabel  string `json:"oldLabel"`
+	NewLabel  string `json:"newLabel" api:"trim"`
 }
 
 type BatchSetBlockAttrsRequest struct {

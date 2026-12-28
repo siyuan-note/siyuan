@@ -531,7 +531,7 @@ for (const mobile of [false, true]) {
         const {onTransaction} = state.load("../wysiwyg/transaction.ts", {
             Constants: {CUSTOM_SY_READONLY: attr}, ignoresProtyleEditLock: state.runtime.ignoresProtyleEditLock,
             disabledProtyle: (protyle: IProtyle) => { protyle.disabled = true; },
-            shouldReloadForEmbedConversion: () => false, handleViewFoldSourceOperation: () => false,
+            queuePreRefCounts() {}, shouldReloadForEmbedConversion: () => false, handleViewFoldSourceOperation: () => false,
             invalidateTrackedRangesByOperations() {}, invalidateViewFoldRequests() {}, escapeHtmlTextAndAttr: (value: string) => value,
             renderFlashcardV2Badge() {},
             getBlockSelectionStatusIDs: (): string[] => [], isUndoViewportPreserved: () => false, applyViewFoldStates() {},

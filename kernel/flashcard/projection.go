@@ -264,8 +264,8 @@ func (projection *Projection) applyBatch(ctx context.Context, batch OperationBat
 				if err = applyRevision(ctx, tx, batch, change.Revision); err != nil {
 					return err
 				}
-				sourceChanged = sourceChanged || change.Revision.EntityType == EntityCardSource ||
-					change.Revision.EntityType == EntityCardSourceRef
+				sourceChanged = sourceChanged || change.Revision.EntityType == EntityCardSchema ||
+					change.Revision.EntityType == EntityCardSource || change.Revision.EntityType == EntityCardSourceRef
 			case RecordEvent:
 				if err = applyEvent(ctx, tx, batch, change.Event); err != nil {
 					return err
@@ -359,6 +359,9 @@ func (projection *Projection) ValidateBusinessChanges(ctx context.Context, chang
 		}
 	}
 	if err = validateMembershipReferences(ctx, tx, normalizedChanges); err != nil {
+		return err
+	}
+	if err = validateSourceReferences(ctx, tx, normalizedChanges); err != nil {
 		return err
 	}
 	return validateBusinessReferences(ctx, tx)

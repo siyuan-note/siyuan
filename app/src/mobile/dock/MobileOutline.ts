@@ -26,7 +26,7 @@ import {escapeHtml} from "../../util/escape";
 import {getFileTreeIconHTML} from "../../emoji/fileTreeIcon";
 import {syncDocTitleIAL} from "../../protyle/util/docTitleIAL";
 import {renderDocumentTitlePreview} from "../../protyle/header/documentTitlePreview";
-import {canBatchConvertHeadings, showHeadingBatchDialog} from "../../protyle/util/headingBatch";
+import {canEditOutline, showHeadingBatchDialog} from "../../protyle/util/headingBatch";
 import {bindMousePointerTouchBridge, isMousePointerTouchEvent} from "../util/mousePointerTouchBridge";
 import {waitForPendingTransactions} from "../../protyle/util/transactionQueue";
 import {getHeadingLevel} from "../../block/headingLevel";
@@ -77,7 +77,7 @@ export class MobileOutline extends Model {
         ${window.siyuan.languages.outline}
     </div>
     <div class="fn__space"></div>
-    <input spellcheck="false" class="b3-text-field search__label fn__none fn__size200" placeholder="${window.siyuan.languages.searchPlaceholder}" />
+    <input spellcheck="false" class="b3-text-field search__label fn__none" placeholder="${window.siyuan.languages.searchPlaceholder}" />
     <svg data-type="search" class="toolbar__icon"><use xlink:href='#iconSearch'></use></svg>
     <svg data-type="keepCurrentExpand" class="toolbar__icon${window.siyuan.config.appearance.outlineKeepCurrentExpand ? " toolbar__icon--active" : ""}"><use xlink:href="#iconFocus"></use></svg>
     <svg data-type="expandLevel" class="toolbar__icon"><use xlink:href="#iconExpandLevel"></use></svg>
@@ -922,7 +922,20 @@ export class MobileOutline extends Model {
 
                 window.siyuan.menus.menu.element.setAttribute("data-name", Constants.MENU_OUTLINE_CONTEXT);
                 const id = element.getAttribute("data-node-id");
-                if (!window.siyuan.config.readonly) {
+                const rootID = this.blockId;
+                const protyle = window.siyuan.mobile.editor?.protyle;
+                const canEdit = () => rootID === this.blockId && window.siyuan.mobile.editor?.protyle === protyle &&
+                    canEditOutline(protyle, rootID, this.isPreview);
+                const getEditableBlock = () => {
+                    if (!canEdit()) {
+                        return;
+                    }
+                    const blockElement = protyle.wysiwyg.element.querySelector<HTMLElement>(`[data-node-id="${id}"]`);
+                    if (blockElement) {
+                        return {protyle, blockElement};
+                    }
+                };
+                if (canEdit()) {
                     // 升级
                     if (currentLevel > 1) {
                         window.siyuan.menus.menu.append(new MenuItem({
@@ -930,7 +943,7 @@ export class MobileOutline extends Model {
                             icon: "iconUp",
                             label: window.siyuan.languages.upgrade,
                             click: () => {
-                                const data = this.getProtyleAndBlockElement(element);
+                                const data = getEditableBlock();
                                 if (data) {
                                     getSelection()?.removeAllRanges();
                                     turnsIntoTransaction({
@@ -952,7 +965,7 @@ export class MobileOutline extends Model {
                             icon: "iconDown",
                             label: window.siyuan.languages.downgrade,
                             click: () => {
-                                const data = this.getProtyleAndBlockElement(element);
+                                const data = getEditableBlock();
                                 if (data) {
                                     getSelection()?.removeAllRanges();
                                     turnsIntoTransaction({
@@ -968,25 +981,11 @@ export class MobileOutline extends Model {
                     }
                     this.setCurrentById(id);
                     const headingSubMenu = [];
-                    if (currentLevel !== 1) {
-                        headingSubMenu.push(this.genHeadingTransform(id, 1));
+                    for (let level = 1; level <= 6; level++) {
+                        if (level !== currentLevel) {
+                            headingSubMenu.push(this.genHeadingTransform(id, level, protyle, canEdit));
+                        }
                     }
-                    if (currentLevel !== 2) {
-                        headingSubMenu.push(this.genHeadingTransform(id, 2));
-                    }
-                    if (currentLevel !== 3) {
-                        headingSubMenu.push(this.genHeadingTransform(id, 3));
-                    }
-                    if (currentLevel !== 4) {
-                        headingSubMenu.push(this.genHeadingTransform(id, 4));
-                    }
-                    if (currentLevel !== 5) {
-                        headingSubMenu.push(this.genHeadingTransform(id, 5));
-                    }
-                    if (currentLevel !== 6) {
-                        headingSubMenu.push(this.genHeadingTransform(id, 6));
-                    }
-
                     if (headingSubMenu.length > 0) {
                         window.siyuan.menus.menu.append(new MenuItem({
                             id: "tWithSubtitle",
@@ -997,17 +996,13 @@ export class MobileOutline extends Model {
                         }).element);
                     }
 
-                    const rootID = this.blockId;
                     window.siyuan.menus.menu.append(new MenuItem({
                         id: "headingBatch",
                         icon: "iconHeadings",
                         label: window.siyuan.languages.headingBatch,
                         click: () => {
-                            const protyle = window.siyuan.mobile.editor?.protyle;
-                            if (canBatchConvertHeadings(protyle, rootID, this.isPreview)) {
-                                void showHeadingBatchDialog(protyle, () => rootID === this.blockId &&
-                                    window.siyuan.mobile.editor?.protyle === protyle &&
-                                    canBatchConvertHeadings(protyle, rootID, this.isPreview));
+                            if (canEdit()) {
+                                void showHeadingBatchDialog(protyle, canEdit);
                             }
                         }
                     }).element);
@@ -1019,7 +1014,7 @@ export class MobileOutline extends Model {
                         icon: "iconBefore",
                         label: window.siyuan.languages.insertSameLevelHeadingBefore,
                         click: () => {
-                            const data = this.getProtyleAndBlockElement(element);
+                            const data = getEditableBlock();
                             if (!data) {
                                 return;
                             }
@@ -1048,16 +1043,15 @@ export class MobileOutline extends Model {
                         icon: "iconAfter",
                         label: window.siyuan.languages.insertSameLevelHeadingAfter,
                         click: () => {
-                            const data = this.getProtyleAndBlockElement(element);
+                            const data = getEditableBlock();
                             if (!data) {
                                 return;
                             }
-                            const rootID = data.protyle.block.rootID;
                             focusBlock(data.blockElement);
                             fetchPost("/api/block/getHeadingDeleteTransaction", {
                                 id,
                             }, (deleteResponse) => {
-                                if (window.siyuan.mobile.editor?.protyle !== data.protyle || this.blockId !== rootID ||
+                                if (!canEdit() ||
                                     !deleteResponse.data?.doOperations?.length) {
                                     return;
                                 }
@@ -1091,16 +1085,15 @@ export class MobileOutline extends Model {
                             icon: "iconAdd",
                             label: window.siyuan.languages.addChildHeading,
                             click: () => {
-                                const data = this.getProtyleAndBlockElement(element);
+                                const data = getEditableBlock();
                                 if (!data) {
                                     return;
                                 }
-                                const rootID = data.protyle.block.rootID;
                                 focusBlock(data.blockElement);
                                 fetchPost("/api/block/getHeadingDeleteTransaction", {
                                     id,
                                 }, (deleteResponse) => {
-                                    if (window.siyuan.mobile.editor?.protyle !== data.protyle || this.blockId !== rootID ||
+                                    if (!canEdit() ||
                                         !deleteResponse.data?.doOperations?.length || !deleteResponse.data?.undoOperations) {
                                         return;
                                     }
@@ -1146,24 +1139,29 @@ export class MobileOutline extends Model {
                     icon: "iconCopy",
                     label: `${window.siyuan.languages.copy} ${window.siyuan.languages.headings1}`,
                     click: () => {
-                        const data = this.getProtyleAndBlockElement(element);
+                        if (!protyle) {
+                            return;
+                        }
                         fetchPost("/api/block/getHeadingChildrenDOM", {
                             id,
                             removeFoldAttr: false
                         }, async (response) => {
-                            await writeBlockDOMClipboard(data.protyle.lute, response.data);
+                            await writeBlockDOMClipboard(protyle.lute, response.data);
                         });
                     }
                 }).element);
 
-                if (!window.siyuan.config.readonly) {
+                if (canEdit()) {
                     // 剪切带子标题
                     window.siyuan.menus.menu.append(new MenuItem({
                         id: "cutHeadings1",
                         icon: "iconCut",
                         label: `${window.siyuan.languages.cut} ${window.siyuan.languages.headings1}`,
                         click: () => {
-                            const data = this.getProtyleAndBlockElement(element);
+                            const data = getEditableBlock();
+                            if (!data) {
+                                return;
+                            }
                             fetchPost("/api/block/getHeadingChildrenDOM", {
                                 id,
                                 removeFoldAttr: false
@@ -1182,13 +1180,13 @@ export class MobileOutline extends Model {
                                     }, data.protyle)) {
                                         return;
                                     }
-                                    if (!data.protyle.wysiwyg.element.querySelector(`[data-node-id="${id}"]`)) {
+                                    if (!getEditableBlock()) {
                                         return;
                                     }
                                     if (!await writeBlockDOMClipboard(data.protyle.lute, response.data)) {
                                         return;
                                     }
-                                    if (!data.protyle.wysiwyg.element.querySelector(`[data-node-id="${id}"]`)) {
+                                    if (!getEditableBlock()) {
                                         return;
                                     }
                                     headingTransaction.doOperations.forEach((operation: IOperation) => {
@@ -1224,7 +1222,10 @@ export class MobileOutline extends Model {
                         icon: "iconTrashcan",
                         label: `${window.siyuan.languages.delete} ${window.siyuan.languages.headings1}`,
                         click: () => {
-                            const data = this.getProtyleAndBlockElement(element);
+                            const data = getEditableBlock();
+                            if (!data) {
+                                return;
+                            }
                             fetchPost("/api/block/getHeadingDeleteTransaction", {
                                 id,
                             }, async (response) => {
@@ -1238,7 +1239,7 @@ export class MobileOutline extends Model {
                                 }, data.protyle)) {
                                     return;
                                 }
-                                if (!data.protyle.wysiwyg.element.querySelector(`[data-node-id="${id}"]`)) {
+                                if (!getEditableBlock()) {
                                     return;
                                 }
                                 headingTransaction.doOperations.forEach((operation: IOperation) => {
@@ -1327,20 +1328,6 @@ export class MobileOutline extends Model {
         });
     }
 
-    private getProtyleAndBlockElement(element: HTMLElement) {
-        const id = element.getAttribute("data-node-id");
-        if (!window.siyuan.mobile.editor?.protyle) {
-            return;
-        }
-        const blockElement = window.siyuan.mobile.editor.protyle.wysiwyg.element.querySelector(`[data-node-id="${id}"]`);
-        if (!blockElement) {
-            return;
-        }
-        return {
-            protyle: window.siyuan.mobile.editor.protyle, blockElement
-        };
-    }
-
     private focusInsertedHeading(element: Element) {
         element.scrollIntoView();
         element.querySelector("wbr")?.remove();
@@ -1351,25 +1338,22 @@ export class MobileOutline extends Model {
     /**
      * 生成标题级别转换菜单项
      */
-    private genHeadingTransform(id: string, level: number) {
+    private genHeadingTransform(id: string, level: number, protyle: IProtyle, canEdit: () => boolean) {
         return {
             id: "heading" + level,
             iconHTML: "",
             icon: "iconHeading" + level,
             label: window.siyuan.languages["heading" + level],
             click: () => {
-                const protyle = window.siyuan.mobile.editor?.protyle;
-                if (!protyle || !this.tree.element.querySelector(`[data-node-id="${id}"]`)) {
+                if (!canEdit() || !this.tree.element.querySelector(`[data-node-id="${id}"]`)) {
                     return;
                 }
-                const rootID = protyle.block.rootID;
                 getSelection()?.removeAllRanges();
                 fetchPost("/api/block/getHeadingLevelTransaction", {
                     id,
                     level
                 }, (response) => {
-                    if (window.siyuan.mobile.editor?.protyle !== protyle || this.blockId !== rootID ||
-                        !response.data?.doOperations || !response.data?.undoOperations) {
+                    if (!canEdit() || !response.data?.doOperations?.length || !response.data.undoOperations) {
                         return;
                     }
                     response.data.doOperations.forEach((operation: any, index: number) => {

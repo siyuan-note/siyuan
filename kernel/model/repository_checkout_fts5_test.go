@@ -40,6 +40,10 @@ func TestRepositoryCheckoutDirectReindexesUnderWriteGuard(t *testing.T) {
 	sql.InitHistoryDatabase(true)
 	sql.InitAssetContentDatabase(true)
 	t.Cleanup(sql.CloseDatabase)
+	t.Cleanup(backgroundRefreshWaitGroup.Wait)
+	t.Cleanup(CloseWatchThemes)
+	t.Cleanup(CloseWatchEmojis)
+	t.Cleanup(CloseWatchAssets)
 	if err := ensureAllSyncAssets(); err != nil {
 		t.Fatal(err)
 	}

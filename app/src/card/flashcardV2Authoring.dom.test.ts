@@ -32,6 +32,7 @@ const browserCase = async (source: string, slashTypes: typeof FLASHCARD_SLASH_TY
     let opened: IFlashcardV2SlashDraft;
     const settle = () => new Promise(resolve => setTimeout(resolve, 0));
     const undoMarks: boolean[] = [];
+    let persisted = 0;
     const undoContext = {focus: "caret"};
     const dependencies: Record<string, unknown> = {
         "../block/util": {genEmptyElement: () => paragraph("new-" + (++id), "")},
@@ -68,6 +69,10 @@ const browserCase = async (source: string, slashTypes: typeof FLASHCARD_SLASH_TY
             selection.addRange(range);
         }},
         "../protyle/wysiwyg/getBlock": {getContenteditableElement: (block: HTMLElement) => block.firstElementChild},
+        "../protyle/util/transactionQueue": {waitForPendingTransactions: async () => {
+            await settle();
+            persisted++;
+        }},
         "../protyle/wysiwyg/transaction": {
             transaction: async (_editor: unknown, operations: Array<{action: string; data: string; id: string}>) => {
                 transactions.push(operations);
@@ -245,7 +250,21 @@ const browserCase = async (source: string, slashTypes: typeof FLASHCARD_SLASH_TY
     const authored = [...editor.children].slice(-5).map(block => block.textContent);
     const pointIDs = Array.from(editor.querySelectorAll<HTMLElement>("[data-node-id]")).slice(-5).map(block => block.dataset.nodeId);
     const points = {handled, closed, authored, saved: saved.map(ids => ids.map(id => pointIDs.indexOf(id)))};
-    return {points, confirmationRequired, split, splitVisible, splitRestored, template, templateVisible, templateRestored,
+    const choice = paragraph("choice", "/card");
+    editor.append(choice);
+    invoke(choice, 0, 5, "choiceMultiple");
+    await settle();
+    const options: string[][] = [];
+    const finishChoice = opened.bindPoints(message, async ids => { options.push(ids); }, () => {});
+    write("second");
+    enter();
+    write("third");
+    mobile();
+    write("fourth");
+    await finishChoice();
+    const choiceIDs = [...editor.querySelectorAll<HTMLElement>("[data-node-id]")].slice(-5).map(el => el.dataset.nodeId);
+    return {points, persisted, options: options.map(ids => ids.map(id => choiceIDs.indexOf(id))),
+        confirmationRequired, split, splitVisible, splitRestored, template, templateVisible, templateRestored,
         blankNeedsNoConfirmation, list: listChanges, listPreserved, listCaretKept, cancelled, undoMarks,
         unaffected: [changed, replaced, collapsed, selected, switched].map(block => block.textContent), updates,
         placeholders, splitTitles, splitFocus, editedUndo};
@@ -277,7 +296,7 @@ const authoringSource = (file: string) => transpileModule(readFileSync("src/card
     compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
 }).outputText;
 
-const pointEditorCase = (source: string, css: string) => {
+const pointEditorCase = (source: string, reorder: string, css: string) => {
     const style = document.createElement("style");
     style.textContent = css;
     document.head.append(style);
@@ -288,7 +307,10 @@ const pointEditorCase = (source: string, css: string) => {
     document.body.append(root);
     const exports: Record<string, unknown> = {};
     const excluded: string[][] = [];
+    const handles = {};
+    new Function("exports", "require", reorder)(handles, () => ({dragOverScroll() {}, stopScrollAnimation() {}, hideTooltip() {}}));
     const dependencies = {
+        "./flashcardV2Reorder": handles,
         "../util/escape": {escapeAttr: String, escapeHtml: String},
         "./flashcardV2ImageControls": {openFlashcardBlockSearch: (_id: string, select: (id: string, text: string) => void,
             options: {exclude: string[]}) => {
@@ -300,26 +322,67 @@ const pointEditorCase = (source: string, css: string) => {
     const original = ["q", "a", "b"];
     const changes: string[][] = [];
     const {bindFlashcardPoints} = exports as typeof import("./flashcardV2Points");
-    const ids = bindFlashcardPoints(root, original, id => id.repeat(90), () => changes.push(ids()));
-    const click = (row: number, control: number) =>
-        root.querySelectorAll(".card__v2-point")[row].querySelectorAll("button")[control].click();
+    const {ids} = bindFlashcardPoints(root, original, id => id.repeat(90), () => changes.push(ids()));
+    const move = (row: number, key: string) => root.querySelectorAll('[data-type="reorder"]')[row]
+        .dispatchEvent(new KeyboardEvent("keydown", {key, bubbles: true}));
+    const unlink = (row: number) => root.querySelectorAll<HTMLButtonElement>(".card__v2-point button:last-child")[row].click();
     const fits = root.scrollWidth <= root.clientWidth;
     root.querySelector<HTMLButtonElement>(":scope > div:last-child button").click();
-    click(2, 0);
-    click(0, 1);
-    click(2, 2);
-    click(0, 2);
+    const drag = (cancel: boolean) => {
+        const handles = root.querySelectorAll<HTMLButtonElement>('[data-type="reorder"]');
+        const handle = handles[2];
+        // 合成事件没有浏览器分配的活动指针。
+        handle.setPointerCapture = () => {};
+        const send = (type: string, clientY: number) => handle.dispatchEvent(new PointerEvent(type, {
+            bubbles: true, pointerId: 1, isPrimary: true, clientY,
+        }));
+        send("pointerdown", handle.getBoundingClientRect().top);
+        const target = handles[1].parentElement.getBoundingClientRect().top;
+        send("pointermove", target);
+        if (!root.querySelector(".card__v2-insert-before")) { throw new Error("Missing insertion line"); }
+        send(cancel ? "pointercancel" : "pointerup", target);
+        if (root.querySelector(".card__v2-insert-before, .card__v2-dragging")) { throw new Error("Stale drag state"); }
+    };
+    drag(true);
+    drag(false);
+    move(0, "ArrowDown");
+    unlink(2);
+    unlink(0);
     const locked = [...root.querySelectorAll(".card__v2-point button")].every(button => button.matches(":disabled"));
-    return {original, changes, excluded, locked, fits};
+    const choices = bindFlashcardPoints(root, ["q", "a", "b", "d"], id => id.repeat(90), () => {}, {
+        multiple: true, correctIDs: ["a", "d"], name: "answers",
+    });
+    const inputs = () => [...root.querySelectorAll("input")];
+    const checked = () => inputs().map(input => input.checked);
+    const initial = checked();
+    root.querySelector<HTMLButtonElement>(":scope > div:last-child button").click();
+    const added = checked();
+    move(0, "ArrowDown");
+    const moved = choices.correctOptionIndexes();
+    unlink(1);
+    const unlinked = choices.correctOptionIndexes();
+    unlink(1);
+    const empty = choices.correctOptionIndexes();
+    const minimum = [...root.querySelectorAll(".card__v2-point")].every(row => row.querySelector<HTMLButtonElement>("button:last-child").disabled);
+    inputs().forEach(input => input.click());
+    choices.setMultiple(false);
+    const single = checked();
+    inputs()[1].click();
+    choices.setMultiple(true);
+    return {original, changes, excluded, locked, fits, options: {initial, added, moved, unlinked, empty, minimum, single,
+        current: checked(), ids: choices.ids(), fits: root.scrollWidth <= root.clientWidth}};
 };
 
-test("multi-line editing keeps the question, changes only the draft order and retains one point", async () => {
+test("point and choice drafts keep the question, minimum count and correct answers by block", async () => {
     const css = ["util/_reset.scss", "business/_block.scss", "business/_card.scss"]
         .map(file => compile("src/assets/scss/" + file, {quietDeps: true}).css).join("\n");
     const result = await runInAuthoringBrowser("window.siyuan={languages:{}};(" + pointEditorCase.toString() + ")(" +
-        JSON.stringify(authoringSource("flashcardV2Points.ts")) + "," + JSON.stringify(css) + ");");
+        JSON.stringify(authoringSource("flashcardV2Points.ts")) + "," + JSON.stringify(authoringSource("flashcardV2Reorder.ts")) +
+        "," + JSON.stringify(css) + ");");
     assert.deepEqual(result, {
-        original: ["q", "a", "b"], excluded: [["q", "a", "b"]], locked: true, fits: true,
+        original: ["q", "a", "b"], excluded: [["q", "a", "b"], ["q", "a", "b", "d"]], locked: true, fits: true,
+        options: {initial: [true, false, true], added: [true, false, true, false], moved: [1, 2], unlinked: [1],
+            empty: [], minimum: true, single: [true, false], current: [false, true], ids: ["q", "b", "c"], fits: true},
         changes: [["q", "a", "b", "c"], ["q", "a", "c", "b"], ["q", "c", "a", "b"], ["q", "c", "a"], ["q", "a"]],
     });
 });
@@ -494,7 +557,7 @@ test("desktop review details stay open over counter descendants and close with t
     assert.deepEqual(result, {remainsVisible: true, iconVisible: true, left: true, ownsTooltip: true, destroyed: true});
 });
 
-const clozeAuthoringCase = async (program: string, occlusion: string, form: string) => {
+const clozeAuthoringCase = async (program: string, occlusion: string, form: string, reorder: string) => {
     let sequence = 0;
     const genUUID = () => "id-" + ++sequence;
     const errors: string[] = [];
@@ -518,13 +581,14 @@ const clozeAuthoringCase = async (program: string, occlusion: string, form: stri
         note: "<p>Use the side lengths</p>"};
     let saved: {blockIDs: string[], contextBlockIDs?: string[], inlineOcclusions: {id: string}[],
         clozeGroups: {id: string, occlusionIDs: string[], blockIDs: string[]}[]};
-    let previewed: typeof saved;
+    let previewed: typeof saved & {pendingInlineOcclusionIDs?: string[]};
+    let previewDOM: string;
     const marked: string[] = [];
     window.siyuan.languages.flashcardMarksChanged = "reopen";
     window.siyuan.languages.flashcardSaveFailed = "retry";
     window.siyuan.languages.flashcardRichCellUnsupported = "rich";
     const deps = {
-        ...load(occlusion), ...load(form), genUUID, Lute: {NewNodeID: genUUID},
+        ...load(occlusion), ...load(form), ...load(reorder), genUUID, Lute: {NewNodeID: genUUID},
         sortFlashcardDecks: (items: unknown[]) => items,
         ensureFlashcardV2: (ready: () => void) => ready(), listFlashcardV2PluginTypes: (): never[] => [],
         flashcardV2ImageSource: (): undefined => undefined, escapeAttr: String, escapeHtml: String, isMobile: () => mobile,
@@ -532,9 +596,13 @@ const clozeAuthoringCase = async (program: string, occlusion: string, form: stri
         refreshFlashcardV2Badges: () => {},
         FlashcardV2DraftPreview: class {
             invalidate() {}
-            run(request: () => Promise<unknown>) { return request(); }
+            run(request: () => Promise<unknown>, ready: (value: unknown) => void) { return request().then(ready); }
         },
         readFlashcardV2RenderModel: (model: unknown) => model,
+        openFlashcardV2Preview: (_ids: string[], _index: number, preview: {doms: Record<string, string>}) => {
+            previewDOM = preview.doms.block;
+        },
+        showMessage: (message: string) => errors.push(message),
         Dialog: class {
             element = document.createElement("div");
             constructor({content}: {content: string}) {
@@ -559,7 +627,9 @@ const clozeAuthoringCase = async (program: string, occlusion: string, form: stri
             switch (url) {
                 case "/api/flashcard/listEntities": return reply({data: {entities: []}});
                 case "/api/block/getBlockDOMs": return reply({data: {block: dom, ...blocks}});
-                case "/api/flashcard/previewAdvancedSource": previewed = request; return reply({data: {models: [], doms: blocks}});
+                case "/api/flashcard/previewAdvancedSource":
+                    previewed = request;
+                    return reply({data: {models: [{card: {id: "draft"}}], doms: {block: dom, ...blocks}}});
                 case "/api/flashcard/updateAdvancedSource":
                 case "/api/flashcard/createAdvancedSource":
                     if (rejectSource) { return; }
@@ -576,8 +646,28 @@ const clozeAuthoringCase = async (program: string, occlusion: string, form: stri
     const preview = () => document.querySelector<HTMLButtonElement>('[data-type="draftPreview"]');
     const toggle = (target: number, group: number) => choices()[target].nextElementSibling.querySelectorAll("input")[group].click();
     open(["block"]);
+    const tryPreview = async () => {
+        previewDOM = undefined;
+        if (preview().disabled) { throw new Error("Preview disabled"); }
+        preview().click();
+        await new Promise(resolve => setTimeout(resolve, 0));
+        return previewDOM;
+    };
+    const original = dom;
+    const draftDOM = await tryPreview();
+    const draftIDs = previewed.pendingInlineOcclusionIDs;
+    if (draftIDs.length !== 6 || !draftIDs.every(id => draftDOM.includes(`data-occlusion-id="${id}"`)) ||
+        saved || batches.length || dom !== original) { throw new Error("Preview wrote or omitted the draft marks"); }
+    dom = paragraph("block", phrase);
+    if (await tryPreview() || errors.pop() !== "reopen") { throw new Error("Stale draft opened"); }
+    dom = original;
     const defaults = groups();
     const groupCount = choices()[0].length;
+    const moveGroup = (index: number, key: string) => document.querySelectorAll('[data-group-id] [data-type="reorder"]')[index]
+        .dispatchEvent(new KeyboardEvent("keydown", {key, bubbles: true}));
+    moveGroup(0, "End");
+    if (choices()[0].selectedIndex !== groupCount - 1) { throw new Error("Group selection did not follow the moved group"); }
+    moveGroup(groupCount - 1, "Home");
     document.querySelector<HTMLButtonElement>('[data-type="addClozeGroup"]').click();
     const options = choices()[1].nextElementSibling.querySelectorAll("input");
     options[0].click();
@@ -595,6 +685,14 @@ const clozeAuthoringCase = async (program: string, occlusion: string, form: stri
             groupIDs: saved.clozeGroups.filter(group => group.occlusionIDs.includes(id)).map(group => group.id)})),
     }});
     const reopened = groups();
+    open(["block"], undefined, undefined, undefined, "orderedSingle");
+    await tryPreview();
+    const reused = previewed.inlineOcclusions;
+    open(["block"], {sourceType: "ordered", references: [], generationConfig: {
+        steps: ids.map((id, displayOrder) => ({id, displayOrder, occlusionIDs: [id]})),
+    }});
+    await tryPreview();
+    const existing = previewed.inlineOcclusions;
     dom = '<div><span data-type="mark" data-occlusion-id="old">old</span>' + phrase + " " + phrase +
         "<br>" + phrase + "</div>";
     open(["block"]);
@@ -629,7 +727,7 @@ const clozeAuthoringCase = async (program: string, occlusion: string, form: stri
     mode.dispatchEvent(new Event("change"));
     confirm().click();
     await new Promise(resolve => setTimeout(resolve, 0));
-    const previous = {defaults, groupCount, split, ids, written, reopened, separated, inlineBlocked,
+    const previous = {defaults, groupCount, split, ids, written, reopened, reused, existing, separated, inlineBlocked, draftIDs,
         marked: [...marked], blockDefaults, formulaLabel, emptyBlocked, clozePreview, orderedPreview: previewed, created, reopenedBlocks, updated: saved};
 
     const save = async () => {
@@ -691,12 +789,35 @@ const clozeAuthoringCase = async (program: string, occlusion: string, form: stri
     changeMode("typedAnswer");
     const otherMode = !confirm().disabled && document.querySelector('[data-type="richCellWarning"]').classList.contains("fn__none");
     const rich = {blocked, otherMode, writes: batches.length, saved: !!saved};
-    dom = container;
-    current.nested = nested;
+    dom = paragraph("block", "one two");
+    let selectionCurrent = true;
+    const selection = {blockID: "block", occlusionID: "selection", isCurrent: () => selectionCurrent,
+        dom: paragraph("block", '<span data-type="mark" data-occlusion-id="selection">one</span> two'),
+        save: () => { throw new Error("Preview saved a selection"); }};
+    open(["block"], undefined, undefined, undefined, "cloze", selection);
+    if (await tryPreview() !== selection.dom || previewed.pendingInlineOcclusionIDs.join() !== "selection") {
+        throw new Error("Missing selection preview");
+    }
+    selectionCurrent = false;
+    if (await tryPreview() || errors.pop() !== "reopen") { throw new Error("Stale selection preview"); }
+    document.querySelector<HTMLButtonElement>(".b3-dialog__action .b3-button--cancel").click();
+    if (saved || batches.length || dom !== paragraph("block", "one two")) { throw new Error("Cancel wrote the draft"); }
+
+    dom = container.replace(mark("three"), phrase + " " + phrase);
+    current.nested = paragraph("nested", phrase + " " + phrase);
     open(["block"]);
-    changeMode("orderedCards");
+    const orderedDrafts = [];
+    for (const value of ["orderedSingle", "orderedCards"]) {
+        changeMode(value);
+        const snapshot = await tryPreview();
+        if (!snapshot.includes('data-node-id="list"') || !snapshot.includes('data-node-id="nested"') ||
+            !previewed.pendingInlineOcclusionIDs.every(id => snapshot.includes(id)) || batches.length || saved) {
+            throw new Error("Nested preview did not preserve the source");
+        }
+        orderedDrafts.push(previewed.inlineOcclusions);
+    }
     await save();
-    return {...previous, stale, failed, documentSave, rejected, rich, mobileWrites: batches.map(batch => batch.map(item => item.id))};
+    return {...previous, stale, failed, documentSave, rejected, rich, orderedDrafts, orderedSaved: saved, mobileWrites: batches.map(batch => batch.map(item => item.id))};
 };
 
 test("cloze editing preserves groups and context and writes only to unchanged content blocks", async () => {
@@ -705,7 +826,8 @@ test("cloze editing preserves groups and context and writes only to unchanged co
         source.slice(source.indexOf("const flashcardV2AdvancedEditMode ="), source.indexOf("const flashcardV2AdvancedModeLabel =")) +
         source.slice(source.indexOf("const openFlashcardV2AdvancedSourceEditor ="), source.indexOf("const openFlashcardV2AdvancedSourcePicker ="));
     const program = transpileModule(snippet, {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
-    const scripts = [program, authoringSource("flashcardV2Occlusion.ts"), authoringSource("flashcardV2Form.ts")];
+    const scripts = [program, authoringSource("flashcardV2Occlusion.ts"), authoringSource("flashcardV2Form.ts"),
+        authoringSource("flashcardV2Reorder.ts")];
     const result = await runInAuthoringBrowser("window.siyuan={languages:{}};window.DOMPurify={sanitize:value=>value};(" + clozeAuthoringCase.toString() +
         ")(..." + JSON.stringify(scripts) + ");");
     assert.deepEqual(result.stale, {writes: 0, saved: false, message: "reopen", canRetry: true});
@@ -722,12 +844,23 @@ test("cloze editing preserves groups and context and writes only to unchanged co
     assert.match(batches[0][2].data, /data-sy-table-cell-rich="original">context/);
     assert.deepEqual(result.rich, {blocked: [true, true, true], otherMode: true, writes: 0, saved: false});
     assert.deepEqual(result.mobileWrites, [["nested"]]);
+    for (const draft of result.orderedDrafts) {
+        assert.deepEqual(draft.map((item: {joinPrevious?: boolean}) => !!item.joinPrevious),
+            [false, true, true, false, true, true]);
+        assert.deepEqual(result.orderedSaved.inlineOcclusions, draft);
+    }
+    assert.equal(result.orderedSaved.pendingInlineOcclusionIDs, undefined);
     assert.deepEqual(result.defaults, [0, 0, 0, 1, 1, 1]);
     assert.equal(result.groupCount, 2);
     assert.deepEqual(result.split, [0, 2, 0, 1, 1, 1]);
     assert.equal(new Set(result.ids).size, 6);
     assert.deepEqual(result.written, result.ids);
+    assert.deepEqual(result.draftIDs, result.ids);
     assert.deepEqual(result.reopened, result.split);
+    assert.deepEqual(result.reused.map((item: {joinPrevious?: boolean}) => !!item.joinPrevious),
+        [false, true, true, false, true, true]);
+    assert.deepEqual(result.existing.map((item: {id: string}) => item.id), result.ids);
+    assert.ok(result.existing.every((item: {joinPrevious?: boolean}) => !item.joinPrevious));
     assert.deepEqual(result.separated, [0, 1, 1, 1, 2, 2, 2, 3, 3, 3]);
     assert.equal(result.inlineBlocked, true);
     assert.deepEqual(result.marked.slice(-6), ["heading", "formula", "note", "heading", "formula", "note"]);
@@ -924,6 +1057,9 @@ const quickTextCase = async (program: string) => {
     await click("undoFlashcardSource");
     failRestore = false;
     await click("undoFlashcardSource");
+    await action(["q", "a", "b"], "choiceMultiple", {...draft, bindPoints: (_message: HTMLElement, save: (ids: string[]) => Promise<void>) =>
+        async () => { await save(["q", "a", "b", "c"]); }});
+    await click("adjustFlashcardSource");
     return {requests, adjusted, restored, removed, undoFailed, marked};
 };
 
@@ -949,7 +1085,13 @@ test("slash creation uses type defaults and adjusts or undoes only the new card 
     assert.deepEqual(third[1].blockIDs, ["q", "a", "b", "c"]);
     assert.equal(typed[1].mode, "typedAnswer");
     assert.deepEqual(typed[1].typedConfig, {fuzzyMaxRatio: 0.1, trimWhitespace: true, collapseWhitespace: true});
-    assert.deepEqual(result.adjusted, [qa[1].sourceID, multiLine[1].sourceID]);
+    const addedChoice = result.requests.at(-1);
+    assert.deepEqual(result.adjusted, [qa[1].sourceID, multiLine[1].sourceID, addedChoice[1].sourceID]);
+    assert.equal(addedChoice[0], "updateAdvancedSource");
+    assert.equal(addedChoice[1].mode, "choiceMultiple");
+    assert.deepEqual(addedChoice[1].blockIDs, ["q", "a", "b", "c"]);
+    assert.deepEqual(addedChoice[1].correctOptionIndexes, [0]);
+    assert.equal(addedChoice[1].randomizeOptions, true);
     for (const [choice, mode] of [[single, "choiceSingle"], [multiple, "choiceMultiple"]] as const) {
         assert.equal(choice[1].mode, mode);
         assert.deepEqual(choice[1].correctOptionIndexes, [0]);
@@ -1176,6 +1318,7 @@ const clozeSelectionCase = async (sources: Record<string, string>) => {
         "../util/inlineElementMarker": marker,
         "../wysiwyg/getBlock": load("getBlock", {"../util/hasClosest": closest}),
         "./inlineRangeBoundary": load("inlineRangeBoundary"),
+        "./inlineFormat": {INLINE_FORMAT_TYPES: ["mark"], getRangeInlineFormats: () => ["mark"]},
         "./fontFamilyCore": load("fontFamilyCore"),
         "./Font": {setFontStyle: (): void => undefined, hasSameTextStyle: () => true},
         "./util": load("toolbarUtil", {"../util/inlineElementMarker": marker,
@@ -1190,6 +1333,7 @@ const clozeSelectionCase = async (sources: Record<string, string>) => {
             draft = staged;
         }},
         "../wysiwyg/transaction": {
+            updateTransaction: () => {},
             transaction: async (_editor: unknown, operations: {data: string}[], undo: {data: string}[],
                 options: {callback: () => void}) => {
                 if (rejectWrite) { throw new Error("transaction failed"); }
@@ -1263,7 +1407,17 @@ const clozeSelectionCase = async (sources: Record<string, string>) => {
     selectionDraft.innerHTML = draft.dom;
     const marks = [...selectionDraft.content.querySelectorAll<HTMLElement>('span[data-type~="mark"]')]
         .map(mark => [mark.textContent, mark.dataset.occlusionId === draft.occlusionID]);
-    return {outcomes, staleRejected, marks, writes: transactions.length};
+    block.firstElementChild.innerHTML = '<span data-type="strong mark" data-occlusion-id="original">加快传统产业改造升级</span>';
+    for (const [start, end] of [[0, 2], [4, 8]]) {
+        const marked = block.querySelector('[data-type~="mark"]').firstChild;
+        toolbar.range = document.createRange();
+        toolbar.range.setStart(marked, start);
+        toolbar.range.setEnd(marked, end);
+        toolbar.setInlineMark(protyle, "mark", "range", undefined, false);
+    }
+    const trimmed = [...block.querySelectorAll("span")].map(span =>
+        [span.textContent, span.dataset.type, span.dataset.occlusionId || ""]);
+    return {outcomes, staleRejected, marks, trimmed, writes: transactions.length};
 };
 
 test("selected cloze text is staged through cancellation and written only on confirmation", async () => {
@@ -1278,6 +1432,7 @@ test("selected cloze text is staged through cancellation and written only on con
     assert.deepEqual(result, {outcomes: [false, true].map(mobile => ({mobile, stagedText: "answer", stagedStrong: true,
         cancelled: true, unchangedAfterFailure: true, confirmed: true, undo: true, savedOnce: true,
         storedMatchesEditor: true, rendered: "answer", text: "before answer after"})), staleRejected: true,
+        trimmed: [["加快", "strong", ""], ["传统产业", "strong mark", "original"], ["改造升级", "strong", ""]],
         marks: [["ab", false], ["cde plain", true], ["untouched", false]], writes: 4});
 });
 
@@ -1290,6 +1445,7 @@ test("slash card commands ask before splitting and directly handle empty paragra
         browserCase.toString() + ")(" + JSON.stringify(authoringSource("flashcardV2Authoring.ts")) + "," +
         JSON.stringify(FLASHCARD_SLASH_TYPES) + ");");
     assert.deepEqual(result, {
+        persisted: 2, options: [[0, 1, 2, 3], [0, 1, 2, 3, 4]],
         points: {
             handled: [false, false, false, true, true, true, false, false],
             closed: 1, authored: ["Question", "one", "two", "three", "ordinary"],
@@ -1725,13 +1881,72 @@ test("overlapping list badges expose one hit target and keep other rows independ
     });
 });
 
+const paragraphBarCase = async (badgeSource: string) => {
+    const markers: Record<string, string> = {
+        q: "qa", a: "qa", question: "choice", first: "choice", second: "choice", shared: "", block: "",
+    };
+    const editor = document.createElement("div");
+    editor.className = "protyle-wysiwyg";
+    document.body.innerHTML = '<div class="protyle"></div>';
+    document.body.firstElementChild.append(editor);
+    for (const id of Object.keys(markers)) {
+        const p = document.createElement("div");
+        p.dataset.nodeId = id;
+        p.dataset.type = "NodeParagraph";
+        p.dataset.flashcardSource = "true";
+        p.innerHTML = '<div contenteditable="true"></div><div class="protyle-attr"></div>';
+        editor.appendChild(p);
+    }
+    const requests: string[][] = [];
+    const modules = {
+        "../constants": {Constants: {DATA_FLASHCARD_SOURCE: "data-flashcard-source", CUSTOM_RIFF_DECKS: "custom-riff-decks"}},
+        "../util/pathName": {isEncryptedBox: () => false},
+        "../util/fetch": {fetchSyncPost: async (url: string, data: {blockIDs: string[]}) => {
+            if (url !== "/api/flashcard/getSourceBlockMarkers") { throw new Error(url); }
+            requests.push(data.blockIDs);
+            return {code: 0, data: markers};
+        }},
+    };
+    const exports = {};
+    new Function("exports", "require", badgeSource)(exports, (name: keyof typeof modules) => modules[name]);
+    const badge = exports as typeof import("./flashcardV2Badge");
+    const settle = () => new Promise(resolve => setTimeout(resolve, 0));
+    const bars = () => Array.from(editor.querySelectorAll("[data-node-id]"), el => el.getAttribute("data-flashcard-bar") || "-");
+    badge.renderFlashcardV2Badges(editor);
+    badge.renderFlashcardV2Badges(editor);
+    await settle();
+    const initial = bars();
+    const icons = editor.querySelectorAll("[data-flashcard-badge]").length;
+    const spacer = document.createElement("div");
+    editor.firstElementChild.after(spacer);
+    await settle();
+    const split = bars();
+    spacer.remove();
+    await settle();
+    const joined = bars();
+    markers.a = "";
+    delete markers.first;
+    await badge.refreshFlashcardV2Badges();
+    return {initial, icons, split, joined, removed: bars(), requests: requests.length};
+};
+
+test("paragraph bars join adjacent blocks of a single active source and follow edits", async () => {
+    const result = await runInAuthoringBrowser("window.siyuan={config:{},languages:{riffCard:'Cards'}};(" +
+        paragraphBarCase.toString() + ")(" + JSON.stringify(authoringSource("flashcardV2Badge.ts")) + ");");
+    const initial = ["start", "end", "start", "middle", "end", "-", "-"];
+    assert.deepEqual(result, {
+        initial, icons: 7, split: ["-", "-", "start", "middle", "end", "-", "-"], joined: initial,
+        removed: ["-", "-", "-", "-", "-", "-", "-"], requests: 2,
+    });
+});
+
 const pendingBadgeCase = async (badgeSource: string) => {
     document.body.innerHTML = `<div class="protyle"><div class="protyle-wysiwyg">
 <div data-node-id="card" data-flashcard-source="pending"><div contenteditable="true">Before editing</div><div class="protyle-attr"></div></div>
 <div data-node-id="changed" data-flashcard-source="pending"><div class="protyle-attr"></div></div>
 </div></div>`;
     const requests: string[][] = [];
-    let deliver: (value: {code: number; data: string[]}) => void;
+    let deliver: (value: {code: number; data: Record<string, string>}) => void;
     const modules = {
         "../constants": {Constants: {DATA_FLASHCARD_SOURCE: "data-flashcard-source", CUSTOM_RIFF_DECKS: "custom-riff-decks"}},
         "../util/pathName": {isEncryptedBox: () => false},
@@ -1753,14 +1968,14 @@ const pendingBadgeCase = async (badgeSource: string) => {
     editable.textContent = "Edited before flashcards were ready";
     editor.querySelector('[data-node-id="changed"]').setAttribute("data-flashcard-source", "false");
 
-    deliver({code: 0, data: ["card", "changed"]});
+    deliver({code: 0, data: {card: "", changed: ""}});
     await new Promise(resolve => setTimeout(resolve, 0));
     const keptNewerMarker = editor.querySelector('[data-node-id="changed"]').getAttribute("data-flashcard-source");
     markFlashcardV2SourceBlock("changed");
     const refresh = refreshFlashcardV2Badges();
     await new Promise(resolve => setTimeout(resolve, 0));
     markFlashcardV2SourceBlock("changed");
-    deliver({code: 0, data: []});
+    deliver({code: 0, data: {}});
     await refresh;
     return {
         marked: editor.querySelector('[data-flashcard-source="true"]')?.getAttribute("data-node-id"),

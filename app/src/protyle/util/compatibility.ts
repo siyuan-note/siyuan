@@ -752,11 +752,11 @@ export const getLocalStorage = (cb: () => void, onError?: (error: unknown) => vo
             template: "0",
             icon: "0",
             widget: "0",
-            downloadedPlugin: "0",
-            downloadedTheme: "0",
-            downloadedIcon: "0",
-            downloadedTemplate: "0",
-            downloadedWidget: "0",
+            downloadedPlugin: "1",
+            downloadedTheme: "1",
+            downloadedIcon: "1",
+            downloadedTemplate: "1",
+            downloadedWidget: "1",
         };
         defaultStorage[Constants.LOCAL_EXPORTWORD] = {
             removeAssets: false,

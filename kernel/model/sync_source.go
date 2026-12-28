@@ -5,16 +5,18 @@
 package model
 
 import (
+	"context"
 	"crypto/sha256"
 	"encoding/json"
 	"errors"
 	"fmt"
 	"os"
 	"path/filepath"
+	"reflect"
+	"time"
 
 	"github.com/siyuan-note/dejavu"
 	"github.com/siyuan-note/dejavu/cloud"
-	"github.com/siyuan-note/dejavu/entity"
 	"github.com/siyuan-note/siyuan/kernel/apicontract"
 	"github.com/siyuan-note/siyuan/kernel/conf"
 	"github.com/siyuan-note/siyuan/kernel/util"
@@ -72,9 +74,63 @@ func prepareSyncSourceChange() (err error) {
 	return
 }
 
-func GetSyncSourceState() (ret apicontract.SyncSourceState, err error) {
+// 切换服务或预览时，已有写请求可能持有工作空间读锁，正在等待同步锁或资源来源锁。
+// 只在取得写保护前失败时让出两把锁，等已有写请求结束后从头检查一次，不复用旧的窗口确认或快照。
+func withSyncSourceRetry(attempt func() error) error {
 	release := lockAssetSourceChange()
 	defer release()
+	err := attempt()
+	if err != errSyncWorkspaceBusy {
+		return err
+	}
+	settings, repo, user := Conf.Sync.Load(), Conf.Repo.Load(), Conf.GetUser()
+	server := util.GetCloudServer()
+	release()
+	ctx, cancel := context.WithTimeout(context.Background(), time.Second)
+	defer cancel()
+	if lockAssetRelink(ctx, &dataImportAccess) != nil {
+		return err
+	}
+	dataImportAccess.Unlock()
+
+	// 重试不排在其他同步操作后面，也不覆盖等待期间用户改选的来源。
+	if !syncLock.TryLock() {
+		return err
+	}
+	isSyncing.Store(true)
+	defer unlockSync()
+	if !assetDownloadSourceMu.TryLock() {
+		return err
+	}
+	defer assetDownloadSourceMu.Unlock()
+	if util.IsExiting.Load() || util.ReadOnly || user != Conf.GetUser() || server != util.GetCloudServer() ||
+		repo != Conf.Repo.Load() || !reflect.DeepEqual(settings, Conf.Sync.Load()) {
+		return err
+	}
+	if recoveryErr := checkDataImportRecovery(); recoveryErr != nil {
+		return recoveryErr
+	}
+	return attempt()
+}
+
+// SyncSourceErrorMessage 预览与切换来源时也可能遇到写保护冲突，向用户显示与同步相同的重试提示。
+func SyncSourceErrorMessage(err error) string {
+	if isSyncCheckoutBusy(err) {
+		return Conf.Language(239)
+	}
+	return err.Error()
+}
+
+func GetSyncSourceState() (ret apicontract.SyncSourceState, err error) {
+	err = withSyncSourceRetry(func() error {
+		state, attemptErr := getSyncSourceStateLocked()
+		ret = state
+		return attemptErr
+	})
+	return
+}
+
+func getSyncSourceStateLocked() (ret apicontract.SyncSourceState, err error) {
 	repo, err := newRepositoryWithAssetSourceLocked()
 	if err != nil {
 		return ret, err
@@ -83,10 +139,8 @@ func GetSyncSourceState() (ret apicontract.SyncSourceState, err error) {
 	if err != nil || !sourceChanged && Conf.Sync.Load().Mode != 3 {
 		return ret, err
 	}
+	// 空目录会返回空索引。已有引用指向的快照缺失时，不能据此预览单向上传。
 	remote, err := repo.GetCloudLatest(newSyncContext())
-	if errors.Is(err, cloud.ErrCloudObjectNotFound) {
-		remote, err = &entity.Index{}, nil
-	}
 	if err != nil {
 		return ret, err
 	}

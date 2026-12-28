@@ -126,6 +126,7 @@ export interface AgentSession {
     contextTokenBreakdown?: Record<string, number>;
     contextCachedTokens?: number;
     contextLimit?: number;
+    compactionThreshold?: number;
     messageHistory?: string[];
     createdAt: number;
     updatedAt: number;
@@ -133,9 +134,12 @@ export interface AgentSession {
     expectedRevision?: number;
     commitTurnID?: string;
     lastCommittedTurnID?: string;
+    lastAgentOperationID?: string;
     recoveryTurnID?: string;
     recoveryState?: string;
     recoveryRevision?: number;
+    agentOperationID?: string;
+    lastAgentFailure?: {userEntryID: string; reason: string};
     agentRunning?: boolean;
 }
 

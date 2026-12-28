@@ -674,7 +674,8 @@ export const stickyRow = (blockElement: HTMLElement, scrollElement: HTMLElement,
                 viewsElement.style.width = width;
             }
         }
-        const height = viewsElement.offsetHeight;
+        // 高分屏上工具栏高度可能包含半个 CSS 像素，取整会在工具栏和表头之间露出滚动的内容。
+        const height = placeholderElement === viewsElement ? viewsRect.height : viewsElement.getBoundingClientRect().height;
         if (placeholderElement !== viewsElement && placeholderElement.style.height !== height + "px") {
             placeholderElement.style.height = height + "px";
         }
@@ -711,7 +712,7 @@ export const stickyRow = (blockElement: HTMLElement, scrollElement: HTMLElement,
         blockElement.querySelectorAll(".av__row--header").forEach((item: HTMLElement) => {
             const body = item.parentElement as HTMLElement;
             const bodyRect = body.getBoundingClientRect();
-            const headerH = item.offsetHeight;
+            const headerH = item.getBoundingClientRect().height;
             headerTasks.push({
                 item,
                 bodyRect,
@@ -762,9 +763,7 @@ export const stickyRow = (blockElement: HTMLElement, scrollElement: HTMLElement,
             if (!item.classList.contains("av__row--header--fixed")) {
                 addFixedRow(item, "av__row--header--fixed", "av__row--header-placeholder", headerH, Math.round(bodyRect.width));
             }
-            item.style.top = bodyRect.bottom < headerStickyTop + headerH
-                ? Math.round(bodyRect.bottom - headerH) + "px"
-                : headerStickyTop + "px";
+            item.style.top = Math.min(headerStickyTop, bodyRect.bottom - headerH) + "px";
             syncFixedRowPos(item, bodyRect, scrollLeft);
             fixedRows.push(item);
         } else {

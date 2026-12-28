@@ -37,6 +37,7 @@ func visibleConf(c *gin.Context) (masked *model.AppConf, isPublish bool, err err
 			fileTree.RefCreateSaveBox, fileTree.RefCreateSavePath = "", ""
 			fileTree.DocCreateSaveBox, fileTree.DocCreateSavePath, fileTree.DocCreateTemplatePath = "", "", ""
 			fileTree.ShorthandSaveBox, fileTree.ShorthandSavePath = "", ""
+			fileTree.ShorthandDailyNote = false
 		}
 	}
 	if !model.IsValidRole(role, []model.Role{model.RoleAdministrator}) {

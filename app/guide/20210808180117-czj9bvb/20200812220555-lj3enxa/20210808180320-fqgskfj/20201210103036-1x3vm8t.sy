@@ -4,9 +4,9 @@
 	"Type": "NodeDocument",
 	"Properties": {
 		"id": "20201210103036-1x3vm8t",
-		"title": "文档块和标题块的转换",
+		"title": "文档、标题和列表项之间的转换",
 		"type": "doc",
-		"updated": "20261128144007"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210104090801-7whehbb",
-				"updated": "20261128144007"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -29,93 +29,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210104090801-1dpx3hw",
-				"updated": "20261128144007"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "整理笔记时，可以把一篇文档并入另一篇，也可以把其中一节拆出来。以下拖动操作适用于桌面端。"
-				}
-			]
-		},
-		{
-			"ID": "20210104090801-ixsk5op",
-			"Type": "NodeList",
-			"ListData": {
-				"Tight": true,
-				"BulletChar": 42,
-				"Padding": 2,
-				"Marker": "Kg==",
-				"Num": -1
-			},
-			"Properties": {
-				"id": "20210104090801-ixsk5op",
-				"updated": "20261128144607"
-			},
-			"Children": [
-				{
-					"ID": "20210104090801-54u65x0",
-					"Type": "NodeListItem",
-					"Data": "*",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20210104090801-54u65x0",
-						"updated": "20261128144607"
-					},
-					"Children": [
-						{
-							"ID": "20210302223313-sdi6o2t",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20210302223313-sdi6o2t",
-								"updated": "20261128144007"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "文档转标题：把整篇文档并入另一篇文档"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20210104090801-5lx1ywu",
-					"Type": "NodeListItem",
-					"Data": "*",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20210104090801-5lx1ywu",
-						"updated": "20261128144607"
-					},
-					"Children": [
-						{
-							"ID": "20210302223313-bsreel3",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20210302223313-bsreel3",
-								"updated": "20261128144007"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "标题或列表项转文档：把内容拆成独立文档"
-								}
-							]
-						}
-					]
+					"Data": "在桌面端，拖动文档或块就能合并或拆分文档。"
 				}
 			]
 		},
@@ -138,7 +57,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210104090801-tojy8es",
-				"updated": "20260426175446"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -152,11 +71,25 @@
 			]
 		},
 		{
+			"ID": "20261226081200-cdrviey",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-cdrviey",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "原文档有子文档时，请先把子文档移到别处。笔记本本身的顶层文档不能转成标题。涉及加密笔记本时，只能在同一本已解锁的笔记本内转换。"
+				}
+			]
+		},
+		{
 			"ID": "20210104090801-q0rn7el",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210104090801-q0rn7el",
-				"updated": "20260426175446"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -170,7 +103,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，把文档拖到另一篇文档里。松开鼠标的位置决定了新标题的层级。"
+					"Data": "（macOS 为 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "⌥"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "），把文档拖进另一篇文档的正文。松开后，原文档会并入目标文档，在文档树中不再单独列出。"
 				}
 			]
 		},
@@ -187,7 +129,8 @@
 				"Num": 1
 			},
 			"Properties": {
-				"id": "20210104090801-3ousg98"
+				"id": "20210104090801-3ousg98",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -204,19 +147,21 @@
 						"Num": 1
 					},
 					"Properties": {
-						"id": "20210104090801-6whvehe"
+						"id": "20210104090801-6whvehe",
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
 							"ID": "20210302223313-lve2bd1",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20210302223313-lve2bd1"
+								"id": "20210302223313-lve2bd1",
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "拖到标题上，新标题会插在它下面，与它同级"
+									"Data": "拖到标题处，新标题与它同级"
 								}
 							]
 						}
@@ -260,12 +205,13 @@
 			"ID": "20210104090801-e7sxz6z",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20210104090801-e7sxz6z"
+				"id": "20210104090801-e7sxz6z",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "文档块转换为标题块后："
+					"Data": "合并后，标题和正文按以下方式排列。"
 				}
 			]
 		},
@@ -279,7 +225,8 @@
 				"Num": -1
 			},
 			"Properties": {
-				"id": "20210104090801-2ddk3ds"
+				"id": "20210104090801-2ddk3ds",
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -293,19 +240,21 @@
 						"Num": -1
 					},
 					"Properties": {
-						"id": "20210104090801-jz1znbt"
+						"id": "20210104090801-jz1znbt",
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
 							"ID": "20210302223313-cdy6sgh",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20210302223313-cdy6sgh"
+								"id": "20210302223313-cdy6sgh",
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "原文档名将变为标题名"
+									"Data": "文档标题及其行内格式会保留，文档标签移到新标题下方"
 								}
 							]
 						}
@@ -323,19 +272,21 @@
 						"Num": -1
 					},
 					"Properties": {
-						"id": "20210104090801-ndykhp0"
+						"id": "20210104090801-ndykhp0",
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
 							"ID": "20210302223313-vjvzwqe",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20210302223313-vjvzwqe"
+								"id": "20210302223313-vjvzwqe",
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "调整层级时，思源把原文档名当作一级标题"
+									"Data": "原文中层级最高的标题排在新标题的下一级"
 								}
 							]
 						}
@@ -353,95 +304,21 @@
 						"Num": -1
 					},
 					"Properties": {
-						"id": "20210104090801-b2nqr6d"
+						"id": "20210104090801-b2nqr6d",
+						"updated": "20261226122605"
 					},
 					"Children": [
 						{
 							"ID": "20210302223313-i6rh8oh",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20210302223313-i6rh8oh"
+								"id": "20210302223313-i6rh8oh",
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "原文档内的各标题层级会根据插入位置进行调整"
-								}
-							]
-						},
-						{
-							"ID": "20210104090801-1q24tjm",
-							"Type": "NodeList",
-							"ListData": {
-								"Tight": true,
-								"BulletChar": 42,
-								"Padding": 2,
-								"Marker": "Kg==",
-								"Num": -1
-							},
-							"Properties": {
-								"id": "20210104090801-1q24tjm"
-							},
-							"Children": [
-								{
-									"ID": "20210104090801-036y0g8",
-									"Type": "NodeListItem",
-									"Data": "*",
-									"ListData": {
-										"Tight": true,
-										"BulletChar": 42,
-										"Padding": 2,
-										"Marker": "Kg==",
-										"Num": -1
-									},
-									"Properties": {
-										"id": "20210104090801-036y0g8"
-									},
-									"Children": [
-										{
-											"ID": "20210302223313-des2ctj",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20210302223313-des2ctj"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "例如，拖到二级标题上，文档名会变成二级标题，原文中的一至三级标题会变成二至四级"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20210104090801-3xknfkq",
-									"Type": "NodeListItem",
-									"Data": "*",
-									"ListData": {
-										"Tight": true,
-										"BulletChar": 42,
-										"Padding": 2,
-										"Marker": "Kg==",
-										"Num": -1
-									},
-									"Properties": {
-										"id": "20210104090801-3xknfkq"
-									},
-									"Children": [
-										{
-											"ID": "20210302223313-ls5q1hm",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20210302223313-ls5q1hm"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "拖到这个标题下的段落上，文档名会变成三级标题，原文中的一至三级标题会变成三至五级"
-												}
-											]
-										}
-									]
+									"Data": "其余标题按相同幅度调整，最深为六级"
 								}
 							]
 						}
@@ -455,7 +332,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210104090801-s48mpeu",
-				"updated": "20260426175456"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -488,7 +365,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20210104090801-2clqrmr",
-				"updated": "20240415092415"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -526,7 +403,7 @@
 					},
 					"Properties": {
 						"id": "20210104090801-yg8oign",
-						"updated": "20240415092415"
+						"updated": "20261226122605"
 					},
 					"Children": [
 						{
@@ -534,12 +411,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20210302223313-g1q27b1",
-								"updated": "20240415092415"
+								"updated": "20261226122605"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "新文档中，最外层的子标题变为二级标题，其余标题依次调整。例如，原来的三、四、五级标题会变成二、三、四级"
+									"Data": "新文档中，最外层的子标题变为二级标题，其余标题依次调整"
 								}
 							]
 						}

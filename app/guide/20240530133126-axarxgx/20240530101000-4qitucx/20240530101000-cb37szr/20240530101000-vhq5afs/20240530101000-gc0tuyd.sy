@@ -7,7 +7,7 @@
 		"id": "20240530101000-gc0tuyd",
 		"title": "データバックアップ",
 		"type": "doc",
-		"updated": "20261217152720"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -16,7 +16,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20240530101000-1071qb0",
-				"updated": "20261211132203"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -30,7 +30,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614145039-oghhabl",
-				"updated": "20261211132203"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -46,7 +46,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "をクラウドにアップロードします。必要になったら、端末にダウンロードできます。"
+					"Data": "をクラウドにアップロードします。"
 				}
 			]
 		},
@@ -57,7 +57,7 @@
 			"Properties": {
 				"ID": "20240530101000-8fowrbc",
 				"id": "20240530101000-k3k2ztd",
-				"updated": "20261201173238"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -75,7 +75,7 @@
 			"Properties": {
 				"ID": "20240530101000-0xlt5lu",
 				"id": "20240530101000-t8xga8c",
-				"updated": "20261201173238"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -133,7 +133,7 @@
 					"Properties": {
 						"ID": "20240530101000-ho2ujhs",
 						"id": "20240530101000-236te0m",
-						"updated": "20260914101605"
+						"updated": "20261226112200"
 					},
 					"Children": [
 						{
@@ -142,7 +142,7 @@
 							"Properties": {
 								"ID": "20240530101000-sa1nf4z",
 								"id": "20240530101000-ao85v8q",
-								"updated": "20260914101605"
+								"updated": "20261226112200"
 							},
 							"Children": [
 								{
@@ -161,16 +161,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " を開き、ローカル欄でバックアップするスナップショットを探して、その項目の "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "スナップショットにタグを付ける"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " をクリックし、タグを入力します"
+									"Data": " で、バックアップするローカルスナップショットにタグを付けます"
 								}
 							]
 						}
@@ -188,7 +179,7 @@
 					"Properties": {
 						"ID": "20240530101000-jjg53wa",
 						"id": "20240530101000-za65ndl",
-						"updated": "20260914101605"
+						"updated": "20261226112200"
 					},
 					"Children": [
 						{
@@ -197,13 +188,9 @@
 							"Properties": {
 								"ID": "20240530101000-77wtdl0",
 								"id": "20240530101000-uv0qj06",
-								"updated": "20260914101605"
+								"updated": "20261226112200"
 							},
 							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "上部の "
-								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
@@ -211,7 +198,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " に切り替え、ローカル欄でアップロードするタグ付きスナップショットを探して "
+									"Data": " のローカル一覧で、タグを付けたスナップショットの "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -220,57 +207,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " をクリックします"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240530101000-w0h8rba",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "NC4=",
-						"Num": 4
-					},
-					"Properties": {
-						"ID": "20240530101000-mbwy12q",
-						"id": "20240530101000-w0h8rba",
-						"updated": "20260914101605"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-tdiqm45",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-07hv5ac",
-								"id": "20240530101000-tdiqm45",
-								"updated": "20260914101605"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "アップロード後はクラウド欄でバックアップしたタグ付きスナップショットを確認できます。幅の狭いウィンドウやモバイルでは、"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "ローカルスナップショット"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " と "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "クラウドスナップショット"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " で一覧を切り替えます"
+									"Data": " を選びます"
 								}
 							]
 						}
@@ -310,7 +247,7 @@
 			"Properties": {
 				"ID": "20240530101000-8j37sql",
 				"id": "20240530101000-51ij0r5",
-				"updated": "20240530101000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -323,7 +260,7 @@
 					"Properties": {
 						"ID": "20240530101000-kml925i",
 						"id": "20240530101000-bnhfagc",
-						"updated": "20240530101000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -332,7 +269,7 @@
 							"Properties": {
 								"ID": "20240530101000-7fjvor1",
 								"id": "20240530101000-9tw018t",
-								"updated": "20240530101000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -340,7 +277,22 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20240530101000-nvr8ti7",
 									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "ファイルを無視する"
+									"TextMarkTextContent": "除外ルール"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "に該当するファイルは含まれません。オンデマンドの場合は"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20260905184908-ntlbfyd",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "アセットのダウンロード状況"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "も確認してください"
 								}
 							]
 						}
@@ -356,7 +308,7 @@
 					"Properties": {
 						"ID": "20240530101000-06qk0ld",
 						"id": "20240530101000-14kyv52",
-						"updated": "20240530101000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -365,12 +317,23 @@
 							"Properties": {
 								"ID": "20240530101000-ji2ghuk",
 								"id": "20240530101000-4opb625",
-								"updated": "20240530101000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "最大 12 個のデータスナップショットをアップロードできます"
+									"Data": "思源の公式クラウドに手動でアップロードして保持できるバックアップは最大 12 件です。その他の条件は "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20240530101000-75auqcn",
+									"TextMarkBlockRefSubtype": "d",
+									"TextMarkTextContent": "制限事項"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " を参照してください"
 								}
 							]
 						}
@@ -384,7 +347,7 @@
 			"Properties": {
 				"ID": "20240530101000-xwfcabo",
 				"id": "20240530101000-jmxnm5t",
-				"updated": "20261217152720"
+				"updated": "20261226122605"
 			},
 			"HeadingLevel": 2,
 			"Children": [
@@ -399,7 +362,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201173238-lc2rkmw",
-				"updated": "20261201173238"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -418,7 +381,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を開き、"
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -427,16 +390,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " に切り替えます。クラウド側の一覧で該当するタグを探し、その行の "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "ダウンロード"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を選びます。完了したらローカルの一覧でスナップショットを開き、内容を確認します。"
+					"Data": " でダウンロードしたクラウドのスナップショットは、ローカルの一覧でプレビューできます。"
 				}
 			]
 		},

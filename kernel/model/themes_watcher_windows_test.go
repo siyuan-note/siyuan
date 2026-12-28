@@ -35,6 +35,6 @@ func TestWatchThemesCurrentThemeJunction(t *testing.T) {
 
 	created := filepath.Join(themesDir, "created")
 	testutil.Junction(t, created, target)
-	addThemesWatchThemeDir(themesWatcher, created)
+	WatchThemes()
 	assertThemesWatchList(t, themesDir, created)
 }

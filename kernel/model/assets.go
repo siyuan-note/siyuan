@@ -3275,17 +3275,23 @@ func assetPathMapKey(assetsDirPath, assetPath string, isDir bool) (ret string, e
 // copyBoxAssetsToDataAssets 将笔记本路径下所有（包括子文档）的 assets 复制一份到 data/assets 中。
 func copyBoxAssetsToDataAssets(boxID string) error {
 	boxLocalPath := filepath.Join(util.DataDir, boxID)
-	return copyAssetsToDataAssets(boxLocalPath)
+	return copyAssetsToDataAssets(boxLocalPath, "")
 }
 
 // copyDocAssetsToDataAssets 将文档路径下所有（包括子文档）的 assets 复制一份到 data/assets 中。
 func copyDocAssetsToDataAssets(boxID, parentDocPath string) error {
 	boxLocalPath := filepath.Join(util.DataDir, boxID)
 	parentDocDirAbsPath := filepath.Dir(filepath.Join(boxLocalPath, parentDocPath))
-	return copyAssetsToDataAssets(parentDocDirAbsPath)
+	return copyAssetsToDataAssets(parentDocDirAbsPath, strings.TrimSuffix(filepath.Base(parentDocPath), ".sy"))
 }
 
-func copyAssetsToDataAssets(rootPath string) error {
+func copyAssetsToDataAssets(rootPath, docID string) error {
+	checkDeferred, err := assetDownloadStateExists()
+	if err != nil {
+		return err
+	}
+	var assetRoot string
+	targets := map[string]bool{}
 	var assetsDirPaths []string
 	if err := filelock.Walk(rootPath, func(path string, d fs.DirEntry, err error) error {
 		if err != nil {
@@ -3295,7 +3301,17 @@ func copyAssetsToDataAssets(rootPath string) error {
 			return nil
 		}
 
+		// 资源目录内部的嵌套目录保留相对路径。只为有按需下载记录的工作空间收集可能冲突的目标。
+		if assetRoot != "" && strings.HasPrefix(path, assetRoot) {
+			if checkDeferred {
+				targets[strings.ToLower(filepath.ToSlash(path[len(assetRoot):]))] = d.IsDir()
+			}
+			return nil
+		}
 		isDir, name := d.IsDir(), d.Name()
+		if docID != "" && isDir && filepath.Dir(path) == rootPath && name != docID && name != "assets" {
+			return filepath.SkipDir
+		}
 		if isSkipFile(name) {
 			if isDir {
 				return filepath.SkipDir
@@ -3304,6 +3320,7 @@ func copyAssetsToDataAssets(rootPath string) error {
 		}
 
 		if "assets" == name && isDir {
+			assetRoot = path + string(filepath.Separator)
 			assetsDirPaths = append(assetsDirPaths, path)
 		}
 		return nil
@@ -3312,6 +3329,13 @@ func copyAssetsToDataAssets(rootPath string) error {
 	}
 
 	dataAssetsPath := filepath.Join(util.DataDir, "assets")
+	if len(targets) != 0 {
+		if err = ensureMatchingAssetsLocal(func(p string) (bool, error) {
+			return matchPromotedAsset(p, targets)
+		}); err != nil {
+			return err
+		}
+	}
 	for _, assetsDirPath := range assetsDirPaths {
 		if err := promoteAssetDirectory(assetsDirPath, dataAssetsPath); err != nil {
 			logging.LogErrorf("copy tree assets from [%s] to [%s] failed: %s", assetsDirPaths, dataAssetsPath, err)

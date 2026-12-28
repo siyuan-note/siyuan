@@ -22,10 +22,6 @@ var businessReferenceChecks = []referenceCheck{
 		WHERE s.default_preset_id <> '' AND p.id IS NULL LIMIT 1`},
 	{name: "card template schema", query: `SELECT t.id FROM card_templates t
 		LEFT JOIN card_schemas s ON s.id = t.schema_id WHERE s.id IS NULL LIMIT 1`},
-	{name: "card source schema or primary reference", query: `SELECT s.id FROM card_sources s
-		LEFT JOIN card_schemas cs ON cs.id = s.schema_id
-		LEFT JOIN card_source_refs r ON r.id = s.primary_ref_id AND r.source_id = s.id
-		WHERE cs.id IS NULL OR r.id IS NULL LIMIT 1`},
 	{name: "card source reference", query: `SELECT r.id FROM card_source_refs r
 		LEFT JOIN card_sources s ON s.id = r.source_id WHERE s.id IS NULL LIMIT 1`},
 	{name: "generated card source or template", query: `SELECT c.id FROM cards c
@@ -63,6 +59,46 @@ var businessReferenceChecks = []referenceCheck{
 		WHERE ss.id IS NULL OR c.id IS NULL LIMIT 1`},
 	{name: "legacy card alias", query: `SELECT a.id FROM legacy_card_aliases a
 		LEFT JOIN cards c ON c.id = a.card_id WHERE c.id IS NULL LIMIT 1`},
+}
+
+// 同步中的卡源可能暂时缺少卡型或主引用。保留原记录，等引用完整后再参与复习。
+const sourceReferencesReadySQL = `EXISTS (SELECT 1 FROM card_source_refs r
+	JOIN card_schemas cs ON cs.id = s.schema_id
+	WHERE r.id = s.primary_ref_id AND r.source_id = s.id)`
+
+// 只检查本次写入的卡源，以及删除卡型、删除或转移主引用可能影响的卡源。
+func validateSourceReferences(ctx context.Context, tx *sql.Tx, changes []Change) error {
+	affected := make(map[EntityType][]string)
+	for _, change := range changes {
+		r := change.Revision
+		if r == nil {
+			continue
+		}
+		if (r.EntityType == EntityCardSource && !r.Deleted) || r.EntityType == EntityCardSourceRef ||
+			(r.EntityType == EntityCardSchema && r.Deleted) {
+			affected[r.EntityType] = append(affected[r.EntityType], r.EntityID)
+		}
+	}
+	if len(affected) == 0 {
+		return nil
+	}
+	ids, err := CanonicalJSON(affected)
+	if err != nil {
+		return err
+	}
+	var sourceID string
+	err = tx.QueryRowContext(ctx, `SELECT s.id FROM card_sources s
+		WHERE (s.id IN (SELECT value FROM json_each(?1, '$.cardSource'))
+			OR s.primary_ref_id IN (SELECT value FROM json_each(?1, '$.cardSourceRef'))
+			OR s.schema_id IN (SELECT value FROM json_each(?1, '$.cardSchema')))
+		AND NOT `+sourceReferencesReadySQL+` LIMIT 1`, string(ids)).Scan(&sourceID)
+	if errors.Is(err, sql.ErrNoRows) {
+		return nil
+	}
+	if err != nil {
+		return fmt.Errorf("validate card source references: %w", err)
+	}
+	return fmt.Errorf("flashcard source schema or primary reference is invalid for entity [%s]", sourceID)
 }
 
 // 同步时卡包或卡片可能晚于成员关系到达，也可能已在另一端删除。保留这些关系，

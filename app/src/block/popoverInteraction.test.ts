@@ -5,6 +5,7 @@ import {runInNewContext} from "node:vm";
 import {ModuleKind, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 import type {App} from "../index";
 import * as rowData from "../layout/dock/docTree/rowData";
+import * as cellOverflow from "../protyle/render/av/cellOverflow";
 
 class TestElement {
     attributes: Record<string, string> = {};
@@ -98,6 +99,7 @@ const createHarness = (android = false) => {
     };
     let touch = false;
     let tooltipHides = 0;
+    const tips: string[] = [];
     const globals = {
         window: {siyuan, JSAndroid: android ? {} : undefined, setTimeout: setTimer, addEventListener() {}},
         document: {
@@ -134,9 +136,11 @@ const createHarness = (android = false) => {
             new Promise(resolve => requests.push({url, data, resolve}))},
         "../util/pathName": {isEncryptedBox: (id: string) => id === "encrypted", isLocalPath: () => false,
             parseSiYuanUriInfo: (href: string) => ({id: href.split("/").pop()})},
-        "../protyle/render/av/cellOverflow": {shouldMeasureAVCellContentOverflow: () => false},
+        "../protyle/render/av/cellOverflow": cellOverflow,
+        "../protyle/render/av/cell": {getCellText: (cell: TestElement) => cell.textContent},
+        "../util/escape": {escapeHtmlTextAndAttr: (text: string) => text},
         "../dialog/tooltip": {
-            hideTooltip: () => { tooltipHides++; }, showTooltip() {},
+            hideTooltip: () => { tooltipHides++; }, showTooltip: (tip: string) => tips.push(tip),
             isInteractiveTooltipTarget: (target: TestElement) => Boolean(closest(target,
                 item => item.classes.has("tooltip--interactive") && !item.classes.has("fn__none"))),
         },
@@ -177,11 +181,29 @@ const createHarness = (android = false) => {
         menu.classList.add("fn__none");
         lifecycle.setPopoverMenuOpen(menu as unknown as HTMLElement, false);
     };
-    return {element, ref, fire, advance, api, lifecycle, panels, requests, siyuan, handlers, open, close,
+    return {element, ref, fire, advance, api, lifecycle, panels, requests, siyuan, handlers, open, close, tips,
         pendingTimers: () => timers.size,
         tooltipHides: () => tooltipHides,
         setTouch: (value: boolean) => { touch = value; }};
 };
+
+test("database tooltips measure clipped text without mutating observed cell styles", () => {
+    const h = createHarness();
+    const cell = Object.assign(h.element({}, ["av__cell"]), {clientWidth: 100, scrollWidth: 100});
+    cell.dataset.wrap = "false";
+    Object.freeze(cell.style);
+    h.fire("mouseover", cell);
+    assert.deepEqual(h.tips, []);
+    cell.scrollWidth = 160;
+    h.fire("mouseover", cell);
+    assert.deepEqual(h.tips, [cell.textContent]);
+    cell.scrollWidth = 100;
+    cell.dataset.wrap = "true";
+    const rich = h.element({}, ["av__celltext--rich"], cell);
+    Object.assign(rich, {clientHeight: 24, scrollHeight: 48});
+    h.fire("mouseover", rich);
+    assert.deepEqual(h.tips, [cell.textContent, cell.textContent]);
+});
 
 test("touch-generated mouseover does not schedule hover timers and cancels pending previews", async () => {
     const h = createHarness();

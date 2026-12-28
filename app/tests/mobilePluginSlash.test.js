@@ -31,10 +31,18 @@ const browserCases = (css, mobile, fontSize, getSlashItem) => {
     const value = "plugin\u200bminimal-test-siyuan\u200binsertMinimalTestBlock";
     const html = [custom, sample, long].map((content, index) => mobile ?
         getSlashItem(`plugin:sample:${index}`, value, "", content, "true") :
-        `<button style="width:calc(100% - 16px)" class="b3-list-item b3-list-item--two" data-value="${encodeURIComponent(value)}">${content}</button>`).join("");
+        `<button class="b3-list-item b3-list-item--two" data-value="${encodeURIComponent(value)}">${content}</button>`).join("");
     document.body.innerHTML = mobile ?
         `<div class="keyboard"><div class="keyboard__util"><div class="keyboard__slash-block">${html}</div></div></div>` :
-        `<div style="width:280px">${html}</div>`;
+        `<div class="protyle-hint__list" style="width:280px">${html}</div>`;
+    if (!mobile) {
+        const list = document.querySelector(".protyle-hint__list");
+        for (const row of list.children) {
+            const rect = row.getBoundingClientRect();
+            check.equal(rect.width, list.clientWidth - 16);
+            check.equal(document.elementFromPoint(rect.right - 2, rect.top + rect.height / 2)?.closest("button"), row);
+        }
+    }
     if (mobile) {
         const group = document.querySelector(".keyboard__slash-block");
         group.insertAdjacentHTML("beforeend", getSlashItem("heading1", "# ", "iconH1", "Heading", "true"));

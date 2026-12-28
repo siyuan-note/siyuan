@@ -335,7 +335,6 @@ export const bazaar = {
                 <div class="fn__flex config-bazaar__sort">
                     <svg class="svg ft__on-surface fn__flex-center"><use xlink:href="#iconSort"></use></svg>
                     <select class="b3-select" data-type="downloaded-sort">
-                        <option ${localSort.downloadedPlugin === "0" ? "selected" : ""} value="0">${window.siyuan.languages.sortDefault}</option>
                         <option ${localSort.downloadedPlugin === "1" ? "selected" : ""} value="1">${window.siyuan.languages.sortByInstallTimeDesc}</option>
                         <option ${localSort.downloadedPlugin === "2" ? "selected" : ""} value="2">${window.siyuan.languages.sortByInstallTimeAsc}</option>
                         <option ${localSort.downloadedPlugin === "3" ? "selected" : ""} value="3">${window.siyuan.languages.sortByUpdateTimeDesc}</option>
@@ -1352,11 +1351,12 @@ ${primaryAction ? '<div class="fn__hr"></div>' : ""}
         }
     },
     _getDownloadedSortValue(type: TBazaarType) {
-        const value = window.siyuan.storage[Constants.LOCAL_BAZAAR][BAZAAR_PACKAGE_CONFIG[type].downloadedSortKey] || "0";
-        if (type !== "plugins" && ["5", "6", "7"].includes(value)) {
-            return "0";
+        const value = window.siyuan.storage[Constants.LOCAL_BAZAAR][BAZAAR_PACKAGE_CONFIG[type].downloadedSortKey];
+        if (["1", "2", "3", "4"].includes(value) || (type === "plugins" && ["5", "6", "7"].includes(value))) {
+            return value;
         }
-        return value;
+        // 旧版的默认排序（0）和缺失的偏好都按安装时间降序处理。
+        return "1";
     },
     _updateDownloadedSortSelect(type: TBazaarType) {
         const selectElement = bazaar.element.querySelector('[data-type="downloaded-sort"]') as HTMLSelectElement;
@@ -1428,9 +1428,6 @@ ${primaryAction ? '<div class="fn__hr"></div>' : ""}
                 return result || a.index - b.index;
             }).map((entry) => entry.item);
         };
-        if (sortValue === "1") {
-            return sortByTime("installTime", true);
-        }
         if (sortValue === "2") {
             return sortByTime("installTime", false);
         }
@@ -1448,7 +1445,7 @@ ${primaryAction ? '<div class="fn__hr"></div>' : ""}
                 return result || a.index - b.index;
             }).map((entry) => entry.item);
         }
-        return [...packages];
+        return sortByTime("installTime", true);
     },
     _reorderDownloadedCards(packages: IBazaarItem[]) {
         const contentElement = bazaar.element.querySelector("#configBazaarDownloaded");

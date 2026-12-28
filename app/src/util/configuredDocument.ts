@@ -73,6 +73,7 @@ export const previewConfiguredDocument = (notebook: string, currentPath: string,
 
 export const createConfiguredDocument = async (input: Omit<PlanDocCreateRequestInput, "id"> & {id?: string}, options: {
     isValid?: () => boolean;
+    beforeCreate?: (notebook: string) => Promise<boolean>;
     onCreated: (id: string, title: string) => void;
     sortTargetID?: string;
     sortPosition?: "before" | "after";
@@ -121,6 +122,10 @@ export const createConfiguredDocument = async (input: Omit<PlanDocCreateRequestI
             attempts.set(key, retained);
         }
         const attempt = retained.attempt;
+        if (options.beforeCreate && (!await options.beforeCreate(attempt.plan.notebook) || !isValid())) {
+            if (!attempt.completed.length && !attempt.requiresReview) attempts.delete(key);
+            return;
+        }
         const id = await attempt.execute(request => fetchSyncPost("/api/filetree/createDocByParent", request), isValid);
         if (id && attempts.get(key) === retained) {
             attempts.delete(key);

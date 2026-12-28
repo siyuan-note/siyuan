@@ -107,7 +107,7 @@ test("summary refresh restores the focused action without stealing focus outside
         let focused = "";
         let replaced = false;
         const oldItem = {
-            dataset: {id: "set"}, contains: () => inside,
+            dataset: {id: "set"}, contains: () => inside, querySelector: () => ({checked: true}),
             set outerHTML(_value: string) { replaced = true; },
         };
         const newItem = {
@@ -118,7 +118,8 @@ test("summary refresh restores the focused action without stealing focus outside
             document: {activeElement: {dataset: {type: "review"}}},
             dialog: {element: {querySelectorAll: () => [replaced ? newItem : oldItem]}},
             revision: {entityID: "set"}, summaries: new Map([["set", {cards: 2, due: 1}]]),
-            renderReviewSet: (_revision: unknown, summary: {cards: number, due: number}) => {
+            renderReviewSet: (_revision: unknown, summary: {cards: number, due: number}, checked: boolean) => {
+                assert.equal(checked, true);
                 assert.deepEqual(summary, {cards: 2, due: 1});
                 return "row";
             },

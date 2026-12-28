@@ -190,6 +190,7 @@ func settingAgentPayload(value *conf.Agent) *apicontract.SettingAgent {
 	result.Temperature = value.Temperature
 	result.MaxCompletionTokens = value.MaxCompletionTokens
 	result.MaxToolCallRounds = value.MaxToolCallRounds
+	result.CapabilitiesDisabled = value.CapabilitiesDisabled
 	result.CapabilityPolicy = settingCapabilityPolicyPayload(value.CapabilityPolicy)
 	result.ApprovalPolicy = settingApprovalPolicyPayload(value.ApprovalPolicy)
 	result.Skills = settingAgentSkillsPayload(value.Skills)
@@ -300,6 +301,7 @@ func settingModelPayload(value *conf.Model) *apicontract.SettingModel {
 	result.Enabled = value.Enabled
 	result.Name = value.Name
 	result.ContextLength = value.ContextLength
+	result.CompactionThreshold = value.CompactionThreshold
 	return result
 }
 
@@ -366,6 +368,9 @@ func settingFlashcardPayload(value *conf.Flashcard) *apicontract.SettingFlashcar
 	result.DocumentNormalOrder = value.DocumentNormalOrder
 	result.DocumentReinforcementOrder = value.DocumentReinforcementOrder
 	result.OpenMode = value.OpenMode
+	result.RatingButtonSize = value.RatingButtonSize
+	result.AutoRead = value.AutoRead
+	result.SpeechRate = value.SpeechRate
 	result.NewCardLimit = value.NewCardLimit
 	result.ReviewCardLimit = value.ReviewCardLimit
 	result.Mark = value.Mark
@@ -461,9 +466,12 @@ func settingEditorPayload(value *conf.Editor) *apicontract.SettingEditor {
 	result.AutoDirection = value.AutoDirection
 	result.Spellcheck = value.Spellcheck
 	result.SpellcheckLanguages = value.SpellcheckLanguages
+	result.TagAsRef = value.TagAsRef
+	result.TagClickMode = value.TagClickMode
 	result.HashTagSearch = value.HashTagSearch
 	result.OnlySearchForDoc = value.OnlySearchForDoc
 	result.AutoCloseRefBrackets = value.AutoCloseRefBrackets
+	result.RefCloseAction = value.RefCloseAction
 	result.BacklinkExpandCount = value.BacklinkExpandCount
 	result.BackmentionExpandCount = value.BackmentionExpandCount
 	result.BacklinkMentionExclude = value.BacklinkMentionExclude
@@ -585,6 +593,7 @@ func settingFileTreePayload(value *conf.FileTree) *apicontract.SettingFileTree {
 	result.DocCreateTemplatePath = value.DocCreateTemplatePath
 	result.ShorthandSaveBox = value.ShorthandSaveBox
 	result.ShorthandSavePath = value.ShorthandSavePath
+	result.ShorthandDailyNote = value.ShorthandDailyNote
 	result.MaxListCount = value.MaxListCount
 	result.DocTreeBatchSize = value.DocTreeBatchSize
 	result.MaxOpenTabCount = value.MaxOpenTabCount

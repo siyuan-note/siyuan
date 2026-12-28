@@ -1,15 +1,57 @@
 @use "../util/mixin";
 @use "../util/function";
 
+.tag-rename {
+  &__preview:not(:empty) {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  &__suggestions {
+    min-width: 0;
+    max-height: 30vh;
+    margin-top: 8px;
+    overflow: auto;
+  }
+
+  &__loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 64px;
+  }
+}
+
 .tag-tree {
   min-height: 0;
   overflow: auto;
   overflow-anchor: none;
 }
 
+.tag-tree__header {
+  // 窄面板先缩小间距，保留 7 个按钮、标题外边距和至少两个字的空间。
+  column-gap: clamp(0px, (100% - 7 * 24px - 16px - 2em) / 7, 8px);
+}
+
+.tag-tree__tools {
+  display: contents;
+}
+
 .tag-tree__list {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+}
+
+.tag-tree__removal {
+  max-height: 30vh;
+  overflow: auto;
+  margin: 0 0 8px;
+  padding-inline-start: 24px;
+  overflow-wrap: anywhere;
 }
 
 .tag-tree__drag-source {
@@ -42,24 +84,8 @@
   }
 
   > .b3-list-item__text {
-    overflow: hidden;
+    @include mixin.overflow-fade;
     white-space: nowrap;
-
-    // 标题放得下时滚动时间线不生效。滑到最右端时取消渐隐，露出完整的末字。
-    @supports (animation-timeline: scroll(self x)) {
-      animation: file-tree-title-fade step-end;
-      animation-timeline: scroll(self x);
-    }
-  }
-}
-
-@keyframes file-tree-title-fade {
-  from {
-    mask-image: linear-gradient(to left, transparent, #000 12px);
-  }
-
-  to {
-    mask-image: none;
   }
 }
 
@@ -306,17 +332,14 @@
       }
 
       span[data-type~="tag"] {
-        padding-right: 1px;
-        padding-left: 1px;
-        border-bottom: 1px solid;
-        color: var(--b3-protyle-inline-tag-color);
+        @include mixin.inline-tag;
       }
 
       span[data-type~="a"] {
         color: var(--b3-protyle-inline-link-color);
       }
 
-      span[data-type~="block-ref"],
+      span[data-type~="block-ref"]:not([data-type~="tag"]),
       span[data-type~="file-annotation-ref"] {
         color: var(--b3-protyle-inline-blockref-color);
         opacity: .86;

@@ -178,18 +178,39 @@ type browserCapabilityResult struct {
 }
 
 var browserCapabilityChannelsMu sync.Mutex
-var browserCapabilityChannels = make(map[string]chan browserCapabilityResult)
+
+type pendingBrowserCapability struct {
+	result chan browserCapabilityResult
+	owner  *BackgroundRun
+}
+
+var browserCapabilityChannels = make(map[string]pendingBrowserCapability)
+
+// ClaimBrowserCapability 只有发起端可以领取一次尚在等待的调用。停止、离线或超时后不再分派。
+func ClaimBrowserCapability(sessionID, operationID, callID, app string) bool {
+	browserCapabilityChannelsMu.Lock()
+	defer browserCapabilityChannelsMu.Unlock()
+	pending := browserCapabilityChannels[callID]
+	owner := pending.owner
+	if owner == nil || owner.SessionID != sessionID || owner.OperationID != operationID || owner.App != app ||
+		!owner.BrowserConnected() || !owner.Authorized() {
+		return false
+	}
+	pending.owner = nil
+	browserCapabilityChannels[callID] = pending
+	return true
+}
 
 // BrowserCapabilityResult 由 API 在浏览器回传前端能力结果时调用，用于解除 Agent 的等待。
 func BrowserCapabilityResult(callID string, result string, structuredContent any, structuredContentSet, isError bool) bool {
 	browserCapabilityChannelsMu.Lock()
 	defer browserCapabilityChannelsMu.Unlock()
-	ch, ok := browserCapabilityChannels[callID]
+	pending, ok := browserCapabilityChannels[callID]
 	if !ok {
 		return false
 	}
 	select {
-	case ch <- browserCapabilityResult{
+	case pending.result <- browserCapabilityResult{
 		result:               result,
 		structuredContent:    structuredContent,
 		structuredContentSet: structuredContentSet,
@@ -207,34 +228,35 @@ func wrapToolOutput(result string) string {
 }
 
 type AgentEvent struct {
-	Type             string
-	Token            string
-	Name             string
-	RoundID          string
-	ToolCallID       string
-	Arguments        map[string]any
-	Result           string
-	Reasoning        string
-	ConfirmID        string
-	QuestionID       string
-	CallID           string
-	Error            string
-	SnapshotFailed   bool
-	PromptTokens     int
-	CompletionTokens int
-	LastPromptTokens int
-	TokenBreakdown   map[string]int
-	CachedTokens     int
-	ContextLimit     int
-	RetryAttempt     int
-	RetryMax         int
-	SnapshotID       string
-	TurnID           string
-	PermissionMode   string
-	Effects          mcptools.ToolEffects
-	ForcedConfirm    bool
-	CapabilityID     string
-	Generation       uint64
+	Type                string
+	Token               string
+	Name                string
+	RoundID             string
+	ToolCallID          string
+	Arguments           map[string]any
+	Result              string
+	Reasoning           string
+	ConfirmID           string
+	QuestionID          string
+	CallID              string
+	Error               string
+	SnapshotFailed      bool
+	PromptTokens        int
+	CompletionTokens    int
+	LastPromptTokens    int
+	TokenBreakdown      map[string]int
+	CachedTokens        int
+	ContextLimit        int
+	CompactionThreshold int
+	RetryAttempt        int
+	RetryMax            int
+	SnapshotID          string
+	TurnID              string
+	PermissionMode      string
+	Effects             mcptools.ToolEffects
+	ForcedConfirm       bool
+	CapabilityID        string
+	Generation          uint64
 }
 
 type AgentMessage struct {
@@ -326,6 +348,7 @@ func newAgentUserMessage(content, entryID string, references []Reference, editor
 // SessionEntry 与前端 SessionStore.ts 中 entries 元素一一对应，
 // 是会话持久化的唯一数据源（不再单独持久化 messages）。
 type SessionEntry struct {
+	Effects              *mcptools.ToolEffects  `json:"effects,omitempty"`
 	ID                   string                 `json:"id,omitempty"`
 	Type                 string                 `json:"type"` // user|thinking|assistant|confirm|snapshot|rollback
 	Content              string                 `json:"content,omitempty"`
@@ -381,6 +404,7 @@ type agentCheckpoint struct {
 	ContextTokenBreakdown map[string]int `json:"contextTokenBreakdown,omitempty"`
 	ContextCachedTokens   int            `json:"contextCachedTokens,omitempty"`
 	ContextLimit          int            `json:"contextLimit,omitempty"`
+	CompactionThreshold   int            `json:"compactionThreshold,omitempty"`
 	Revision              int64          `json:"revision,omitempty"`
 	LastCommittedTurnID   string         `json:"lastCommittedTurnID,omitempty"`
 }
@@ -580,6 +604,10 @@ func AgentChat(ctx context.Context, client *util.AIClient, protocol, model, imag
 			State:        "running",
 			UpdatedAt:    time.Now().UnixMilli(),
 		}
+		if background := backgroundRun(ctx); background != nil {
+			turn.OperationID = background.OperationID
+			ctx = context.WithValue(ctx, backgroundTurnKey{}, turn)
+		}
 		if regenerate {
 			turn.Mode = "regenerate"
 			turn.TargetUserEntryID = userEntryID
@@ -606,6 +634,16 @@ func AgentChat(ctx context.Context, client *util.AIClient, protocol, model, imag
 		// API 的后台排空逻辑仍能记录 turnID 并在最终检查点落盘后通知前端恢复。
 		ch <- AgentEvent{Type: "turn", TurnID: turn.TurnID}
 		runtimeFinalized := false
+		maxCompletionTokens := max(confAIReadSnapshot.Agent.MaxCompletionTokens, 0)
+		inputBudget := contextInputBudget(contextLimit, maxCompletionTokens)
+		threshold := effectiveCompactionThreshold(ctx, inputBudget)
+		sendUsage := func() {
+			sendEvent(ctx, ch, AgentEvent{
+				Type: "usage", PromptTokens: totalPrompt, CompletionTokens: totalCompletion,
+				LastPromptTokens: lastPromptTokens, TokenBreakdown: turn.TokenBreakdown, CachedTokens: lastCachedTokens,
+				ContextLimit: contextLimit, CompactionThreshold: threshold,
+			})
+		}
 		saveTurn := func(state string) bool {
 			turn.State = state
 			deltaStart := turnBaseIndex
@@ -627,6 +665,7 @@ func AgentChat(ctx context.Context, client *util.AIClient, protocol, model, imag
 			turn.LastPromptTokens = lastPromptTokens
 			turn.CachedTokens = lastCachedTokens
 			turn.ContextLimit = contextLimit
+			turn.CompactionThreshold = threshold
 			if err := saveRuntimeTurn(sessionID, turn); err != nil {
 				logging.LogErrorf("save agent runtime failed: %s", err)
 				return false
@@ -645,13 +684,13 @@ func AgentChat(ctx context.Context, client *util.AIClient, protocol, model, imag
 		if temperature < 0 || 2 < temperature {
 			temperature = 1.0
 		}
-		maxCompletionTokens := max(confAIReadSnapshot.Agent.MaxCompletionTokens, 0)
 		maxRounds := confAIReadSnapshot.Agent.MaxToolCallRounds
 		modelRound := 0
 		toolCallRounds := 0
 		overflowRetryPending := false
 		imageInputDisabled := imageInputUnsupportedCached(imageCapabilityKey)
 		compactionRequests := 0
+		skipEarlyCompaction := false
 		projectImageMessages := func(source []openai.ChatCompletionMessage) ([]openai.ChatCompletionMessage, bool) {
 			if imageInputDisabled {
 				return downgradeImageInput(source)
@@ -686,15 +725,16 @@ func AgentChat(ctx context.Context, client *util.AIClient, protocol, model, imag
 				if !force {
 					return false, nil
 				}
-				return false, fmt.Errorf("%w: model context length is unknown", errCompactionBudget)
+				// 服务端已确认输入超限，但未知窗口大小时无法计算压缩预算。
+				return false, fmt.Errorf("%w: model context length is unknown", errCompactionInputTooLarge)
 			}
-			inputBudget := contextInputBudget(contextLimit, maxCompletionTokens)
 			if inputBudget <= 0 {
 				return false, fmt.Errorf("%w: no input budget remains", errCompactionBudget)
 			}
 			estimatedMessages, _ := projectImageMessages(messages)
 			estimatedTokens := estimateProtocolRequestTokens(model, protocol, estimatedMessages, contextMsgs, compaction, requestTools)
-			if !force && estimatedTokens <= inputBudget*9/10 {
+			early := !force && estimatedTokens <= inputBudget*9/10
+			if early && (threshold == 0 || estimatedTokens <= threshold || skipEarlyCompaction || compactionRequests >= compactionMaxRequests/2) {
 				return false, nil
 			}
 			previousSummary := ""
@@ -715,7 +755,9 @@ func AgentChat(ctx context.Context, client *util.AIClient, protocol, model, imag
 			}
 			// 压缩后留出继续调用工具的空间，避免在上限附近每轮都重新摘要。
 			targetBudget := inputBudget * 3 / 4
-			if force {
+			if early {
+				targetBudget = threshold * 3 / 4
+			} else if force {
 				targetBudget = min(targetBudget, estimatedTokens*3/4)
 			}
 			selectedCount := candidates[len(candidates)-1]
@@ -744,6 +786,13 @@ func AgentChat(ctx context.Context, client *util.AIClient, protocol, model, imag
 				summaryLimit = min(summaryLimit, maxCompletionTokens)
 			}
 			summaryMaxTokens := min(summaryLimit, targetBudget-baseTokens-compactionSummaryOverhead)
+			if early && summaryMaxTokens < compactionSummaryMinTokens {
+				// 当前轮保留的工具结果等已经占满目标时，只在能降到阈值以内时才尝试。
+				summaryMaxTokens = min(summaryLimit, threshold-baseTokens-compactionSummaryOverhead)
+				if summaryMaxTokens < compactionSummaryMinTokens {
+					return false, nil
+				}
+			}
 			if summaryMaxTokens < compactionSummaryMinTokens {
 				// 小窗口仍可使用硬预算，但没有继续工作的余量时不在未超限状态下强行压缩。
 				summaryMaxTokens = min(summaryLimit, inputBudget-baseTokens-compactionSummaryOverhead)
@@ -761,6 +810,16 @@ func AgentChat(ctx context.Context, client *util.AIClient, protocol, model, imag
 			sourceMessages := history[coveredMessages:selectedCount]
 			compactionCtx, cancelCompaction := context.WithTimeout(ctx, compactionTimeout)
 			defer cancelCompaction()
+			summaryContextLimit := contextLimit
+			if early {
+				// 提前摘要（包括分片和重试）最多使用一半请求次数，预留超限恢复机会。
+				compactionCtx = context.WithValue(compactionCtx, earlyCompactionKey{}, true)
+				summaryContextLimit = threshold
+				summaryMaxTokens = min(summaryMaxTokens, threshold/4)
+				if summaryMaxTokens < compactionSummaryMinTokens {
+					return false, nil
+				}
+			}
 			compactionCtx = context.WithValue(compactionCtx, compactionRequestBudgetKey{}, &compactionRequests)
 
 			sendEvent(ctx, ch, AgentEvent{Type: "thinking", Reasoning: "compacting context", RoundID: roundID})
@@ -782,6 +841,11 @@ func AgentChat(ctx context.Context, client *util.AIClient, protocol, model, imag
 					compactionCtx, client, compactRequest, responseInput, maxRetries, requestTimeout, ch)
 				totalPrompt += promptTokens
 				totalCompletion += completionTokens
+				if early && compactErr != nil && runAuthorized(ctx) {
+					skipEarlyCompaction = true
+					logging.LogWarnf("early responses compaction failed: %s", compactErr)
+					return false, nil
+				}
 				if compactErr != nil && ctx.Err() == nil && compactionCtx.Err() != nil {
 					return false, errCompactionLimit
 				}
@@ -810,11 +874,16 @@ func AgentChat(ctx context.Context, client *util.AIClient, protocol, model, imag
 					summaryEffort = "low"
 				}
 				summary, promptTokens, completionTokens, summaryErr := createBatchedCompactionSummary(
-					compactionCtx, client, protocol, model, source, summaryEffort, contextLimit, summaryMaxTokens, maxRetries,
+					compactionCtx, client, protocol, model, source, summaryEffort, summaryContextLimit, summaryMaxTokens, maxRetries,
 					requestTimeout, streamIdleTimeout, &compactionRequests, ch)
 				totalPrompt += promptTokens
 				totalCompletion += completionTokens
 				if summaryErr != nil {
+					if early && runAuthorized(ctx) {
+						skipEarlyCompaction = true
+						logging.LogWarnf("early context summary failed: %s", summaryErr)
+						return false, nil
+					}
 					if ctx.Err() == nil && compactionCtx.Err() != nil {
 						return false, errCompactionLimit
 					}
@@ -833,8 +902,15 @@ func AgentChat(ctx context.Context, client *util.AIClient, protocol, model, imag
 			nextMessages := checkpointMessagesToOpenAIWithSummary(
 				selectedCheckpointMsgs, language, capabilities, nextCompaction, instructions.Content)
 			estimatedNextMessages, _ := projectImageMessages(nextMessages)
-			if estimateProtocolRequestTokens(model, protocol, estimatedNextMessages, selectedCheckpointMsgs,
-				nextCompaction, requestTools) > inputBudget {
+			nextTokens := estimateProtocolRequestTokens(model, protocol, estimatedNextMessages, selectedCheckpointMsgs,
+				nextCompaction, requestTools)
+			if early && nextTokens >= threshold {
+				skipEarlyCompaction = true
+				if nextTokens >= estimatedTokens {
+					return false, nil
+				}
+			}
+			if nextTokens > inputBudget {
 				return false, fmt.Errorf("%w: compacted context still exceeds the input budget", errContextCannotBeCompacted)
 			}
 			if err := saveRuntimeCompaction(sessionID, turn.TurnID, nextCompaction); err != nil {
@@ -848,10 +924,8 @@ func AgentChat(ctx context.Context, client *util.AIClient, protocol, model, imag
 		}
 
 		for {
-			select {
-			case <-ctx.Done():
+			if !runAuthorized(ctx) {
 				return
-			default:
 			}
 
 			roundID := fmt.Sprintf("%s_%d", turn.TurnID, modelRound)
@@ -1164,7 +1238,7 @@ func AgentChat(ctx context.Context, client *util.AIClient, protocol, model, imag
 				if !saveTurn("interrupted") {
 					return
 				}
-				sendEvent(ctx, ch, AgentEvent{Type: "usage", PromptTokens: totalPrompt, CompletionTokens: totalCompletion, LastPromptTokens: lastPromptTokens, TokenBreakdown: turn.TokenBreakdown, CachedTokens: lastCachedTokens, ContextLimit: contextLimit})
+				sendUsage()
 				errMsg := kernelModel.Conf.Language(297)
 				if toolRoundLimitReached {
 					errMsg = kernelModel.Conf.Language(440)
@@ -1384,6 +1458,17 @@ func AgentChat(ctx context.Context, client *util.AIClient, protocol, model, imag
 							})
 						}
 
+						if backgroundRun(ctx) != nil {
+							status := "rejected"
+							if timedOut {
+								status = "expired"
+							} else if result.always {
+								status = "always"
+							} else if result.approved {
+								status = "approved"
+							}
+							finishInteraction(ctx, ch, SessionEntry{ID: ast.NewNodeID(), Type: "confirm", Name: tc.Function.Name, Args: confirmationArgs, ConfirmID: confirmID, Status: status, RoundID: roundID, Effects: &approvedEffects})
+						}
 						if timedOut || !result.approved {
 							if rejectionMsg == "" {
 								rejectionMsg = "User rejected this operation"
@@ -1428,6 +1513,11 @@ func AgentChat(ctx context.Context, client *util.AIClient, protocol, model, imag
 					if toolInputErr == nil {
 						// 用户确认期间能力可能被禁用、卸载或重新注册，快照和执行前必须复核同一份注册。
 						toolInputErr = validateCapabilityCall(ctx, registration, args)
+					}
+					if !runAuthorized(ctx) {
+						skipRemainingTools(i, "Operation cancelled")
+						saveTurn("interrupted")
+						return
 					}
 					if toolInputErr == nil {
 						toolInputErr = validateCapabilityEffects(registration, action, approvedEffects)
@@ -1480,7 +1570,11 @@ func AgentChat(ctx context.Context, client *util.AIClient, protocol, model, imag
 							})
 							return
 						}
-						snapshotIDs = append(snapshotIDs, id)
+						if turn.OperationID != "" {
+							turn.Interactions = append(turn.Interactions, SessionEntry{ID: ast.NewNodeID(), Type: "snapshot", SnapshotID: id, RoundID: roundID})
+						} else {
+							snapshotIDs = append(snapshotIDs, id)
+						}
 						snapshotCreated = true
 						sendEvent(ctx, ch, AgentEvent{Type: "snapshot", RoundID: roundID, SnapshotID: id})
 					}
@@ -1492,12 +1586,10 @@ func AgentChat(ctx context.Context, client *util.AIClient, protocol, model, imag
 						if !saveTurn("running") {
 							return
 						}
-						select {
-						case <-ctx.Done():
+						if !runAuthorized(ctx) {
 							skipRemainingTools(i, "Operation cancelled")
 							saveTurn("interrupted")
 							return
-						default:
 						}
 					}
 					var resultStr string
@@ -1622,7 +1714,7 @@ func AgentChat(ctx context.Context, client *util.AIClient, protocol, model, imag
 					}
 					sendEvent(ctx, ch, AgentEvent{Type: "thinking", Reasoning: "processing", RoundID: roundID + "_stop"})
 					sendEvent(ctx, ch, AgentEvent{Type: "content", Token: errMsg})
-					sendEvent(ctx, ch, AgentEvent{Type: "usage", PromptTokens: totalPrompt, CompletionTokens: totalCompletion, LastPromptTokens: lastPromptTokens, TokenBreakdown: turn.TokenBreakdown, CachedTokens: lastCachedTokens, ContextLimit: contextLimit})
+					sendUsage()
 					sendEvent(ctx, ch, AgentEvent{Type: "error", Error: errMsg})
 					return
 				}
@@ -1665,7 +1757,7 @@ func AgentChat(ctx context.Context, client *util.AIClient, protocol, model, imag
 				return
 			}
 
-			sendEvent(ctx, ch, AgentEvent{Type: "usage", PromptTokens: totalPrompt, CompletionTokens: totalCompletion, LastPromptTokens: lastPromptTokens, TokenBreakdown: turn.TokenBreakdown, CachedTokens: lastCachedTokens, ContextLimit: contextLimit})
+			sendUsage()
 			if toolRoundLimitReached {
 				sendEvent(ctx, ch, AgentEvent{Type: "error", Error: kernelModel.Conf.Language(440)})
 				return
@@ -1982,7 +2074,19 @@ func handleQuestion(ctx context.Context, args map[string]any, roundID string, ch
 }
 
 func waitForQuestion(ctx context.Context, args map[string]any, questionID, roundID string,
-	ch chan<- AgentEvent, timeout time.Duration, validate func([]string) bool) (QuestionAnswer, string) {
+	ch chan<- AgentEvent, timeout time.Duration, validate func([]string) bool) (response QuestionAnswer, outcome string) {
+	if backgroundRun(ctx) != nil {
+		defer func() {
+			entry := SessionEntry{ID: ast.NewNodeID(), Type: "question", QuestionID: questionID, RoundID: roundID, Answers: response.Answers, Status: "submitted"}
+			if outcome != "" {
+				entry.Status = "expired"
+			}
+			if data, err := json.Marshal(args["questions"]); err == nil {
+				_ = json.Unmarshal(data, &entry.Questions)
+			}
+			finishInteraction(ctx, ch, entry)
+		}()
+	}
 	ch2 := make(chan QuestionAnswer, 1)
 	questionChannelsMu.Lock()
 	questionChannels[questionID] = ch2
@@ -2092,13 +2196,16 @@ func resolveQuestionTimeout(confirmTimeout time.Duration) time.Duration {
 // handleBrowserCapability 通过 SSE 把前端能力调用发送到浏览器，并等待浏览器回传结果。
 func handleBrowserCapability(ctx context.Context, tc openai.ToolCall, registration *capabilityRegistration,
 	args map[string]any, ch chan<- AgentEvent, timeout time.Duration) executedToolResult {
+	if run := backgroundRun(ctx); run != nil && !run.BrowserConnected() {
+		return executedToolResult{Text: "The originating client is offline. Browser capability was not executed.", IsError: true}
+	}
 	if !capabilityStillExecutable(registration, args) {
 		return executedToolResult{Text: "Browser capability is disabled or no longer available.", IsError: true}
 	}
 	callID := ast.NewNodeID()
 	ch2 := make(chan browserCapabilityResult, 1)
 	browserCapabilityChannelsMu.Lock()
-	browserCapabilityChannels[callID] = ch2
+	browserCapabilityChannels[callID] = pendingBrowserCapability{result: ch2, owner: backgroundRun(ctx)}
 	browserCapabilityChannelsMu.Unlock()
 
 	sendEvent(ctx, ch, AgentEvent{
@@ -2163,7 +2270,7 @@ func handleBrowserCapability(ctx context.Context, tc openai.ToolCall, registrati
 func finishBrowserCapabilityWait(callID string, ch chan browserCapabilityResult) (browserCapabilityResult, bool) {
 	browserCapabilityChannelsMu.Lock()
 	registered, exists := browserCapabilityChannels[callID]
-	pending := exists && registered == ch
+	pending := exists && registered.result == ch
 	if pending {
 		delete(browserCapabilityChannels, callID)
 	}
@@ -2949,12 +3056,18 @@ func getAgentErrorMessage(err error) string {
 }
 
 func getAgentRequestErrorMessage(err error, _ []openai.ChatCompletionMessage) string {
+	if isContextOverflow(err) {
+		return kernelModel.Conf.Language(415)
+	}
 	if apiErr, ok := errors.AsType[*openai.APIError](err); ok {
 		message := strings.TrimSpace(apiErr.Message)
 		if message != "" {
 			runes := []rune(message)
 			if len(runes) > 1000 {
 				message = string(runes[:1000]) + "..."
+			}
+			if apiErr.HTTPStatusCode >= http.StatusBadRequest {
+				return fmt.Sprintf("HTTP %d: %s", apiErr.HTTPStatusCode, message)
 			}
 			return kernelModel.Conf.Language(28) + ": " + message
 		}

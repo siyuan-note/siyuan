@@ -6,7 +6,7 @@
 		"id": "20200910201551-h4twhas",
 		"title": "书签和标签",
 		"type": "doc",
-		"updated": "20261128142011"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -14,12 +14,185 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128142011-vw2mmhg",
-				"updated": "20261128142011"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "经常要回看某段内容，可以给它加个书签。想把不同笔记里的内容按主题归类，可以用标签。"
+					"Data": "以读书笔记为例，同一段书摘可以加书签、打标签，也可以在"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20210613004126-79loyta",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "块属性"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "里设置命名和别名。"
+				}
+			]
+		},
+		{
+			"ID": "20261226140651-k4yqt1x",
+			"Type": "NodeTable",
+			"Properties": {
+				"id": "20261226140651-k4yqt1x",
+				"updated": "20261226140651"
+			},
+			"TableAligns": [
+				0,
+				0
+			],
+			"Children": [
+				{
+					"Type": "NodeTableHead",
+					"Data": "thead",
+					"Children": [
+						{
+							"Type": "NodeTableRow",
+							"Data": "tr",
+							"Children": [
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "想做什么"
+										}
+									]
+								},
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "用什么"
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "收藏经常重读的段落"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20210104091316-ltmnzg9",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "书签"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "把不同笔记里的书摘按主题归类"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20210104091316-zxotarc",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "标签"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "给一段长文取个简短的名字，保留原文"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20210613004126-79loyta",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "命名"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "用几个不同的叫法查找同一段文字"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261012014537-q7fxlnn",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "别名"
+								}
+							]
+						}
+					]
 				}
 			]
 		},
@@ -29,7 +202,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210104091316-ltmnzg9",
-				"updated": "20261024161440"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -47,12 +220,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210104091316-lz5jshd",
-				"updated": "20210702231322"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "从块标菜单打开属性面板，填入书签名称。"
+					"Data": "书签是块属性，可从块标菜单设置。"
 				}
 			]
 		},
@@ -61,26 +234,17 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210104091316-5vwheuz",
-				"updated": "20261024161440"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "收藏的内容块会列在书签面板中（"
+					"Data": "在书签面板中查看收藏的块（"
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "Alt"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "+"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "3"
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Alt+3"
 				},
 				{
 					"Type": "NodeText",
@@ -88,21 +252,12 @@
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "Control"
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "⌃3"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "+"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "3"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "）。取消收藏时，清空块的书签属性，或使用书签面板中的删除操作；这只移除书签，不会删除内容块。"
+					"Data": "）。清空书签属性或从面板中删除书签，都会保留原块。"
 				}
 			]
 		},
@@ -112,7 +267,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210104091316-zxotarc",
-				"updated": "20261128144607"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -121,7 +276,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "标签"
+					"Data": "添加标签"
 				}
 			]
 		},
@@ -130,12 +285,48 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128142011-z9e16if",
-				"updated": "20261128142011"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "要直接输入标签，请先在编辑器设置中启用行内标签语法。"
+					"Data": "如果输入标签后仍显示为普通文字，检查 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "设置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "编辑器"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Markdown 行级语法"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "标签语法"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 是否已启用。"
 				}
 			]
 		},
@@ -143,12 +334,13 @@
 			"ID": "20210104091316-2w9o7q2",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20210104091316-2w9o7q2"
+				"id": "20210104091316-2w9o7q2",
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在标签名前后各加一个 "
+					"Data": "标签名前后各加一个 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -157,7 +349,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。例如，输入 "
+					"Data": "，例如 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -166,7 +358,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，就能给这个块加上「阅读」标签。"
+					"Data": "。"
 				}
 			]
 		},
@@ -202,16 +394,117 @@
 			]
 		},
 		{
-			"ID": "20210104091316-gt0utcz",
-			"Type": "NodeParagraph",
+			"ID": "20261226081200-h88c189",
+			"Type": "NodeHeading",
 			"Properties": {
-				"id": "20210104091316-gt0utcz",
-				"updated": "20260810212846"
+				"id": "20261226081200-h88c189",
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "打开标签面板（"
+					"Data": "查找带标签的内容"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20210104091316-gt0utcz",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20210104091316-gt0utcz",
+				"updated": "20261226122605"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在标签面板（"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Alt+4"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，macOS 为 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "⌃4"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）中，按住 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Ctrl"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "（macOS 为 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "⌘"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）点击多个标签可组合搜索。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-v4180dy",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-v4180dy",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "要优先查看反链，在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "设置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "编辑器"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "行为"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "标签点击行为"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中更改默认操作。按住 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -220,57 +513,172 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​+"
+					"Data": "（macOS 为 "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "4"
+					"TextMarkTextContent": "⌥"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " / "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "⌃"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "+"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "4"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​）。在桌面端点击标签，会在全局搜索中显示匹配的内容块。要移除内容块上的标签，直接在块中删除该标签即可。"
+					"Data": "）点击可临时使用另一种操作。"
 				}
 			]
 		},
 		{
-			"ID": "20261124191611-m3n9h5v",
+			"ID": "20261226081200-svhjycb",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261124191611-m3n9h5v",
-				"updated": "20261124191611"
+				"id": "20261226081200-svhjycb",
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "移动端可在文档顶部点 "
+					"Data": "文档顶部的标签也会出现在标签反链中。普通标签不计入块引用次数。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-vselzni",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-vselzni",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "用标签引用文档"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261225090500-qeefxi2",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261225090500-qeefxi2",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在 "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "添加标签"
+					"TextMarkTextContent": "设置"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，给整篇文档加标签。"
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "编辑器"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "行为"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中启用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "标签作为引用"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，新输入的行级标签会按完整标签名关联文档。目标笔记本中没有同名文档时，会先保留为 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261219162727-beybdpo",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "预引用"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。出现唯一匹配时，思源会自动关联。"
+				}
+			]
+		},
+		{
+			"ID": "20261225090500-x84brcs",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261225090500-x84brcs",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "有多篇同名文档时，在预引用面板中选定目标，会关联这一组里该标签的所有预引用。普通预引用单独处理。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-o47hart",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-o47hart",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "要让某一处标签停止关联，在该行级标签的菜单中选择 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "转为普通标签"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。它仍会出现在标签反链中，但不再自动关联文档。若将引用转移到非文档块，标签也会保留原名，停止按文档标题关联。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-df41ckp",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-df41ckp",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "重命名和删除标签"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261226081200-vk7g2yi",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-vk7g2yi",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在正文中修改或删除行级标签只影响这一处。"
 				}
 			]
 		},
@@ -298,22 +706,68 @@
 			]
 		},
 		{
+			"ID": "20261226081200-jo3kvuy",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-jo3kvuy",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "重命名还会更改该标签及其子标签关联的文档标题，确认前请核对文档数量。只要有一个关联标题含有富文本格式，整次重命名就会取消。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-ise4kns",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-ise4kns",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "删除标签会保留关联文档。删除文档后，原来的标签式引用会退回预引用，以后仍可自动关联。"
+				}
+			]
+		},
+		{
+			"ID": "20261227105513-ko3kits",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261227105513-ko3kits",
+				"updated": "20261227105513"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在标签面板顶部选择 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "多选"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，可一次选中最多 100 个标签，选中父标签不会自动选中子标签。删除前请核对完整列表，包括筛选后隐藏的选择，并确认要从哪些数据库移出自动收集的条目。可一次撤销整批操作。"
+				}
+			]
+		},
+		{
 			"ID": "20230928114125-0cw4gus",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230928114125-0cw4gus",
-				"updated": "20230928114129"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "注意"
-				},
-				{
 					"Type": "NodeText",
-					"Data": "​"
+					"Data": "书签和标签的命名限制"
 				}
 			]
 		},
@@ -498,12 +952,12 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128142011-7snt4hn",
-				"updated": "20261128142011"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "标签排序参考"
+					"Data": "标签排序"
 				}
 			],
 			"HeadingLevel": 2
@@ -513,12 +967,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261118205131-bd54f93",
-				"updated": "20261128144607"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在标签面板中清除筛选条件，选择 "
+					"Data": "要调整同级标签的顺序，先清除标签面板的筛选条件，再用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -536,7 +990,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，再拖动同一级的标签调整顺序。移动端要先长按再拖动。排序会随工作空间数据保存。删除标签后再新建同名标签，它会排在同级已排序的标签之后。"
+					"Data": "。移动端需长按后拖动。顺序会随工作空间数据保存。删除标签后再新建同名标签，它会排在同级已排序的标签之后。"
 				}
 			]
 		},
@@ -545,13 +999,9 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261118220329-7cb10bd",
-				"updated": "20261128144607"
+				"updated": "20261226112200"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在标签面板中选择 "
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -568,7 +1018,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，即可按标签最近一次添加到文档或内容块的时间排列同级标签。添加时间未知的标签排在末尾。"
+					"Data": " 依据标签上次添加到文档或内容块的时间排列同级标签。添加时间未知的标签排在末尾。"
 				}
 			]
 		}

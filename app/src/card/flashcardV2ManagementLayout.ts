@@ -1,6 +1,13 @@
 import {escapeAttr, escapeHtml} from "../util/escape";
 import {flashcardV2ReviewDay} from "./flashcardV2Calendar";
 
+export const flashcardManagementTitle = (name: string, scope: "deck" | "document" | "notebook" | undefined,
+    lang: Record<string, string>) => {
+    if (scope === "deck") { return lang.flashcardManageDeckTitle.replace("${name}", () => name); }
+    if (scope === "document") { return lang.flashcardManageDocumentTitle.replace("${name}", () => name); }
+    return name;
+};
+
 export const flashcardManagementColumns = [
     {key: "flag", label: "flashcardFlag", width: 42, min: 38},
     {key: "front", label: "flashcardManagementQA", width: 220, min: 220, flexible: true},
@@ -13,7 +20,7 @@ export const flashcardManagementColumns = [
     {key: "interval", label: "flashcardInterval", width: 58, min: 48, sortable: true},
     {key: "difficulty", label: "flashcardDifficulty", width: 65, min: 50, sortable: true},
     {key: "stability", label: "flashcardStability", width: 66, min: 54, sortable: true},
-    {key: "tags", label: "tag", width: 150, min: 78},
+    {key: "tags", label: "flashcardTag", width: 150, min: 78},
 ] as const;
 
 type TColumn = typeof flashcardManagementColumns[number];
@@ -124,10 +131,15 @@ export const bindFlashcardManagementColumns = (list: HTMLElement, columns: IFlas
         const cell = find(handle);
         const column = columns.find(item => item.key === cell.dataset.managementColumn);
         const definition = definitions.get(column.key);
+        const trackWidth = () => {
+            // 表头两侧的留白也占用网格列宽，拖动和键盘调宽时都要计入。
+            const style = getComputedStyle(cell);
+            return cell.offsetWidth + parseFloat(style.marginInlineStart) + parseFloat(style.marginInlineEnd);
+        };
         let pointer: {id: number; start: number; width: number; previous: number};
         handle.addEventListener("pointerdown", event => {
             if (event.button !== 0 || pointer) { return; }
-            pointer = {id: event.pointerId, start: event.clientX, width: cell.offsetWidth, previous: column.width};
+            pointer = {id: event.pointerId, start: event.clientX, width: trackWidth(), previous: column.width};
             handle.setPointerCapture(pointer.id);
             event.preventDefault();
         }, options);
@@ -148,6 +160,12 @@ export const bindFlashcardManagementColumns = (list: HTMLElement, columns: IFlas
             pointer = undefined;
             refresh();
         }, options);
+        handle.addEventListener("dblclick", () => {
+            if (column.width === undefined) { return; }
+            column.width = undefined;
+            refresh();
+            save();
+        }, options);
         handle.addEventListener("keydown", event => {
             const step = event.key === "ArrowLeft" ? -1 : event.key === "ArrowRight" ? 1 : 0;
             if (!step) { return; }
@@ -157,12 +175,89 @@ export const bindFlashcardManagementColumns = (list: HTMLElement, columns: IFlas
                 move(cell, sibling instanceof HTMLElement && sibling.hasAttribute("data-management-column") ? sibling : undefined);
                 handle.focus();
             } else {
-                column.width = clampWidth(definition, cell.offsetWidth + step * direction() * 8);
+                column.width = clampWidth(definition, trackWidth() + step * direction() * 8);
                 refresh();
                 save();
             }
         }, options);
     });
+};
+
+export const bindFlashcardSidebarSearch = (groups: HTMLElement, expandedTags: Set<string>, close: string, signal: AbortSignal) => {
+    const options = {signal};
+    let refreshDecks: () => void;
+    groups.querySelectorAll<HTMLButtonElement>("[data-section-search]").forEach(toggle => {
+        const section = toggle.parentElement.querySelector<HTMLButtonElement>("[data-section-toggle]");
+        const panel = toggle.parentElement.nextElementSibling as HTMLElement;
+        const input = panel.querySelector<HTMLInputElement>("input");
+        const empty = panel.querySelector<HTMLElement>('[role="status"]');
+        const decks = toggle.dataset.sectionSearch === "decks";
+        const branches = panel.querySelectorAll<HTMLDetailsElement>("[data-management-tag]");
+        let saved: Set<HTMLDetailsElement>;
+        branches.forEach(branch => branch.addEventListener("toggle", () => {
+            if (saved) { return; }
+            if (branch.open) { expandedTags.add(branch.dataset.managementTag); }
+            else { expandedTags.delete(branch.dataset.managementTag); }
+        }, options));
+        const filter = () => {
+            const query = input.value.trim().toLowerCase();
+            let found = false;
+            if (decks) {
+                panel.querySelectorAll<HTMLButtonElement>("[data-deck-id]").forEach(button => {
+                    const match = !query || !!button.dataset.deckId && button.title.toLowerCase().includes(query);
+                    button.classList.toggle("fn__none", !match);
+                    found ||= match;
+                });
+            } else {
+                // 从叶子向上保留匹配标签的路径，搜索期间的展开操作不改变原有状态。
+                if (query && !saved) { saved = new Set([...branches].filter(branch => branch.open)); }
+                const parents = new Set<HTMLElement>();
+                for (const button of [...panel.querySelectorAll<HTMLButtonElement>("[data-tag-id]")].reverse()) {
+                    const item = button.parentElement;
+                    const match = parents.has(item) || button.title.toLowerCase().includes(query);
+                    item.classList.toggle("fn__none", !match);
+                    if (match) {
+                        found = true;
+                        const parent = item.parentElement.closest("li");
+                        if (parent) { parents.add(parent); }
+                    }
+                    const branch = button.nextElementSibling;
+                    if (branch instanceof HTMLDetailsElement && saved) {
+                        branch.classList.toggle("fn__none", !!query && !parents.has(item));
+                        branch.open = query ? parents.has(item) : saved.has(branch);
+                    }
+                }
+                if (!query) { saved = undefined; }
+            }
+            empty.classList.toggle("fn__none", !query || found);
+        };
+        if (decks) { refreshDecks = () => { if (input.value) { filter(); } }; }
+        const show = (open: boolean) => {
+            toggle.setAttribute("aria-expanded", String(open));
+            toggle.setAttribute("aria-label", open ? close : input.placeholder);
+            toggle.querySelector("use").setAttribute("href", open ? "#iconClose" : "#iconSearch");
+            input.classList.toggle("fn__none", !open);
+            if (open) {
+                if (panel.hidden) { section.click(); }
+                if (decks) { groups.scrollTop = 0; }
+                input.focus();
+                input.scrollIntoView({block: "nearest"});
+            } else {
+                input.value = "";
+                filter();
+                toggle.focus();
+            }
+        };
+        toggle.addEventListener("click", () => show(input.classList.contains("fn__none")), options);
+        input.addEventListener("input", filter, options);
+        input.addEventListener("keydown", event => {
+            if (event.isComposing || event.key !== "Escape") { return; }
+            event.preventDefault();
+            event.stopPropagation();
+            show(false);
+        }, options);
+    });
+    return refreshDecks;
 };
 
 export const renderFlashcardManagementTagTree = (tags: {id: string; name: string; parentID?: string}[],

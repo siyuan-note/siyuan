@@ -26,15 +26,30 @@ type FlashcardV2AdvancedPreview struct {
 }
 
 // PreviewFlashcardV2AdvancedSource 读取独立源快照，不打开闪卡存储或触发旧格式迁移。
-func PreviewFlashcardV2AdvancedSource(ctx context.Context, request flashcardv2.AdvancedSourceRequest) (FlashcardV2AdvancedPreview, error) {
-	return previewFlashcardV2AdvancedSource(ctx, request, readFlashcardV2DraftDOMs)
+func PreviewFlashcardV2AdvancedSource(ctx context.Context, request flashcardv2.AdvancedSourceRequest,
+	pendingIDs ...string) (FlashcardV2AdvancedPreview, error) {
+	return previewFlashcardV2AdvancedSource(ctx, request, readFlashcardV2DraftDOMs, pendingIDs...)
 }
 
 func previewFlashcardV2AdvancedSource(ctx context.Context, request flashcardv2.AdvancedSourceRequest,
-	readDOMs func(context.Context, []string) (map[string]string, func() error, error)) (FlashcardV2AdvancedPreview, error) {
+	readDOMs func(context.Context, []string) (map[string]string, func() error, error), pendingIDs ...string) (FlashcardV2AdvancedPreview, error) {
 	models, err := flashcardv2.PreviewAdvancedSource(request)
 	if err != nil {
 		return FlashcardV2AdvancedPreview{}, err
+	}
+	// 仅预览允许显式声明未写入的标记。来源块仍从磁盘读取和校验，返回的快照不包含客户端草稿。
+	persisted := request.InlineOcclusions
+	if len(pendingIDs) > 0 {
+		pending := make(map[string]bool, len(pendingIDs))
+		for _, id := range pendingIDs {
+			pending[id] = true
+		}
+		persisted = slices.DeleteFunc(slices.Clone(persisted), func(mark flashcardv2.AdvancedInlineOcclusion) bool {
+			return pending[mark.ID]
+		})
+		if len(persisted)+len(pendingIDs) != len(request.InlineOcclusions) {
+			return FlashcardV2AdvancedPreview{}, errors.New("pending inline occlusion IDs must be unique and belong to the draft")
+		}
 	}
 	blockIDs := slices.Clone(request.BlockIDs)
 	if request.Mode == flashcardv2.AdvancedModeImageOcclusion {
@@ -48,7 +63,7 @@ func previewFlashcardV2AdvancedSource(ctx context.Context, request flashcardv2.A
 	if err != nil {
 		return FlashcardV2AdvancedPreview{}, err
 	}
-	if err = validateFlashcardV2AdvancedSourceDOM(request.BlockIDs, request.InlineOcclusions, request.Mode,
+	if err = validateFlashcardV2AdvancedSourceDOM(request.BlockIDs, persisted, request.Mode,
 		request.ImageConfig, func(id string) string { return doms[id] }); err != nil {
 		return FlashcardV2AdvancedPreview{}, err
 	}
@@ -64,7 +79,7 @@ func previewFlashcardV2AdvancedSource(ctx context.Context, request flashcardv2.A
 func readFlashcardV2DraftDOMs(ctx context.Context, ids []string) (map[string]string, func() error, error) {
 	doms := make(map[string]string, len(ids))
 	fingerprints := map[string][sha256.Size]byte{}
-	lute := util.NewLute()
+	lute := NewLute()
 	for _, id := range ids {
 		if err := ctx.Err(); err != nil {
 			return nil, nil, err
@@ -100,7 +115,7 @@ func readFlashcardV2DraftDOMs(ctx context.Context, ids []string) (map[string]str
 			return nil, nil, errors.New("draft source changed during preview")
 		}
 		fingerprints[path] = digest
-		doms[id] = lute.RenderNodeBlockDOM(cleanRenderNode(node, false))
+		doms[id] = renderSourceBlockDOM(node, lute, nil)
 	}
 	verify := func() error {
 		for path, expected := range fingerprints {

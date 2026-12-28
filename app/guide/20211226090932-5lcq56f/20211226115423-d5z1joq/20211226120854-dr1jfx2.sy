@@ -7,7 +7,7 @@
 		"id": "20211226120854-dr1jfx2",
 		"title": "編輯器",
 		"type": "doc",
-		"updated": "20261128142325"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128142325-os3lno0",
-				"updated": "20261128142325"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -53,12 +53,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128142325-9k3c6qh",
-				"updated": "20261128142325"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "若要移動整段或變更區塊類型，請參閱「選取和操作內容區塊」。若要調整文字格式，請參閱「排版元素」。"
+					"Data": "拖曳段落左側的區塊標可移動整段，也可開啟選單，將段落轉成標題、清單等其他類型。"
 				}
 			]
 		},
@@ -67,7 +67,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240508002750-y6o1hwr",
-				"updated": "20240508002750"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -75,7 +75,7 @@
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20211226121319-emrk2yy",
 					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "排版元素"
+					"TextMarkTextContent": "Markdown 與排版元素"
 				}
 			]
 		},
@@ -131,6 +131,23 @@
 			]
 		},
 		{
+			"ID": "20261226081200-qkx5l4n",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-qkx5l4n",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261226081200-kpyvho8",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "心智圖"
+				}
+			]
+		},
+		{
 			"ID": "20261101145217-55e7aeb",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -153,7 +170,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260920102915-zr83okq",
-				"updated": "20260920102915"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -163,71 +180,16 @@
 			]
 		},
 		{
-			"ID": "20260920102915-kqmazhq",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260920102915-kqmazhq",
-				"updated": "20260920102915"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設定"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "編輯器"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "拼寫檢查"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中啟用此功能。拼寫錯誤會以波浪線標記。"
-				}
-			]
-		},
-		{
-			"ID": "20260920102915-2zycdok",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260920102915-2zycdok",
-				"updated": "20260920102915"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在桌面版，以滑鼠右鍵點選帶波浪線的單詞，可選用糾錯建議或將單詞加入詞典。"
-				}
-			]
-		},
-		{
 			"ID": "20260920102915-yi3fmra",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260920102915-yi3fmra",
-				"updated": "20260920102915"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在瀏覽器裡使用思源時，請先在瀏覽器設定中啟用拼字檢查並選擇語言。在 Chrome 中，按住 "
+					"Data": "在 Chrome 中使用思源時，先在瀏覽器設定裡選擇拼字檢查語言，再按住 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -236,21 +198,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 並以滑鼠右鍵點選有波浪線的單字，就能開啟瀏覽器的拼字選單。"
-				}
-			]
-		},
-		{
-			"ID": "20260920102915-3dmr3wm",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260920102915-3dmr3wm",
-				"updated": "20260920102915"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "如果沒看到波浪線，請點選正文，稍等片刻。"
+					"Data": " 並以滑鼠右鍵點選有波浪線的單字，開啟瀏覽器的拼字選單。"
 				}
 			]
 		},
@@ -260,7 +208,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260928091724-sj0935a",
-				"updated": "20261024164212"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -274,12 +222,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260927164841-m2ossua",
-				"updated": "20261012014859"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "斜線選單在桌面版預設開啟，行動端預設關閉。若要在手機上使用，請開啟 "
+					"Data": "手機上的斜線選單需要在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -302,85 +250,91 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
+					"TextMarkTextContent": "控制"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
 					"TextMarkTextContent": "選單和按鈕的顯隱與排序"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，在自訂方案中開啟斜線選單，再啟用該方案。"
+					"Data": " 中透過自訂方案啟用。"
 				}
 			]
 		},
 		{
-			"ID": "20261020212341-t4poa9r",
+			"ID": "20261024163013-4gm4g2v",
 			"Type": "NodeHeading",
 			"Properties": {
-				"id": "20261020212341-t4poa9r",
-				"updated": "20261128144607"
+				"id": "20261024163013-4gm4g2v",
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "文件底部反向連結"
+					"Data": "自訂選單方案"
 				}
 			],
-			"HeadingLevel": 2
+			"HeadingLevel": 3
 		},
 		{
-			"ID": "20261020212341-jm2bq0l",
+			"ID": "20260927164841-7yj0cwc",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261020212341-jm2bq0l",
-				"updated": "20261128144607"
+				"id": "20260927164841-7yj0cwc",
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "啟用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設定"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "編輯器"
-				},
+					"Data": "新建的空白工作空間預設使用完整方案。你可以在歡迎畫面切換到簡潔方案。若要調整選單，請先複製內建方案，再修改並啟用副本。方案只儲存在本機。"
+				}
+			]
+		},
+		{
+			"ID": "20261024161816-pfvthcv",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024161816-pfvthcv",
+				"updated": "20261024164212"
+			},
+			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "雙向連結"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "在文件底部顯示反向連結面板"
-				},
+					"Data": "基於簡潔或完整方案建立的自訂方案會跟隨新版的預設設定，手動調整過的顯隱和順序會保留。"
+				}
+			]
+		},
+		{
+			"ID": "20261024164212-wikmk7m",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024164212-wikmk7m",
+				"updated": "20261226112200"
+			},
+			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": " 後，文末會列出反向連結和提及，沒有結果時自動隱藏。在同一頁的 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "反向連結正文字級"
-				},
+					"Data": "調整或重設選單順序前，請先清空搜尋框。重設順序不會改變項目的顯示狀態或停靠欄位置。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-0vsss95",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-0vsss95",
+				"updated": "20261226112200"
+			},
+			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": " 中可調整展開後的字級，設為 0 則沿用預設值。"
+					"Data": "匯入方案會保留既有方案和目前的選擇。若要使用新方案，需手動啟用。"
 				}
 			]
 		},
@@ -389,7 +343,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128142325-nxtmewp",
-				"updated": "20261128142325"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -405,63 +359,9 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20211226120929-w3xe2c2",
-				"updated": "20261128144607"
+				"updated": "20261226140651"
 			},
 			"Children": [
-				{
-					"ID": "20211226120929-btprmx1",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20211226120929-btprmx1"
-					},
-					"Children": [
-						{
-							"ID": "20211226120929-cgh5ydf",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20211226120929-cgh5ydf"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "段落、圖片和清單都能以區塊為單位移動"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20211226120929-6aoskrv",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20211226120929-6aoskrv",
-						"updated": "20211228134934"
-					},
-					"Children": [
-						{
-							"ID": "20211226120929-t7gyqbj",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20211226120929-t7gyqbj",
-								"updated": "20211228134934"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "清單中的子項目可以縮排，也可以和父項目靠左對齊"
-								}
-							]
-						}
-					]
-				},
 				{
 					"ID": "20211226120929-ix7bsgq",
 					"Type": "NodeListItem",
@@ -471,7 +371,7 @@
 					},
 					"Properties": {
 						"id": "20211226120929-ix7bsgq",
-						"updated": "20260809232000"
+						"updated": "20261226140651"
 					},
 					"Children": [
 						{
@@ -479,12 +379,19 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20211226120929-j8rvpt2",
-								"updated": "20260809232000"
+								"updated": "20261226140651"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "只想看某一節時，可以聚焦到該節的標題區塊"
+									"Data": "將一節內容獨立成新文件，或將一份文件"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20211226120500-5g12nsc",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "併入另一份文件"
 								}
 							]
 						}
@@ -498,19 +405,32 @@
 						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20211226120929-orei0b9"
+						"id": "20211226120929-orei0b9",
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
 							"ID": "20211226120929-x0hrp4q",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20211226120929-x0hrp4q"
+								"id": "20211226120929-x0hrp4q",
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "瀏覽長文件時，思源會隨捲動分段載入內容"
+									"Data": "用"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20211226122008-hsi1yp3",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "標題自動編號"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "顯示各節的層級"
 								}
 							]
 						}
@@ -545,73 +465,130 @@
 			]
 		},
 		{
-			"ID": "20261024163013-4gm4g2v",
+			"ID": "20261226081200-rs6g7r1",
 			"Type": "NodeHeading",
 			"Properties": {
-				"id": "20261024163013-4gm4g2v",
-				"updated": "20261128142325"
+				"id": "20261226081200-rs6g7r1",
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "自訂選單方案"
+					"Data": "閱讀長文件"
 				}
 			],
-			"HeadingLevel": 3
+			"HeadingLevel": 2
 		},
 		{
-			"ID": "20260927164841-7yj0cwc",
+			"ID": "20261226081200-9t3nle6",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260927164841-7yj0cwc",
-				"updated": "20261030103731"
+				"id": "20261226081200-9t3nle6",
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "首次開啟空白工作空間時，略過選擇會使用完整方案。若要調整選單，請先複製內建方案，再修改並啟用副本。拖曳項目前先清空搜尋框。方案只儲存在本機。"
+					"Data": "用"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20211226120415-oalx1x3",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "聚焦"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "單獨檢視一節。拖曳大綱中的標題會一併移動整節內容。"
 				}
 			]
 		},
 		{
-			"ID": "20261024161816-pfvthcv",
+			"ID": "20261226081200-b4ycfrt",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261024161816-pfvthcv",
-				"updated": "20261024164212"
+				"id": "20261226081200-b4ycfrt",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "基於簡潔或完整方案建立的自訂方案會跟隨新版的預設設定，手動調整過的顯隱和順序會保留。"
+					"Data": "長文件會分段載入。若要跨段選取尚未顯示的內容，可用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "更多"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "載入全部內容"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 載入全文。經常來回捲動時，"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "更多"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "保持已載入的內容"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 可減少重複載入，但會占用較多記憶體。"
 				}
 			]
 		},
 		{
-			"ID": "20261024164212-wikmk7m",
-			"Type": "NodeParagraph",
+			"ID": "20261226081200-hqwxm9t",
+			"Type": "NodeHeading",
 			"Properties": {
-				"id": "20261024164212-wikmk7m",
-				"updated": "20261024164212"
+				"id": "20261226081200-hqwxm9t",
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "清空搜尋框後，可重設某一層級或全部選單的排序。重設不會改變項目的顯隱或停靠欄位置。"
+					"Data": "避免誤改內文"
 				}
-			]
+			],
+			"HeadingLevel": 2
 		},
 		{
-			"ID": "20261107104457-iip2m2r",
+			"ID": "20261226081200-mxsofdu",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261107104457-iip2m2r",
-				"updated": "20261107224449"
+				"id": "20261226081200-mxsofdu",
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "若要精簡引用搜尋結果，可在自訂方案的 "
+					"Data": "若只想鎖定一份文件的內文，請先關閉全域的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -625,38 +602,52 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "引用"
+					"TextMarkTextContent": "行為"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中分別隱藏 "
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "新建文件"
+					"TextMarkTextContent": "只讀模式"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "、"
+					"Data": "，再於該文件中啟用 "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "新建子文件"
+					"TextMarkTextContent": "更多"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 和 "
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "選擇位置新增文件"
+					"TextMarkTextContent": "只讀模式"
 				},
 				{
 					"Type": "NodeText",
 					"Data": "。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-wrxj0rr",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-wrxj0rr",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "鎖定編輯只能避免在編輯器裡誤改內文。仍可修改文件標題、批次取代文字或透過 API 寫入。"
 				}
 			]
 		}

@@ -6,35 +6,47 @@
 		"id": "20211226122728-cnqf7rz",
 		"title": "區塊超連結",
 		"type": "doc",
-		"updated": "20261211132203"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20211226122740-cgomf0c",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20211226122740-cgomf0c",
-				"updated": "20261211132203"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "概述"
-				}
-			]
-		},
 		{
 			"ID": "20211226122740-kk4ouz2",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20211226122740-kk4ouz2",
-				"updated": "20261211132203"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "把以 "
+					"Data": "用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "區塊標選單"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "複製"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "複製區塊超連結"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 取得的 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -43,22 +55,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 開頭的連結貼到瀏覽器或其他支援連結的應用程式，就可以從那裡開啟思源桌面端，跳到對應的區塊。"
-				}
-			]
-		},
-		{
-			"ID": "20211226122740-u3u7oza",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20211226122740-u3u7oza",
-				"updated": "20261128151639"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "複製並開啟一個區塊連結"
+					"Data": " 連結可以放進行事曆或工作清單，從其他應用程式直接回到筆記中的這一段。"
 				}
 			]
 		},
@@ -67,92 +64,175 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128151639-jhuhnu4",
-				"updated": "20261128151639"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "開啟連結前，先在思源中開啟目標區塊所在的筆記本。傳送連結不會分享筆記內容，接收人仍需有權存取原文。"
+					"Data": "請先在思源中開啟目標區塊所在的筆記本。連結只標示位置，收到連結的人仍須有權存取原文。要讓其他人在線上閱讀筆記，請使用"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240517031052-mgoxs16",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "發布服務"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
 				}
 			]
 		},
 		{
-			"ID": "20261128151639-44blcb4",
-			"Type": "NodeList",
+			"ID": "20211226122740-42passj",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20261128151639-44blcb4",
-				"updated": "20261128151639"
+				"id": "20211226122740-42passj",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"ID": "20211226122740-32793j4",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20211226122740-32793j4",
-						"updated": "20261128151654"
-					},
-					"Children": [
-						{
-							"ID": "20211226122740-0ub46as",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20211226122740-0ub46as",
-								"updated": "20261128151654"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": ""
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "區塊標菜單"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "複製"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "複製區塊超連結"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ""
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "定位到內容區塊或資料庫條目"
 				}
-			],
-			"ListData": {}
+			]
+		},
+		{
+			"ID": "20211226122740-4qaa4jj",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20211226122740-4qaa4jj",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "區塊超連結的格式為 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "siyuan://blocks/{id}"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。在連結末尾加上 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "?focus=1"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 可聚焦到該區塊，加上 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "?fullscreen=1"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 可全螢幕開啟。合併使用時寫成 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "?focus=1&fullscreen=1"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "例如，"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "a",
+					"TextMarkAHref": "siyuan://blocks/20211226115745-zr6pkjl?focus=1&fullscreen=1",
+					"TextMarkTextContent": "這個連結"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "會全螢幕聚焦到入門練習。"
+				}
+			]
+		},
+		{
+			"ID": "20220312232908-01dtfft",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20220312232908-01dtfft",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "要直接開啟資料庫中的某一筆記錄，請使用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "複製條目超連結"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。連結中的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "avItemID"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 指定記錄，"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "avStandalone=1"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 讓它單獨開啟。請一併保留檢視和分組參數 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "avViewID"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "avGroupID"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
+				}
+			]
 		},
 		{
 			"ID": "20261128151639-8dj63cc",
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128151639-8dj63cc",
-				"updated": "20261128151639"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "無法開啟時：檢查系統協定註冊"
+					"Data": "在其他應用程式中無法開啟連結怎麼辦？"
 				}
 			],
 			"HeadingLevel": 2
@@ -163,7 +243,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20211226122740-ndxef8x",
-				"updated": "20261128151654"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -212,7 +292,7 @@
 					},
 					"Properties": {
 						"id": "20220407101252-wamwefo",
-						"updated": "20261016202635"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -220,12 +300,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20220407101310-jo4kw2b",
-								"updated": "20220407101310"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "在 Linux 上請嘗試如下步驟"
+									"Data": "在 Linux 上，請檢查思源的桌面項目檔案和預設的通訊協定處理程式"
 								}
 							]
 						},
@@ -235,7 +315,7 @@
 							"ListData": {},
 							"Properties": {
 								"id": "20220407101310-bgqqmi9",
-								"updated": "20261016202635"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -247,19 +327,38 @@
 									},
 									"Properties": {
 										"id": "20220407101310-fahpj3n",
-										"updated": "20261016111305"
+										"updated": "20261226081200"
 									},
 									"Children": [
 										{
 											"ID": "20220407101310-wyg6c0l",
 											"Type": "NodeParagraph",
 											"Properties": {
-												"id": "20220407101310-wyg6c0l"
+												"id": "20220407101310-wyg6c0l",
+												"updated": "20261226081200"
 											},
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "建立或者找到 "
+													"Data": "將思源的 "
+												},
+												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "code",
+													"TextMarkTextContent": ".desktop"
+												},
+												{
+													"Type": "NodeText",
+													"Data": " 檔案複製到使用者的應用程式目錄（通常為 "
+												},
+												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "code",
+													"TextMarkTextContent": "$HOME/.local/share/applications"
+												},
+												{
+													"Type": "NodeText",
+													"Data": "），再編輯副本。以下以 "
 												},
 												{
 													"Type": "NodeTextMark",
@@ -268,7 +367,7 @@
 												},
 												{
 													"Type": "NodeText",
-													"Data": " 文件，並開啟編輯"
+													"Data": " 為例"
 												}
 											]
 										},
@@ -278,7 +377,7 @@
 											"ListData": {},
 											"Properties": {
 												"id": "20220407101310-8yliefs",
-												"updated": "20261016111305"
+												"updated": "20261226081200"
 											},
 											"Children": [
 												{
@@ -344,16 +443,22 @@
 														"Marker": "Kg=="
 													},
 													"Properties": {
-														"id": "20220407101310-888xsgc"
+														"id": "20220407101310-888xsgc",
+														"updated": "20261226081200"
 													},
 													"Children": [
 														{
 															"ID": "20220407101310-4s4xsu5",
 															"Type": "NodeParagraph",
 															"Properties": {
-																"id": "20220407101310-4s4xsu5"
+																"id": "20220407101310-4s4xsu5",
+																"updated": "20261226081200"
 															},
 															"Children": [
+																{
+																	"Type": "NodeText",
+																	"Data": "確認 "
+																},
 																{
 																	"Type": "NodeTextMark",
 																	"TextMarkType": "code",
@@ -361,7 +466,7 @@
 																},
 																{
 																	"Type": "NodeText",
-																	"Data": " 末尾加入 "
+																	"Data": " 這一行可接收連結。已有 "
 																},
 																{
 																	"Type": "NodeTextMark",
@@ -370,12 +475,57 @@
 																},
 																{
 																	"Type": "NodeText",
-																	"Data": "，即 "
+																	"Data": " 或 "
 																},
 																{
 																	"Type": "NodeTextMark",
 																	"TextMarkType": "code",
-																	"TextMarkTextContent": "Exec=可執行文件路徑 %u"
+																	"TextMarkTextContent": "%U"
+																},
+																{
+																	"Type": "NodeText",
+																	"Data": " 就不必重複加入。若有 "
+																},
+																{
+																	"Type": "NodeTextMark",
+																	"TextMarkType": "code",
+																	"TextMarkTextContent": "%f"
+																},
+																{
+																	"Type": "NodeText",
+																	"Data": " 或 "
+																},
+																{
+																	"Type": "NodeTextMark",
+																	"TextMarkType": "code",
+																	"TextMarkTextContent": "%F"
+																},
+																{
+																	"Type": "NodeText",
+																	"Data": "，請改為 "
+																},
+																{
+																	"Type": "NodeTextMark",
+																	"TextMarkType": "code",
+																	"TextMarkTextContent": "%u"
+																},
+																{
+																	"Type": "NodeText",
+																	"Data": " 或 "
+																},
+																{
+																	"Type": "NodeTextMark",
+																	"TextMarkType": "code",
+																	"TextMarkTextContent": "%U"
+																},
+																{
+																	"Type": "NodeText",
+																	"Data": "，否則在末尾加上空格和 "
+																},
+																{
+																	"Type": "NodeTextMark",
+																	"TextMarkType": "code",
+																	"TextMarkTextContent": "%u"
 																}
 															]
 														}
@@ -394,7 +544,7 @@
 									},
 									"Properties": {
 										"id": "20220407101310-m7boufe",
-										"updated": "20261016202635"
+										"updated": "20261226081200"
 									},
 									"Children": [
 										{
@@ -402,12 +552,12 @@
 											"Type": "NodeParagraph",
 											"Properties": {
 												"id": "20220407101310-hy9ktdu",
-												"updated": "20220407101441"
+												"updated": "20261226081200"
 											},
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "執行以下命令"
+													"Data": "儲存後在終端機執行下列命令，請換成實際的檔名"
 												}
 											]
 										},
@@ -416,7 +566,8 @@
 											"Type": "NodeCodeBlock",
 											"IsFencedCodeBlock": true,
 											"Properties": {
-												"id": "20220407101310-nwr54ao"
+												"id": "20220407101310-nwr54ao",
+												"updated": "20261226081200"
 											},
 											"Children": [
 												{
@@ -425,11 +576,11 @@
 												},
 												{
 													"Type": "NodeCodeBlockFenceInfoMarker",
-													"CodeBlockInfo": "amF2YQ=="
+													"CodeBlockInfo": "YmFzaA=="
 												},
 												{
 													"Type": "NodeCodeBlockCode",
-													"Data": "sudo update-desktop-database\nxdg-mime default siyuan.desktop x-scheme-handler/siyuan\nxdg-settings set default-url-scheme-handler siyuan siyuan.desktop\n"
+													"Data": "update-desktop-database \"${XDG_DATA_HOME:-$HOME/.local/share}/applications\"\nxdg-mime default siyuan.desktop x-scheme-handler/siyuan\nxdg-settings set default-url-scheme-handler siyuan siyuan.desktop\n"
 												},
 												{
 													"Type": "NodeCodeBlockFenceCloseMarker",
@@ -466,108 +617,6 @@
 							]
 						}
 					]
-				}
-			]
-		},
-		{
-			"ID": "20211226122740-42passj",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20211226122740-42passj",
-				"updated": "20261128151639"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "參考：連結格式"
-				}
-			]
-		},
-		{
-			"ID": "20211226122740-4qaa4jj",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20211226122740-4qaa4jj",
-				"updated": "20260730184353"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "siyuan://blocks/{id}"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "：直接開啟內容區塊，需要該區塊所在筆記本已經處於開啟狀態。"
-				}
-			]
-		},
-		{
-			"ID": "20220312232908-01dtfft",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20220312232908-01dtfft",
-				"updated": "20260809232000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "支援的查詢參數包括："
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "focus=1"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 表示聚焦開啟，"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "fullscreen=1"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 表示全螢幕開啟。資料庫條目超連結還可包含 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "avItemID"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "avViewID"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 和 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "avGroupID"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，這些參數通常由 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "複製條目超連結"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 自動生成。"
 				}
 			]
 		},

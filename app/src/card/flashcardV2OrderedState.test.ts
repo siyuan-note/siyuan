@@ -12,6 +12,16 @@ const setup = () => {
     return state;
 };
 
+test("moving a step across multiple rows preserves the intervening order", () => {
+    const state = setup();
+    assert.equal(state.move("a", 1.5), false);
+    assert.equal(state.move("a", 3), false);
+    assert.equal(state.move("a", 2), true);
+    assert.deepEqual(state.steps.map(step => step.id), ["b", "c", "a"]);
+    assert.equal(state.move("a", -2), true);
+    assert.equal(state.dirty, false);
+});
+
 test("ordered load generations freeze edits and cannot revive a closed controller", () => {
     const state = setup();
     assert.equal(state.move("a", 1), true);

@@ -61,3 +61,28 @@ test("account updates do not start a second model request while one is in progre
     f.update(true, true);
     assert.equal(f.calls.length, 0);
 });
+
+test("refreshing a ChatGPT model updates the window without changing its compaction threshold", () => {
+    const source = createSourceFile("aiProviderUi.ts", readFileSync("src/config/tabs/ai/aiProviderUi.ts", "utf8"));
+    let callback: string;
+    const visit = (node: TSNode) => {
+        if (isCallExpression(node) && isIdentifier(node.expression) && node.expression.text === "fetchPost" &&
+            node.arguments[0].getText(source) === '"/api/ai/listModels"') {
+            callback = node.arguments[2].getText(source);
+        }
+        node.forEachChild(visit);
+    };
+    visit(source);
+    assert.ok(callback);
+    const models = [{name: "paper", contextLength: 200000, compactionThreshold: 180000}, {name: "other"}];
+    const context = {
+        draft: {authType: "chatgpt", models, accountID: "current"}, view: {isConnected: true}, requestedAccountID: "current",
+        availableModels: [] as string[], availableModelDisplayNames: {}, availableModelContextLengths: {} as Record<string, number>,
+        getAvailableModelContextLength: (name: string): number => context.availableModelContextLengths[name],
+        modelsContainer: {}, renderDraftModels: () => {}, showMessage: () => {},
+        window: {siyuan: {languages: {fetchAvailableModelsSuccess: "OK"}}},
+        response: {code: 0, data: {models: ["paper", "other"], contextLengths: {paper: 1000000}}},
+    };
+    runInNewContext(transpileModule("(" + callback + ")(response);", {compilerOptions: {module: ModuleKind.CommonJS}}).outputText, context);
+    assert.deepEqual(models, [{name: "paper", contextLength: 1000000, compactionThreshold: 180000}, {name: "other"}]);
+});

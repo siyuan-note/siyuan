@@ -1653,7 +1653,7 @@ func CreateDailyNoteWithSelection(boxID string, date *time.Time, execution *temp
 		}
 		now = selection.Time
 	}
-	return createDailyNoteSelected(boxID, now, date != nil, execution, selection)
+	return createDailyNoteSelected(boxID, now, date != nil, execution, selection, false)
 }
 
 func createDailyNoteAt(boxID string, now time.Time, findByDate bool, httpExecutions ...*templatehttp.Execution) (p string, existed bool, err error) {
@@ -1661,10 +1661,10 @@ func createDailyNoteAt(boxID string, now time.Time, findByDate bool, httpExecuti
 	if len(httpExecutions) > 0 {
 		execution = httpExecutions[0]
 	}
-	return createDailyNoteSelected(boxID, now, findByDate, execution, nil)
+	return createDailyNoteSelected(boxID, now, findByDate, execution, nil, false)
 }
 
-func createDailyNoteSelected(boxID string, now time.Time, findByDate bool, execution *templatehttp.Execution, selection *DocumentSelection) (p string, existed bool, err error) {
+func createDailyNoteSelected(boxID string, now time.Time, findByDate bool, execution *templatehttp.Execution, selection *DocumentSelection, sameBoxOnly bool) (p string, existed bool, err error) {
 	createDocLock.Lock()
 	locked := true
 	defer func() {
@@ -1682,6 +1682,11 @@ func createDailyNoteSelected(boxID string, now time.Time, findByDate bool, execu
 	plan, existTree, err := resolveDailyNotePlan(box, now, findByDate, selection)
 	if err != nil {
 		return
+	}
+
+	// 速记的恢复记录和笔记本可用性检查只覆盖所选笔记本，写入前核对实际目标。
+	if sameBoxOnly && plan.Notebook != boxID {
+		return "", false, errors.New(Conf.Language(375))
 	}
 
 	date := now.Format("20060102")
@@ -2339,6 +2344,7 @@ func RemoveDoc(boxID, p string) error {
 	}
 
 	FlushTxQueue()
+	defer retryDeletedTagRefs()
 	hpathRefresh.Lock()
 	defer hpathRefresh.Unlock()
 	luteEngine := util.NewLute()
@@ -2369,6 +2375,7 @@ func RemoveDocs(paths []string) error {
 		}
 	}
 	FlushTxQueue()
+	defer retryDeletedTagRefs()
 	hpathRefresh.Lock()
 	defer hpathRefresh.Unlock()
 	luteEngine := util.NewLute()
@@ -2425,7 +2432,8 @@ func removeDoc(box *Box, p string, luteEngine *lute.Lute) (ret *parse.Tree, err 
 	diagnostic.Stage("prepare local assets")
 	if !IsEncryptedBox(box.ID) {
 		assetParent := filepath.Dir(filepath.Join(util.DataDir, box.ID, p))
-		if err = EnsureAssetPrefixLocal(assetParent); err != nil {
+		// 文档可能引用同级共享资源。只补齐这些资源和将要删除的子树，跳过其他文档的子目录。
+		if err = ensureAssetPrefixesLocal(filepath.Join(assetParent, "assets"), filepath.Join(assetParent, ret.ID)); err != nil {
 			return nil, err
 		}
 	}
@@ -2572,6 +2580,7 @@ func removeDoc(box *Box, p string, luteEngine *lute.Lute) (ret *parse.Tree, err 
 		"ids": removeIDs,
 	}
 	util.PushEvent(evt)
+	queueDeletedTagRefs(box.ID, allRemoveRootIDs)
 	task.AppendTask(task.DatabaseIndex, removeDoc0, ret)
 	return
 }

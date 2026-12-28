@@ -6,7 +6,7 @@
 		"id": "20261122113000-369mcst",
 		"title": "Цитирование блоков контента",
 		"type": "doc",
-		"updated": "20261217152720"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-dgnw045",
-				"updated": "20261201183337"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -24,35 +24,198 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "Обзор"
+					"Data": "Как связать две заметки?"
 				}
 			]
 		},
 		{
-			"ID": "20261122113000-exy1pwf",
-			"Type": "NodeParagraph",
+			"ID": "20261226140651-52cngtq",
+			"Type": "NodeTable",
 			"Properties": {
-				"id": "20261122113000-exy1pwf",
-				"updated": "20261201155052"
+				"id": "20261226140651-52cngtq",
+				"updated": "20261226140651"
 			},
+			"TableAligns": [
+				0,
+				0
+			],
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "Например, вставьте в план проекта ссылку на решение из протокола встречи. По ней можно вернуться к исходной записи. Видимые слова ссылки называют текстом ссылки. На компьютере наведите на них указатель для предпросмотра."
-				}
-			]
-		},
-		{
-			"ID": "20261201155052-benkggx",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261201155052-benkggx",
-				"updated": "20261201155052"
-			},
-			"Children": [
+					"Type": "NodeTableHead",
+					"Data": "thead",
+					"Children": [
+						{
+							"Type": "NodeTableRow",
+							"Data": "tr",
+							"Children": [
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "Задача"
+										}
+									]
+								},
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "Что использовать"
+										}
+									]
+								}
+							]
+						}
+					]
+				},
 				{
-					"Type": "NodeText",
-					"Data": "Если блок скрыт внутри свёрнутого раздела, SiYuan покажет его отдельно. Если заголовок, пункт списка или первый абзац пункта по-прежнему виден, ссылка ведёт к нему в исходном документе."
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Перейти из плана проекта к абзацу в итогах встречи"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261122113000-les5pqn",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "Ссылка на блок"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Показать в плане проекта задачи из разных заметок"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261122113000-fjwhmip",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "Встроенный блок"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Сослаться на документ, который вы создадите позже"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261219162727-h06ejqj",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "Предварительная ссылка"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Увидеть возможные связи без изменения текста"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261122113000-cxkeoqx",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "Виртуальная ссылка"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Перейти к абзацу заметки из календаря или другого приложения"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261122113000-hiyijl2",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "Гиперссылка блока"
+								}
+							]
+						}
+					]
 				}
 			]
 		},
@@ -61,7 +224,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261122113000-les5pqn",
-				"updated": "20261201183337"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -72,25 +235,39 @@
 			"HeadingLevel": 3
 		},
 		{
-			"ID": "20261122113000-ci1etnu",
+			"ID": "20261122113000-exy1pwf",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261122113000-ci1etnu",
-				"updated": "20261201183337"
+				"id": "20261122113000-exy1pwf",
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "В плане проекта введите "
+					"Data": "Ссылка на блок ведёт к конкретному блоку. Видимая часть ссылки называется якорным текстом."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-ci1etnu",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-ci1etnu",
+				"updated": "20261226140651"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Допустим, в документе «Итоги встречи» записано решение «Сдать черновик в пятницу». Введите "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": "(("
+					"TextMarkTextContent": "((черновик"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " и несколько слов из решения. Выберите нужный абзац из списка."
+					"Data": " в документе «План проекта», чтобы найти этот абзац и сослаться на него."
 				}
 			]
 		},
@@ -99,12 +276,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128142011-jebdait",
-				"updated": "20261128142011"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "После правки протокола ссылка по-прежнему ведёт к тому же абзацу."
+					"Data": "После изменения итогов встречи ссылка по-прежнему ведёт к тому же абзацу."
 				}
 			]
 		},
@@ -120,6 +297,20 @@
 					"Type": "NodeTextMark",
 					"TextMarkType": "tag",
 					"TextMarkTextContent": "Блок контента/Ссылка"
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-benkggx",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-benkggx",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Если блок скрыт внутри свёрнутого раздела, SiYuan покажет его отдельно. Если заголовок, пункт списка или первый абзац пункта по-прежнему виден, ссылка ведёт к нему в исходном документе."
 				}
 			]
 		},
@@ -180,11 +371,192 @@
 			]
 		},
 		{
+			"ID": "20261219162727-h06ejqj",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20261219162727-h06ejqj",
+				"updated": "20261226122605"
+			},
+			"Children": [
+				{
+					"Type": "NodeHeadingC8hMarker",
+					"Data": "## "
+				},
+				{
+					"Type": "NodeText",
+					"Data": "Предварительные ссылки"
+				}
+			]
+		},
+		{
+			"ID": "20261219162727-yfgy1jc",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261219162727-yfgy1jc",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Чтобы сослаться на будущую заметку, введите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "[[Альтернативные издержки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " и выберите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Предварительная ссылка"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". В следующий раз достаточно ввести часть заголовка, чтобы выбрать ту же предварительную ссылку."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-nvx68nd",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-nvx68nd",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Можно также выделить текст внутри одного блока, нажать "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Ссылка"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " на панели инструментов и выбрать "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Предварительная ссылка"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Измените поисковый запрос, чтобы задать другой заголовок будущей заметки. Выделенный текст останется на месте."
+				}
+			]
+		},
+		{
+			"ID": "20261219162727-z5b1152",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261219162727-z5b1152",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Чтобы сослаться на завтрашнюю дневниковую запись, введите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "[[завтра"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " и выберите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Предварительная ссылка"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " со значком календаря. Дата фиксируется при вставке. Саму запись нужно будет создать отдельно."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-u05jv5d",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-u05jv5d",
+				"updated": "20261226122605"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Просмотр источников и создание документа"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261220152315-o6v7f3v",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261220152315-o6v7f3v",
+				"updated": "20261226122605"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Панель "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Предварительная ссылка"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " группирует ссылки по целевому блокноту и заголовку, а для дневников — по блокноту и дате. Каждую группу можно связать с существующим блоком или новым документом. В зашифрованном блокноте работайте со ссылками в исходном тексте после разблокировки. Их цели должны быть в том же блокноте."
+				}
+			]
+		},
+		{
+			"ID": "20261219162727-3e8wj69",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261219162727-3e8wj69",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Если в целевом блокноте есть ровно один документ с таким заголовком, ссылки этой группы в других документах автоматически станут ссылками на блок. В самом целевом документе они останутся предварительными."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-5ubjrpt",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-5ubjrpt",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Если заголовки совпадают, выберите документ по пути. В выбранном блоке изменятся все ссылки этой группы. При создании документа в другом незашифрованном блокноте по умолчанию меняется только текущая ссылка."
+				}
+			]
+		},
+		{
 			"ID": "20261123123905-hex6yuc",
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261123123905-hex6yuc",
-				"updated": "20261128041434"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -192,19 +564,55 @@
 					"Data": "Проверка перед удалением или вырезанием"
 				}
 			],
-			"HeadingLevel": 3
+			"HeadingLevel": 2
 		},
 		{
 			"ID": "20261123123905-vqws36w",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261123123905-vqws36w",
-				"updated": "20261128041434"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "В настройках редактора включите проверку ссылок перед удалением или вырезанием. SiYuan предупредит, если на блок ссылаются или он связан с базой данных. Отмена проверки отменяет и саму операцию. По умолчанию проверка отключена."
+					"Data": "В разделе "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Настройки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Редактор"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Двусторонние ссылки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " включите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Проверять ссылки на блоки перед удалением или вырезанием"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Если на блок ссылаются или он привязан к базе данных, появится предупреждение."
 				}
 			]
 		},
@@ -214,7 +622,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-1ttga9q",
-				"updated": "20261217152720"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -305,20 +713,6 @@
 							]
 						}
 					]
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-l7ktvwk",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-l7ktvwk",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Узнать, какие заметки связаны с фрагментом, можно двумя способами."
 				}
 			]
 		},
@@ -417,26 +811,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-pvaomg1",
-				"updated": "20261126195512"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "Текст ссылки на блок"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-dziavco",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-dziavco",
-				"updated": "20261126195512"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "При правке исходного блока текст ссылки может меняться вместе с ним или оставаться прежним."
 				}
 			]
 		},
@@ -553,26 +933,12 @@
 			]
 		},
 		{
-			"ID": "20261122113000-eqyu3lx",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-eqyu3lx",
-				"updated": "20261126195512"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Текст уже вставленной ссылки можно изменить."
-				}
-			]
-		},
-		{
 			"ID": "20261122113000-po061o9",
 			"Type": "NodeList",
 			"ListData": {},
 			"Properties": {
 				"id": "20261122113000-po061o9",
-				"updated": "20261126195512"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -598,34 +964,6 @@
 								{
 									"Type": "NodeText",
 									"Data": "Отредактируйте текст ссылки прямо в документе, чтобы он стал статическим"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-ar7yafp",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-ar7yafp",
-						"updated": "20261126195512"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-anlbxd6",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-anlbxd6",
-								"updated": "20261126195512"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Также можно задать постоянный текст в контекстном меню ссылки"
 								}
 							]
 						}
@@ -662,35 +1000,12 @@
 			]
 		},
 		{
-			"ID": "20261122113000-ypti56w",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-ypti56w",
-				"updated": "20261126150544"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "После ввода "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "(("
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​ в списке результатов поиска:"
-				}
-			]
-		},
-		{
 			"ID": "20261122113000-gw83gdp",
 			"Type": "NodeList",
 			"ListData": {},
 			"Properties": {
 				"id": "20261122113000-gw83gdp",
-				"updated": "20261126195512"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -702,7 +1017,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-bkwqlwz",
-						"updated": "20261126195512"
+						"updated": "20261226122605"
 					},
 					"Children": [
 						{
@@ -710,30 +1025,39 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-zlueogl",
-								"updated": "20261126195512"
+								"updated": "20261226122605"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Нажатие "
+									"Data": "При поиске через "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "(("
+								},
+								{
+									"Type": "NodeText",
+									"Data": " текст ссылки по умолчанию динамический. Удерживайте "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Enter"
+									"TextMarkTextContent": "Ctrl"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ или "
+									"Data": " ("
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Клик"
+									"TextMarkTextContent": "⌘"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ использует динамический текст ссылки"
+									"Data": " в macOS) при выборе, чтобы сохранить текст запроса как статический текст ссылки"
 								}
 							]
 						}
@@ -748,7 +1072,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-fr8b4qy",
-						"updated": "20261126195512"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -756,12 +1080,21 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-dmmguek",
-								"updated": "20261126195512"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Нажатие "
+									"Data": "Если выделить текст и нажать "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Ссылка"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " на панели инструментов, выделенные слова сохранятся. На компьютере для динамического текста удерживайте "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -770,34 +1103,16 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​+"
+									"Data": " (в macOS — "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Enter"
+									"TextMarkTextContent": "⌘"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ или "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Клик"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ использует статический текст ссылки"
+									"Data": ") при выборе существующего блока"
 								}
 							]
 						}
@@ -810,7 +1125,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128142011-y2r1oik",
-				"updated": "20261128142011"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -825,7 +1140,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261122113000-d5mimho",
-				"updated": "20261128144608"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -840,7 +1155,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-xnenvda",
-				"updated": "20261128144608"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -881,7 +1196,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", чтобы при вводе [[ или 【【 автоматически появлялись закрывающие скобки. Для завершения ссылки введите обе закрывающие скобки или выберите вариант клавишей Enter. Backspace удаляет пустую пару целиком. По умолчанию автозакрытие отключено."
+					"Data": ", чтобы при вводе [[ или 【【 автоматически появлялись закрывающие скобки. Для завершения ссылки введите обе закрывающие скобки или выберите вариант клавишей Enter. Backspace удаляет пустую пару целиком."
 				}
 			]
 		},
@@ -895,81 +1210,25 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Когда вы завершаете ссылку символами ]] или 】】, SiYuan сначала ищет точное совпадение заголовка, затем сравнивает заголовки без учёта регистра и наконец проверяет дневник. Если совпадений нет, создаётся документ в месте по умолчанию. В коде и встроенных формулах это не работает."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-5jnhfvr",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20261122113000-5jnhfvr",
-				"updated": "20261128142011"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Фильтрация обратных ссылок по полям базы данных"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-eeo3q98",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-eeo3q98",
-				"updated": "20261128142011"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "В панели обратных ссылок сбоку или внизу документа откройте "
+					"Data": "По умолчанию при завершении ссылки символами ]] или 】】, SiYuan сначала ищет точное совпадение заголовка, затем сравнивает заголовки без учёта регистра и наконец проверяет дневник. Если совпадений нет, создаётся документ в месте по умолчанию. В коде и встроенных формулах это не работает. Чтобы отложить создание документа, в поле "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Фильтровать источники обратных ссылок"
+					"TextMarkTextContent": "Если документ не найден"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " - "
+					"Data": " выберите "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Поля базы данных"
+					"TextMarkTextContent": "Вставить предварительную ссылку"
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Выберите базу данных, чтобы видеть только связанные с ней исходные блоки. Можно дополнительно отфильтровать их по полям. Представления базы и упоминания не изменятся."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-f4h770h",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-f4h770h",
-				"updated": "20261128142011"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "В меню базы данных выберите "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Сбросить"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " для очистки условий базы данных."
-				},
-				{
-					"Type": "NodeText",
-					"Data": " Остальные фильтры источников сохраняются."
+					"Data": ". Если в текущем блокноте нет документа с таким заголовком, при вводе закрывающих скобок появится предварительная ссылка. При совпадении нескольких заголовков выберите путь или оставьте предварительную ссылку."
 				}
 			]
 		},
@@ -979,12 +1238,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-rluut83",
-				"updated": "20261128142011"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Фильтр"
+					"Data": "Ограничение поиска ссылок"
 				}
 			]
 		},
@@ -993,12 +1252,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-jrro521",
-				"updated": "20261126150544"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "В "
+					"Data": "Если в разделе "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1025,16 +1284,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " включите "
+					"Data": " включить "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "[[ Искать только документы"
+					"TextMarkTextContent": "[[ только искать документы"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​:"
+					"Data": ", область поиска будет зависеть от способа ввода."
 				}
 			]
 		},
@@ -1143,7 +1402,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-ovrjzx4",
-				"updated": "20261128142011"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -1270,21 +1529,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-omi00ft",
-				"updated": "20261126172446"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Этот синтаксис пригодится для внешних инструментов и API. В редакторе достаточно ввести "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "(("
-				},
-				{
-					"Type": "NodeText",
-					"Data": " для поиска."
+					"Data": "Этот синтаксис пригодится для внешних инструментов и API."
 				}
 			]
 		}

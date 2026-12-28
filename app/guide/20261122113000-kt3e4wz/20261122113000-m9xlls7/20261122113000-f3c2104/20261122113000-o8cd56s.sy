@@ -6,7 +6,7 @@
 		"id": "20261122113000-o8cd56s",
 		"title": "Фильтр по типу",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-407hbcl",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -29,12 +29,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-se4gtk4",
-				"updated": "20261128153221"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Чтобы найти отдельные пункты нумерованных списков, откройте "
+					"Data": "Можно искать целые списки или отдельные пункты. Чтобы найти только пункты нумерованных списков, выберите "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -43,7 +43,25 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", разверните пункты списка и оставьте только нумерованные. Списки целиком и отдельные пункты фильтруются независимо. Заголовки можно выбрать по уровню."
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Блок элемента списка"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Блок элемента упорядоченного списка"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Заголовки можно отбирать по уровню."
 				}
 			]
 		},
@@ -52,12 +70,21 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-bca0811",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Выберите группу, чтобы искать по всем её подтипам. Чтобы сузить поиск, раскройте группу и отметьте только нужные подтипы. Если снять последнюю отметку, вся группа будет исключена."
+					"Data": "В режиме SQL укажите условия в самом запросе. Например, "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SELECT * FROM blocks WHERE type = 'i' AND subtype = 'o'"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " найдёт отдельные пункты нумерованных списков."
 				}
 			]
 		},
@@ -978,7 +1005,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-fqvgt5m",
-				"updated": "20261128153303"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1405,7 +1432,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20261122113000-ltw6hdp",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1602,7 +1629,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-27fdsrp",
-						"updated": "20261122113000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -1610,12 +1637,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-qpqda4n",
-								"updated": "20261122113000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Пользовательский тип"
+									"Data": "Для пользовательского блока подсказки укажите название его типа"
 								}
 							]
 						}

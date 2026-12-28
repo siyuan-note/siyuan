@@ -7,7 +7,7 @@
 		"id": "20240530101000-dytmky4",
 		"title": "カーネル API",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -15,12 +15,23 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024161816-i8dn76n",
-				"updated": "20261024161816"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "カーネル API は、HTTP 経由でドキュメント、ブロック、アセットなどを操作するためのインターフェースです。スクリプトや外部ツールとの連携に使えます。呼び出す前に SiYuan カーネルを起動し、必要な API トークンを指定してください。パラメータと例は、以下の API ドキュメントを参照してください。"
+					"Data": "スクリプトや外部ツールから HTTP 経由でドキュメント、ブロック、アセットを読み書きできます。SiYuan を起動し、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240530101000-40hohog",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "ブラウザ"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "の手順で接続先のアドレスを確認します。"
 				}
 			]
 		},
@@ -29,12 +40,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201155052-pge1n0c",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "接続先のバージョンを確認するには、SiYuan を起動した状態で、サーバーのアドレスの末尾に "
+					"Data": "アドレスの末尾に "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -43,7 +54,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を付けてブラウザーで開きます。応答の "
+					"Data": " を付けると、応答の "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -52,7 +63,75 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " がカーネルのバージョンです。ほかのエンドポイントの権限やパラメーターは API ドキュメントで確認してください。"
+					"Data": " にカーネルのバージョンが表示されます。この API はトークンが不要なため、認証の確認には使えません。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-q841r8x",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-q841r8x",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "認証が必要な場合は "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "認証"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "ログインとトークン"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "API トークン"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " からトークンを取得し、リクエストヘッダー "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "Authorization: Token &lt;token&gt;"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " の "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "&lt;token&gt;"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を実際の値に置き換えます。トークンには管理者権限があります。公開するスクリプトや URL、ログには含めないでください。"
 				}
 			]
 		},
@@ -72,14 +151,6 @@
 					"TextMarkAHref": "https://github.com/siyuan-note/siyuan/blob/dev/docs/API.ja.md"
 				}
 			]
-		},
-		{
-			"ID": "20240530101000-d6shb6a",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-thrtp8y",
-				"id": "20240530101000-d6shb6a"
-			}
 		},
 		{
 			"ID": "20260804225004-apija01",

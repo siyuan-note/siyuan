@@ -7,7 +7,7 @@ import {runInNewContext} from "node:vm";
 import {createSourceFile, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 import {getFlashcardLocateBlockID, isCurrentFlashcardLocateTarget, setFlashcardLocateBlockID} from "./flashcardLocate";
 import {escapeAriaLabel, escapeAttr, escapeHtml} from "../util/escape";
-import {removeHiddenFlashcardAnswers} from "./flashcardMode";
+import {getHiddenFlashcardAnswers} from "./flashcardMode";
 import {matchShortcut} from "../util/shortcut";
 import {flashcardV2CurrentCardShortcuts, getFlashcardV2ReviewShortcutAction} from "./flashcardV2State";
 
@@ -40,32 +40,30 @@ test("manual speech stops on a second click and reads only revealed answers", ()
         onend: () => void;
         constructor(readonly text: string) {}
     }
-    const spoken: Utterance[] = [];
+    const spoken: Array<Utterance & {rate?: number}> = [];
+    const flashcard = {autoRead: false, speechRate: 0};
     let stopped = 0;
     const playback = loadSurface({
-        flashcardV2SpeechText: loadSurface({removeHiddenFlashcardAnswers}, "flashcardV2SpeechText"),
+        flashcardV2SpeechText: loadSurface({getHiddenFlashcardAnswers, Node: {TEXT_NODE: 3}}, "flashcardV2SpeechText"),
         SpeechSynthesisUtterance: Utterance,
         window: {
-            siyuan: {config: {appearance: {lang: "en"}}},
+            siyuan: {config: {appearance: {lang: "en"}, flashcard}},
             speechSynthesis: {speak: (value: Utterance) => spoken.push(value), cancel: () => stopped++},
         },
     }, "prepareFlashcardV2Playback");
     let reveal = false;
     const surface = {classList: {contains: (name: string) => !reveal && name === "card__block--hidemark"}};
+    const text = (textContent: string) => ({nodeType: 3, textContent});
+    const mark = {childNodes: [text(" hidden mark")]};
+    const occlusion = {childNodes: [text(" hidden occlusion")]};
     const front = {
-        cloneNode() {
-            let mark = " hidden mark";
-            let occlusion = " hidden occlusion";
-            return {
-                get textContent() { return "Question" + mark + occlusion; },
-                querySelectorAll(selector: string) {
-                    if (selector === 'span[data-type~="mark"]') { return [{remove: () => { mark = ""; }}]; }
-                    return selector.includes("[inert]") ? [{remove: () => { occlusion = ""; }}] : [];
-                },
-            };
+        childNodes: [text("  Question   "), mark, occlusion],
+        querySelectorAll(selector: string) {
+            if (selector === 'span[data-type~="mark"]') { return [mark]; }
+            return selector.includes("[inert]") ? [occlusion] : [];
         },
     };
-    const back = {cloneNode: () => ({textContent: "", querySelectorAll: (): Element[] => []})};
+    const back = {childNodes: [] as Text[], querySelectorAll: (): Element[] => []};
     const controller = playback({template: {}}, surface, front, back, false);
     controller.speak("front");
     assert.equal(spoken[0].text, "Question");
@@ -80,6 +78,54 @@ test("manual speech stops on a second click and reads only revealed answers", ()
     reveal = true;
     controller.speak("back");
     assert.equal(spoken[2].text, "Question hidden mark");
+    controller.activate("front");
+    assert.equal(spoken.length, 3);
+    reveal = false;
+    flashcard.autoRead = true;
+    flashcard.speechRate = 150;
+    controller.activate("front");
+    assert.equal(spoken[3].text, "Question");
+    assert.equal(spoken[3].rate, 1.5);
+    controller.activate("back");
+    assert.equal(spoken.length, 4);
+    controller.speak("back");
+    assert.equal(spoken[4].rate, 1.5);
+    playback({template: {frontSpec: {tts: {enabled: false}}}}, surface, front, back, false).activate("front");
+    assert.equal(spoken.length, 5);
+    flashcard.autoRead = false;
+    flashcard.speechRate = 0;
+    playback({template: {frontSpec: {tts: {autoPlay: true, rate: 0.75}}}}, surface, front, back, false).activate("front");
+    assert.equal(spoken[5].rate, 0.75);
+});
+
+test("speech boundaries highlight visible text across formatting and clear on card changes", {
+    skip: !canRunBrowser, timeout: 45000,
+}, async () => {
+    const mode = transpileModule(readFileSync("src/card/flashcardMode.ts", "utf8"), {
+        compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
+    }).outputText;
+    const result = await runBrowserCase(async ({mode, speech, playback}) => {
+        const exports = {} as typeof import("./flashcardMode");
+        new Function("exports", mode)(exports);
+        const read = new Function("getHiddenFlashcardAnswers", "return " + speech)(exports.getHiddenFlashcardAnswers);
+        let current: SpeechSynthesisUtterance;
+        const prepare = new Function("window", "flashcardV2SpeechText", "return " + playback)({
+            siyuan: {config: {flashcard: {autoRead: true}, appearance: {lang: "zh-CN"}}},
+            speechSynthesis: {cancel() {}, speak(value: SpeechSynthesisUtterance) { current = value; }},
+        }, read);
+        document.body.innerHTML = '<div class="card__block--hidemark"><p>  先读   主<b>动</b><span data-type="mark">答案</span>回忆</p></div>';
+        const surface = document.body.firstElementChild;
+        const controller = prepare({template: {}}, surface, surface.firstElementChild, document.createElement("div"), false);
+        controller.activate("front");
+        const boundary = () => current.onboundary(new SpeechSynthesisEvent("boundary", {utterance: current, charIndex: 3, charLength: 4}));
+        boundary();
+        const highlighted = Array.from(CSS.highlights.get("flashcard-speech")).join("");
+        controller.activate("back");
+        boundary();
+        return [current.text, highlighted, CSS.highlights.has("flashcard-speech")].join("|");
+    }, {mode, speech: loadSurface({}, "flashcardV2SpeechText").toString(),
+        playback: loadSurface({}, "prepareFlashcardV2Playback").toString()}, "", {show: false});
+    assert.equal(result.trim(), "先读 主动回忆|主动回忆|false");
 });
 
 test("document flashcards prepend nonempty plain and rich titles without assigning them a block ID", async () => {
@@ -146,12 +192,12 @@ test("a folded list source displays its answer according to the flashcard list s
         new Function("exports", mode)(exports);
         document.head.appendChild(document.createElement("style")).textContent = css;
         const card = document.body.appendChild(document.createElement("section"));
-        card.className = "card__block";
-        card.innerHTML = '<div class="protyle-wysiwyg"><div data-flashcard-reference="question">' +
+        card.className = "card__block card__v2-session";
+        card.innerHTML = '<div data-flashcard-face><div class="protyle-wysiwyg"><div data-flashcard-reference="question">' +
             '<div class="li" data-type="NodeListItem" data-node-id="question" fold="1">' +
             '<div class="protyle-action"></div><div class="p">Question</div>' +
-            '<div class="list"><div class="li" data-type="NodeListItem" fold="1">Answer</div></div>' +
-            "</div></div></div>";
+            '<div class="list" data-node-id="answer"><div class="li" data-type="NodeListItem" fold="1">Answer</div></div>' +
+            "</div></div></div></div>";
         const reference = card.querySelector("[data-flashcard-reference]");
         const answer = card.querySelector(".list");
         const visible = () => getComputedStyle(answer).display !== "none";
@@ -169,6 +215,20 @@ test("a folded list source displays its answer according to the flashcard list s
         if (visible()) { throw Error("The answer should be hidden before reveal"); }
         exports.showFlashcardAnswer(card);
         if (!visible()) { throw Error("The answer should be visible after reveal"); }
+        const item = card.querySelector<HTMLElement>(".li");
+        for (const frontend of ["desktop", "mobile", "browser-mobile"]) {
+            document.documentElement.dataset.frontend = frontend;
+            const indent = frontend === "desktop" ? "34px" : "16px";
+            for (const dir of ["ltr", "rtl"]) {
+                item.dir = dir;
+                item.classList.toggle("protyle-block--rtl", dir === "rtl");
+                if (getComputedStyle(answer).marginInlineStart !== indent) {
+                    throw Error("Unexpected nested list indentation on " + frontend + " in " + dir);
+                }
+            }
+        }
+        card.firstElementChild.removeAttribute("data-flashcard-face");
+        if (getComputedStyle(answer).marginInlineStart !== "16px") { throw Error("Mobile editor and review indents differ"); }
         return "Folded list answer verified";
     }, {mode}, css);
     assert.match(output, /Folded list answer verified/);
@@ -320,10 +380,10 @@ test("mobile and desktop review group marks, management and scheduling controls"
     const start = source.indexOf("const flashcardSessionTitle =");
     const end = source.indexOf("const renderFlashcardV2Card =", start);
     const render = runInNewContext(transpileModule(`${source.slice(start, end)}
-        ({mobile: sessionContent(true, "Review <cards>"), desktop: sessionContent(false, "Review <cards>")});`, {
+        ({phone: sessionContent(true, "Review", false, false, 0, true), mobile: sessionContent(true, "Review <cards>"), desktop: sessionContent(false, "Review <cards>")});`, {
         compilerOptions: {target: ScriptTarget.ES2021},
     }).outputText, {...breadcrumbGlobals, flashcardV2ReviewCounterHTML: () => "<button data-flashcard-count></button>",
-        window: {siyuan: {languages: {breadcrumb: "Breadcrumb", riffCard: "Flashcards"}}}});
+        window: {siyuan: {languages: {breadcrumb: "Breadcrumb", riffCard: "Flashcards", flashcardCurrentCardDecks: "Card decks"}}}});
     assert.match(render.desktop, /card__v2-session-header[\s\S]*#iconRiffCard[\s\S]*Review &lt;cards>[\s\S]*data-flashcard-count/);
     assert.match(render.desktop, /card__v2-session-heading">\s*<span data-flashcard-title[\s\S]*?<\/span>\s*<button data-flashcard-count><\/button>\s*<\/div>\s*<div data-flashcard-marks/);
     for (const markup of [render.mobile, render.desktop]) {
@@ -335,7 +395,7 @@ test("mobile and desktop review group marks, management and scheduling controls"
         assert.match(header, /data-flashcard-marks[\s\S]*data-type="flag"[\s\S]*data-type="card-tags"[\s\S]*data-type="edit-later"[\s\S]*data-flashcard-toolbar/);
         assert.match(header, /data-flashcard-toolbar[\s\S]*data-type="edit-source"[\s\S]*data-type="read-aloud"[\s\S]*data-type="more"/);
         assert.equal(markup.match(/data-type="card-decks"/g)?.length, 1);
-        assert.match(markup, /data-type="card-decks"[^>]*aria-haspopup="dialog" disabled/);
+        assert.match(markup, /data-type="card-decks"[^>]*aria-label="Card decks"[^>]*aria-haspopup="dialog" disabled/);
         const footer = markup.slice(markup.indexOf("card__v2-session-footer"));
         assert.match(footer, /data-flashcard-action="ratings"[\s\S]*data-type="study-later"[\s\S]*data-type="schedule"/);
         assert.equal(footer.indexOf('data-type="undo-review"') < footer.indexOf('data-flashcard-action="ratings"'), markup === render.desktop);
@@ -343,6 +403,8 @@ test("mobile and desktop review group marks, management and scheduling controls"
     }
     assert.match(render.desktop, /data-type="more"[\s\S]*data-type="review-placement"[^>]*aria-haspopup="menu"[\s\S]*data-type="review-fullscreen"/);
     assert.doesNotMatch(render.mobile, /data-type="review-placement"|data-type="review-fullscreen"/);
+    assert.doesNotMatch(render.phone, /data-type="review-placement"/);
+    assert.match(render.phone, /data-type="more"[\s\S]*data-type="review-fullscreen" class="toolbar__button ariaLabel"[^>]*aria-pressed="false"/);
     assert.match(render.desktop, /data-type="edit-later"[^>]*data-tooltip-shortcut="T"[^>]*>[\s\S]*?#iconClock/);
     assert.match(render.desktop, /data-type="schedule"[^>]*>[\s\S]*?#iconCalendar/);
     assert.match(source, /id: "flashcardV2Skip",\s*icon: "iconForward",\s*label: lang\.skip/);
@@ -385,7 +447,7 @@ test("mobile review keeps its toolbar in one row and its ratings above separate 
     const css = (entry: string) => compile("src/assets/scss/" + entry + ".scss", {logger: Logger.silent}).css;
     const result = await runBrowserCase(async (data, desktopStyles) => {
         const style = document.head.appendChild(document.createElement("style"));
-        for (const width of [850, 320, 375, 430]) {
+        for (const width of [850, 812, 320, 375, 430]) {
             const mobile = width < 850;
             style.textContent = (width === 320 ? data.dark : data.light) + (mobile ? data.mobileStyles : desktopStyles);
             document.body.style.setProperty("--b3-font-size", width === 430 ? "20px" : "16px");
@@ -394,7 +456,7 @@ test("mobile review keeps its toolbar in one row and its ratings above separate 
             document.body.innerHTML = mobile ? data.mobile : data.desktop;
             const surface = document.querySelector<HTMLElement>(".card__v2-session");
             surface.style.width = width + "px";
-            const header = surface.querySelector<HTMLElement>(".card__v2-session-header");
+            let header = surface.querySelector<HTMLElement>(".card__v2-session-header");
             if (mobile) {
                 const exports = {} as typeof import("./flashcardV2ReviewCounter");
                 class AdaptiveDialog {
@@ -481,6 +543,16 @@ test("mobile review keeps its toolbar in one row and its ratings above separate 
                     throw Error("Flashcard title is clipped at " + width + " px");
                 }
                 bound.destroy();
+                const phone = document.createElement("div");
+                phone.innerHTML = data.phone;
+                const phoneHeader = phone.querySelector<HTMLElement>(".card__v2-session-header");
+                header.replaceWith(phoneHeader);
+                header = phoneHeader;
+                const fullscreen = header.querySelector<HTMLButtonElement>('[data-type="review-fullscreen"]');
+                if (!fullscreen || fullscreen.nextElementSibling ||
+                    fullscreen.offsetHeight < 44 || fullscreen.getBoundingClientRect().right > header.getBoundingClientRect().right) {
+                    throw Error("Phone fullscreen must stay visible at " + width);
+                }
             } else {
                 header.querySelector("[data-flashcard-title]").classList.add("fn__none");
                 const count = header.querySelector("[data-flashcard-count]");
@@ -552,9 +624,43 @@ test("mobile review keeps its toolbar in one row and its ratings above separate 
                     if (!later.contains(document.elementFromPoint(right.left + 3, y))) { throw Error("Queue action hit test"); }
                 }
             }
+            const footer = surface.querySelector<HTMLElement>(".card__v2-session-footer");
+            const ratings = [...footer.querySelectorAll<HTMLElement>("[data-rating]")];
+            const font = (el: Element) => parseFloat(getComputedStyle(el).fontSize);
+            const icon = ratings[0].querySelector(".card__icon");
+            const original = ratings[0].getBoundingClientRect();
+            const labelSize = font(ratings[0]);
+            const iconSize = font(icon);
+            let height = original.height;
+            if (footer.dataset.ratingButtonSize !== "0") { throw Error("Large must be the default"); }
+            for (const size of ["1", "2"]) {
+                footer.dataset.ratingButtonSize = size;
+                const rect = ratings[0].getBoundingClientRect();
+                if (rect.height >= height || rect.height < 44 || rect.width !== original.width ||
+                    ratings.some(button => button.scrollHeight > button.clientHeight || button.getBoundingClientRect().top !== rect.top)) {
+                    throw Error("Rating button bounds at " + width + " for size " + size);
+                }
+                if (size === "1" ? font(ratings[0]) !== labelSize || font(icon) !== iconSize :
+                    font(ratings[0]) >= labelSize || font(icon) >= iconSize) {
+                    throw Error("Rating button typography at " + width + " for size " + size);
+                }
+                if (mobile) {
+                    const reveal = footer.querySelector<HTMLElement>('[data-flashcard-action="reveal"]');
+                    const actions = footer.querySelector<HTMLElement>('[data-flashcard-action="ratings"]');
+                    actions.classList.add("fn__none");
+                    reveal.classList.remove("fn__none");
+                    const show = reveal.querySelector("button").getBoundingClientRect();
+                    if (Math.abs(show.bottom - rect.bottom) > 1 || Math.abs(show.height - rect.height) > 1) {
+                        throw Error("Rating row moved on reveal at " + width + " for size " + size);
+                    }
+                    reveal.classList.add("fn__none");
+                    actions.classList.remove("fn__none");
+                }
+                height = rect.height;
+            }
         }
         return "Layout verified";
-    }, {desktop: render(false), mobile: render(true), mobileStyles: css("mobile"), counterSource,
+    }, {desktop: render(false), mobile: render(true), phone: render(true, "Review", false, false, 0, true), mobileStyles: css("mobile"), counterSource,
         longIntervals: JSON.stringify(["3 个月 30 天", "1年 2个月 23天 18小时", "12 Jahre 11 Monate 24 Tage", "12 месяцев 24 дня 22 часа"]),
         dark: readFileSync("appearance/themes/midnight/theme.css", "utf8"),
         light: readFileSync("appearance/themes/daylight/theme.css", "utf8")}, css("base"), {height: 640, interact: async win => {
@@ -913,6 +1019,7 @@ test("image clicks use the review fullscreen state and reset the image fit", () 
             },
             window: {siyuan: {languages: {fullscreen: "Fullscreen", exitFullscreen: "Exit fullscreen"}}},
             restoreFullscreen: undefined,
+            setMobileFullscreen: undefined,
             setFullscreen: (_element: object, enabled: boolean) => { fullscreen = enabled; },
             resetFlashcardV2ImageViewport: () => resets++,
         });
@@ -921,6 +1028,50 @@ test("image clicks use the review fullscreen state and reset the image fit", () 
         click?.();
         assert.equal(fullscreen, false);
         assert.equal(resets, desktop ? 2 : 0);
+    }
+});
+
+test("only supported phone bridges toggle the status bar, independently of desktop and image fullscreen", () => {
+    const source = readFileSync("src/card/flashcardV2Session.ts", "utf8");
+    const resolve = source.slice(source.indexOf("const mobileReviewFullscreen ="), source.indexOf("const flashcardSessionTitle ="));
+    const setup = source.slice(source.indexOf("const fullscreen = surface.querySelector"), source.indexOf("let outlineSourceOpen ="));
+    const compile = (code: string) => transpileModule(code, {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
+    const bridgeScript = compile(resolve + "\nmobileReviewFullscreen();");
+    const sessionScript = compile(setup + "\nimageReview;");
+    for (const container of ["android", "ios", "harmony"]) {
+        const calls: boolean[] = [];
+        const toggle = (enabled: boolean) => calls.push(enabled);
+        const siyuan = {config: {system: {container}}, languages: {fullscreen: "Enter", exitFullscreen: "Exit"}};
+        const native = {supportsReviewFullscreen: () => true, setReviewFullscreen: toggle};
+        const window = {siyuan, JSAndroid: native, JSHarmony: native,
+            webkit: {messageHandlers: {setReviewFullscreen: {postMessage: toggle}}}};
+        assert.equal(runInNewContext(bridgeScript, {window: {siyuan}}), undefined);
+        const tablet = {...native, supportsReviewFullscreen: () => false};
+        assert.equal(runInNewContext(bridgeScript, {window: {siyuan, JSAndroid: tablet, JSHarmony: tablet,
+            webkit: {messageHandlers: {}}}}), undefined);
+        const attrs = new Map<string, string>();
+        let click: () => void;
+        const button = {
+            setAttribute: (key: string, value: string) => attrs.set(key, value),
+            querySelector: () => button,
+            addEventListener: (_type: string, listener: () => void) => { click = listener; },
+        };
+        const context = {window, surface: {querySelector: () => button}, restoreFullscreen: undefined as (() => void) | undefined,
+            setMobileFullscreen: runInNewContext(bridgeScript, {window}), resetFlashcardV2ImageViewport: () => {}};
+        const review = runInNewContext(sessionScript, context);
+        assert.equal(review.openFullscreen(), false);
+        click();
+        assert.equal(attrs.get("aria-label"), "Exit");
+        assert.equal(attrs.get("aria-pressed"), "true");
+        assert.equal(attrs.get("xlink:href"), "#iconFullscreenExit");
+        click();
+        assert.equal(context.restoreFullscreen, undefined);
+        click();
+        context.restoreFullscreen?.();
+        assert.equal(attrs.get("aria-label"), "Enter");
+        assert.equal(attrs.get("aria-pressed"), "false");
+        assert.equal(attrs.get("xlink:href"), "#iconFullscreen");
+        assert.deepEqual(calls, [true, false, true, false]);
     }
 });
 
@@ -1007,10 +1158,45 @@ test("the save shortcut uses the primary modifier and yields to composition or a
     assert.equal(eventHandler, undefined);
 });
 
+test("mobile review edits a single source on double-tap and desktop keeps single-click editing", () => {
+    const source = readFileSync("src/card/flashcardV2Session.ts", "utf8");
+    const start = source.indexOf('dialog.element.addEventListener("dblclick"');
+    const end = source.indexOf("if (target.closest('[data-type=\"retry-skip\"]", start);
+    assert.ok(start >= 0 && end > start);
+    const script = transpileModule(source.slice(start, end) + "});", {
+        compilerOptions: {target: ScriptTarget.ES2021},
+    }).outputText;
+    for (const mobile of [false, true]) {
+        const listeners: Record<string, (event: unknown) => void> = {};
+        const inlineSource = {id: "single"};
+        const other = {id: "other"};
+        const edits: object[] = [];
+        const state = {
+            dialog: {element: {addEventListener: (name: string, handler: (event: unknown) => void) => { listeners[name] = handler; }}},
+            mobile, inlineSource, revealedSources: new Map<object, string>(), closeWaitingActivity: false,
+            inlineEditing: () => false, sourcePanel: false, isFlashcardV2InlineEditClick: () => true,
+            startInlineEdit: (item = inlineSource) => { edits.push(item); return true; },
+        };
+        runInNewContext(script, state);
+        const event = {target: {closest: (query: string) => query === "[data-flashcard-reference]" ? other : null},
+            preventDefault() {}};
+        listeners.click(event);
+        assert.equal(edits.length, mobile ? 0 : 1);
+        listeners.dblclick(event);
+        assert.deepEqual(edits, [inlineSource]);
+        state.inlineSource = undefined;
+        listeners.dblclick(event);
+        assert.equal(edits.length, 1);
+        state.revealedSources.set(other, "other");
+        listeners.dblclick(event);
+        assert.equal(edits[1], other);
+    }
+});
+
 test("clicking the review surface dismisses the source editor only after saving", async () => {
     const source = readFileSync("src/card/flashcardV2Session.ts", "utf8");
     const start = source.indexOf("if (sourcePanel && !target.closest");
-    const end = source.indexOf("if (inlineSource && isFlashcardV2InlineEditClick", start);
+    const end = source.indexOf("if (!mobile && inlineSource && isFlashcardV2InlineEditClick", start);
     assert.ok(start >= 0 && end > start);
     const script = transpileModule(`(async () => {${source.slice(start, end)}\nreturn true;})()`, {
         compilerOptions: {target: ScriptTarget.ES2021},
@@ -1074,7 +1260,9 @@ test("real waiting completion chain clears the previous locate target and invali
         assert.equal(isCurrentFlashcardLocateTarget(element, previousBlock, element), true);
         let outlineResets = 0;
         let waitingClears = 0;
+        let restores = 0;
         const globals: Record<string, unknown> = {
+            setMobileFullscreen: due ? () => {} : undefined, restoreFullscreen: () => { restores++; },
             due, queue: [{}], index: 0, completedPending: false, renderPending: false, renderGeneration: 7,
             options: {reviewMode: "normal"}, reinforcement: false, waitingForLearning: false,
             bookmarkReview: () => {}, selectFlashcardV2LearnAhead: () => 0, escapeHtml,
@@ -1088,7 +1276,7 @@ test("real waiting completion chain clears the previous locate target and invali
             updatePendingEditCount: () => {},
             nextCard: () => assert.fail("not due yet"), Date: {now: () => 1000},
             window: {setInterval: () => 1, siyuan: {config: {readonly: false}, languages: {
-                flashcardRetryWeak: "Retry ${count}", flashcardLearnAhead: "Study ahead",
+                flashcardRetryWeak: "Retry ${count}", flashcardLearnAhead: "Study ahead", nextRound: "Next round",
                 flashcardFinishSession: "Finish", loading: "Loading", flashcardWaitingDue: "Next in ${time}",
             }}},
         };
@@ -1097,6 +1285,7 @@ test("real waiting completion chain clears the previous locate target and invali
         assert.equal(isCurrentFlashcardLocateTarget(element, previousBlock, element), false);
         assert.equal(outlineResets, 1);
         assert.equal(waitingClears, 1);
+        assert.equal(restores, due ? 1 : 0);
         assert.ok(completionClasses.has("card__v2-session--complete"));
         assert.ok(completionClasses.has("card__v2-session-content--complete"));
         assert.equal(globals.renderGeneration, 8);
@@ -1107,6 +1296,7 @@ test("real waiting completion chain clears the previous locate target and invali
         assert.match(front.innerHTML, /card__v2-completion-actions/);
         assert.match(front.innerHTML, /data-type="finish"/);
         assert.equal(front.innerHTML.includes('data-type="learn-ahead"'), Boolean(due));
+        assert.equal(front.innerHTML.includes('data-type="next-round"'), Boolean(due));
         assert.equal(front.innerHTML.includes('data-type="practice-weak"'), Boolean(due));
         assert.equal(label.textContent, due ? "Next in 1:00" : "Loading");
     }
@@ -1117,7 +1307,7 @@ test("v2 completion explains normal eligibility and keeps the finish and practic
     const start = source.indexOf("const sessionCompletionActions =");
     const end = source.indexOf("const sessionContent =", start);
     assert.ok(start > 0 && end > start);
-    const script = transpileModule(`${source.slice(start, end)}\nsessionCompletionContent(mode, weakCount);`, {
+    const script = transpileModule(`${source.slice(start, end)}\nsessionCompletionContent(mode, {weakCount});`, {
         compilerOptions: {target: ScriptTarget.ES2021},
     }).outputText;
     for (const mode of ["normal", "reinforcement"]) {
@@ -1134,13 +1324,14 @@ test("v2 completion explains normal eligibility and keeps the finish and practic
             assert.doesNotMatch(html, /OLD_ALL_DONE/);
             assert.match(html, /data-type="pending-edits"/);
             assert.match(html, /data-type="finish"/);
+            assert.doesNotMatch(html, /data-type="next-round"/);
             assert.doesNotMatch(html, /data-type="undo-review"/);
             assert.equal(html.includes('data-type="practice-weak"'), weakCount > 0);
             assert.equal(html.includes("Practice tip"), weakCount > 0);
         }
     }
     const blocked = runInNewContext(transpileModule(`${source.slice(start, end)}
-        sessionCompletionContent("normal", 0, false, true);`, {
+        sessionCompletionContent("normal", {conflictBlocked: true});`, {
         compilerOptions: {target: ScriptTarget.ES2021},
     }).outputText, {escapeHtml, window: {siyuan: {languages: {
         flashcardManageCards: "Manage <cards>", conflict: "Conflict", flashcardReviewConflictBlocked: "Blocked. See ${path}",
@@ -1148,10 +1339,72 @@ test("v2 completion explains normal eligibility and keeps the finish and practic
     }}}}) as string;
     assert.ok(blocked.includes(escapeHtml("Blocked. See Manage <cards> - Conflict")));
     assert.doesNotMatch(blocked, /Empty|Rules/);
-    assert.match(source, /sessionCompletionContent\(options.reviewMode, 0, initiallyLimited, conflictBlocked\)/);
+    for (const limited of [false, true]) {
+        const completed = runInNewContext(transpileModule(`${source.slice(start, end)}
+            sessionCompletionContent("normal", {nextRound: true, presetDailyLimited: limited});`, {
+            compilerOptions: {target: ScriptTarget.ES2021},
+        }).outputText, {limited, escapeHtml, window: {siyuan: {languages: {
+            flashcardRoundComplete: "Round complete", flashcardPresetDailyLimited: "Daily limit",
+            flashcardNoEligibleCards: "Empty", flashcardNoEligibleCardsTip: "Rules", nextRound: "Next round",
+        }}}}) as string;
+        assert.ok(completed.includes(limited ? "Daily limit" : "Round complete"));
+        assert.doesNotMatch(completed, /Empty|Rules/);
+        assert.match(completed, /data-type="next-round"/);
+    }
+    assert.match(source, /sessionCompletionContent\(options.reviewMode, \{presetDailyLimited: initiallyLimited, conflictBlocked}\)/);
     assert.match(source, /response\?\.data\?\.migrationLimitConflict && !mount\?\.signal.aborted/);
     assert.match(source, /showMessage\(sessionConflictMessage\(window.siyuan.languages.flashcardMigrationLimitConflict\)/);
-    assert.match(source, /sessionCompletionContent\(options.reviewMode, weakCount, queueHasDailyLimit\(\)\)/);
+    assert.match(source, /sessionCompletionContent\(options.reviewMode, \{weakCount, presetDailyLimited: queueHasDailyLimit\(\), nextRound}\)/);
+});
+
+test("next round ends a resumed review once and reopens the same scope after disposal", async () => {
+    const source = readFileSync("src/card/flashcardV2Session.ts", "utf8");
+    const options = source.slice(source.indexOf("const checkpointOptions ="), source.indexOf("let replacement:"));
+    const start = source.indexOf("const practiceWeak =");
+    const handler = source.slice(start, source.indexOf("if (target.closest('[data-type=\"read-aloud\"]'))", start));
+    const script = transpileModule(`${options}\n() => { ${handler} };`, {
+        compilerOptions: {target: ScriptTarget.ES2021},
+    }).outputText;
+    for (const waiting of [true, false]) {
+        const scope = {reviewMode: "normal", reviewSetIDs: ["a", "b"], normalOrder: "due", query: {version: 1}};
+        const requests: Array<{success: () => void, resolve: () => void}> = [];
+        const reopened: unknown[][] = [];
+        const mount = {};
+        let disposed: () => void;
+        let ended = 0;
+        const context = {
+            app: {}, sessionID: "old", reviewSetID: "deck", name: "Name", options: {...scope, resumeSessionID: "old"},
+            waitingForLearning: waiting, completedPending: !waiting, reinforcement: false,
+            sessionFinished: false, requestPending: false, reviewDisposed: false,
+            window: {siyuan: {config: {readonly: true}}},
+            target: {closest: (selector: string) => selector === '[data-type="next-round"]'},
+            trackReviewWrite: (operation: Promise<void>) => operation,
+            finishSession: (id: string, status: string, success: () => void) => {
+                assert.deepEqual([id, status], ["old", "completed"]);
+                return new Promise<void>(resolve => requests.push({success, resolve}));
+            },
+            emitSessionEnded: () => { ended++; },
+            dialog: {mount, dispose: (callback: () => void) => { disposed = callback; }},
+            openFlashcardV2ReviewSession: (...args: unknown[]) => reopened.push(args.slice(0, 5)),
+        };
+        const click = runInNewContext(script, context);
+        click();
+        assert.equal(requests.length, 0);
+        context.window.siyuan.config.readonly = false;
+        click();
+        click();
+        assert.equal(requests.length, 1);
+        requests[0].resolve();
+        await new Promise(resolve => setImmediate(resolve));
+        assert.equal(typeof disposed, "undefined");
+        click();
+        requests[1].success();
+        requests[1].resolve();
+        assert.equal(ended, 1);
+        assert.equal(reopened.length, 0);
+        disposed();
+        assert.deepEqual(structuredClone(reopened), [[{}, "deck", "Name", scope, mount]]);
+    }
 });
 
 test("undo walks this session's ratings in reverse and retries the same event after a failure", async () => {

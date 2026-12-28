@@ -23,6 +23,11 @@ export const processMessage = (response: IWebSocketData, repoNotice?: string) =>
         const {invalidateRelatedAVSecurity}: typeof import("../protyle/render/av/relatedView") = require("../protyle/render/av/relatedView");
         invalidateRelatedAVSecurity();
     }
+    if (response.cmd === "cloudMCPChanged") {
+        const {onCloudMcpChanged}: typeof import("../config/tabs/ai/cloudMcpPrompt") = require("../config/tabs/ai/cloudMcpPrompt");
+        void onCloudMcpChanged(response.data);
+        return false;
+    }
     if (response.cmd === "templateHTTPConfirm" || response.cmd === "templateHTTPStatus") {
         const {processTemplateHTTPEvent}: typeof import("../template/http") = require("../template/http");
         processTemplateHTTPEvent(response.cmd, response.data);

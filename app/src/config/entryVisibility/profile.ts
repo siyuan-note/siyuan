@@ -79,6 +79,54 @@ const migrateFlashcardCreationMenu = (profile: Pick<Config.IEntryVisibilityProfi
     }
 };
 
+// 块标的制卡和管理入口合并到同一层。旧父菜单隐藏时，其子项不能随另一组操作一起显示。
+const migrateBlockFlashcardMenu = ({entries, orders, defaults}: Pick<Config.IEntryVisibilityProfile, "entries" | "orders" | "defaults">) => {
+    for (const parent of ["gutter.single", "gutter.multi"]) {
+        const target = parent + ".riffCard";
+        const multi = parent === "gutter.multi";
+        const managed = multi ? ["flashcardManageSelectedBlocks", "removeCard"] :
+            ["flashcardReviewSubtree", "flashcardManageSubtree", "removeCard"];
+        const previous = ["addToDeck", ...(multi ? managed : ["flashcardManagement"])];
+        const order = orders[parent] || [];
+        const first = order.find(key => previous.includes(key));
+        if (first) {
+            orders[parent] = order.flatMap(key => key === first ? ["riffCard"] : previous.includes(key) ? [] : [key]);
+        }
+        const defaultVisible = defaults !== "simple";
+        let visible = false;
+        const move = (group: string, keys: string[]) => {
+            const path = group ? parent + "." + group : parent;
+            const enabled = !group || (entries[path] ?? defaultVisible);
+            for (const key of keys) {
+                const old = path + "." + key;
+                const child = enabled && (entries[old] ?? defaultVisible);
+                visible ||= child;
+                if (old in entries || !enabled && defaultVisible) {
+                    entries[target + "." + key] = child;
+                    delete entries[old];
+                }
+            }
+            if (group) {
+                delete entries[path];
+            }
+        };
+        move("addToDeck", ["quickMakeCard", "basic", "advanced"]);
+        move(multi ? "" : "flashcardManagement", managed);
+        if (visible !== defaultVisible) {
+            entries[target] = visible;
+        }
+        const creation = parent + ".addToDeck";
+        const management = parent + ".flashcardManagement";
+        const children = [...(orders[creation] || []),
+            ...(multi ? order.filter(key => managed.includes(key)) : orders[management] || [])];
+        if (children.length) {
+            orders[target] = children;
+        }
+        delete orders[creation];
+        delete orders[management];
+    }
+};
+
 // 将图表高度配置合并到公共高度入口，保留已有公共配置及插件顺序。
 export const migrateChartHeightMenu = (profile: Pick<Config.IEntryVisibilityProfile, "entries" | "orders">) => {
     const legacy = "gutter.single.chart.height";
@@ -224,6 +272,31 @@ export const normalizeEntryVisibilityImportProfile = (
         ? profile.defaults : undefined;
     if (version < 8) {
         migrateFlashcardCreationMenu({entries, orders, defaults});
+    }
+    if (version < 9) {
+        const parent = "gutter.single";
+        const menu = "flashcardManagement";
+        const target = parent + "." + menu;
+        const actions = ["flashcardReviewSubtree", "flashcardManageSubtree", "removeCard"];
+        for (const key of actions) {
+            const legacy = parent + "." + key;
+            if (legacy in entries) {
+                entries[target + "." + key] = entries[legacy];
+                delete entries[legacy];
+            }
+        }
+        if (defaults === "simple" && actions.some(key => entries[target + "." + key])) {
+            entries[target] = true;
+        }
+        const order = orders[parent];
+        const children = order?.filter(key => actions.includes(key));
+        if (children?.length) {
+            orders[target] = children;
+            orders[parent] = order.flatMap(key => key === children[0] ? [menu] : actions.includes(key) ? [] : [key]);
+        }
+    }
+    if (version < 10) {
+        migrateBlockFlashcardMenu({entries, orders, defaults});
     }
     if (!defaults) {
         entries["editor.slash.menu.frequent"] ??= true;

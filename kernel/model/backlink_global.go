@@ -152,8 +152,7 @@ func globalBacklinkAnchor(node *ast.Node, targets map[string]bool) string {
 		if n != node && n.IsBlock() {
 			return ast.WalkSkipChildren
 		}
-		id, anchor, _ := treenode.GetBlockRef(n)
-		if id != "" && targets[id] {
+		if anchor, ok := matchedBacklinkAnchor(n, targets); ok {
 			text = strings.TrimSpace(anchor)
 			return ast.WalkStop
 		}
@@ -163,11 +162,11 @@ func globalBacklinkAnchor(node *ast.Node, targets map[string]bool) string {
 }
 
 func collectGlobalBacklinks(query GlobalBacklinkQuery, accessible func(string) bool) ([]*GlobalBacklinkItem, error) {
-	definition := sql.GetBlockInBox(query.ID, query.Notebook)
+	definition := backlinkDefinition(query.ID, query.Notebook, query.ForPublish)
 	if definition == nil {
 		return []*GlobalBacklinkItem{}, nil
 	}
-	refs := sql.QueryRefsByDefIDInBox(query.ID, query.ContainChildren, query.Notebook)
+	refs := backlinkReferences(query.ID, query.ContainChildren, query.Notebook, query.ForPublish, query.SourceFilter)
 	targets := map[string]map[string]bool{}
 	var ids []string
 	for _, ref := range refs {
@@ -175,7 +174,7 @@ func collectGlobalBacklinks(query GlobalBacklinkQuery, accessible func(string) b
 			targets[ref.BlockID] = map[string]bool{}
 			ids = append(ids, ref.BlockID)
 		}
-		targets[ref.BlockID][ref.DefBlockID] = true
+		targets[ref.BlockID][backlinkAnchorTarget(ref)] = true
 	}
 	var blocks []*Block
 	contents := map[string]string{}
@@ -355,7 +354,7 @@ func GetGlobalBacklinkContexts(query GlobalBacklinkQuery, token string, ids []st
 			var cached bool
 			if avTargets, cached = avTargetsByRoot[location.RootID]; !cached {
 				if !avRefsLoaded {
-					avRefs = sql.QueryRefsByDefIDInBox(query.ID, query.ContainChildren, query.Notebook)
+					avRefs = backlinkReferences(query.ID, query.ContainChildren, query.Notebook, query.ForPublish, query.SourceFilter)
 					avRefsLoaded = true
 				}
 				avTargets = backlinkAttributeViewTargets(tree, avRefs, accessible)

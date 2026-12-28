@@ -29,6 +29,7 @@ test("native mobile menus list workspaces before navigation and omit the standal
             availableFlashcardV2ReviewResume: () => resumable,
             resumePreviousFlashcardReview: () => flashcards.push("resume"),
             openFlashcardV2Management: () => flashcards.push("manage"),
+            openFlashcardV2TagManager: () => flashcards.push("tags"),
             openFlashcardV2ReviewSets: () => flashcards.push("decks"),
             openFlashcardV2Presets: () => flashcards.push("presets"),
             openFlashcardV2Statistics: () => flashcards.push("statistics"),
@@ -40,6 +41,7 @@ test("native mobile menus list workspaces before navigation and omit the standal
         }).outputText, {exports: flashcardModule, require: () => actions});
         runInNewContext(compiled, {
             exports,
+            document: {querySelector: (): null => null},
             window: {...host, siyuan: {
                 languages: new Proxy({}, {get: (_target, key) => key}),
                 config: {readonly: false, lang: "en_US", keymap: {general: {
@@ -76,11 +78,15 @@ test("native mobile menus list workspaces before navigation and omit the standal
         assert.doesNotMatch(html, /data-menu-group="flashcards"/);
         assert.match(html, /data-menu-group="navigation"[\s\S]*?id="menuFlashcards"[\s\S]*?data-menu-group="create"/);
         exports.getMobileMainMenuHandler("menuFlashcards")({});
-        assert.equal(sheetItems.length, 8);
+        assert.equal(sheetItems.length, 9);
+        assert.equal(sheetItems[2].icon, "iconDeckCheck");
+        assert.equal(sheetItems[4].icon, "iconDeck");
+        assert.equal(sheetItems[5].label, "flashcardManageTags");
+        assert.equal(sheetItems[5].icon, "iconTag");
         assert.deepEqual(sheetItems.slice(0, 2).map(item => item.label), ["flashcardReviewPreferredDeck", "flashcardReviewAll"]);
         assert.equal(sheetItems.find(item => item.label === "flashcardManageCards")?.accelerator, "⌥⇧F");
         sheetItems.forEach(item => item.click());
-        assert.deepEqual(flashcards.splice(0), ["review", "all", "choose", "manage", "decks", "presets", "statistics", "anki"]);
+        assert.deepEqual(flashcards.splice(0), ["review", "all", "choose", "manage", "decks", "tags", "presets", "statistics", "anki"]);
         resumable = true;
         sheetItems.length = 0;
         exports.getMobileMainMenuHandler("menuFlashcards")({});
@@ -89,14 +95,14 @@ test("native mobile menus list workspaces before navigation and omit the standal
         resume.click();
         assert.deepEqual(flashcards.splice(0), ["resume"]);
         assert.match(html, /id="menuCard"[^>]*><svg[^>]*><use xlink:href="#iconPlayOutline"/);
-        assert.match(html, /id="menuFlashcards-chooseDeck"[^>]*><svg[^>]*><use xlink:href="#iconDeck"/);
+        assert.match(html, /id="menuFlashcards-chooseDeck"[^>]*><svg[^>]*><use xlink:href="#iconDeckCheck"/);
         assert.match(html, /id="menuFlashcards-reviewSets"[^>]*><svg[^>]*><use xlink:href="#iconDeck"/);
         assert.match(html, /id="menuFlashcards-statistics"[^>]*><svg[^>]*><use xlink:href="#iconChartColumnIncreasing"/);
         for (const id of ["menuCard", "menuFlashcards-flashcardReviewAll", "menuFlashcards-chooseDeck", "menuFlashcards-manage", "menuFlashcards-reviewSets",
-            "menuFlashcards-presets", "menuFlashcards-statistics", "menuFlashcards-anki"]) {
+            "menuFlashcards-manageTags", "menuFlashcards-presets", "menuFlashcards-statistics", "menuFlashcards-anki"]) {
             assert.ok(html.includes(`id="${id}" class="b3-menu__item config-search-hidden" data-menu-search-only="true"`));
             exports.getMobileMainMenuHandler(id)({});
         }
-        assert.deepEqual(flashcards, ["review", "all", "choose", "manage", "decks", "presets", "statistics", "anki"]);
+        assert.deepEqual(flashcards, ["review", "all", "choose", "manage", "decks", "tags", "presets", "statistics", "anki"]);
     }
 });

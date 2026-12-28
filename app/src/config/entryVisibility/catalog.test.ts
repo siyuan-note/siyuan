@@ -60,9 +60,9 @@ test("card creation is an optional keyboard action in the no-selection context",
 
 test("reference creation visibility has stable paths and preserves existing defaults", () => {
     const path = "editor.ref";
-    assert.deepEqual(getEntryCatalogChildren(path).map(item => item.key), ["newFile", "newSubDoc", "newFileAtPath"]);
+    assert.deepEqual(getEntryCatalogChildren(path).map(item => item.key), ["newFile", "newSubDoc", "newFileAtPath", "preBlockRef"]);
     assert.equal(isEntryOrderSortable(path), false);
-    for (const key of ["newFile", "newSubDoc", "newFileAtPath"]) {
+    for (const key of ["newFile", "newSubDoc", "newFileAtPath", "preBlockRef"]) {
         const entryPath = `${path}.${key}`;
         const entry = getEntryCatalogNode(entryPath);
         assert.equal(entry.type, "entry");
@@ -588,6 +588,15 @@ test("dock catalog refreshes unique plugin docks and removes unloaded entries", 
     assert.equal(getDockEntryPosition(firstKey), undefined);
 });
 
+test("the pre-reference dock is visible by default below backlinks", () => {
+    const keys = getEntryCatalogChildren("dock").map(item => item.key);
+    assert.equal(keys.indexOf("preRef"), keys.indexOf("backlink") + 1);
+    assert.equal(getEntryParentPath("dock.preRef"), "dock");
+    assert.equal(getEntryCatalogNode("dock.preRef").simple, true);
+    assert.equal(getEntryCatalogDefaultVisibility("dock.preRef"), true);
+    assert.equal(getEntryCatalogCustomDefaultVisibility("dock.preRef"), true);
+});
+
 test("dock catalog exposes the built-in default positions", () => {
     const positions = {
         file: "LeftTop",
@@ -595,6 +604,7 @@ test("dock catalog exposes the built-in default positions", () => {
         bookmark: "LeftBottom",
         tag: "LeftBottom",
         backlink: "RightBottom",
+        preRef: "RightBottom",
         agentChat: "RightTop",
         inbox: "LeftTop",
         graph: "RightTop",
@@ -956,7 +966,7 @@ test("list block submenu follows the base block entries", () => {
 
 test("tabs layout and task actions have their own configurable block menu", () => {
     assert.deepEqual(getEntryCatalogChildren("gutter.single.tabs").map(item => item.key), [
-        "tabsPositionTop", "tabsPositionLeft", "separator_tabsTask", "tabsTask",
+        "tabsPositionTop", "tabsPositionLeft", "tabsPositionWrap", "separator_tabsTask", "tabsTask",
     ]);
     const keys = getEntryCatalogChildren("gutter.single").map(item => item.key);
     const index = keys.indexOf("tabs");
@@ -971,7 +981,7 @@ test("tabs layout and task actions have their own configurable block menu", () =
     const submenu = source.slice(source.indexOf('id: "tabsPositionTop"'), source.indexOf('} else if (type === "NodeSuperBlock" && !protyle.disabled)'));
     assert.deepEqual(Array.from(submenu.matchAll(/id: "([^"]+)"/g), match => match[1]),
         getEntryCatalogChildren("gutter.single.tabs").map(item => item.key));
-    assert.equal(Array.from(submenu.matchAll(/checked:/g)).length, 3);
+    assert.equal(Array.from(submenu.matchAll(/checked:/g)).length, 4);
     assert.doesNotMatch(submenu, /iconSelect/);
     assert.equal(getEntryCatalogNode("gutter.single.separator_tabs")?.type, "separator");
 });
@@ -1577,7 +1587,7 @@ test("the built-in Markdown asset action has a stable nested link menu identity"
 
 test("card creation submenu includes block cards and follows its parent profile", () => {
     const paths = getEntryPaths().filter(path => path.endsWith(".addToDeck"));
-    assert.equal(paths.length, 5);
+    assert.equal(paths.length, 3);
     for (const path of paths) {
         const parent = getEntryCatalogNode(path);
         const children = getEntryCatalogChildren(path);
@@ -1603,7 +1613,15 @@ test("workspace and document flashcard menus give global and scoped actions sepa
     const path = "mainMenu.riffCard";
     assert.equal(getEntryCatalogNode(path + ".spaceRepetition").label(), "flashcardReviewPreferredDeck");
     assert.deepEqual(getEntryCatalogChildren(path).map(item => item.key),
-        ["spaceRepetition", "flashcardReviewAll", "resumeReview", "manage", "reviewSets", "presets", "statistics", "anki"]);
+        ["spaceRepetition", "flashcardReviewAll", "resumeReview", "chooseDeck", "manage", "reviewSets", "manageTags", "presets", "statistics", "anki"]);
+    const choose = getEntryCatalogNode(path + ".chooseDeck");
+    assert.equal(choose.label(), "flashcardChooseDeck");
+    assert.equal(choose.type, "entry");
+    assert.equal(choose.simple, true);
+    const tags = getEntryCatalogNode(path + ".manageTags");
+    assert.equal(tags.label(), "flashcardManageTags");
+    assert.equal(tags.type, "entry");
+    assert.equal(tags.simple, true);
     assert.equal(isEntryOrderSortable(path), true);
     for (const parent of ["docTree.document.riffCard", "document.title.riffCard"]) {
         assert.deepEqual(getEntryCatalogChildren(parent).map(item => item.key), [
@@ -1615,12 +1633,22 @@ test("workspace and document flashcard menus give global and scoped actions sepa
         ["spaceRepetition", "flashcardSessionMode", "manage", "statistics", "flashcardScopeSettings"]);
 });
 
-test("block menus place removal after the other flashcard actions", () => {
-    const entries = getEntryCatalogChildren("gutter.single").map(item => item.key);
-    const source = entries.indexOf("addToDeck");
-    assert.ok(source >= 0);
-    assert.deepEqual(entries.slice(source + 1, source + 4), ["flashcardReviewSubtree", "flashcardManageSubtree", "removeCard"]);
-    assert.deepEqual(getEntryCatalogChildren("gutter.multi").map(item => item.key).slice(-3),
-        ["flashcardManageSelectedBlocks", "addToDeck", "removeCard"]);
-    assert.equal(getEntryCatalogNode("gutter.multi.flashcardReviewSubtree"), undefined);
+test("block flashcards share one menu with creation, scope actions and removal separated", () => {
+    for (const scope of ["single", "multi"]) {
+        const parent = "gutter." + scope;
+        const path = parent + ".riffCard";
+        const entries = getEntryCatalogChildren(parent).map(item => item.key);
+        assert.ok(!entries.some(key => ["addToDeck", "flashcardManagement", "flashcardManageSelectedBlocks", "removeCard"].includes(key)));
+        assert.equal(entries.filter(key => key === "riffCard").length, 1);
+        assert.equal(getEntryCatalogNode(path).simple, false);
+        const actions = getEntryCatalogChildren(path);
+        assert.deepEqual(actions.map(item => item.key), ["quickMakeCard", "basic", "advanced", "separator_manage",
+            ...(scope === "single" ? ["flashcardReviewSubtree", "flashcardManageSubtree"] : ["flashcardManageSelectedBlocks"]),
+            "separator_remove", "removeCard"]);
+        for (const item of actions) {
+            assert.equal(item.type, item.key.startsWith("separator_") ? "separator" : "entry");
+            if (item.type === "entry") { assert.equal(item.simple, false); }
+            assert.equal(getEntryParentPath(path + "." + item.key), path);
+        }
+    }
 });

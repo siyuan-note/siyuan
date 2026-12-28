@@ -115,6 +115,7 @@ export abstract class Constants {
     public static readonly CUSTOM_SY_TABLE_HEADER_COLUMN: string = "custom-sy-table-header-column";
     public static readonly CUSTOM_SY_TABLE_PIN_COLUMN: string = "custom-sy-table-pin-column";
     public static readonly CUSTOM_SY_TABLE_HEIGHT: string = "custom-sy-table-height";
+    public static readonly CUSTOM_SY_TABS_WRAP: string = "custom-sy-tabs-wrap";
     public static readonly CUSTOM_SY_TABLE_FIT_WIDTH: string = "custom-sy-table-fit-width";
     public static readonly CUSTOM_SY_AV_STATIC_TEXT: string = "custom-sy-av-s-text-";
     public static readonly CUSTOM_SY_LIVE_PHOTO: string = "custom-sy-live-photo";
@@ -206,6 +207,7 @@ export abstract class Constants {
 
     // localstorage
     public static readonly LOCAL_ZOOM = "local-zoom";
+    public static readonly LOCAL_TAG_SUBTAGS = "local-tag-subtags";
     public static readonly LOCAL_SEARCHDATA = "local-searchdata";
     public static readonly LOCAL_SEARCHKEYS = "local-searchkeys";
     public static readonly LOCAL_SEARCHASSET = "local-searchasset";
@@ -889,6 +891,12 @@ export abstract class Constants {
                     show: false,
                     icon: "iconLink",
                     hotkeyLangId: "backlinks",
+                }, {
+                    type: "preRef",
+                    size: {width: 280, height: 0},
+                    show: false,
+                    icon: "iconPreRef",
+                    hotkeyLangId: "preBlockRef",
                 }]
             ]
         }

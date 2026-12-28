@@ -16,6 +16,34 @@ const code = transpileModule(searchRefSource + "\n" + declaration.getText(source
     compilerOptions: {target: ScriptTarget.ES2020},
 }).outputText;
 
+test("manual close in pre-reference mode bypasses implicit document and daily note creation", async () => {
+    for (const mode of ["unique", "duplicate", "stale", "error"]) {
+        const values = mode === "error" ? [] : mode === "duplicate" ? ["docA", "docB", "pre"] : ["pre"];
+        const filled: string[] = [];
+        const shown: string[] = [];
+        const hintRef = runInNewContext(code, {
+            window: {siyuan: {config: {editor: {autoCloseRefBrackets: true, refCloseAction: 1}}}},
+            getEditorRange: () => ({startContainer: {}}), hasClosestBlock: (): null => null,
+            isEncryptedBox: () => false,
+            getPreRefCloseItems: async () => values.map(value => ({value})),
+            getDailyNoteHints: () => assert.fail("created a daily note"),
+            fetchPost: () => assert.fail("used the first exact hit"),
+        });
+        hintRef("Tomorrow", {notebookId: "box", element: {clientWidth: 360}, block: {rootID: "root"},
+            wysiwyg: {element: {}}, hint: {
+                splitChar: "【【", closeKeyTyped: true, genLoading() {},
+                prepareCreateTarget: () => ({isCurrent: () => true}),
+                getRefCloseContext: () => ({}),
+                isRefCloseContextCurrent: () => mode !== "stale",
+                fillRefClose: (value: string) => filled.push(value),
+                genHTML: (items: IHintData[]) => items.forEach(item => shown.push(item.value)),
+            }}, "hint");
+        await setImmediate();
+        assert.deepEqual(filled, mode === "unique" ? ["pre"] : []);
+        assert.deepEqual(shown, mode === "duplicate" ? values : []);
+    }
+});
+
 test("typing a slash in reference search does not run title replacement or show a warning", async () => {
     let rendered = false;
     const block = {getAttribute: () => "block"};
@@ -23,6 +51,7 @@ test("typing a slash in reference search does not run title replacement or show 
         window: {siyuan: {languages: {newFile: "New document", newSubDoc: "New child", newFileAtPath: "Choose location"}}},
         Constants: {ZWSP: "\u200b"}, Lute: {Caret: "caret", UnEscapeHTMLStr: (text: string) => text},
         getEditorRange: () => ({startContainer: block}), hasClosestBlock: () => block,
+        getPreRefHints: async (): Promise<IHintData[]> => [],
         isEncryptedBox: () => false, getDailyNoteHints: async (): Promise<IHintData[]> => [],
         getConfiguredEntryVisibility: () => true,
         normalizeDocumentTitle: () => assert.fail("typing a query sanitized a document title"),

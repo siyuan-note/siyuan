@@ -357,6 +357,43 @@ const runListCases = async () => {
         assert.equal(first.style.direction, "rtl");
     }
     destroyAutoDirection(root);
+    container.classList.remove("rtl");
+    for (const frontend of ["mobile", "browser-mobile", "desktop"]) {
+        document.documentElement.dataset.frontend = frontend;
+        const indent = frontend === "desktop" ? 34 : 16;
+        for (const marker of ["-", "1.", "- [ ]"]) {
+            root.innerHTML = lute.Md2BlockDOM(`${marker} Parent\n    ${marker} Child\n        ${marker} Grandchild\n`);
+            const [parent, child, leaf] = items();
+            assert.ok(leaf, marker);
+            const left = el => el.getBoundingClientRect().left;
+            assert.equal(left(child) - left(parent), indent);
+            assert.equal(left(leaf) - left(child), indent);
+            assert.equal(getComputedStyle(content(leaf)).marginLeft, "34px");
+            const rect = leaf.getBoundingClientRect();
+            const drag = window.listDrag.createListDragTarget();
+            assert.equal(drag(leaf, {clientX: rect.left + 24, clientY: rect.bottom - 1}).isChild, false);
+            const target = drag(leaf, {clientX: rect.left + 48, clientY: rect.bottom - 1});
+            assert.ok(target.isChild);
+            target.apply();
+            assert.equal(getComputedStyle(leaf, "::after").left, indent + "px");
+            assert.equal(parseFloat(leaf.style.getPropertyValue("--drag-guides")), -indent);
+            window.listDrag.cleanupDragIndicators(root);
+        }
+        const cell = document.createElement("div");
+        cell.className = "table__cell-rich";
+        cell.innerHTML = root.innerHTML.replaceAll("data-node-id=", "data-table-cell-node=");
+        container.appendChild(cell);
+        assert.equal(getComputedStyle(cell.querySelector(".li > .list")).marginLeft, indent + "px");
+        cell.remove();
+
+        root.innerHTML = original;
+        setAutoDirection(root, true);
+        const nested = root.querySelector(".li > .list");
+        assert.equal(getComputedStyle(nested).marginRight, indent + "px");
+        assert.equal(getComputedStyle(nested).marginLeft, "0px");
+        destroyAutoDirection(root);
+    }
+    delete document.documentElement.dataset.frontend;
     const preview = document.createElement("div");
     preview.className = "b3-typography";
     preview.innerHTML = "<ul><li><p>سلام</p><ul><li>English child</li></ul></li><li>English</li></ul>";
@@ -368,6 +405,15 @@ const runListCases = async () => {
     assert.equal(getComputedStyle(nativeItems[2]).direction, "ltr");
     assert.equal(getComputedStyle(nativeItems[0]).marginLeft, "0px");
     assert.equal(getComputedStyle(nativeItems[2]).marginRight, "0px");
+    document.documentElement.dataset.frontend = "mobile";
+    assert.equal(getComputedStyle(nativeItems[1]).marginLeft, "16px");
+    assert.equal(getComputedStyle(nativeItems[1].parentElement).paddingInlineStart, "0px");
+    setAutoDirection(preview, false);
+    assert.equal(getComputedStyle(nativeItems[1].parentElement).paddingInlineStart, "16px");
+    delete document.documentElement.dataset.frontend;
+    assert.equal(getComputedStyle(nativeItems[1].parentElement).paddingInlineStart,
+        getComputedStyle(preview.firstElementChild).paddingInlineStart);
+    setAutoDirection(preview, true);
     preview.innerHTML = "<ul><li>123<ul><li><p>שלום</p></li></ul></li><li><span>שלום</span></li></ul>";
     await settle();
     const fallbackItems = preview.querySelectorAll("li");
@@ -385,6 +431,68 @@ const runListCases = async () => {
     setAutoDirection(preview, false);
     assert.equal(preview.querySelector("[data-auto-direction]"), null);
     destroyAutoDirection(preview);
+};
+
+const runOrderedListCases = async () => {
+    const assert = require("node:assert/strict");
+    const {setAutoDirection, destroyAutoDirection} = window.direction;
+    const lute = window.Lute.New();
+    lute.SetProtyleWYSIWYG(true);
+    document.body.innerHTML = '<div class="protyle"><div class="protyle-wysiwyg"></div></div>';
+    const root = document.querySelector(".protyle-wysiwyg");
+    root.style.cssText = "width: 360px; font: 36px Arial";
+    const width = item => item.firstElementChild.getBoundingClientRect().width;
+    const check = (item, rtl = false) => {
+        const action = item.firstElementChild;
+        const marker = action.getBoundingClientRect();
+        const range = document.createRange();
+        range.selectNodeContents(action);
+        const text = range.getBoundingClientRect();
+        const content = action.nextElementSibling.getBoundingClientRect();
+        assert.ok(text.left >= marker.left && text.right <= marker.right, action.textContent);
+        assert.ok(rtl ? content.right <= marker.left : marker.right <= content.left);
+        assert.ok(Math.abs(parseFloat(getComputedStyle(item, "::before")[rtl ? "right" : "left"]) - marker.width / 2) < 1);
+    };
+    const html = lute.Md2BlockDOM(Array.from({length: 200}, (_, i) => `${i + 1}. Item`).join("\n"));
+    root.innerHTML = html;
+    setAutoDirection(root, false);
+    const items = root.querySelectorAll(".li");
+    for (const item of [items[0], items[94], items[99], items[199]]) {
+        item.style.contentVisibility = "auto";
+        item.scrollIntoView();
+        check(item);
+        assert.equal(width(item), width(items[0]));
+        item.style.removeProperty("content-visibility");
+    }
+    assert.doesNotMatch(lute.SpinBlockDOM(root.innerHTML), /data-ordered-list-digits/);
+    root.innerHTML = lute.Md2BlockDOM("999. Parent\n     - Child\n1000. Last");
+    await Promise.resolve();
+    const [parent, child, last] = root.querySelectorAll(".li");
+    check(last);
+    const wide = width(parent);
+    assert.equal(wide, width(last));
+    assert.equal(width(child), 34);
+    const rect = child.getBoundingClientRect();
+    window.listDrag.createListDragTarget()(child, {clientX: rect.left, clientY: rect.bottom}).apply();
+    assert.ok(Math.abs(parseFloat(child.style.getPropertyValue("--drag-guides")) + (wide + 34) / 2) < 1);
+    window.listDrag.cleanupDragIndicators(root);
+    last.remove();
+    await Promise.resolve();
+    assert.ok(width(parent) < wide);
+    parent.setAttribute("data-marker", "123456789.");
+    parent.firstElementChild.textContent = "123456789.";
+    await Promise.resolve();
+    root.parentElement.classList.add("rtl");
+    check(parent, true);
+    assert.ok(width(parent) > wide);
+    const target = last.cloneNode(true);
+    parent.after(target);
+    await Promise.resolve();
+    const box = target.getBoundingClientRect();
+    const drag = window.listDrag.createListDragTarget();
+    assert.equal(drag(target, {clientX: box.right - 50, clientY: box.bottom}).isChild, false);
+    assert.equal(drag(target, {clientX: box.right - width(target) - 5, clientY: box.bottom}).isChild, true);
+    destroyAutoDirection(root);
 };
 
 const runBatchedDirectionCases = async (kind, insert) => {
@@ -577,9 +685,15 @@ const runElectron = async () => {
                 readFileSync(path.join(__dirname, "../src/protyle/render/blockDirection.ts"), "utf8"), {
                     compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020},
                 }).outputText)})(module.exports);
+            const markers = {};
+            new Function("exports", ${JSON.stringify(ts.transpileModule(
+                readFileSync(path.join(__dirname, "../src/protyle/render/orderedListMarker.ts"), "utf8"), {
+                    compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020},
+                }).outputText)})(markers);
             const exports = {};
             new Function("exports", "require", ${JSON.stringify(compiled)})(exports, name => {
                 if (name === "./blockDirection") return module.exports;
+                if (name === "./orderedListMarker") return markers;
                 throw new Error(name);
             });
             window.blockDirection = module.exports;
@@ -595,6 +709,7 @@ const runElectron = async () => {
         }).outputText;
         await win.webContents.executeJavaScript(`(() => {const exports = {}; ${dragSource}; window.listDrag = exports;})()`);
         await win.webContents.executeJavaScript(`(${runListCases.toString()})()`);
+        await win.webContents.executeJavaScript(`(${runOrderedListCases.toString()})()`);
         win.webContents.debugger.attach("1.3");
         await win.webContents.debugger.sendCommand("Performance.enable");
         const styleCount = async () => (await win.webContents.debugger.sendCommand("Performance.getMetrics"))

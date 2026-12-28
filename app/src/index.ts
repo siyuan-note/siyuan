@@ -4,6 +4,8 @@ import {registerDatePickerWindow} from "./datePicker/panel";
 import {refreshSettingConfig} from "./config/setting/sync";
 import {closeNotebookHistoryDialogs} from "./history/notebookDialogs";
 import {closeDocumentTitleDialogs} from "./protyle/header/documentTitleDialogs";
+import {closePreRefPanels, notifyPreRefDocks} from "./protyle/hint/preBlockRef";
+import {showPreRefConversion} from "./protyle/hint/preBlockRefNotice";
 import {clearDocumentCreationPlans} from "./util/configuredDocument";
 import {closeNotebookLivePhotos} from "./protyle/preview/livePhoto";
 import {systemConfig} from "./config/systemConfig";
@@ -113,6 +115,7 @@ export class App {
             msgCallback: (data) => {
                 emitToPlugins("ws-main", data);
                 if (data) {
+                    notifyPreRefDocks(data.cmd);
                     switch (data.cmd) {
                         case "logoutAuth":
                             redirectToCheckAuth();
@@ -159,6 +162,9 @@ export class App {
                             break;
                         case "syncMergeResult":
                             reloadSync(this, data.data);
+                            break;
+                        case "preRefConverted":
+                            showPreRefConversion(this, data.data);
                             break;
                         case "reloaddoc":
                             reloadSync(this, {upsertRootIDs: [data.data], removeRootIDs: []}, false, false, true);
@@ -230,6 +236,7 @@ export class App {
                         case "removeBox":
                             closeDocumentTitleDialogs({notebookId: data.data.box});
                             closeNotebookHistoryDialogs(data.data.box);
+                            closePreRefPanels(data.data.box);
                             clearDocumentCreationPlans(data.data.box);
                             closeNotebookLivePhotos(data.data.box);
                             removeBlockPanelEditors({notebookId: data.data.box});

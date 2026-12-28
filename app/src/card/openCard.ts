@@ -112,7 +112,7 @@ export const genCardHTML = (options: {
         </div>
     </div>`;
     /// #endif
-    return `<div class="card__main">
+    return `<div data-rating-button-size="${window.siyuan.config.flashcard.ratingButtonSize}" class="card__main">
     ${iconsHTML}
     <div class="card__block fn__flex-1 ${options.cardsData.cards.length === 0 ? "fn__none" : ""}" data-type="render"></div>
     <div class="card__empty card__empty--space${options.cardsData.cards.length === 0 ? "" : " fn__none"}" data-type="empty">

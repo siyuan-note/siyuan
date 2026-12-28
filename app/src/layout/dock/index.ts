@@ -7,6 +7,7 @@ import {Files} from "./Files";
 import {Outline} from "./Outline";
 import {getAllModels, getAllTabs} from "../getAll";
 import {Bookmark} from "./Bookmark";
+import {PreRef} from "./PreRef";
 import {Tag} from "./Tag";
 import {Graph} from "./Graph";
 import {Model} from "../Model";
@@ -37,7 +38,7 @@ import {isTouchHoverInput} from "../../util/hoverInput";
 import {getDockBarWidth, isDockBarPointerOver, setDockBarHover, setDockBarPointerOver,
     syncDockBarVisibility} from "./barVisibility";
 
-const TYPES = ["file", "outline", "inbox", "bookmark", "tag", "graph", "globalGraph", "backlink", "agentChat"];
+const TYPES = ["file", "outline", "inbox", "bookmark", "tag", "graph", "globalGraph", "backlink", "preRef", "agentChat"];
 const DEFAULT_DOCK_SIZE = 232;
 const WIDE_DOCK_SIZE = 320;
 const WIDE_DOCK_TYPES = ["graph", "globalGraph", "backlink", "inbox"];
@@ -864,6 +865,12 @@ export class Dock {
                             }
                         });
                         break;
+                    case "preRef":
+                        tab = new Tab({
+                            callback: (tab: Tab) => tab.addModel(new PreRef(this.app, tab.panelElement,
+                                () => this.toggleModel("preRef", false, true))),
+                        });
+                        break;
                     case "tag":
                         tab = new Tab({
                             callback: (tab: Tab) => {
@@ -1286,6 +1293,8 @@ export class Dock {
                 item.icon = "iconOutline";
             } else if (item.type === "tags") {
                 item.icon = "iconTag";
+            } else if (item.type === "preRef" && item.icon === "iconRef") {
+                item.icon = "iconPreRef";
             }
             const hotkey = getDockHotkey(item);
             html += `<span data-height="${item.size.height}" data-width="${item.size.width}" data-type="${item.type}"${item.entryId ? ` data-entry-id="${item.entryId}"` : ""} data-index="${index}" data-hotkeylangid="${item.hotkeyLangId || ""}" data-title="${item.title}" data-position="${tooltipPosition}" class="dock__item${item.show ? " dock__item--active" : ""} ariaLabel" aria-label="<span style='white-space:pre'>${item.title} ${hotkey ? updateHotkeyTip(hotkey) : ""}${window.siyuan.languages.dockTip}</span>">

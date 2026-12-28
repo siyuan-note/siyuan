@@ -112,6 +112,20 @@ const exerciseScrollbar = async (sourceCode: string) => {
     check.ok(displayed(track));
     check.equal(track.scrollLeft, 0, "the next table starts at its own horizontal offset");
 
+    // 缩放和分屏会产生非整数高度，即使滚动高度取整后相同，越界仍可能让外层出现滚动条。
+    const shell = left.protyle.element;
+    const width = shell.clientWidth;
+    for (const height of [250.25, 250.625, 251.75]) {
+        shell.style.height = height + "px";
+        api.scheduleAVHorizontalScrollbar(left.protyle);
+        await settle();
+        const bottom = track.getBoundingClientRect().bottom;
+        check.ok(bottom <= shell.getBoundingClientRect().bottom + .01, "scrollbar stays inside the editor");
+        check.ok(Math.abs(bottom - left.scroller.getBoundingClientRect().bottom) < 1, "scrollbar follows the viewport");
+        check.equal(shell.clientWidth, width, "the outer editor does not gain a vertical scrollbar");
+    }
+    shell.style.height = "250px";
+
     const fixedFooter = document.createElement("div");
     fixedFooter.className = "av__row--footer--fixed";
     fixedFooter.style.cssText = "position:fixed;top:220px;height:30px";

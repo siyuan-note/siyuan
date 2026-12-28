@@ -76,6 +76,12 @@ Workspace-root entries:
 | `temp/` | Rebuildable indexes, queues, caches, logs, and exports |
 | `corrupted/` | Optional quarantine for corrupted data (auto-created when needed) |
 
+`repo/sync-checkout` records local progress while sync applies files. After an interruption, SiYuan uses it to distinguish changes already applied from edits made on this device. Keep it with the repository until sync finishes. If you edit a file during an interruption in on-demand sync, SiYuan keeps your edit when sync resumes and saves any pending cloud version of the file to sync history.
+
+`repo/sync-history/` records the versions of on-demand attachments needed to restore archived notebooks, grouped by sync time. Local repository cleanup keeps chunks still in use by sync history without downloading missing data. Switching back to full downloads retrieves missing attachments from the current source. Before resetting the repository or changing its key, SiYuan writes the downloaded attachments to the history directory. If that fails, it keeps the original repository.
+
+Under `history/<timestamp>-sync/`, `.sync-removed-dirs.json` lists the top-level directories archived during sync. Restoring a notebook requires its configuration in that archive. Files kept only on this device, including ignored attachments, are stored alongside the notebook in `.sync-local-<boxID>`. For attachments still pending download, `.sync-assets-<boxID>` identifies the original source and file versions. Keep these entries together. SiYuan stages the archived files, retrieves missing attachments and adds local files before putting the notebook back in the workspace. If two files would occupy the same path, recovery stops and preserves the history. Individual conflict copies remain available through file history. The progress record and sync history stay on this device.
+
 ---
 
 ## 3. Top-level layout of `data/`
@@ -219,7 +225,7 @@ Be careful to distinguish the two `conf.json` files:
 
 | File | Purpose |
 |---|---|
-| `syncignore` | Sync-ignore rules (gitignore style) |
+| `syncignore` | Path rules for snapshots and sync, relative to `data/` |
 | `searchignore` | Search-ignore rules |
 | `embeddingignore` | AI-embedding ignore rules |
 | `indexignore` | Indexing-ignore rules |
@@ -230,6 +236,28 @@ Be careful to distinguish the two `conf.json` files:
 | `master-password-migration.json` | Temporary crash-recovery state during master-password migration |
 
 Most entries are optional and are created only when the corresponding feature is used.
+
+`syncignore` uses gitignore-style patterns. Git keeps tracking files already in its index. SiYuan reapplies the rules to each snapshot. A matching file stays on disk and drops out of the next snapshot even if it was previously synced. Keep `/.siyuan/syncignore` in sync so other devices can apply the same rules.
+
+Some patterns behave differently. For example, SiYuan allows `!/book/keep.txt` to include a file under an excluded `/book/` directory. Git skips the whole directory. Use `/book/*` and `!/book/keep.txt` on separate lines to keep `keep.txt` in both. To exclude `part1.txt`, use its exact name. In SiYuan, `part?.txt` does not match that file.
+
+To sync a previously ignored file, change the rules on the device with the version you want to keep and finish syncing there first. Then sync the other devices. When a device applies the new cloud rules, it saves any differing local copy of the newly included file to sync history before writing the cloud version. SiYuan 3.9.0 may keep the original and report a file change error in this situation. Keep the local file, upgrade the receiving device and retry sync in the same workspace.
+
+SiYuan 3.9.0 can omit both the rules file and ignored paths from a cloud snapshot. When the shared rules are missing or have changed, the receiving device saves local copies of pending removals to sync history before applying the deletions. If the archive cannot be written, SiYuan leaves the originals in place. When a device receives a notebook deletion, it archives the local files without downloading every pending attachment. Restoring those attachments requires the original data to remain available in the repository.
+
+During two-way sync, if a notebook was deleted in the cloud while this device was editing it, SiYuan saves the local notebook configuration and documents together in sync history before applying the deletion. If this device deleted the notebook and the cloud has new edits and a complete configuration, SiYuan downloads the entire notebook. When archiving a document or notebook, SiYuan also saves the local versions of databases that the sync will replace or remove. When you restore a document or notebook from sync history, SiYuan uses the archived copies to restore missing shared databases, bound rows and relations in unencrypted notebooks. Later edits to other rows are preserved.
+
+When one device moves a document while another edits it, two-way sync uses the document ID to bring the edits, new child documents and attachments to the new location. If both devices move the document to different locations or their folder structures conflict, SiYuan uses the cloud location for the affected documents. If both devices edit the text and their versions differ, SiYuan saves the version it sets aside to sync history before applying the result. SiYuan merges moves between notebooks only when both configurations identify them as unencrypted. If the cloud has deleted the destination notebook but still has the document at its original location, SiYuan keeps that location and applies any nonconflicting edits there. A document in an encrypted notebook remains independent of documents with the same ID in other notebooks.
+
+When you restore a document or notebook from sync history, a document that now lives in another ordinary notebook stays in place. SiYuan gives the restored copy and its conflicting blocks new IDs. Restoring the entire notebook also updates its internal references and document order. When restoring a single document whose parent has moved to a different notebook, SiYuan places the copy at the root of the original notebook.
+
+If one device deletes a document and all its children while another adds or edits child documents or attachments, two-way sync follows the cloud folder structure. If the cloud has deleted the tree, SiYuan first saves the local documents and downloaded attachments it will remove to sync history. If this device has deleted the tree, SiYuan restores it from the cloud. When conflict copies are enabled, a copy goes next to the current document if possible. If the original parent and the current document are both gone, the copy goes at the notebook root.
+
+When you delete a document in an unencrypted notebook, SiYuan checks the shared attachments in its folder and the attachments under that document. It skips folders belonging to sibling documents. Before copying attachments to the global `assets` directory, SiYuan checks for matching names even among pending downloads. If the contents differ, it keeps both versions in their original locations and stops the deletion.
+
+A device running SiYuan 3.9.0 may upload only the documents or attachments edited offline and later delete them. If a cloud snapshot contains notebook files but lacks the configuration, the receiving device keeps its existing configuration. When the shared rules allow the configuration to sync, SiYuan also saves these incoming documents and attachments to sync history. It downloads the data needed to preserve these particular attachments even in on-demand mode. If the original notebook was deleted, restore it before restoring individual attachments from file history.
+
+When SiYuan receives a valid document from a locally deleted, unencrypted notebook, it tries to recover the configuration from a complete local backup of that notebook. Other deleted documents stay deleted. Receiving attachments alone does not trigger configuration recovery. Encrypted notebooks continue to use the existing key and backup recovery process.
 
 > There is **no** `conf.json` here — the workspace config lives at the workspace root's `conf/conf.json` (see §6).
 

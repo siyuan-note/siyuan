@@ -247,3 +247,37 @@ func TestAPIContractMCPOAuthMalformedRequests(t *testing.T) {
 		}
 	}
 }
+
+func TestAPIContractCloudMCP(t *testing.T) {
+	_ = oauthTestRouter(t)
+	r := gin.New()
+	r.Use(ginSessions.Sessions("cloud-test", cookie.NewStore([]byte("cloud-session-key"))))
+	registerMcpRoutes(r)
+	old := util.Container
+	util.Container = util.ContainerStd
+	defer func() { util.Container = old }()
+	model.Conf.System.Store(conf.NewSystem())
+	for _, path := range []string{"/api/mcp/getCloud", "/api/mcp/updateCloud"} {
+		resp := oauthHTTPRequest(t, r, "POST", path, "{}", "application/json", "", nil, "")
+		if resp.Code == 200 {
+			t.Fatal("anonymous access", resp.Body)
+		}
+	}
+	resp := oauthHTTPRequest(t, r, "POST", "/api/mcp/getCloud", "{}", "application/json", "Token api-token", nil, "")
+	if resp.Code != 200 || !strings.Contains(resp.Body.String(), `"enabled":false`) {
+		t.Fatal(resp.Body)
+	}
+	previous := util.ReadOnly
+	util.ReadOnly = true
+	defer func() { util.ReadOnly = previous }()
+	for _, action := range []string{"enable", "accept"} {
+		rejected := oauthHTTPRequest(t, r, "POST", "/api/mcp/updateCloud", `{"action":"`+action+`"}`, "application/json", "Token api-token", nil, "")
+		if rejected.Code != 200 || !strings.Contains(rejected.Body.String(), `"code":-1`) {
+			t.Fatal("read-only action", action, rejected.Body)
+		}
+	}
+	resp = oauthHTTPRequest(t, r, "POST", "/api/mcp/updateCloud", `{"action":"disable"}`, "application/json", "Token api-token", nil, "")
+	if resp.Code != 200 || !strings.Contains(resp.Body.String(), `"enabled":false`) {
+		t.Fatal(resp.Body)
+	}
+}

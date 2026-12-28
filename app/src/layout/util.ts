@@ -389,9 +389,9 @@ export const getAllLayout = () => {
 
 const DOCK_KEYS = ["left", "right", "bottom"] as const;
 
-// agentChat 停靠按钮：已存在则去重，不存在则按默认布局补全
-const ensureAgentChatDock = (layout: Pick<Config.IUiLayout, "left" | "right" | "bottom">) => {
-    let hasAgentChat = false;
+// 兼容未保存新停靠按钮的旧布局。保留用户调整的位置，去掉重复项。
+const ensureBuiltinDock = (layout: Pick<Config.IUiLayout, "left" | "right" | "bottom">, type: "agentChat" | "preRef") => {
+    let found = false;
     for (const key of DOCK_KEYS) {
         const sections = layout[key]?.data;
         if (!sections) {
@@ -402,19 +402,19 @@ const ensureAgentChatDock = (layout: Pick<Config.IUiLayout, "left" | "right" | "
                 continue;
             }
             for (let i = 0; i < sub.length; i++) {
-                if (sub[i]?.type !== "agentChat") {
+                if (sub[i]?.type !== type) {
                     continue;
                 }
-                if (hasAgentChat) {
+                if (found) {
                     sub.splice(i, 1);
                     i--;
                 } else {
-                    hasAgentChat = true;
+                    found = true;
                 }
             }
         }
     }
-    if (!hasAgentChat) {
+    if (!found) {
         for (const key of DOCK_KEYS) {
             const sections = Constants.SIYUAN_EMPTY_LAYOUT[key]?.data;
             if (!sections) {
@@ -427,11 +427,12 @@ const ensureAgentChatDock = (layout: Pick<Config.IUiLayout, "left" | "right" | "
                 }
                 for (let itemIndex = 0; itemIndex < sub.length; itemIndex++) {
                     const item = sub[itemIndex];
-                    if (item?.type === "agentChat") {
+                    if (item?.type === type) {
                         const targetSections = layout[key]?.data;
                         if (targetSections) {
                             const targetSection = targetSections[sectionIndex] ??= [];
-                            targetSection.splice(itemIndex, 0, {...item});
+                            const backlink = type === "preRef" ? targetSection.findIndex(entry => entry?.type === "backlink") : -1;
+                            targetSection.splice(backlink < 0 ? itemIndex : backlink + 1, 0, {...item});
                         }
                         return;
                     }
@@ -444,7 +445,7 @@ const ensureAgentChatDock = (layout: Pick<Config.IUiLayout, "left" | "right" | "
 const initInternalDock = (dockItem: Config.IUILayoutDockTab[]) => {
     for (let index = dockItem.length - 1; index >= 0; index--) {
         const existSubItem = dockItem[index];
-        if ((window.siyuan.isPublish && (existSubItem.type === "inbox" || existSubItem.type === "agentChat")) ||
+        if ((window.siyuan.isPublish && (existSubItem.type === "inbox" || existSubItem.type === "agentChat" || existSubItem.type === "preRef")) ||
             (isDisabledFeature("ai") && existSubItem.type === "agentChat")) {
             dockItem.splice(index, 1);
             continue;
@@ -456,7 +457,8 @@ const initInternalDock = (dockItem: Config.IUILayoutDockTab[]) => {
 };
 
 const JSONToDock = (json: any, app: App) => {
-    ensureAgentChatDock(json);
+    ensureBuiltinDock(json, "agentChat");
+    ensureBuiltinDock(json, "preRef");
     json.left.data.forEach((existItem: Config.IUILayoutDockTab[]) => {
         initInternalDock(existItem);
     });
@@ -769,6 +771,15 @@ export const JSONToLayout = (app: App, isStart: boolean) => {
     }
 };
 
+// 标签反链没有所属笔记本，沿用页签过滤规则。只移除完全由这些临时页签组成的分栏，保留用户的空分栏。
+const isTransientTagPane = (pane: Layout | Wnd): boolean => {
+    if (!pane.children?.length) return false;
+    if (pane instanceof Layout) {
+        return pane.type === "normal" && pane.children.every(isTransientTagPane);
+    }
+    return pane.children.every(tab => tab.model instanceof Backlink && tab.model.blockId?.startsWith("tag:") && isSensitiveTab(tab));
+};
+
 export const layoutToJSON = (layout: Layout | Wnd | Tab | Model, json: any, breakObj?: IObject, includeScroll = false) => {
     if (layout instanceof Layout) {
         json.direction = layout.direction;
@@ -913,16 +924,27 @@ export const layoutToJSON = (layout: Layout | Wnd | Tab | Model, json: any, brea
             }
         } else {
             json.children = [];
-            layout.children.forEach((item: Layout | Wnd | Tab) => {
-                if (item instanceof Tab) {
-                    if (isSensitiveTab(item)) {
-                        return;
-                    }
-                }
+            const panes = layout instanceof Layout && layout.children.length > 1 &&
+                (layout.type === "center" || layout.type === "normal") ?
+                layout.children.filter(pane => !isTransientTagPane(pane)) : layout.children;
+            // 即使所有分栏都只显示标签反链，也要留一个窗口供下次打开文档。
+            const children = panes.length ? panes : layout.children.slice(0, 1);
+            children.forEach((item: Layout | Wnd | Tab) => {
+                if (item instanceof Tab && isSensitiveTab(item)) return;
                 const itemJSON = {};
                 json.children.push(itemJSON);
                 layoutToJSON(item, itemJSON, breakObj, includeScroll);
             });
+            if (layout instanceof Layout && children.length < layout.children.length) {
+                delete json.children[0].resize;
+                // 与 fixWndFlex1 一致，由倒数第二个分栏填补剩余空间。
+                const flexible = json.children[Math.max(0, children.length - 2)];
+                if (flexible.instance === "Layout") {
+                    flexible.size = "auto";
+                } else {
+                    delete flexible[layout.direction === "lr" ? "width" : "height"];
+                }
+            }
         }
     } else if (layout instanceof Tab) {
         if (layout.model) {

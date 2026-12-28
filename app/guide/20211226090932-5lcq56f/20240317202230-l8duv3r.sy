@@ -7,7 +7,7 @@
 		"id": "20240317202230-l8duv3r",
 		"title": "擴充開發",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -16,7 +16,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20240317202310-5hm9jav",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -151,7 +151,7 @@
 					},
 					"Properties": {
 						"id": "20240317202310-vzab5p6",
-						"updated": "20261201155052"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -159,7 +159,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240317202310-641jn1t",
-								"updated": "20261201155052"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -167,7 +167,7 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20230506211210-1roopyo",
 									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "外掛"
+									"TextMarkTextContent": "外掛與集市"
 								},
 								{
 									"Type": "NodeText",
@@ -265,21 +265,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240317202310-219htvn",
-				"updated": "20240317202310"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "​"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "注意"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​："
+					"Data": "開發擴充功能時，請留意檔案存取方式和日記的辨識規則。"
 				}
 			]
 		},
@@ -289,7 +280,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20240317202310-3n68u3l",
-				"updated": "20261016202635"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -385,7 +376,7 @@
 					},
 					"Properties": {
 						"id": "20240317202310-poaxn3m",
-						"updated": "20261016202635"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -416,40 +407,40 @@
 							"Type": "NodeBlockquote",
 							"Properties": {
 								"id": "20240317202310-ozkltzq",
-								"updated": "20261016202635"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeBlockquoteMarker",
 									"Data": ">"
-								}
-							]
-						},
-						{
-							"ID": "20240317202310-q23q89l",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20240317202310-q23q89l",
-								"updated": "20240317202310"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "例如，2026 年 5 月 4 日的日記使用屬性 "
 								},
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "custom-dailynote-20260504"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "，值為 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "20260504"
+									"ID": "20240317202310-q23q89l",
+									"Type": "NodeParagraph",
+									"Properties": {
+										"id": "20240317202310-q23q89l",
+										"updated": "20261226081200"
+									},
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "例如，2026 年 5 月 4 日的日記使用屬性 "
+										},
+										{
+											"Type": "NodeTextMark",
+											"TextMarkType": "code",
+											"TextMarkTextContent": "custom-dailynote-20260504"
+										},
+										{
+											"Type": "NodeText",
+											"Data": "，值為 "
+										},
+										{
+											"Type": "NodeTextMark",
+											"TextMarkType": "code",
+											"TextMarkTextContent": "20260504"
+										}
+									]
 								}
 							]
 						},

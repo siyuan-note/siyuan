@@ -240,6 +240,27 @@ const cases = async compiled => {
             check.deepEqual(prepared, [["为什么", -1, 1]]);
             check.equal(selection.toString(), "什");
             check.equal(menus.length, 0);
+
+            pointerdown(editable, "touch");
+            editable.dispatchEvent(new MouseEvent("mousedown", {button: 0, detail: 2, bubbles: true}));
+            const wordMenu = {isTrusted: true, shiftKey: false, target: editable, detail: {}, timeStamp: performance.now(),
+                stopPropagation() {}, preventDefault() { prevented = true; }};
+            prevented = false;
+            await callbacks.contextmenu(wordMenu);
+            check.equal(prevented, false);
+            check.equal(prepared.length, 2);
+            check.equal(selection.toString(), "什");
+            selection.setBaseAndExtent(texts[1], 7, texts[1], 10);
+            await callbacks.contextmenu(wordMenu);
+            check.equal(prevented, true);
+            check.equal(menus.at(-1).text, "为什么");
+            selection.extend(texts[1], 9);
+            const handleMenu = new PointerEvent("contextmenu", {pointerType: "mouse", button: -1, cancelable: true});
+            Object.defineProperties(handleMenu, {target: {value: editable}, timeStamp: {value: performance.now() + 2000}});
+            await callbacks.contextmenu(handleMenu);
+            check.equal(handleMenu.defaultPrevented, true);
+            check.equal(menus.at(-1).copy(), "为什");
+            check.equal(prepared.length, 2);
         }
         window.removeEventListener("error", recordEventError);
     }

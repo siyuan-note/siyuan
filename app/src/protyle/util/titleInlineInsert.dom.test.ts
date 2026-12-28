@@ -37,13 +37,18 @@ const browserCases = async (source: string) => {
         },
         getUploadInsertRange: (protyle: IProtyle) => protyle.toolbar.range,
         getAssetUploadSuccesses: (data: {succFiles: unknown[]}) => data.succFiles,
-        pathPosix: () => ({extname: () => ".png"}),
+        pathPosix: () => require("node:path").posix,
+        focusByRange: (range: Range) => {
+            getSelection().removeAllRanges();
+            getSelection().addRange(range);
+        },
+        hideElements: () => {},
         isBrowserRenderableImagePath: () => true,
         getHostCapabilities: () => ({localFileSystem: false}),
         setTimeout: () => 0,
     };
-    Object.assign(dependencies.Constants, {SIYUAN_ASSETS_IMAGE: [".png"], SIYUAN_ASSETS_AUDIO: [], SIYUAN_ASSETS_VIDEO: []});
-    const api = new Function(...Object.keys(dependencies), source + "; return {insertHTML, genUploadedLabel};")(
+    Object.assign(dependencies.Constants, {SIYUAN_ASSETS_IMAGE: [".png"], SIYUAN_ASSETS_AUDIO: [".mp3"], SIYUAN_ASSETS_VIDEO: [".mp4"]});
+    const api = new Function(...Object.keys(dependencies), source + "; return {insertHTML, genUploadedLabel, hintRenderAssets, getAssetInsertType};")(
         ...Object.values(dependencies));
     const protyle = {lute, wysiwyg: {element: root, lastHTMLs: {} as Record<string, string>},
         options: {upload: {filename: (name: string) => name}},
@@ -114,13 +119,47 @@ const browserCases = async (source: string) => {
                 }
             }
         }
+        for (const host of ["table__cell-editor", "av__richtext-host"]) {
+            const element = document.createElement("div");
+            element.className = host;
+            const editor = {...protyle, lite: true, element};
+            root.innerHTML = lute.Md2BlockDOM("AB");
+            const range = document.createRange();
+            range.setStart(root.querySelector('[contenteditable="true"]').firstChild, 1);
+            range.collapse(true);
+            dependencies.focusByRange(range);
+            editor.toolbar.range = range;
+            const audio = "assets/recording-20261225110000-abcdefg.mp3?box=demo";
+            const video = "assets/movie-20261225110000-abcdefg.MP4";
+            await api.genUploadedLabel(JSON.stringify({code: 0, data: {succFiles: [
+                {name: "C.mp4", path: "assets/C.mp4", index: 0},
+                {name: "A & B.mp3", path: audio, index: 1},
+            ]}}), editor, {insertPosition: {}});
+            editor.toolbar.range = insertedRange;
+            api.hintRenderAssets(video, editor);
+            const saved = document.createElement("div");
+            saved.innerHTML = lute.SpinBlockDOM(root.innerHTML);
+            check.deepEqual(Array.from(saved.querySelectorAll('[data-type="a"]'), link =>
+                [link.textContent, link.getAttribute("data-href")]), [
+                ["A & B.mp3", audio], ["C.mp4", "assets/C.mp4"], ["movie.MP4", video],
+            ], host);
+            check.equal(saved.textContent.replace(/\u200b/g, ""), "AA & B.mp3\nC.mp4movie.MP4B");
+        }
+        const table = document.createElement("div");
+        table.className = "table";
+        for (const ext of [".mp3", ".mp4"]) {
+            check.equal(api.getAssetInsertType(ext, protyle, table), "");
+            check.equal(api.getAssetInsertType(ext, protyle, false), ext);
+            check.equal(api.getAssetInsertType(ext, {...protyle, lite: true, element: root}, false), ext);
+        }
+        check.equal(api.getAssetInsertType(".png", protyle, table), ".png");
         return "title-inline-insert-ok";
     } finally {
         root.remove();
     }
 };
 
-test("real Lute titles keep uploaded images, emoji and rich text inside their editable container", {
+test("real Lute keeps inline content inside titles and media links inside cell editors", {
     skip: process.platform === "linux" && !process.env.DISPLAY && !process.env.WAYLAND_DISPLAY,
     timeout: 45000,
 }, async () => {
@@ -135,11 +174,20 @@ test("real Lute titles keep uploaded images, emoji and rich text inside their ed
     assert.ok(upload);
     const assetAst = createSourceFile("renderAssets.ts", readFileSync("src/asset/renderAssets.ts", "utf8"));
     const asset = assetAst.statements.filter(node => isVariableStatement(node) &&
-        node.declarationList.declarations.some(declaration => ["getUploadImgMaxWidth", "genAssetHTML"].includes(declaration.name.getText(assetAst))));
-    assert.equal(asset.length, 2);
+        node.declarationList.declarations.some(declaration => ["getUploadImgMaxWidth", "genAssetHTML", "getAssetInsertType"].includes(declaration.name.getText(assetAst))));
+    assert.equal(asset.length, 3);
+    const hint = createSourceFile("extend.ts", readFileSync("src/protyle/hint/extend.ts", "utf8"));
+    const renderAssets = hint.statements.find(node => isVariableStatement(node) &&
+        node.declarationList.declarations.some(declaration => declaration.name.getText(hint) === "hintRenderAssets"));
+    assert.ok(renderAssets);
+    const paths = createSourceFile("pathName.ts", readFileSync("src/util/pathName.ts", "utf8"));
+    const pathHelpers = paths.statements.filter(node => isVariableStatement(node) &&
+        node.declarationList.declarations.some(declaration => ["getAssetExtension", "getAssetName", "getAssetPathWithoutQuery"]
+            .includes(declaration.name.getText(paths))));
     const source = ["src/util/escape.ts", "src/protyle/util/hasClosest.ts", "src/protyle/wysiwyg/getBlock.ts"]
         .map(file => compile(readFileSync(file, "utf8"))).join("\n") + compile(insert.getText(ast)) +
-        compile(asset.map(statement => statement.getText(assetAst)).join("\n")) + compile(upload.getText(uploadAst));
+        compile(asset.map(statement => statement.getText(assetAst)).join("\n")) + compile(upload.getText(uploadAst)) +
+        compile(pathHelpers.map(statement => statement.getText(paths)).join("\n")) + compile(renderAssets.getText(hint));
     const directory = mkdtempSync(path.join(tmpdir(), "siyuan-title-inline-"));
     const script = path.join(directory, "main.cjs");
     writeFileSync(script, `const {app, BrowserWindow} = require("electron");

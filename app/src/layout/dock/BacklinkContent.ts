@@ -16,7 +16,7 @@ import {registerMobileSecondaryEditor} from "../../mobile/util/secondaryEditors"
 /// #endif
 import {fetchPost} from "../../util/fetch";
 import {Constants} from "../../constants";
-import {isPhablet, updateHotkeyAfterTip} from "../../protyle/util/compatibility";
+import {isPhablet, setStorageVal, updateHotkeyAfterTip} from "../../protyle/util/compatibility";
 import {Protyle} from "../../protyle";
 import {MenuItem} from "../../menus/Menu";
 import type {App} from "../../index";
@@ -218,7 +218,7 @@ export class BacklinkContent extends Model {
         this.rootId = options.rootId;
         this.notebookId = options.notebookId || "";
         this.type = options.type;
-        this.onlyBacklinks = !!options.onlyBacklinks;
+        this.onlyBacklinks = !!options.onlyBacklinks || this.blockId?.startsWith("tag:");
         this.surface = options.surface || options.type;
         this.ownerProtyle = options.ownerProtyle;
         this.emptyChange = options.emptyChange;
@@ -257,7 +257,7 @@ export class BacklinkContent extends Model {
         this.element.innerHTML = `<div class="block__icons backlinkList__header">
     ${this.type === "bottom" ? `<span data-type="bLayout" class="block__icon block__icon--show fn__flex-center backlinkList__toggle ariaLabel" data-position="north" aria-label="${window.siyuan.languages.collapse}"><svg><use xlink:href="#iconDown"></use></svg></span>` : ""}
     <div class="block__logo block__logo--counter fn__flex-1 fn__pointer" data-type="backlink">${this.type === "pin" ? `<span class="fn__ellipsis">${window.siyuan.languages.backlinks}</span>` : window.siyuan.languages.backlinks}<span class="counter listCount${this.type === "pin" ? " fn__flex-shrink" : ""}"></span></div>
-    <input spellcheck="false" class="b3-text-field search__label fn__none fn__size200" placeholder="${window.siyuan.languages.searchPlaceholder}" />
+    <input spellcheck="false" class="b3-text-field search__label fn__none" placeholder="${window.siyuan.languages.searchPlaceholder}" />
     ${this.type === "bottom" ? "" : `<span data-type="refresh" class="block__icon ariaLabel" data-position="north" aria-label="${window.siyuan.languages.refresh}"><svg><use xlink:href='#iconRefresh'></use></svg></span>
     <span class="fn__space"></span>`}
     <span data-type="search" class="block__icon ariaLabel" data-position="north" aria-label="${window.siyuan.languages.search}"><svg><use xlink:href='#iconSearch'></use></svg></span>
@@ -280,7 +280,7 @@ export class BacklinkContent extends Model {
 <div class="block__icons backlinkMList__header">
     ${this.type === "bottom" ? `<span data-type="layout" class="block__icon block__icon--show fn__flex-center backlinkList__toggle ariaLabel" data-position="north" aria-label="${window.siyuan.languages.collapse}"><svg><use xlink:href="#iconDown"></use></svg></span>` : ""}
     <div class="block__logo block__logo--counter fn__flex-1 fn__pointer" data-type="mention">${this.type === "pin" ? `<span class="fn__ellipsis">${window.siyuan.languages.mentions}</span>` : window.siyuan.languages.mentions}<span class="counter listMCount${this.type === "pin" ? " fn__flex-shrink" : ""}"></span></div>
-    <input spellcheck="false" class="b3-text-field search__label fn__none fn__size200" placeholder="${window.siyuan.languages.searchPlaceholder}" />
+    <input spellcheck="false" class="b3-text-field search__label fn__none" placeholder="${window.siyuan.languages.searchPlaceholder}" />
     <span data-type="search" class="block__icon b3-tooltips b3-tooltips__nw" aria-label="${window.siyuan.languages.search}"><svg><use xlink:href='#iconSearch'></use></svg></span>
     <span class="fn__space"></span>
     <span data-type="mSort" data-sort="${backmentionSort}" class="block__icon b3-tooltips b3-tooltips__nw" aria-label="${window.siyuan.languages.sort}"><svg><use xlink:href='#iconSort'></use></svg></span>
@@ -553,8 +553,22 @@ export class BacklinkContent extends Model {
         this.searchBacklinks(true);
     }
 
+    public refreshTagScope(reset = false) {
+        if (!this.blockId?.startsWith("tag:") || this.destroyed) return;
+        if (reset) {
+            const key = Constants.LOCAL_TAG_SUBTAGS;
+            const choices = {...window.siyuan.storage[key]};
+            delete choices[this.blockId];
+            window.siyuan.storage[key] = choices;
+            setStorageVal(key, choices);
+        }
+        this.setViewStateHost(this.blockId);
+        this.searchBacklinks(false, true);
+    }
+
     private setViewStateHost(blockID: string) {
         this.mentionCache.clear();
+        delete this.sourceFilter.includeSubtags;
         this.clearReadingAnchorTimers();
         const previousReady = this.viewStateReady;
         const previous = this.viewState;
@@ -571,6 +585,21 @@ export class BacklinkContent extends Model {
                 }
             }
             if (generation !== this.viewStateGeneration || !blockID) {
+                return;
+            }
+            if (blockID.startsWith("tag:")) {
+                if (window.siyuan.config.editor.tagAsRef) {
+                    const saved = window.siyuan.storage[Constants.LOCAL_TAG_SUBTAGS]?.[blockID];
+                    if (typeof saved === "boolean") {
+                        this.sourceFilter.includeSubtags = saved;
+                    } else {
+                        await fetchPost("/api/tag/getTagReference", {label: decodeURIComponent(blockID.slice(4)), directOnly: true}, response => {
+                            if (!this.destroyed && generation === this.viewStateGeneration && response.code === 0) {
+                                this.sourceFilter.includeSubtags = !response.data.direct;
+                            }
+                        });
+                    }
+                }
                 return;
             }
             const service = new ViewStateService({
@@ -611,7 +640,7 @@ export class BacklinkContent extends Model {
 
     private handelCallback() {
         /// #if !MOBILE
-        if (this.type === "local") {
+        if (this.type === "local" && !this.blockId.startsWith("tag:")) {
             fetchPost("/api/block/checkBlockExist", {id: this.blockId}, existResponse => {
                 if (!existResponse.data) {
                     this.parent.parent.removeTab(this.parent.id);
@@ -995,7 +1024,7 @@ export class BacklinkContent extends Model {
     private updateSourceFilterButton() {
         this.element.querySelector('[data-type="sourceFilter"]')?.classList.toggle(
             "block__icon--active",
-            Boolean(getBacklinkSourceFilterParam(this.sourceFilter)) ||
+            Boolean(getBacklinkSourceFilterParam({...this.sourceFilter, includeSubtags: this.sourceFilter.includeSubtags || undefined})) ||
             normalizeBacklinkFoldTypes(this.viewState?.get("foldedBlockTypes")).length > 0,
         );
     }
@@ -1075,6 +1104,35 @@ export class BacklinkContent extends Model {
                         this.applySourceFilter({...this.sourceFilter, dailyNote: value});
                     }
                 }));
+                if (!isEncryptedBox(this.notebookId) && !window.siyuan.isPublish) {
+                    const lang = window.siyuan.languages;
+                    const kinds: IBacklinkSourceFilter["referenceKind"][] = [undefined, "block", "tag"];
+                    window.siyuan.menus.menu.append(new MenuItem({
+                        label: lang.referenceKind,
+                        icon: "iconLink",
+                        type: "submenu",
+                        submenu: kinds.map((kind, index) => ({
+                            label: [lang.all, lang.blockReferenceKind, lang.tagReferenceKind][index],
+                            checked: this.sourceFilter.referenceKind === kind,
+                            iconHTML: "",
+                            click: () => this.applySourceFilter({...this.sourceFilter, referenceKind: kind}),
+                        })),
+                    }).element);
+                    if (window.siyuan.config.editor.tagAsRef && this.blockId?.startsWith("tag:")) {
+                        window.siyuan.menus.menu.append(new MenuItem({
+                            label: lang.includeSubtags,
+                            checked: !!this.sourceFilter.includeSubtags,
+                            click: () => {
+                                const includeSubtags = !this.sourceFilter.includeSubtags;
+                                const key = Constants.LOCAL_TAG_SUBTAGS;
+                                const choices = {...window.siyuan.storage[key], [this.blockId]: includeSubtags};
+                                window.siyuan.storage[key] = choices;
+                                setStorageVal(key, choices);
+                                this.applySourceFilter({...this.sourceFilter, includeSubtags});
+                            },
+                        }).element);
+                    }
+                }
                 const notebookSubmenu: IMenu[] = [{
                     checked: this.sourceFilter.excludedNotebookIDs.length === 0,
                     iconHTML: "",
@@ -1177,7 +1235,12 @@ export class BacklinkContent extends Model {
                     icon: "iconUndo",
                     label: window.siyuan.languages.reset,
                     click: () => {
-                        this.applySourceFilter(createBacklinkSourceFilter());
+                        if (this.blockId?.startsWith("tag:")) {
+                            this.sourceFilter = createBacklinkSourceFilter();
+                            this.refreshTagScope(true);
+                        } else {
+                            this.applySourceFilter(createBacklinkSourceFilter());
+                        }
                         applyFoldTypes([]);
                     }
                 }).element);
@@ -2001,6 +2064,10 @@ export class BacklinkContent extends Model {
 
     public refresh() {
         this.clearIndexRefresh();
+        if (this.blockId?.startsWith("tag:")) {
+            this.searchBacklinks(false, true);
+            return;
+        }
         if (!this.blockId) {
             return;
         }

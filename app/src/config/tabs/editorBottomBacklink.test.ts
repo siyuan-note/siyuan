@@ -36,6 +36,28 @@ for (const mobile of [false, true]) {
         assert.equal(slider.includeZero, true);
     });
 
+    test(`tag reference setting refreshes open panels on the active platform (mobile=${mobile})`, () => {
+        const source = sourceFor("editorRuntime.ts", mobile);
+        let effect: string;
+        const visit = (node: import("../../testSupport/typescript.mjs").Node) => {
+            if (isObjectLiteralExpression(node) && node.properties.some(property => property.getText(source) === 'name: "tag-backlinks"')) {
+                effect = node.getText(source);
+            }
+            node.forEachChild(visit);
+        };
+        visit(source);
+        const calls: string[] = [];
+        const panel = (id: string) => ({refreshTagScope: () => calls.push(id)});
+        const action = runInNewContext(compile(`const action = ${effect};`) + "\naction;", {
+            getMobileBacklinkPanels: () => [panel("mobile")],
+            getAllModels: () => ({backlink: [panel("desktop")]}),
+        });
+        assert.equal(action.changed({tagAsRef: true}, {tagAsRef: true}), false);
+        assert.equal(action.changed({tagAsRef: true}, {tagAsRef: false}), true);
+        action.apply();
+        assert.deepEqual(calls, [mobile ? "mobile" : "desktop"]);
+    });
+
     test(`bottom backlink settings update the active platform and await mobile saves (mobile=${mobile})`, async () => {
         const source = sourceFor("editorRuntime.ts", mobile);
         let applySource: string;

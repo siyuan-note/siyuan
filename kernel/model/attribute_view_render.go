@@ -732,6 +732,11 @@ func renderAttributeViewWithOptions(attrView *av.AttributeView, nodeID, viewID, 
 			return reused, nil
 		}
 	}
+	// 读者只能在已按权限过滤的字段中检索。
+	renderQuery := query
+	if options.ScopeFilter != nil {
+		renderQuery = ""
+	}
 	templatePlan := planAttributeViewTemplates(attrView, view, query, ignoreRows)
 	deferTemplateValues := templatePlan != nil
 	timing.Stage("fields")
@@ -741,10 +746,11 @@ func renderAttributeViewWithOptions(attrView *av.AttributeView, nodeID, viewID, 
 		timing.Count("deferred_templates", int64(len(templatePlan.deferred)))
 		sql.FillAttributeViewTemplateValuesForKeysWithContext(attrView, view, viewable.(av.Collection), templatePlan.required, renderContext)
 	} else {
-		viewable = sql.RenderViewWithContext(attrView, view, query, ignoreRows, renderContext)
+		viewable = sql.RenderViewWithContext(attrView, view, renderQuery, ignoreRows, renderContext)
 	}
 	if options.ScopeFilter != nil {
 		viewable = options.ScopeFilter(viewable)
+		sql.FilterAttributeViewByQuery(query, viewable.(av.Collection))
 	}
 	if options.TemplateHTTP != nil {
 		if err = renderContext.HTTPTemplateError(); err != nil {
@@ -838,7 +844,10 @@ func renderAttributeViewGroups(viewable av.Viewable, attrView *av.AttributeView,
 
 	// 当前日期可能会变，所以如果是按日期分组则需要重新生成分组。
 	// ignoreRows 时跳过重新生成（需要行数据），沿用已保存的分组。
-	if !ignoreRows && isGroupByDate(view) {
+	if rowRenderContext.scopeFilter != nil && groupRenderSource != nil {
+		// 读者的分组只能由已过滤的行生成，不能回退到未过滤的整表。
+		genAttrViewGroupsWithItems(view, attrView, groupRenderSource.GetItems())
+	} else if !ignoreRows && isGroupByDate(view) {
 		createdDate := time.UnixMilli(view.GroupCreated).Format("2006-01-02")
 		if time.Now().Format("2006-01-02") != createdDate {
 			genAttrViewGroupsFromRenderSource(view, attrView, groupRenderSource, query)
@@ -853,7 +862,7 @@ func renderAttributeViewGroups(viewable av.Viewable, attrView *av.AttributeView,
 
 	// 如果是按模板分组则需要重新生成分组。
 	// ignoreRows 时跳过重新生成（需要行数据），沿用已保存的分组。
-	if !ignoreRows && isGroupByTemplate(attrView, view) {
+	if rowRenderContext.scopeFilter == nil && !ignoreRows && isGroupByTemplate(attrView, view) {
 		genAttrViewGroupsFromRenderSource(view, attrView, groupRenderSource, query)
 		if writable {
 			if err = av.SaveAttributeView(attrView); err != nil {

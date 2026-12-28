@@ -82,14 +82,21 @@ const measureHeadingNumbers = (targets: IHeadingNumberTarget[]) => {
         target.element.appendChild(measureElement);
         pending.push({key, measureElement, target});
     });
+    let needsMeasurement = false;
     pending.forEach(item => {
         const width = item.measureElement.getBoundingClientRect().width;
-        const offset = 0 < width ? `${width}px` : `${Array.from(item.target.number).length}ch`;
-        item.target.offset = offset;
-        headingNumberMeasurements.set(item.target.element, {key: item.key, offset});
+        if (width > 0) {
+            item.target.offset = `${width}px`;
+            headingNumberMeasurements.set(item.target.element, {key: item.key, offset: item.target.offset});
+        } else {
+            // 隐藏的页签无法测量宽度，估算值仅用于本次渲染。
+            item.target.offset = `${Array.from(item.target.number).length}ch`;
+            needsMeasurement = true;
+        }
     });
     pending.forEach(item => item.measureElement.remove());
-    return targets.map(target => ({id: target.id, number: target.number, offset: target.offset}));
+    const styles = targets.map(target => ({id: target.id, number: target.number, offset: target.offset}));
+    return {styles, needsMeasurement};
 };
 
 const escapeCSSString = (value: string) => Array.from(value).map(character => {
@@ -166,8 +173,7 @@ export const renderHeadingNumberElements = (root: Element, numbers: Record<strin
             }
         }
     });
-    const styles = measureHeadingNumbers(targets);
-    return {containers, levels, styles};
+    return {containers, levels, ...measureHeadingNumbers(targets)};
 };
 
 export const cleanHeadingNumberHTML = (html: string) => {

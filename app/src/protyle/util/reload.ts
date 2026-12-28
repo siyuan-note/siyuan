@@ -113,8 +113,9 @@ export const reloadProtyle = (protyle: IProtyle, focus: boolean, updateReadonly?
         const isMention = protyle.element.getAttribute("data-ismention") === "true";
         const tabElement = hasClosestByClassName(protyle.element, "sy__backlink");
         if (tabElement) {
-            const inputsElement = tabElement.querySelectorAll(".b3-text-field") as NodeListOf<HTMLInputElement>;
-            const keyword = isMention ? inputsElement[1].value : inputsElement[0].value;
+            // 反链内容中的数据库也有搜索框，只读取对应面板标题栏的输入框。
+            const header = isMention ? ".backlinkMList__header" : ".backlinkList__header";
+            const keyword = tabElement.querySelector<HTMLInputElement>(`:scope > ${header} > input`)?.value ?? "";
             const param: import("../../types/api").BacklinkDocumentRequestInput = {
                 defID: protyle.element.getAttribute("data-defid"),
                 refTreeID: protyle.block.rootID,

@@ -1,3 +1,12 @@
+@use "../util/mixin";
+
+// 未指定侧栏颜色时，用少量正文色区分侧栏和编辑区，浅色和深色主题共用。
+@supports (background-color: color-mix(in srgb, black, white)) {
+  :where(:root) {
+    --b3-sidebar-background: color-mix(in srgb, var(--b3-theme-background) 97%, var(--b3-theme-on-background));
+  }
+}
+
 .layout {
   overflow-y: hidden; // https://github.com/siyuan-note/siyuan/issues/6706
 
@@ -253,6 +262,10 @@
       border-bottom: 1px solid var(--b3-theme-background-light);
       padding: 0 4px;
 
+      &:not(.layout-tab-bar--readonly) {
+        @include mixin.scroll-fade;
+      }
+
       &::-webkit-scrollbar {
         display: none;
       }
@@ -420,7 +433,10 @@
           padding: var(--b3-ui-tab-text-padding, 0 8px);
           white-space: nowrap;
           overflow: hidden;
-          text-overflow: ellipsis;
+
+          &:not(.item__text--split, .item__text--fade) {
+            @include mixin.overflow-fade;
+          }
 
           &--fade {
             text-overflow: clip;

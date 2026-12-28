@@ -24,7 +24,7 @@ export const describeFlashcardTemplate = (model: FlashcardV2CardRenderModel, car
     };
 };
 
-export const openFlashcardV2Template = (cardID: string) => {
+export const openFlashcardV2Template = (cardID: string, configureFields: (data: FlashcardV2CardRenderModel) => void) => {
     const language = window.siyuan.languages;
     let closed = false;
     let generation = 0;
@@ -43,6 +43,13 @@ export const openFlashcardV2Template = (cardID: string) => {
     const status = root.querySelector<HTMLElement>('[data-role="status"]');
     const details = root.querySelector<HTMLElement>('[data-role="details"]');
     const refresh = root.querySelector<HTMLButtonElement>('[data-action="refresh"]');
+    const fields = document.createElement("button");
+    fields.type = "button";
+    fields.dataset.action = "ankiFields";
+    fields.className = "b3-button b3-button--outline";
+    fields.textContent = language.flashcardSetDisplayFields;
+    const spacer = document.createElement("div");
+    spacer.className = "fn__flex-1";
     const close = root.querySelector<HTMLButtonElement>('[data-action="close"]');
     refresh.textContent = language.refresh; close.textContent = language.close;
     close.addEventListener("click", () => dialog.destroy());
@@ -69,6 +76,8 @@ export const openFlashcardV2Template = (cardID: string) => {
         const token = ++generation; busy = true; refresh.disabled = true;
         root.setAttribute("aria-busy", "true"); status.textContent = language.loading;
         details.replaceChildren();
+        fields.remove();
+        spacer.remove();
         const current = () => !closed && token === generation && root.isConnected;
         let received = false;
         try {
@@ -77,6 +86,12 @@ export const openFlashcardV2Template = (cardID: string) => {
                 const model = describeFlashcardTemplate(response.data, cardID);
                 if (!model) { return; }
                 received = true;
+                if (response.data.source.sourceType === "anki" && !window.siyuan.config.readonly) {
+                    fields.onclick = () => {
+                        if (current() && !window.siyuan.config.readonly) { configureFields(response.data); }
+                    };
+                    refresh.before(fields, spacer);
+                }
                 field(language.name, model.name); field(language.type, model.schemaName);
                 field(language.flashcardTemplateAnswerMode, model.answerMode);
                 field(language.enable, model.enabled); field(language.flashcardTemplateSourceDisabled, model.sourceDisabled);

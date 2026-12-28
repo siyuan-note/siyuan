@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"github.com/siyuan-note/dejavu"
+	"github.com/siyuan-note/siyuan/kernel/util"
 )
 
 // processAssetDownloadRecovery 仅在同步流程中恢复，并在确认变更前更新内核状态
@@ -34,22 +35,37 @@ func processAssetDownloadRecovery(repo *dejavu.Repo, recoverFiles bool) error {
 		}
 	}
 	if id != "" && err == nil {
-		err = repo.AcknowledgeAssetDownloadChanges(id)
+		err = acknowledgeAssetDownloadChanges(repo, id, changes)
 	}
 	return err
 }
 
+// 同一份恢复记录可能在失败处理和重试时多次读取。确认成功后只索引一次额外保存的云端版本。
+func acknowledgeAssetDownloadChanges(repo *dejavu.Repo, id string, recovery *dejavu.MergeResult) error {
+	if err := repo.AcknowledgeAssetDownloadChanges(id); err != nil {
+		return err
+	}
+	if recovery != nil && len(recovery.RecoveryHistory) > 0 {
+		engine := util.NewLute()
+		for _, t := range recovery.RecoveryHistory {
+			indexHistoryDir(t.Format("2006-01-02-150405")+"-sync", engine)
+		}
+	}
+	return nil
+}
+
 func processAssetSyncMergeResult(repo *dejavu.Repo, exit, byHand bool, changes *dejavu.MergeResult,
 	traffic *dejavu.TrafficStat, mode string, elapsed time.Duration) error {
-	id, _, err := repo.AssetDownloadChanges()
+	id, recovery, err := repo.AssetDownloadChanges()
 	if err != nil {
+		indexInterruptedSyncHistory(changes)
 		return err
 	}
 	processSyncMergeResult(exit, byHand, syncCheckoutUnindexed(changes), traffic, mode, elapsed, id != "" || IsSyncCheckoutApplying(), nil)
 	if exit || id == "" {
 		return nil
 	}
-	return repo.AcknowledgeAssetDownloadChanges(id)
+	return acknowledgeAssetDownloadChanges(repo, id, recovery)
 }
 
 // finishAssetDownloadRecovery 处理同步失败前已经落盘的变更，未完成的恢复记录继续保留

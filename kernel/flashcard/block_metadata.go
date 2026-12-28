@@ -43,8 +43,14 @@ type blockMetadataInputs struct {
 	dependencies []SourceBlockDependency
 }
 
-// SourceValidationBlockIDs 同时检查指定卡源是否存在及其主引用，并收集需要检查笔记本边界的全部块引用。
-func (projection *Projection) SourceValidationBlockIDs(ctx context.Context, sourceIDs []string) ([]string, error) {
+// SourceValidationBlock 即使允许字段缺失，仍须校验该块的笔记本边界。
+type SourceValidationBlock struct {
+	ID                string
+	OptionalAnkiField bool
+}
+
+// SourceValidationBlocks 检查卡源和主引用，并收集需要检查笔记本边界的全部块引用。
+func (projection *Projection) SourceValidationBlocks(ctx context.Context, sourceIDs []string) ([]SourceValidationBlock, error) {
 	if len(sourceIDs) == 0 {
 		return nil, nil
 	}
@@ -53,7 +59,9 @@ func (projection *Projection) SourceValidationBlockIDs(ctx context.Context, sour
 		return nil, err
 	}
 	// 用卡源索引定位引用，避免对每个卡源遍历全部普通块引用。
-	rows, err := projection.db.QueryContext(ctx, `SELECT source.id IS NOT NULL, primary_ref.id IS NOT NULL, COALESCE(ref.entity_id, '')
+	rows, err := projection.db.QueryContext(ctx, `SELECT source.id IS NOT NULL, primary_ref.id IS NOT NULL, COALESCE(ref.entity_id, ''),
+		COALESCE(source.source_type = 'anki' AND ref.role = 'field' AND ref.field_id <> ''
+			AND ref.required = 0 AND ref.id <> source.primary_ref_id, 0)
 		FROM json_each(?) ids
 		LEFT JOIN card_sources source ON source.id = ids.value
 		LEFT JOIN card_source_refs primary_ref ON primary_ref.id = source.primary_ref_id AND primary_ref.source_id = source.id
@@ -64,12 +72,12 @@ func (projection *Projection) SourceValidationBlockIDs(ctx context.Context, sour
 		return nil, fmt.Errorf("query flashcard source references for validation: %w", err)
 	}
 	defer rows.Close()
-	var blockIDs []string
-	seen := make(map[string]struct{})
+	var blocks []SourceValidationBlock
+	seen := make(map[string]int)
 	for rows.Next() {
 		var sourceFound, primaryFound bool
-		var blockID string
-		if err = rows.Scan(&sourceFound, &primaryFound, &blockID); err != nil {
+		var block SourceValidationBlock
+		if err = rows.Scan(&sourceFound, &primaryFound, &block.ID, &block.OptionalAnkiField); err != nil {
 			return nil, err
 		}
 		if !sourceFound {
@@ -78,12 +86,18 @@ func (projection *Projection) SourceValidationBlockIDs(ctx context.Context, sour
 		if !primaryFound {
 			return nil, errors.New("flashcard source primary reference was not found")
 		}
-		if _, found := seen[blockID]; blockID != "" && !found {
-			seen[blockID] = struct{}{}
-			blockIDs = append(blockIDs, blockID)
+		if block.ID == "" {
+			continue
 		}
+		if index, found := seen[block.ID]; found {
+			// 同一块还被其他卡源用作必需引用时，不能因可选字段而跳过缺失检查。
+			blocks[index].OptionalAnkiField = blocks[index].OptionalAnkiField && block.OptionalAnkiField
+			continue
+		}
+		seen[block.ID] = len(blocks)
+		blocks = append(blocks, block)
 	}
-	return blockIDs, rows.Err()
+	return blocks, rows.Err()
 }
 
 func validateBlockMetadata(values []BlockMetadata) error {
@@ -99,6 +113,48 @@ func validateBlockMetadata(values []BlockMetadata) error {
 		seen[value.BlockID] = struct{}{}
 	}
 	return nil
+}
+
+// ReviewBlockMetadata 只取当前评分卡或会话成员引用的块。卡源不可用或缺少投影时返回空结果，交由完整刷新处理。
+func (projection *Projection) ReviewBlockMetadata(ctx context.Context, cardID, sessionID string) ([]BlockMetadata, error) {
+	scope := "c.id = ?"
+	id := cardID
+	if sessionID != "" {
+		scope = "c.id IN (SELECT card_id FROM session_cards WHERE session_id = ?)"
+		id = sessionID
+	}
+	rows, err := projection.db.QueryContext(ctx, `SELECT ref.entity_id, COALESCE(m.notebook_id, ''), COALESCE(m.root_id, ''),
+		COALESCE(m.path, ''), COALESCE(m.h_path, ''), COALESCE(content.content, ''),
+		s.status = 'active' AND c.generation_status = 'active' AND COALESCE(a.available, 0) = 1
+			AND NOT EXISTS (SELECT 1 FROM cards sibling WHERE sibling.source_id = c.source_id AND sibling.generation_status = 'orphaned')
+		FROM cards c
+		JOIN card_sources s ON s.id = c.source_id
+		JOIN card_source_refs ref INDEXED BY idx_card_source_refs_source ON ref.source_id = s.id AND ref.entity_type = 'block'
+		LEFT JOIN block_metadata m ON m.block_id = ref.entity_id
+		LEFT JOIN block_search_content content ON content.block_id = ref.entity_id
+		LEFT JOIN source_availability a ON a.source_id = s.id
+		WHERE `+scope, id)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var metadata []BlockMetadata
+	seen := make(map[string]bool)
+	for rows.Next() {
+		var value BlockMetadata
+		var available bool
+		if err = rows.Scan(&value.BlockID, &value.NotebookID, &value.RootID, &value.Path, &value.HPath, &value.Content, &available); err != nil {
+			return nil, err
+		}
+		if !available || value.NotebookID == "" {
+			return nil, nil
+		}
+		if !seen[value.BlockID] {
+			seen[value.BlockID] = true
+			metadata = append(metadata, value)
+		}
+	}
+	return metadata, rows.Err()
 }
 
 // BlockMetadataInputs 返回同一投影状态下的块引用和卡源依赖。
@@ -157,12 +213,12 @@ func (projection *Projection) requiredBlockMetadataIDs(ctx context.Context) ([]s
 
 // SourceBlockDependencies 返回活动或孤立卡源的主引用和必需普通块引用。
 func (projection *Projection) SourceBlockDependencies(ctx context.Context) ([]SourceBlockDependency, error) {
-	rows, err := projection.db.QueryContext(ctx, `SELECT source.id, source.status, source.revision_id, ref.entity_id
-		FROM card_sources source
-		JOIN card_source_refs ref ON ref.source_id = source.id AND ref.entity_type = 'block'
-			AND (ref.required = 1 OR ref.id = source.primary_ref_id)
-		WHERE source.status IN ('active', 'orphaned')
-		ORDER BY source.id, ref.entity_id`)
+	rows, err := projection.db.QueryContext(ctx, `SELECT s.id, s.status, s.revision_id, ref.entity_id
+		FROM card_sources s
+		JOIN card_source_refs ref ON ref.source_id = s.id AND ref.entity_type = 'block'
+			AND (ref.required = 1 OR ref.id = s.primary_ref_id)
+		WHERE s.status IN ('active', 'orphaned') AND `+sourceReferencesReadySQL+`
+		ORDER BY s.id, ref.entity_id`)
 	if err != nil {
 		return nil, fmt.Errorf("query flashcard source block dependencies: %w", err)
 	}

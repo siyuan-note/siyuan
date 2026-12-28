@@ -122,6 +122,37 @@ const browserCases = async sources => {
         controller.dispose();
     }
 
+    {
+        const block = create({rowCount: 4, columnCount: 20});
+        const rows = [...block.querySelectorAll(".av__row[data-id]")];
+        const added = rows.pop();
+        added.remove();
+        const controller = new AVColumnVirtualScroll(block);
+        const applied = [];
+        const apply = controller.applyRow.bind(controller);
+        controller.applyRow = (row, body) => {
+            applied.push(row.element);
+            apply(row, body);
+        };
+        controller.update();
+        applied.length = 0;
+        controller.update();
+        check.equal(applied.length, 0, "a stable column window skips existing rows");
+        rows.at(-1).after(added);
+        controller.update();
+        check.deepEqual(applied, [added], "vertical scrolling clips only newly mounted rows");
+        check.ok(added.querySelector(".av__column-spacer"));
+        applied.length = 0;
+        rows[1].querySelector(".av__cell").textContent = "Changed";
+        await settle();
+        check.deepEqual(applied, [rows[1]], "a changed row is remeasured in the same window");
+        applied.length = 0;
+        block.querySelector(".av__scroll").scrollLeft = 900;
+        controller.update();
+        check.deepEqual(applied, [...rows, added], "horizontal scrolling updates every row");
+        controller.dispose();
+    }
+
     for (const content of ["<img src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22/%3E'>",
         "<video></video>", "<canvas></canvas>", "<input value='draft'>", "<span data-render-template='true'>Custom</span>",
         "<span data-render-template='{{.title}}'>Template value</span>",

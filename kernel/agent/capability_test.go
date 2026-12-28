@@ -5,12 +5,17 @@
 package agent
 
 import (
+	"context"
 	"encoding/json"
+	"net/http"
+	"net/http/httptest"
 	"testing"
+	"time"
 
 	"github.com/siyuan-note/siyuan/kernel/conf"
 	"github.com/siyuan-note/siyuan/kernel/mcp/tools"
 	kernelModel "github.com/siyuan-note/siyuan/kernel/model"
+	"github.com/siyuan-note/siyuan/kernel/util"
 )
 
 func TestFrontendCapabilityModelNamesAreStableAndDistinct(t *testing.T) {
@@ -75,6 +80,41 @@ func TestContentCapabilitiesExposeSharedToolDescriptions(t *testing.T) {
 	}
 }
 
+func TestAgentChatWithoutCapabilities(t *testing.T) {
+	for _, protocol := range []string{"openai", util.OpenAIProtocolResponses, util.AnthropicProtocolMessages} {
+		t.Run(protocol, func(t *testing.T) {
+			setupToolRoundLimitAgentTest(t, 0)
+			kernelModel.Conf.AI.Load().Agent.CapabilitiesDisabled = true
+			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+				var request struct {
+					Tools []json.RawMessage `json:"tools"`
+				}
+				if err := json.NewDecoder(r.Body).Decode(&request); err != nil || len(request.Tools) != 0 {
+					t.Errorf("expected a model request without tools, received %d: %v", len(request.Tools), err)
+				}
+				writeToolRoundLimitSummary(t, w, protocol, []string{"Hello"}, "", false)
+			}))
+			defer server.Close()
+
+			done := false
+			client := util.NewAIClientWithModel("key", server.URL+"/v1", "test-model")
+			for event := range AgentChat(context.Background(), client, protocol, "test-model", "", 0,
+				testSessionID, "user-1", 1, "read and edit", nil, "English", nil, EditorContext{}, nil, false,
+				time.Second, 0, "", time.Second, time.Second) {
+				if event.Type == "error" {
+					t.Errorf("chat failed: %s", event.Error)
+				}
+				if event.Type == "done" {
+					done = true
+				}
+			}
+			if !done {
+				t.Fatal("chat did not complete")
+			}
+		})
+	}
+}
+
 func TestCapabilityPolicyControlsExposureAndExecution(t *testing.T) {
 	const toolName = "test_capability_policy_tool"
 	const backendID = "native/backend/test_capability_policy_tool"
@@ -106,13 +146,15 @@ func TestCapabilityPolicyControlsExposureAndExecution(t *testing.T) {
 	}
 	t.Cleanup(func() { tools.RemoveTool(toolName) })
 
-	set, err := buildCapabilitySet([]FrontendCapability{{
+	frontend := []FrontendCapability{{
 		ID:          frontendID,
 		Description: "Test browser capability",
 		InputSchema: tools.ToolSchema{Type: "object"},
 		Source:      "native",
 		Generation:  1,
-	}}, capabilityAccessContext{SessionID: "test-session", NotebookID: "test-notebook"})
+	}}
+	access := capabilityAccessContext{SessionID: "test-session", NotebookID: "test-notebook"}
+	set, err := buildCapabilitySet(frontend, access)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -136,6 +178,21 @@ func TestCapabilityPolicyControlsExposureAndExecution(t *testing.T) {
 	}
 	if required, _ := capabilityConfirmRequirement(backendRegistration, "write", nil, true, nil); !required {
 		t.Fatal("explicit confirmation was bypassed by the session approval mode")
+	}
+
+	agent := kernelModel.Conf.AI.Load().Agent
+	agent.CapabilitiesDisabled = true
+	paused, err := buildCapabilitySet(frontend, access)
+	if err != nil || len(paused.definitions) != 0 || len(paused.registrations) != 0 {
+		t.Fatalf("paused capabilities must not be exposed: %v, %v", paused, err)
+	}
+	if capabilityStillExecutable(backendRegistration, nil) || capabilityStillExecutable(frontendRegistration, nil) {
+		t.Fatal("pausing must also stop calls from an earlier model round")
+	}
+	agent.CapabilitiesDisabled = false
+	resumed, err := buildCapabilitySet(frontend, access)
+	if err != nil || resumed.registration(toolName) == nil || resumed.registration(frontendRegistration.ModelName) == nil {
+		t.Fatalf("resuming did not restore the selected capabilities: %v", err)
 	}
 
 	kernelModel.Conf.AI.Load().Agent.CapabilityPolicy.Overrides[backendID] = "deny"

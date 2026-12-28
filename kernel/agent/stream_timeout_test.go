@@ -149,6 +149,17 @@ func TestResponsesProgressEventsResetIdleTimeout(t *testing.T) {
 	}
 }
 
+func TestAgentRequestErrorReportsProviderStatus(t *testing.T) {
+	previous := kernelModel.Conf
+	kernelModel.Conf = kernelModel.NewAppConf()
+	t.Cleanup(func() { kernelModel.Conf = previous })
+
+	err := &openai.APIError{HTTPStatusCode: http.StatusBadRequest, Message: "invalid tool input_schema"}
+	if got := getAgentRequestErrorMessage(err, nil); got != "HTTP 400: invalid tool input_schema" {
+		t.Fatalf("unexpected provider error: %q", got)
+	}
+}
+
 func TestClassifyRetryResponsesErrors(t *testing.T) {
 	tests := []struct {
 		code string

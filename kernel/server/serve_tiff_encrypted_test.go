@@ -8,20 +8,16 @@ package server
 
 import (
 	"bytes"
-	"context"
 	"net/http"
 	"net/http/httptest"
 	"os"
-	"os/exec"
 	"path/filepath"
 	"sync"
 	"testing"
 	"time"
 
 	"github.com/gin-gonic/gin"
-	"github.com/siyuan-note/siyuan/kernel/conf"
 	"github.com/siyuan-note/siyuan/kernel/model"
-	"github.com/siyuan-note/siyuan/kernel/sql"
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
 
@@ -38,49 +34,10 @@ func (w *tiffBlockedWriter) Write(data []byte) (int, error) {
 }
 
 func TestServeTIFFEncryptedLifecycle(t *testing.T) {
-	const helper = "SIYUAN_TEST_TIFF_ENCRYPTED"
-	if os.Getenv(helper) != "1" {
-		// 独立进程隔离数据库和密钥状态，不访问运行中的工作空间。
-		ctx, cancel := context.WithTimeout(context.Background(), 90*time.Second)
-		defer cancel()
-		command := exec.CommandContext(ctx, os.Args[0], "-test.run=^TestServeTIFFEncryptedLifecycle$", "-test.v")
-		command.Env = append(os.Environ(), helper+"=1")
-		if output, err := command.CombinedOutput(); err != nil {
-			t.Fatalf("encrypted TIFF subprocess: %v\n%s", err, output)
-		}
-		return
-	}
-	root := filepath.Join(t.TempDir(), "notes#1")
-	util.WorkspaceDir = root
-	util.DataDir, util.TempDir, util.ConfDir, util.HistoryDir = filepath.Join(root, "data"), filepath.Join(root, "temp"), filepath.Join(root, "conf"), filepath.Join(root, "history")
-	util.QueueDir = filepath.Join(util.TempDir, "queue")
-	util.DBPath, util.HistoryDBPath = filepath.Join(util.TempDir, util.DBName), filepath.Join(util.TempDir, "history.db")
-	util.AssetContentDBPath, util.BlockTreeDBPath = filepath.Join(util.TempDir, "asset_content.db"), filepath.Join(util.TempDir, "blocktree.db")
-	for _, directory := range []string{util.DataDir, util.TempDir, util.ConfDir, util.HistoryDir} {
-		if err := os.MkdirAll(directory, 0700); err != nil {
-			t.Fatal(err)
-		}
-	}
-	model.Conf = model.NewAppConf()
-	model.Conf.NotebookCrypto = conf.NewNotebookCrypto()
-	model.Conf.FileTree.Store(conf.NewFileTree())
-	model.Conf.Sync.Store(conf.NewSync())
-	model.Conf.System.Store(conf.NewSystem())
-	model.Conf.Editor.Store(conf.NewEditor())
-	model.Conf.Search.Store(conf.NewSearch())
-	model.Conf.Export.Store(conf.NewExport())
-	sql.InitDatabase(true)
-	sql.InitHistoryDatabase(true)
-	sql.InitAssetContentDatabase(true)
-	defer sql.CloseDatabase()
-	const password = "TIFF preview regression"
-	if err := model.EnableEncryptedNotebook(password); err != nil {
-		t.Fatal(err)
-	}
-	boxID, err := model.CreateEncryptedBox("TIFF previews", password)
-	if err != nil {
-		t.Fatal(err)
-	}
+	runWithEncryptedBox(t, testServeTIFFEncryptedLifecycle)
+}
+
+func testServeTIFFEncryptedLifecycle(t *testing.T, boxID string) {
 	dek, err := model.GetDEK(boxID)
 	if err != nil {
 		t.Fatal(err)

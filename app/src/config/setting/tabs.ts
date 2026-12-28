@@ -21,6 +21,7 @@ import {registerEditorTab} from "../tabs/editorTab";
 import {registerFileTab} from "../tabs/fileTab";
 import {registerFlashcardTab} from "../tabs/flashcardTab";
 import {registerAiTab} from "../tabs/ai/aiTab";
+import {refreshCloudMcp} from "../tabs/ai/cloudMcp";
 import {registerSecretsVariablesTab} from "../tabs/secretsVariablesTab";
 import {registerExportTab} from "../tabs/exportTab";
 import {registerSearchTab} from "../tabs/searchTab";
@@ -73,6 +74,7 @@ const createSettingTabs = () => {
             title: () => window.siyuan.languages.ai,
             hidden: () => isDisabledFeature("ai"),
             defaultSave: aiConfigApi.patch,
+            onShow: (root) => refreshCloudMcp(root),
         }, registerAiTab),
         secretsVariables: setting.tab({
             id: "secretsVariables",

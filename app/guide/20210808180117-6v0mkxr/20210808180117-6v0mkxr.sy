@@ -8,7 +8,7 @@
 		"id": "20210808180117-6v0mkxr",
 		"title": "SiYuan User Guide",
 		"type": "doc",
-		"updated": "20261128160510"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -16,7 +16,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260722113840-ab93cmj",
-				"updated": "20261128160510"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -28,7 +28,7 @@
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20200923234011-ieuun1p",
 					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "Please Start Here"
+					"TextMarkTextContent": "Getting started"
 				},
 				{
 					"Type": "NodeText",

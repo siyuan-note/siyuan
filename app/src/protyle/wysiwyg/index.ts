@@ -1,3 +1,4 @@
+import {openTagTarget} from "../../util/tagNavigation";
 import {toggleMenu} from "../../menus/menuToggle";
 import {bindEditorFocusMemory} from "../util/editorFocusMemory";
 import {recordNativeInputUndo} from "./nativeInputUndo";
@@ -72,6 +73,7 @@ import {
     linkMenu,
     refMenu,
     tagMenu,
+    tagReferenceMenu,
     zoomOut
 } from "../../menus/protyle";
 import dayjs from "dayjs";
@@ -101,6 +103,9 @@ import {ipcRenderer} from "electron";
 import {getEnableHTML, removeEmbed} from "./removeEmbed";
 import {keydown} from "./keydown";
 import {openMobileFileById} from "../../mobile/editor";
+/// #if MOBILE
+import {openMobileReference} from "../../mobile/util/openReference";
+/// #endif
 import {
     getImageBlockRefCheckTargets,
     getRangeBlockRefCheckTargets,
@@ -121,9 +126,7 @@ import {pushBack, pushBackByClick} from "../../util/backForward";
 import {bindTouchNavigation} from "./touchNavigation";
 import {openTouchReference} from "./touchReference";
 import {openFileById} from "../../editor/util";
-import {openGlobalSearch} from "../../search/util";
 /// #else
-import {popSearch} from "../../mobile/menu/search";
 /// #endif
 import {
     copyPlainText,
@@ -211,6 +214,7 @@ import {bindHeadingFoldIndicators} from "../util/headingFoldIndicator";
 import {enterCalloutBody} from "./callout";
 import {bindCalloutActions} from "./calloutActions";
 import {isEncryptedBox, parseSiYuanUriInfo} from "../../util/pathName";
+import {bindPreRefHover, openPreBlockRef} from "../hint/preBlockRefDialog";
 import {processSiYuanUri} from "../../util/uri";
 import {enhanceRichClipboard, prepareExternalClipboardHTML, prepareRichClipboardHTML} from "../util/richClipboard";
 import {isAndroidBlockCopyEvent} from "../util/blockClipboard";
@@ -245,6 +249,7 @@ import {
     clampBlockDragSelectY,
     getBlockDragSelectBlock,
     getBlockDragSelectContentBounds,
+    getBlockDragSelectFocus,
     getBlockDragSelectProbeX,
     isBlockDragSelectBottomReached,
     isBlockDragSelectTopReached,
@@ -570,6 +575,9 @@ export class WYSIWYG {
         this.protyle = protyle;
         this.element = document.createElement("div");
         this.element.className = "protyle-wysiwyg";
+        /// #if !MOBILE
+        bindPreRefHover(protyle, this.element);
+        /// #endif
         /// #if !BROWSER
         bindEditorHistory(protyle, this.element);
         /// #endif
@@ -758,7 +766,7 @@ export class WYSIWYG {
             !currentTypes.includes("kbd") &&
             !currentTypes.includes("tag") &&
             range.toString() === "" && range.startContainer.nodeType === 3 &&
-            (currentTypes.includes("inline-memo") || currentTypes.includes("block-ref") || currentTypes.includes("file-annotation-ref") || currentTypes.includes("a")) &&
+            (currentTypes.includes("inline-memo") || currentTypes.includes("block-ref") || currentTypes.includes("pre-block-ref") || currentTypes.includes("file-annotation-ref") || currentTypes.includes("a")) &&
             !hasNextSibling(range.startContainer) && range.startContainer.textContent.length === range.startOffset &&
             inlineElement.textContent.length > inputData.length
         ) {
@@ -3197,6 +3205,15 @@ export class WYSIWYG {
                         ids.push(item.getAttribute("data-node-id"));
                     });
                     countBlockWord(ids, protyle);
+                    if (startsFromPadding && avDragSelectMode === "blocks" && !isMobile()) {
+                        // 在正文外松开时，后续 click 不会在编辑器内恢复光标，原生复制事件会发给 body。
+                        const focus = getBlockDragSelectFocus(this.element, mouseUpEvent.target as Node, selectElement,
+                            mouseUpEvent.clientY < event.clientY);
+                        if (focus) {
+                            focusBlock(focus);
+                            return;
+                        }
+                    }
                 }
                 // 修正三击及跨块选区落在块边界时的 range
                 if (getSelection().rangeCount > 0) {
@@ -3829,6 +3846,7 @@ export class WYSIWYG {
         /// #if MOBILE
         let lastTouchPointerDown = -Infinity;
         let androidTouchDoubleClick = false;
+        let androidWordBlock: HTMLElement;
         const isRecentTouch = (event: MouseEvent) => event.timeStamp >= lastTouchPointerDown &&
             event.timeStamp - lastTouchPointerDown < Constants.TIMEOUT_LONGPRESS;
         const isAndroidTouchDoubleClick = (event: MouseEvent) => event.button === 0 && event.detail === 2 &&
@@ -3863,12 +3881,23 @@ export class WYSIWYG {
             /// #if MOBILE
             // Android WebView 双击选词时会派发无鼠标按钮的 contextmenu，指针类型却是 mouse。
             const mouseContextMenu = event instanceof PointerEvent && event.pointerType === "mouse" &&
-                (event.button !== -1 || !isRecentTouch(event));
+                (event.button !== -1 || (!isRecentTouch(event) && !androidWordBlock));
             if (!event.detail.target && !mouseContextMenu &&
                 selectElements.length === 0 && !isInEmbedBlock(target) && shouldUseNativeTextMenu(target, this.element)) {
-                if (androidTouchDoubleClick && isRecentTouch(event) && getMobileWordSelection(target)) {
-                    // 保留 WebView 已建立的选区，由后续 dblclick 显示思源工具栏。
+                const word = getMobileWordSelection(target);
+                if (word && word.nodeElement === androidWordBlock) {
+                    // 原生分词完成和拖动选择手柄后 WebView 会再次请求菜单，此时直接使用实时选区。
                     event.preventDefault();
+                    protyle.toolbar.range = word.range;
+                    contentMenu(protyle, word.nodeElement);
+                    return;
+                }
+                if (word && androidTouchDoubleClick && isRecentTouch(event)) {
+                    androidWordBlock = word.nodeElement;
+                    // 放行首次分词请求，由 WebView 调整选区，避免脚本替换选区后丢失手柄。
+                    if (!event.isTrusted || protyle.disabled || !expandAndroidWordSelection(word.nodeElement, true)) {
+                        event.preventDefault();
+                    }
                     return;
                 }
                 // 长按沿用系统文字菜单和选择手柄。
@@ -4031,6 +4060,16 @@ export class WYSIWYG {
                 if (types.length > 0) {
                     removeSearchMark(target);
                 }
+                if (types.includes("tag") && (types.includes("pre-block-ref") || types.includes("block-ref") || protyle.disabled)) {
+                    event.preventDefault();
+                    tagReferenceMenu(protyle, target, {x, y});
+                    return false;
+                }
+                if (types.includes("pre-block-ref") && !protyle.disabled) {
+                    event.preventDefault();
+                    openPreBlockRef(protyle, target);
+                    return false;
+                }
                 if (types.includes("block-ref")) {
                     event.preventDefault();
                     refMenu(protyle, target);
@@ -4125,6 +4164,7 @@ export class WYSIWYG {
             /// #if MOBILE
             lastTouchPointerDown = event.pointerType === "touch" ? event.timeStamp : -Infinity;
             androidTouchDoubleClick = false;
+            androidWordBlock = undefined;
             /// #endif
             clearTouchBlockSelection(protyle, event);
             if (getSelection().rangeCount > 0) {
@@ -5020,7 +5060,11 @@ export class WYSIWYG {
             const wordSelection = getMobileWordSelection(target);
             if (wordSelection && !isAndroidWordSelectionPending(wordSelection.nodeElement)) {
                 const {nodeElement, range} = wordSelection;
-                protyle.toolbar.range = expandAndroidWordSelection(nodeElement) || range;
+                if (isAndroidTouchDoubleClick(event)) {
+                    androidWordBlock = nodeElement;
+                }
+                protyle.toolbar.range = androidWordBlock && window.JSAndroid?.prepareWordSelection ? range :
+                    expandAndroidWordSelection(nodeElement) || range;
                 contentMenu(protyle, nodeElement);
             }
             /// #endif
@@ -5165,6 +5209,23 @@ export class WYSIWYG {
                 event.stopPropagation();
                 return;
             }
+            const tagElement = hasClosestByAttribute(event.target, "data-type", "tag");
+            if (tagElement && !event.shiftKey && !window.getSelection()?.toString()) {
+                openTagTarget(protyle.app, getSemanticInlineVisibleText(tagElement), event);
+                /// #if !MOBILE
+                hideElements(["dialog"]);
+                /// #endif
+                return;
+            }
+
+            const preRef = hasClosestByAttribute(event.target, "data-type", "pre-block-ref");
+            if (preRef && !protyle.disabled && !window.getSelection()?.toString()) {
+                event.preventDefault();
+                event.stopPropagation();
+                hideElements(["hint", "toolbar"], protyle);
+                openPreBlockRef(protyle, preRef);
+                return;
+            }
             const range = getEditorRange(this.element);
             const resumeBlockHint = !protyle.hint.element.classList.contains("fn__none") &&
                 Constants.BLOCK_HINT_KEYS.includes(protyle.hint.splitChar);
@@ -5217,6 +5278,14 @@ export class WYSIWYG {
                     } else if (aElement) {
                         refBlockId = aLink.substring(16, 38);
                     }
+                    /// #if MOBILE
+                    // 闪卡复习会遮住主编辑器，在当前抽屉中查看引用，关闭后仍可继续复习。
+                    if (protyle.element.closest("[data-flashcard-source-editor], [data-flashcard-inline-editor]")) {
+                        mobileBlur = true;
+                        void openMobileReference(protyle, refBlockId);
+                        return;
+                    }
+                    /// #endif
                     checkReferenceFold(refBlockId, (zoomIn, action, isRoot) => {
                         // 块引用跳转后需要短暂高亮目标块 https://github.com/siyuan-note/siyuan/issues/11542
                         if (!isRoot) {
@@ -5347,26 +5416,6 @@ export class WYSIWYG {
                     index,
                     rect: aElement.getBoundingClientRect()
                 });
-                return;
-            }
-
-            const tagElement = hasClosestByAttribute(event.target, "data-type", "tag");
-            if (tagElement && !event.altKey && !event.shiftKey && range.toString() === "") {
-                const tagName = getSemanticInlineVisibleText(tagElement);
-                /// #if !MOBILE
-                openGlobalSearch(protyle.app, `#${tagName}#`, !ctrlIsPressed, {method: 0});
-                hideElements(["dialog"]);
-                /// #else
-                popSearch(protyle.app, {
-                    hasReplace: false,
-                    method: 0,
-                    hPath: "",
-                    idPath: [],
-                    k: `#${tagName}#`,
-                    r: "",
-                    page: 1,
-                });
-                /// #endif
                 return;
             }
 

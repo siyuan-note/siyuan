@@ -46,6 +46,11 @@ test("tag panels virtualize the complete tree and reorder only siblings", {timeo
                 const data = [project, ...Array.from({length: 1000}, (_, i) => tag("Tag " + String(i).padStart(4, "0")))];
                 const requests: unknown[] = [];
                 const activated: string[] = [];
+                const removals: unknown[] = [];
+                const collections = [{avID: "A"}, {avID: "B"}];
+                let confirm = false;
+                let fail = true;
+                let previewHTML = "";
                 let full = true;
                 const modules: Record<string, unknown> = {
                     constants: {Constants: {SIYUAN_APPID: "test", SIZE_DRAG_THRESHOLD: 5, TIMEOUT_LONGPRESS: 460,
@@ -56,10 +61,24 @@ test("tag panels virtualize the complete tree and reorder only siblings", {timeo
                     gutterVisibility: {setGutterTouchDragging() {}},
                     electron: {ipcRenderer: {on() {}}},
                     types: {},
+                    collectionRemoval: {
+                        confirmCollectionRemoval: async (groups: typeof collections, html: string) => {
+                            previewHTML = html;
+                            return confirm ? groups.slice(1) : null;
+                        },
+                    },
                     fetch: {fetchSyncPost: async (url: string, request: {ignoreMaxListHint?: boolean; label?: string; target?: string; position?: string}) => {
                         if (url === "/api/tag/getTag") {
                             full = full && request.ignoreMaxListHint === true;
                             return {code: 0, data: structuredClone(data)};
+                        }
+                        if (url === "/api/tag/previewTagRemoval") {
+                            removals.push(request);
+                            return {code: 0, data: collections};
+                        }
+                        if (url === "/api/tag/batchRemoveTag") {
+                            removals.push(request);
+                            return {code: fail ? -1 : 0};
                         }
                         requests.push(request);
                         const group = project.children;
@@ -95,13 +114,19 @@ test("tag panels virtualize the complete tree and reorder only siblings", {timeo
                 (load("tagSortMenu") as typeof import("./tagSortMenu")).appendTagSortMenu(() => {});
                 const checkedSort = menuItems.filter(item => item.checked).map(item => item.label);
                 const leadingCheck = menuItems.some(item => item.icon === "iconSelect");
-                const {TagTree} = load("TagTree") as typeof import("./TagTree");
+                const {TagTree, getTagSelectionHTML} = load("TagTree") as typeof import("./TagTree");
+                const header = document.createElement("div");
+                header.innerHTML = getTagSelectionHTML(mobile) + "<div data-tag-tools></div>";
+                header.prepend(input);
+                shell.prepend(header);
                 const tree = new TagTree({element: panel, input, mobile, open: label => activated.push(label), menu() {}, setLoading() {}});
                 const waitForPaint = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
                 const row = (label: string) => panel.querySelector<HTMLElement>("li[data-label=" + JSON.stringify(label) + "]");
                 await tree.update();
                 await waitForPaint();
                 const firstCount = panel.querySelectorAll("li").length;
+                const plainRows = !panel.querySelector(".b3-list-item__graphic") &&
+                    row("Project/A").querySelector(".counter")?.textContent === "1";
                 const toggle = row("Project").querySelector<HTMLElement>(".b3-list-item__toggle");
                 let clickedInsidePanel = false;
                 shell.addEventListener("click", event => { clickedInsidePanel = panel.contains(event.target as Node); }, {once: true});
@@ -135,11 +160,45 @@ test("tag panels virtualize the complete tree and reorder only siblings", {timeo
                     async snapshot() {
                         await tree.update();
                         const order = Array.from(panel.querySelectorAll("li[data-label]")).slice(0, 3).map(item => item.getAttribute("data-label"));
+                        const toggleMode = header.querySelector<HTMLButtonElement>('[data-type="selectTags"]');
+                        const remove = header.querySelector<HTMLButtonElement>('[data-type="removeTags"]');
+                        const count = () => header.querySelector("[data-tag-count]").textContent;
+                        const checkbox = (label: string) => row(label).querySelector("input");
+                        toggleMode.click();
+                        const initial = remove.classList.contains("fn__none") && !panel.querySelector("[data-tag-menu], [draggable=true]");
+                        row("Project").click();
+                        const exact = checkbox("Project").checked && !checkbox("Project/A").checked;
+                        checkbox("Project/A").click();
+                        checkbox("Project/A").click();
+                        row("Project").querySelector<HTMLElement>(".b3-list-item__toggle").click();
+                        input.value = "Tag 0999";
+                        tree.filter();
+                        row("Tag 0999").click();
+                        input.value = "";
+                        tree.filter();
+                        const kept = checkbox("Project").checked && count() === "2/100" && !remove.classList.contains("fn__none");
+                        remove.click();
+                        remove.click();
+                        await waitForPaint();
+                        const cancelled = count() === "2/100" && removals.length === 1;
+                        confirm = true;
+                        remove.click();
+                        await waitForPaint();
+                        const failed = count() === "2/100" && !remove.disabled;
+                        fail = false;
+                        remove.click();
+                        await waitForPaint();
+                        const restoredMode = !row("Project").querySelector("input") && !!row("Project").querySelector("[data-tag-menu]");
+                        toggleMode.click();
+                        row("Project").click();
+                        checkbox("Project").dispatchEvent(new KeyboardEvent("keydown", {key: "Escape", bubbles: true}));
+                        const escaped = toggleMode.getAttribute("aria-pressed") === "false";
                         window.siyuan.config.readonly = true;
                         await tree.update();
                         const readOnly = !panel.querySelector('[draggable="true"]');
-                        return {full, firstCount, collapsed, clickedInsidePanel, expanded, filtered, restored, last, lastCount, activated, requests, order,
-                            readOnly, checkedSort, leadingCheck};
+                        return {full, firstCount, plainRows, collapsed, clickedInsidePanel, expanded, filtered, restored, last, lastCount, activated, requests, order,
+                            readOnly, checkedSort, leadingCheck, initial, exact, kept, cancelled, failed, restoredMode, escaped,
+                            removals, previewHTML, readonlyControls: getTagSelectionHTML(mobile)};
                     }
                 }});
                 return "ready";
@@ -182,6 +241,7 @@ test("tag panels virtualize the complete tree and reorder only siblings", {timeo
             });
             const report = JSON.parse(result.trim());
             assert.equal(report.full, true);
+            assert.equal(report.plainRows, true);
             assert.equal(report.collapsed && report.clickedInsidePanel && report.expanded, true);
             assert.equal(report.filtered && report.restored, true);
             assert.equal(report.last, true);
@@ -192,6 +252,14 @@ test("tag panels virtualize the complete tree and reorder only siblings", {timeo
             assert.deepEqual(report.crossGroup, {indicator: "", dragging: true, settled: true});
             assert.deepEqual(report.sibling, {indicator: "Project/A", dragging: true, settled: true});
             assert.equal(report.readOnly, true);
+            assert.equal(report.readonlyControls, "");
+            for (const step of ["initial", "exact", "kept", "cancelled", "failed", "restoredMode", "escaped"]) {
+                assert.equal(report[step], true, step);
+            }
+            const preview = {labels: ["Project", "Tag 0999"]};
+            const commit = {...preview, collections: [{avID: "B"}]};
+            assert.deepEqual(report.removals, [preview, preview, commit, preview, commit]);
+            assert.match(report.previewHTML, /<li>Project<\/li><li>Tag 0999<\/li>/);
             assert.deepEqual(report.checkedSort, ["Custom Sorting"]);
             assert.equal(report.leadingCheck, false);
         });

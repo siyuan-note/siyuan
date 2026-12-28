@@ -49,6 +49,30 @@ const registerFlashcardReviewGroup = (tab: SettingTabBuilder) => {
         });
     }
 
+    group.select("flashcard.ratingButtonSize", {
+        title: window.siyuan.languages.flashcardRatingButtonSize,
+        options: [
+            {value: 0, label: window.siyuan.languages.large},
+            {value: 1, label: window.siyuan.languages.medium},
+            {value: 2, label: window.siyuan.languages.compact},
+        ],
+    });
+
+    if (typeof window.speechSynthesis !== "undefined" && typeof SpeechSynthesisUtterance !== "undefined") {
+        group.switch("flashcard.autoRead", {
+            title: window.siyuan.languages.flashcardAutoRead,
+        });
+        group.select("flashcard.speechRate", {
+            title: window.siyuan.languages.flashcardSpeechRate,
+            options: [
+                {value: 0, label: window.siyuan.languages.default},
+                ...[50, 75, 100, 125, 150, 175, 200].map(value => ({
+                    value, label: (value / 100).toLocaleString(window.siyuan.config.appearance.lang) + "×",
+                })),
+            ],
+        });
+    }
+
     group.button({
         id: "openFlashcardSchedulingPresets",
         title: window.siyuan.languages.flashcardPreset,

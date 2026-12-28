@@ -7,5 +7,13 @@ export const flashcardConfigApi = createConfigNamespaceApi<Config.IFlashCard>({
     setConfig: (data) => {
         window.siyuan.config.flashcard = data;
     },
-
+    reactions: [{
+        name: "ratingButtonSize",
+        changed: (old, next) => old.ratingButtonSize !== next.ratingButtonSize,
+        apply: (_, next) => {
+            document.querySelectorAll<HTMLElement>("[data-rating-button-size]").forEach(element => {
+                element.dataset.ratingButtonSize = String(next.ratingButtonSize);
+            });
+        },
+    }],
 });

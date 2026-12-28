@@ -591,7 +591,7 @@ export class Title {
         }
     }
 
-    private async openEditorWithSelection(isValid?: () => boolean, selectAll = false) {
+    private async openEditorWithSelection(isValid?: () => boolean, select?: (element: HTMLElement) => void) {
         const id = this.protyle.block.rootID;
         const notebook = this.protyle.notebookId;
         let sourceRequest = this.sourceRequest;
@@ -644,16 +644,14 @@ export class Title {
                 callMobileAppShowKeyboard();
             }
             /// #endif
-            if (selectAll && this.editElement) {
+            if (select && this.editElement) {
                 this.editElement.focus();
-                const range = this.editElement.ownerDocument.createRange();
-                range.selectNodeContents(this.editElement);
-                focusByRange(range);
+                select(this.editElement);
             }
         }
     }
 
-    private async selectNewTitle() {
+    public async focusAfterLoad(select: (element: HTMLElement) => void) {
         const id = this.protyle.block.rootID;
         const ownerDocument = this.editElement.ownerDocument;
         const activeElement = ownerDocument.activeElement;
@@ -666,7 +664,7 @@ export class Title {
         ownerDocument.addEventListener("pointerdown", cancelOutside, true);
         ownerDocument.addEventListener("beforeinput", cancelOutside, true);
         try {
-            // 新建文档的正文启用与标题源读取分别完成，不能在只读的旧标题节点上定位。
+            // 正文启用与标题源读取分别完成，等到可编辑节点替换只读占位后再定位。
             await this.loadSource();
             if (!this.richEditor) {
                 return;
@@ -674,7 +672,7 @@ export class Title {
             await this.openEditorWithSelection(() => !cancelled && this.protyle.block.rootID === id &&
                 this.element.getClientRects().length > 0 &&
                 (ownerDocument.activeElement === activeElement || this.element.contains(ownerDocument.activeElement) ||
-                    !activeElement?.isConnected && ownerDocument.activeElement === ownerDocument.body), true);
+                    !activeElement?.isConnected && ownerDocument.activeElement === ownerDocument.body), select);
         } finally {
             ownerDocument.removeEventListener("pointerdown", cancelOutside, true);
             ownerDocument.removeEventListener("beforeinput", cancelOutside, true);
@@ -765,8 +763,13 @@ export class Title {
         renderFlashcardV2Badge(this.element);
         // 存在设置新建文档名模板，不能使用 Untitled 进行判断，https://ld246.com/article/1649301009888
         if (!suppressFocus && this.editElement && (protyle.block.action?.includes(Constants.CB_GET_OPENNEW) ||
+            !protyle.block.action?.includes(Constants.CB_GET_FOCUS) &&
             Date.now() - dayjs(response.data.id.split("-")[0]).toDate().getTime() < 2000)) {
-            void this.selectNewTitle().catch(error => console.error(error));
+            void this.focusAfterLoad(element => {
+                const range = element.ownerDocument.createRange();
+                range.selectNodeContents(element);
+                focusByRange(range);
+            }).catch(error => console.error(error));
         }
     }
 }

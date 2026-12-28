@@ -109,6 +109,16 @@ var MCPOAuthAuthorize = define[EmptyRequest, BinaryContent]("mcpOAuthServerAutho
 // 授权票据绑定登录会话和浏览器。每个会话最多保留 8 个未兑换授权码，超出时替换该会话最早到期的授权码。
 var MCPOAuthConsent = define[MCPOAuthConsentRequest, BinaryContent]("mcpOAuthConsent", "/oauth/mcp/consent", PublicAccess, FormBody, HTTPContentOptions(HTTPContentVariant{Status: 302, ContentType: "text/html"}, HTTPContentVariant{Status: 400, ContentType: "text/html"}), "POST")
 
+// 仅管理员可查看本工作空间的思源云端 MCP 状态、待确认请求、授权和最近访问记录。
+// 默认关闭，支持桌面与 Docker 订阅用户，独立于云同步和本地 OAuth。时间为 Unix 毫秒，待确认项和授权项为到期时间。
+// state 为 disabled、connecting、online、offline、conflict、subscription、login 或 error。记录不含参数、正文和令牌。
+var MCPCloudGet = define[EmptyRequest, CloudMCPStatus]("mcpCloudGet", "/api/mcp/getCloud", AuthenticatedAccess|AdminAccess, NoBody, ResponseOptions{}, "POST")
+
+// 仅管理员可调用。action 为 enable、disable、accept、deny 或 revoke。后三项需要对应的 id。
+// 只读时仅允许拒绝、撤销和停用。撤销立即在本机生效，离线时将在原账号恢复连接后补发。
+// 每次授权均需本机确认。停用将撤销本机全部云端授权，重新启用需重新确认，不改变本地 MCP 工具开放配置。
+var MCPCloudUpdate = define[CloudMCPRequest, CloudMCPStatus]("mcpCloudUpdate", "/api/mcp/updateCloud", AuthenticatedAccess|AdminAccess, JSONBody, ResponseOptions{}, "POST")
+
 // 返回内置 MCP 服务端 OAuth 的公开地址、开关和预注册客户端列表，不返回凭证摘要或客户端密钥。
 // 要求管理员权限；服务端 OAuth 与思源连接外部 MCP 的客户端 OAuth 配置相互独立，默认关闭。
 // OAuth 使用授权码与 PKCE S256，支持 client_secret_basic 和 client_secret_post，不支持动态注册。
@@ -400,6 +410,9 @@ var (
 	RemoveTag      = define[RemoveTagRequest, Null]("removeTag", "/api/tag/removeTag", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
 	// 精确匹配标签及其子标签前缀，通过单笔可撤销事务改名并广播编辑操作；成功仍返回 null。
 	// 无匹配时不写入；源快照变化时拒绝提交，保留并发编辑。自动收集保留已有条目和字段。
+	// GetTagReference 返回直接使用状态、含子标签的关联文档数、目标 ID 和受保护标题。directOnly 跳过重命名预览。仅限普通笔记本。
+	GetTagReference = define[TagReferenceRequest, TagReferenceInfo]("getTagReference", "/api/tag/getTagReference", AuthenticatedAccess|AdminAccess, JSONBody, ResponseOptions{}, "POST")
+	// RenameTag 同步修改关联文档。可将预览中的 documents 和 targetIDs 传回以校验范围，省略时兼容旧客户端。
 	RenameTag = define[RenameTagRequest, Null]("renameTag", "/api/tag/renameTag", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
 	// 按未转义的完整标签路径移动同级标签，允许虚拟父标签。保存手动排序，其他排序方式不受影响。
 	ReorderTag = define[ReorderTagRequest, Null]("reorderTag", "/api/tag/reorderTag", AuthenticatedAccess|AdminAccess|WritableAccess, StructJSONBody, ResponseOptions{}, "POST")
@@ -1272,6 +1285,8 @@ var ResetRepo = define[EmptyRequest, Null]("resetRepo", "/api/repo/resetRepo", A
 var PurgeRepo = define[EmptyRequest, Null]("purgeRepo", "/api/repo/purgeRepo", AuthenticatedAccess|AdminAccess|WritableAccess, NoBody, ResponseOptions{}, "POST")
 var PurgeCloudRepo = define[EmptyRequest, Null]("purgeCloudRepo", "/api/repo/purgeCloudRepo", AuthenticatedAccess|AdminAccess|WritableAccess, NoBody, ResponseOptions{}, "POST")
 
+// MoveLocalShorthands 转入本地闪念速记。启用 shorthandDailyNote 时按记录日期追加到指定笔记本的日记，
+// 仅新建日记时应用其正文模板。默认仍使用自定义存放路径。
 var MoveLocalShorthands = define[FileTreeNotebookRequest, []string]("moveLocalShorthands", "/api/filetree/moveLocalShorthands", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
 var ListDocTree = define[FileTreePathRequest, FileTreeDocTreeData]("listDocTree", "/api/filetree/listDocTree", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
 var UpsertIndexes = define[FileTreePathsRequest, Null]("upsertIndexes", "/api/filetree/upsertIndexes", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
@@ -1373,6 +1388,27 @@ var CreateDoc = define[FileTreeCreateRequest, FileTreeCreateData]("createDoc", "
 // 选择后的重试仍执行原日记复用、日期属性和正文模板流程，指定 date 时 selection.time 必须属于同一本地日期。
 var CreateDailyNote = define[FileTreeDailyNoteRequest, DailyNoteCreateResult]("createDailyNote", "/api/filetree/createDailyNote", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{DataOnError: true, AdditionalCodes: []int{1}}, "POST")
 
+// ListPreBlockRefs 列出已打开的普通笔记本中的预引用分组和处数。只读，管理员可用，无请求参数。
+// 不含加密笔记本、来源上下文和候选文档。没有分组时返回空数组，索引忙时返回 -1。
+var ListPreBlockRefs = define[EmptyRequest, []PreBlockRefGroup]("listPreBlockRefs", "/api/block/listPreBlockRefs", AuthenticatedAccess|AdminAccess, NoBody, ResponseOptions{}, "POST")
+
+// GetPreBlockRef 查询预引用候选和来源，不建文、不写入。管理员可在只读模式查看，要求笔记本已打开且索引完整。
+// 加密笔记本仅限本笔记本，查询和响应期间保持访问租约。无匹配返回空数组，权限或索引错误返回 -1。
+// 省略 hints 时返回候选和逐处来源（含 context 上下文）。传 hints 时仅返回主目标和 additional 的计数与匹配信息，
+// related 为 true 时额外返回至多 6 个包含标题关键词的已有分组，忽略不可访问或未就绪的目标，不用于自动转换。
+var GetPreBlockRef = define[GetPreBlockRefRequest, *PreBlockRefInfo]("getPreBlockRef", "/api/block/getPreBlockRef", AuthenticatedAccess|AdminAccess, JSONBody, ResponseOptions{}, "POST")
+
+// InsertPreBlockRef 向指定笔记本内的段落或标题块末尾追加引用，不自动创建目标。显式非空锚文本为静态。
+// 唯一匹配且非自身时写入正式引用。需要管理员写权限和笔记本访问租约，不支持跨加密边界，参数或写入错误返回 -1。
+var InsertPreBlockRef = define[InsertPreBlockRefRequest, *PreBlockRefResult]("insertPreBlockRef", "/api/block/insertPreBlockRef", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
+
+// ResolvePreBlockRef 在当前候选中选择文档并转换指定来源或整组预引用，跳过目标自身和失效来源。
+// referenceKind 可选，block 仅转换普通预引用，tag 仅转换标签式预引用。按同名文档转换 tag 需显式指定 all。
+// 需要管理员写权限和笔记本访问租约，不支持跨加密边界。无效选择返回 -1，部分失败由 failed 指示。
+// 默认目标必须位于原笔记本。跨普通笔记本创建同名文档并改向整组时指定 destination 和 all。
+// existingBlock 仅限普通笔记本，必须明确指定来源 blockIDs，允许选择非同名文档或内容块。
+var ResolvePreBlockRef = define[ResolvePreBlockRefRequest, *PreBlockRefResult]("resolvePreBlockRef", "/api/block/resolvePreBlockRef", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
+
 // GetDailyNoteInfo 按日期属性预览日记，不创建文档；省略 date、传空串或 null 时查询当天。
 // 多个日期匹配优先选择模板目标，否则按 ID 升序选择；无日期匹配时再检查模板目标。
 // 路径有歧义时仍返回可选择的创建标题和路径，不创建文档；已有日期文档仍按日期属性复用。
@@ -1394,6 +1430,7 @@ var GetDocCreateSavePath = define[FileTreeNotebookRequest, FileTreeCreateSavePat
 var GetRefCreateSavePath = define[FileTreeNotebookRequest, FileTreeSavePathResult]("getRefCreateSavePath", "/api/filetree/getRefCreateSavePath", AuthenticatedAccess|AdminAccess, JSONBody, ResponseOptions{DataOnError: true}, "POST")
 
 // GetShorthandSavePath 仅向管理员返回速记的保存位置。
+// 启用 shorthandDailyNote 时预览当天的日记路径，实际转入按每条速记的记录日期定位。
 var GetShorthandSavePath = define[FileTreeNotebookRequest, FileTreeSavePathData]("getShorthandSavePath", "/api/filetree/getShorthandSavePath", AuthenticatedAccess|AdminAccess, JSONBody, ResponseOptions{}, "POST")
 var ChangeSort = define[FileTreeChangeSortRequest, Null]("changeSort", "/api/filetree/changeSort", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
 var ReorderDocs = define[FileTreeReorderRequest, *FileTreeReorderData]("reorderDocs", "/api/filetree/reorderDocs", AuthenticatedAccess|AdminAccess|WritableAccess, StructJSONBody, ResponseOptions{DataOnError: true}, "POST")
@@ -1638,15 +1675,22 @@ var SetBazaar = define[SetBazaarRequest, *SettingBazaar]("setBazaar", "/api/sett
 // web 初始搜索为 Exa、抓取为直接请求，可独立切换到共用 apiKey 的 DeepSeek。
 // exaApiKey 是独立的 Exa 凭据，空值使用匿名模式；非空通过请求头认证，可能产生费用，失败不切换模式或服务。
 // 工具调用轮数和输出 token 上限的负数归零；温度超出 0–2 回退 1。
+// agent.capabilitiesDisabled 为 true 时暂停智能体发现和调用所有能力，保留逐项选择和审批设置，不影响 MCP 对外提供。
+// 省略该字段保留当前值，null 恢复默认值 false，旧配置默认不暂停。
 // 嵌入并发数和批大小省略、null 或小于 1 时分别使用 8 和 10，超过上限时分别限制为 64 和 128。
 // 旧客户端的平铺 decision.endpoint、apiKey、name、timeout 迁移到 profiles.typesafe；提交 profiles 时以该对象为准。
 // ChatGPT 账户绑定变化时与主配置一起可恢复提交，失败时回滚且不发布新配置；未变化时不访问绑定存储。
 // editing.reasoningEffort 配置智能编辑的默认思考强度。省略保留当前设置，null 或空字符串使用模型默认值。
+// providers[].models[].compactionThreshold 为智能体提前压缩的输入 Token 阈值（1 到 100000000）。省略、null、0 或越界沿用自动策略。
 var SetAI = define[SetAIRequest, *SettingAI]("setAI", "/api/setting/setAI", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{Setting: SettingWrite{Namespace: "ai", Merge: true}}, "POST")
 var SetSecrets = define[SetSecretsRequest, *SettingSecrets]("setSecrets", "/api/setting/setSecrets", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{Setting: SettingWrite{Namespace: "secrets", Merge: true}}, "POST")
 var SetVariables = define[SetVariablesRequest, *SettingVariables]("setVariables", "/api/setting/setVariables", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{Setting: SettingWrite{Namespace: "variables", Merge: true}}, "POST")
 
 // SetFlashcard 使用与启动、导入相同的规范化规则；保留零张上限，非法记忆参数和权重恢复默认值。
+// autoRead 默认关闭，开启时在复习中自动朗读卡片正面，保留模板的自动播放和禁用设置。
+// speechRate 为本地朗读速度百分比，可选 50、75、100、125、150、175、200；默认 0 沿用模板速度，未设置模板速度时为原速。
+// 省略保留当前值，null 或不支持的速度恢复默认。客户端需支持语音合成。
+// ratingButtonSize 是本地复习评分按钮大小，0 为大（默认），1 为中，2 为紧凑。省略保留当前值，null 或越界值恢复默认。
 // showOtherImageMasks 仅为新建图片遮挡卡提供默认值，省略时保留当前偏好，null 恢复为 false。
 // reviewMode 仅接受 0、1、2，越界值回退 0。
 // SetFlashcard 更新闪卡设置，preferredReviewSetID 为顶栏左键复习的卡包 ID，空字符串或 null 清除该设置。
@@ -1660,6 +1704,7 @@ var SetFlashcard = define[SetFlashcardRequest, *SettingFlashcard]("setFlashcard"
 // 单独提交非空 rtl 时固定方向，rtlFollowLang 为 null 时恢复跟随界面语言。
 // 锚文本长度 1–5120 保持不变，小于 1 回退 64；字体大小超出 9–72 回退 16。
 // backlinkGlobalSort、backlinkBlockSort、floatWindowMode、headingEmbedMode 仅接受 0、1、2，越界值回退 0。
+// 自动闭合开启时，手动输入闭合符按 refCloseAction 处理。0 沿用原引用及新建流程，1 在当前笔记本按标题匹配，缺失时插入预引用，重名时供选择。省略保留原值，null 或越界恢复默认 0。
 // databaseAttrClickMode、databaseAttrViewMode 仅接受 0、1；codeTabSpaces 仅接受 0、2、4、6、8，越界值回退 0。
 // 只提交 fontFamily、fontWeight 时按新的首选字体重建 fontFamilies；显式提交 fontFamilies 时以该列表为准。
 // hideBreadcrumbIcons 隐藏面包屑中有文字的路径项图标，独立于 globalBreadcrumb，默认关闭，null 恢复默认。
@@ -1685,6 +1730,7 @@ var PatchSetting = define[PatchSettingRequest, *SettingPatchData]("patchSetting"
 var SetExport = define[SetExportRequest, *SettingExport]("setExport", "/api/setting/setExport", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{Setting: SettingWrite{Namespace: "export", Merge: true}}, "POST")
 
 // SetFiletree 使用与启动、导入相同的路径和数值规范化规则。
+// shorthandDailyNote 默认为 false，启用时按记录日期保存到日记，保留 shorthandSavePath。省略保留现值，null 恢复默认。
 // fixedPinnedDocs 和 mobileFixedPinnedDocs 分别控制桌面端和移动端置顶区域独立滚动，默认 true，省略保留现值，null 恢复默认。
 // maxListCount 小于 1 回退 512，largeFileWarningSize 小于 2 回退 8，两者大于 10240 时截断至 10240。
 var SetFiletree = define[SetFiletreeRequest, *SettingFileTree]("setFiletree", "/api/setting/setFiletree", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{Setting: SettingWrite{Namespace: "fileTree", Merge: true}}, "POST")
@@ -2038,12 +2084,31 @@ var AIEditorChat = define[AIEditorChatRequest, Null]("aiEditorChat", "/api/ai/ed
 
 // gemini-interactions 使用 store=false 和本地会话历史，nativeContent 版本 1 保留完整原生步骤及思考签名。
 // 未知原生版本保留原会话并报错；缺失终止事件、失败或不完整的响应不会执行工具调用。
-// 流式事件按序发送；消费停滞会取消生成，待工具结果和运行时检查点收尾后发送 interrupted。
+// 侧栏默认传入新的 operationID、sessionID、userEntryID 和 contentRevision，由内核托管至完成或停止。
+// 断开或消费停滞仅结束订阅，可用 watchRun 重新接收。旧调用省略 operationID 时断开仍取消生成。
+// 托管任务普通发送只能指定末尾的用户消息，只有显式 regenerate 才允许截断历史。
+// 同一会话并行启动返回 409。提交结果未知时先查询 getSession，不要重新发送消息。
 // 同轮重试保留原 thinking 轮次；上下文压缩的 thinking 事件携带该轮 roundID。
 // references 中带 messageID 的条目使用 ⟦id⟧ 定位整条消息引用；title 保存快照，压缩后的历史仍可引用原文。
-var AIAgentChat = define[AIAgentChatRequest, Null]("agentChat", "/api/ai/agent/chat", AuthenticatedAccess|AdminAccess|WritableAccess, StructJSONBody, aiAgentSSEOptions(), "POST")
+// usage.compactionThreshold 仅在自定义阈值早于默认触发点时返回，按预计输入尝试压缩，不限制单次请求用量。
+var AIAgentChat = define[AIAgentChatRequest, Null]("agentChat", "/api/ai/agent/chat", AuthenticatedAccess|AdminAccess|WritableAccess, StructJSONBody, aiAgentSSEOptions(true), "POST")
+
+// 重新订阅 getSession 返回的 agentOperationID。重放本轮最近的可显示事件（最多 8 MiB、65536 帧）并继续实时推送，
+// 不会再次执行模型请求或前端工具。任务已结束或标识不匹配返回 409，此时应重新读取会话。
+var AIAgentWatchRun = define[AIAgentRunRequest, Null]("agentWatchRun", "/api/ai/agent/watchRun", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, aiAgentSSEOptions(false), "POST")
+
+// 托管任务发起端在执行浏览器能力前，使用原 X-SiYuan-App-ID 和本次调用标识领取执行权。
+// 已领取、操作不匹配、停止或过期返回 409。无法确认领取成功时禁止执行或自动重试，旧的非托管调用无需领取。
+var AIAgentClaimBrowserCapability = define[AIClaimBrowserCapabilityRequest, Null]("agentClaimBrowserCapability", "/api/ai/agent/claimBrowserCapability", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{AdditionalErrorStatuses: []int{409}}, "POST")
+
+// 停止指定会话中的确切操作，不撤销已执行的工具。另一操作占用时返回 409。空闲时在两分钟内阻止同一标识的迟到请求。
+var AIAgentStopRun = define[AIAgentRunRequest, Null]("agentStopRun", "/api/ai/agent/stopRun", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{AdditionalErrorStatuses: []int{409}}, "POST")
+
 var AIMCPOAuthCallback = define[EmptyRequest, BinaryContent]("mcpOAuthCallback", "/api/ai/mcp/oauth/callback/:flowID", PublicAccess, NoBody, HTTPContentOptions(HTTPContentVariant{Status: 200, ContentType: "text/html"}, HTTPContentVariant{Status: 400, ContentType: "text/html"}, HTTPContentVariant{Status: 403, ContentType: "text/plain"}), "GET")
 
+// agentOperationID 仅在有可订阅的内核任务时返回，不属于可写入的会话内容。
+// lastAgentOperationID 只读，用于核对最后一次已提交的托管操作，旧会话或最后提交为非托管轮次时省略。
+// lastAgentFailure 由内核记录最近一轮未正常结束的用户消息及原因（interrupted、timeout、snapshot、error），下次提交时清除。
 // 会话保留扩展字段。图片附件只持久化来源元数据，不包含图片字节。
 // PDF 预览附件的 path 指向来源 PDF，pdfImage 记录 revision、page 和 object；恢复时认证读取来源并校验版本。
 var AIGetSession = define[AISessionIDRequest, *AISession]("getSession", "/api/ai/agent/getSession", AuthenticatedAccess|AdminAccess, StructJSONBody, ResponseOptions{AdditionalErrorStatuses: []int{500}}, "POST")
@@ -2247,6 +2312,7 @@ var ActivateFlashcardMigration = define[FlashcardV2ActivateFlashcardMigrationReq
 // 省略或留空时沿用原规则，未指定 clozeGroups 时每块一组，指定后须覆盖所有挖空目标。
 // 图片遮挡组可用 visibleRegion 指定复习区域，归一化矩形须位于原图内并覆盖本组的每个遮挡，省略时显示整张图。
 // 图片遮挡组可用 stepOrder 按顺序揭晓，须包含本组的所有遮挡且至少有两步；生成同一张卡，最后统一评分。
+// 有序多空的 inlineOcclusions 可设 joinPrevious 与数组前一项共用步骤，须同块且 displayOrder 连续递增，默认每项独立。
 var CreateAdvancedFlashcardSource = define[FlashcardV2AdvancedSourceRequest, FlashcardV2AdvancedSourceResult]("createAdvancedFlashcardSource", "/api/flashcard/createAdvancedSource", AuthenticatedAccess|AdminAccess|WritableAccess, StructJSONBody, ResponseOptions{}, "POST")
 
 // CreateBasicFlashcardSource 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
@@ -2276,6 +2342,14 @@ var GetFlashcardMigrationStatus = define[EmptyRequest, FlashcardV2LegacyMigratio
 // Missing blocks and encrypted notebooks are excluded. The operation does not open storage or change cards.
 var GetFlashcardSourceBlockIDs = define[FlashcardSourceBlockIDsRequest, []string](
 	"getFlashcardSourceBlockIDs", "/api/flashcard/getSourceBlockIDs", AuthenticatedAccess|AdminAccess,
+	StructJSONBody, ResponseOptions{}, "POST")
+
+// GetFlashcardSourceBlockMarkers 返回普通文档中有效闪卡块的标记，仅唯一归属的问答或选择题块带有卡源 ID。
+// GetFlashcardSourceBlockMarkers waits for startup and maps requested blocks with active cards to marker groups.
+// The value is the source ID for a block belonging to exactly one active Q&A or choice source, or an empty
+// string for separate markers. Missing, encrypted and unmarked blocks are omitted. No cards are changed.
+var GetFlashcardSourceBlockMarkers = define[FlashcardSourceBlockIDsRequest, map[string]string](
+	"getFlashcardSourceBlockMarkers", "/api/flashcard/getSourceBlockMarkers", AuthenticatedAccess|AdminAccess,
 	StructJSONBody, ResponseOptions{}, "POST")
 
 // GetFlashcardRenderModel 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
@@ -2388,6 +2462,7 @@ var UndoFlashcardReview = define[FlashcardV2ReviewUndoRequest, FlashcardV2Review
 
 // UpdateAdvancedFlashcardSource 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
 // 整块分组挖空的 contextBlockIDs 与创建接口规则相同，省略或留空时没有只显示的块。保留分组 ID 可沿用原卡的复习进度。
+// 有序多空的 inlineOcclusions 可设 joinPrevious 与数组前一项共用步骤，须同块且 displayOrder 连续递增，默认每项独立。
 var UpdateAdvancedFlashcardSource = define[FlashcardV2AdvancedSourceUpdateRequest, FlashcardV2AdvancedSourceResult]("updateAdvancedFlashcardSource", "/api/flashcard/updateAdvancedSource", AuthenticatedAccess|AdminAccess|WritableAccess, StructJSONBody, ResponseOptions{}, "POST")
 
 // UpdateBasicFlashcardDirection 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
@@ -2434,6 +2509,9 @@ var AIMemoryCapabilities = define[EmptyRequest, AIMemoryCapabilitiesData]("capab
 // 来源必须存在于开放的非加密笔记本；不支持动态干扰项和插件，最多 1000 个块和变体。
 // 图片遮挡组的 visibleRegion 与创建接口使用相同的复习区域校验。
 // 模型 ID 仅供草稿渲染，未保存卡片、排期、历史或会话；失败返回 code=-1 和空 data。
+// 有序多空的 inlineOcclusions 可设 joinPrevious 与数组前一项共用步骤，须同块且 displayOrder 连续递增，默认每项独立。
+// pendingInlineOcclusionIDs 可列出尚未写入的行内标记，须是 inlineOcclusions 中不重复的 ID。其余标记仍须存在。
+// 默认校验全部标记。返回的 doms 为只读原文快照，调用方自行在副本上应用草稿标记。
 var PreviewAdvancedFlashcardSource = define[FlashcardV2AdvancedPreviewRequest, FlashcardV2AdvancedPreviewData](
 	"previewAdvancedFlashcardSource", "/api/flashcard/previewAdvancedSource", AuthenticatedAccess|AdminAccess,
 	StructJSONBody, ResponseOptions{}, "POST")

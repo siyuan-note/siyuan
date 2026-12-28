@@ -10,7 +10,6 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
-	"slices"
 	"strconv"
 	"strings"
 	"sync"
@@ -18,7 +17,6 @@ import (
 
 	"github.com/88250/gulu"
 	"github.com/88250/lute/ast"
-	"github.com/88250/lute/parse"
 	"github.com/siyuan-note/logging"
 	"github.com/siyuan-note/siyuan/kernel/cache"
 	"github.com/siyuan-note/siyuan/kernel/treenode"
@@ -79,8 +77,9 @@ func MoveLocalShorthands(boxID string) (retIDs []string, err error) {
 		retIDs = append(retIDs, recovered)
 	}
 
-	hPath := Conf.FileTree.Load().ShorthandSavePath
-	if "" != hPath {
+	settings := Conf.FileTree.Load()
+	hPath := settings.ShorthandSavePath
+	if !settings.ShorthandDailyNote && "" != hPath {
 		var renderErr error
 		hPath, renderErr = RenderGoTemplateInBox(hPath, boxID)
 		if nil != renderErr {
@@ -99,7 +98,7 @@ func MoveLocalShorthands(boxID string) (retIDs []string, err error) {
 		}
 	}()
 
-	if "" == hPath { // hPath 为空的话每一个速记对应创建一个文档记录
+	if !settings.ShorthandDailyNote && "" == hPath { // hPath 为空的话每一个速记对应创建一个文档记录
 		for _, entry := range entries {
 			if filepath.Ext(entry.Name()) != ".md" {
 				continue
@@ -139,18 +138,13 @@ func MoveLocalShorthands(boxID string) (retIDs []string, err error) {
 			retIDs = append(retIDs, retID)
 			toRemoves = append(toRemoves, p)
 		}
-	} else { // 不为空的话将所有速记合并到指定路径的文档中
-		if !strings.HasPrefix(hPath, "/") {
+	} else {
+		// 自定义路径仍按转入时间合并整批；日记按本地记录日期分组，逐组确认写入和清理。
+		if !settings.ShorthandDailyNote && !strings.HasPrefix(hPath, "/") {
 			hPath = "/" + hPath
 		}
-
-		type shorthand struct {
-			content string
-			created time.Time
-		}
-		var shorthands []shorthand
-		var pendingRemoves []string
-		sources := map[string][]byte{}
+		var batches []*shorthandBatch
+		byDate := map[string]*shorthandBatch{}
 		for _, entry := range entries {
 			if filepath.Ext(entry.Name()) != ".md" {
 				continue
@@ -178,84 +172,31 @@ func MoveLocalShorthands(boxID string) (retIDs []string, err error) {
 			} else {
 				created = time.UnixMilli(i)
 			}
-			shorthands = append(shorthands, shorthand{content: content, created: created})
-			pendingRemoves = append(pendingRemoves, p)
-			sources[p] = data
+			key := ""
+			if settings.ShorthandDailyNote {
+				key = created.Format("20060102")
+			}
+			batch := byDate[key]
+			if batch == nil {
+				batch = &shorthandBatch{sources: map[string][]byte{}, earliest: created}
+				byDate[key] = batch
+				batches = append(batches, batch)
+			}
+			if created.Before(batch.earliest) {
+				batch.earliest = created
+			}
+			batch.entries = append(batch.entries, shorthandEntry{content: content, created: created})
+			batch.sources[p] = data
 		}
 
-		if 0 < len(shorthands) {
-			plan, planErr := planShorthandDocument(boxID, hPath, ast.NewNodeID(), true)
-			if planErr != nil {
-				return retIDs, planErr
+		for _, batch := range batches {
+			id, saveErr := batch.save(boxID, hPath, settings.ShorthandDailyNote)
+			if saveErr != nil {
+				return retIDs, saveErr
 			}
-			bt := treenode.GetBlockTreeInExactBox(plan.ExistingID, boxID)
-			if nil == bt {
-				// 目标文档不存在，新建文档：根文档块 ID 取所有速记中最早的输入时刻
-				earliest := shorthands[0].created
-				for _, s := range shorthands[1:] {
-					if s.created.Before(earliest) {
-						earliest = s.created
-					}
-				}
-				buff := bytes.Buffer{}
-				for _, s := range shorthands {
-					buff.WriteString(shorthandDOM(s.content, s.created))
-				}
-				dom := buff.String()
-				docID := util.NodeIDByTime(earliest)
-				var retID string
-				retID, err = createShorthandDocByDOM(boxID, hPath, dom, docID, sources)
-				if nil != err {
-					logging.LogErrorf("create doc failed: %s", err)
-					return
-				}
-				retIDs = append(retIDs, retID)
-			} else {
-				var tree *parse.Tree
-				tree, err = loadTreeByBlockTree(bt)
-				if nil != err {
-					logging.LogErrorf("load tree by block tree failed: %s", err)
-					return
-				}
-				var last *ast.Node
-				for c := tree.Root.FirstChild; nil != c; c = c.Next {
-					last = c
-				}
-
-				// 按条独立解析，每条速记的块 ID 用其各自的输入时刻
-				luteEngine := util.NewStdLute()
-				var nodes []*ast.Node
-				for _, s := range shorthands {
-					inputTree := parseShorthandMarkdown(s.content, s.created, luteEngine)
-					if nil == inputTree {
-						continue
-					}
-					for c := inputTree.Root.FirstChild; nil != c; c = c.Next {
-						nodes = append(nodes, c)
-					}
-				}
-				slices.Reverse(nodes)
-				blockIDs := make([]string, 0, len(nodes))
-				for _, node := range nodes {
-					last.InsertAfter(node)
-					if node.IsBlock() && node.ID != "" {
-						blockIDs = append(blockIDs, node.ID)
-					}
-				}
-				if err = beginLocalShorthandCreation(boxID, tree.ID, tree.Path, blockIDs, sources); err != nil {
-					return
-				}
-
-				if err = indexWriteTreeUpsertQueue(tree); nil != err {
-					logging.LogErrorf("upsert shorthand merged tree failed: %s", err)
-					return
-				}
-				if _, err = recoverLocalShorthandCreation(boxID); err != nil {
-					return
-				}
-				util.PushReloadProtyle(tree.ID)
+			if id != "" {
+				retIDs = append(retIDs, id)
 			}
-			toRemoves = append(toRemoves, pendingRemoves...)
 		}
 	}
 
@@ -273,6 +214,110 @@ func MoveLocalShorthands(boxID string) (retIDs []string, err error) {
 		PushCreate(box, b.Path, nil)
 	}
 	return
+}
+
+type shorthandEntry struct {
+	content string
+	created time.Time
+}
+
+type shorthandBatch struct {
+	entries  []shorthandEntry
+	earliest time.Time
+	sources  map[string][]byte
+}
+
+// GetShorthandDailyNotePath 只预览，不创建日记或写入日期属性。
+func GetShorthandDailyNotePath(boxID string, date time.Time) (string, error) {
+	box := Conf.Box(boxID)
+	if !isShorthandSaveBoxAvailable(box) {
+		return "", errors.New(Conf.Language(375))
+	}
+	plan, tree, err := resolveDailyNotePlan(box, date, true)
+	if err != nil {
+		return "", err
+	}
+	if plan.Notebook != boxID {
+		return "", errors.New(Conf.Language(375))
+	}
+	if tree != nil {
+		return tree.HPath, nil
+	}
+	return plan.DisplayPath, nil
+}
+
+func (batch *shorthandBatch) save(boxID, hPath string, daily bool) (string, error) {
+	var id, createdID string
+	if daily {
+		p, existed, err := createDailyNoteSelected(boxID, batch.earliest, true, nil, nil, true)
+		if err != nil {
+			return "", err
+		}
+		id = util.GetTreeID(p)
+		if !existed {
+			createdID = id
+		}
+	} else {
+		plan, err := planShorthandDocument(boxID, hPath, ast.NewNodeID(), true)
+		if err != nil {
+			return "", err
+		}
+		id = plan.ExistingID
+		if id == "" {
+			var buff bytes.Buffer
+			for _, entry := range batch.entries {
+				buff.WriteString(shorthandDOM(entry.content, entry.created))
+			}
+			return createShorthandDocByDOM(boxID, hPath, buff.String(), util.NodeIDByTime(batch.earliest), batch.sources)
+		}
+	}
+
+	// 在读取和写回之间串行化编辑事务，避免覆盖用户刚提交的日记内容。
+	FlushTxQueue()
+	flushLock.Lock()
+	defer flushLock.Unlock()
+	for _, queued := range takeQueuedTransactions() {
+		flushTx(queued)
+	}
+	bt := treenode.GetBlockTreeInExactBox(id, boxID)
+	if bt == nil {
+		return "", ErrBlockNotFound
+	}
+	tree, err := loadTreeByBlockTree(bt)
+	if err != nil {
+		return "", err
+	}
+	// 新日记未配置正文模板时，去掉自动生成的空占位段落。
+	if createdID != "" && isDocContentTemplatePlaceholder(tree.Root.FirstChild) && tree.Root.FirstChild.Next == nil {
+		tree.Root.FirstChild.Unlink()
+	}
+	luteEngine := util.NewStdLute()
+	var blockIDs []string
+	for _, entry := range batch.entries {
+		input := parseShorthandMarkdown(entry.content, entry.created, luteEngine)
+		if input == nil || input.Root.FirstChild == nil {
+			return "", errors.New("invalid shorthand markdown")
+		}
+		for node := input.Root.FirstChild; node != nil; {
+			next := node.Next
+			tree.Root.AppendChild(node)
+			if node.IsBlock() && node.ID != "" {
+				blockIDs = append(blockIDs, node.ID)
+			}
+			node = next
+		}
+	}
+	if err = beginLocalShorthandCreation(boxID, tree.ID, tree.Path, blockIDs, batch.sources); err != nil {
+		return "", err
+	}
+	if err = indexWriteTreeUpsertQueue(tree); err != nil {
+		return "", err
+	}
+	if _, err = recoverLocalShorthandCreation(boxID); err != nil {
+		return "", err
+	}
+	util.PushReloadProtyle(tree.ID)
+	return createdID, nil
 }
 
 // resetBlockIDsByTime 递归地将节点及其子孙块的 ID 重置为基于指定时间。

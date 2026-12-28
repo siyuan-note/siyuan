@@ -1,7 +1,7 @@
 type TPluginDockPosition = "LeftTop" | "LeftBottom" | "RightTop" | "RightBottom" | "BottomLeft" | "BottomRight"
 type TDockPosition = "Left" | "Right" | "Bottom"
 type TWS = "main" | "filetree" | "protyle" | "backlink" | "bookmark" | "graph" | "outline" | "tag" | "agentChat"
-type TDock = "file" | "outline" | "inbox" | "bookmark" | "tag" | "graph" | "globalGraph" | "backlink" | "agentChat"
+type TDock = "file" | "outline" | "inbox" | "bookmark" | "tag" | "graph" | "globalGraph" | "backlink" | "preRef" | "agentChat"
 type TTab = "Outline" | "Graph" | "Backlink" | "Asset" | "Editor" | "Search" | "siyuan-card"
 type TOperation = IOperation["action"];
 type TBazaarType = "templates" | "icons" | "widgets" | "themes" | "plugins"
@@ -180,6 +180,7 @@ interface Window {
             openAuthURL: { postMessage: (url: string) => void }
             startKernelFast: { postMessage: (url: string) => void }
             changeStatusBar: { postMessage: (url: string) => void }
+            setReviewFullscreen?: { postMessage: (enabled: boolean) => void }
             setClipboard: { postMessage: (url: string) => void }
             purchase: { postMessage: (url: string) => void }
             print: { postMessage: (html: string) => void }
@@ -215,6 +216,8 @@ interface Window {
         saveExportFileV2?(url: string, requestID: string): void
         saveAssetToGallery?(url: string): void
         changeStatusBarColor(color: string, mode: number): void
+        supportsReviewFullscreen?(): boolean
+        setReviewFullscreen?(enabled: boolean): void
         writeClipboard(text: string): void
         writeHTMLClipboard(text: string, html: string): void
         writeSiYuanHTMLClipboard(text: string, html: string, siyuanHTML: string): void
@@ -246,6 +249,8 @@ interface Window {
         saveExportFile(url: string): void
         saveExportFileV2?(url: string, requestID: string): void
         changeStatusBarColor(color: string, mode: number): void
+        supportsReviewFullscreen?(): boolean
+        setReviewFullscreen?(enabled: boolean): void
         writeClipboard(text: string): boolean | void
         writeHTMLClipboard(text: string, html: string): boolean | void
         writeSiYuanHTMLClipboard(text: string, html: string, siyuanHTML: string): boolean | void
@@ -631,6 +636,7 @@ interface ISiyuan {
             outline: import("../mobile/dock/MobileOutline").MobileOutline | null,
             file: import("../mobile/dock/MobileFiles").MobileFiles | null,
             bookmark: import("../mobile/dock/MobileBookmarks").MobileBookmarks | null,
+            preRef: import("../layout/dock/PreRef").PreRef | null,
             tag: import("../mobile/dock/MobileTags").MobileTags | null,
             backlink: import("../mobile/dock/MobileBacklinks").MobileBacklinks | null,
             inbox: import("../layout/dock/Inbox").Inbox | null,

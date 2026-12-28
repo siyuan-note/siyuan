@@ -552,7 +552,7 @@ func upsertTreeWithChanges(tx *sql.Tx, tree *parse.Tree, context map[string]any,
 		refChange.insert, fileChange.insert); err != nil {
 		return
 	}
-	return err
+	return replacePreRefs(tx, tree)
 }
 
 func isIndexIgnored(tree *parse.Tree) bool {
@@ -575,7 +575,10 @@ func insertTree0(tx *sql.Tx, tree *parse.Tree, context map[string]any,
 			return
 		}
 	}
-	return insertTreeRows(tx, context, blocks, spans, assets, attributes, refs, fileAnnotationRefs)
+	if err = insertTreeRows(tx, context, blocks, spans, assets, attributes, refs, fileAnnotationRefs); err != nil {
+		return
+	}
+	return replacePreRefs(tx, tree)
 }
 
 func insertTreeRows(tx *sql.Tx, context map[string]any,

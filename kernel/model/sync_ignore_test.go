@@ -5,6 +5,8 @@
 package model
 
 import (
+	"context"
+	"errors"
 	"os"
 	"path/filepath"
 	"reflect"
@@ -16,6 +18,7 @@ import (
 	"github.com/88250/lute/ast"
 	ignore "github.com/sabhiram/go-gitignore"
 	"github.com/siyuan-note/dejavu"
+	"github.com/siyuan-note/siyuan/kernel/conf"
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
 
@@ -39,6 +42,7 @@ func TestSyncIgnoreRemovesRestoredAppearanceIsolation(t *testing.T) {
 	oldWorking := util.WorkingDir
 	util.WorkingDir = t.TempDir()
 	t.Cleanup(func() { util.WorkingDir = oldWorking })
+	t.Cleanup(CloseWatchThemes)
 	block := "# siyuan-appearance-isolation:v1:begin\n/themes/\n/icons/\n/storage/bazaar/themes/\n/storage/bazaar/icons/\n# siyuan-appearance-isolation:v1:end\n"
 	userRules := "# local packages\n/themes/local/\n/icons/local/\n"
 	rule := filepath.Join(util.DataDir, syncIgnoreRulePath)
@@ -247,6 +251,297 @@ func TestSyncIgnoreCache(t *testing.T) {
 	}
 }
 
+func TestSyncIgnoreMissingRuleAfterSync(t *testing.T) {
+	full, _, _ := prepareAssetDownloadRepoTest(t)
+	path := filepath.Join(util.DataDir, syncIgnoreRulePath)
+	for range 2 {
+		repo, err := newRepository()
+		if err != nil {
+			t.Fatal(err)
+		}
+		if _, err = repo.Index("reopen", false, nil); err != nil {
+			t.Fatal(err)
+		}
+		if merge, tr, err := repo.Sync(nil); err != nil || merge.DataChanged() || tr.APIPut != 0 {
+			t.Fatalf("reopening published a default rule: %+v %+v %v", merge, tr, err)
+		}
+		if _, err = os.Stat(path); !os.IsNotExist(err) {
+			t.Fatalf("missing rule recreated: %v", err)
+		}
+	}
+	// 用户新建、随后清空已有规则，另一个设备应正常收到两次修改。
+	for _, text := range []string{"/excluded", ""} {
+		if err := os.WriteFile(path, []byte(text), 0644); err != nil {
+			t.Fatal(err)
+		}
+		repo, err := newRepository()
+		if err != nil {
+			t.Fatal(err)
+		}
+		if _, err = repo.Index("edit", false, nil); err != nil {
+			t.Fatal(err)
+		}
+		if _, _, err = repo.Sync(nil); err != nil {
+			t.Fatal(err)
+		}
+		if _, _, err = full.Sync(nil); err != nil {
+			t.Fatal(err)
+		}
+		if data, err := os.ReadFile(filepath.Join(full.DataPath, syncIgnoreRulePath)); err != nil || string(data) != text {
+			t.Fatalf("user rule = %q, want %q: %v", data, text, err)
+		}
+	}
+}
+
+func TestSyncIgnoreRemovedNotebookHistory(t *testing.T) {
+	writer, reader, fullData := prepareAssetDownloadRepoTest(t)
+	// 让历史目录的上级路径带有通配符元字符，覆盖这类工作空间内的列表和实际恢复。
+	util.HistoryDir = filepath.Join(util.WorkspaceDir, "[同步]", "history")
+	Conf.NotebookCrypto = conf.NewNotebookCrypto()
+	must := func(err error) {
+		t.Helper()
+		if err != nil {
+			t.Fatal(err)
+		}
+	}
+	const boxID = "20260807000000-abcdefg"
+	const docName = "20260807000001-abcdefg.sy"
+	const doc = `{"ID":"20260807000001-abcdefg","Type":"NodeDocument","Properties":{"id":"20260807000001-abcdefg","title":"Original"},"Children":[{"ID":"20260807000002-abcdefg","Type":"NodeParagraph","Children":[{"Type":"NodeText","Data":"original body"}]}]}`
+	paths := map[string]string{
+		syncIgnoreRulePath:           "/unrelated",
+		boxID + "/.siyuan/conf.json": `{"name":"Recovered","closed":true}`,
+		boxID + "/" + docName:        doc,
+	}
+	for p, text := range paths {
+		path := filepath.Join(fullData, p)
+		must(os.MkdirAll(filepath.Dir(path), 0755))
+		must(os.WriteFile(path, []byte(text), 0644))
+	}
+	publish := func() {
+		_, err := writer.Index("publish", true, nil)
+		must(err)
+		_, _, err = writer.Sync(nil)
+		must(err)
+	}
+	publish()
+	_, _, err := reader.Sync(nil)
+	must(err)
+	id, _, err := reader.AssetDownloadChanges()
+	must(err)
+	must(reader.AcknowledgeAssetDownloadChanges(id))
+	for p := range paths {
+		data, err := os.ReadFile(filepath.Join(util.DataDir, p))
+		must(err)
+		if string(data) != paths[p] {
+			t.Fatalf("initial content mismatch for %s", p)
+		}
+		must(os.Remove(filepath.Join(fullData, p)))
+	}
+	publish()
+	reader, err = newRepository()
+	must(err)
+	_, err = reader.Index("before removal", true, nil)
+	must(err)
+	merge, _, err := reader.Sync(nil)
+	must(err)
+	if !merge.HasHistory() || merge.ConflictCount() != 0 {
+		t.Fatalf("missing sync history: %+v", merge)
+	}
+	// 普通同步冲突也可能包含配置文件，但不能当成完整的笔记本恢复。
+	partial := filepath.Join(util.HistoryDir, "2026-08-07-120000-sync", boxID)
+	must(os.MkdirAll(filepath.Join(partial, ".siyuan"), 0755))
+	must(os.WriteFile(filepath.Join(partial, ".siyuan", "conf.json"), []byte("{}"), 0644))
+	if _, err = validateNotebookHistoryPath(partial); err == nil {
+		t.Fatal("incomplete sync history was accepted")
+	}
+	deleted := filepath.Join(util.HistoryDir, "2020-08-07-120000-delete", boxID, ".siyuan")
+	must(os.MkdirAll(deleted, 0755))
+	must(os.WriteFile(filepath.Join(deleted, "conf.json"), []byte(`{"name":"Deleted"}`), 0644))
+	history, err := GetNotebookHistory()
+	must(err)
+	if len(history) != 2 || len(history[0].Items) != 1 || history[0].Items[0].Title != "Recovered" ||
+		history[0].Items[0].Op != HistoryOpSync || len(history[1].Items) != 1 || history[1].Items[0].Title != "Deleted" ||
+		history[1].Items[0].Op != HistoryOpDelete {
+		t.Fatalf("unexpected recovery candidates: %+v", history)
+	}
+	item := history[0].Items[0]
+	must(RollbackNotebookHistory(item.Path))
+	if err = RollbackNotebookHistory(item.Path); err == nil {
+		t.Fatal("rollback overwrote an existing notebook")
+	}
+	data, err := os.ReadFile(filepath.Join(util.DataDir, boxID, docName))
+	must(err)
+	if string(data) != doc || !(&Box{ID: boxID}).GetConf().Closed {
+		t.Fatalf("notebook not restored faithfully: %s", data)
+	}
+}
+
+func TestSyncIgnoreSnapshotSameStamp(t *testing.T) {
+	prepareAssetDownloadRepoTest(t)
+	rule := filepath.Join(util.DataDir, syncIgnoreRulePath)
+	if err := os.MkdirAll(filepath.Dir(rule), 0755); err != nil {
+		t.Fatal(err)
+	}
+	for _, name := range []string{"one.txt", "two.txt"} {
+		writeSyncPathTestFile(t, filepath.Join(util.DataDir, name))
+	}
+	stamp := time.Unix(1700000000, 0)
+	for _, ignored := range []string{"/one.txt", "/two.txt"} {
+		// 下载、回滚或外部替换可能保留文件大小和修改时间。
+		if err := os.WriteFile(rule, []byte(ignored), 0644); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.Chtimes(rule, stamp, stamp); err != nil {
+			t.Fatal(err)
+		}
+		repo, err := newRepository()
+		if err != nil {
+			t.Fatal(err)
+		}
+		head, err := repo.Index("verify syncignore", true, nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		files, err := repo.GetFiles(head)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var savedRule string
+		seen := map[string]bool{}
+		for _, file := range files {
+			seen[file.Path] = true
+			if file.Path == "/"+syncIgnoreRulePath {
+				content, err := repo.OpenFile(file)
+				if err != nil {
+					t.Fatal(err)
+				}
+				savedRule = string(content)
+			}
+		}
+		if savedRule != ignored || seen["/one.txt"] == seen["/two.txt"] || seen[ignored] {
+			t.Fatalf("rule %q stored as %q with files %v", ignored, savedRule, seen)
+		}
+	}
+}
+
+func TestSyncIgnoreReloadBeforeIndex(t *testing.T) {
+	for _, stage := range []string{"local", "recovery"} {
+		t.Run(stage, func(t *testing.T) {
+			writer, _, fullData := prepareAssetDownloadRepoTest(t)
+			Conf.NotebookCrypto = conf.NewNotebookCrypto()
+			must := func(err error) {
+				t.Helper()
+				if err != nil {
+					t.Fatal(err)
+				}
+			}
+			_, _, err := writer.Sync(nil)
+			must(err)
+			const ignored = "/seed.txt"
+			if stage == "recovery" {
+				// 已持久化下载计划，但规则文件要等下一轮打开仓库后才会写入工作区。
+				must(os.MkdirAll(filepath.Dir(filepath.Join(fullData, syncIgnoreRulePath)), 0755))
+				must(os.WriteFile(filepath.Join(fullData, syncIgnoreRulePath), []byte(ignored), 0644))
+				writer.IgnoreLines = []string{ignored}
+				must(os.WriteFile(filepath.Join(fullData, "news.txt"), []byte("received"), 0644))
+				_, err = writer.Index("new rules", true, nil)
+				must(err)
+				_, _, err = writer.Sync(nil)
+				must(err)
+				reader, openErr := newRepository()
+				must(openErr)
+				_, err = reader.Index("before transfer", true, nil)
+				must(err)
+				stop := errors.New("stop after saving plan")
+				reader.SetCheckoutHooks(dejavu.CheckoutHooks{Preflight: func(*dejavu.CheckoutPlan) error { return stop }})
+				if _, _, err = reader.Sync(nil); !errors.Is(err, stop) {
+					t.Fatalf("expected interruption before checkout: %v", err)
+				}
+			}
+			repo, err := newRepository()
+			must(err)
+			if stage == "local" {
+				must(os.WriteFile(filepath.Join(util.DataDir, syncIgnoreRulePath), []byte(ignored), 0644))
+			}
+			checkout := startSyncCheckout(repo)
+			if checkout == nil {
+				t.Fatal("missing checkout")
+			}
+			defer checkout.finish(repo, &err)
+			_, err = indexRepoBeforeCloudSync0(context.Background(), repo, nil)
+			must(err)
+			_, _, err = repo.Sync(nil)
+			must(err)
+			for name, want := range map[string]string{"seed.txt": "seed", syncIgnoreRulePath: ignored} {
+				data, readErr := os.ReadFile(filepath.Join(util.DataDir, name))
+				if readErr != nil || string(data) != want {
+					t.Fatalf("unexpected %s: %q %v", name, data, readErr)
+				}
+			}
+			head, err := repo.GetCloudLatest(nil)
+			must(err)
+			files, err := repo.GetFiles(head)
+			must(err)
+			for _, file := range files {
+				if file.Path == ignored {
+					t.Fatal("published ignored file after reopening")
+				}
+			}
+		})
+	}
+}
+
+func TestSyncIgnoreReloadBeforeApply(t *testing.T) {
+	writer, _, fullData := prepareAssetDownloadRepoTest(t)
+	Conf.NotebookCrypto = conf.NewNotebookCrypto()
+	must := func(err error) {
+		t.Helper()
+		if err != nil {
+			t.Fatal(err)
+		}
+	}
+	_, _, err := writer.Sync(nil)
+	must(err)
+	must(os.Remove(filepath.Join(fullData, "seed.txt")))
+	must(os.WriteFile(filepath.Join(fullData, "incoming.txt"), []byte("remote"), 0644))
+	_, err = writer.Index("remove", true, nil)
+	must(err)
+	_, _, err = writer.Sync(nil)
+	must(err)
+
+	repo, err := newRepository()
+	must(err)
+	_, err = repo.Index("before transfer", true, nil)
+	must(err)
+	// 首次扫描已结束，此时修改规则不能让旧清单中的云端删除覆盖本机文件。
+	must(os.WriteFile(filepath.Join(util.DataDir, syncIgnoreRulePath), []byte("/seed.txt"), 0644))
+	checkout := startSyncCheckout(repo)
+	if checkout == nil {
+		t.Fatal("missing checkout")
+	}
+	merged, _, err := repo.Sync(nil)
+	checkout.finish(repo, &err)
+	must(err)
+	if len(merged.Removes) != 0 || merged.ConflictCount() != 0 {
+		t.Fatalf("unexpected merge: %+v", merged)
+	}
+	for name, want := range map[string]string{"seed.txt": "seed", "incoming.txt": "remote"} {
+		data, readErr := os.ReadFile(filepath.Join(util.DataDir, name))
+		if readErr != nil || string(data) != want {
+			t.Fatalf("unexpected %s: %q %v", name, data, readErr)
+		}
+	}
+	head, err := repo.GetCloudLatest(nil)
+	must(err)
+	files, err := repo.GetFiles(head)
+	must(err)
+	for _, file := range files {
+		if file.Path == "/seed.txt" {
+			t.Fatal("published ignored file")
+		}
+	}
+}
+
 func TestSyncIgnoreCacheDetectsGuideEntriesWithUnchangedMetadata(t *testing.T) {
 	for _, operation := range []string{"remove", "rename", "add"} {
 		t.Run(operation, func(t *testing.T) {
@@ -407,7 +702,7 @@ func BenchmarkSyncIgnoreRules(b *testing.B) {
 			b.Run("uncached", func(b *testing.B) {
 				b.ReportAllocs()
 				for b.Loop() {
-					lines, err := loadSyncIgnoreLines()
+					lines, _, err := loadSyncIgnoreLines()
 					if err != nil {
 						b.Fatal(err)
 					}

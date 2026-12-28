@@ -15,6 +15,8 @@ import (
 	"os"
 	"strings"
 
+	"github.com/aws/smithy-go"
+	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"github.com/siyuan-note/dejavu"
 	"github.com/siyuan-note/dejavu/cloud"
 	"github.com/siyuan-note/siyuan/kernel/conf"
@@ -77,7 +79,7 @@ func RepoFailureNotice(err error, backup bool) (message, notice string) {
 
 // cloudLockErrorDetail 仅展示本地化的错误类别和主机名，不展示请求地址、凭据或响应正文。
 func cloudLockErrorDetail(err error, language func(int) string) string {
-	if detail := webDAVErrorDetail(err, language); detail != "" {
+	if detail := cloudHTTPErrorDetail(err, language); detail != "" {
 		return detail
 	}
 	var dnsErr *net.DNSError
@@ -115,6 +117,29 @@ func cloudLockErrorDetail(err error, language func(int) string) string {
 		detail += " [" + host + "]"
 	}
 	return detail
+}
+
+// S3 网关可能返回 HTML 错误页，优先使用响应状态码，避免将 XML 解析错误中的 closed 误判为连接中断。
+func cloudHTTPErrorDetail(err error, language func(int) string) string {
+	var response *smithyhttp.ResponseError
+	if !errors.As(err, &response) {
+		return webDAVErrorDetail(err, language)
+	}
+	status := response.HTTPStatusCode()
+	var number int
+	switch status {
+	case http.StatusTooManyRequests:
+		number = 511
+	case http.StatusServiceUnavailable:
+		number = 219
+		var apiErr smithy.APIError
+		if errors.As(response, &apiErr) && apiErr.ErrorCode() == "SlowDown" {
+			number = 511
+		}
+	default:
+		return ""
+	}
+	return fmt.Sprintf("%s (HTTP %d)", language(number), status)
 }
 
 // webDAVErrorDetail 仅从类型化错误提取状态码，避免将地址、凭据和响应正文带入提示。

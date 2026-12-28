@@ -370,7 +370,7 @@ test("decision switch and providers share search keywords while retaining the sw
     const exports: {registerAiTab?: (tab: any) => void} = {};
     const definitions = new Map<string, any>();
     runInNewContext(code, {exports,
-        window: {siyuan: {languages: new Proxy({}, {get: (_target, key) => String(key)})}},
+        window: {siyuan: {config: {system: {container: "std"}}, languages: new Proxy({}, {get: (_target, key) => String(key)})}},
         require: (path: string) => path === "../../../protyle/util/compatibility"
             ? {isDisabledFeature: () => false}
             : new Proxy({}, {get: () => (): unknown[] => []})});

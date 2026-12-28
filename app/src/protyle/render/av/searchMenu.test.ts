@@ -13,6 +13,7 @@ const setup = (mobile = false) => {
     let closeCallback: () => void;
     let focusCount = 0;
     let resetCount = 0;
+    let innerScroll = false;
     let timerId = 0;
     const input = {value: "", addEventListener: (name: string, listener: (event: unknown) => void) => listeners.set(name, listener),
         focus: () => { focusCount++; }};
@@ -39,6 +40,10 @@ const setup = (mobile = false) => {
                 requests.push({data, signal, callback});
             }}; }
             if (name === "../../../util/functions") { return {isMobile: () => mobile}; }
+            if (name === "../../../menus/Menu") { return {markMenuInnerScroll: (target: HTMLElement) => {
+                assert.equal(target, element);
+                innerScroll = true;
+            }}; }
             if (name === "../../util/hasClosest") { return {hasTopClosestByClassName: (): null => null}; }
             if (name === "./searchAVFocus") { return {getSearchAVFocus: (): null => null}; }
             if (name === "../../../constants") { return {Constants: {TIMEOUT_INPUT: 1}}; }
@@ -60,7 +65,7 @@ const setup = (mobile = false) => {
         callbacks.forEach(callback => callback());
     };
     return {requests, positions, timers, respond, search, runTimers, close: menu.remove,
-        focusCount: () => focusCount, resetCount: () => resetCount};
+        focusCount: () => focusCount, resetCount: () => resetCount, innerScroll: () => innerScroll};
 };
 
 test("closing a pending database picker aborts its request and prevents reopening or focusing on a late response", () => {
@@ -92,6 +97,7 @@ for (const mobile of [false, true]) {
         picker.respond(0);
         assert.equal(JSON.stringify(picker.positions), '[{"x":60,"y":90}]');
         assert.equal(picker.focusCount(), 1);
+        assert.equal(picker.innerScroll(), mobile);
         picker.search();
         picker.runTimers();
         assert.equal(picker.requests.length, 2);

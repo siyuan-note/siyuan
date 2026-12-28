@@ -6,6 +6,22 @@
   position: relative;
   overflow: hidden !important;
 
+  // 全屏时避开窗口控件，窄窗口在工具栏下方展开搜索框。
+  &.fullscreen > .block__icons {
+    position: relative;
+
+    > .search__label {
+      top: calc(100% + 4px);
+
+      @media (min-width: 641px) {
+        position: static;
+        flex: 1 1 160px;
+        min-width: 0;
+        margin-right: 8px;
+      }
+    }
+  }
+
   &__panel {
     transition: var(--b3-transition);
     width: 200px;

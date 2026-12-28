@@ -15,6 +15,7 @@ import (
 	"github.com/88250/lute/ast"
 	"github.com/88250/lute/parse"
 	"github.com/siyuan-note/siyuan/kernel/av"
+	"github.com/siyuan-note/siyuan/kernel/conf"
 	"github.com/siyuan-note/siyuan/kernel/filesys"
 	"github.com/siyuan-note/siyuan/kernel/sql"
 	"github.com/siyuan-note/siyuan/kernel/treenode"
@@ -202,4 +203,41 @@ func TestIndexFixResumesSourceOnlyIdentityRepair(t *testing.T) {
 	if treenode.GetBlockTreeInExactBox(oldID, tree.Box) != nil || sql.GetBlockInBox(oldID, tree.Box) != nil {
 		t.Fatal("interrupted repair left obsolete identities")
 	}
+}
+
+func TestIndexFixDoesNotReindexClosedNotebook(t *testing.T) {
+	fixture := setupStructureTransactionTest(t)
+	setupFoldTransactionDatabase(t, fixture)
+	isolateIndexRepairPaths(t)
+	box := &Box{ID: ast.NewNodeID()}
+	config := conf.NewBoxConf()
+	if err := box.SaveConf(config); err != nil {
+		t.Fatal(err)
+	}
+	tree := treenode.NewTree(box.ID, "/"+ast.NewNodeID()+".sy", "/Closed", "Closed")
+	if _, err := filesys.WriteTree(tree); err != nil {
+		t.Fatal(err)
+	}
+	config.Closed = true
+	if err := box.SaveConf(config); err != nil {
+		t.Fatal(err)
+	}
+	unindex(box.ID)
+	sql.FlushQueue()
+	if err := resetDuplicateBlocksOnFileSys(); err != nil {
+		t.Fatal(err)
+	}
+	sql.FlushQueue()
+	if treenode.GetBlockTreeInExactBox(tree.ID, box.ID) != nil || sql.GetBlockInBox(tree.ID, box.ID) != nil {
+		t.Fatal("repair published an intentionally unindexed document from a closed notebook")
+	}
+	config.Closed = false
+	if err := box.SaveConf(config); err != nil {
+		t.Fatal(err)
+	}
+	if err := resetDuplicateBlocksOnFileSys(); err != nil {
+		t.Fatal(err)
+	}
+	sql.FlushQueue()
+	assertIndexRepairDocument(t, tree)
 }

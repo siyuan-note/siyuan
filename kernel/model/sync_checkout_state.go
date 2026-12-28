@@ -24,6 +24,7 @@ import (
 var syncCheckoutRevision atomic.Int64
 
 var errSyncCheckoutBusy = errors.New("sync checkout write admission is busy")
+var errSyncWorkspaceBusy = fmt.Errorf("%w: workspace write lock unavailable", errSyncCheckoutBusy)
 var errSyncCheckoutTimeout = errors.New("sync checkout preparing: window confirmation timed out")
 var errSyncCheckoutUnsaved = errors.New("sync checkout preparing: window could not save pending edits")
 
@@ -141,13 +142,6 @@ func (task *syncCheckoutTask) snapshotLocked(includeRoots bool) apicontract.Sync
 	return state
 }
 
-func checkoutDocumentID(path string) string {
-	if len(path) > 3 && path[len(path)-3:] == ".sy" {
-		return util.GetTreeID(path)
-	}
-	return ""
-}
-
 func ConfirmSyncCheckout(taskID, token string, saved bool) bool {
 	activeSyncCheckout.Lock()
 	defer activeSyncCheckout.Unlock()
@@ -252,14 +246,32 @@ func (task *syncCheckoutTask) prepareWriteProtection(deferForRecovery bool) erro
 			return fmt.Errorf("%w: %v", errSyncCheckoutTimeout, pending)
 		}
 	}
-	for _, current := range util.SessionsByType("main") {
-		if task.clients[current] == nil {
-			return fmt.Errorf("%w: main session changed", errSyncCheckoutBusy)
+	// 窗口确认保存时，已提交的写请求可能还在收尾。只短暂重试，避免与等待同步锁的请求相互阻塞。
+	if !dataImportAccess.TryLock() {
+		wait, stop := context.WithTimeout(ctx, 200*time.Millisecond)
+		err := lockAssetRelink(wait, &dataImportAccess)
+		stop()
+		if err != nil {
+			if task.ctx.Err() != nil {
+				return task.ctx.Err()
+			}
+			return errSyncWorkspaceBusy
 		}
 	}
-	// 等待同步锁的写请求会持有读租约，不能反向等待；此次应用稍后重试。
-	if !dataImportAccess.TryLock() {
-		return fmt.Errorf("%w: workspace write lock unavailable", errSyncCheckoutBusy)
+	// 等待期间可能取消同步或接入新窗口，不能沿用之前的保存确认。
+	if err := task.ctx.Err(); err != nil {
+		dataImportAccess.Unlock()
+		return err
+	}
+	if err := checkDataImportRecovery(); err != nil {
+		dataImportAccess.Unlock()
+		return err
+	}
+	for _, current := range util.SessionsByType("main") {
+		if task.clients[current] == nil {
+			dataImportAccess.Unlock()
+			return fmt.Errorf("%w: main session changed", errSyncCheckoutBusy)
+		}
 	}
 	task.Lock()
 	task.releaseWrites = dataImportAccess.Unlock

@@ -229,14 +229,24 @@ const openAgentCapabilityView = (settingRoot: HTMLElement, backendCapabilities: 
     <div class="config-group config-agent-capability__controls">
         <div class="config-items">
             <div class="b3-label config-item">
-                <div class="b3-label__text" data-type="agentCapabilityDialogTip"></div>
-                <div class="fn__hr--small"></div>
-                <div class="b3-form__icon">
-                    <svg class="b3-form__icon-icon"><use xlink:href="#iconSearch"></use></svg>
-                    <input spellcheck="false" class="b3-text-field b3-form__icon-input fn__block" data-type="searchAgentCapabilities" placeholder="${escapeAttribute(window.siyuan.languages.agentCapabilitiesSearch)}">
+                <label class="fn__flex" data-type="agentCapabilitySwitch">
+                    <div class="fn__flex-1">
+                        <div class="config-name">${window.siyuan.languages.agentCapabilitiesEnabled}</div>
+                        <div class="b3-label__text">${window.siyuan.languages.agentCapabilitiesDialogTip}</div>
+                    </div>
+                    <span class="fn__space"></span>
+                    <input class="b3-switch" data-type="toggleAgentCapabilities" type="checkbox">
+                </label>
+                <div class="b3-label__text" data-type="mcpExposureTip">${window.siyuan.languages.agentCapabilitiesMcpExposureTip}</div>
+                <div data-type="agentCapabilitySearch">
+                    <div class="fn__hr--small"></div>
+                    <div class="b3-form__icon">
+                        <svg class="b3-form__icon-icon"><use xlink:href="#iconSearch"></use></svg>
+                        <input spellcheck="false" class="b3-text-field b3-form__icon-input fn__block" data-type="searchAgentCapabilities" placeholder="${escapeAttribute(window.siyuan.languages.agentCapabilitiesSearch)}">
+                    </div>
                 </div>
             </div>
-            <label class="fn__flex b3-label config-item">
+            <label class="fn__flex b3-label config-item" data-type="agentCapabilityFilter">
                 <div class="fn__flex-1">
                     <div class="config-name">${window.siyuan.languages.agentCapabilitiesOnlySelected}</div>
                     <div class="b3-label__text" data-type="agentCapabilitySelectedCount"></div>
@@ -251,22 +261,31 @@ const openAgentCapabilityView = (settingRoot: HTMLElement, backendCapabilities: 
 </div>`;
     view.classList.add("config__view--show");
 
+    const enabled = view.querySelector<HTMLInputElement>("[data-type='toggleAgentCapabilities']");
+    const list = view.querySelector<HTMLElement>("[data-type='agentCapabilityList']");
+    const count = view.querySelector<HTMLElement>("[data-type='agentCapabilitySelectedCount']");
     const render = () => {
-        const capabilities = getAllCapabilities(backendCapabilities, scope);
-        const approvalPolicy = getApprovalPolicy();
-        addUnavailableCapabilities(capabilities, scope);
-        const list = view.querySelector<HTMLElement>("[data-type='agentCapabilityList']");
-        const count = view.querySelector<HTMLElement>("[data-type='agentCapabilitySelectedCount']");
-        const tip = view.querySelector<HTMLElement>("[data-type='agentCapabilityDialogTip']");
-        if (!list || !count || !tip) {
+        if (!view.contains(enabled)) {
             return;
         }
-        tip.textContent = scope === "agent"
-            ? window.siyuan.languages.agentCapabilitiesDialogTip
-            : window.siyuan.languages.agentCapabilitiesMcpExposureTip;
+        const disabled = !!window.siyuan.config.ai.agent.capabilitiesDisabled;
+        const paused = scope === "agent" && disabled;
+        enabled.checked = !disabled;
+        enabled.closest(".config-item").classList.toggle("config-item--last-visible", paused);
+        view.querySelector("[data-type='agentCapabilitySwitch']").classList.toggle("fn__none", scope !== "agent");
+        view.querySelector("[data-type='mcpExposureTip']").classList.toggle("fn__none", scope !== "mcp");
+        view.querySelector("[data-type='agentCapabilitySearch']").classList.toggle("fn__none", paused);
+        view.querySelector("[data-type='agentCapabilityFilter']").classList.toggle("fn__none", paused);
         view.querySelectorAll<HTMLElement>("[data-capability-scope]").forEach((item) => {
             item.classList.toggle("item--focus", item.dataset.capabilityScope === scope);
         });
+        if (paused) {
+            list.replaceChildren();
+            return;
+        }
+        const capabilities = getAllCapabilities(backendCapabilities, scope);
+        const approvalPolicy = getApprovalPolicy();
+        addUnavailableCapabilities(capabilities, scope);
         const normalizedQuery = query.trim().toLowerCase();
         const visible = capabilities.filter((capability) =>
             (!onlySelected || isCapabilityAllowed(capability.id, scope)) && capabilityMatches(capability, normalizedQuery));
@@ -356,6 +375,19 @@ const openAgentCapabilityView = (settingRoot: HTMLElement, backendCapabilities: 
         render();
     };
 
+    enabled.addEventListener("click", (event) => {
+        if (enabled.hasAttribute("aria-disabled")) {
+            event.preventDefault();
+        }
+    });
+    enabled.addEventListener("change", () => {
+        enabled.setAttribute("aria-disabled", "true");
+        const finish = () => {
+            enabled.removeAttribute("aria-disabled");
+            render();
+        };
+        void aiConfigApi.patch("agent.capabilitiesDisabled", !enabled.checked).then(finish, finish);
+    });
     view.querySelector<HTMLInputElement>("[data-type='searchAgentCapabilities']")?.addEventListener("input", (event) => {
         query = (event.target as HTMLInputElement).value;
         render();
@@ -423,6 +455,7 @@ const loadCapabilities = (callback: (capabilities: ICapabilityInfo[]) => void) =
 
 export const getAgentCapabilityKeywords = (): string[] => [
     window.siyuan.languages.agentCapabilities,
+    window.siyuan.languages.agentCapabilitiesEnabled,
     window.siyuan.languages.agentCapabilitiesTip,
     window.siyuan.languages.agentCapabilitiesBackend,
     window.siyuan.languages.agentCapabilitiesFrontend,

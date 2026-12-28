@@ -8,54 +8,9 @@
 		"id": "20240530101000-flot1gj",
 		"title": "パフォーマンスの最適化",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261226142817"
 	},
 	"Children": [
-		{
-			"ID": "20240530101000-33iniao",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"ID": "20240530101000-rdwwuy5",
-				"id": "20240530101000-33iniao",
-				"updated": "20261128160511"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "概要"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-5lretw9",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-welsm8e",
-				"id": "20240530101000-5lretw9",
-				"updated": "20261024161440"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "アプリ全体が遅いのか、検索、特定のドキュメントの編集、リモート接続などの操作だけが遅いのかを確認します。"
-				}
-			]
-		},
-		{
-			"ID": "20261128160510-bgvqj87",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128160510-bgvqj87",
-				"updated": "20261128160510"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "設定は 1 つずつ変え、同じドキュメントで同じ操作を試します。改善しなければ設定を元に戻します。"
-				}
-			]
-		},
 		{
 			"ID": "20240530101000-1ht2qc6",
 			"Type": "NodeHeading",
@@ -131,12 +86,12 @@
 							"Properties": {
 								"ID": "20240530101000-59u8q7j",
 								"id": "20240530101000-zoubg2r",
-								"updated": "20240530101000"
+								"updated": "20261226142817"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "検索が遅い場合は "
+									"Data": "ブロック参照の挿入時に候補の検索が遅い場合は "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -163,7 +118,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " を減らします"
+									"Data": " の値を小さくしてみてください"
 								}
 							]
 						},
@@ -173,12 +128,12 @@
 							"Properties": {
 								"ID": "20240530101000-s51ce29",
 								"id": "20240530101000-2kiuo2w",
-								"updated": "20240530101000"
+								"updated": "20261226142817"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "検索に 15 秒以上かかると、表示件数を減らすよう案内が出ます。通知の基準は環境変数 "
+									"Data": "グローバル検索に 15 秒を超える時間がかかると、ブロックの種類で絞り込むかキーワードを追加するよう案内が出ます。通知の基準は環境変数 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -232,7 +187,7 @@
 			"Properties": {
 				"ID": "20240530101000-utjkzhs",
 				"id": "20240530101000-9doivgv",
-				"updated": "20261201155052"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -248,7 +203,7 @@
 			"Properties": {
 				"ID": "20240530101000-a31p89i",
 				"id": "20240530101000-1jefsa2",
-				"updated": "20261201155052"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -261,7 +216,7 @@
 					"Properties": {
 						"ID": "20240530101000-hc7uin5",
 						"id": "20240530101000-1bhwsgl",
-						"updated": "20261201155052"
+						"updated": "20261226122605"
 					},
 					"Children": [
 						{
@@ -269,12 +224,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240530101000-vtehvyh",
-								"updated": "20261201155052"
+								"updated": "20261226122605"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "長い段落で入力が遅くなったら、話題の切れ目で Enter を押して段落を分けてください。Shift+Enter は同じ段落内の改行なので、ブロックは分かれません"
+									"Data": "長い段落で入力が遅くなる場合は、Enter で段落を複数のブロックに分けてください。Shift+Enter は同じブロック内で改行します"
 								}
 							]
 						}
@@ -356,7 +311,7 @@
 					"Properties": {
 						"ID": "20240530101000-qp9rpgz",
 						"id": "20240530101000-hnpa58k",
-						"updated": "20261024163429"
+						"updated": "20261226112200"
 					},
 					"Children": [
 						{
@@ -379,12 +334,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261024163429-a80aqdi",
-								"updated": "20261024163429"
+								"updated": "20261226112200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "デスクトップ版の "
+									"Data": "デスクトップ版でスクリーンリーダーを使う場合は、"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -420,7 +375,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " は既定でオフです。スクリーンリーダーを使う場合はオンにしてください。この設定は端末内のすべてのワークスペースに適用されます。変更後は SiYuan を完全に終了して再起動してください。環境によっては、オンにすると長文の編集や貼り付けが遅くなる場合があります"
+									"Data": " をオンにしてください。この設定は端末内のすべてのワークスペースに適用されます。変更後は SiYuan を完全に終了して再起動してください。環境によっては、オンにすると長文の編集や貼り付けが遅くなる場合があります"
 								}
 							]
 						}
@@ -434,12 +389,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20250825114907-tkuwv3h",
-				"updated": "20261024161440"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "インデックスの最適化"
+					"Data": "インデックスの最適化と再構築の違い"
 				}
 			]
 		},
@@ -448,13 +403,9 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20250825114907-av6973u",
-				"updated": "20261016191102"
+				"updated": "20261226122605"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "定期的に "
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -489,7 +440,52 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を実行できます。"
+					"Data": " は既存のインデックスを点検し、空き容量を増やします。検索結果が足りない場合は、まず検索範囲、ブロックの種類、除外ルールを確認します。文書があるのに検索できない場合は "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "インデックスの再構築"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を試してください。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-18lragh",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-18lragh",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "添付ファイルの本文とファイル履歴には個別のインデックスがあります。その結果だけが見つからない場合は "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240530101000-5k5d5i3",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "アセットの内容検索"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " または "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240530101000-txrc7z1",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "データ履歴"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " の手順で該当するインデックスを再構築します。"
 				}
 			]
 		},
@@ -498,7 +494,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128160510-0zsaip4",
-				"updated": "20261128160510"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -605,7 +601,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128160510-nor65j5",
-				"updated": "20261128160510"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -622,7 +618,7 @@
 			"Properties": {
 				"ID": "20240530101000-gudv8d6",
 				"id": "20240530101000-s0zwc5n",
-				"updated": "20261128160511"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -665,7 +661,7 @@
 					"Properties": {
 						"ID": "20240530101000-ozmjx95",
 						"id": "20240530101000-zarkcr6",
-						"updated": "20240530101000"
+						"updated": "20261226122605"
 					},
 					"Children": [
 						{
@@ -674,12 +670,12 @@
 							"Properties": {
 								"ID": "20240530101000-cy48pvn",
 								"id": "20240530101000-4i9b3fh",
-								"updated": "20240530101000"
+								"updated": "20261226122605"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "数式や画像、グラフが多ければ、いま必要のない部分を折りたたんで編集しやすくなるか試してください"
+									"Data": "数式や画像、グラフが多ければ、いま必要のない部分を折りたたんでみてください"
 								}
 							]
 						}

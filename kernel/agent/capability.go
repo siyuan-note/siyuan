@@ -75,7 +75,8 @@ func (configCapabilityAuthorizer) Allows(id string, _ capabilityAccessContext) b
 	if kernelModel.Conf == nil || confAIReadSnapshot == nil || confAIReadSnapshot.Agent == nil {
 		return true
 	}
-	return confAIReadSnapshot.Agent.CapabilityPolicy.Allows(id)
+	agent := confAIReadSnapshot.Agent
+	return !agent.CapabilitiesDisabled && agent.CapabilityPolicy.Allows(id)
 }
 
 var currentCapabilityAuthorizer capabilityAuthorizer = configCapabilityAuthorizer{}

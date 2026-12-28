@@ -1,6 +1,7 @@
 @use "../util/mixin";
 @use "../util/function";
 @use "../component/svg";
+@use "../component/counter";
 
 // 给默认列提供触屏编辑宽度，WebKit 的自动表格布局可能忽略 col 的 min-width。
 .protyle-wysiwyg .table > div > table > colgroup > col[style*="min-width: 60px"],
@@ -62,6 +63,7 @@ html[data-frontend="mobile"] body.body--android {
   .side-panel > .b3-list--mobile {
     > [data-type="sidebar-bookmark"] > .bookmarkList::after,
     > [data-type="sidebar-tag"] > .tagList::after,
+    > [data-type="sidebar-preRef"] > .fn__flex-1:last-child::after,
     > [data-type="sidebar-inbox"] > .fn__flex-1:last-child::after,
     > [data-type="sidebar-backlink"] > .backlinkList::after,
     > [data-type="sidebar-backlink"] > .backlinkMList::after {
@@ -289,24 +291,6 @@ body.mobile-keyboard--open {
   }
 }
 
-.counter {
-  margin-left: 4px;
-  padding: 0 8px;
-  color: var(--b3-theme-on-surface-light);
-  border-radius: var(--b3-border-radius);
-  user-select: none;
-  background-color: var(--b3-theme-background-light);
-  line-height: 24px;
-  height: 24px;
-  font-size: 16px;
-
-  &.counter--compact {
-    font-size: 12px;
-    height: 22px;
-    line-height: 22px;
-  }
-}
-
 .toolbar {
   display: flex;
   align-items: center;
@@ -417,9 +401,8 @@ body.mobile-keyboard--open {
 
       > .document-title-preview {
         max-height: 30px;
-        overflow: hidden;
+        @include mixin.overflow-fade;
         line-height: inherit;
-        text-overflow: ellipsis;
       }
 
       > .mobile-document-title-editor {
@@ -591,19 +574,7 @@ body.mobile-keyboard--open {
     }
 
     .counter {
-      box-sizing: border-box;
-      flex-shrink: 0;
-      min-width: 18px;
-      height: 18px;
-      margin-left: 0;
       margin-inline-start: 2px;
-      padding: 0 4px;
-      font-size: 11px;
-      font-variant-numeric: tabular-nums;
-      line-height: 18px;
-      text-align: center;
-      unicode-bidi: isolate;
-      white-space: nowrap;
     }
   }
 }
@@ -979,8 +950,7 @@ body.mobile-topbar--merged {
   &__item-title {
     flex: 1;
     min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    @include mixin.overflow-fade;
     white-space: nowrap;
     // 行高不小于图标，保证文字基线与图标中心对齐
     line-height: 40px;
@@ -1053,6 +1023,10 @@ body.mobile-topbar--merged {
   > .b3-list--mobile {
     padding: 0 env(safe-area-inset-right) 0 env(safe-area-inset-left);
 
+    > [data-type] > .toolbar--dark {
+      position: relative;
+    }
+
     // 留白随列表内容滚动，避免在滚动视口底部形成固定空白。
     > [data-type="sidebar-file"] > .fn__flex-1::after,
     > [data-type="sidebar-file"] > .b3-list > .fn__flex-1::after {
@@ -1082,6 +1056,7 @@ body.mobile-topbar--merged {
     align-items: center;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
+    @include mixin.scroll-fade;
 
     &::-webkit-scrollbar {
       display: none;
@@ -1190,6 +1165,7 @@ body.mobile-topbar--merged {
         .config-bazaar__tabs {
           flex-wrap: nowrap;
           overflow-x: auto;
+          @include mixin.scroll-fade;
           overscroll-behavior-x: contain;
           padding: 8px 0 12px;
           -webkit-overflow-scrolling: touch;
@@ -1584,6 +1560,7 @@ body.mobile-topbar--merged {
   &__dynamic {
     overflow: auto;
     display: flex;
+    @include mixin.scroll-fade;
 
     &::-webkit-scrollbar {
       display: none;
@@ -2270,12 +2247,6 @@ body.mobile-topbar--merged {
   }
 }
 
-.tag-rename__suggestions {
-  min-width: 0;
-  max-height: 30vh;
-  overflow: auto;
-}
-
 .mobile-av-richtext-sheet .av__richtext-editor--sheet {
   position: relative;
   min-height: 0;
@@ -2332,6 +2303,12 @@ body.mobile-topbar--merged {
     > .backlinkList__header {
       padding: 4px 12px 8px;
       gap: 4px;
+
+      > .search__label {
+        top: 4px;
+        right: 12px;
+        width: calc(100% - 24px);
+      }
 
       > .block__logo {
         flex: 0 0 100%;
@@ -2403,6 +2380,14 @@ body.mobile-topbar--merged {
   }
 }
 
+.sy__preRef > .toolbar > .block__logo--counter {
+  margin-inline-start: 16px;
+  display: flex;
+  align-items: baseline;
+  font-size: 17px;
+  font-weight: normal;
+}
+
 .sy__backlink {
   min-height: 0;
 
@@ -2410,14 +2395,6 @@ body.mobile-topbar--merged {
     @extend .toolbar__text;
     margin: 0;
     font-weight: normal;
-
-    > .counter {
-      margin-left: 8px;
-      padding: 0;
-      background-color: transparent;
-      font-size: 12px;
-      color: var(--b3-theme-on-surface);
-    }
   }
 
   > .block__icons {
@@ -2457,13 +2434,6 @@ body.mobile-topbar--merged {
 
     &[disabled] {
       opacity: .38;
-    }
-  }
-
-  &--only-backlinks {
-    > .backlinkMList__header,
-    > .backlinkMList {
-      display: none !important;
     }
   }
 }

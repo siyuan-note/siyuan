@@ -15,12 +15,18 @@ import (
 
 	"github.com/88250/lute/ast"
 	"github.com/88250/lute/render"
+	"github.com/siyuan-note/siyuan/kernel/conf"
 	flashcardv2 "github.com/siyuan-note/siyuan/kernel/flashcard"
 	"github.com/siyuan-note/siyuan/kernel/treenode"
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
 
 func TestOrderedDetailsRealDOMsRemainReadOnly(t *testing.T) {
+	oldConf := Conf
+	Conf = NewAppConf()
+	Conf.Editor.Store(conf.NewEditor())
+	Conf.Export.Store(conf.NewExport())
+	t.Cleanup(func() { Conf = oldConf })
 	oldData, oldDB := util.DataDir, util.BlockTreeDBPath
 	root := t.TempDir()
 	util.DataDir, util.BlockTreeDBPath = filepath.Join(root, "data"), filepath.Join(root, "blocktree.db")

@@ -6,7 +6,7 @@
 		"id": "20261122113000-dt5pp57",
 		"title": "API ядра",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -14,12 +14,23 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-n6zq98y",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "API ядра предоставляет операции над документами, блоками контента, файлами ресурсов и другими данными по протоколу HTTP, что удобно для интеграции со скриптами и внешними инструментами. Перед вызовом необходимо запустить ядро SiYuan и использовать API Token согласно требованиям эндпоинта. Подробные параметры и примеры приведены в документации API ниже."
+					"Data": "Скрипты и внешние инструменты могут читать и изменять документы, блоки и ресурсы по HTTP. Запустите SiYuan и узнайте адрес сервера, как описано в разделе "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-xxln1bs",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Использование в браузере"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},
@@ -28,12 +39,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201155052-vwshsb7",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Чтобы узнать версию ядра, к которому подключится скрипт, оставьте SiYuan запущенным и откройте в браузере адрес сервера, добавив в конце "
+					"Data": "Добавьте к адресу "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -42,7 +53,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Версия указана в поле "
+					"Data": ". Поле "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -51,7 +62,75 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " ответа. Права доступа и параметры других методов смотрите в документации API."
+					"Data": " в ответе содержит версию ядра. Этот запрос не требует токена и позволяет проверить только соединение."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-3z5vb6u",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-3z5vb6u",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Для запросов с аутентификацией получите токен в разделе "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Настройки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Аутентификация"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Вход и токены"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "API токен"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". В заголовке "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "Authorization: Token &lt;token&gt;"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " замените "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "&lt;token&gt;"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " полученным значением. Токен даёт права администратора. Не включайте его в общедоступные скрипты, ссылки или журналы."
 				}
 			]
 		},
@@ -60,14 +139,14 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-cy54trl",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "a",
 					"TextMarkTextContent": "Документация API",
-					"TextMarkAHref": "https://github.com/siyuan-note/siyuan/blob/dev/docs/API.zh-CN.md"
+					"TextMarkAHref": "https://github.com/siyuan-note/siyuan/blob/dev/docs/API.md"
 				}
 			]
 		},

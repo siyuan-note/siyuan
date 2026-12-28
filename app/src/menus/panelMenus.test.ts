@@ -33,6 +33,7 @@ const loadMenu = (name: "tag" | "bookmark") => {
         exports,
         window: {siyuan: {config: {readonly: false}, menus: {menu}, languages: {}}},
         require: (path: string) => {
+            if (path.endsWith("/tagNavigation")) { return {appendTagNavigation: () => {}}; }
             if (path === "./menuToggle") { return menuToggle; }
             if (path === "./Menu") { return {MenuItem: class { element = {}; }}; }
             if (path.endsWith("/constants")) {

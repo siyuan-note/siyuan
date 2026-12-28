@@ -5,6 +5,7 @@ import {
     checkFlashcardV2Answer,
     flashcardV2OcclusionIDForReference,
     flashcardV2TemplateURI,
+    getHiddenAnkiFields,
     isSafeFlashcardV2CSSValue,
     prepareFlashcardV2Reveal,
     renderFlashcardV2AnkiTemplate,
@@ -43,6 +44,17 @@ describe("flashcardV2Render", () => {
         assert.equal(result.exact, false);
         assert.equal(result.distance, 0);
         assert.equal(result.suggestedRating, "good");
+    });
+
+    it("ignores editor placeholders in both typed and accepted answers before normalization", () => {
+        const result = checkFlashcardV2Answer("111", ["112", "111\u200b"]);
+        assert.equal(result.correct, true);
+        assert.equal(result.exact, false);
+        assert.equal(result.acceptedAnswer, "111\u200b");
+        assert.equal(result.distance, 0);
+        assert.deepEqual(result.diff, [{type: "equal", value: "111"}]);
+        assert.equal(checkFlashcardV2Answer("e\u200b\u0301", ["é"]).correct, true);
+        assert.equal(checkFlashcardV2Answer("111", ["111 \u200b"], {trimWhitespace: false}).correct, false);
     });
 
     it("selects the closest accepted answer and supports bounded fuzzy matching", () => {
@@ -154,7 +166,7 @@ describe("flashcardV2Render", () => {
             ],
         }, {mode: "progressive", stepID: "s2", contextStepIDs: ["s1"]}));
 
-        assert.deepEqual(plan, {steps: [["o2"]], persistent: ["o3"]});
+        assert.deepEqual(plan, {steps: [["o2"]], persistent: [["o3"]]});
     });
 
     it("renders fixed choices in the order frozen by the session", () => {
@@ -247,6 +259,16 @@ describe("flashcardV2Render", () => {
             assert.match(back, /Question/);
             assert.match(back, /Answer/);
             assert.deepEqual(sanitizeOptions?.FORBID_ATTR, ["style"]);
+
+            const preferences = {one: ["back"], other: ["front"]};
+            ankiModel.template.backSpec.markup = "{{#Back}}🔴 {{Back}}{{/Back}}{{^Back}}Empty{{/Back}}{{Back}}";
+            ankiModel.hiddenAnkiFields = getHiddenAnkiFields(preferences, "one");
+            assert.doesNotMatch(renderFlashcardV2AnkiTemplate(ankiModel, "front", doms), /data-anki-type-answer/);
+            assert.equal(renderFlashcardV2AnkiTemplate(ankiModel, "back", doms), "Empty");
+            ankiModel.hiddenAnkiFields = getHiddenAnkiFields(preferences, "other");
+            assert.match(renderFlashcardV2AnkiTemplate(ankiModel, "back", doms), /Answer/);
+            assert.equal(renderFlashcardV2AnkiTemplate(ankiModel, "back", {}), "Empty");
+            assert.equal(getHiddenAnkiFields({one: "broken"}, "one").size, 0);
         } finally {
             globalThis.window = previousWindow;
         }

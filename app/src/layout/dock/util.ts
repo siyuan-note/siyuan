@@ -30,10 +30,12 @@ export const openBacklink = async (options: {
     notebookId?: string,
     title?: string,
     useBlockId?: boolean,
+    reveal?: boolean,
 }) => {
     const backlink = getAllModels().backlink.find(item => {
         if (item.blockId === options.blockId && item.type === "local") {
-            item.parent.parent.removeTab(item.parent.id);
+            if (options.reveal) item.parent.parent.switchTab(item.parent.headElement, true);
+            else item.parent.parent.removeTab(item.parent.id);
             return true;
         }
     });

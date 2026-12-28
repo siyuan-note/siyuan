@@ -24,13 +24,15 @@ function* walkFiles(dir) {
     }
 }
 
-test("bundled guide IDs use the SiYuan ID format", () => {
+test("bundled guides use valid IDs and resolve block references within each notebook", () => {
     for (const notebook of readdirSync(guideRoot, {withFileTypes: true})) {
         if (!notebook.isDirectory()) {
             continue;
         }
         assert.match(notebook.name, exactIDPattern, `invalid guide notebook ID: ${notebook.name}`);
         const root = path.join(guideRoot, notebook.name);
+        const targets = new Map();
+        const references = [];
         for (const file of walkFiles(root)) {
             const relative = path.relative(root, file);
             if (!file.endsWith(".sy") || relative.startsWith(`assets${path.sep}`)) {
@@ -41,7 +43,11 @@ test("bundled guide IDs use the SiYuan ID format", () => {
             assert.equal(doc.ID, path.basename(file, ".sy"), `guide document ID does not match its filename: ${location}`);
             const nodes = [doc];
             for (const node of nodes) {
+                if (node.TextMarkType === "block-ref") {
+                    references.push({location, node});
+                }
                 if (node.ID !== undefined) {
+                    targets.set(node.ID, node.Type === "NodeDocument" ? node.Properties.title : undefined);
                     assert.match(node.ID, exactIDPattern, `invalid guide node ID ${node.ID}: ${location}`);
                 }
                 const propertyID = node.Properties?.id;
@@ -49,6 +55,14 @@ test("bundled guide IDs use the SiYuan ID format", () => {
                     assert.match(propertyID, exactIDPattern, `invalid guide Properties.id ${propertyID}: ${location}`);
                 }
                 nodes.push(...(node.Children || []));
+            }
+        }
+        for (const {location, node} of references) {
+            const id = node.TextMarkBlockRefID;
+            assert.ok(targets.has(id), `unknown guide block ${id}: ${location}`);
+            const title = targets.get(id);
+            if (node.TextMarkBlockRefSubtype === "d" && title !== undefined) {
+                assert.equal(node.TextMarkTextContent, title, `stale guide document title for ${id}: ${location}`);
             }
         }
     }
@@ -68,7 +82,6 @@ function collectGuideData(guideID) {
     const blockIDs = new Set();
     const avFiles = new Set();
     const avRefs = new Set();
-    const blockRefs = [];
 
     for (const file of walkFiles(root)) {
         const rel = path.relative(root, file);
@@ -105,9 +118,6 @@ function collectGuideData(guideID) {
                 if (node.Type === "NodeAttributeView" && node.AttributeViewID) {
                     avRefs.add(node.AttributeViewID);
                 }
-                if (node.Type === "NodeTextMark" && node.TextMarkType === "block-ref" && node.TextMarkBlockRefID) {
-                    blockRefs.push({file: rel, refID: node.TextMarkBlockRefID});
-                }
                 for (const value of Object.values(node)) {
                     if (Array.isArray(value)) {
                         value.forEach(visit);
@@ -129,7 +139,7 @@ function collectGuideData(guideID) {
         }
     }
 
-    return {root, nonAssetIDs, blockIDs, avFiles, avRefs, blockRefs};
+    return {root, nonAssetIDs, avFiles, avRefs};
 }
 
 test("Russian and Simplified Chinese guides have disjoint IDs, AV files, and landing pages", () => {
@@ -153,8 +163,5 @@ test("Russian and Simplified Chinese guides have disjoint IDs, AV files, and lan
     }
     for (const avID of ru.avRefs) {
         assert.ok(ru.avFiles.has(avID), `Russian guide references missing AV file: ${avID}`);
-    }
-    for (const {file, refID} of ru.blockRefs) {
-        assert.ok(ru.blockIDs.has(refID), `Russian guide ${file} references unknown block ID: ${refID}`);
     }
 });

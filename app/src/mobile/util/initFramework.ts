@@ -17,6 +17,7 @@ import {MobileFiles} from "../dock/MobileFiles";
 import {MobileOutline} from "../dock/MobileOutline";
 import {hasTopClosestByTag} from "../../protyle/util/hasClosest";
 import {MobileBacklinks} from "../dock/MobileBacklinks";
+import {PreRef} from "../../layout/dock/PreRef";
 import {MobileBookmarks} from "../dock/MobileBookmarks";
 import {MobileTags} from "../dock/MobileTags";
 import {activeBlur, initKeyboardToolbar} from "./keyboardToolbar";
@@ -170,7 +171,11 @@ export const renderMobileSidePanelLayout = (
                 return;
             }
             tabElement.classList.toggle("fn__none", resolvedConfig.hidden.includes(type) ||
+                (type === "preRef" && window.siyuan.isPublish) ||
                 (type === "agent" && (window.siyuan.config.readonly || window.siyuan.isPublish || isDisabledFeature("ai"))));
+            if (type === "preRef") {
+                document.getElementById("menuPreRef")?.classList.toggle("fn__none", tabElement.classList.contains("fn__none"));
+            }
             toolbarScrollElement.append(tabElement);
             contentElement.append(dockContentElement);
             sideDockIds[side].push(type);
@@ -221,6 +226,9 @@ const updateDock = (app: App, type: string, element: HTMLElement) => {
         } else {
             window.siyuan.mobile.docks.bookmark.update();
         }
+    } else if (type === "preRef") {
+        window.siyuan.mobile.docks.preRef ??= new PreRef(app, element);
+        window.siyuan.mobile.docks.preRef.refresh();
     } else if (type === "tag") {
         if (!window.siyuan.mobile.docks.tag) {
             window.siyuan.mobile.docks.tag = new MobileTags(app, element);

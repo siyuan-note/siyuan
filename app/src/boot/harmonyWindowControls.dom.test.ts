@@ -8,7 +8,8 @@ import {promisify} from "node:util";
 import {compile, Logger} from "sass";
 import {ModuleKind, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 
-const browserCases = async (source: string, topBarSource: string, touchSource: string, css: string, theme: string, withBridge: boolean) => {
+const browserCases = async (source: string, topBarSource: string, touchSource: string, dragSource: string,
+                            css: string, theme: string, withBridge: boolean) => {
     const check: typeof assert = require("node:assert/strict");
     const exports: typeof import("./harmonyWindowControls") = {} as typeof import("./harmonyWindowControls");
     new Function("exports", source)(exports);
@@ -22,7 +23,8 @@ const browserCases = async (source: string, topBarSource: string, touchSource: s
     document.body.innerHTML = `<div id="toolbar" class="toolbar toolbar--browser fn__flex">
     <button class="toolbar__item" id="barMain">Menu</button><div class="fn__flex-1" id="drag"></div>
     ${Array.from({length: 5}, (_, index) => `<button class="toolbar__item" id="extra-${index}">Extra</button>`).join("")}
-    <button class="toolbar__item" id="visibleControl">Search</button><button class="toolbar__item" id="barMore">...</button>
+    <button class="toolbar__item" id="barSearch" data-topbar-entry="barSearch"><svg></svg></button>
+    <button class="toolbar__item" id="barMore">...</button>
     <div class="toolbar__window-gap"></div><div id="windowControls"></div></div>
     <div id="dockLeft"></div>
     <div class="layout__wnd--center"><div data-type="wnd"><div class="fn__flex layout-tab-row--harmony-controls">
@@ -44,14 +46,18 @@ const browserCases = async (source: string, topBarSource: string, touchSource: s
             `${action.getAttribute("data-type")} is centered with the tab`));
     };
     const toolbar = document.getElementById("toolbar");
-    const control = document.getElementById("visibleControl");
+    const control = document.getElementById("barSearch");
+    let activations = 0;
     if (withBridge) {
         document.documentElement.dataset.frontend = "desktop";
+        const requireConstants = () => ({Constants: {MENU_BAR_MAIN_MENU: "barMain", SIZE_DRAG_THRESHOLD: 5}});
+        const drag: typeof import("../layout/topBarDrag") = {} as typeof import("../layout/topBarDrag");
+        new Function("exports", "require", dragSource)(drag, requireConstants);
+        drag.bindTopBarDrag(toolbar, () => check.fail("a click must not reorder buttons"));
         const touch: typeof import("../layout/harmonyTopBarTouch") = {} as typeof import("../layout/harmonyTopBarTouch");
-        new Function("exports", "require", touchSource)(touch, () => ({Constants: {SIZE_DRAG_THRESHOLD: 5}}));
+        new Function("exports", "require", touchSource)(touch, requireConstants);
         touch.bindHarmonyTopBarTouch(toolbar);
 
-        let activations = 0;
         control.addEventListener("click", () => activations++);
         const press = (target: Element, type: string, x = 100, pointerType = "touch") => target.dispatchEvent(
             new PointerEvent(type, {bubbles: true, cancelable: true, pointerId: 8, isPrimary: true, pointerType,
@@ -130,7 +136,9 @@ const browserCases = async (source: string, topBarSource: string, touchSource: s
         window.siyuan = {config: {appearance: {hideToolbar: false}}} as typeof window.siyuan;
         window.addEventListener("resize", topBar.resizeTopBar);
     }
-    const waitForLayout = () => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+    // 旧版单区域接口通过 ResizeObserver 感知留白尺寸变化，再在下一帧上报拖动范围。
+    const waitForLayout = () => new Promise<void>(resolve =>
+        requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
     const publish = (detail: unknown) => window.dispatchEvent(new CustomEvent("siyuan-harmony-window-controls", {detail}));
     exports.initHarmonyWindowControls();
     if (!withBridge) {
@@ -153,7 +161,27 @@ const browserCases = async (source: string, topBarSource: string, touchSource: s
         check.ok(toolbar.scrollWidth <= toolbar.clientWidth + 2);
     }
 
+    const checkMouseClick = async () => {
+        const before = activations;
+        const previousArea = dragArea;
+        const rect = control.getBoundingClientRect();
+        const x = Math.round(rect.left + rect.width / 2);
+        const y = Math.round(rect.top + rect.height / 2);
+        check.ok(control.contains(document.elementFromPoint(x, y)), "search is under the mouse before pressing");
+        const mouse = (type: "mousePressed" | "mouseReleased") => require("electron").ipcRenderer.invoke("toolbar-mouse", type, x, y);
+        await mouse("mousePressed");
+        await waitForLayout();
+        check.equal(control.getBoundingClientRect().left, rect.left, "pressing search keeps the button under the mouse");
+        check.deepEqual(dragArea, [0, 0, 0, 0], "window dragging pauses during button reordering");
+        await mouse("mouseReleased");
+        await waitForLayout();
+        check.equal(activations, before + 1, "a mouse click activates search exactly once");
+        check.deepEqual(dragArea, previousArea, "the window drag area returns to its previous state on release");
+    };
+    await checkMouseClick();
     document.body.classList.add("body--toolbar-hide");
+    await waitForLayout();
+    await checkMouseClick();
     if (supportsDragAreas) {
         const rail = document.getElementById("drag");
         const row = document.querySelector<HTMLElement>(".layout-tab-row--harmony-controls");
@@ -199,6 +227,12 @@ const browserCases = async (source: string, topBarSource: string, touchSource: s
     check.equal(gap.clientWidth, 0);
     check.ok(control.getBoundingClientRect().right < innerWidth - 150);
     check.deepEqual(dragArea, [0, 0, 0, 0]);
+    await checkMouseClick();
+
+    publish(geometry);
+    await waitForLayout();
+    check.equal(dragArea[2], gap.getBoundingClientRect().right * 2);
+    await checkMouseClick();
 
     publish(null);
     await waitForLayout();
@@ -206,7 +240,7 @@ const browserCases = async (source: string, topBarSource: string, touchSource: s
     check.equal(root.style.getPropertyValue("--harmony-window-controls-inset"), "");
 };
 
-test("Harmony desktop shares a row with native buttons and excludes the drag gap when covered", {timeout: 45000}, async () => {
+test("Harmony desktop keeps toolbar buttons clickable and limits window dragging to visible gaps", {timeout: 45000}, async () => {
     const compileTypeScript = (text: string) => transpileModule(text, {
         compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
     }).outputText;
@@ -216,23 +250,28 @@ test("Harmony desktop shares a row with native buttons and excludes the drag gap
     assert.ok(topBarText);
     const topBarSource = compileTypeScript(topBarText);
     const touchSource = compileTypeScript(readFileSync(join(__dirname, "../layout/harmonyTopBarTouch.ts"), "utf8"));
+    const dragSource = compileTypeScript(readFileSync(join(__dirname, "../layout/topBarDrag.ts"), "utf8"));
     const css = compile(join(__dirname, "../assets/scss/base.scss"), {logger: Logger.silent}).css;
     const themes = ["daylight", "midnight"].map(theme =>
         readFileSync(join(__dirname, `../../appearance/themes/${theme}/theme.css`), "utf8"));
     const directory = mkdtempSync(join(tmpdir(), "siyuan-harmony-window-controls-"));
     const script = join(directory, "run.cjs");
-    writeFileSync(script, `const {app,BrowserWindow}=require("electron");
+    writeFileSync(script, `const {app,BrowserWindow,ipcMain}=require("electron");
 app.setPath("userData",${JSON.stringify(join(directory, "profile"))});
 app.commandLine.appendSwitch("disable-gpu");
 const run=(win,theme,bridge)=>win.webContents.executeJavaScript(
     "(()=>{const __name=value=>value;return ("+${JSON.stringify(browserCases.toString())}+")("+
-    [${JSON.stringify(source)},${JSON.stringify(topBarSource)},${JSON.stringify(touchSource)},${JSON.stringify(css)},theme,bridge].map(value=>JSON.stringify(value)).join(",")+");})()"
+    [${JSON.stringify(source)},${JSON.stringify(topBarSource)},${JSON.stringify(touchSource)},${JSON.stringify(dragSource)},
+        ${JSON.stringify(css)},theme,bridge].map(value=>JSON.stringify(value)).join(",")+");})()"
 );
 app.whenReady().then(async()=>{
     const win=new BrowserWindow({show:false,width:960,height:680,useContentSize:true,
         webPreferences:{nodeIntegration:true,contextIsolation:false,offscreen:true,backgroundThrottling:false}});
     try {
         await win.loadURL("about:blank");
+        win.webContents.debugger.attach("1.3");
+        ipcMain.handle("toolbar-mouse", ({sender},type,x,y) =>
+            sender.debugger.sendCommand("Input.dispatchMouseEvent", {type,x,y,button:"left",clickCount:1}));
         await run(win,${JSON.stringify(themes[0])},false);
         for(const [width,theme] of [[900,${JSON.stringify(themes[0])}],[360,${JSON.stringify(themes[1])}]]) {
             win.setContentSize(width,640);

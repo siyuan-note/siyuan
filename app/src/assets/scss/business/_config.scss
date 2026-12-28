@@ -1528,8 +1528,128 @@
     }
   }
 
+  &-cloud-mcp {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+
+    &__client {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+
+      img {
+        flex-shrink: 0;
+        box-sizing: border-box;
+        width: 24px;
+        height: 24px;
+        padding: 3px;
+        border-radius: 6px;
+        background-color: var(--b3-theme-on-primary);
+      }
+    }
+
+    &__warning {
+      margin-top: 8px;
+      color: var(--b3-card-warning-color);
+    }
+
+    &__section {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+    }
+
+    &__row,
+    &__actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      overflow-wrap: anywhere;
+    }
+
+    &__main {
+      flex: 1 1 160px;
+      min-width: 0;
+    }
+
+    &__app {
+      flex: 1;
+      min-width: 0;
+    }
+
+    &__actions {
+      margin-inline-start: auto;
+      justify-content: flex-end;
+    }
+
+    &__history {
+      display: grid;
+      gap: 8px;
+
+      .config-cloud-mcp__row {
+        justify-content: space-between;
+        gap: 0 8px;
+      }
+
+      time {
+        flex: 1 0 132px;
+      }
+    }
+  }
+
   &-ai-provider {
+    &__fields {
+      display: grid;
+      grid-template-columns: auto auto repeat(2, minmax(0, 1fr)) 200px auto auto auto;
+      align-items: center;
+      gap: 16px 8px;
+
+      .b3-text-field {
+        min-width: 0;
+        width: 100%;
+      }
+    }
+
+    &__threshold {
+      margin-top: 16px;
+      border-top: 1px solid var(--b3-config-divider, var(--b3-border-color));
+      padding-top: 16px;
+    }
+
+    @container (max-width: 48em) {
+      &__fields {
+        display: flex;
+        flex-wrap: wrap;
+
+        .b3-text-field {
+          flex: 1 1 12em;
+        }
+      }
+    }
+
+    @container (max-width: 30em) {
+      &__threshold {
+        flex-direction: column;
+        gap: 8px;
+
+        .fn__space {
+          display: none;
+        }
+
+        .config-item__main,
+        .b3-text-field {
+          width: 100%;
+        }
+      }
+    }
+
     &__model {
+      container-type: inline-size;
+
       &--dragging {
         opacity: .38;
       }
@@ -1559,6 +1679,7 @@
       flex: 1;
       min-height: 0;
       overflow-y: auto;
+      scrollbar-gutter: stable;
       padding: 0;
     }
 

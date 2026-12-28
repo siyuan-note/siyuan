@@ -1,3 +1,4 @@
+import {syncTagReferences} from "../util/tagReference";
 import {focusByRange} from "../util/selectionOffsets";
 import {suspendTabTitleEditingExit} from "../render/tabsRender";
 import {escapeHtmlTextAndAttr} from "../../util/escape";
@@ -42,6 +43,7 @@ import {disabledProtyle, enableProtyle} from "../util/onGet";
 /// #if !MOBILE
 import {getAllModels} from "../../layout/getAll";
 /// #endif
+import {queuePreRefCounts} from "../hint/preBlockRef";
 import {avRender, refreshAV} from "../render/av/render";
 import {queueDatabaseRowRefreshForOperations} from "../render/av/databaseRowRefresh";
 import {removeFoldHeading} from "../util/heading";
@@ -214,7 +216,7 @@ const syncBlockAttrs = (element: Element, operation: Extract<IOperation, {action
     const hasMindmapMetadata = Object.prototype.hasOwnProperty.call(attrs, Constants.CUSTOM_SY_LIST_MINDMAP_DATA);
     const tableAttrs = [Constants.CUSTOM_SY_TABLE_HEIGHT, Constants.CUSTOM_SY_TABLE_FIT_WIDTH]
         .filter(name => Object.prototype.hasOwnProperty.call(attrs, name));
-    const tabsAttrs = ["tabs-active-id", "tabs-position", "tabs-task"]
+    const tabsAttrs = ["tabs-active-id", "tabs-position", "tabs-task", Constants.CUSTOM_SY_TABS_WRAP]
         .filter(name => Object.prototype.hasOwnProperty.call(attrs, name));
     if (!hasFold && !hasStyle && !hasMindmapView && !hasMindmapMetadata && tableAttrs.length === 0 && tabsAttrs.length === 0) {
         return;
@@ -775,6 +777,11 @@ const promiseTransaction = (options: {
             countBlockWord(ids, protyle, true);
             if (!options.skipSync) {
                 responseTransaction.doOperations.forEach((operation: IOperation) => {
+                    if ((operation.action === "update" || operation.action === "insert") &&
+                        typeof operation.data === "string" && operation.data.includes("block-ref") &&
+                        /data-type="(?:[^"]* )?tag(?: |")/.test(operation.data)) {
+                        syncTagReferences(protyle.wysiwyg.element, operation.data);
+                    }
                     if (operation.action === "swapBlockRef" && operation.retData?.length) {
                         reloadProtyle(protyle, false);
                         return;
@@ -826,6 +833,7 @@ const promiseTransaction = (options: {
                 if (result) {
                     const transaction = getEditorTransaction(result);
                     item.callback(transaction);
+                    queuePreRefCounts(protyle, item.transaction.doOperations, item.transaction.undoOperations);
                     queueDatabaseRowRefreshForOperations(protyle.id, transaction.doOperations);
                 }
             });
@@ -1026,6 +1034,8 @@ export const onTransaction = (protyle: IProtyle, operations: IOperation[], isUnd
     if (protyle.wysiwyg.element.firstElementChild?.classList.contains("protyle-password")) {
         return;
     }
+    // 撤销、重做和其他窗口的事务直接回放 DOM，不经过当前编辑器的提交回调。
+    queuePreRefCounts(protyle, operations);
     if (protyle.breadcrumb) refreshBreadcrumbForIconChanges(protyle, operations);
     if (shouldReloadForEmbedConversion(protyle.block.rootID, operations)) {
         // 隐藏子块可能已在内核删除，直接重载可避免回放时定位失效 ID，并恢复折叠边界外的内容。

@@ -4,9 +4,9 @@
 	"Type": "NodeDocument",
 	"Properties": {
 		"id": "20200924100635-ms0p9lb",
-		"title": "Bookmark and Tag",
+		"title": "Bookmarks and tags",
 		"type": "doc",
-		"updated": "20261128142011"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -14,12 +14,185 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128142011-xk9ukjw",
-				"updated": "20261128142011"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Bookmark a block you often return to. Use tags to group related blocks across notes."
+					"Data": "You can bookmark and tag the same passage in a reading note. You can also give it a name and aliases in its "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20210613191548-ckua3q3",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "block attributes"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
+				}
+			]
+		},
+		{
+			"ID": "20261226140651-ufm6lho",
+			"Type": "NodeTable",
+			"Properties": {
+				"id": "20261226140651-ufm6lho",
+				"updated": "20261226140651"
+			},
+			"TableAligns": [
+				0,
+				0
+			],
+			"Children": [
+				{
+					"Type": "NodeTableHead",
+					"Data": "thead",
+					"Children": [
+						{
+							"Type": "NodeTableRow",
+							"Data": "tr",
+							"Children": [
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "What you want to do"
+										}
+									]
+								},
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "What to use"
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Keep a favorite passage in the bookmarks panel"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20210104091414-c8862yg",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "Bookmark"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Group passages from different notes by topic"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20210104091414-qp10fn0",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "Tag"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Give a long passage a short name without editing it"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20210613191548-ckua3q3",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "Name"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Find the same passage under several names"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261012014537-a0f03gx",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "Alias"
+								}
+							]
+						}
+					]
 				}
 			]
 		},
@@ -29,7 +202,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210104091414-c8862yg",
-				"updated": "20261024161440"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -47,12 +220,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210104091414-5n6da7j",
-				"updated": "20210702231509"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Open the properties panel from the block icon menu and enter a bookmark name."
+					"Data": "A bookmark is a block attribute you can set from the block menu."
 				}
 			]
 		},
@@ -61,48 +234,30 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210104091414-b6lifws",
-				"updated": "20261024161440"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Bookmarked blocks appear in the bookmark panel ("
+					"Data": "Open the bookmarks panel with "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "Alt"
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Alt+3"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "+"
+					"Data": " ("
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "3"
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "⌃3"
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", or "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "Control"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "+"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "3"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " on macOS). To remove a bookmark, clear the block’s bookmark attribute or use the delete action in the bookmark panel. This removes the bookmark and leaves the block intact."
+					"Data": " on macOS). Clear the bookmark property or remove the bookmark in the panel to keep the original block without bookmarking it."
 				}
 			]
 		},
@@ -112,7 +267,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210104091414-qp10fn0",
-				"updated": "20261128144607"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -121,7 +276,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "Tag"
+					"Data": "Add tags"
 				}
 			]
 		},
@@ -130,12 +285,48 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128142011-733ztwa",
-				"updated": "20261128142011"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "To type tags directly, enable inline tag syntax in the editor settings."
+					"Data": "If a tag you type stays as plain text, check that "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Editor"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Markdown Inline Syntax"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Tag syntax"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " is on."
 				}
 			]
 		},
@@ -143,12 +334,13 @@
 			"ID": "20210104091414-x7yerg6",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20210104091414-x7yerg6"
+				"id": "20210104091414-x7yerg6",
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Put a "
+					"Data": "Enclose the tag name in "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -157,7 +349,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " on each side of the tag name. For example, type "
+					"Data": ", as in "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -166,7 +358,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to add the Reading tag to a block."
+					"Data": "."
 				}
 			]
 		},
@@ -202,16 +394,117 @@
 			]
 		},
 		{
-			"ID": "20210104091414-s3vdbdu",
-			"Type": "NodeParagraph",
+			"ID": "20261226081200-5fywv8b",
+			"Type": "NodeHeading",
 			"Properties": {
-				"id": "20210104091414-s3vdbdu",
-				"updated": "20260810212846"
+				"id": "20261226081200-5fywv8b",
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Open the tag panel ("
+					"Data": "Find tagged content"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20210104091414-s3vdbdu",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20210104091414-s3vdbdu",
+				"updated": "20261226122605"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "In the tags panel ("
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Alt+4"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", or "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "⌃4"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " on macOS), hold "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Ctrl"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " ("
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "⌘"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " on macOS) and click several tags to combine them in one search."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-ajg7lmv",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-ajg7lmv",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "To open backlinks by default, change "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Editor"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Behavior"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Tag click action"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Hold "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -220,57 +513,172 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​+"
+					"Data": " ("
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "4"
+					"TextMarkTextContent": "⌥"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " / "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "⌃"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "+"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "4"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​). On desktop, click a tag to find matching blocks in global search. To remove a tag from a content block, delete it in the block."
+					"Data": " on macOS) while clicking for the other action."
 				}
 			]
 		},
 		{
-			"ID": "20261124191611-a6d0w2k",
+			"ID": "20261226081200-ei0rrko",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261124191611-a6d0w2k",
-				"updated": "20261124191611"
+				"id": "20261226081200-ei0rrko",
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "On mobile, tap "
+					"Data": "Tag backlinks also include tags at the top of documents. Regular tags do not count as block references."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-iv5l18d",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-iv5l18d",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Link tags to documents"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261225090500-7bmanyf",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261225090500-7bmanyf",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Enable "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Add tag"
+					"TextMarkTextContent": "Use tags as references"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " at the top of a document to tag the whole document."
+					"Data": " in "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Editor"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Behavior"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". New inline tags link to documents by the full tag name. If no title matches in the target notebook, the tag remains a "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261219162727-uxc77yh",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "pre-reference"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " until a unique match is available."
+				}
+			]
+		},
+		{
+			"ID": "20261225090500-t8695z1",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261225090500-t8695z1",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "If more than one document matches, choose a target in the pre-reference panel. This links all pending occurrences of the tag in that group. Other pre-references are handled separately."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-wpum4zl",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-wpum4zl",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "To unlink one occurrence, choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Convert to regular tag"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in its menu. It still appears in tag backlinks and no longer links automatically. Transferring a reference to a non-document block also stops title matching and keeps the tag’s original name."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-4wtv14e",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-4wtv14e",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Rename or remove tags"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261226081200-ehhlm9f",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-ehhlm9f",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Editing or deleting an inline tag in the text affects only that occurrence."
 				}
 			]
 		},
@@ -298,22 +706,68 @@
 			]
 		},
 		{
+			"ID": "20261226081200-334oli9",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-334oli9",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Renaming a tag also renames documents linked to it or its subtags. Check the document count before confirming. If any linked title contains rich text, the entire rename is canceled."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-5iphn3l",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-5iphn3l",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Deleting a tag leaves its document intact. Deleting the document turns tag references back into pre-references that can link automatically again later."
+				}
+			]
+		},
+		{
+			"ID": "20261227105513-jf4tgd4",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261227105513-jf4tgd4",
+				"updated": "20261227105513"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "In the Tags panel, choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Multi-select"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to select up to 100 tags across documents. Selecting a parent leaves its subtags unchecked. Before deleting, review the full list, including selections hidden by a filter, and choose which automatic database entries to remove. You can undo the batch in one step."
+				}
+			]
+		},
+		{
 			"ID": "20230928113947-gnlob5l",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230928113947-gnlob5l",
-				"updated": "20230928113958"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "Note"
-				},
-				{
 					"Type": "NodeText",
-					"Data": "​"
+					"Data": "Restrictions on bookmark and tag names"
 				}
 			]
 		},
@@ -498,12 +952,12 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128142011-5x06mo6",
-				"updated": "20261128142011"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Tag sorting reference"
+					"Data": "Sort tags"
 				}
 			],
 			"HeadingLevel": 2
@@ -513,12 +967,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261118205131-c06a361",
-				"updated": "20261128144607"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In the tag panel, choose "
+					"Data": "Clear the tag filter before using "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -536,7 +990,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to reorder sibling tags by dragging their rows. On mobile, touch and hold a row before dragging it. The custom order is saved with your workspace data. If you delete a tag from the tag panel and later recreate it, it appears after sibling tags with a saved position. Clear the tag filter before reordering."
+					"Data": " to reorder sibling tags. On mobile, touch and hold a tag before dragging it. The order is saved with your workspace data. If you delete a tag and later recreate it, it appears after sibling tags with saved positions."
 				}
 			]
 		},
@@ -545,13 +999,9 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261118220329-d6b4aaa",
-				"updated": "20261128144607"
+				"updated": "20261226112200"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "In the tag panel, choose "
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -568,7 +1018,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to order tags at each level by their latest addition to a document or content block. Tags with no recorded addition time appear last."
+					"Data": " orders tags at each level by when they were last added to a document or block. Tags with no recorded time appear last."
 				}
 			]
 		}

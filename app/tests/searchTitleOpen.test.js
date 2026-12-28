@@ -123,10 +123,17 @@ const runCases = async modules => {
         assert.equal(closed, beforeDoubleClick + 1);
         assertOpened("document");
         const saved = window.siyuan.storage.LOCAL_FILEPOSITION.document;
-        title.innerHTML = markup.replace("temporary-title", "replacement-title");
-        protyle.title.editElement = title.querySelector(".protyle-title__input");
+        const previousTitle = protyle.title.editElement;
+        protyle.title.focusAfterLoad = async select => {
+            await Promise.resolve();
+            title.innerHTML = markup.replace("temporary-title", "replacement-title");
+            protyle.title.editElement = title.querySelector(".protyle-title__input");
+            protyle.title.editElement.focus();
+            select(protyle.title.editElement);
+        };
         load("protyle/util/onGet").focusElementById(protyle, opened.at(-1).action, saved);
-        await new Promise(resolve => setTimeout(resolve, 20));
+        await Promise.resolve();
+        assert.notEqual(protyle.title.editElement, previousTitle);
         assert.equal(getSelection().toString(), "UG");
         assert.ok(protyle.title.editElement.contains(getSelection().anchorNode));
         protyle.observerLoad?.disconnect();

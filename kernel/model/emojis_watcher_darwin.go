@@ -7,71 +7,10 @@
 package model
 
 import (
-	"os"
-	"path/filepath"
-	"time"
-
-	"github.com/88250/gulu"
 	"github.com/radovskyb/watcher"
-	"github.com/siyuan-note/logging"
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
 
-var emojisWatcher *watcher.Watcher
-
-func WatchEmojis() {
-	if util.IsMobileContainer() {
-		return
-	}
-
-	go watchEmojis()
-}
-
-func watchEmojis() {
-	CloseWatchEmojis()
-	emojisDir := filepath.Join(util.DataDir, "emojis")
-
-	emojisWatcher = watcher.New()
-
-	if !gulu.File.IsDir(emojisDir) {
-		os.MkdirAll(emojisDir, 0755)
-	}
-
-	if err := emojisWatcher.Add(emojisDir); err != nil {
-		logging.LogErrorf("add emojis watcher for folder [%s] failed: %s", emojisDir, err)
-		return
-	}
-
-	go func() {
-		defer logging.Recover()
-
-		for {
-			select {
-			case _, ok := <-emojisWatcher.Event:
-				if !ok {
-					return
-				}
-				util.PushReloadEmojiConf()
-			case err, ok := <-emojisWatcher.Error:
-				if !ok {
-					return
-				}
-				logging.LogErrorf("watch emojis failed: %s", err)
-			case <-emojisWatcher.Closed:
-				return
-			}
-		}
-	}()
-
-	if err := emojisWatcher.Start(10 * time.Second); err != nil {
-		logging.LogErrorf("start emojis watcher for folder [%s] failed: %s", emojisDir, err)
-		return
-	}
-}
-
-func CloseWatchEmojis() {
-	if nil != emojisWatcher {
-		emojisWatcher.Close()
-		emojisWatcher = nil
-	}
+func watchEmojis(dir string) func() {
+	return watchDataDirectory(dir, func(watcher.Event) { util.PushReloadEmojiConf() })
 }

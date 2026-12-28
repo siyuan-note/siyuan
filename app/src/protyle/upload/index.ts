@@ -8,7 +8,7 @@ import {attachLivePhotoVideo, getLivePhotoUploadPairs, ILivePhotoPair} from "./l
 import {fetchSyncPost} from "../../util/fetch";
 import {getEditorRange, getUndoFocusContext, restoreFocusContext} from "../util/selection";
 import {pathPosix} from "../../util/pathName";
-import {genAssetHTML} from "../../asset/renderAssets";
+import {genAssetHTML, getAssetInsertType} from "../../asset/renderAssets";
 import {hasClosestBlock, hasClosestByClassName} from "../util/hasClosest";
 import {getContenteditableElement} from "../wysiwyg/getBlock";
 import {scrollCenter} from "../../util/highlightById";
@@ -187,9 +187,10 @@ const genUploadedLabel = async (responseText: string, protyle: IProtyle, options
     successes.sort((a, b) => a.name.localeCompare(b.name, undefined, {numeric: true}) || a.index - b.index);
     let hasImage = false;
     successes.forEach((success, index) => {
-        const type = pathPosix().extname(success.name).toLowerCase();
+        const extension = pathPosix().extname(success.name).toLowerCase();
+        const type = getAssetInsertType(extension, protyle, nodeElement);
         const filename = protyle.options.upload.filename(success.name);
-        const name = filename.substring(0, filename.length - type.length);
+        const name = filename.substring(0, filename.length - extension.length);
         hasImage = Constants.SIYUAN_ASSETS_IMAGE.includes(type);
         let label = genAssetHTML(type, success.path, name, filename,
             getHostCapabilities().localFileSystem && options?.htmlAsIframe,

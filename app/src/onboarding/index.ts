@@ -120,9 +120,12 @@ const onboardingAppearance = (mobile = false) => {
         return "";
     }
     const {languages} = window.siyuan;
+    const {active} = window.siyuan.config.appearance.entryVisibility;
+    const current = active === ENTRY_PROFILE_SIMPLE ? languages.entrySimple :
+        active === ENTRY_PROFILE_FULL ? languages.entryFull : languages.entryCustomProfile;
     const choice = (profile: TEntryVisibilityTemplate, label: string, tip: string, icons: string[]) =>
         `<button type="button" class="b3-button b3-button--outline b3-button--wrap onboarding__profile${mobile ? " b3-button--touch" : ""}"
-    data-type="appearance" data-profile="${profile}">
+    data-type="appearance" data-profile="${profile}" aria-pressed="${active === profile}">
     <span class="onboarding__preview" aria-hidden="true">
         <span class="onboarding__preview-dock">${icons.map(icon => `<svg><use xlink:href="#${icon}"></use></svg>`).join("")}</span>
         <span class="onboarding__preview-editor"><span></span><span></span><span></span></span>
@@ -130,15 +133,21 @@ const onboardingAppearance = (mobile = false) => {
     <span>${label}</span>
     <span class="ft__smaller">${tip}</span>
 </button>`;
-    return `<fieldset class="onboarding__appearance">
-    <legend>${languages.onboardingAppearance}</legend>
+    return `<details class="onboarding__appearance">
+    <summary>
+        <span>${languages.onboardingAppearance}</span>
+        <span class="onboarding__current">${current}</span>
+        <svg aria-hidden="true"><use xlink:href="#iconRight"></use></svg>
+    </summary>
+    <fieldset aria-label="${languages.onboardingAppearance}">
     <div class="onboarding__profiles">
-        ${choice(ENTRY_PROFILE_SIMPLE, languages.entrySimple, languages.entrySimpleTip, ["iconFile", "iconSearch"])}
         ${choice(ENTRY_PROFILE_FULL, languages.entryFull, languages.entryFullTip, ["iconFile", "iconSearch", "iconBookmark", "iconTag"])}
+        ${choice(ENTRY_PROFILE_SIMPLE, languages.entrySimple, languages.entrySimpleTip, ["iconFile", "iconSearch"])}
     </div>
     <div class="onboarding__appearance-tip">${languages.onboardingAppearanceTip}</div>
     <div class="onboarding__appearance-error" role="alert" hidden>${languages.confirmActionFailed}</div>
-</fieldset>`;
+    </fieldset>
+</details>`;
 };
 
 const chooseOnboardingAppearance = async (button: HTMLButtonElement) => {
@@ -155,27 +164,43 @@ const chooseOnboardingAppearance = async (button: HTMLButtonElement) => {
         if (window.siyuan.config.appearance.entryVisibility.active !== profile) {
             await configApi.set("appearance.entryVisibility.active", profile);
         }
-        dismissOnboarding();
+        const details = fieldset.closest("details");
+        details.querySelector(".onboarding__current").textContent = profile === ENTRY_PROFILE_SIMPLE ?
+            window.siyuan.languages.entrySimple : window.siyuan.languages.entryFull;
+        fieldset.querySelectorAll("button").forEach(option => {
+            option.setAttribute("aria-pressed", String(option === button));
+        });
+        details.open = false;
+        details.querySelector("summary").focus({preventScroll: true});
     } catch {
-        fieldset.disabled = false;
         error.hidden = false;
+    } finally {
+        fieldset.disabled = false;
     }
 };
 
 const onboardingActions = (mobile = false) => {
     const buttonClass = `b3-button b3-button--outline fn__block${mobile ? " b3-button--touch b3-button--wrap" : ""}`;
-    return `${getHostCapabilities().documentImportExport ? `<button type="button" class="${buttonClass}" data-type="import">
-    <svg><use xlink:href="#iconUpload"></use></svg>${window.siyuan.languages.importExistingData}
-</button>` : ""}
-<button type="button" class="${buttonClass}" data-type="sync">
+    return `<button type="button" class="${buttonClass}" data-type="sync">
     <svg><use xlink:href="#iconCloud"></use></svg>${window.siyuan.languages.loginAndSync}
 </button>
+${getHostCapabilities().documentImportExport ? `<button type="button" class="${buttonClass}" data-type="import">
+    <svg><use xlink:href="#iconUpload"></use></svg>${window.siyuan.languages.importExistingData}
+</button>` : ""}
 <button type="button" class="${buttonClass}" data-type="guide">
     <svg><use xlink:href="#iconHelp"></use></svg>${window.siyuan.languages.userGuide}
 </button>`;
 };
 
 const bindOnboardingActions = (app: App, element: HTMLElement, openSyncSettings?: () => void) => {
+    const appearance = element.querySelector<HTMLDetailsElement>(".onboarding__appearance");
+    appearance?.addEventListener("toggle", () => {
+        if (appearance.open) {
+            appearance.scrollIntoView({block: "nearest"});
+        } else {
+            appearance.parentElement.scrollTop = 0;
+        }
+    });
     element.addEventListener("click", (event) => {
         const target = (event.target as Element).closest<HTMLButtonElement>("button[data-type]");
         if (!target || element.dataset.dialogClosing === "true") {
@@ -221,10 +246,10 @@ const renderDesktopOnboarding = (app: App) => {
 </button>
 <div class="onboarding__title">${onboardingTitle()}</div>
 <div class="onboarding__desc">${window.siyuan.languages.onboardingDescription}</div>
-${appearance}
 ${onboardingActions()}
+${appearance}
 ${appearance ? `<button type="button" class="b3-button b3-button--text b3-button--wrap fn__block" data-type="close">
-    ${window.siyuan.languages.onboardingSkipAppearance}
+    ${window.siyuan.languages.onboardingStart}
 </button>` : ""}`;
     bindOnboardingActions(app, element);
     let containerElement = document.body;
@@ -272,12 +297,12 @@ const renderMobileOnboarding = (app: App) => {
         title: window.siyuan.languages.onboardingWelcome,
         content: `<div class="b3-dialog__content onboarding-sheet__content">
     <p>${window.siyuan.languages.onboardingDescription}</p>
-    ${appearance}
     ${onboardingActions(true)}
+    ${appearance}
 </div>
 <div class="b3-dialog__action">
     <button type="button" class="b3-button b3-button--cancel b3-button--wrap" data-type="close">
-        ${appearance ? window.siyuan.languages.onboardingSkipAppearance : window.siyuan.languages.close}
+        ${appearance ? window.siyuan.languages.onboardingStart : window.siyuan.languages.close}
     </button>
 </div>`,
         destroyCallback: options => {

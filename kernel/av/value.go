@@ -2194,6 +2194,7 @@ const (
 	NumberFormatSGD NumberFormat = "SGD" // 新加坡元
 	NumberFormatNZD NumberFormat = "NZD" // 新西兰元
 	NumberFormatILS NumberFormat = "ILS" // 以色列新谢克尔
+	NumberFormatPLN NumberFormat = "PLN" // 波兰兹罗提
 	NumberFormatSKK NumberFormat = "SKK" // 斯洛伐克克朗
 )
 
@@ -2288,6 +2289,9 @@ func formatNumber(content float64, format NumberFormat) string {
 	case NumberFormatILS:
 		p := message.NewPrinter(language.Hebrew)
 		return p.Sprintf("₪%.2f", content)
+	case NumberFormatPLN:
+		p := message.NewPrinter(language.Polish)
+		return p.Sprintf("%.2f\u00a0zł", content)
 	case NumberFormatSKK:
 		p := message.NewPrinter(language.Slovak)
 		return p.Sprintf("%.2f\u00a0SKK", content)

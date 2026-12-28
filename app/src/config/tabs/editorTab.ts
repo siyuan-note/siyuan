@@ -59,6 +59,17 @@ const registerEditorBehaviorGroup = (tab: SettingTabBuilder) => {
         desc: window.siyuan.languages.md30,
         options: CODE_TAB_SPACE_VALUES.map((value) => ({value, label: getCodeTabSpacesLabel(value)})),
     });
+    group.select("editor.tagClickMode", {
+        title: window.siyuan.languages.tagClickMode,
+        options: [
+            {value: 0, label: window.siyuan.languages.preferTagSearch},
+            {value: 1, label: window.siyuan.languages.preferTagBacklinks},
+        ],
+    });
+    group.switch("editor.tagAsRef", {
+        title: window.siyuan.languages.tagAsRef,
+        desc: window.siyuan.languages.tagAsRefTip,
+    });
     group.switch("editor.hashTagSearch", {
         title: window.siyuan.languages.hashTagSearch,
         desc: window.siyuan.languages.hashTagSearchTip,
@@ -374,6 +385,22 @@ const registerEditorBidirectionalGroup = (tab: SettingTabBuilder) => {
     group.switch("editor.autoCloseRefBrackets", {
         title: window.siyuan.languages.autoCloseRefBrackets,
         desc: window.siyuan.languages.autoCloseRefBracketsTip,
+        afterMount: root => {
+            const toggle = root.querySelector<HTMLInputElement>(`#${CSS.escape("editor.autoCloseRefBrackets")}`);
+            if (!toggle) return;
+            const refresh = () => {
+                root.querySelector(`#${CSS.escape("editor.refCloseAction")}`)?.closest(".config-item")?.classList.toggle("fn__none", !toggle.checked);
+            };
+            toggle.addEventListener("change", refresh);
+            refresh();
+        },
+    });
+    group.select("editor.refCloseAction", {
+        title: window.siyuan.languages.refCloseAction,
+        options: [
+            {value: 0, label: window.siyuan.languages.newFile},
+            {value: 1, label: window.siyuan.languages.insertPreBlockRef},
+        ],
     });
     group.number("editor.blockRefDynamicAnchorTextMaxLen", {
         title: window.siyuan.languages.md37,

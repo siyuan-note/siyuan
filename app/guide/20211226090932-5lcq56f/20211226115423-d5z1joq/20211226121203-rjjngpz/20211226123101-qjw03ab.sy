@@ -6,24 +6,9 @@
 		"id": "20211226123101-qjw03ab",
 		"title": "小工具",
 		"type": "doc",
-		"updated": "20261217152626"
+		"updated": "20261226122605"
 	},
 	"Children": [
-		{
-			"ID": "20211226123118-0v3r4kb",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20211226123118-0v3r4kb",
-				"updated": "20261211132203"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "概述"
-				}
-			]
-		},
 		{
 			"ID": "20211226123118-jglr3dm",
 			"Type": "NodeParagraph",
@@ -39,31 +24,16 @@
 			]
 		},
 		{
-			"ID": "20211226123118-fqy6ibk",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20211226123118-fqy6ibk",
-				"updated": "20261128154408"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "使用方式"
-				}
-			]
-		},
-		{
 			"ID": "20211226123118-4dtjsok",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20211226123118-4dtjsok",
-				"updated": "20261128154110"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在 "
+					"Data": "從 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -90,7 +60,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中安裝小工具，然後在空段落輸入 "
+					"Data": " 安裝的小工具可在空白段落中用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -99,45 +69,56 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，搜尋並選擇小工具。"
+					"Data": " 插入。"
 				}
 			]
 		},
 		{
-			"ID": "20261002002136-0dv9g8q",
+			"ID": "20230512195228-movvk6h",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261002002136-0dv9g8q",
-				"updated": "20261128154110"
+				"id": "20230512195228-movvk6h",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "拖曳小工具邊緣或右下角可調整大小。"
+					"Data": "若要加入選單指令或側欄面板，請使用"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20230506211210-1roopyo",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "外掛"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
 				}
 			]
 		},
 		{
-			"ID": "20261128154110-iz1jqhg",
+			"ID": "20211226123118-9luabq8",
 			"Type": "NodeHeading",
+			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20261128154110-iz1jqhg",
-				"updated": "20261217152626"
+				"id": "20211226123118-9luabq8",
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "開發參考"
+					"Data": "開發與上架小工具"
 				}
-			],
-			"HeadingLevel": 2
+			]
 		},
 		{
 			"ID": "20261128154110-hmnp9a6",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128154110-hmnp9a6",
-				"updated": "20261128154110"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -151,47 +132,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 目錄下。思源核心提供小工具檔案，編輯器透過 iframe 顯示小工具。"
-				}
-			]
-		},
-		{
-			"ID": "20230512195228-movvk6h",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20230512195228-movvk6h",
-				"updated": "20261217152626"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "若要為思源新增選單指令或側欄面板，請參閱"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20230506211210-1roopyo",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "外掛"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。"
-				}
-			]
-		},
-		{
-			"ID": "20211226123118-9luabq8",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20211226123118-9luabq8",
-				"updated": "20261128154408"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "上架社區集市"
+					"Data": " 目錄下。"
 				}
 			]
 		},
@@ -200,18 +141,29 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20221114173603-zms87ks",
-				"updated": "20260809232000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "請參考"
+					"Data": "範例請見 "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "a",
-					"TextMarkAHref": "https://github.com/siyuan-note/bazaar",
-					"TextMarkTextContent": "社區集市倉庫"
+					"TextMarkAHref": "https://github.com/siyuan-note/widget-sample",
+					"TextMarkTextContent": "siyuan-note/widget-sample"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。上架要求請參閱"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240317202230-l8duv3r",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "擴充開發"
 				},
 				{
 					"Type": "NodeText",

@@ -150,14 +150,26 @@ export const unwrapTabs = (protyle: IProtyle, tabs: HTMLElement) => {
         tabs.dataset.sbLayout = "row";
         tabs.removeAttribute("tabs-active-id");
         tabs.removeAttribute("tabs-position");
+        tabs.removeAttribute(Constants.CUSTOM_SY_TABS_WRAP);
         tabs.removeAttribute("tabs-task");
     });
 };
 
-export const setTabsPosition = (protyle: IProtyle, tabs: HTMLElement, position: "top" | "left") => {
-    if ((tabs.getAttribute("tabs-position") || "top") !== position) {
-        changeTabs(protyle, [tabs], () => tabs.setAttribute("tabs-position", position));
+export const setTabsPosition = (protyle: IProtyle, tabs: HTMLElement, position: "top" | "left" | "wrap") => {
+    // 旧版只识别顶部和左侧布局，平铺时仍可按顶部页签打开。
+    const side = position === "left" ? "left" : "top";
+    if ((tabs.getAttribute("tabs-position") || "top") === side &&
+        (tabs.getAttribute(Constants.CUSTOM_SY_TABS_WRAP) === "true") === (position === "wrap")) {
+        return;
     }
+    changeTabs(protyle, [tabs], () => {
+        tabs.setAttribute("tabs-position", side);
+        if (position === "wrap") {
+            tabs.setAttribute(Constants.CUSTOM_SY_TABS_WRAP, "true");
+        } else {
+            tabs.removeAttribute(Constants.CUSTOM_SY_TABS_WRAP);
+        }
+    });
 };
 
 export const openTabsMenu = (protyle: IProtyle, tabs: HTMLElement, item: HTMLElement, anchor: HTMLElement, toggle = true) => {

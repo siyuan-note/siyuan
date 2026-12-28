@@ -106,11 +106,7 @@ Follow [the header definitions and scope](scripts/license-header.mjs) for adding
 
 ### Bundled guides
 
-- For feature changes, update guides only for outdated instructions or new workflows needing explanation. When editing, enumerate `app/guide/` and align English, Simplified Chinese, Traditional Chinese, Japanese and Russian using [`Constants.HELP_PATH`](app/src/constants.ts).
-- Explain tasks plainly in the relevant section's tone. Include prerequisites, non-obvious steps, limitations and relevant platform differences. Preserve warnings about irreversible actions and data loss. Skip obvious details, implementation notes and changelog prose.
-- Follow the [`.sy` format](docs/SY-FORMAT.md). Preserve existing IDs, give new blocks fresh IDs and validate edited JSON.
-- Omit final periods from list items. Punctuate prose, headings, labels, standalone links and technical syntax naturally.
-- Use one `NodeTextMark` with `TextMarkType: "kbd"` per UI path level and `NodeText` for separators. Separate paths from prose with one ASCII space except at block boundaries, after full-width punctuation or before punctuation.
+When features change, update guides only if instructions become inaccurate or new workflows need explanation. Follow the [writing and verification guidelines](docs/USER-GUIDE-WRITING.md) for all edits to `app/guide/`.
 
 ### Changelogs
 

@@ -1,0 +1,702 @@
+{
+	"ID": "20261226081200-5v15va4",
+	"Type": "NodeDocument",
+	"Spec": "2",
+	"Properties": {
+		"icon": "1f4ca",
+		"title": "データベースのビュー",
+		"type": "doc",
+		"id": "20261226081200-5v15va4",
+		"updated": "20261226140651"
+	},
+	"Children": [
+		{
+			"ID": "20261024161058-y2nsz1y",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024161058-y2nsz1y",
+				"updated": "20261226122605"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "ビューのレイアウト"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261110134234-sehsb03",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261110134234-sehsb03",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "エディタ"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "データベース"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " のアイコン設定は新規のデータベースとビューだけに適用されます。既存のビューの "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "レイアウト"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で指定した設定は、ビューの複製やレイアウトの切り替えでも保持されます。"
+				}
+			]
+		},
+		{
+			"ID": "20261112174810-043e1b7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261112174810-043e1b7",
+				"updated": "20261226122605"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "フィールドの非表示は現在のビューだけに適用されます。主キーを非表示にできるのはカンバンとカードビューです。フィールドを削除すると、データベース全体からその列とデータが削除されます。"
+				}
+			]
+		},
+		{
+			"ID": "20261121231653-j3q6vb7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261121231653-j3q6vb7",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "エディタがロックされていても一時的にビューを切り替えられます。モバイルでは現在のビュー名から一覧を開けます。"
+				}
+			]
+		},
+		{
+			"ID": "20260613164213-4gv3exa",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20260613164213-4gv3exa",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "テーブルとリスト"
+				}
+			]
+		},
+		{
+			"ID": "20260613164213-vw1l8nt",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260613164213-vw1l8nt",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "テーブルは"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261110155812-6y0fjvf",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "一括入力"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "に向いています。列幅はビューごとに設定できます。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "列幅を他のビューに適用"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " の後に一度元に戻すと、各ビューの列幅が元に戻ります。"
+				}
+			]
+		},
+		{
+			"ID": "20260920084445-8jydb2r",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260920084445-8jydb2r",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "別のレイアウトに切り替えてからリスト表示に戻しても、選択したフィールドは残ります。"
+				}
+			]
+		},
+		{
+			"ID": "20260920225154-vntgfc2",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20260920225154-vntgfc2",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "カレンダービュー"
+				}
+			]
+		},
+		{
+			"ID": "20260920225154-m98kczu",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260920225154-m98kczu",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "カレンダーを開き直すと、前回の月表示または週表示で今日が表示されます。1 日の表示件数の上限は月表示だけに適用されます。ISO 週番号で移動する場合、各行の木曜日を基準に週番号が決まります。"
+				}
+			]
+		},
+		{
+			"ID": "20260920225154-5j74pzy",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260920225154-5j74pzy",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "終了日は別のフィールドから取得できます。開始日と終了日の片方だけを指定した場合はその日に表示されます。"
+				}
+			]
+		},
+		{
+			"ID": "20260920225154-ibvcks0",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260920225154-ibvcks0",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "カレンダーの項目をドラッグすると期間全体が移動します。「日付なし」の項目に日付を指定すると終日になります。"
+				}
+			]
+		},
+		{
+			"ID": "20260920225154-l2pfg6h",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260920225154-l2pfg6h",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "作成日時や更新日時を使う場合は、項目や紐付けたブロックの実際の日時が使われます。ドラッグでの日付変更や、日付を指定した項目の新規作成はできません。"
+				}
+			]
+		},
+		{
+			"ID": "20260920225154-kqw2mjj",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260920225154-kqw2mjj",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "終日なら終了日も表示に含まれます。時刻を指定して午前 0 時に終了する場合は前日まで表示されます。終了日が開始日より前の場合は元の値を保ったまま警告が表示されます。"
+				}
+			]
+		},
+		{
+			"ID": "20260929122307-aw4496z",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260929122307-aw4496z",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "日付に"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260830120300-a1dspja",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "表示テンプレート"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "を設定すると、元の日付を変えずに計算結果で配置します。日付の変更は元のフィールドかテンプレートで行います。ドラッグ、日付の消去、日付を指定した新規作成はできません。結果が空か無効な場合、カレンダーにも「日付なし」にも表示されません。"
+				}
+			]
+		},
+		{
+			"ID": "20260920225154-6vyud50",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260920225154-6vyud50",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "日付はプレーンテキストで出力します。言語をまたぐ場合は "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "YYYY-MM-DD"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " が適しています。フィールドの数値形式や現在の言語の日付形式も使えます。時刻 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "HH:mm"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " または "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "HH:mm:ss"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " は空白か "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "T"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で区切ります。端末のタイムゾーンを使い、スラッシュ区切りの月日はフィールドの形式に従います。"
+				}
+			]
+		},
+		{
+			"ID": "20260613164213-x497lrs",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20260613164213-x497lrs",
+				"updated": "20261226122605"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "カンバンとカード"
+				}
+			]
+		},
+		{
+			"ID": "20260613164213-ipxry61",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260613164213-ipxry61",
+				"updated": "20261226140651"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "単一選択または複数選択でグループ化したカンバンでは、列にカードを追加したり別の列に移動したりすると、対応するフィールドの値も変わります。たとえば『三体』を「未読」から「既読」に移すと、「読書状況」も「既読」に変わります。"
+				}
+			]
+		},
+		{
+			"ID": "20261203123101-nvlt0vv",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20261203123101-nvlt0vv",
+				"updated": "20261226122605"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "グラフビュー"
+				}
+			]
+		},
+		{
+			"ID": "20261203123101-wywjzke",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261203123101-wywjzke",
+				"updated": "20261226122605"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "グラフではテキスト、単一選択、複数選択、日付を使えます。"
+				}
+			]
+		},
+		{
+			"ID": "20261203123101-sgeyhyb",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261203123101-sgeyhyb",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "グラフはフィルターに合うすべての項目を集計し、元データの変更を反映します。空欄は除外し、0 は計算に含めます。複数選択でグループ化すると、1つの項目が複数のグループに入ることがあります。"
+				}
+			]
+		},
+		{
+			"ID": "20260613171234-4oam4x1",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20260613171234-4oam4x1",
+				"updated": "20261226122605"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "フィルタ・並べ替え・グループ化"
+				}
+			]
+		},
+		{
+			"ID": "20260613171234-d3igeac",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260613171234-d3igeac",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "未読の歴史書と伝記を探すには、「歴史」と「伝記」を「または」でまとめ、そのグループに「未読」の条件を組み合わせます。"
+				}
+			]
+		},
+		{
+			"ID": "20261012014537-eqoxgx7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261012014537-eqoxgx7",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "関連先の集計で「元の値を表示」か「一意の値を表示」を使うと、「いずれかを含む」「いずれも含まない」で集計結果全体を絞り込めます。関連先の項目を直接指定すれば同名の項目を ID で区別できます。"
+				}
+			]
+		},
+		{
+			"ID": "20261012014537-7x5eyyg",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261012014537-7x5eyyg",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "コンテキストフィルター"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20260904022100-mif3i0m",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260904022100-mif3i0m",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "コンテキストフィルター"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " では、リレーションフィールドを使って現在の文書に関連する項目を探せます。リレーションを対象とするロールアップも、計算方法が「元の値を表示」または「一意の値を表示」なら使えます。"
+				}
+			]
+		},
+		{
+			"ID": "20261012014737-39ifatj",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261012014737-39ifatj",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "このデータベースブロックのすべてのビューに「いずれかを含む - 現在の文書」が加わります。各ビューに設定した元の条件も同時に適用されます。"
+				}
+			]
+		},
+		{
+			"ID": "20261012014737-9rujy6w",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261012014737-9rujy6w",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "現在の文書は、最終的な関連先データベースの項目としてあらかじめ紐付けられている必要があります。紐付けられていない場合、一致する項目は表示されず、このデータベースブロックから項目を追加することもできません。直接のリレーションフィールドを選択した場合、新しい項目は現在の文書に自動的に関連付けられます。"
+				}
+			]
+		},
+		{
+			"ID": "20261024164212-9s6csze",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024164212-9s6csze",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "ロールアップを選択した場合、計算値の入力や中間データベースの関連付けの変更は行われず、新しい項目がフィルターによって非表示になることがあります。"
+				}
+			]
+		},
+		{
+			"ID": "20260613171234-qx49xnf",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20260613171234-qx49xnf",
+				"updated": "20261226122605"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "ソート"
+				}
+			]
+		},
+		{
+			"ID": "20260613171234-72g5upx",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260613171234-72g5upx",
+				"updated": "20261226122605"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "単一選択と複数選択はフィールド設定の選択肢の順に並びます。"
+				}
+			]
+		},
+		{
+			"ID": "20260613171234-7orv5n3",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260613171234-7orv5n3",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "すべての並べ替え条件が同じ項目は手動の順序を保ちます。未編集の行は末尾に手動の順で並びます。行番号は並べ替えや絞り込みには使えません。"
+				}
+			]
+		},
+		{
+			"ID": "20261016130603-vb0j81p",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261016130603-vb0j81p",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "編集をロックしているときは、データベースのツールバーにある並べ替えアイコンをクリックし、フィールドと昇順または降順を選択します。一時的な並べ替えは、このウィンドウの現在のデータベースブロックとビューにのみ適用され、保存済みのルールは変更しません。既定の並び順に戻すか、編集のロックを解除するか、文書を閉じると、保存済みのルールに戻ります。"
+				}
+			]
+		},
+		{
+			"ID": "20260613171234-567esec",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20260613171234-567esec",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "グループ化"
+				}
+			]
+		},
+		{
+			"ID": "20260613171234-a2ly9id",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260613171234-a2ly9id",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "数値は範囲ごと、日付は「今日」「昨日」などの相対的な期間ごとにまとめられます。リソースは表示テンプレートを設定してから結果でグループ化します。集計、行番号、位置はグループ化に使えません。"
+				}
+			]
+		},
+		{
+			"ID": "20260613171234-195iexs",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260613171234-195iexs",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "カンバンでは常にグループ化されます。カレンダーには適用されませんが、元のレイアウトに戻すと以前のグループが復元されます。"
+				}
+			]
+		},
+		{
+			"ID": "20260927112821-jd0d1rb",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20260927112821-jd0d1rb",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "条件付きの色"
+				}
+			]
+		},
+		{
+			"ID": "20260927112821-v4pd31f",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260927112821-v4pd31f",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "色のルールはビューごとに保存されます。条件に使うセルだけに色を付けるルールはテーブル表示でのみ有効です。別のレイアウトに切り替えてもルールは残ります。"
+				}
+			]
+		},
+		{
+			"ID": "20260927112821-sxrmvva",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260927112821-sxrmvva",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "ルールは上から順にそれぞれ 1 つのフィールドを判定します。フィールドごとに最初に一致した色を適用し、既定の背景色も一致として扱います。項目全体のルールが一致すると、まだ色の付いていない部分に色を付け、以降の判定を終了します。"
+				}
+			]
+		},
+		{
+			"ID": "20260927112821-ps80r2t",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260927112821-ps80r2t",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "たとえば最初のルールで優先度が高いタスクの「優先度」セルを青にし、次のルールで完了した行を緑にします。優先度が高いタスクを完了すると、「優先度」は青のまま、残りが緑になります。行全体のルールを先にすると、行全体が緑になります。"
+				}
+			]
+		},
+		{
+			"ID": "20260927112821-bodzj7s",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260927112821-bodzj7s",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "単一選択と複数選択では最初の選択肢の色を使用できます。フィールド側の選択肢の定義順ではなく、エントリ内で選択された順序の先頭を使い、デフォルトの色も対象です。条件には既存のフィルター演算子を使い、対応するフィールドでは表示テンプレートの結果でも判定できます。"
+				}
+			]
+		},
+		{
+			"ID": "20260927112821-i3fkhe1",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260927112821-i3fkhe1",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "非表示のフィールドも判定に使えます。未完成のルールや削除済みのフィールドを参照するルールは適用されません。複製したビューのルールは元のビューから独立しています。旧バージョンのカレンダーで使っていた選択肢の色はルールとして残ります。"
+				}
+			]
+		}
+	]
+}

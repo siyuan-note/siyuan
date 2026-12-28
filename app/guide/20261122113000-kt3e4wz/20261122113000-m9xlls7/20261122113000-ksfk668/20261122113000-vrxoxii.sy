@@ -6,107 +6,29 @@
 		"id": "20261122113000-vrxoxii",
 		"title": "Оптимизация форматирования",
 		"type": "doc",
-		"updated": "20261126195512"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20261122113000-vg9t36w",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-vg9t36w",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeHeadingC8hMarker",
-					"Data": "## ",
-					"Properties": {
-						"id": ""
-					}
-				},
-				{
-					"Type": "NodeText",
-					"Data": "Обзор",
-					"Properties": {
-						"id": ""
-					}
-				}
-			]
-		},
 		{
 			"ID": "20261122113000-o7hv9ic",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-o7hv9ic",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Оптимизация форматирования добавляет пробелы вокруг строчных элементов и между китайскими и латинскими символами для единообразия отступов в документе. Она также обрабатывает текст в ячейках таблицы с расширенным форматированием."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-e3hvepk",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-e3hvepk",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Эта операция изменяет текст. Если вы расставляли пробелы вручную, проверьте результат."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-ik24itl",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-ik24itl",
-				"updated": "20261126195512"
-			},
-			"Children": [
-				{
-					"Type": "NodeHeadingC8hMarker",
-					"Data": "## ",
-					"Properties": {
-						"id": ""
-					}
-				},
-				{
-					"Type": "NodeText",
-					"Data": "Способ использования",
-					"Properties": {
-						"id": ""
-					}
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-lfgr0sm",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-lfgr0sm",
-				"updated": "20261126150544"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "В меню "
+					"Data": "Команда "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "︙"
+					"TextMarkTextContent": "Больше"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " в правом верхнем углу редактора выберите "
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -115,88 +37,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". SiYuan добавит пробел до и после следующих элементов."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-jm9xdun",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20261122113000-jm9xdun",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"ID": "20261122113000-qx33d0v",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-qx33d0v",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-r6wauos",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-r6wauos",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Строчный код: "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "Code"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						}
-					]
+					"Data": " меняет пробелы "
 				},
 				{
-					"ID": "20261122113000-y8rd1qx",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-y8rd1qx",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-pr6net3",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-pr6net3",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Строчная формула: "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "inline-math",
-									"TextMarkInlineMathContent": "a^2 + b^2 = \\color{red}c^2"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "во всём документе"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", включая форматированный текст в ячейках таблиц, даже если вы открыли только один раздел в режиме фокусировки."
 				}
 			]
 		},
@@ -205,226 +55,30 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-z1kvp5l",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Кроме того, пробел будет автоматически добавлен между китайскими и латинскими символами в следующих элементах:"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-9utnl3z",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20261122113000-9utnl3z",
-				"updated": "20261126195512"
-			},
-			"Children": [
-				{
-					"ID": "20261122113000-5zy34zp",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-5zy34zp",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-7yvonmv",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-7yvonmv",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "mark",
-									"TextMarkTextContent": "выделение"
-								}
-							]
-						}
-					]
+					"Data": "Например, "
 				},
 				{
-					"ID": "20261122113000-ycasrx5",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-ycasrx5",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-ko56k64",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-ko56k64",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "s",
-									"TextMarkTextContent": "Зачёркнутый"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "用SiYuan记笔记"
 				},
-				{
-					"ID": "20261122113000-0oyqf0u",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-0oyqf0u",
-						"updated": "20261126195512"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-7v9mrws",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-7v9mrws",
-								"updated": "20261126195512"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "a",
-									"TextMarkAHref": "https://ld246.com",
-									"TextMarkTextContent": "Текст гиперссылки"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-nzjbu1b",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-nzjbu1b",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-rdsxpui",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-rdsxpui",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Обычный текст"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-9ldsp6d",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-9ldsp6d",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-hr5pr9b",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-hr5pr9b",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "em",
-									"TextMarkTextContent": "Курсив"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-thml1f2",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-thml1f2",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-pn814wn",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-pn814wn",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Жирный"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-w7ceh2u",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-w7ceh2u",
-				"updated": "20261122113000"
-			},
-			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Оптимизация форматирования обрабатывает только текущий открытый документ."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-eya9lyi",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-eya9lyi",
-				"updated": "20261126150544"
-			},
-			"Children": [
+					"Data": " превратится в "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "用 SiYuan 记笔记"
+				},
 				{
 					"Type": "NodeText",
-					"Data": "Автоматическое резервное копирование"
+					"Data": ". Между иероглифами и латиницей появятся пробелы, в том числе в полужирном, курсивном, выделенном, зачёркнутом тексте и подписях ссылок. Пробелы также добавляются по краям встроенного кода и формул."
 				}
 			]
 		},

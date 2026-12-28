@@ -152,6 +152,12 @@ func NormalizeEditor(editor *Editor) *Editor {
 	if editor.FloatWindowMode < 0 || editor.FloatWindowMode > 2 {
 		editor.FloatWindowMode = defaults.FloatWindowMode
 	}
+	if editor.TagClickMode != 1 {
+		editor.TagClickMode = defaults.TagClickMode
+	}
+	if editor.RefCloseAction < 0 || editor.RefCloseAction > 1 {
+		editor.RefCloseAction = defaults.RefCloseAction
+	}
 	if editor.HeadingEmbedMode < 0 || editor.HeadingEmbedMode > 2 {
 		editor.HeadingEmbedMode = defaults.HeadingEmbedMode
 	}
@@ -278,6 +284,14 @@ func NormalizeFlashcard(flashcard *Flashcard) (*Flashcard, string) {
 	}
 	if flashcard.OpenMode < 0 || flashcard.OpenMode > 3 {
 		flashcard.OpenMode = defaults.OpenMode
+	}
+	if flashcard.RatingButtonSize < 0 || flashcard.RatingButtonSize > 2 {
+		flashcard.RatingButtonSize = defaults.RatingButtonSize
+	}
+	switch flashcard.SpeechRate {
+	case 0, 50, 75, 100, 125, 150, 175, 200:
+	default:
+		flashcard.SpeechRate = defaults.SpeechRate
 	}
 	if flashcard.ReviewMode < 0 || flashcard.ReviewMode > 2 {
 		flashcard.ReviewMode = defaults.ReviewMode

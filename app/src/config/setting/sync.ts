@@ -3,6 +3,7 @@ import type {SystemAppConf} from "../../types/api";
 import {systemConfig} from "../systemConfig";
 import {editorConfigApi} from "../tabs/editorRuntime";
 import {exportConfigApi} from "../tabs/exportRuntime";
+import {flashcardConfigApi} from "../tabs/flashcardRuntime";
 import {appearanceConfigApi} from "../tabs/appearanceRuntime";
 import {aiConfigApi} from "../tabs/ai/aiRuntime";
 import {objEquals} from "../../util/functions";
@@ -125,7 +126,10 @@ const applySettingConfig = async (next: Config.IConf, namespaces: Set<string>) =
         syncPluginCommandKeymap(window.siyuan.ws.app.plugins);
     }
     /// #endif
-    const simple = ["fileTree", "search", "flashcard", "secrets", "variables", "repo", "system", "bazaar", "publish", "ocr", "snippet", "tag", "graph", "uiLayout", "stat"] as const;
+    if (includes("flashcard") && !objEquals(window.siyuan.config.flashcard, next.flashcard)) {
+        await flashcardConfigApi.apply(next.flashcard);
+    }
+    const simple = ["fileTree", "search", "secrets", "variables", "repo", "system", "bazaar", "publish", "ocr", "snippet", "tag", "graph", "uiLayout", "stat"] as const;
     let pinKey: "fixedPinnedDocs" | "mobileFixedPinnedDocs" = "fixedPinnedDocs";
     /// #if MOBILE
     pinKey = "mobileFixedPinnedDocs";
@@ -166,7 +170,7 @@ const applySettingConfig = async (next: Config.IConf, namespaces: Set<string>) =
     /// #if !MOBILE
     const tabs: Record<string, TSettingTab> = {fileTree: "file", secrets: "secretsVariables", variables: "secretsVariables", system: "app", publish: "access"};
     const remountTabs = new Set<TSettingTab>();
-    for (const key of namespaces.has("*") ? [...simple, "editor", "export", "keymap", "appearance", "ai", "sync"] : namespaces) {
+    for (const key of namespaces.has("*") ? [...simple, "editor", "export", "flashcard", "keymap", "appearance", "ai", "sync"] : namespaces) {
         const tab = getSettingTabDefs().find(definition => definition.id === (tabs[key] || key));
         if (tab && tab.id !== "ocr" && tab.id !== "appearance" &&
             !(tab.id === "bazaar" && preserveBazaarView)) remountTabs.add(tab.id);

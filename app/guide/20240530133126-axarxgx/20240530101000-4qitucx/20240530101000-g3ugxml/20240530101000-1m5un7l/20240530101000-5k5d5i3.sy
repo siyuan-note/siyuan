@@ -7,7 +7,7 @@
 		"id": "20240530101000-5k5d5i3",
 		"title": "アセットの内容検索",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -16,21 +16,17 @@
 			"Properties": {
 				"ID": "20240530101000-ao948gk",
 				"id": "20240530101000-8d3pmzu",
-				"updated": "20261201155052"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "添付ファイル内の一文を探すには、"
-				},
-				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "検索"
+					"TextMarkTextContent": "グローバル検索"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 画面の右上で "
+					"Data": " の "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -39,7 +35,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " に切り替え、覚えている語句を入力します。対応する形式とサイズの上限は以下のとおりです。"
+					"Data": " で、次の形式のファイルの本文を検索できます。"
 				}
 			]
 		},
@@ -50,7 +46,7 @@
 			"Properties": {
 				"ID": "20240530101000-gui4fuq",
 				"id": "20240530101000-dy607mr",
-				"updated": "20250903163024"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -63,7 +59,7 @@
 					"Properties": {
 						"ID": "20240530101000-d6fzgev",
 						"id": "20240530101000-423ygdo",
-						"updated": "20250903163024"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -71,7 +67,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240530101000-5htsgo0",
-								"updated": "20250903163024"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -369,15 +365,6 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
-									"TextMarkTextContent": ".epub"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​, "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
 									"TextMarkTextContent": ".cs"
 								},
 								{
@@ -539,6 +526,35 @@
 							]
 						}
 					]
+				},
+				{
+					"ID": "20261226081200-fptrsqa",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261226081200-fptrsqa",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"ID": "20261226081200-qgcf4sa",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261226081200-qgcf4sa",
+								"updated": "20261226081200"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": ".epub"
+								}
+							]
+						}
+					]
 				}
 			]
 		},
@@ -548,21 +564,12 @@
 			"Properties": {
 				"ID": "20240530101000-oybdbq7",
 				"id": "20240530101000-ij3rhof",
-				"updated": "20240530101000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "​"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "注意事項"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​:"
+					"Data": "インデックスの制限"
 				}
 			]
 		},
@@ -573,7 +580,7 @@
 			"Properties": {
 				"ID": "20240530101000-4gt9eff",
 				"id": "20240530101000-c4z21t9",
-				"updated": "20261016202856"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -586,7 +593,7 @@
 					"Properties": {
 						"ID": "20240530101000-swc2vcf",
 						"id": "20240530101000-dkjb03j",
-						"updated": "20240530101000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -595,12 +602,12 @@
 							"Properties": {
 								"ID": "20240530101000-txtx1zs",
 								"id": "20240530101000-u0itvi6",
-								"updated": "20240530101000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "テキストファイルは 4 MiB まで"
+									"Data": "テキストファイルは UTF-8 で 4 MiB 以下のものが対象"
 								}
 							]
 						}
@@ -616,7 +623,7 @@
 					"Properties": {
 						"ID": "20240530101000-njys8is",
 						"id": "20240530101000-5d6dt08",
-						"updated": "20240530101000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -625,12 +632,12 @@
 							"Properties": {
 								"ID": "20240530101000-tnggjxf",
 								"id": "20240530101000-p0utdqc",
-								"updated": "20240530101000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "PDF は 1 ファイルにつき 1,024 ページまで"
+									"Data": "1,024 ページを超える PDF はファイル全体が対象外"
 								}
 							]
 						}
@@ -723,6 +730,53 @@
 				"ID": "20240530101000-j5csnxr",
 				"id": "20240530101000-gkqdufr"
 			}
+		},
+		{
+			"ID": "20261226081200-lu427nc",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-lu427nc",
+				"updated": "20261226122605"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "添付ファイルが見つからないとき"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261226081200-b6qkkgp",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-b6qkkgp",
+				"updated": "20261226122605"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "画像だけのスキャン PDF では本文を検索できません。条件を満たすファイルが見つからないときは、アセット検索の "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "詳細"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "アセットコンテンツインデックスを再構築"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を使います。"
+				}
+			]
 		}
 	]
 }

@@ -47,7 +47,7 @@ func exitSyncHooks(repo *dejavu.Repo, ctx context.Context) (dejavu.CheckoutHooks
 	var mu sync.Mutex
 	upserts, removes := map[string]*entity.File{}, map[string]*entity.File{}
 	previousNotebookConfs := map[string][]byte{}
-	hooks := dejavu.CheckoutHooks{Preflight: syncDocumentPreflight(repo)}
+	hooks := dejavu.CheckoutHooks{Preflight: syncDocumentPreflight(repo), ReloadIgnoreLines: getSyncIgnoreLines}
 	hooks.Context = ctx
 	hooks.Before = func(files []*entity.File) error {
 		mu.Lock()

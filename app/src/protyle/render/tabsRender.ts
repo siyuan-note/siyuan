@@ -35,6 +35,7 @@ interface ITabState {
     signature?: string;
     instance: string;
     renderedActive?: string;
+    renderedLayout?: string;
 }
 
 interface ITabBlockDragHover {
@@ -544,6 +545,7 @@ const renderTabs = (element: Element, options: ITabsRenderOptions, blockDragHove
                     // 展开编辑标签后滚动到完整可见的位置，避免右侧页签的输入区域被裁切。
                     const listRect = list.getBoundingClientRect();
                     const rect = editingButton.getBoundingClientRect();
+                    list.scrollTop += rect.top < listRect.top ? rect.top - listRect.top : Math.max(0, rect.bottom - listRect.bottom);
                     list.scrollLeft += rect.left < listRect.left ? rect.left - listRect.left :
                         Math.max(0, rect.right - listRect.right);
                 }
@@ -572,19 +574,25 @@ const renderTabs = (element: Element, options: ITabsRenderOptions, blockDragHove
                         `${Math.max(0, listRect.left - rect.left) * scale}px)`;
                 });
                 controller.resize.observe(tabs, {box: "border-box"});
-                if (!tabs.closest('.tab-item[data-tabs-hidden="true"]') && state.renderedActive !== state.active) {
+                // 切换平铺和单行布局时滚动方向改变，需要重新定位原来选中的页签。
+                const layout = vertical ? "vertical" : getComputedStyle(list).flexWrap;
+                const changed = state.renderedActive !== state.active;
+                if (!tabs.closest('.tab-item[data-tabs-hidden="true"]') && (changed || state.renderedLayout !== layout)) {
                     state.renderedActive = state.active;
+                    state.renderedLayout = layout;
                     const button = list.querySelector<HTMLElement>('[aria-selected="true"]');
                     const listRect = list.getBoundingClientRect();
                     const buttonRect = button.getBoundingClientRect();
-                    if (vertical) {
+                    if (vertical || layout === "wrap") {
                         list.scrollTop += buttonRect.top < listRect.top ? buttonRect.top - listRect.top :
                             Math.max(0, buttonRect.bottom - listRect.bottom);
                     } else {
                         list.scrollLeft += buttonRect.left < listRect.left ? buttonRect.left - listRect.left :
                             Math.max(0, buttonRect.right - listRect.right);
                     }
-                    shown.push(items.find(item => itemID(item) === state.active));
+                    if (changed) {
+                        shown.push(items.find(item => itemID(item) === state.active));
+                    }
                 }
             });
             if (focusedAttributesID) {

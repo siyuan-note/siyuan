@@ -1,4 +1,5 @@
 import {clearBlockDirection, renderBlockDirection, syncBlockDirection} from "./blockDirection";
+import {syncOrderedListMarkers} from "./orderedListMarker";
 
 const textSelector = '[data-type="NodeParagraph"] > div[contenteditable]:not(.protyle-attr), ' +
     '[data-type="NodeHeading"] > div[contenteditable]:not(.protyle-attr), p, h1, h2, h3, h4, h5, h6';
@@ -46,6 +47,7 @@ export const destroyAutoDirection = (root: HTMLElement) => {
 export const setAutoDirection = (root: HTMLElement, enabled: boolean) => {
     destroyAutoDirection(root);
     renderBlockDirection(root);
+    syncOrderedListMarkers(root);
     const managed = new Set<HTMLElement>();
     const applyDirection = (element: HTMLElement, direction: string) => {
         managed.add(element);
@@ -177,6 +179,7 @@ export const setAutoDirection = (root: HTMLElement, enabled: boolean) => {
     update(new Set([root]));
     // 浏览器判定文字方向，内容变化时只同步受影响列表项的布局。
     const observer = new MutationObserver(records => {
+        syncOrderedListMarkers(root, records);
         const scopes = new Set<HTMLElement>();
         records.forEach(record => {
             if (record.type === "characterData") {
@@ -184,6 +187,7 @@ export const setAutoDirection = (root: HTMLElement, enabled: boolean) => {
                     scopes.add(record.target.parentElement);
                 }
             } else if (record.type === "attributes") {
+                if (record.attributeName === "data-marker" || record.attributeName === "data-subtype") return;
                 const element = record.target as HTMLElement;
                 syncBlockDirection(element);
                 if (enabled) {
@@ -217,7 +221,7 @@ export const setAutoDirection = (root: HTMLElement, enabled: boolean) => {
     });
     observer.observe(root, {
         subtree: true, childList: true, attributes: true, characterData: enabled,
-        attributeFilter: ["style", "data-node-id", "data-table-cell-node",
+        attributeFilter: ["style", "data-node-id", "data-table-cell-node", "data-marker", "data-subtype",
             ...(enabled ? ["dir", "contenteditable", "data-type"] : [])],
     });
     disposers.set(root, () => {

@@ -418,16 +418,21 @@ func firstSystemMessage(messages []openai.ChatCompletionMessage) string {
 	return ""
 }
 
-// openAIModelFunction 为模型提供参数提示；执行前的完整结构校验使用工具原始声明。
-// OpenAI 函数参数的根对象不接受组合约束，属性自身的类型和约束保持原样。
-func openAIModelFunction(function openai.FunctionDefinition) openai.FunctionDefinition {
-	if schema, ok := function.Parameters.(map[string]any); ok && schema["type"] == "object" {
-		projected := maps.Clone(schema)
-		for _, key := range []string{"oneOf", "anyOf", "allOf", "enum", "const", "not"} {
-			delete(projected, key)
-		}
-		function.Parameters = projected
+// 仅从发给模型的根对象副本中移除协议不支持的约束，保留嵌套约束和执行校验使用的原始声明。
+func modelToolParameters(parameters any, unsupported ...string) any {
+	schema, ok := parameters.(map[string]any)
+	if !ok || schema["type"] != "object" {
+		return parameters
 	}
+	projected := maps.Clone(schema)
+	for _, key := range unsupported {
+		delete(projected, key)
+	}
+	return projected
+}
+
+func openAIModelFunction(function openai.FunctionDefinition) openai.FunctionDefinition {
+	function.Parameters = modelToolParameters(function.Parameters, "oneOf", "anyOf", "allOf", "enum", "const", "not")
 	return function
 }
 

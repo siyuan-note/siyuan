@@ -61,20 +61,21 @@ test("tag checkboxes announce escaped complete paths while retaining mixed and c
     }
 });
 
-test("flashcard tag deletion is a named action in the tag settings list", () => {
+test("flashcard tag deletion is a named action in tag management and single-card editing", () => {
     const script = source.slice(source.indexOf("const flashcardTagPath ="),
         source.indexOf("const flashcardTagDescendants ="));
-    const code = transpileModule(`${script}\nrenderFlashcardTagChoices(tags, new Set(), new Set(), definitionsOnly);`, {
+    const code = transpileModule(`${script}\nrenderFlashcardTagChoices(tags, new Set(), new Set(), definitionsOnly, "", canDelete);`, {
         compilerOptions: {target: ScriptTarget.ES2021},
     }).outputText;
-    for (const definitionsOnly of [false, true]) {
+    for (const [definitionsOnly, canDelete] of [[false, false], [false, true], [true, true]]) {
         const html = runInNewContext(code, {
-            tags: [{id: "tag", name: 'Tag "name"'}], definitionsOnly,
+            tags: [{id: "tag", name: 'Tag "name"'}], definitionsOnly, canDelete,
             escapeAttr, escapeHtml: escapeAttr, isMobile: () => false,
             window: {siyuan: {languages: {edit: "Edit", delete: "Delete"}}},
         });
-        assert.equal(html.includes('data-type="deleteTag"'), definitionsOnly);
-        if (definitionsOnly) {
+        assert.equal(html.includes('data-type="deleteTag"'), canDelete);
+        assert.equal(html.includes('type="checkbox"'), !definitionsOnly);
+        if (canDelete) {
             assert.match(html, /<button type="button" data-type="deleteTag"[^>]* aria-label="Delete" aria-description="Tag &quot;name&quot;"/);
         }
     }

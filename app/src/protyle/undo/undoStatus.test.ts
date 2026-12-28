@@ -62,6 +62,7 @@ test("history invalidation broadcasts refresh buttons without editor operations"
             calls.push("buttons");
         },
         getTransactionOperations: (): unknown[] => [],
+        queuePreRefCounts() {},
         queueDatabaseRowRefreshForOperations() {},
     };
     const code = transpileModule(readFileSync("src/protyle/index.ts", "utf8"), {

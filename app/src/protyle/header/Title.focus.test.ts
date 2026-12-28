@@ -22,7 +22,8 @@ const browserCases = async (source: string, hideSource: string, selectionSource:
     };
     for (const mobile of [false, true]) {
         for (const mode of ["default", "empty", "late-unlock", "slow-new", "other-focus", "body-click", "body-input",
-            "hidden", "switched", "destroyed", "readonly", "history", "existing", "preview", "body-selection"]) {
+            "hidden", "switched", "destroyed", "readonly", "history", "existing", "preview", "body-selection",
+            "reference", "recent-reference", "reference-cancelled"]) {
             let accept: (response: unknown) => void;
             const container = document.createElement("div");
             container.innerHTML = '<div class="protyle-title"><div class="protyle-title__input" contenteditable="true"></div>' +
@@ -35,8 +36,9 @@ const browserCases = async (source: string, hideSource: string, selectionSource:
             const noop = () => {};
             new Function("exports", "require", source)(exports, (name: string) => {
                 if (name === "dayjs") return {__esModule: true,
-                    default: () => ({toDate: () => new Date(Date.now() - (["existing", "slow-new"].includes(mode) ? 10000 : 0))})};
-                if (name === "../../constants") return {Constants: {CUSTOM_SY_TITLE_EMPTY: "custom-sy-title-empty", CB_GET_OPENNEW: "open-new"}};
+                    default: () => ({toDate: () => new Date(Date.now() - (["existing", "slow-new", "reference"].includes(mode) ? 10000 : 0))})};
+                if (name === "../../constants") return {Constants: {CUSTOM_SY_TITLE_EMPTY: "custom-sy-title-empty",
+                    CB_GET_OPENNEW: "open-new", CB_GET_FOCUS: "focus"}};
                 if (name === "../util/normalizeText") return {nbsp2space: (value: string) => value};
                 if (name === "../util/compatibility") return {isMac: () => false};
                 if (name === "../ui/hideElements") return ui;
@@ -71,7 +73,9 @@ const browserCases = async (source: string, hideSource: string, selectionSource:
                 element: container.firstElementChild,
                 editElement: container.querySelector(".protyle-title__input"), sourceRequest: 0,
             });
-            const protyle = {element: container, block: {rootID: "20261031000000-abcdefg", action: mode === "slow-new" ? ["open-new"] : []}, notebookId: "notebook",
+            const reference = mode.includes("reference");
+            const action = reference ? ["focus"] : mode === "slow-new" ? ["open-new"] : [];
+            const protyle = {element: container, block: {rootID: "20261031000000-abcdefg", action}, notebookId: "notebook",
                 options: {render: {}, history: mode === "history" ? {created: "history"} : undefined},
                 disabled: mode === "late-unlock" || mode === "readonly", wysiwyg: {element: body, renderCustom: noop}};
             title.protyle = protyle;
@@ -112,6 +116,32 @@ const browserCases = async (source: string, hideSource: string, selectionSource:
             const text = mode === "empty" ? "" : "Template default title";
             if (mode === "preview") other.focus();
             title.render(protyle, {data: {id: protyle.block.rootID, ial: {title: text}, refCount: 0}}, mode === "preview");
+            if (reference) {
+                const placeholder = title.editElement;
+                let restored = 0;
+                const loading = title.focusAfterLoad((editable: HTMLElement) => {
+                    restored++;
+                    check.notEqual(editable, placeholder);
+                    check.equal(editable, title.editElement);
+                    getSelection()!.collapse(editable.firstChild, 0);
+                });
+                if (mode === "reference-cancelled") body.dispatchEvent(new PointerEvent("pointerdown", {bubbles: true}));
+                accept!({code: 0, data: {text, empty: false}});
+                await loading;
+                check.equal(restored, mode === "reference-cancelled" ? 0 : 1);
+                if (mode === "reference-cancelled") {
+                    check.equal(document.activeElement, body);
+                } else {
+                    check.ok(title.element.contains(document.activeElement));
+                    check.equal(getSelection()!.isCollapsed, true, "opening a recent reference must not select its name");
+                    check.equal(document.execCommand("insertText", false, "A"), true);
+                    check.equal(title.element.textContent, "A" + text);
+                }
+                container.remove();
+                other.remove();
+                getSelection()!.removeAllRanges();
+                continue;
+            }
             if (mode === "preview") {
                 accept!({code: 0, data: {text, empty: false, blockDOM: "title", revision: "r0"}});
                 await new Promise(resolve => setTimeout(resolve, 0));

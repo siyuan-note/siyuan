@@ -4,9 +4,9 @@
 	"Type": "NodeDocument",
 	"Properties": {
 		"id": "20261122113000-uik1zln",
-		"title": "Гарантии доступности данных",
+		"title": "Восстановление заметок и проверка резервных копий",
 		"type": "doc",
-		"updated": "20261217152720"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -14,7 +14,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128142011-hr8prt7",
-				"updated": "20261217152720"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -29,12 +29,23 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128142011-ohho0u9",
-				"updated": "20261128142011"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Если вы по ошибке изменили один документ, начните с истории файлов. Чтобы вернуть несколько файлов к одному моменту времени, проверьте снимки данных. Перед восстановлением сохраните текущую копию и проверьте, какие файлы будут заменены."
+					"Data": "Если нужен только фрагмент, "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261128140431-rjq1aau",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "скопируйте его из предпросмотра истории файлов"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Так сохранятся последующие правки. При откате текущая версия заменяется, поэтому заранее сохраните нужные изменения отдельно."
 				}
 			]
 		},
@@ -43,45 +54,226 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128142011-4wt0jvs",
-				"updated": "20261217152720"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Для восстановления на устройстве см. раздел "
+					"Data": "Если локальная копия утеряна, восстановите данные из "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-36a05no",
+					"TextMarkBlockRefID": "20261122113000-48l5kun",
 					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "История данных"
+					"TextMarkTextContent": "облачной резервной копии"
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", для загрузки копии из облака — "
+					"Data": ". Нужен "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-9p4zt5b",
+					"TextMarkBlockRefID": "20261122113000-k065dzo",
 					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "Резервное копирование данных"
+					"TextMarkTextContent": "ключ репозитория"
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Перед восстановлением зашифрованного блокнота подготовьте мастер-пароль и копию ключа, как описано в разделе "
+					"Data": ", с которым она была создана. Для "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-3uk67ci",
+					"TextMarkBlockRefID": "20261122113000-s6pt5yr",
 					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "Шифрование блокнотов"
+					"TextMarkTextContent": "зашифрованного блокнота"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "."
+					"Data": " также подготовьте исходный мастер-пароль и соответствующую резервную копию ключей."
+				}
+			]
+		},
+		{
+			"ID": "20261226140651-jxdch31",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226140651-jxdch31",
+				"updated": "20261226140651"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Когда использовать историю файлов, снимки, синхронизацию и резервные копии?"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261226140651-i0qvhz8",
+			"Type": "NodeTable",
+			"Properties": {
+				"id": "20261226140651-i0qvhz8",
+				"updated": "20261226140651"
+			},
+			"TableAligns": [
+				0,
+				0
+			],
+			"Children": [
+				{
+					"Type": "NodeTableHead",
+					"Data": "thead",
+					"Children": [
+						{
+							"Type": "NodeTableRow",
+							"Data": "tr",
+							"Children": [
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "Задача"
+										}
+									]
+								},
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "Что использовать"
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Вернуть прежнюю версию документа или вложения"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261122113000-lz910jw",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "История файлов"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Вернуть несколько файлов к состоянию на один момент времени"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261122113000-n08nhqf",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "Снимок данных"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Продолжить работу на другом устройстве"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261128140431-6wglw65",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "Синхронизация данных"
+								},
+								{
+									"Type": "NodeText",
+									"Data": ". Удаления тоже синхронизируются"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Сохранить в облаке отдельную копию на выбранный момент"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261122113000-u71zttg",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "Облачная резервная копия"
+								}
+							]
+						}
+					]
 				}
 			]
 		},
@@ -91,12 +283,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-9h4hubh",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Локальное устройство"
+					"Data": "Какие файлы сохранить?"
 				}
 			]
 		},
@@ -106,7 +298,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20261122113000-h0jas2i",
-				"updated": "20261126150544"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -118,7 +310,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-w4umrdo",
-						"updated": "20261126150544"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -126,86 +318,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-8bosdj1",
-								"updated": "20261126150544"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "SiYuan сохраняет правки автоматически, обычно в течение секунды. Для больших документов может потребоваться больше времени"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-wym20lu",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-wym20lu",
-						"updated": "20261126150544"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-ita1by5",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-ita1by5",
-								"updated": "20261126150544"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Чтобы вернуть прежнюю версию документа или вложения, откройте "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20261122113000-lz910jw",
-									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "историю файлов"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-c7yaqby",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-c7yaqby",
-						"updated": "20261126150544"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-nglcvfr",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-nglcvfr",
-								"updated": "20261126150544"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Перед откатом откройте "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20261122113000-n08nhqf",
-									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "снимок данных"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " и проверьте его содержимое"
+									"Data": "Изменения сохраняются автоматически. Большие документы могут потребовать больше времени. Перед копированием всего рабочего пространства дождитесь завершения сохранения и синхронизации и закройте SiYuan"
 								}
 							]
 						}
@@ -298,37 +416,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-363q5gj",
-				"updated": "20261217152720"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Облачная синхронизация"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-a9vk742",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-a9vk742",
-				"updated": "20261217152720"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Если после синхронизации заметки выглядят иначе, чем вы ожидали, проверьте, где сохранились предыдущие версии. Подробности есть в разделе "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-pocthw9",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Синхронизация данных"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "."
+					"Data": "Если после синхронизации пропали изменения"
 				}
 			]
 		},
@@ -338,37 +431,9 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20261122113000-1scixnj",
-				"updated": "20261128142011"
+				"updated": "20261226140651"
 			},
 			"Children": [
-				{
-					"ID": "20261122113000-2a8o52d",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-2a8o52d",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-srq9y0d",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-srq9y0d",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Перед синхронизацией SiYuan создаёт снимок, к которому можно вернуться"
-								}
-							]
-						}
-					]
-				},
 				{
 					"ID": "20261122113000-7bfpzpn",
 					"Type": "NodeListItem",
@@ -469,55 +534,28 @@
 					]
 				},
 				{
-					"ID": "20261122113000-j9ye1kl",
+					"ID": "20261122113000-2a8o52d",
 					"Type": "NodeListItem",
 					"ListData": {
 						"BulletChar": 42,
 						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20261122113000-j9ye1kl",
-						"updated": "20261128142011"
+						"id": "20261122113000-2a8o52d",
+						"updated": "20261122113000"
 					},
 					"Children": [
 						{
-							"ID": "20261122113000-6qykr05",
+							"ID": "20261122113000-srq9y0d",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20261122113000-6qykr05",
-								"updated": "20261128142011"
+								"id": "20261122113000-srq9y0d",
+								"updated": "20261122113000"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Просмотреть и скачать облачные снимки можно в разделе "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "История данных"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Снимок данных"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "; в широком окне используйте облачную вкладку, а в узком переключитесь на "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Облачный снимок"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
+									"Data": "Перед синхронизацией SiYuan создаёт снимок, к которому можно вернуться"
 								}
 							]
 						}

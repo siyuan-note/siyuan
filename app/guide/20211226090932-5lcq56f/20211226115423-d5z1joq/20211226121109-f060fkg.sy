@@ -7,9 +7,24 @@
 		"id": "20211226121109-f060fkg",
 		"title": "自定義外觀",
 		"type": "doc",
-		"updated": "20261021001451"
+		"updated": "20261226112200"
 	},
 	"Children": [
+		{
+			"ID": "20261226081200-pcni2w0",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-pcni2w0",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "調整介面與內文"
+				}
+			],
+			"HeadingLevel": 2
+		},
 		{
 			"ID": "20240508002918-f2jmry7",
 			"Type": "NodeParagraph",
@@ -45,12 +60,81 @@
 			]
 		},
 		{
+			"ID": "20261226081200-nravdl3",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-nravdl3",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "外觀"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "內容"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中的全域字型用於介面和未另行設定字型的內容。缺字時，可以在對應的字型清單中加入支援該字元的字型。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-sdpgc0e",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-sdpgc0e",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "桌面版可在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "更多"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "自適應寬度"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中單獨設定一份文件的寬度，不影響其他文件。"
+				}
+			]
+		},
+		{
 			"ID": "20261013113128-r6s9loi",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261013113128-r6s9loi",
-				"updated": "20261021001451"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -64,12 +148,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261013113128-tpz11qw",
-				"updated": "20261021001451"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "若想在螢幕上看到更多內容，可以開啟 "
+					"Data": "電腦和平板的桌面模式支援 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -105,7 +189,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。工具列、頁籤、選單等處的間距會縮小，編輯器字級、文件和資料庫排版及匯出結果維持不變。此選項預設關閉，適用於桌面版和平板的桌面模式。"
+					"Data": "。它只縮小介面間距，不影響編輯器字型大小、文件和資料庫排版或匯出結果。"
 				}
 			]
 		},
@@ -129,26 +213,26 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261105114500-ba4a2fc",
-				"updated": "20261105114500"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "懸浮狀態列"
+					"Data": "區塊預覽浮窗"
 				}
 			]
 		},
 		{
-			"ID": "20261105114500-cb463af",
+			"ID": "20261226081200-znalxm1",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261105114500-cb463af",
-				"updated": "20261105114500"
+				"id": "20261226081200-znalxm1",
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在桌面版隱藏狀態列後，啟用 "
+					"Data": "瀏覽時經常誤觸區塊預覽，可在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -171,7 +255,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "介面"
+					"TextMarkTextContent": "控制"
 				},
 				{
 					"Type": "NodeText",
@@ -180,11 +264,29 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "在視窗右下角懸停顯示隱藏的狀態列"
+					"TextMarkTextContent": "浮窗觸發方式"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，就能臨時查看狀態列。"
+					"Data": " 中改為按住 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Ctrl"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "（macOS 為 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "⌘"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）懸停。"
 				}
 			]
 		}

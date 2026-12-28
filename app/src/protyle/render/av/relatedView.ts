@@ -646,7 +646,7 @@ ${this.host.readonly() ? "" : `<button type="button" class="b3-button b3-button-
                 preview = response.data.newItemPreview;
                 create.disabled = !preview || !!preview.error;
                 const rows = response.data.rows || [];
-                const html = rows.map(row => `<button type="button" class="b3-list-item" data-item-id="${row.id}"><span class="b3-list-item__text">${escapeHtmlTextAndAttr(row.cells.find(cell => cell.valueType === "block")?.value?.block?.content || window.siyuan.languages.untitled)}</span></button>`).join("");
+                const html = rows.map(row => `<button type="button" class="b3-list-item" data-item-id="${escapeHtmlTextAndAttr(row.id)}"><span class="b3-list-item__text">${escapeHtmlTextAndAttr(row.cells.find(cell => cell.valueType === "block")?.value?.block?.content || window.siyuan.languages.untitled)}</span></button>`).join("");
                 if (append) list.insertAdjacentHTML("beforeend", html);
                 else list.innerHTML = html || `<div class="b3-list--empty">${window.siyuan.languages.emptyContent}</div>`;
                 more.classList.toggle("fn__none", page * 20 >= response.data.total);

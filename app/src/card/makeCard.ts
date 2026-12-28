@@ -7,8 +7,11 @@ import {toggleMenu} from "../menus/menuToggle";
 import {transaction} from "../protyle/wysiwyg/transaction";
 import {markFlashcardV2SourceBlock} from "./flashcardV2Badge";
 import {
+    confirmFlashcardV2RemovalByBlocks,
     openFlashcardV2AdvancedSource,
     openFlashcardV2BasicSource,
+    openFlashcardV2BlockScope,
+    openFlashcardV2ManagementByBlocks,
     openFlashcardV2DocumentTree,
     openFlashcardV2ScopeSettings,
 } from "./flashcardV2";
@@ -100,6 +103,45 @@ export const flashcardCreationMenu = (blockIDs: string[]): IMenu => ({
     submenu: flashcardCreationMenuItems(blockIDs),
     ignore: blockIDs.length === 0,
 });
+
+export const flashcardBlockMenu = (blockIDs: string[], block?: {app: App, type: string}): IMenu => {
+    const lang = window.siyuan.languages;
+    const actions: IMenu[] = block ? [{
+        id: "flashcardReviewSubtree",
+        icon: "iconPlayOutline",
+        label: lang.flashcardReviewCards,
+        click: () => openFlashcardV2BlockScope(block.app, blockIDs[0], block.type, "review"),
+    }, {
+        id: "flashcardManageSubtree",
+        icon: "iconList",
+        label: lang.flashcardManageCards,
+        click: () => openFlashcardV2BlockScope(block.app, blockIDs[0], block.type, "manage"),
+    }] : [{
+        id: "flashcardManageSelectedBlocks",
+        icon: "iconList",
+        label: lang.flashcardManageSelectedBlocks,
+        click: () => openFlashcardV2ManagementByBlocks(blockIDs, lang.flashcardManageSelectedBlocks),
+    }];
+    return {
+        id: "riffCard",
+        icon: "iconRiffCard",
+        label: lang.riffCard,
+        type: "submenu",
+        ignore: blockIDs.length === 0,
+        submenu: [
+            ...flashcardCreationMenuItems(blockIDs),
+            {id: "separator_manage", type: "separator"},
+            ...actions,
+            {id: "separator_remove", type: "separator"},
+            {
+                id: "removeCard",
+                icon: "iconTrashcan",
+                label: lang.removeCard,
+                click: () => confirmFlashcardV2RemovalByBlocks(blockIDs),
+            },
+        ],
+    };
+};
 
 export const openFlashcardCreationMenu = (blockIDs: string[], rect?: DOMRect) => {
     if (blockIDs.length === 0) {

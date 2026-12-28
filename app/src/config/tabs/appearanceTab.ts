@@ -995,6 +995,7 @@ const registerAppearanceControlsGroup = (tab: SettingTabBuilder) => {
         keywords: [
             window.siyuan.languages.mobile,
             window.siyuan.languages.leftRightLayout,
+            window.siyuan.languages.preBlockRef,
             window.siyuan.languages.fileTree,
             window.siyuan.languages.outline,
             window.siyuan.languages.reset,

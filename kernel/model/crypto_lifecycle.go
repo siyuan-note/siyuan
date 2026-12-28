@@ -216,6 +216,26 @@ func WithEncryptedBoxOperationScope(ctx context.Context) (context.Context, func(
 	return scopedContext, scope.release
 }
 
+// EncryptedBoxScopeActive 让托管任务在笔记本开始锁定时退出，避免离线等待交互阻塞锁定。
+func EncryptedBoxScopeActive(ctx context.Context) bool {
+	scope, ok := ctx.Value(encryptedBoxOperationScopeKey{}).(*encryptedBoxOperationScope)
+	if !ok {
+		return false
+	}
+	scope.lock.Lock()
+	defer scope.lock.Unlock()
+	for _, id := range scope.boxIDs {
+		lifecycle := getEncryptedBoxLifecycle(id)
+		lifecycle.lock.Lock()
+		ready := lifecycle.state == EncryptedBoxStateUnlocked && lifecycle.acceptOperations
+		lifecycle.lock.Unlock()
+		if !ready {
+			return false
+		}
+	}
+	return !scope.closed
+}
+
 // CheckEncryptedBoxSendScope 复核该响应实际接触的加密笔记本和发送前已获准的范围。
 func CheckEncryptedBoxSendScope(ctx context.Context, allowed []string) ([]string, error) {
 	scope, ok := ctx.Value(encryptedBoxOperationScopeKey{}).(*encryptedBoxOperationScope)

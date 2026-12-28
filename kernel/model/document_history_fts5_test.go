@@ -231,7 +231,10 @@ func TestRestoreDocumentHistoryInvalidatesUndoRedoOnlyAfterWrite(t *testing.T) {
 				err = RollbackDocHistory(relative)
 			} else {
 				provider := filesys.DEKProvider
-				defer func() { filesys.DEKProvider = provider }()
+				defer func() {
+					backgroundRefreshWaitGroup.Wait()
+					filesys.DEKProvider = provider
+				}()
 				started, allowWrite := make(chan struct{}), make(chan struct{})
 				var once, release sync.Once
 				defer release.Do(func() { close(allowWrite) })

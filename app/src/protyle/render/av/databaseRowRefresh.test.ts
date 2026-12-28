@@ -31,8 +31,8 @@ describe("database row refresh", () => {
         }});
         try {
             const applied = runInNewContext(transpileModule("(" + code + ")", {compilerOptions: {target: ScriptTarget.ES2022}}).outputText, {
-                items: [{callback: () => { acknowledged++; }}], protyle: {id: "initiator"},
-                getEditorTransaction: (value: unknown) => value, queueDatabaseRowRefreshForOperations,
+                items: [{transaction: {doOperations: []}, callback: () => { acknowledged++; }}], protyle: {id: "initiator"},
+                getEditorTransaction: (value: unknown) => value, queuePreRefCounts() {}, queueDatabaseRowRefreshForOperations,
             });
             applied({data: []});
             await waitForRefresh();

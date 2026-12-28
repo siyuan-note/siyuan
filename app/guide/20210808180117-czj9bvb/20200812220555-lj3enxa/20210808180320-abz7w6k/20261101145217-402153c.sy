@@ -6,7 +6,7 @@
 		"id": "20261101145217-402153c",
 		"title": "独立 Markdown 编辑器",
 		"type": "doc",
-		"updated": "20261211132203"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261101145217-9478b69",
-				"updated": "20261128140431"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -52,12 +52,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101153939-cd9d1d3",
-				"updated": "20261101153939"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在 Android、iOS 或 HarmonyOS 的文件管理器里打开 Markdown 文件时，如果「打开方式」里有思源，就能用它直接编辑。有些应用只临时授权，重启后可能需要重新选择文件。"
+					"Data": "Android、iOS 和 HarmonyOS 可以从系统文件管理器用思源编辑 Markdown 文件。文件访问权限可能只是临时的，重启后需重新选择文件。"
 				}
 			]
 		},
@@ -98,12 +98,41 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101145217-70bc725",
-				"updated": "20261101145217"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "独立编辑器直接读写 UTF-8 编码的 .md 和 .markdown 文件。文件不会导入笔记本，也不会转成 .sy 文档，因此无法在工作空间里搜索、引用或同步。"
+					"Data": "独立编辑器直接读写 UTF-8 编码的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".md"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 和 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".markdown"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 文件。外部文件仍保存在原处，不会加入工作空间，也不参与思源同步。笔记本中已有的 Markdown 附件仍按资源文件处理。要在正文中引用文件里的段落，请先"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20220511184321-um53ppo",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "导入"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "为思源文档。"
 				}
 			]
 		},
@@ -112,12 +141,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101145217-469fa4c",
-				"updated": "20261125133044"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Windows 的「打开方式」中可选择思源，安装时不会更改默认应用。桌面端可用 "
+					"Data": "桌面端可用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -126,57 +155,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 直接打开文件，也可把文件拖入编辑器。"
-				}
-			]
-		},
-		{
-			"ID": "20261128140431-lrh5wxm",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128140431-lrh5wxm",
-				"updated": "20261128140431"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "更多"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "编辑模式"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中选择即时渲染、所见即所得或分屏预览，在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "更多"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "外观"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中调整显示效果。切换模式不会保存文件，编辑内容时可能会重新排版 Markdown。"
+					"Data": " 直接打开文件。安装思源不会更改 Windows 打开 Markdown 文件的默认应用。"
 				}
 			]
 		},
@@ -186,62 +165,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261113111930-0cfa349",
-				"updated": "20261113111930"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "查找和替换"
-				}
-			]
-		},
-		{
-			"ID": "20261113111930-a421e41",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261113111930-a421e41",
-				"updated": "20261113111930"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "通过 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "更多"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "搜索"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 打开查找面板，也可以按 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Ctrl+F"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，macOS 使用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Cmd+F"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。"
 				}
 			]
 		},
@@ -395,7 +324,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261101145217-d2748c2",
-				"updated": "20261103224054"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -409,30 +338,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101145217-60eadd7",
-				"updated": "20261103224054"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "停止输入后，编辑器会自动保存可写文件。新文档需先用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "更多"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "保存"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 选定保存位置。"
+					"Data": "暂停输入后，可写文件会自动保存。新文档需要先手动保存一次。"
 				}
 			]
 		},
@@ -483,12 +394,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101145217-ea6a342",
-				"updated": "20261101175356"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "保存时会保留原有的 UTF-8 BOM 和选定的换行方式。如果文件混用了几种换行符，第一次修改时可能会统一。仅查看文件或切换编辑模式不会改写原文件。"
+					"Data": "只查看文件或切换模式不会改写原文件。编辑时，Markdown 源码的排版可能会改变。保存时会保留原有的 UTF-8 BOM 和选定的换行方式。混用的换行符可能在首次编辑时统一。"
 				}
 			]
 		},
@@ -498,7 +409,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261101145217-edb7eca",
-				"updated": "20261211132203"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -512,30 +423,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101145217-821dacb",
-				"updated": "20261101145217"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "先保存文档，再用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "更多"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "插入图片"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 选择图片和副本的保存位置。副本须与文档在同一盘符下，不能覆盖已有文件。Android 上可能还需授权访问文档所在的文件夹。"
+					"Data": "插入图片前须先保存文档。图片副本必须与文档在同一盘符下，且不能覆盖已有文件。Android 上可能还需授权访问文档所在的文件夹。"
 				}
 			]
 		},
@@ -544,12 +437,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101145217-e97ec63",
-				"updated": "20261201155052"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "本地图片没有显示时，打开 "
+					"Data": "本地图片没有显示时，请在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -567,7 +460,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。桌面端会列出图片所在的文件夹，只勾选这次允许预览的目录。授权仅对本次编辑有效，之前跳过的目录也可以在这里重新选择。"
+					"Data": " 中授权访问图片所在的文件夹。桌面端授权仅对本次编辑有效。"
 				}
 			]
 		},
@@ -599,12 +492,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101145217-a2b4469",
-				"updated": "20261211132203"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "普通图片链接使用 HTTP 或 HTTPS 时，编辑器可以直接显示图片。Mermaid 和 Graphviz 图表也可离线预览，渲染失败时会显示源码。普通网页和邮件链接在点按后交给系统打开。编辑器会阻止脚本、远端图表服务、音视频和嵌入页面。"
+					"Data": "普通图片链接使用 HTTP 或 HTTPS 时，编辑器可以直接显示图片。Mermaid 和 Graphviz 图表也可离线预览，渲染失败时会显示源码。编辑器会阻止脚本、远端图表服务、音视频和嵌入页面。"
 				}
 			]
 		},
@@ -614,7 +507,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261101145217-b275328",
-				"updated": "20261201155052"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -674,12 +567,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101145217-97eb770",
-				"updated": "20261201155052"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "独立编辑器可以打开和保存不超过 8 MiB 的 UTF-8 文件。超过 256 KiB 时，当前文件会切换到源码模式并关闭预览；缩小到这个范围内后，可以重新使用富文本模式。"
+					"Data": "独立编辑器可以打开和保存不超过 8 MiB 的 UTF-8 文件。超过 256 KiB 时只支持源码模式，无法预览。"
 				}
 			]
 		},
@@ -688,12 +581,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201155052-8u9kfew",
-				"updated": "20261201155052"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "恢复草稿另有上限：每篇 16 MiB，合计 256 MiB，最多 1024 条。草稿过大时可以先复制内容，或删减到 8 MiB 以内再写回文件。达到草稿上限会有提示，尚未恢复的草稿会保留，也不会自动过期。"
+					"Data": "恢复草稿另有上限：每篇 16 MiB，合计 256 MiB，最多 1024 条。草稿过大时可以先复制内容，或删减到 8 MiB 以内再写回文件。尚未恢复的草稿会保留，也不会自动过期。"
 				}
 			]
 		},
@@ -716,7 +609,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261110151447-5ruydxt",
-				"updated": "20261110151447"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -731,12 +624,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261110151447-43tn36b",
-				"updated": "20261110151447"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在 Finder 中选中 Markdown 文件，按空格即可预览。若安装了多个快速预览扩展，macOS 可能会选用其他扩展。"
+					"Data": "如果 Finder 没有用思源预览 Markdown 文件，请检查是否安装了其他快速预览扩展。macOS 可能会优先使用其中一个。"
 				}
 			]
 		},
@@ -773,42 +666,27 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128140431-yb5exj3",
-				"updated": "20261128140431"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "外观与字体参考"
+					"Data": "外观和字体"
 				}
 			],
 			"HeadingLevel": 2
-		},
-		{
-			"ID": "20261128141055-60lgncm",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128141055-60lgncm",
-				"updated": "20261128141055"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "选择设置来源"
-				}
-			],
-			"HeadingLevel": 3
 		},
 		{
 			"ID": "20261101145217-b11bea3",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101145217-b11bea3",
-				"updated": "20261128141055"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "外观模式、字号和字体默认使用独立设置。若 "
+					"Data": "如果 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -826,24 +704,9 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中有来源选项，也可以让其中任意一项跟随工作空间。"
+					"Data": " 中能选择工作空间，外观模式、字号和字体就可以沿用它的设置。"
 				}
 			]
-		},
-		{
-			"ID": "20261128141055-czsigd9",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128141055-czsigd9",
-				"updated": "20261128141055"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "来源或字体不可用时"
-				}
-			],
-			"HeadingLevel": 3
 		},
 		{
 			"ID": "20261128141055-zrae5o2",
@@ -860,31 +723,16 @@
 			]
 		},
 		{
-			"ID": "20261128141055-lg77ip2",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128141055-lg77ip2",
-				"updated": "20261128141055"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "字体与平台差异"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
 			"ID": "20261128141055-cs2b2so",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128141055-cs2b2so",
-				"updated": "20261128141055"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "可分别为界面、编辑器和等宽文字设置字体的优先顺序。手机上可用的字体和字重取决于系统和 WebView。"
+					"Data": "手机上可用的字体和字重取决于系统和 WebView。"
 				}
 			]
 		},
@@ -894,35 +742,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261128091613-6aorui2",
-				"updated": "20261128091613"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "编辑与导航参考"
-				}
-			]
-		},
-		{
-			"ID": "20261101154840-d4791f0",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261101154840-d4791f0",
-				"updated": "20261128171615"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "文件操作和显示设置都在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "更多"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 菜单中。"
+					"Data": "编辑和导航"
 				}
 			]
 		},
@@ -937,20 +762,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "输入法一次确认的文字可以一次撤销。"
-				}
-			]
-		},
-		{
-			"ID": "20261106132257-21729ff",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261106132257-21729ff",
-				"updated": "20261128171615"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "即时渲染和所见即所得模式中的代码块在编辑时也会显示语法高亮。"
 				}
 			]
 		},

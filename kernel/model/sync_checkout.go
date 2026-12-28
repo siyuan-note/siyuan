@@ -65,7 +65,7 @@ func (task *syncCheckoutTask) indexContext(fallback context.Context) context.Con
 }
 
 // startSyncCheckout 将取消和字节进度绑定到这一轮同步，不影响其他仓库操作。
-func startSyncCheckout(repo *dejavu.Repo) *syncCheckoutTask {
+func startSyncCheckout(repo *dejavu.Repo, extraIgnoreLines ...string) *syncCheckoutTask {
 	activeSyncCheckout.Lock()
 	if activeSyncCheckout.task != nil {
 		activeSyncCheckout.Unlock()
@@ -82,6 +82,10 @@ func startSyncCheckout(repo *dejavu.Repo) *syncCheckoutTask {
 	activeSyncCheckout.Unlock()
 	repo.SetCheckoutHooks(dejavu.CheckoutHooks{
 		Context: ctx, Apply: task.prepareApply, Applied: task.completeApply, Cleaned: notifyCheckoutCleanup,
+		ReloadIgnoreLines: func() ([]string, error) {
+			lines, err := getSyncIgnoreLines()
+			return append(lines, extraIgnoreLines...), err
+		},
 		Before: func(files []*entity.File) error {
 			if err := checkCheckoutSpace(files); err != nil {
 				return err

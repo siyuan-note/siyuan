@@ -4,6 +4,7 @@ import {test} from "node:test";
 import {runInNewContext} from "node:vm";
 import {createSourceFile, getNameOfDeclaration, isClassDeclaration, ScriptTarget, transpileModule} from "../../../testSupport/typescript.mjs";
 import type {AgentComposerData} from "./AgentComposer";
+import {findAgentUserEntryIndex} from "./AgentHistory";
 import {AgentMessageQueue} from "./AgentMessageQueue";
 
 const source = createSourceFile("AgentChat.ts", readFileSync("src/layout/dock/agent/AgentChat.ts", "utf8"));
@@ -24,7 +25,8 @@ const createChat = () => {
     const events: string[] = [];
     const sent: string[] = [];
     const context: any = {
-        window: {siyuan: {languages: {aiEdit: "AI Edit"}, config: {appearance: {lang: "en_US"}}}},
+        window: {siyuan: {languages: {aiEdit: "AI Edit", agentContinueTask: "Continue where you left off"}, config: {appearance: {lang: "en_US"}}}},
+        findAgentUserEntryIndex,
         listCapabilityManifests: (): [] => [],
         isBuiltinAIModelID: (id: string) => id?.startsWith("builtin:"),
         getBuiltinAISelectionScope: () => "0:current:1:1",
@@ -329,4 +331,44 @@ test("an initial save failure pauses messages queued while that save was pending
     assert.deepEqual(sent, []);
     assert.equal(chat.queuedMessages.get("session").length, 1);
     assert.equal(chat.queuedMessages.isPaused("session"), true);
+});
+
+test("continuing an interrupted task appends one turn and preserves tools, draft and paused queue", async () => {
+    const {chat, sent, events} = createChat();
+    const error = {canContinue: true, userEntryID: "original"};
+    chat.sessionErrors = new Map([["session", error]]);
+    const original = {id: "original", type: "user", content: "Original"};
+    const result = {id: "tool", type: "assistant", toolCalls: [{name: "notebook", result: "List"}]};
+    chat.entries = [original, result];
+    chat.queuedMessages.add("session", {id: "paused"});
+    chat.queuedMessages.pause("session");
+    chat.composer.getSendData = () => assert.fail("must not read the draft");
+    chat.captureEditorContext = () => assert.fail("must not capture a different document");
+    await Promise.all([chat.sendMessage(undefined, error), chat.sendMessage(undefined, error)]);
+    assert.deepEqual(sent, ["Continue where you left off"]);
+    assert.deepEqual(events, ["send", "finish"]);
+    assert.equal(chat.entries[0], original);
+    assert.equal(chat.entries[1], result);
+    assert.equal(chat.entries[2].content, sent[0]);
+    assert.equal(chat.entries[2].references, undefined);
+    assert.equal(chat.queuedMessages.isPaused("session"), true);
+    assert.equal(chat.queuedMessages.get("session")[0].id, "paused");
+});
+
+test("a stale or running session cannot continue an earlier failure", async () => {
+    const {chat, sent} = createChat();
+    const error = {canContinue: true, userEntryID: "original"};
+    chat.entries = [{id: "original", type: "user", content: "Original"}];
+    chat.sessionErrors = new Map([["session", error]]);
+    await chat.sendMessage(undefined, {...error});
+    chat.isCurrentSessionRunning = () => true;
+    await chat.sendMessage(undefined, error);
+    chat.isCurrentSessionRunning = () => false;
+    chat.prepareForNewTurn = async () => {
+        chat.entries.push({id: "new", type: "user", content: "Other"});
+        return true;
+    };
+    await chat.sendMessage(undefined, error);
+    assert.deepEqual(sent, []);
+    assert.equal(chat.queuedMessages.get("session").length, 0);
 });

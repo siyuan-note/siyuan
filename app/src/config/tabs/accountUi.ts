@@ -8,6 +8,7 @@ import {isMobile} from "../../util/functions";
 import {processSync} from "../../dialog/processSystem";
 import {getCloudURL, getIndexURL} from "../util/about";
 import {iOSPurchase} from "../../util/iOSPurchase";
+import {refreshCloudMcp} from "./ai/cloudMcp";
 import {mountBuiltinAIHistoryEntry} from "./ai/builtinAIWallet";
 import {restorePendingBuiltinAIRequests} from "../../ai/builtinPending";
 import {refreshBuiltinAIAccount} from "../../ai/builtinAccount";
@@ -622,6 +623,7 @@ const renderAccount = (accountSettingsRoot: Element) => {
 
 export const applyCloudUserState = (user: TCloudUser | null, userName = "", accountSettingsRoot?: Element) => {
     const loggedIn = setCloudUser(user, userName);
+    refreshCloudMcp(document);
     restorePendingBuiltinAIRequests();
     const root = accountSettingsRoot || syncTabElement;
     if (root) {

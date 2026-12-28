@@ -76,7 +76,7 @@ test("date and number field menus share placement, checked choices, cancellation
         window.siyuan.menus.menu = menu;
         menu.remove = () => {};
         const numberFormats = ["", "commas", "percent", "USD", "CNY", "EUR", "GBP", "JPY", "RUB", "INR", "KRW",
-            "TRY", "CAD", "CHF", "THB", "AUD", "HKD", "TWD", "MOP", "SGD", "NZD", "ILS"];
+            "TRY", "CAD", "CHF", "THB", "AUD", "HKD", "TWD", "MOP", "SGD", "NZD", "ILS", "PLN"];
         const formats: string[] = ["", "full", "month-day-year", "day-month-year", "year-month-day"];
         const mount = (type: string, oldFormat: string, left = 30) => {
             owner.className = "av__panel";
@@ -171,7 +171,7 @@ test("date and number field menus share placement, checked choices, cancellation
                 const submenu = parent.querySelector(".b3-menu__submenu").getBoundingClientRect();
                 equal(submenu.left >= 0 && submenu.right <= innerWidth, true, "Themed submenu remains visible with large fonts");
                 owner.remove();
-                const number = mount("number", "ILS", innerWidth - 280);
+                const number = mount("number", "PLN", innerWidth - 280);
                 number.dispatchEvent(new MouseEvent("mouseenter"));
                 const numberMenu = number.querySelector<HTMLElement>(".b3-menu__submenu");
                 const numberRect = numberMenu.getBoundingClientRect();

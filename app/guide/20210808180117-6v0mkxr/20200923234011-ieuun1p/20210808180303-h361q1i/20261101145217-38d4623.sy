@@ -6,7 +6,7 @@
 		"id": "20261101145217-38d4623",
 		"title": "Standalone Markdown editor",
 		"type": "doc",
-		"updated": "20261211132203"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261101145217-3a481f4",
-				"updated": "20261128140431"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -52,12 +52,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101153939-8444f00",
-				"updated": "20261101153939"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "On Android, iOS, and HarmonyOS, choose SiYuan when a system file manager offers Open With for Markdown files to open the independent editor page. Document access comes from the system picker; some providers grant access only temporarily, so you may need to select the file again after restarting."
+					"Data": "On Android, iOS and HarmonyOS, you can open Markdown files in SiYuan from the system file manager. If access is temporary, select the file again after restarting."
 				}
 			]
 		},
@@ -98,12 +98,41 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101145217-639d4db",
-				"updated": "20261101145217"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "This editor opens ordinary UTF-8 .md and .markdown files. It does not import them into a notebook, convert them to .sy documents, or add them to workspace search, block references, or sync."
+					"Data": "The standalone editor works directly on UTF-8 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".md"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".markdown"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " files. Opening an external file leaves it outside the workspace and SiYuan sync. Existing Markdown attachments remain assets. To reference individual paragraphs, "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20220511185728-as165rt",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "import the file"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " as a SiYuan document."
 				}
 			]
 		},
@@ -112,12 +141,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101145217-918e675",
-				"updated": "20261125133044"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "On Windows, choose SiYuan under Open with. Installing SiYuan leaves your default app unchanged. On desktop, drag a file into the editor or open it with "
+					"Data": "On desktop, use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -126,57 +155,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "."
-				}
-			]
-		},
-		{
-			"ID": "20261128140431-mh39zu7",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128140431-mh39zu7",
-				"updated": "20261128140431"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Use "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "More"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Editing mode"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to choose instant rendering, WYSIWYG, or split preview. Switching modes does not itself save the file; editing may normalize Markdown formatting. Adjust the display in "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "More"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Appearance"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". See “Appearance and font reference” below for workspace sources, font order, and platform differences."
+					"Data": " to open a file directly. Installing SiYuan leaves the default Markdown app on Windows unchanged."
 				}
 			]
 		},
@@ -186,62 +165,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261113111930-09936a4",
-				"updated": "20261113111930"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "Find and replace"
-				}
-			]
-		},
-		{
-			"ID": "20261113111930-a57d6b4",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261113111930-a57d6b4",
-				"updated": "20261113111930"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Open "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "More"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Search"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " or press "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Ctrl+F"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " ("
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Cmd+F"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " on macOS) to find text."
 				}
 			]
 		},
@@ -395,7 +324,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261101145217-73f343e",
-				"updated": "20261103224054"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -409,30 +338,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101145217-d4abb18",
-				"updated": "20261103224054"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The editor saves writable files when you pause typing. For a new document, set a location with "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "More"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Save"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " first."
+					"Data": "The editor saves writable files when you pause typing. Autosave starts after the first manual save for a new document."
 				}
 			]
 		},
@@ -483,12 +394,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101145217-340865b",
-				"updated": "20261101175356"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Existing UTF-8 BOM and the selected newline convention are retained when saving. A file with mixed newlines may be normalized on the first actual edit. Opening, viewing, and switching modes do not rewrite the original file."
+					"Data": "Viewing a file or switching modes leaves the original file untouched. Editing can reformat the Markdown source. The editor preserves the original UTF-8 BOM and your chosen line endings, but may normalize mixed line endings on the first edit."
 				}
 			]
 		},
@@ -498,7 +409,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261101145217-94c2a68",
-				"updated": "20261211132203"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -512,30 +423,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101145217-4cb46a7",
-				"updated": "20261101145217"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Save the document first. Use "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "More"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Insert image"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to choose an image and a location for its copy. Use the same drive as the document and a new filename. Android may ask for access to the document’s folder."
+					"Data": "Save the document before inserting images. Image copies must be on the same drive as the document and cannot overwrite existing files. Android may require access to the document’s folder."
 				}
 			]
 		},
@@ -544,12 +437,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101145217-02a0d08",
-				"updated": "20261201155052"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "If a local image is missing from the preview, open "
+					"Data": "If a local image is missing, allow access to its folder in "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -567,7 +460,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". On desktop, select only the listed folders you want to allow for this editing session. You can return here to allow a folder you skipped."
+					"Data": ". On desktop, access lasts only for the current editing session."
 				}
 			]
 		},
@@ -599,12 +492,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101145217-84cf6d4",
-				"updated": "20261211132203"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The editor can display images from HTTP or HTTPS links. Mermaid and Graphviz diagrams can preview offline. If a diagram fails to render, you see its source. Click a web or email link to open it in the system app. The editor blocks scripts, remote diagram services, audio, video, and embedded pages."
+					"Data": "The editor can display images from HTTP or HTTPS links. Mermaid and Graphviz diagrams can preview offline. If a diagram fails to render, you see its source. The editor blocks scripts, remote diagram services, audio, video, and embedded pages."
 				}
 			]
 		},
@@ -614,7 +507,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261101145217-881e5bd",
-				"updated": "20261201155052"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -674,12 +567,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101145217-945689a",
-				"updated": "20261201155052"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The standalone editor can open and save UTF-8 files up to 8 MiB. Files over 256 KiB open in source mode without a preview. Reduce the file to 256 KiB or less to use rich-text mode again."
+					"Data": "The standalone editor opens and saves UTF-8 files up to 8 MiB. Files over 256 KiB are limited to source mode without a preview."
 				}
 			]
 		},
@@ -688,12 +581,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201155052-9qwv731",
-				"updated": "20261201155052"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Recovery drafts have separate limits of 16 MiB per draft, 256 MiB in total, and 1,024 drafts. If a draft exceeds the file limit, copy its contents elsewhere or shorten it to 8 MiB or less before saving it back. Reaching a draft limit shows an error. Existing drafts are kept and do not expire."
+					"Data": "Recovery drafts have separate limits of 16 MiB per draft, 256 MiB in total, and 1,024 drafts. If a draft exceeds the file limit, copy its contents elsewhere or shorten it to 8 MiB or less before saving it back. Existing drafts are kept and do not expire."
 				}
 			]
 		},
@@ -716,7 +609,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261110151447-ps0vv48",
-				"updated": "20261110151447"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -731,12 +624,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261110151447-efrjijg",
-				"updated": "20261110151447"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Select a Markdown file in Finder and press Space to preview it. If you have several Quick Look extensions, macOS may choose another one."
+					"Data": "If Finder uses a different preview for Markdown files, check for other Quick Look extensions. macOS may give one of them priority."
 				}
 			]
 		},
@@ -773,42 +666,27 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128140431-snxutrf",
-				"updated": "20261128140431"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Appearance and font reference"
+					"Data": "Appearance and fonts"
 				}
 			],
 			"HeadingLevel": 2
-		},
-		{
-			"ID": "20261128141055-aq201zw",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128141055-aq201zw",
-				"updated": "20261128141055"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Choose a settings source"
-				}
-			],
-			"HeadingLevel": 3
 		},
 		{
 			"ID": "20261101145217-3d23d38",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101145217-3d23d38",
-				"updated": "20261128141055"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The theme, font size and fonts are independent by default. If "
+					"Data": "If you can select a workspace in "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -826,24 +704,9 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " offers a source selector, each can follow the workspace."
+					"Data": ", the editor can use its appearance mode, font size, and fonts."
 				}
 			]
-		},
-		{
-			"ID": "20261128141055-sqm71j7",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128141055-sqm71j7",
-				"updated": "20261128141055"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "When a source or font is unavailable"
-				}
-			],
-			"HeadingLevel": 3
 		},
 		{
 			"ID": "20261128141055-hkzzu85",
@@ -860,31 +723,16 @@
 			]
 		},
 		{
-			"ID": "20261128141055-hjy9fji",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128141055-hjy9fji",
-				"updated": "20261128141055"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Fonts and platform differences"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
 			"ID": "20261128141055-21rbn50",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128141055-21rbn50",
-				"updated": "20261128141055"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Set a font priority order for the interface, editor and monospaced text separately. On mobile, available fonts and weights depend on the system and WebView."
+					"Data": "On mobile, available fonts and weights depend on the system and WebView."
 				}
 			]
 		},
@@ -894,35 +742,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261128091613-8yst38z",
-				"updated": "20261128091613"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Editing and navigation reference"
-				}
-			]
-		},
-		{
-			"ID": "20261101154840-193b541",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261101154840-193b541",
-				"updated": "20261128171615"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "The "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "More"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " menu contains file commands and display settings."
+					"Data": "Editing and navigation"
 				}
 			]
 		},
@@ -937,20 +762,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "Text committed in one step by an input method can be undone in one step."
-				}
-			]
-		},
-		{
-			"ID": "20261106132257-c3241d1",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261106132257-c3241d1",
-				"updated": "20261128171615"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Code blocks retain syntax highlighting while editing in instant rendering and WYSIWYG modes."
 				}
 			]
 		},

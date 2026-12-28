@@ -31,6 +31,7 @@ import (
 	"github.com/88250/lute/lex"
 	"github.com/88250/lute/parse"
 	"github.com/88250/vitess-sqlparser/sqlparser"
+	"github.com/gin-gonic/gin"
 	"github.com/jinzhu/copier"
 	"github.com/siyuan-note/filelock"
 	"github.com/siyuan-note/logging"
@@ -225,18 +226,18 @@ func UpdateEmbedBlock(id, content string) (err error) {
 }
 
 func GetEmbedBlock(embedBlockID string, includeIDs []string, headingMode int, breadcrumb bool) (ret []*EmbedBlock) {
-	return getEmbedBlock(embedBlockID, includeIDs, headingMode, breadcrumb, false, "")
+	return getEmbedBlock(embedBlockID, includeIDs, headingMode, breadcrumb, nil, "")
 }
 
 func GetEmbedBlockInBox(embedBlockID string, includeIDs []string, headingMode int, breadcrumb bool, boxID string) (ret []*EmbedBlock) {
-	return getEmbedBlock(embedBlockID, includeIDs, headingMode, breadcrumb, false, boxID)
+	return getEmbedBlock(embedBlockID, includeIDs, headingMode, breadcrumb, nil, boxID)
 }
 
-func GetEmbedBlockForPublish(embedBlockID string, includeIDs []string, headingMode int, breadcrumb bool) (ret []*EmbedBlock) {
-	return getEmbedBlock(embedBlockID, includeIDs, headingMode, breadcrumb, true, "")
+func GetEmbedBlockForPublish(c *gin.Context, publishAccess PublishAccess, embedBlockID string, includeIDs []string, headingMode int, breadcrumb bool) (ret []*EmbedBlock) {
+	return getEmbedBlock(embedBlockID, includeIDs, headingMode, breadcrumb, newBlockDOMPublishAccess(c, "", publishAccess), "")
 }
 
-func getEmbedBlock(embedBlockID string, includeIDs []string, headingMode int, breadcrumb, forPublish bool, boxID string) (ret []*EmbedBlock) {
+func getEmbedBlock(embedBlockID string, includeIDs []string, headingMode int, breadcrumb bool, access *BlockDOMPublishAccess, boxID string) (ret []*EmbedBlock) {
 	validIDs := validEmbedBlockIDs(includeIDs, 1024)
 	var sqlBlocks []*sql.Block
 	if boxID != "" {
@@ -261,7 +262,7 @@ func getEmbedBlock(embedBlockID string, includeIDs []string, headingMode int, br
 		return m[sqlBlocks[i].ID] < m[sqlBlocks[j].ID]
 	})
 
-	ret = buildEmbedBlock(embedBlockID, []string{}, headingMode, breadcrumb, "", sqlBlocks, forPublish, boxID)
+	ret = buildEmbedBlock(embedBlockID, []string{}, headingMode, breadcrumb, "", sqlBlocks, access, boxID)
 	return
 }
 
@@ -322,16 +323,16 @@ func GetQueryEmbedStatement(embedBlockID string) (stmt, boxID string, err error)
 // SearchEmbedBlockInBox 与 SearchEmbedBlock 一致，但按 boxID 路由 SQL 到加密 content db。
 // 加密笔记本的嵌入块查询走独立加密库（全局 siyuan.db 不含加密数据），boxID 为空时落回全局库。
 func SearchEmbedBlockInBox(embedBlockID, stmt string, excludeIDs []string, headingMode int, breadcrumb bool, boxID string) (ret []*EmbedBlock) {
-	return searchEmbedBlockInBox(embedBlockID, stmt, excludeIDs, headingMode, breadcrumb, boxID, false)
+	return searchEmbedBlockInBox(embedBlockID, stmt, excludeIDs, headingMode, breadcrumb, boxID, nil)
 }
 
-func SearchEmbedBlockForPublish(embedBlockID, stmt string, excludeIDs []string, headingMode int, breadcrumb bool,
+func SearchEmbedBlockForPublish(c *gin.Context, publishAccess PublishAccess, embedBlockID, stmt string, excludeIDs []string, headingMode int, breadcrumb bool,
 	boxID string) (ret []*EmbedBlock) {
-	return searchEmbedBlockInBox(embedBlockID, stmt, excludeIDs, headingMode, breadcrumb, boxID, true)
+	return searchEmbedBlockInBox(embedBlockID, stmt, excludeIDs, headingMode, breadcrumb, boxID, newBlockDOMPublishAccess(c, "", publishAccess))
 }
 
 func searchEmbedBlockInBox(embedBlockID, stmt string, excludeIDs []string, headingMode int, breadcrumb bool, boxID string,
-	forPublish bool) (ret []*EmbedBlock) {
+	access *BlockDOMPublishAccess) (ret []*EmbedBlock) {
 	confSearchSnapshot := Conf.LoadSearch()
 
 	var sqlBlocks []*sql.Block
@@ -340,12 +341,12 @@ func searchEmbedBlockInBox(embedBlockID, stmt string, excludeIDs []string, headi
 	} else {
 		sqlBlocks = sql.SelectBlocksRawStmtNoParse(stmt, confSearchSnapshot.Limit)
 	}
-	ret = buildEmbedBlock(embedBlockID, excludeIDs, headingMode, breadcrumb, treenode.GetEmbedBlockRefID(stmt), sqlBlocks, forPublish, boxID)
+	ret = buildEmbedBlock(embedBlockID, excludeIDs, headingMode, breadcrumb, treenode.GetEmbedBlockRefID(stmt), sqlBlocks, access, boxID)
 	return
 }
 
 func buildEmbedBlock(embedBlockID string, excludeIDs []string, headingMode int, breadcrumb bool, embedBlockRefID string,
-	sqlBlocks []*sql.Block, forPublish bool, boxID string) (ret []*EmbedBlock) {
+	sqlBlocks []*sql.Block, access *BlockDOMPublishAccess, boxID string) (ret []*EmbedBlock) {
 	var tmp []*sql.Block
 	for _, b := range sqlBlocks {
 		if "query_embed" == b.Type { // 嵌入块不再嵌入
@@ -377,7 +378,7 @@ func buildEmbedBlock(embedBlockID string, excludeIDs []string, headingMode int, 
 	}
 
 	for _, sb := range sqlBlocks {
-		block, blockPaths := getEmbeddedBlock(trees, sb, headingMode, breadcrumb, forPublish)
+		block, blockPaths := getEmbeddedBlock(trees, sb, headingMode, breadcrumb, access)
 		if nil == block {
 			continue
 		}
@@ -388,7 +389,7 @@ func buildEmbedBlock(embedBlockID string, excludeIDs []string, headingMode int, 
 		})
 	}
 
-	if !forPublish {
+	if access == nil {
 		// 嵌入块支持搜索 https://github.com/siyuan-note/siyuan/issues/7112
 		task.AppendTaskWithTimeout(task.DatabaseIndexEmbedBlock, 30*time.Second, updateEmbedBlockContent, embedBlockID, ret, boxID)
 	}
@@ -1750,8 +1751,8 @@ type BlockSearchOptions struct {
 	MergeDatabaseMirrors bool
 }
 
-// 数据库块索引混合整张表的字段值，无法按发布读者的行权限筛选。
-const publishSearchBlockTypeFilter = "type <> 'av'"
+// 数据库和查询嵌入块的索引混合了不同来源的内容，无法按发布读者的权限逐项筛选。
+const publishSearchBlockTypeFilter = "type NOT IN ('av', 'query_embed')"
 
 // FullTextSearchBlock 按同一组命名条件搜索内容块。
 // Method：0 为关键字，1 为查询语法，2 为 SQL，3 为正则表达式；GroupBy：0 不分组，1 按文档分组。

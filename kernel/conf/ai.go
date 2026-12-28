@@ -65,19 +65,20 @@ const DefaultAgentSessionTimeout = 1800
 const MaxAgentSessionTimeout = 3600
 
 type Agent struct {
-	StreamingMarkdown   bool              `json:"streamingMarkdown"` // 智能体流式输出时渲染 Markdown
-	ModelID             string            `json:"modelId"`
-	BuiltinDefault      *BuiltinAIDefault `json:"builtinDefault,omitempty"`
-	SessionTimeout      int               `json:"sessionTimeout"`
-	StreamIdleTimeout   int               `json:"streamIdleTimeout"`
-	ConfirmTimeout      int               `json:"confirmTimeout"`
-	MaxRetries          int               `json:"maxRetries"`
-	Temperature         float64           `json:"temperature"`
-	MaxCompletionTokens int               `json:"maxCompletionTokens"`
-	MaxToolCallRounds   int               `json:"maxToolCallRounds"`
-	CapabilityPolicy    *CapabilityPolicy `json:"capabilityPolicy"`
-	ApprovalPolicy      *ApprovalPolicy   `json:"approvalPolicy"`
-	Skills              *AgentSkills      `json:"skills"`
+	StreamingMarkdown    bool              `json:"streamingMarkdown"` // 智能体流式输出时渲染 Markdown
+	ModelID              string            `json:"modelId"`
+	BuiltinDefault       *BuiltinAIDefault `json:"builtinDefault,omitempty"`
+	SessionTimeout       int               `json:"sessionTimeout"`
+	StreamIdleTimeout    int               `json:"streamIdleTimeout"`
+	ConfirmTimeout       int               `json:"confirmTimeout"`
+	MaxRetries           int               `json:"maxRetries"`
+	Temperature          float64           `json:"temperature"`
+	MaxCompletionTokens  int               `json:"maxCompletionTokens"`
+	MaxToolCallRounds    int               `json:"maxToolCallRounds"`
+	CapabilitiesDisabled bool              `json:"capabilitiesDisabled"`
+	CapabilityPolicy     *CapabilityPolicy `json:"capabilityPolicy"`
+	ApprovalPolicy       *ApprovalPolicy   `json:"approvalPolicy"`
+	Skills               *AgentSkills      `json:"skills"`
 }
 
 type AgentSkills struct {
@@ -319,11 +320,12 @@ func (ai *AI) ClearChatGPTAccountIDs() {
 // MaxContexts remain the persisted UI-facing config (the settings page still
 // reads/writes them). Editing holds the runtime view derived from them.
 type Model struct {
-	ID            string `json:"id"`
-	DisplayName   string `json:"displayName,omitempty"`
-	Enabled       bool   `json:"enabled"`
-	Name          string `json:"name"`
-	ContextLength int    `json:"contextLength,omitempty"`
+	ID                  string `json:"id"`
+	DisplayName         string `json:"displayName,omitempty"`
+	Enabled             bool   `json:"enabled"`
+	Name                string `json:"name"`
+	ContextLength       int    `json:"contextLength,omitempty"`
+	CompactionThreshold int    `json:"compactionThreshold,omitempty"`
 }
 
 type MCP struct {
@@ -858,6 +860,9 @@ func (ai *AI) Normalize() {
 				m.Name = "model"
 			}
 			m.DisplayName = strings.TrimSpace(m.DisplayName)
+			if m.CompactionThreshold < 0 || m.CompactionThreshold > 100000000 {
+				m.CompactionThreshold = 0
+			}
 			if m.ContextLength < 0 || 100000000 < m.ContextLength {
 				m.ContextLength = 0
 			}

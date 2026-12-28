@@ -269,6 +269,7 @@ func TestAPIContractAIResponses(t *testing.T) {
 	engine.POST("/api/ai/testDecisionModel", testDecisionModel)
 	engine.POST("/api/ai/agent/confirm", agentChatConfirm)
 	engine.POST("/api/ai/agent/question", agentChatQuestion)
+	engine.POST("/api/ai/agent/claimBrowserCapability", agentClaimBrowserCapability)
 	engine.POST("/api/ai/agent/browserCapabilityResult", agentChatBrowserCapabilityResult)
 	engine.POST("/api/ai/agent/saveSession", saveSession)
 	for _, test := range []struct {
@@ -283,6 +284,7 @@ func TestAPIContractAIResponses(t *testing.T) {
 		{"/api/ai/testDecisionModel", "ignored", 200, "invalid character"},
 		{"/api/ai/agent/confirm", `{"confirmID":"expired"}`, 409, "agent confirmation expired"},
 		{"/api/ai/agent/question", `{"questionID":"expired"}`, 409, "agent question expired"},
+		{"/api/ai/agent/claimBrowserCapability", `{"sessionID":"session","operationID":"op","callID":"expired"}`, 409, "agent browser call unavailable"},
 		{"/api/ai/agent/browserCapabilityResult", `{"callID":"expired","structuredContent":{"nested":[1,true,null]}}`, 409, "agent browser capability call expired"},
 		{"/api/ai/agent/confirm", `{"approved":1}`, 200, "invalid request:"},
 		{"/api/ai/agent/saveSession", `{`, 400, "invalid session data"},

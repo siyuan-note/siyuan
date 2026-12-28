@@ -268,6 +268,17 @@ func syncGuardedTool(server *mcpsdk.Server, name string, tool *tools.Tool, allow
 		if allowed != nil && !allowed() {
 			return toolErrorResult("MCP capability is disabled or no longer available"), nil
 		}
+		// 旧版有状态协议不会自动传递 HTTP 取消。把当前请求的作用域关联到工具上下文，保留 SDK 的会话值。
+		scope, scopeErr := requestOperationContext(ctx, request)
+		if scopeErr != nil {
+			return toolErrorResult(scopeErr.Error()), nil
+		}
+		if err := scope.Err(); err != nil {
+			return toolErrorResult(err.Error()), nil
+		}
+		ctx, cancel := context.WithCancel(ctx)
+		stop := context.AfterFunc(scope, cancel)
+		defer func() { stop(); cancel() }()
 		releaseWrite, admissionErr := model.AcquireMCPToolWrite()
 		if admissionErr != nil {
 			return toolErrorResult(admissionErr.Error()), nil
@@ -292,12 +303,7 @@ func syncGuardedTool(server *mcpsdk.Server, name string, tool *tools.Tool, allow
 		}
 		releaseBoxLeases := func() {}
 		if tool.BoxLeaseResolver != nil {
-			leaseContext, contextErr := requestOperationContext(ctx, request)
-			if contextErr != nil {
-				logging.LogWarnf("mcp: acquire request operation scope for tool [%s] failed: %v", name, contextErr)
-				return toolErrorResult(contextErr.Error()), nil
-			}
-			releaseBoxLeases, err = model.AcquireEncryptedBoxOperations(leaseContext, tool.BoxLeaseResolver(arguments))
+			releaseBoxLeases, err = model.AcquireEncryptedBoxOperations(scope, tool.BoxLeaseResolver(arguments))
 			if err != nil {
 				if errors.Is(err, model.ErrEncryptedBoxNotUnlocked) {
 					return toolErrorResult("encrypted notebook is locked, please unlock it first"), nil
@@ -312,6 +318,9 @@ func syncGuardedTool(server *mcpsdk.Server, name string, tool *tools.Tool, allow
 			result tools.CallToolResult
 			err    error
 		)
+		if err := ctx.Err(); err != nil {
+			return toolErrorResult(err.Error()), nil
+		}
 		if tool.ContextHandler != nil {
 			result, err = tool.ContextHandler(ctx, arguments)
 		} else if tool.Handler != nil {

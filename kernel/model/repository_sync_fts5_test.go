@@ -16,13 +16,125 @@ import (
 	"testing"
 	"time"
 
+	"github.com/88250/lute/ast"
 	"github.com/siyuan-note/dejavu"
 	"github.com/siyuan-note/dejavu/entity"
 	"github.com/siyuan-note/siyuan/kernel/cache"
 	"github.com/siyuan-note/siyuan/kernel/conf"
 	"github.com/siyuan-note/siyuan/kernel/filesys"
+	"github.com/siyuan-note/siyuan/kernel/sql"
+	"github.com/siyuan-note/siyuan/kernel/treenode"
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
+
+func TestSyncDocumentIndexPaths(t *testing.T) {
+	setupSyncMergePluginTest(t)
+	fixture := setupFileOperationTest(t)
+	Conf.System.Store(conf.NewSystem())
+	Conf.Editor.Store(conf.NewEditor())
+	status := util.StatusBarCfg.Load()
+	util.StatusBarCfg.Store(&util.StatusBar{MsgDataSyncDisabled: true})
+	t.Cleanup(func() { util.StatusBarCfg.Store(status) })
+	setupNotebookDocumentImportDatabase(t)
+	tree := addFileOperationTestDoc(t, fixture, "20260718000004-abcdefg", "Moved", false)
+	box := "/" + tree.Box
+	old := box + tree.Path
+	moved := "/" + fixture.targetID + tree.Path
+	target := box + moved
+	upsertIndexes([]string{old})
+	sql.FlushQueue()
+	if err := os.MkdirAll(filepath.Dir(filepath.Join(util.DataDir, target)), 0755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Rename(filepath.Join(util.DataDir, old), filepath.Join(util.DataDir, target)); err != nil {
+		t.Fatal(err)
+	}
+	upserts, removes := incReindex([]string{target}, []string{old}, nil)
+	sql.FlushQueue()
+	if !slices.Equal(upserts, []string{tree.ID}) || len(removes) != 0 {
+		t.Fatalf("move reported a removal: %v %v", upserts, removes)
+	}
+
+	// 旧位置的删除可能重放，资源和插件中也可能有同名文件。
+	sameName := []string{"/assets" + tree.Path, box + "/assets" + tree.Path,
+		box + "/" + fixture.targetID + "/assets" + tree.Path, "/plugins/test" + tree.Path, "/templates" + tree.Path}
+	for _, name := range sameName {
+		if checkoutDocumentID(name) != "" {
+			t.Fatalf("non-document scheduled for editor refresh: %s", name)
+		}
+	}
+	_, removes = incReindex(nil, append(sameName, old, "/20260718000005-abcdefg"+moved), nil)
+	sql.FlushQueue()
+	if len(removes) != 0 {
+		t.Fatalf("unrelated removal closed moved document: %v", removes)
+	}
+	if b := sql.GetBlock(tree.ID); b == nil || b.Box != tree.Box || b.Path != moved {
+		t.Fatalf("lost moved document index: %+v", b)
+	}
+	if b := treenode.GetBlockTreeInExactBox(tree.ID, tree.Box); b == nil || b.Path != moved {
+		t.Fatalf("lost moved block tree: %+v", b)
+	}
+	if next, sibling := syncConflictCopyPath(tree.Box, tree.Path); !sibling || next != moved {
+		t.Fatalf("missing conflict copy destination: %s %t", next, sibling)
+	}
+	const deleted = "/20260718000006-abcdefg/20260718000007-abcdefg.sy"
+	if next, sibling := syncConflictCopyPath(tree.Box, deleted); sibling || next != "/20260718000007-abcdefg.sy" {
+		t.Fatalf("would recreate deleted subtree: %s %t", next, sibling)
+	}
+}
+
+func TestSyncDocumentMoveToClosedNotebookKeepsTagReference(t *testing.T) {
+	setupSyncMergePluginTest(t)
+	f := setupPreRef(t)
+	openSyncTestBox(t, f.box)
+	Conf.System.Store(conf.NewSystem())
+	Conf.Editor.Store(conf.NewEditor())
+	status := util.StatusBarCfg.Load()
+	util.StatusBarCfg.Store(&util.StatusBar{MsgDataSyncDisabled: true})
+	t.Cleanup(func() { util.StatusBarCfg.Store(status) })
+
+	box := f.box.ID
+	other := &Box{ID: ast.NewNodeID()}
+	cfg := conf.NewBoxConf()
+	cfg.Name = "Other"
+	cfg.Closed = true
+	if err := other.SaveConf(cfg); err != nil {
+		t.Fatal(err)
+	}
+	target := addFileOperationTestDoc(t, f, ast.NewNodeID(), "Target for tag", false)
+	if err := writeTreeUpsertQueue(target); err != nil {
+		t.Fatal(err)
+	}
+	appendReviewTag(t, readPreRefTree(t, box, f.sourcePath), f.childID, box, "Target for tag", target.ID)
+	sql.FlushQueue()
+	if got := savedTag(t, f); got.TextMarkBlockRefID != target.ID {
+		t.Fatal("test reference not present")
+	}
+
+	before := "/" + box + target.Path
+	after := "/" + other.ID + target.Path
+	if err := os.Rename(filepath.Join(util.DataDir, before), filepath.Join(util.DataDir, after)); err != nil {
+		t.Fatal(err)
+	}
+
+	changes := &dejavu.MergeResult{Time: time.Now(), Upserts: []*entity.File{{Path: after}}, Removes: []*entity.File{{Path: before}}}
+	processSyncMergeResult(false, true, changes, &dejavu.TrafficStat{}, "c", 0, true, nil)
+	sql.FlushQueue()
+
+	// 后台重试会将确已删除的目标还原为待匹配的标签。移动时原文仍应引用现有文档 ID。
+	tagRecovery.Lock()
+	pending := tagRecoveryLocked().Deleted[target.ID]
+	tagRecovery.Unlock()
+	retryDeletedTagRefs()
+	sql.FlushQueue()
+	got := savedTag(t, f)
+	if pending != "" || got.TextMarkBlockRefID != target.ID {
+		t.Fatalf("moved tag target treated as deleted: pending box=%q, reference=%q, want=%q", pending, got.TextMarkBlockRefID, target.ID)
+	}
+	if treenode.GetBlockTree(target.ID) != nil || sql.GetBlock(target.ID) != nil {
+		t.Fatal("closed target indexed")
+	}
+}
 
 func TestSyncNotebookDocumentConflictCopy(t *testing.T) {
 	const childEnv = "SIYUAN_TEST_SYNC_NOTEBOOK_CONFLICT_COPY"

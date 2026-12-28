@@ -252,8 +252,15 @@ func (p *KernelPlugin) beginStorageWrite() (func(), error) {
 	if p.storageWritesClosed || (p.context != nil && p.context.Err() != nil) {
 		return nil, fmt.Errorf("plugin storage is stopping")
 	}
+	release, err := model.AcquirePluginStorageWrite()
+	if err != nil {
+		return nil, err
+	}
 	p.storageWrites.Add(1)
-	return p.storageWrites.Done, nil
+	return func() {
+		release()
+		p.storageWrites.Done()
+	}, nil
 }
 
 // error sets the plugin state to errored and frees the goja runtime.

@@ -88,7 +88,7 @@ export const refreshMobileReferenceSheet = (rootIDs: string[], updateReadonly: b
 export const openMobileReference = (protyle: IProtyle, blockId: string) => {
     // 嵌套引用替换当前抽屉，始终保留最初的来源和阅读位置。
     if (current?.editor.protyle === protyle) {
-        return openMobileReferencedBlock(current.origin, blockId);
+        return openMobileReferencedBlock({...current.origin, title: undefined, focusOnOpen: false}, blockId);
     }
     const {rootID, id} = protyle.block;
     const notebookID = protyle.notebookId;

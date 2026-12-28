@@ -75,6 +75,8 @@ func registerOauthRoutes(ginServer *gin.Engine) {
 
 // registerMcpRoutes 注册本域的契约路由。
 func registerMcpRoutes(ginServer *gin.Engine) {
+	ginServer.POST("/api/mcp/getCloud", contractRouteHandlers(apicontract.MCPCloudGet, mcpCloudGet)...)
+	ginServer.POST("/api/mcp/updateCloud", contractRouteHandlers(apicontract.MCPCloudUpdate, mcpCloudUpdate)...)
 	ginServer.POST("/api/mcp/getOAuth", contractRouteHandlers(apicontract.MCPOAuthGet, mcpOAuthGet)...)
 	ginServer.POST("/api/mcp/setOAuth", contractRouteHandlers(apicontract.MCPOAuthSet, mcpOAuthSet)...)
 	ginServer.POST("/api/mcp/addOAuthClient", contractRouteHandlers(apicontract.MCPOAuthAddClient, mcpOAuthAddClient)...)
@@ -200,10 +202,13 @@ func registerAiRoutes(ginServer *gin.Engine) {
 	ginServer.Handle("POST", "/api/ai/reindexEmbedding", contractRouteHandlers(apicontract.AIReindexEmbedding, reindexEmbedding)...)
 	ginServer.Handle("POST", "/api/ai/retryFailedEmbedding", contractRouteHandlers(apicontract.AIRetryFailedEmbedding, retryFailedEmbedding)...)
 	ginServer.Handle("POST", "/api/ai/agent/chat", contractRouteHandlers(apicontract.AIAgentChat, agentChat)...)
+	ginServer.Handle("POST", "/api/ai/agent/watchRun", contractRouteHandlers(apicontract.AIAgentWatchRun, agentWatchRun)...)
+	ginServer.Handle("POST", "/api/ai/agent/stopRun", contractRouteHandlers(apicontract.AIAgentStopRun, agentStopRun)...)
 	ginServer.Handle("POST", "/api/ai/agent/confirm", contractRouteHandlers(apicontract.AIAgentConfirm, agentChatConfirm)...)
 	ginServer.Handle("POST", "/api/ai/agent/setPermission", contractRouteHandlers(apicontract.AIAgentSetPermission, setAgentSessionPermission)...)
 	ginServer.Handle("POST", "/api/ai/agent/setPinned", contractRouteHandlers(apicontract.AISetSessionPinned, setAgentSessionPinned)...)
 	ginServer.Handle("POST", "/api/ai/agent/question", contractRouteHandlers(apicontract.AIAgentQuestion, agentChatQuestion)...)
+	ginServer.Handle("POST", "/api/ai/agent/claimBrowserCapability", contractRouteHandlers(apicontract.AIAgentClaimBrowserCapability, agentClaimBrowserCapability)...)
 	ginServer.Handle("POST", "/api/ai/agent/browserCapabilityResult", contractRouteHandlers(apicontract.AIAgentBrowserCapabilityResult, agentChatBrowserCapabilityResult)...)
 	ginServer.Handle("POST", "/api/ai/lsCapabilities", contractRouteHandlers(apicontract.AIListCapabilities, lsCapabilities)...)
 	ginServer.Handle("POST", "/api/ai/agent/title", contractRouteHandlers(apicontract.AIAgentTitle, agentChatTitle)...)
@@ -406,6 +411,7 @@ func registerBookmarkRoutes(ginServer *gin.Engine) {
 // registerTagRoutes 注册本域的契约路由。
 func registerTagRoutes(ginServer *gin.Engine) {
 	ginServer.Handle("POST", "/api/tag/getTag", contractRouteHandlers(apicontract.GetTag, getTag)...)
+	ginServer.Handle("POST", "/api/tag/getTagReference", contractRouteHandlers(apicontract.GetTagReference, getTagReference)...)
 	ginServer.Handle("POST", "/api/tag/renameTag", contractRouteHandlers(apicontract.RenameTag, renameTag)...)
 	ginServer.Handle("POST", "/api/tag/reorderTag", contractRouteHandlers(apicontract.ReorderTag, reorderTag)...)
 	ginServer.Handle("POST", "/api/tag/removeTag", contractRouteHandlers(apicontract.RemoveTag, removeTag)...)
@@ -455,6 +461,10 @@ func registerSearchRoutes(ginServer *gin.Engine) {
 
 // registerBlockRoutes 注册本域的契约路由。
 func registerBlockRoutes(ginServer *gin.Engine) {
+	ginServer.Handle("POST", "/api/block/listPreBlockRefs", contractRouteHandlers(apicontract.ListPreBlockRefs, listPreBlockRefs)...)
+	ginServer.Handle("POST", "/api/block/getPreBlockRef", contractRouteHandlers(apicontract.GetPreBlockRef, getPreBlockRef)...)
+	ginServer.Handle("POST", "/api/block/insertPreBlockRef", contractRouteHandlers(apicontract.InsertPreBlockRef, insertPreBlockRef)...)
+	ginServer.Handle("POST", "/api/block/resolvePreBlockRef", contractRouteHandlers(apicontract.ResolvePreBlockRef, resolvePreBlockRef)...)
 	ginServer.Handle("POST", "/api/block/getBlockInfo", contractRouteHandlers(apicontract.GetBlockInfo, getBlockInfo)...)
 	ginServer.Handle("POST", "/api/block/getBlockDOM", contractRouteHandlers(apicontract.GetBlockDOM, getBlockDOM)...)
 	ginServer.Handle("POST", "/api/block/getOrderedListContinueStart", contractRouteHandlers(apicontract.GetOrderedListContinueStart, getOrderedListContinueStart)...)
@@ -1016,6 +1026,7 @@ func registerFlashcardRoutes(ginServer *gin.Engine) {
 	ginServer.Handle("POST", "/api/flashcard/ankiConnect", contractRouteHandlers(apicontract.AnkiConnect, ankiConnect)...)
 	ginServer.Handle("POST", "/api/flashcard/getMigrationStatus", contractRouteHandlers(apicontract.GetFlashcardMigrationStatus, getFlashcardMigrationStatus)...)
 	ginServer.Handle("POST", "/api/flashcard/getSourceBlockIDs", contractRouteHandlers(apicontract.GetFlashcardSourceBlockIDs, getFlashcardSourceBlockIDs)...)
+	ginServer.Handle("POST", "/api/flashcard/getSourceBlockMarkers", contractRouteHandlers(apicontract.GetFlashcardSourceBlockMarkers, getFlashcardSourceBlockMarkers)...)
 	ginServer.Handle("POST", "/api/flashcard/previewAnkiPackage", contractRouteHandlers(apicontract.PreviewAnkiFlashcardPackage, previewAnkiFlashcardPackage)...)
 	ginServer.Handle("POST", "/api/flashcard/importAnkiPackage", contractRouteHandlers(apicontract.ImportAnkiFlashcardPackage, importAnkiFlashcardPackage)...)
 	ginServer.Handle("POST", "/api/flashcard/previewMigration", contractRouteHandlers(apicontract.PreviewFlashcardMigration, previewFlashcardMigration)...)

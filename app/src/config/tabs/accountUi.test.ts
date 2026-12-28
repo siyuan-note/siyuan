@@ -34,6 +34,7 @@ const setup = () => {
         exports: runtime, window: testWindow, document: {getElementById: (): null => null},
         CustomEvent: class {},
         require: (name: string) => {
+            if (name === "./ai/cloudMcp") return {refreshCloudMcp: () => {}};
             if (name === "./cloudUser") return cloudUser;
             if (name === "../../ai/builtinAccount") return {refreshBuiltinAIAccount: async () => { aiRefreshes++; }};
             if (name === "../../ai/builtinPending") return {restorePendingBuiltinAIRequests: () => {}};

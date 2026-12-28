@@ -5,7 +5,7 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
-import {compileString} from "sass";
+import {compile} from "sass";
 import {ModuleKind, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 
 const browserCases = async (sources: string[], css: string) => {
@@ -161,7 +161,7 @@ test("backlink popovers reuse the panel in a bounded shell and preserve pending 
         transpileModule(parse(readFileSync(file, "utf8"), {MOBILE: false, BROWSER: true}, false, true), {
             compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
         }).outputText);
-    const css = compileString(readFileSync("src/assets/scss/business/_block.scss", "utf8")).css;
+    const css = compile("src/assets/scss/business/_block.scss").css;
     const temporary = mkdtempSync(path.join(tmpdir(), "siyuan-backlink-popover-test-"));
     const script = path.join(temporary, "run.cjs");
     writeFileSync(script, `const {app, BrowserWindow} = require("electron");

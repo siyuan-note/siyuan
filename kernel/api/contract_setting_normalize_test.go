@@ -89,6 +89,36 @@ func TestAPIContractSettingNormalization(t *testing.T) {
 	if code != 0 || model.Conf.Flashcard.Load().Weights != conf.DefaultFSRSWeights() || model.Conf.Flashcard.Load().NewCardLimit != conf.NewFlashcard().NewCardLimit {
 		t.Fatalf("flashcard normalization failed: %s", message)
 	}
+	for _, entry := range []struct {
+		body string
+		want int
+	}{
+		{`{"flashcard":{"ratingButtonSize":1}}`, 1},
+		{`{"flashcard":{"ratingButtonSize":null}}`, 0},
+		{`{"flashcard":{"ratingButtonSize":2}}`, 2},
+	} {
+		code, message, _ = settingContractRequest(t, "patch", patchSetting, entry.body)
+		if code != 0 || model.Conf.Flashcard.Load().RatingButtonSize != entry.want {
+			t.Fatalf("flashcard rating button size patch %s: %s", entry.body, message)
+		}
+	}
+	for _, entry := range []struct {
+		body string
+		auto bool
+		rate int
+	}{
+		{`{"flashcard":{"autoRead":true,"speechRate":150}}`, true, 150},
+		{`{"flashcard":{"speechRate":76}}`, true, 0},
+		{`{"flashcard":{"speechRate":50}}`, true, 50},
+		{`{"flashcard":{"autoRead":null,"speechRate":null}}`, false, 0},
+		{`{"flashcard":{"autoRead":true,"speechRate":200}}`, true, 200},
+	} {
+		code, message, _ = settingContractRequest(t, "patch", patchSetting, entry.body)
+		value := model.Conf.Flashcard.Load()
+		if code != 0 || value.AutoRead != entry.auto || value.SpeechRate != entry.rate {
+			t.Fatalf("flashcard speech patch %s: %t/%d (%s)", entry.body, value.AutoRead, value.SpeechRate, message)
+		}
+	}
 	for _, entry := range []struct{ body, want string }{
 		{`{"flashcard":{"documentReviewMode":"reinforcement"}}`, "reinforcement"},
 		{`{"flashcard":{"documentReviewMode":null}}`, "normal"},
@@ -116,7 +146,7 @@ func TestAPIContractSettingNormalization(t *testing.T) {
 	code, message, data = settingContractRequest(t, "setFlashcard", setFlashcard, `{"documentReinforcementOrder":"lapses"}`)
 	var flashcard conf.Flashcard
 	if err := json.Unmarshal(data, &flashcard); err != nil || code != 0 || flashcard.DocumentNormalOrder != "due" ||
-		flashcard.DocumentReviewMode != "reinforcement" || flashcard.DocumentReinforcementOrder != "lapses" {
+		!flashcard.AutoRead || flashcard.SpeechRate != 200 || flashcard.RatingButtonSize != 2 || flashcard.DocumentReviewMode != "reinforcement" || flashcard.DocumentReinforcementOrder != "lapses" {
 		t.Fatalf("flashcard order response: %s %s (%v)", message, data, err)
 	}
 	code, message, _ = settingContractRequest(t, "setFiletree", setFiletree, `{"maxListCount":0,"largeFileWarningSize":1,"shorthandSavePath":"notes"}`)

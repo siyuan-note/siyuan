@@ -61,6 +61,34 @@ test("concurrent clicks share one planning request and a locked notebook cannot 
     assert.equal(calls, 1);
 });
 
+test("confirm the planned destination before any write and discard a canceled plan", async () => {
+    const calls: string[] = [];
+    const {methods} = setup(async url => {
+        calls.push(url);
+        if (url.endsWith("planDocCreate")) {
+            const next = plan();
+            next.notebook = next.steps[0].notebook = "other";
+            return {code: 0, data: next};
+        }
+        return {code: 0, data: {id: "fixed", document: location()}};
+    });
+    let confirmed = false;
+    const created: string[] = [];
+    const options = {
+        beforeCreate: async (notebook: string) => {
+            assert.equal(notebook, "other");
+            return confirmed;
+        },
+        onCreated: (id: string) => created.push(id),
+    };
+    await methods.createConfiguredDocument(input, options);
+    assert.deepEqual(calls, ["/api/filetree/planDocCreate"]);
+    confirmed = true;
+    await methods.createConfiguredDocument(input, options);
+    assert.deepEqual(calls, ["/api/filetree/planDocCreate", "/api/filetree/planDocCreate", "/api/filetree/createDocByParent"]);
+    assert.deepEqual(created, ["fixed"]);
+});
+
 test("canceling an unknown result retains the fixed identity until explicit review", async () => {
     const calls: string[] = [];
     const created: string[] = [];

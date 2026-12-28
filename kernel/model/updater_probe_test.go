@@ -19,6 +19,7 @@ import (
 	"sync"
 	"sync/atomic"
 	"testing"
+	"testing/synctest"
 	"time"
 
 	"github.com/siyuan-note/siyuan/kernel/conf"
@@ -111,6 +112,31 @@ func assertInstallPkgDownloaded(t *testing.T, dir string, want []byte) {
 	if !bytes.Equal(want, data) {
 		t.Fatalf("unexpected installed package content: %d bytes", len(data))
 	}
+}
+
+func TestInstallPkgClientUsesCurrentProxy(t *testing.T) {
+	t.Setenv("HTTPS_PROXY", "http://127.0.0.1:7890")
+	t.Setenv("NO_PROXY", "<local>")
+	resolve := newInstallPkgClient().GetTransport().Proxy
+	check := func(target, want string) {
+		t.Helper()
+		request, err := http.NewRequest(http.MethodGet, target, nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		proxy, err := resolve(request)
+		got := ""
+		if proxy != nil {
+			got = proxy.String()
+		}
+		if err != nil || got != want {
+			t.Fatalf("proxy for %s = %q, %v, want %q", target, got, err, want)
+		}
+	}
+	check("https://updates.example/pkg", "http://127.0.0.1:7890")
+	check("https://nas/pkg", "")
+	t.Setenv("HTTPS_PROXY", "http://127.0.0.1:7891")
+	check("https://updates.example/pkg", "http://127.0.0.1:7891")
 }
 
 // 探测阶段必须保留完整的读取块：丢弃越界字节会让安装包缺数据，胜出源续读后校验必然失败。
@@ -379,6 +405,20 @@ func TestDownloadInstallPkgSourcesRetriesAfterWinnerFailure(t *testing.T) {
 		t.Fatalf("unexpected fallback requests: bad=%d good=%d", badRequests.Load(), goodRequests.Load())
 	}
 	assertInstallPkgDownloaded(t, dir, content)
+}
+
+func TestInstallPkgDownloadTimeout(t *testing.T) {
+	synctest.Test(t, func(t *testing.T) {
+		for _, window := range []time.Duration{0, installPkgProbeWindow} {
+			start := time.Now()
+			ctx, cancel := newInstallPkgDownloadContext(window)
+			<-ctx.Done()
+			cancel()
+			if elapsed := time.Since(start); elapsed != 30*time.Minute+window || ctx.Err() != context.DeadlineExceeded {
+				t.Fatalf("probe window %v: download ended after %v with %v", window, elapsed, ctx.Err())
+			}
+		}
+	})
 }
 
 // 禁用客户端默认超时后，下载上下文仍必须能够终止已建立连接上的阻塞读取。

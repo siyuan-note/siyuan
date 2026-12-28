@@ -7,6 +7,7 @@ export const MOBILE_SIDE_PANEL_DOCK_IDS = [
     "bookmark",
     "tag",
     "backlink",
+    "preRef",
     "inbox",
     "agent",
 ] as const;
@@ -57,6 +58,7 @@ export const DEFAULT_MOBILE_SIDE_PANEL_LEFT: readonly MobileSidePanelBuiltInDock
 export const DEFAULT_MOBILE_SIDE_PANEL_RIGHT: readonly MobileSidePanelBuiltInDockId[] = [
     "outline",
     "backlink",
+    "preRef",
     "agent",
 ];
 
@@ -179,7 +181,9 @@ export const normalizeMobileSidePanelConfig = (
     });
     DEFAULT_MOBILE_SIDE_PANEL_RIGHT.forEach((id) => {
         if (!used.has(id)) {
-            config.right.push(id);
+            const backlink = id === "preRef" ? config.right.indexOf("backlink") : -1;
+            if (backlink < 0) config.right.push(id);
+            else config.right.splice(backlink + 1, 0, id);
             used.add(id);
         }
     });

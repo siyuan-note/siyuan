@@ -1,5 +1,9 @@
 import {describe, it} from "node:test";
 import * as assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {runInNewContext} from "node:vm";
+import {ModuleKind, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
+
 Object.assign(globalThis, {SIYUAN_VERSION: "test", NODE_ENV: "test"});
 
 const {
@@ -21,6 +25,7 @@ class TestElement {
     editElement: TestElement | null = null;
     appendedElement: TestElement | null = null;
     appendCount = 0;
+    width = 12;
     queryElements: TestElement[] = [];
     textContent = "";
     constructor(public name = "", public events?: string[]) {}
@@ -78,7 +83,7 @@ class TestElement {
 
     getBoundingClientRect() {
         this.parentElement?.events?.push(`${this.parentElement.name}:measure`);
-        return {width: 12};
+        return {width: this.parentElement.width};
     }
 
     remove() {
@@ -162,6 +167,52 @@ describe("renderHeadingNumbers", () => {
         assert.equal(heading.getAttribute("data-heading-number"), null);
         assert.equal(editable.style.getPropertyValue("--b3-protyle-heading-number-width"), "");
         assert.deepEqual(emptyResult.styles, []);
+    });
+
+    it("后台重载后仅在页签可见时重新测量最新编号，并缓存实测宽度", () => {
+        const root = new TestElement();
+        const heading = new TestElement();
+        heading.setAttribute("data-node-id", "heading");
+        heading.parentElement = root;
+        heading.editElement = new TestElement();
+        heading.width = 0;
+        root.queryElements = [heading];
+        Object.assign(root, {getClientRects: () => heading.width ? [{}] : []});
+        let resize: (entries: {contentRect: {width: number}}[]) => void;
+        let observers = 0;
+        class Observer {
+            constructor(callback: typeof resize) { resize = callback; }
+            observe(element: Element) {
+                assert.equal(element, root);
+                observers++;
+            }
+            disconnect() { observers--; }
+        }
+        const exports = {} as typeof import("./headingNumber");
+        const dependencies = {...require("./headingNumberCore"), ...require("../../constants")};
+        runInNewContext(transpileModule(readFileSync("src/protyle/util/headingNumber.ts", "utf8"), {
+            compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
+        }).outputText, {exports, require: () => dependencies, ResizeObserver: Observer,
+            window: {siyuan: {config: {editor: {headingNumber: true}}}}});
+        const editor = new TestElement();
+        const protyle = {block: {}, options: {}, element: editor, wysiwyg: {element: root}} as unknown as IProtyle;
+        exports.renderHeadingNumbers(protyle, {heading: "1"});
+        exports.renderHeadingNumbers(protyle, {heading: "1.1.1"});
+        assert.equal(observers, 1);
+        assert.match(editor.appendedElement.textContent, /calc\(5ch \+ \.5em\)/);
+        resize([{contentRect: {width: 0}}]);
+        assert.equal(heading.appendCount, 2);
+        heading.width = 49;
+        resize([{contentRect: {width: 640}}]);
+        assert.equal(observers, 0);
+        assert.match(editor.appendedElement.textContent, /calc\(49px \+ \.5em\)/);
+        exports.renderHeadingNumbers(protyle);
+        assert.equal(heading.appendCount, 3);
+        heading.width = 0;
+        exports.renderHeadingNumbers(protyle, {heading: "一、"});
+        assert.equal(observers, 1);
+        exports.renderHeadingNumbers(protyle, {});
+        assert.equal(observers, 0);
     });
 
     it("使用内边距对齐标题正文和续行", () => {

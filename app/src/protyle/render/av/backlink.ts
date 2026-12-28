@@ -59,6 +59,7 @@ export const prepareBacklinkAV = (element: HTMLElement, targets: IBacklinkAVTarg
             select: false,
             highlight: true,
             persistView: false,
+            suppressFilteredMessage: true,
             scroll: true,
         });
     });

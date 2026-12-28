@@ -5,12 +5,53 @@
 package api
 
 import (
+	"encoding/json"
 	"testing"
 
+	"github.com/siyuan-note/siyuan/kernel/apicontract"
 	"github.com/siyuan-note/siyuan/kernel/conf"
 	"github.com/siyuan-note/siyuan/kernel/model"
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
+
+func TestAPIContractSettingAICapabilitiesDisabled(t *testing.T) {
+	aiContractConfiguration(t)
+	readOnly, confDir := util.ReadOnly, util.ConfDir
+	t.Cleanup(func() { util.ReadOnly, util.ConfDir = readOnly, confDir })
+	util.ReadOnly, util.ConfDir = true, t.TempDir()
+	const id = "native/backend/search"
+	ai := model.Conf.AI.Load()
+	if ai.Agent.CapabilitiesDisabled {
+		t.Fatal("capabilities must remain enabled by default")
+	}
+	ai.Agent.CapabilityPolicy.Overrides[id] = "deny"
+	ai.Agent.ApprovalPolicy.Overrides[id] = &conf.CapabilityApproval{Default: "confirm"}
+	code, msg, _ := settingContractRequest(t, "patch", patchSetting, `{"ai":{"agent":{"capabilitiesDisabled":true}}}`)
+	if code != 0 || !model.Conf.AI.Load().Agent.CapabilitiesDisabled {
+		t.Fatalf("pause capabilities: %d %s", code, msg)
+	}
+	for _, tc := range []struct {
+		body string
+		want bool
+	}{
+		{`{"agent":{"maxRetries":2}}`, true},
+		{`{"agent":{"capabilitiesDisabled":false}}`, false},
+		{`{"agent":{"capabilitiesDisabled":true}}`, true},
+		{`{"agent":{"capabilitiesDisabled":null}}`, false},
+	} {
+		code, msg, data := settingContractRequest(t, "setAI", setAI, tc.body)
+		var result apicontract.SettingAI
+		if err := json.Unmarshal(data, &result); code != 0 || err != nil || result.Agent == nil ||
+			result.Agent.CapabilitiesDisabled != tc.want {
+			t.Fatalf("setAI %s: %d %s %v", tc.body, code, msg, err)
+		}
+		current := model.Conf.AI.Load()
+		if current.Agent.CapabilitiesDisabled != tc.want || current.Agent.CapabilityPolicy.Allows(id) ||
+			current.Agent.ApprovalPolicy.Decision(id, "") != "confirm" || !current.MCP.ExposurePolicy.Allows(id) {
+			t.Fatalf("unexpected capability, approval or MCP settings after %s", tc.body)
+		}
+	}
+}
 
 // TestAPIContractSettingAICapabilityOverrideClear 验证能力开关的提交协议：前端只提交改动的条目，
 // 补丁合并保留其他覆盖项，恢复默认时写入的空决策由规范化清除。

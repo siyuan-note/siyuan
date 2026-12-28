@@ -31,6 +31,7 @@ type FlashcardV2AdvancedClozeGroup struct {
 }
 
 type FlashcardV2AdvancedInlineOcclusion struct {
+	JoinPrevious bool   `json:"joinPrevious,omitempty" api:"optional"`
 	ID           string `json:"id" api:"optional,nullable"`
 	BlockID      string `json:"blockID" api:"optional,nullable"`
 	DisplayOrder int    `json:"displayOrder" api:"optional,nullable"`

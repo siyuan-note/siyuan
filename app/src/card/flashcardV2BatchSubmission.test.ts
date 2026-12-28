@@ -119,7 +119,7 @@ test("matching cards are updated in bounded batches and conflicted cards are ski
 test("batch menu shows the prototype icons and a short pause label with its explanation", async () => {
     for (const mobile of [false, true]) {
         const {items, lang, apply, requests} = harness("", mobile);
-        for (const [label, icon] of [[lang.tag, "iconTag"], [lang.flashcardEditLater, "iconClock"],
+        for (const [label, icon] of [[lang.flashcardTag, "iconTag"], [lang.flashcardEditLater, "iconClock"],
             [lang.flashcardReviewSet, "iconDeck"], [lang.flashcardReviewState, "iconPause"], [lang.setDueTime, "iconCalendar"],
             [lang.flashcardFlag, "iconFlag"], [lang.flashcardPreset, "iconSettings"], [lang.flashcardPriority, "iconUp"],
             [lang.removeCard, "iconTrashcan"], [lang.cancel, "iconClose"]]) {
@@ -302,7 +302,7 @@ test("desktop and mobile menu choices open configuration for just the checked ca
         const h = harness("", mobile);
         assert.equal(h.presentation, mobile ? "mobile" : "desktop");
         h.selectedCardIDs.delete("a");
-        h.apply(h.lang.tag);
+        h.apply(h.lang.flashcardTag);
         h.apply(h.lang.setDueTime);
         h.apply(h.lang.flashcardReviewSet);
         assert.deepEqual(h.forms, [["tags", ["b"]], ["due", ["b"]], ["membership", ["b"]]]);

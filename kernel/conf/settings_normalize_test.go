@@ -10,6 +10,16 @@ import (
 	"testing"
 )
 
+func TestNormalizeEditorRefCloseAction(t *testing.T) {
+	for _, entry := range []struct{ input, want int }{{-1, 0}, {0, 0}, {1, 1}, {2, 0}} {
+		editor := NewEditor()
+		editor.RefCloseAction = entry.input
+		if got := NormalizeEditor(editor).RefCloseAction; got != entry.want {
+			t.Fatalf("refCloseAction %d: got %d, want %d", entry.input, got, entry.want)
+		}
+	}
+}
+
 func TestNormalizeSettingsEditorCompatibility(t *testing.T) {
 	for _, entry := range []struct{ input, want int }{{-1, 64}, {0, 64}, {1, 1}, {63, 63}, {64, 64}, {95, 95}, {5120, 5120}, {5121, 5120}} {
 		editor := NewEditor()
@@ -152,6 +162,14 @@ func TestNormalizeSettingsRestoreDocPosition(t *testing.T) {
 }
 
 func TestNormalizeSettingsFlashcard(t *testing.T) {
+	for _, entry := range []struct{ input, want int }{{-1, 0}, {0, 0}, {1, 1}, {2, 2}, {3, 0}} {
+		flashcard := NewFlashcard()
+		flashcard.RatingButtonSize = entry.input
+		flashcard, warning := NormalizeFlashcard(flashcard)
+		if flashcard.RatingButtonSize != entry.want || warning != "" {
+			t.Fatalf("unexpected rating button size for %d: %+v, %s", entry.input, flashcard, warning)
+		}
+	}
 	for _, entry := range []struct{ input, want int }{{-1, 0}, {0, 0}, {1, 1}, {2, 2}, {3, 3}, {4, 0}} {
 		flashcard := NewFlashcard()
 		flashcard.OpenMode = entry.input

@@ -1387,7 +1387,7 @@ test("table cell editors preserve input, viewport and alignment, and consume tab
         "../util/tableCellRichContext.ts", "../util/tableCellRichSelection.ts", "../util/tableColumnWidth.ts",
         "../util/tableSelection.ts", "../util/tableRowHeight.ts", "../wysiwyg/tableVirtualization.ts",
         "../util/hasClosest.ts", "../wysiwyg/getBlock.ts", "../util/table.ts", "../wysiwyg/blockquote.ts",
-        "../wysiwyg/input.ts", "../wysiwyg/nativeTextMenu.ts", "tableCellRich.ts"]
+        "../util/tagReference.ts", "../wysiwyg/input.ts", "../wysiwyg/nativeTextMenu.ts", "tableCellRich.ts"]
         .map(file => compile(read(file))).join("\n") + "\n" + compile(selectionSource) + "\n" + compile(taskSource) +
         "\n" + compile(scrollTableRow.getText(tableHeight));
     const wysiwyg = createSourceFile("wysiwyg.ts", read("../wysiwyg/index.ts"));

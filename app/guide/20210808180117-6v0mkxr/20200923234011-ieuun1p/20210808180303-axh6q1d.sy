@@ -5,17 +5,32 @@
 	"Properties": {
 		"icon": "1f3a8",
 		"id": "20210808180303-axh6q1d",
-		"title": "Custom Appearance",
+		"title": "Customize the appearance",
 		"type": "doc",
-		"updated": "20261021001451"
+		"updated": "20261226112200"
 	},
 	"Children": [
+		{
+			"ID": "20261226081200-jvw42fo",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-jvw42fo",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Customize the interface and text"
+				}
+			],
+			"HeadingLevel": 2
+		},
 		{
 			"ID": "20240508004341-z4ugefi",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240508004341-z4ugefi",
-				"updated": "20240508004341"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -23,7 +38,7 @@
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20200924100110-vcg96wy",
 					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Icon"
+					"TextMarkTextContent": "Icon packs"
 				}
 			]
 		},
@@ -32,7 +47,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240508004341-6pgvimp",
-				"updated": "20240508004341"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -40,7 +55,80 @@
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20200924095938-a9p5450",
 					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Theme"
+					"TextMarkTextContent": "Themes"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-ah16vru",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-ah16vru",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "The global font under "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Appearance"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Content"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " applies to the interface and text without a separate font. If a character is missing, add a font that supports it to the relevant list."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-hcpccl0",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-hcpccl0",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "On desktop, "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "More"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Adaptive Width"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " overrides the width setting for the current document only."
 				}
 			]
 		},
@@ -50,7 +138,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261013113128-1if2gvn",
-				"updated": "20261021001451"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -64,12 +152,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261013113128-l0hhnte",
-				"updated": "20261021001451"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Enable "
+					"Data": "On desktop and on tablets in desktop mode, "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -105,7 +193,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to reduce spacing in desktop toolbars, tabs, navigation lists, menus and dialogs, including when using the desktop interface in the tablet app. The change takes effect immediately and is off by default. Editor text size, document and database content, exports and the mobile interface are unchanged."
+					"Data": " reduces interface spacing without changing the editor font size, document or database layouts, or exports."
 				}
 			]
 		},
@@ -129,26 +217,26 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261105114500-55128df",
-				"updated": "20261105114500"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Floating status bar"
+					"Data": "Block preview popovers"
 				}
 			]
 		},
 		{
-			"ID": "20261105114500-5b60db9",
+			"ID": "20261226081200-snzbmhl",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261105114500-5b60db9",
-				"updated": "20261105114500"
+				"id": "20261226081200-snzbmhl",
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "If you hide the desktop status bar, enable "
+					"Data": "If previews keep opening as you read, use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -171,7 +259,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Interface"
+					"TextMarkTextContent": "Controls"
 				},
 				{
 					"Type": "NodeText",
@@ -180,11 +268,29 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Show hidden status bar on hover in the bottom-right corner of the window"
+					"TextMarkTextContent": "Floating window trigger method"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to see it temporarily."
+					"Data": " to require "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Ctrl"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " ("
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "⌘"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " on macOS) while hovering."
 				}
 			]
 		}

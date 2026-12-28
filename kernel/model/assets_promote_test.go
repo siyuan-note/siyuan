@@ -75,6 +75,71 @@ func TestPromoteAssetsPreservesConflictingFiles(t *testing.T) {
 	read(local, "global version")
 }
 
+func TestAssetDownloadPromoteDocumentAssets(t *testing.T) {
+	fixture, full, partial, remote := prepareAssetDownloadDocumentTest(t)
+	const id = "20261118000001-abcdefg"
+	const sibling = "20261118000002-abcdefg"
+	box := fixture.box.ID
+	doc := treenode.NewTree(box, "/"+id+".sy", "/Local", "Local")
+	writeAssetDownloadDocumentTest(t, doc)
+	must := func(err error) {
+		t.Helper()
+		if err != nil {
+			t.Fatal(err)
+		}
+	}
+	check := func(name, want string) {
+		t.Helper()
+		data, err := os.ReadFile(filepath.Join(util.DataDir, name))
+		if want == "" {
+			if !os.IsNotExist(err) {
+				t.Fatalf("unexpected download or copy of %q: %q %v", name, data, err)
+			}
+		} else if err != nil || string(data) != want {
+			t.Fatalf("%q: got %q %v, want %q", name, data, err, want)
+		}
+	}
+	// 全局 file.bin 只有按需下载记录。局部同名文件不能覆盖它，也不需要下载相邻文档的附件。
+	for name, data := range map[string]string{
+		id + "/assets/file.bin": "local", sibling + "/assets/other.bin": "other", "assets/shared.bin": "shared",
+	} {
+		filename := filepath.Join(remote, box, name)
+		must(os.MkdirAll(filepath.Dir(filename), 0755))
+		must(os.WriteFile(filename, []byte(data), 0644))
+	}
+	_, err := full.Index("attachments", true, nil)
+	must(err)
+	_, _, err = full.Sync(nil)
+	must(err)
+	_, err = partial.Index("local", true, nil)
+	must(err)
+	_, _, err = partial.Sync(nil)
+	must(err)
+	recovery, _, err := partial.AssetDownloadChanges()
+	must(err)
+	must(partial.AcknowledgeAssetDownloadChanges(recovery))
+	local := filepath.Join(box, id, "assets", "file.bin")
+	other := filepath.Join(box, sibling, "assets", "other.bin")
+	check(local, "")
+	check("assets/file.bin", "")
+	if _, err = removeDoc(fixture.box, doc.Path, util.NewLute()); err == nil {
+		t.Fatal("document deletion bypassed a deferred attachment conflict")
+	}
+	if _, err = os.Stat(filepath.Join(util.DataDir, box, doc.Path)); err != nil {
+		t.Fatal(err)
+	}
+	check("assets/file.bin", "version one")
+	check(local, "local")
+	check(filepath.Join(box, "assets", "shared.bin"), "shared")
+	check(other, "")
+	check("assets/other.bin", "")
+	// 同名同内容允许复制，不能额外复制相邻文档的附件。
+	must(os.WriteFile(filepath.Join(util.DataDir, local), []byte("version one"), 0644))
+	must(copyDocAssetsToDataAssets(box, doc.Path))
+	check("assets/shared.bin", "shared")
+	check("assets/other.bin", "")
+}
+
 func TestRemoveDocStopsOnAssetConflict(t *testing.T) {
 	fixture := setupFileOperationTest(t)
 	previousHistory := util.HistoryDir

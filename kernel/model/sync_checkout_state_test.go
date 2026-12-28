@@ -226,7 +226,8 @@ func prepareSyncCheckoutStateTest(t *testing.T) *syncCheckoutTask {
 func TestSyncCheckoutSnapshotKeepsMovedDocumentsAsUpserts(t *testing.T) {
 	checkout := prepareSyncCheckoutStateTest(t)
 	const rootID = "20261021090001-moved01"
-	oldPath, newPath := "/box/"+rootID+".sy", "/box/parent/"+rootID+".sy"
+	const box = "/20261021090000-abcdefg"
+	oldPath, newPath := box+"/"+rootID+".sy", box+"/20261021090000-parent1/"+rootID+".sy"
 	checkout.upserts[newPath] = &entity.File{Path: newPath}
 	checkout.removes[oldPath] = &entity.File{Path: oldPath}
 	checkout.refreshedRoots = map[string]bool{rootID: false}

@@ -141,13 +141,6 @@ func (task *syncCheckoutTask) snapshotLocked(includeRoots bool) apicontract.Sync
 	return state
 }
 
-func checkoutDocumentID(path string) string {
-	if len(path) > 3 && path[len(path)-3:] == ".sy" {
-		return util.GetTreeID(path)
-	}
-	return ""
-}
-
 func ConfirmSyncCheckout(taskID, token string, saved bool) bool {
 	activeSyncCheckout.Lock()
 	defer activeSyncCheckout.Unlock()

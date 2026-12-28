@@ -10,10 +10,34 @@ import (
 	"io"
 	"io/fs"
 	"os"
+	"path"
 	"path/filepath"
+	"strings"
 
 	"github.com/siyuan-note/filelock"
 )
+
+// 全局附件可能尚未落盘。只补齐源目录里有同名文件的目标，随后由复制流程比较实际内容。
+// 文件与目录同名时直接报告冲突，不下载整个目录。在大小写不敏感的文件系统上也要匹配。
+func matchPromotedAsset(p string, targets map[string]bool) (bool, error) {
+	rel, global := strings.CutPrefix(p, "/assets/")
+	if !global {
+		return false, nil
+	}
+	rel = strings.ToLower(rel)
+	if dir, exists := targets[rel]; exists {
+		if dir {
+			return false, fmt.Errorf("local asset directory conflicts with existing global asset: %s", p)
+		}
+		return true, nil
+	}
+	for parent := path.Dir(rel); parent != "." && parent != "/"; parent = path.Dir(parent) {
+		if dir, exists := targets[parent]; exists && !dir {
+			return false, fmt.Errorf("local asset conflicts with existing global directory: %s", parent)
+		}
+	}
+	return false, nil
+}
 
 // A conflicting local asset must stop deletion, never replace an unrelated
 // global asset. Previously copied files can be reused when the user retries.

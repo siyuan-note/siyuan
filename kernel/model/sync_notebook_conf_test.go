@@ -21,6 +21,122 @@ import (
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
 
+func TestSyncNotebookDatabase(t *testing.T) {
+	const book = "/20260807000000-abcdefg"
+	for p, want := range map[string]bool{
+		"/storage/av/view.json":                  true,
+		book + "/storage/av/view.json":           true,
+		book + "/storage/av/other.txt":           false,
+		book + "/assets/storage/av/picture.json": false,
+		"/assets/storage/av/info.json":           false,
+		book + notebookConfSyncSuffix:            false,
+	} {
+		if syncNotebookDatabase(p) != want {
+			t.Fatalf("unexpected database classification: %s", p)
+		}
+	}
+}
+
+func TestSyncNotebookDocumentMove(t *testing.T) {
+	for _, scenario := range []string{"same", "cross", "new", "boundary"} {
+		t.Run(scenario, func(t *testing.T) {
+			writer, reader, remote := prepareAssetDownloadRepoTest(t)
+			Conf.NotebookCrypto = conf.NewNotebookCrypto()
+			must := func(err error) {
+				t.Helper()
+				if err != nil {
+					t.Fatal(err)
+				}
+			}
+			const fromBook = "20260807000000-abcdefg"
+			const otherBook = "20260807000001-abcdefg"
+			const childID = "20260807000002-abcdefg"
+			const parentID = "20260807000003-abcdefg"
+			const newID = "20260807000004-abcdefg"
+			const from = fromBook + "/" + childID
+			dest := fromBook
+			if scenario != "same" {
+				dest = otherBook
+			}
+			to := dest + "/" + parentID + "/" + childID
+			write := func(dir, p, body string) {
+				name := filepath.Join(dir, p)
+				must(os.MkdirAll(filepath.Dir(name), 0755))
+				must(os.WriteFile(name, []byte(body), 0644))
+			}
+			document := func(id, title string) string {
+				return `{"ID":"` + id + `","Type":"NodeDocument","Properties":{"id":"` + id + `","title":"` + title + `"},"Children":[]}`
+			}
+			syncRepo := func(r *dejavu.Repo) {
+				_, err := r.Index("publish", true, nil)
+				must(err)
+				_, _, err = r.Sync(nil)
+				must(err)
+				id, _, err := r.AssetDownloadChanges()
+				must(err)
+				must(r.AcknowledgeAssetDownloadChanges(id))
+			}
+			write(remote, syncIgnoreRulePath, "")
+			write(remote, fromBook+notebookConfSyncSuffix, `{"name":"One","closed":true}`)
+			config := `{"name":"Two","closed":true}`
+			if scenario == "boundary" {
+				config = `{"name":"Two","encrypted":true,"closed":true}`
+			}
+			createTarget := func() {
+				write(remote, otherBook+notebookConfSyncSuffix, config)
+				write(remote, dest+"/"+parentID+".sy", document(parentID, "Parent"))
+			}
+			if scenario != "new" {
+				createTarget()
+			}
+			write(remote, from+".sy", document(childID, "Previous"))
+			syncRepo(writer)
+			syncRepo(reader)
+
+			if scenario == "new" {
+				createTarget()
+			}
+			// 分别在普通笔记本中移动、跨本移动，或移除原文后在独立的加密笔记本中新增同 ID 文件。
+			if scenario == "boundary" {
+				must(os.Remove(filepath.Join(remote, from+".sy")))
+				write(remote, to+".sy", "independent")
+			} else {
+				must(os.MkdirAll(filepath.Dir(filepath.Join(remote, to)), 0755))
+				must(os.Rename(filepath.Join(remote, from+".sy"), filepath.Join(remote, to+".sy")))
+			}
+			syncRepo(writer)
+			additions := map[string]string{".sy": document(childID, "Modified"), "/" + newID + ".sy": document(newID, "New"), "/assets/photo.png": "new asset"}
+			for p, content := range additions {
+				write(util.DataDir, from+p, content)
+			}
+			reader, err := newRepository()
+			must(err)
+			reader.SetCheckoutHooks(dejavu.CheckoutHooks{Preflight: syncDocumentPreflight(reader), ReloadIgnoreLines: getSyncIgnoreLines})
+			syncRepo(reader)
+			syncRepo(writer)
+			for _, root := range []string{util.DataDir, remote} {
+				active := to
+				if scenario == "boundary" {
+					active = from
+					if raw, e := os.ReadFile(filepath.Join(root, to+".sy")); e != nil || string(raw) != "independent" {
+						t.Fatalf("crossed notebook boundary: %q %v", raw, e)
+					}
+				}
+				for p, content := range additions {
+					if data, e := os.ReadFile(filepath.Join(root, active+p)); e != nil || string(data) != content {
+						t.Fatalf("missing edit %s%s: %q %v", active, p, data, e)
+					}
+					if active != from {
+						if _, e := os.Stat(filepath.Join(root, from+p)); !os.IsNotExist(e) {
+							t.Fatalf("file left at old location %s: %v", p, e)
+						}
+					}
+				}
+			}
+		})
+	}
+}
+
 func TestSyncNotebookDeletionWithEdits(t *testing.T) {
 	for _, scenario := range []string{"cloud-deleted", "local-deleted", "manual-download", "deferred-asset", "deferred-purge", "deferred-reset", "local-only", "hidden"} {
 		t.Run(scenario, func(t *testing.T) {

@@ -48,9 +48,25 @@ func syncNotebookFileBoxID(path string) string {
 	return boxID
 }
 
-// 普通笔记本的绑定行和关联保存在全局数据库中，加密笔记本的数据库随笔记本目录一起归档。
+// 普通笔记本的绑定行和关联保存在全局数据库中。加密笔记本只删单篇文档时也需要保留本内数据库的原件。
 func syncNotebookDatabase(path string) bool {
-	return strings.HasPrefix(path, "/storage/av/") && strings.HasSuffix(path, ".json")
+	if !strings.HasSuffix(path, ".json") {
+		return false
+	}
+	if strings.HasPrefix(path, "/storage/av/") {
+		return true
+	}
+	box, rest, ok := strings.Cut(strings.TrimPrefix(path, "/"), "/")
+	return ok && strings.HasPrefix(rest, "storage/av/") && ast.IsNodeIDPattern(box)
+}
+
+// 普通笔记本共用文档 ID 空间。加密笔记本中相同的 ID 可能指向独立文档。
+func syncNotebookAllowsCrossMove(data []byte) bool {
+	return ordinarySyncNotebook(decodeSyncNotebookConf(data))
+}
+
+func ordinarySyncNotebook(cfg *conf.BoxConf) bool {
+	return cfg != nil && cfg.Name != "" && !cfg.Encrypted && cfg.BoxCrypt == nil
 }
 
 func syncConfigForNotebookFile(path string) string {
@@ -71,7 +87,7 @@ func recoverSyncedNotebookConfs(upserts []*entity.File, removed map[string]bool)
 	checked := map[string]bool{}
 	for _, file := range upserts {
 		// 附件需要归档，但单独收到附件不能作为恢复笔记本配置的依据。
-		if !strings.HasSuffix(file.Path, ".sy") || strings.Contains(file.Path, "/assets/") {
+		if checkoutDocumentID(file.Path) == "" {
 			continue
 		}
 		id := syncNotebookFileBoxID(file.Path)

@@ -2587,15 +2587,11 @@ func processSyncMergeResult(exit, byHand bool, mergeResult *dejavu.MergeResult, 
 			// 云端同步发生冲突时生成副本 https://github.com/siyuan-note/siyuan/issues/5687
 
 			for _, file := range mergeResult.ConflictCopyFiles() {
-				if !strings.HasSuffix(file.Path, ".sy") {
+				if checkoutDocumentID(file.Path) == "" {
 					continue
 				}
 
-				parts := strings.Split(file.Path[1:], "/")
-				if 2 > len(parts) {
-					continue
-				}
-				boxID := parts[0]
+				boxID, _, _ := strings.Cut(strings.TrimPrefix(file.Path, "/"), "/")
 				// 已分批完成索引的删除可能不再出现在 Removes 中。不能向已删除或缺少配置的目录写冲突副本。
 				if removedBoxConfs[boxID] || syncedBoxConfMissing(filepath.Join(util.DataDir, boxID)) {
 					continue
@@ -2625,9 +2621,8 @@ func processSyncMergeResult(exit, byHand bool, mergeResult *dejavu.MergeResult, 
 					continue
 				}
 				tree.Box = boxID
-				tree.Path = strings.TrimPrefix(file.Path, "/"+boxID)
-
-				previousPath := tree.Path
+				previousPath, sibling := syncConflictCopyPath(boxID, strings.TrimPrefix(file.Path, "/"+boxID))
+				tree.Path = previousPath
 				fromBoxDoc := IsBoxDocPath(boxID, previousPath)
 				if resetErr := resetTree(tree, "Conflicted", true); resetErr != nil {
 					logging.LogErrorf("reset conflicted document [%s] failed: %s", absPath, resetErr)
@@ -2644,7 +2639,7 @@ func processSyncMergeResult(exit, byHand bool, mergeResult *dejavu.MergeResult, 
 				needReloadFiletree = true
 				box := Conf.Box(boxID)
 				if nil != box {
-					if fromBoxDoc {
+					if fromBoxDoc || !sibling {
 						box.setSortByConf(path.Dir(tree.Path), tree.ID)
 					} else {
 						box.addSort(previousPath, tree.ID)
@@ -2693,6 +2688,12 @@ func processSyncMergeResult(exit, byHand bool, mergeResult *dejavu.MergeResult, 
 	removedBoxCryptoBackups := map[string]bool{}
 	for _, file := range mergeResult.Upserts {
 		upserts = append(upserts, file.Path)
+		if rootID := checkoutDocumentID(file.Path); rootID != "" {
+			if skipClosedSyncDocument(closedSyncedBoxes, file.Path, rootID) {
+				continue
+			}
+			upsertTrees++
+		}
 		if file.Path == "/storage/pinned-docs.json" {
 			needReloadFiletree = true
 		}
@@ -2745,10 +2746,6 @@ func processSyncMergeResult(exit, byHand bool, mergeResult *dejavu.MergeResult, 
 				needReloadPlugin = true
 				reloadPluginSet.Add(parts[2])
 			}
-		}
-
-		if strings.HasSuffix(file.Path, ".sy") {
-			upsertTrees++
 		}
 
 		if util.IsMobileContainer() && strings.HasPrefix(file.Path, "/assets/") {
@@ -2957,7 +2954,7 @@ func processSyncMergeResult(exit, byHand bool, mergeResult *dejavu.MergeResult, 
 	}
 	for boxID := range needIndexBoxes {
 		if box := Conf.GetBox(boxID); nil != box {
-			if box.Encrypted && box.Closed {
+			if box.Closed {
 				continue
 			}
 			if _, err := EnsureBoxDoc(boxID); nil != err {
@@ -3014,13 +3011,7 @@ func processSyncMergeResult(exit, byHand bool, mergeResult *dejavu.MergeResult, 
 		util.ReloadUI()
 	}
 
-	if len(closedSyncedBoxes) > 0 {
-		upserts = slices.DeleteFunc(upserts, func(name string) bool {
-			boxID, _, _ := strings.Cut(strings.TrimPrefix(name, "/"), "/")
-			return closedSyncedBoxes[boxID] && strings.HasSuffix(name, ".sy")
-		})
-	}
-	upsertRootIDs, removeRootIDs := incReindex(upserts, removes)
+	upsertRootIDs, removeRootIDs := incReindex(upserts, removes, closedSyncedBoxes)
 	indexOCRAssetTexts(changedOCRAssets, refreshAllOCRAssets)
 	if immediateIndex {
 		sql.FlushQueue()
@@ -3046,7 +3037,7 @@ func processSyncMergeResult(exit, byHand bool, mergeResult *dejavu.MergeResult, 
 		if 0 < mergeResult.ConflictCount() {
 			syConflict := false
 			for _, path := range mergeResult.ConflictPaths() {
-				if strings.HasSuffix(path, ".sy") {
+				if checkoutDocumentID(path) != "" {
 					syConflict = true
 					break
 				}
@@ -3342,6 +3333,7 @@ func newRepositoryWithAssetSourceLocked() (ret *dejavu.Repo, err error) {
 		IgnoreRulePath: syncIgnoreRulePath, HiddenDirectoryNames: []string{".siyuan"},
 		SyncDirectoryFromConfig:        syncNotebookConfBoxID,
 		SyncConfigForDocument:          syncConfigForNotebookFile,
+		AllowCrossDirectoryMove:        syncNotebookAllowsCrossMove,
 		SyncDirectoryMetadata:          syncNotebookDatabase,
 		OnSyncDirectoryRemoved:         archiveLocalNotebookFiles,
 		RepairWidgetPathsOnDownload:    true,

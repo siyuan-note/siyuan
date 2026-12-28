@@ -11,6 +11,7 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -522,25 +523,39 @@ func syncAdmission(boot, exit, byHand bool) (bool, string) {
 }
 
 // incReindex 增量重建索引。
-func incReindex(upserts, removes []string) (upsertRootIDs, removeRootIDs []string) {
+func incReindex(upserts, removes []string, closedBoxes map[string]bool) (upsertRootIDs, removeRootIDs []string) {
 	upsertRootIDs = []string{}
 	removeRootIDs = []string{}
 
 	util.IncBootProgress(3, util.BootStageSyncReindexing)
-	queueSyncedTagDeletes(removes, upserts)
-	removeRootIDs = removeIndexes(removes) // 先执行 remove，否则移动文档时 upsert 会被忽略，导致未被索引
+	nonDocument := func(name string) bool { return checkoutDocumentID(name) == "" }
+	upserts = slices.DeleteFunc(upserts, nonDocument)
+	removes = slices.DeleteFunc(removes, nonDocument)
+	// 移入已关闭笔记本的文档仍是有效的标签引用目标。先按完整的移动记录判断删除，再过滤待建索引的文档。
+	if len(removes) > 0 {
+		queueSyncedTagDeletes(removes, upserts)
+	}
+	if len(closedBoxes) > 0 {
+		upserts = slices.DeleteFunc(upserts, func(name string) bool {
+			boxID, _, _ := strings.Cut(strings.TrimPrefix(name, "/"), "/")
+			return closedBoxes[boxID]
+		})
+	}
+	removeRootIDs = removeIndexes(removes, true) // 移动时先清理旧位置的索引。
 	upsertRootIDs = upsertIndexes(upserts)
 
-	if 1 > len(removeRootIDs) {
-		removeRootIDs = []string{}
-	}
-	if 1 > len(upsertRootIDs) {
-		upsertRootIDs = []string{}
+	// 编辑器和移动端标签页按根 ID 识别文档。移动成功后只通知刷新，不再通知关闭。
+	if len(removeRootIDs) > 0 && len(upsertRootIDs) > 0 {
+		live := make(map[string]bool, len(upsertRootIDs))
+		for _, id := range upsertRootIDs {
+			live[id] = true
+		}
+		removeRootIDs = slices.DeleteFunc(removeRootIDs, func(id string) bool { return live[id] })
 	}
 	return
 }
 
-func removeIndexes(removeFilePaths []string) (removeRootIDs []string) {
+func removeIndexes(removeFilePaths []string, synced bool) (removeRootIDs []string) {
 	finishDocTreeChange := cache.BeginDocTreeMutation("")
 	defer finishDocTreeChange()
 	bootProgressPart := int32(10 / float64(len(removeFilePaths)))
@@ -550,6 +565,19 @@ func removeIndexes(removeFilePaths []string) (removeRootIDs []string) {
 		}
 
 		rootID := util.GetTreeID(removeFile)
+		var block *treenode.BlockTree
+		boxID := ""
+		if synced {
+			// 同步恢复可能重放旧位置的删除，不能清掉已经移动的文档或其他笔记本的同 ID 文档。
+			var rel string
+			boxID, rel, _ = strings.Cut(strings.TrimPrefix(removeFile, "/"), "/")
+			block = treenode.GetBlockTreeInBox(rootID, boxID)
+			if block != nil && (block.BoxID != boxID || block.Path != "/"+rel) {
+				continue
+			}
+		} else {
+			block = treenode.GetBlockTree(rootID)
+		}
 		removeRootIDs = append(removeRootIDs, rootID)
 
 		msg := fmt.Sprintf(Conf.Language(39), rootID)
@@ -558,8 +586,6 @@ func removeIndexes(removeFilePaths []string) (removeRootIDs []string) {
 		pushSyncStatusBar(msg)
 
 		cache.RemoveTreeData(rootID)
-		block := treenode.GetBlockTree(rootID)
-		boxID := ""
 		if nil != block {
 			boxID = block.BoxID
 			cache.RemoveDocIAL(block.Path)

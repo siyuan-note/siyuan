@@ -381,6 +381,14 @@ func rollbackDocHistory(historyPath string, removeOldDoc func(string, []byte) er
 	if encrypted && tree.Root.ID+".sy" != filepath.Base(historyPath) {
 		return errors.New("encrypted document history root ID does not match its filename")
 	}
+	// 移动后的现用文档属于另一本，回滚同步历史只能在原笔记本创建副本。
+	sharedSyncHistory := !encrypted && strings.HasSuffix(parts[0], "-"+HistoryOpSync)
+	var movedBlocks map[string]bool
+	if sharedSyncHistory && workingDoc == nil && !needResetTree {
+		if movedBlocks, err = movedSyncDocumentBlocks(boxID, rootID); err != nil {
+			return err
+		}
+	}
 	var unlockBoxTitle func()
 	if !needResetTree && IsBoxDoc(boxID, tree.ID) {
 		boxDocTitleNameLock.Lock()
@@ -413,6 +421,10 @@ func rollbackDocHistory(historyPath string, removeOldDoc func(string, []byte) er
 			srcAvPath := filepath.Join(historyDir, "storage", "av", avNode.AttributeViewID+".json")
 			// 加密笔记本的 AV 定义在笔记本级目录
 			destAvPath := filepath.Join(util.DataDir, "storage", "av", avNode.AttributeViewID+".json")
+			if sharedSyncHistory && filelock.IsExist(destAvPath) {
+				// 同步历史里的数据库快照供恢复缺失的数据库和绑定行使用，不能回滚其他行的后续编辑。
+				continue
+			}
 			if IsEncryptedBox(boxID) {
 				// 历史目录里 AV 也可能在 boxID 子目录下
 				boxSrcAvPath := filepath.Join(historyDir, boxID, "storage", "av", avNode.AttributeViewID+".json")
@@ -462,6 +474,11 @@ func rollbackDocHistory(historyPath string, removeOldDoc func(string, []byte) er
 		ids = append(ids, nodeID)
 	}
 	idMap := treenode.ExistBlockTreesInBox(ids, boxID)
+	for _, id := range ids {
+		if movedBlocks[id] {
+			idMap[id] = true
+		}
+	}
 	var duplicatedIDs []string
 	for nodeID, exist := range idMap {
 		if exist {
@@ -478,7 +495,11 @@ func rollbackDocHistory(historyPath string, removeOldDoc func(string, []byte) er
 	remappedIDs := map[string]string{}
 	for _, nodeID := range duplicatedIDs {
 		node := nodes[nodeID]
-		treenode.ResetNodeID(node)
+		if movedBlocks[rootID] {
+			setCopiedBlockID(node, ast.NewNodeID())
+		} else {
+			treenode.ResetNodeID(node)
+		}
 		remappedIDs[nodeID] = node.ID
 		if ast.NodeDocument == node.Type {
 			tree.ID = node.ID
@@ -527,7 +548,10 @@ func rollbackDocHistory(historyPath string, removeOldDoc func(string, []byte) er
 	if workingDoc != nil {
 		treenode.RemoveBlockTreesByRootID(boxID, rootID)
 	}
-	sql.RemoveTreeQueue(boxID, rootID)
+	// 普通笔记本共用搜索索引。生成副本后，原 ID 仍属于其他文档。
+	if workingDoc != nil || rootID == tree.ID {
+		sql.RemoveTreeQueue(boxID, rootID)
+	}
 	treenode.IndexBlockTree(tree)
 	av.BatchUpsertBlockRel(tree.Root.ChildrenByType(ast.NodeAttributeView))
 	sql.IndexTreeQueue(tree)
@@ -604,16 +628,15 @@ func loadTreeByData0(data []byte) (ret *parse.Tree, err error) {
 func getRollbackDockPath(boxID, historyPath string, workingDoc *treenode.BlockTree) (destPath, parentHPath string, err error) {
 	var parentID string
 	baseName := filepath.Base(historyPath)
-	var parentWorkingDoc *treenode.BlockTree
 	if nil != workingDoc {
 		parentID = path.Base(path.Dir(workingDoc.Path))
-		parentWorkingDoc = treenode.GetBlockTree(parentID)
 	} else {
 		parentID = filepath.Base(filepath.Dir(historyPath))
-		parentWorkingDoc = treenode.GetBlockTree(parentID)
 	}
 
-	if nil != parentWorkingDoc && !IsBoxDoc(boxID, parentWorkingDoc.RootID) {
+	// 父文档已跨本移动时，将副本放在原笔记本的根目录，避免创建没有父文档的目录。
+	parentWorkingDoc := treenode.GetBlockTreeInExactBox(parentID, boxID)
+	if parentWorkingDoc != nil && parentWorkingDoc.Type == "d" && !IsBoxDoc(boxID, parentWorkingDoc.RootID) {
 		// 父路径如果是文档，则恢复到父路径下
 		parentDir := strings.TrimSuffix(parentWorkingDoc.Path, ".sy")
 		parentDir = filepath.Join(util.DataDir, boxID, parentDir)
@@ -816,6 +839,9 @@ func rollbackNotebookHistory(historyPath string, copyHistory func(string, string
 			return err
 		}
 		if err = restoreLocalNotebookFiles(from, staging, boxID); err != nil {
+			return err
+		}
+		if err = remapSyncedNotebookHistory(staging, boxID); err != nil {
 			return err
 		}
 	}

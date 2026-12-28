@@ -39,6 +39,7 @@ func TestSyncCheckoutCancellationRefreshesDocumentIndex(t *testing.T) {
 		return
 	}
 	fixture, _, repo, _ := prepareAssetDownloadDocumentTest(t)
+	openSyncTestBox(t, fixture.box)
 	util.QueueDir = filepath.Join(util.TempDir, "queue")
 	util.DBPath = filepath.Join(util.TempDir, util.DBName)
 	util.HistoryDBPath = filepath.Join(util.TempDir, "history.db")

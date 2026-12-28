@@ -2432,7 +2432,8 @@ func removeDoc(box *Box, p string, luteEngine *lute.Lute) (ret *parse.Tree, err 
 	diagnostic.Stage("prepare local assets")
 	if !IsEncryptedBox(box.ID) {
 		assetParent := filepath.Dir(filepath.Join(util.DataDir, box.ID, p))
-		if err = EnsureAssetPrefixLocal(assetParent); err != nil {
+		// 文档可能引用同级共享资源。只补齐这些资源和将要删除的子树，跳过其他文档的子目录。
+		if err = ensureAssetPrefixesLocal(filepath.Join(assetParent, "assets"), filepath.Join(assetParent, ret.ID)); err != nil {
 			return nil, err
 		}
 	}

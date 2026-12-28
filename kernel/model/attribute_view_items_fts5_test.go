@@ -686,6 +686,8 @@ func setupAttributeViewItemsTest(t *testing.T, bound bool) (*fileOperationTestFi
 	t.Helper()
 	fixture := setupStructureTransactionTest(t)
 	setupFoldTransactionDatabase(t, fixture)
+	// 收集标签和恢复绑定行都会排队刷新数据库来源。等下方的事务清理结束后，再取消定时器并切换工作空间。
+	resetMemoryEventQueues(t)
 	oldLang, oldAVLangs, oldUndoLog := util.Lang, util.AttrViewLangs, GlobalUndoLog
 	util.Lang = "en"
 	util.AttrViewLangs = map[string]map[string]any{"en": {"key": "Key", "select": "Select", "table": "Table"}}

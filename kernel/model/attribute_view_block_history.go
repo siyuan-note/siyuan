@@ -102,11 +102,7 @@ func (tx *Transaction) restoreEmbeddedAttributeViewHistory(filename, boxID, avID
 	}
 	current, err := tx.readAttributeViewForMutation(avID, "", boxID)
 	if errors.Is(err, av.ErrViewNotFound) {
-		cache.RemoveAVDataInBox(avID, boxID)
-		if tx.attributeViewRollback.createdViews == nil {
-			tx.attributeViewRollback.createdViews = map[string]string{}
-		}
-		tx.attributeViewRollback.createdViews[boxID+"/"+avID] = boundAttributeViewHistoryPath(util.DataDir, boxID, avID)
+		tx.recordRestoredDatabase(boxID, avID)
 		current, err = av.NewAttributeView(avID), nil
 	}
 	if err != nil {
@@ -117,6 +113,14 @@ func (tx *Transaction) restoreEmbeddedAttributeViewHistory(filename, boxID, avID
 	}
 	return tx.saveAttributeViewFieldChanges(&attributeViewFieldsSnapshot{boxID: boxID},
 		map[string]*av.AttributeView{avID: current}, map[string]*av.AttributeView{avID: historical})
+}
+
+func (tx *Transaction) recordRestoredDatabase(boxID, id string) {
+	cache.RemoveAVDataInBox(id, boxID)
+	if tx.attributeViewRollback.createdViews == nil {
+		tx.attributeViewRollback.createdViews = map[string]string{}
+	}
+	tx.attributeViewRollback.createdViews[boxID+"/"+id] = boundAttributeViewHistoryPath(util.DataDir, boxID, id)
 }
 
 type attributeViewBacklinkRepair struct {
@@ -332,11 +336,32 @@ func (tx *Transaction) restoreBoundAttributeViewItems(historyDir, notebookID str
 		boxID = notebookID
 	}
 	before, after := map[string]*av.AttributeView{}, map[string]*av.AttributeView{}
-	load := func(id string) (*av.AttributeView, error) {
+	sharedSyncHistory := boxID == "" && strings.HasSuffix(filepath.Base(historyDir), "-"+HistoryOpSync)
+	missingViews := map[string]bool{}
+	load := func(id string, snapshot *av.AttributeView) (*av.AttributeView, error) {
 		if after[id] != nil {
 			return after[id], nil
 		}
 		current, err := tx.readAttributeViewForMutation(id, "", boxID)
+		if sharedSyncHistory && errors.Is(err, av.ErrViewNotFound) {
+			// 绑定段落和关联行可以独立于内嵌数据库所在的文档恢复。只在文件确实缺失时补回历史版本，
+			// 等全部绑定和关联检查通过后，再和其他数据库一起写入。
+			if _, statErr := os.Lstat(boundAttributeViewHistoryPath(util.DataDir, boxID, id)); !os.IsNotExist(statErr) {
+				return nil, err
+			}
+			if snapshot == nil {
+				snapshot, err = readBoundAttributeViewHistory(boundAttributeViewHistoryPath(historyDir, boxID, id), boxID, id)
+				if err != nil {
+					return nil, err
+				}
+			}
+			empty := av.NewAttributeView(id)
+			if empty.Spec >= av.SubItemsSpec && snapshot.Spec < empty.Spec {
+				snapshot.Spec = empty.Spec
+			}
+			before[id], after[id], missingViews[id] = empty, snapshot, true
+			return snapshot, nil
+		}
 		if err != nil {
 			return nil, err
 		}
@@ -358,7 +383,7 @@ func (tx *Transaction) restoreBoundAttributeViewItems(historyDir, notebookID str
 		if err != nil {
 			return err
 		}
-		current, err := load(id)
+		current, err := load(id, historical)
 		if err != nil {
 			return err
 		}
@@ -375,7 +400,7 @@ func (tx *Transaction) restoreBoundAttributeViewItems(historyDir, notebookID str
 				key := boxID + "/" + id
 				original := tx.attributeViewRollback.views[key]
 				_, created := tx.attributeViewRollback.createdViews[key]
-				if created || original != nil && original.GetBlockValue(existing.BlockID) == nil {
+				if created || missingViews[id] || original != nil && original.GetBlockValue(existing.BlockID) == nil {
 					restoredItems[id] = append(restoredItems[id], existing.BlockID)
 				}
 				continue
@@ -518,7 +543,7 @@ func (tx *Transaction) restoreBoundAttributeViewItems(historyDir, notebookID str
 				if !slices.Contains(itemIDs, value.BlockID) || value.Relation == nil || len(value.Relation.BlockIDs) == 0 {
 					continue
 				}
-				dest, err := load(relation.AvID)
+				dest, err := load(relation.AvID, nil)
 				if err != nil {
 					return err
 				}
@@ -557,7 +582,7 @@ func (tx *Transaction) restoreBoundAttributeViewItems(historyDir, notebookID str
 			if err != nil {
 				return err
 			}
-			source, err := load(sourceID)
+			source, err := load(sourceID, historical)
 			if err != nil {
 				return err
 			}
@@ -602,6 +627,9 @@ func (tx *Transaction) restoreBoundAttributeViewItems(historyDir, notebookID str
 	}
 	if len(restoredItems) == 0 && !restoredBindings {
 		return nil
+	}
+	for id := range missingViews {
+		tx.recordRestoredDatabase(boxID, id)
 	}
 	for _, view := range after {
 		regenAttrViewGroups(view)

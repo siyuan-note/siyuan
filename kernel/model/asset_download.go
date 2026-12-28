@@ -174,18 +174,38 @@ func EnsureAssetLocal(absPath string) error {
 
 // EnsureAssetPrefixLocal 补齐逻辑清单中的目录内容，不能仅遍历本地磁盘。
 func EnsureAssetPrefixLocal(absPrefix string) error {
-	prefix, err := dataRelativeAssetPath(absPrefix)
-	if err != nil {
-		return err
+	return ensureAssetPrefixesLocal(absPrefix)
+}
+
+func ensureAssetPrefixesLocal(absPrefixes ...string) error {
+	dirs := make([]string, 0, len(absPrefixes))
+	for _, abs := range absPrefixes {
+		prefix, err := dataRelativeAssetPath(abs)
+		if err != nil {
+			return err
+		}
+		dirs = append(dirs, strings.TrimSuffix(prefix, "/")+"/")
 	}
+	return ensureMatchingAssetsLocal(func(p string) (bool, error) {
+		for _, dir := range dirs {
+			if p == dir[:len(dir)-1] || strings.HasPrefix(p, dir) {
+				return true, nil
+			}
+		}
+		return false, nil
+	})
+}
+
+func ensureMatchingAssetsLocal(match func(string) (bool, error)) error {
 	files, err := deferredSyncAssets()
 	if err != nil || len(files) == 0 {
 		return err
 	}
-	prefixDir := strings.TrimSuffix(prefix, "/") + "/"
 	hasDeferred := false
 	for _, file := range files {
-		if file.Path == prefix || strings.HasPrefix(file.Path, prefixDir) {
+		if hit, matchErr := match(file.Path); matchErr != nil {
+			return matchErr
+		} else if hit {
 			hasDeferred = true
 			break
 		}
@@ -202,7 +222,9 @@ func EnsureAssetPrefixLocal(absPrefix string) error {
 	var paths []string
 	accessChecked := false
 	for _, file := range files {
-		if file.Path != prefix && !strings.HasPrefix(file.Path, prefixDir) {
+		if hit, matchErr := match(file.Path); matchErr != nil {
+			return matchErr
+		} else if !hit {
 			continue
 		}
 		if !accessChecked && repoFileNeedsDownload(file) {

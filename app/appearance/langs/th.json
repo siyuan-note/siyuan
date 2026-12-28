@@ -1,4 +1,5 @@
 {
+	"onboardingStart": "เริ่มใช้งาน",
 	"searchDocumentTags": "ค้นหาแท็ก (เลือกได้หลายแท็ก)",
 	"shorthandDailyNote": "บันทึกลงในบันทึกประจำวัน",
 	"shorthandDailyNoteTip": "เมื่อเปิดใช้งานจะเพิ่มแต่ละรายการต่อท้ายบันทึกของวันที่จด เมื่อสร้างบันทึกรายวันใหม่จะใช้แม่แบบของสมุดบันทึก",
@@ -331,7 +332,6 @@
 	"flashcardStatsMature": "ช่วงห่างตั้งแต่ 21 วันขึ้นไป",
 	"onboardingAppearance": "เลือกรูปแบบอินเทอร์เฟซ",
 	"onboardingAppearanceTip": "เปลี่ยนภายหลังได้ที่ การตั้งค่า - รูปลักษณ์",
-	"onboardingSkipAppearance": "ข้ามและเริ่มเขียน",
 	"flashcardResumePreviousReview": "ทบทวนต่อจากครั้งล่าสุด",
 	"flashcardChooseDeck": "เลือกสำรับ",
 	"flashcardPreferredDeck": "สำรับที่ต้องการ",

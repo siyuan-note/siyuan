@@ -1,4 +1,5 @@
 {
+	"onboardingStart": "Kom igång",
 	"searchDocumentTags": "Sök taggar (flerval)",
 	"shorthandDailyNote": "Spara i dagliga anteckningar",
 	"shorthandDailyNoteTip": "När funktionen är aktiverad läggs varje post till i anteckningen för den dag den skrevs. Nya dagliga anteckningar använder anteckningsbokens mall",
@@ -331,7 +332,6 @@
 	"flashcardStatsMature": "Intervall på 21 dagar eller mer",
 	"onboardingAppearance": "Välj utseende på gränssnittet",
 	"onboardingAppearanceTip": "Du kan ändra detta senare under Inställningar - Utseende",
-	"onboardingSkipAppearance": "Hoppa över och börja skriva",
 	"flashcardResumePreviousReview": "Återuppta senaste repetitionen",
 	"flashcardChooseDeck": "Välj kortlek",
 	"flashcardPreferredDeck": "Föredragen kortlek",

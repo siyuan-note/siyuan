@@ -1,4 +1,5 @@
 {
+	"onboardingStart": "Aan de slag",
 	"searchDocumentTags": "Zoeken (meerdere keuzes)",
 	"shorthandDailyNote": "Opslaan in dagnotities",
 	"shorthandDailyNoteTip": "Indien ingeschakeld wordt elke invoer toegevoegd aan de dagnotitie van de opnamedatum. Nieuwe dagnotities gebruiken de sjabloon van het notitieboek",
@@ -331,7 +332,6 @@
 	"flashcardStatsMature": "Interval van minimaal 21 dagen",
 	"onboardingAppearance": "Kies je interface",
 	"onboardingAppearanceTip": "Je kunt dit later wijzigen via Instellingen - Uiterlijk",
-	"onboardingSkipAppearance": "Overslaan en beginnen met schrijven",
 	"flashcardResumePreviousReview": "Laatste herhaling hervatten",
 	"flashcardChooseDeck": "Kies een stapel",
 	"flashcardPreferredDeck": "Voorkeursstapel",

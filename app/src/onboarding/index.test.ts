@@ -18,7 +18,7 @@ const setup = ({mobile = true, documentImportExport = true, chooseAppearance = f
     const window = Object.assign(events, {
         siyuan: {config, user: false, isPublish, languages: {onboardingWelcome: "Welcome", onboardingDescription: "First notebook", close: "Close",
             onboardingAppearance: "Choose your interface", onboardingAppearanceTip: "Change this later",
-            onboardingSkipAppearance: "Skip and start writing", entrySimple: "Simple", entryFull: "Full"}},
+            onboardingStart: "Get started", entrySimple: "Simple", entryFull: "Full"}},
         setTimeout: (callback: () => void) => callback(),
     });
     const entries: string[] = [];
@@ -33,13 +33,24 @@ const setup = ({mobile = true, documentImportExport = true, chooseAppearance = f
         className = "";
         innerHTML = "";
         error = {hidden: true};
-        appearance = {disabled: false, querySelector: () => this.error};
+        current = {textContent: ""};
+        pressed: Record<string, string> = {};
+        details = {open: true, querySelector: (selector: string) => selector === "summary" ? {focus() {}} : this.current};
+        options = ["simple", "full"].map(profile => ({
+            dataset: {type: "appearance", profile},
+            closest: (): typeof this.appearance => this.appearance,
+            setAttribute: (_key: string, value: string) => { this.pressed[profile] = value; },
+        }));
+        appearance = {disabled: false, querySelector: () => this.error, closest: () => this.details,
+            querySelectorAll: (): typeof this.options => this.options};
+        querySelector(): null { return null; }
         private listener: (event: {target: {closest: () => {
             dataset: {type: string, profile?: string}, closest: () => typeof this.appearance,
         }}}) => void;
         addEventListener(_name: string, listener: typeof this.listener) { this.listener = listener; }
         click(type: string, profile?: string) {
-            this.listener({target: {closest: () => ({dataset: {type, profile}, closest: () => this.appearance})}});
+            this.listener({target: {closest: () => type === "appearance" ? this.options.find(item => item.dataset.profile === profile) :
+                {dataset: {type, profile}, closest: () => this.appearance}}});
         }
         remove() { desktopCard = undefined; }
     }
@@ -195,13 +206,16 @@ test("onboarding keeps the import and guide actions and the desktop welcome card
     assert.deepEqual(desktop.entries, ["doc", "guide", "/api/system/dismissOnboarding"]);
 });
 
-test("new-workspace onboarding offers both profiles, applies the chosen profile, and closes after saving", async () => {
+test("onboarding puts sync first and returns from a profile change without closing", async () => {
     for (const mobile of [false, true]) {
         const f = setup({mobile, chooseAppearance: true});
         const {html, surface} = await f.openAppearance();
         assert.match(html, /data-profile="simple"/);
         assert.match(html, /data-profile="full"/);
-        assert.match(html, /Skip and start writing/);
+        assert.match(html, /Get started/);
+        assert.match(html, /data-type="sync"[\s\S]*data-type="import"[\s\S]*data-type="guide"[\s\S]*<details class="onboarding__appearance">/);
+        assert.match(html, /data-profile="full" aria-pressed="true"/);
+        assert.match(html, /class="onboarding__current">Full</);
         surface.click("appearance", "simple");
         surface.click("appearance", "full");
         assert.equal(surface.appearance.disabled, true);
@@ -210,22 +224,48 @@ test("new-workspace onboarding offers both profiles, applies the chosen profile,
         f.finishAppearance(true);
         await f.tick();
         assert.equal(f.config.appearance.entryVisibility.active, "simple");
-        assert.equal(f.config.onboarding.dismissed, true);
+        assert.equal(f.config.onboarding.dismissed, false);
+        assert.equal(surface.details.open, false);
+        assert.equal(surface.current.textContent, "Simple");
+        assert.deepEqual(surface.pressed, {simple: "true", full: "false"});
+        assert.equal(surface.appearance.disabled, false);
+        surface.click("close");
         assert.deepEqual(f.entries, ["doc", "appearance.entryVisibility.active=simple", "/api/system/dismissOnboarding"]);
     }
 });
 
-test("skipping or choosing the active profile starts writing without a settings write", async () => {
+test("starting directly or reselecting the current profile does not write settings", async () => {
     for (const mobile of [false, true]) {
         for (const action of ["close", "appearance"]) {
             const f = setup({mobile, chooseAppearance: true});
             const {surface} = await f.openAppearance();
-            surface.click(action, "full");
+            if (action === "appearance") {
+                surface.click(action, "full");
+                assert.equal(surface.details.open, false);
+                assert.equal(f.config.onboarding.dismissed, false);
+            }
+            surface.click("close");
             assert.equal(f.config.appearance.entryVisibility.active, "full");
             assert.equal(f.config.onboarding.dismissed, true);
             assert.deepEqual(f.entries, ["doc", "/api/system/dismissOnboarding"]);
         }
     }
+});
+
+test("mobile onboarding keeps the chosen profile after visiting sync settings", async () => {
+    const f = setup({chooseAppearance: true, activeProfile: "simple"});
+    const {html, surface} = await f.openAppearance();
+    assert.match(html, /data-profile="simple" aria-pressed="true"/);
+    surface.click("appearance", "full");
+    f.finishAppearance(true);
+    await f.tick();
+    assert.equal(surface.current.textContent, "Full");
+    surface.click("sync");
+    f.dialogs[0].finishClose();
+    f.back();
+    assert.match(f.dialogs[0].options.content, /data-profile="full" aria-pressed="true"/);
+    assert.equal(f.config.onboarding.dismissed, false);
+    assert.deepEqual(f.entries, ["doc", "appearance.entryVisibility.active=full", "programmatic", "sync", "close model"]);
 });
 
 test("a failed appearance save leaves the selection open and can be retried", async () => {
@@ -240,7 +280,9 @@ test("a failed appearance save leaves the selection open and can be retried", as
     surface.click("appearance", "simple");
     f.finishAppearance(true);
     await f.tick();
-    assert.equal(f.config.onboarding.dismissed, true);
+    assert.equal(f.config.onboarding.dismissed, false);
+    assert.equal(surface.details.open, false);
+    assert.equal(surface.error.hidden, true);
 });
 
 test("the welcome actions stay available without offering appearance on existing or restricted workspaces", async () => {

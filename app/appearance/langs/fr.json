@@ -1,4 +1,5 @@
 {
+	"onboardingStart": "Commencer",
 	"searchDocumentTags": "Recherche (choix multiple)",
 	"shorthandDailyNote": "Enregistrer dans les notes quotidiennes",
 	"shorthandDailyNoteTip": "Si cette option est activée chaque entrée est ajoutée à la note du jour de sa saisie. Les nouvelles notes quotidiennes utilisent le modèle du carnet",
@@ -331,7 +332,6 @@
 	"flashcardStatsMature": "Intervalle d’au moins 21 jours",
 	"onboardingAppearance": "Choisissez votre interface",
 	"onboardingAppearanceTip": "Vous pourrez la modifier dans Paramètres - Apparence",
-	"onboardingSkipAppearance": "Passer et commencer à écrire",
 	"flashcardResumePreviousReview": "Reprendre la dernière révision",
 	"flashcardChooseDeck": "Choisir un paquet",
 	"flashcardPreferredDeck": "Paquet préféré",

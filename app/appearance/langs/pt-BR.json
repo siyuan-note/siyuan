@@ -1,4 +1,5 @@
 {
+	"onboardingStart": "Começar",
 	"searchDocumentTags": "Buscar tags (seleção múltipla)",
 	"shorthandDailyNote": "Salvar nas notas diárias",
 	"shorthandDailyNoteTip": "Quando ativada esta opção adiciona cada entrada à nota do dia em que foi registrada. Novas notas diárias usam o modelo do caderno",
@@ -331,7 +332,6 @@
 	"flashcardStatsMature": "Intervalo de 21 dias ou mais",
 	"onboardingAppearance": "Escolha a interface",
 	"onboardingAppearanceTip": "Você pode mudar essa opção depois em Configurações - Aparência",
-	"onboardingSkipAppearance": "Pular e começar a escrever",
 	"flashcardResumePreviousReview": "Retomar a última revisão",
 	"flashcardChooseDeck": "Escolher baralho",
 	"flashcardPreferredDeck": "Baralho preferido",

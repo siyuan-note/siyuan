@@ -1,4 +1,5 @@
 {
+	"onboardingStart": "시작하기",
 	"searchDocumentTags": "태그 검색 (다중 선택 가능)",
 	"shorthandDailyNote": "데일리 노트에 저장",
 	"shorthandDailyNoteTip": "활성화하면 기록한 날짜의 데일리 노트 끝에 추가합니다. 새 데일리 노트에는 노트북의 템플릿을 적용합니다",
@@ -331,7 +332,6 @@
 	"flashcardStatsMature": "간격 21일 이상",
 	"onboardingAppearance": "인터페이스 선택",
 	"onboardingAppearanceTip": "나중에 설정 - 모양에서 변경할 수 있습니다",
-	"onboardingSkipAppearance": "건너뛰고 글쓰기 시작",
 	"flashcardResumePreviousReview": "지난 복습 이어서 하기",
 	"flashcardChooseDeck": "카드 묶음 선택",
 	"flashcardPreferredDeck": "선호 카드 묶음",

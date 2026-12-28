@@ -1,4 +1,5 @@
 {
+	"onboardingStart": "शुरू करें",
 	"searchDocumentTags": "टैग खोजें (बहु-चयन)",
 	"shorthandDailyNote": "दैनिक नोट में सहेजें",
 	"shorthandDailyNoteTip": "सक्षम होने पर हर प्रविष्टि उसके दर्ज होने के दिन के नोट में जुड़ती है। नए दैनिक नोट के लिए नोटबुक का टेम्पलेट इस्तेमाल होता है",
@@ -331,7 +332,6 @@
 	"flashcardStatsMature": "कम से कम 21 दिन का अंतराल",
 	"onboardingAppearance": "इंटरफ़ेस का रूप चुनें",
 	"onboardingAppearanceTip": "इसे बाद में सेटिंग्स - स्वरूप में बदल सकते हैं",
-	"onboardingSkipAppearance": "छोड़ें और लिखना शुरू करें",
 	"flashcardResumePreviousReview": "पिछली पुनरावृत्ति जारी रखें",
 	"flashcardChooseDeck": "डेक चुनें",
 	"flashcardPreferredDeck": "पसंदीदा डेक",

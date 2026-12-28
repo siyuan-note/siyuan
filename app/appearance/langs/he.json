@@ -1,4 +1,5 @@
 {
+	"onboardingStart": "התחלת השימוש",
 	"searchDocumentTags": "חיפוש תגים (בחירה מרובה)",
 	"shorthandDailyNote": "שמירה בהערות יומיות",
 	"shorthandDailyNoteTip": "כאשר האפשרות מופעלת כל רשומה מתווספת להערה של יום הרישום. הערות יומיות חדשות משתמשות בתבנית המחברת",
@@ -331,7 +332,6 @@
 	"flashcardStatsMature": "מרווח של 21 ימים ומעלה",
 	"onboardingAppearance": "בחירת מראה הממשק",
 	"onboardingAppearanceTip": "אפשר לשנות אותו בהמשך דרך הגדרות - מראה",
-	"onboardingSkipAppearance": "דילוג והתחלת כתיבה",
 	"flashcardResumePreviousReview": "המשך הסקירה האחרונה",
 	"flashcardChooseDeck": "בחירת חפיסה",
 	"flashcardPreferredDeck": "חפיסה מועדפת",

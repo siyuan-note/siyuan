@@ -1,4 +1,5 @@
 {
+	"onboardingStart": "Почни",
 	"searchDocumentTags": "Pretraga (višestruki izbor)",
 	"shorthandDailyNote": "Sačuvaj u dnevnim beleškama",
 	"shorthandDailyNoteTip": "Kada je uključeno svaki zapis se dodaje na kraj beleške za dan kada je nastao. Nove dnevne beleške koriste šablon sveske",
@@ -331,7 +332,6 @@
 	"flashcardStatsMature": "Размак од најмање 21 дана",
 	"onboardingAppearance": "Изаберите изглед интерфејса",
 	"onboardingAppearanceTip": "Касније га можете променити у Подешавања - Изглед",
-	"onboardingSkipAppearance": "Прескочи и почни да пишеш",
 	"flashcardResumePreviousReview": "Настави последње понављање",
 	"flashcardChooseDeck": "Изабери шпил",
 	"flashcardPreferredDeck": "Пожељни шпил",

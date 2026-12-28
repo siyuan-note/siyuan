@@ -1,4 +1,5 @@
 {
+	"onboardingStart": "Başla",
 	"searchDocumentTags": "Etiket ara (çoklu seçim)",
 	"shorthandDailyNote": "Günlük notlara kaydet",
 	"shorthandDailyNoteTip": "Etkinleştirildiğinde her kayıt oluşturulduğu günün notuna eklenir. Yeni günlük notlar defterin şablonunu kullanır",
@@ -331,7 +332,6 @@
 	"flashcardStatsMature": "21 gün veya daha uzun aralık",
 	"onboardingAppearance": "Arayüzünüzü seçin",
 	"onboardingAppearanceTip": "Bunu daha sonra Ayarlar - Görünüm bölümünden değiştirebilirsiniz",
-	"onboardingSkipAppearance": "Atla ve yazmaya başla",
 	"flashcardResumePreviousReview": "Son tekrara devam et",
 	"flashcardChooseDeck": "Deste seç",
 	"flashcardPreferredDeck": "Tercih edilen deste",

@@ -1,4 +1,5 @@
 {
+	"onboardingStart": "开始使用",
 	"searchDocumentTags": "搜索标签（可多选）",
 	"shorthandDailyNote": "保存到日记",
 	"shorthandDailyNoteTip": "启用后按记录日期追加到日记末尾，新建日记时使用所选笔记本的日记模板",
@@ -331,7 +332,6 @@
 	"flashcardStatsMature": "间隔至少 21 天",
 	"onboardingAppearance": "选择界面方案",
 	"onboardingAppearanceTip": "之后可以在设置 - 外观中切换",
-	"onboardingSkipAppearance": "跳过，开始使用",
 	"flashcardResumePreviousReview": "继续上次复习",
 	"flashcardChooseDeck": "选择卡包",
 	"flashcardPreferredDeck": "首选卡包",

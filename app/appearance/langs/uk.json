@@ -1,4 +1,5 @@
 {
+	"onboardingStart": "Почати роботу",
 	"searchDocumentTags": "Пошук (мультивибір)",
 	"shorthandDailyNote": "Зберігати в щоденних нотатках",
 	"shorthandDailyNoteTip": "Після ввімкнення запис додається в кінець нотатки за день його створення. Нові щоденні нотатки використовують шаблон записника",
@@ -331,7 +332,6 @@
 	"flashcardStatsMature": "Інтервал від 21 дня",
 	"onboardingAppearance": "Виберіть вигляд інтерфейсу",
 	"onboardingAppearanceTip": "Його можна змінити пізніше в розділі Налаштування - Вигляд",
-	"onboardingSkipAppearance": "Пропустити й почати писати",
 	"flashcardResumePreviousReview": "Продовжити останнє повторення",
 	"flashcardChooseDeck": "Вибрати колоду",
 	"flashcardPreferredDeck": "Бажана колода",

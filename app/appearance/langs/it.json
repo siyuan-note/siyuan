@@ -1,4 +1,5 @@
 {
+	"onboardingStart": "Inizia",
 	"searchDocumentTags": "Cerca tag (scelta multipla)",
 	"shorthandDailyNote": "Salva nelle note giornaliere",
 	"shorthandDailyNoteTip": "Se attiva questa opzione aggiunge ogni voce alla nota del giorno di registrazione. Le nuove note giornaliere usano il modello del taccuino",
@@ -331,7 +332,6 @@
 	"flashcardStatsMature": "Intervallo di almeno 21 giorni",
 	"onboardingAppearance": "Scegli l’interfaccia",
 	"onboardingAppearanceTip": "Puoi cambiarla in seguito in Impostazioni - Aspetto",
-	"onboardingSkipAppearance": "Salta e inizia a scrivere",
 	"flashcardResumePreviousReview": "Riprendi l’ultimo ripasso",
 	"flashcardChooseDeck": "Scegli mazzo",
 	"flashcardPreferredDeck": "Mazzo preferito",

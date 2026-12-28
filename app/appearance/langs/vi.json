@@ -1,4 +1,5 @@
 {
+	"onboardingStart": "Bắt đầu",
 	"searchDocumentTags": "Tìm thẻ (chọn nhiều)",
 	"shorthandDailyNote": "Lưu vào ghi chú hàng ngày",
 	"shorthandDailyNoteTip": "Khi bật mỗi mục được thêm vào cuối ghi chú của ngày ghi chép. Ghi chú hàng ngày mới dùng mẫu của sổ ghi chép",
@@ -331,7 +332,6 @@
 	"flashcardStatsMature": "Khoảng cách từ 21 ngày trở lên",
 	"onboardingAppearance": "Chọn giao diện",
 	"onboardingAppearanceTip": "Bạn có thể đổi sau trong Cài đặt - Giao diện",
-	"onboardingSkipAppearance": "Bỏ qua và bắt đầu viết",
 	"flashcardResumePreviousReview": "Tiếp tục phiên ôn tập trước",
 	"flashcardChooseDeck": "Chọn bộ thẻ",
 	"flashcardPreferredDeck": "Bộ thẻ ưu tiên",

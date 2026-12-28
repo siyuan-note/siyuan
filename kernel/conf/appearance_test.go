@@ -54,7 +54,7 @@ func TestAppearanceEntryVisibilityDefaults(t *testing.T) {
 	for _, mobile := range []bool{false, true} {
 		appearance := NormalizeAppearance(NewAppearanceForContainer(mobile), mobile)
 		if appearance.EntryVisibility.Active != EntryVisibilityProfileFull || len(appearance.EntryVisibility.Profiles) != 0 {
-			t.Fatalf("new workspace should use the full profile (mobile=%v): %+v", mobile, appearance.EntryVisibility)
+			t.Fatalf("base appearance should use the full profile (mobile=%v): %+v", mobile, appearance.EntryVisibility)
 		}
 	}
 }

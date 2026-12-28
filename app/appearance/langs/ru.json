@@ -1,4 +1,5 @@
 {
+	"onboardingStart": "Начать работу",
 	"searchDocumentTags": "Поиск тегов (мультивыбор)",
 	"shorthandDailyNote": "Сохранять в ежедневных заметках",
 	"shorthandDailyNoteTip": "При включении запись добавляется в конец заметки за день её создания. Для новых ежедневных заметок используется шаблон блокнота",
@@ -331,7 +332,6 @@
 	"flashcardStatsMature": "Интервал от 21 дня",
 	"onboardingAppearance": "Выберите вид интерфейса",
 	"onboardingAppearanceTip": "Его можно изменить позже в разделе Настройки - Внешний вид",
-	"onboardingSkipAppearance": "Пропустить и начать писать",
 	"flashcardResumePreviousReview": "Продолжить последнее повторение",
 	"flashcardChooseDeck": "Выбрать колоду",
 	"flashcardPreferredDeck": "Предпочтительная колода",

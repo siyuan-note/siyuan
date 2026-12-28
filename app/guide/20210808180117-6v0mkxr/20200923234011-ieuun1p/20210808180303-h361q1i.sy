@@ -292,7 +292,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "If you skip profile selection in a new empty workspace, SiYuan uses Full."
+					"Data": "New empty workspaces use the Simple profile by default. You can switch to Full on the welcome screen."
 				}
 			]
 		},

@@ -52,6 +52,7 @@ for (const path of ["src/layout/dock/Outline.ts", "src/mobile/dock/MobileOutline
         const items = new Map<string, IMenu>();
         const menu = {element: {setAttribute: () => {}}, append: (item: IMenu) => items.set(item.id, item)};
         const levels: number[] = [];
+        const requests: Array<(response: unknown) => void> = [];
         const protyle = {block: {rootID: "doc"}, disabled: true, element: {isConnected: true},
             wysiwyg: {element: {querySelector: () => ({})}}};
         const editor = {protyle};
@@ -61,6 +62,7 @@ for (const path of ["src/layout/dock/Outline.ts", "src/mobile/dock/MobileOutline
             getSelection: (): Selection => null, checkFold: () => {},
             toggleMenu: ({build}: {build: (menu: unknown, session: unknown) => void}) => build(menu, {show: () => {}}),
             MenuItem: class {element: IMenu; constructor(item: IMenu) { this.element = item; }},
+            fetchPost: (_url: string, _body: unknown, callback: (response: unknown) => void) => requests.push(callback),
             turnsIntoTransaction: ({level}: {level: number}) => levels.push(level),
         };
         const batch = {} as typeof import("../protyle/util/headingBatch");
@@ -71,13 +73,14 @@ for (const path of ["src/layout/dock/Outline.ts", "src/mobile/dock/MobileOutline
         const Harness = runInNewContext(`${compiled}\nHarness;`, context);
         const outline = new Harness();
         outline.blockId = "doc";
+        outline.tree = {element: {querySelector: () => ({})}};
         outline.selectHeading = outline.setCurrentById = () => {};
         const open = () => outline.showContextMenu({getAttribute: () => "heading", getBoundingClientRect: () => ({})}, {type: "contextmenu"});
         open();
         for (const id of ["copyHeadings1", "expandAll", "foldAll"]) {
             assert.ok(items.has(id));
         }
-        for (const id of ["upgrade", "downgrade", "headingBatch", "insertSameLevelHeadingBefore", "cutHeadings1", "deleteHeadings1"]) {
+        for (const id of ["upgrade", "downgrade", "tWithSubtitle", "headingBatch", "insertSameLevelHeadingBefore", "cutHeadings1", "deleteHeadings1"]) {
             assert.ok(!items.has(id));
         }
         protyle.disabled = false;
@@ -88,7 +91,13 @@ for (const path of ["src/layout/dock/Outline.ts", "src/mobile/dock/MobileOutline
         };
         changeLevels();
         assert.deepEqual(levels, [1, 3]);
+        const convert = items.get("tWithSubtitle").submenu.find(item => item.id === "heading1");
+        convert.click(undefined, undefined);
+        assert.equal(requests.length, 1);
         protyle.disabled = true;
+        requests[0]({data: {doOperations: [{action: "update", id: "heading", data: "new"}], undoOperations: []}});
+        convert.click(undefined, undefined);
+        assert.equal(requests.length, 1);
         changeLevels();
         assert.deepEqual(levels, [1, 3]);
     });

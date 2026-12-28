@@ -1090,25 +1090,11 @@ export class Outline extends Model {
                         });
                     });
                     const headingSubMenu = [];
-                    if (currentLevel !== 1) {
-                        headingSubMenu.push(this.genHeadingTransform(id, 1));
+                    for (let level = 1; level <= 6; level++) {
+                        if (level !== currentLevel) {
+                            headingSubMenu.push(this.genHeadingTransform(id, level, protyle, canEdit));
+                        }
                     }
-                    if (currentLevel !== 2) {
-                        headingSubMenu.push(this.genHeadingTransform(id, 2));
-                    }
-                    if (currentLevel !== 3) {
-                        headingSubMenu.push(this.genHeadingTransform(id, 3));
-                    }
-                    if (currentLevel !== 4) {
-                        headingSubMenu.push(this.genHeadingTransform(id, 4));
-                    }
-                    if (currentLevel !== 5) {
-                        headingSubMenu.push(this.genHeadingTransform(id, 5));
-                    }
-                    if (currentLevel !== 6) {
-                        headingSubMenu.push(this.genHeadingTransform(id, 6));
-                    }
-
                     if (headingSubMenu.length > 0) {
                         window.siyuan.menus.menu.append(new MenuItem({
                             id: "tWithSubtitle",
@@ -1457,30 +1443,21 @@ export class Outline extends Model {
     /**
      * 生成标题级别转换菜单项
      */
-    private genHeadingTransform(id: string, level: number) {
+    private genHeadingTransform(id: string, level: number, protyle: IProtyle, canEdit: () => boolean) {
         return {
             id: "heading" + level,
             iconHTML: "",
             icon: "iconHeading" + level,
             label: window.siyuan.languages["heading" + level],
             click: () => {
-                let protyle: IProtyle;
-                getAllModels().editor.find(editItem => {
-                    if (editItem.editor.protyle.block.rootID === this.blockId) {
-                        protyle = editItem.editor.protyle;
-                        return true;
-                    }
-                });
-
-                if (!protyle) {
+                if (!canEdit()) {
                     return;
                 }
-
                 fetchPost("/api/block/getHeadingLevelTransaction", {
                     id,
                     level
                 }, (response) => {
-                    if (!response.data?.doOperations?.length) {
+                    if (!canEdit() || !response.data?.doOperations?.length || !response.data.undoOperations) {
                         return;
                     }
                     applyHeadingLevelUpdates(protyle, response.data.doOperations, mathRender);
@@ -1493,7 +1470,9 @@ export class Outline extends Model {
                         operation.action === "unfoldHeading");
                     transaction(protyle, response.data.doOperations, response.data.undoOperations, hasUnfoldOperation ? {
                         callback() {
-                            applyHeadingLevelUpdates(protyle, childUpdateOperations, mathRender);
+                            if (canEdit()) {
+                                applyHeadingLevelUpdates(protyle, childUpdateOperations, mathRender);
+                            }
                         }
                     } : undefined);
                 });

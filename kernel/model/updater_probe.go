@@ -18,6 +18,7 @@ import (
 	"time"
 
 	"github.com/imroc/req/v3"
+	"github.com/siyuan-note/httpclient"
 	"github.com/siyuan-note/logging"
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
@@ -200,7 +201,8 @@ func (p *installPkgProbe) run(installDir string, metadata *installPackageMetadat
 
 func newInstallPkgClient() *req.Client {
 	// 整次下载由上下文限时，避免客户端默认的两分钟超时提前中断有效连接。
-	return req.C().SetTimeout(0).SetTLSHandshakeTimeout(7 * time.Second).DisableInsecureSkipVerify().SetUserAgent(util.UserAgent)
+	return req.C().SetProxy(httpclient.ProxyFromEnvironment).
+		SetTimeout(0).SetTLSHandshakeTimeout(7 * time.Second).DisableInsecureSkipVerify().SetUserAgent(util.UserAgent)
 }
 
 // open 打开下载连接，校验响应状态与内容编码，返回可继续读取的响应体。

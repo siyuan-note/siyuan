@@ -113,6 +113,31 @@ func assertInstallPkgDownloaded(t *testing.T, dir string, want []byte) {
 	}
 }
 
+func TestInstallPkgClientUsesCurrentProxy(t *testing.T) {
+	t.Setenv("HTTPS_PROXY", "http://127.0.0.1:7890")
+	t.Setenv("NO_PROXY", "<local>")
+	resolve := newInstallPkgClient().GetTransport().Proxy
+	check := func(target, want string) {
+		t.Helper()
+		request, err := http.NewRequest(http.MethodGet, target, nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		proxy, err := resolve(request)
+		got := ""
+		if proxy != nil {
+			got = proxy.String()
+		}
+		if err != nil || got != want {
+			t.Fatalf("proxy for %s = %q, %v, want %q", target, got, err, want)
+		}
+	}
+	check("https://updates.example/pkg", "http://127.0.0.1:7890")
+	check("https://nas/pkg", "")
+	t.Setenv("HTTPS_PROXY", "http://127.0.0.1:7891")
+	check("https://updates.example/pkg", "http://127.0.0.1:7891")
+}
+
 // 探测阶段必须保留完整的读取块：丢弃越界字节会让安装包缺数据，胜出源续读后校验必然失败。
 func TestInstallPkgProbeAppendRetainsWholeChunk(t *testing.T) {
 	probe := newInstallPkgProbe(context.Background(), "https://example.invalid/pkg", 5, make(chan *installPkgProbe, 1))

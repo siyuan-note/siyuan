@@ -28,6 +28,17 @@ var bazaarDownloadCloudServer = util.GetCloudServer
 var bazaarDownloadFileServer = util.BazaarOSSServer
 var packageInstallLock = semaphore.NewWeighted(1)
 
+// TryLockPackageInstall 尝试获取安装锁，成功后包目录不会被安装或卸载改动，直到调用 UnlockPackageInstall。安装锁已被占用时立即返回
+// false，因此可以在持有其他锁时调用。
+func TryLockPackageInstall() bool {
+	return packageInstallLock.TryAcquire(1)
+}
+
+// UnlockPackageInstall 释放由 TryLockPackageInstall 获取的安装锁。
+func UnlockPackageInstall() {
+	packageInstallLock.Release(1)
+}
+
 // downloadBazaarFile 下载集市文件
 func downloadBazaarFile(repoURLHash string, pushProgress bool) (data []byte, err error) {
 	v, err, _ := downloadPackageFlight.Do(repoURLHash, func() (any, error) {

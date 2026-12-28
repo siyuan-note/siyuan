@@ -505,20 +505,26 @@ func getPetals0() (ret []*Petal) {
 		return
 	}
 
-	var tmp []*Petal
-	pluginsDir := filepath.Join(util.DataDir, "plugins")
-	for _, petal := range ret {
-		pluginJSONPath := filepath.Join(pluginsDir, petal.Name, "plugin.json")
-		if filelock.IsExist(pluginJSONPath) {
-			tmp = append(tmp, petal)
-		} else {
-			// 插件不存在时，删除对应的持久化信息
-			bazaar.RemovePackageInfo("plugins", petal.Name)
-		}
+	missing := func(petal *Petal) bool {
+		return !filelock.IsExist(filepath.Join(util.DataDir, "plugins", petal.Name, "plugin.json"))
 	}
-	if len(tmp) != len(ret) {
-		savePetals0(tmp)
-		ret = tmp
+	// 更新插件时，旧目录移走之后、新目录就位之前清单暂时不存在，因此只在获取安装锁之后重新检查并清理。安装锁被占用时保留全部记录，由
+	// 之后的读取清理；不能等待安装锁，因为持有安装锁的操作可能正在等待 petalsStoreLock。
+	if slices.ContainsFunc(ret, missing) && bazaar.TryLockPackageInstall() {
+		defer bazaar.UnlockPackageInstall()
+		var tmp []*Petal
+		for _, petal := range ret {
+			if missing(petal) {
+				// 插件不存在时，删除对应的持久化信息
+				bazaar.RemovePackageInfo("plugins", petal.Name)
+			} else {
+				tmp = append(tmp, petal)
+			}
+		}
+		if len(tmp) != len(ret) {
+			savePetals0(tmp)
+			ret = tmp
+		}
 	}
 	if 1 > len(ret) {
 		ret = []*Petal{}

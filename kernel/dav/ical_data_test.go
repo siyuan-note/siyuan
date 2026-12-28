@@ -273,3 +273,40 @@ func TestCalendarDataExpandAllDayAcrossDST(t *testing.T) {
 		t.Fatal("time-range filter matched 1 hour past midnight after the spring-forward day")
 	}
 }
+
+// 圣地亚哥在 2026-09-05 23:59:59 后直接进入 09-06 01:00:00，切换点为 04:00 UTC。
+func TestCalendarDataExpandAllDayAtMidnightTransition(t *testing.T) {
+	loc, err := time.LoadLocation("America/Santiago")
+	if err != nil {
+		t.Fatal(err)
+	}
+	calendar := testCalendar(t, "BEGIN:VEVENT", "UID:midnight", "DTSTAMP:20260901T000000Z",
+		"DTSTART;VALUE=DATE:20260904", "DTEND;VALUE=DATE:20260905", "RRULE:FREQ=DAILY;COUNT=3", "END:VEVENT")
+	got := testCalendarData(t, `<C:expand start="20260905T040000Z" end="20260907T030000Z"/>`).Render(calendar, loc)
+	want := []string{
+		"DTSTART;VALUE=DATE:20260905 DTEND;VALUE=DATE:20260906 RECURRENCE-ID;VALUE=DATE:20260905",
+		"DTSTART;VALUE=DATE:20260906 DTEND;VALUE=DATE:20260907 RECURRENCE-ID;VALUE=DATE:20260906",
+	}
+	if instances := testExpandedSummaries(got); strings.Join(instances, "\n") != strings.Join(want, "\n") {
+		t.Fatalf("expanded instances:\n%s\nwant:\n%s", strings.Join(instances, "\n"), strings.Join(want, "\n"))
+	}
+
+	// 分别验证显式结束日期、按天指定的时长和默认一天的事件，避免相邻实例掩盖区间错误。
+	for _, end := range []string{"DTEND;VALUE=DATE:20260905", "DURATION:P1D", ""} {
+		lines := []string{"BEGIN:VEVENT", "UID:before", "DTSTAMP:20260901T000000Z", "DTSTART;VALUE=DATE:20260904", "RRULE:FREQ=DAILY;COUNT=2"}
+		if end != "" {
+			lines = append(lines, end)
+		}
+		before := testCalendar(t, append(lines, "END:VEVENT")...)
+		if !testFilter(t, eventRange("20260906T033000Z", "20260906T040000Z")).Match(before, loc) ||
+			testFilter(t, eventRange("20260906T040000Z", "20260906T043000Z")).Match(before, loc) {
+			t.Fatalf("wrong boundary before midnight transition for %q", end)
+		}
+	}
+	onTransition := testCalendar(t, "BEGIN:VEVENT", "UID:transition", "DTSTAMP:20260901T000000Z",
+		"DTSTART;VALUE=DATE:20260906", "DURATION:P1D", "RDATE;VALUE=DATE:20260908", "EXDATE;VALUE=DATE:20260908", "END:VEVENT")
+	if !testFilter(t, eventRange("20260906T040000Z", "20260906T043000Z")).Match(onTransition, loc) ||
+		testFilter(t, eventRange("20260907T030000Z", "20260909T030000Z")).Match(onTransition, loc) {
+		t.Fatal("expected a single 23-hour all-day instance")
+	}
+}

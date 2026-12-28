@@ -142,7 +142,11 @@ func isDateValue(prop *ical.Prop) bool {
 func (c *icalContext) parseValue(value, tzid string, date bool) (time.Time, error) {
 	value = strings.TrimSpace(value)
 	if date {
-		return time.ParseInLocation(icalDateFormat, value, c.floating)
+		day, err := time.Parse(icalDateFormat, value)
+		if err != nil {
+			return time.Time{}, err
+		}
+		return dateStart(day, c.floating), nil
 	}
 	if strings.HasSuffix(value, "Z") {
 		return time.ParseInLocation(icalDateTimeUTCFormat, value, time.UTC)
@@ -233,12 +237,27 @@ func (c *icalContext) componentTimes(comp *ical.Component) (t componentTimes) {
 	return
 }
 
-// calendarDays 返回 from 与 to 在 from 所在时区下的日历天数差，避免夏令时切换导致 23/25 小时日偏移。
-func calendarDays(from, to time.Time) int {
-	to = to.In(from.Location())
-	fromUTC := time.Date(from.Year(), from.Month(), from.Day(), 0, 0, 0, 0, time.UTC)
-	toUTC := time.Date(to.Year(), to.Month(), to.Day(), 0, 0, 0, 0, time.UTC)
-	return int(toUTC.Sub(fromUTC) / (24 * time.Hour))
+// dateUTC 用 UTC 零点表示日历日期，避免本地夏令时切换影响日期运算和重复规则。
+func dateUTC(t time.Time) time.Time {
+	year, month, day := t.Date()
+	return time.Date(year, month, day, 0, 0, 0, 0, time.UTC)
+}
+
+// dateStart 返回指定日期在当地的起点。午夜跳到夏令时时，time.Date 可能把不存在的零点
+// 归到前一天，此时取时区切换后的第一个有效时刻。
+func dateStart(date time.Time, loc *time.Location) time.Time {
+	year, month, day := date.Date()
+	start := time.Date(year, month, day, 0, 0, 0, 0, loc)
+	if start.Day() != day {
+		if _, next := start.ZoneBounds(); !next.IsZero() && next.Day() == day {
+			return next
+		}
+	}
+	return start
+}
+
+func addDateDays(t time.Time, days int) time.Time {
+	return dateStart(dateUTC(t).AddDate(0, 0, days), t.Location())
 }
 
 // shiftTo 返回把基准时间从 from 平移到 to 后的实例时间；DATE 值按日历天数平移，其余按耗时平移。
@@ -246,28 +265,22 @@ func (t componentTimes) shiftTo(from, to time.Time) componentTimes {
 	d := to.Sub(from)
 	var days int
 	if t.startIsDate || t.endIsDate || t.dueIsDate {
-		days = calendarDays(from, to)
+		days = int((dateUTC(to.In(from.Location())).Unix() - dateUTC(from).Unix()) / 86400)
+	}
+	shift := func(value time.Time, date bool) time.Time {
+		if date {
+			return addDateDays(value, days)
+		}
+		return value.Add(d)
 	}
 	if t.hasStart {
-		if t.startIsDate {
-			t.start = t.start.AddDate(0, 0, days)
-		} else {
-			t.start = t.start.Add(d)
-		}
+		t.start = shift(t.start, t.startIsDate)
 	}
 	if t.hasEnd {
-		if t.endIsDate {
-			t.end = t.end.AddDate(0, 0, days)
-		} else {
-			t.end = t.end.Add(d)
-		}
+		t.end = shift(t.end, t.endIsDate)
 	}
 	if t.hasDue {
-		if t.dueIsDate {
-			t.due = t.due.AddDate(0, 0, days)
-		} else {
-			t.due = t.due.Add(d)
-		}
+		t.due = shift(t.due, t.dueIsDate)
 	}
 	return t
 }
@@ -286,15 +299,24 @@ func (t componentTimes) withEnd(name string, end time.Time) componentTimes {
 	return t
 }
 
+// 全天事件的 DURATION 以天或周为单位，不能按每一天固定 24 小时计算。
+func (t componentTimes) durationEnd() time.Time {
+	const day = 24 * time.Hour
+	if t.startIsDate && t.duration%day == 0 {
+		return addDateDays(t.start, int(t.duration/day))
+	}
+	return t.start.Add(t.duration)
+}
+
 // eventEnd 返回 VEVENT 的有效结束时间：DTEND，或 DTSTART+DURATION；两者都没有时 DATE 开始持续一天，DATE-TIME 开始持续 0 秒。
 func (t componentTimes) eventEnd() time.Time {
 	switch {
 	case t.hasEnd:
 		return t.end
 	case t.hasDuration:
-		return t.start.Add(t.duration)
+		return t.durationEnd()
 	case t.startIsDate:
-		return t.start.AddDate(0, 0, 1)
+		return addDateDays(t.start, 1)
 	}
 	return t.start
 }
@@ -305,7 +327,7 @@ func (t componentTimes) effectiveDue() (time.Time, bool) {
 		return t.due, true
 	}
 	if t.hasStart && t.hasDuration {
-		return t.start.Add(t.duration), true
+		return t.durationEnd(), true
 	}
 	return time.Time{}, false
 }
@@ -317,19 +339,14 @@ func (r *TimeRange) overlaps(name string, t componentTimes) bool {
 		if !t.hasStart {
 			return false
 		}
-		switch {
-		case t.hasEnd:
-			return r.startBefore(t.end) && r.endAfter(t.start)
-		case t.hasDuration && 0 < t.duration:
-			return r.startBefore(t.start.Add(t.duration)) && r.endAfter(t.start)
-		case t.hasDuration || !t.startIsDate:
-			return r.startNotAfter(t.start) && r.endAfter(t.start)
+		if t.hasEnd || (t.hasDuration && 0 < t.duration) || (!t.hasDuration && t.startIsDate) {
+			return r.overlapsPeriod(t.start, t.eventEnd())
 		}
-		return r.startBefore(t.start.AddDate(0, 0, 1)) && r.endAfter(t.start)
+		return r.containsInstant(t.start)
 	case ical.CompToDo:
 		switch {
 		case t.hasStart && t.hasDuration:
-			end := t.start.Add(t.duration)
+			end := t.durationEnd()
 			return r.startNotAfter(end) && (r.endAfter(t.start) || r.endNotBefore(end))
 		case t.hasStart && t.hasDue:
 			return (r.startBefore(t.due) || r.startNotAfter(t.start)) && (r.endAfter(t.start) || r.endNotBefore(t.due))
@@ -350,7 +367,7 @@ func (r *TimeRange) overlaps(name string, t componentTimes) bool {
 			return false
 		}
 		if t.startIsDate {
-			return r.startBefore(t.start.AddDate(0, 0, 1)) && r.endAfter(t.start)
+			return r.startBefore(addDateDays(t.start, 1)) && r.endAfter(t.start)
 		}
 		return r.startNotAfter(t.start) && r.endAfter(t.start)
 	}
@@ -371,7 +388,13 @@ type recurrenceInstance struct {
 	start, periodEnd time.Time
 }
 
-func (c *icalContext) recurrence(comp *ical.Component, start time.Time) (func() (recurrenceInstance, bool), error) {
+func (c *icalContext) recurrence(comp *ical.Component, times componentTimes) (func() (recurrenceInstance, bool), error) {
+	// 全天事件的 DTSTART、RRULE、RDATE 和 EXDATE 使用同一日期基准，取出实例后再转回当地时间。
+	start := times.start
+	if times.startIsDate {
+		start = dateUTC(start)
+		c = &icalContext{floating: time.UTC, zones: c.zones}
+	}
 	set := &rrule.Set{}
 	if prop := comp.Props.Get(ical.PropRecurrenceRule); nil != prop {
 		option, err := rrule.StrToROptionInLocation(prop.Value, start.Location())
@@ -421,7 +444,11 @@ func (c *icalContext) recurrence(comp *ical.Component, start time.Time) (func() 
 	next := set.Iterator()
 	return func() (recurrenceInstance, bool) {
 		t, ok := next()
-		return recurrenceInstance{start: t, periodEnd: periodEnds[t.Unix()]}, ok
+		periodEnd := periodEnds[t.Unix()]
+		if ok && times.startIsDate {
+			t = dateStart(t, times.start.Location())
+		}
+		return recurrenceInstance{start: t, periodEnd: periodEnd}, ok
 	}, nil
 }
 
@@ -508,7 +535,7 @@ func (c *icalContext) eachInstance(comp *ical.Component, siblings []*ical.Compon
 	if !times.hasStart || !isRecurring(comp) {
 		return fn(times)
 	}
-	next, err := c.recurrence(comp, times.start)
+	next, err := c.recurrence(comp, times)
 	if err != nil {
 		return fn(times)
 	}
@@ -558,7 +585,7 @@ func (c *icalContext) eachOverrideInstance(comp *ical.Component, prop *ical.Prop
 	if !masterTimes.hasStart || !isRecurring(master) {
 		return false
 	}
-	next, err := c.recurrence(master, masterTimes.start)
+	next, err := c.recurrence(master, masterTimes)
 	if err != nil {
 		return false
 	}

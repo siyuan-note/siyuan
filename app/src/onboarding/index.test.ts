@@ -210,11 +210,9 @@ test("onboarding puts sync first and returns from a profile change without closi
     for (const mobile of [false, true]) {
         const f = setup({mobile, chooseAppearance: true});
         const {html, surface} = await f.openAppearance();
-        assert.match(html, /data-profile="simple"/);
-        assert.match(html, /data-profile="full"/);
+        assert.match(html, /data-profile="full" aria-pressed="true"[\s\S]*data-profile="simple" aria-pressed="false"/);
         assert.match(html, /Get started/);
         assert.match(html, /data-type="sync"[\s\S]*data-type="import"[\s\S]*data-type="guide"[\s\S]*<details class="onboarding__appearance">/);
-        assert.match(html, /data-profile="full" aria-pressed="true"/);
         assert.match(html, /class="onboarding__current">Full</);
         surface.click("appearance", "simple");
         surface.click("appearance", "full");

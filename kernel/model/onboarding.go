@@ -18,17 +18,6 @@ import (
 
 var onboardingLock sync.Mutex
 
-func prepareWorkspaceOnboarding(c *AppConf, readOnly bool, notebookCount int, confFileExists bool) {
-	onboarding := c.Onboarding.Load()
-	if !prepareOnboardingForEmptyWorkspace(onboarding, readOnly, notebookCount, !confFileExists || onboarding.ChooseAppearance) {
-		return
-	}
-	// 仅首次初始化的空白工作空间默认使用简洁方案，已有工作空间清空后保留原方案。
-	if !confFileExists {
-		c.Appearance.Load().EntryVisibility = conf.NewEntryVisibility(conf.EntryVisibilityProfileSimple)
-	}
-}
-
 func prepareOnboardingForEmptyWorkspace(onboarding *conf.Onboarding, readOnly bool, notebookCount int, chooseAppearance bool) bool {
 	if readOnly || notebookCount > 0 {
 		return false

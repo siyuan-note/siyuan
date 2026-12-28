@@ -141,8 +141,8 @@ const onboardingAppearance = (mobile = false) => {
     </summary>
     <fieldset aria-label="${languages.onboardingAppearance}">
     <div class="onboarding__profiles">
-        ${choice(ENTRY_PROFILE_SIMPLE, languages.entrySimple, languages.entrySimpleTip, ["iconFile", "iconSearch"])}
         ${choice(ENTRY_PROFILE_FULL, languages.entryFull, languages.entryFullTip, ["iconFile", "iconSearch", "iconBookmark", "iconTag"])}
+        ${choice(ENTRY_PROFILE_SIMPLE, languages.entrySimple, languages.entrySimpleTip, ["iconFile", "iconSearch"])}
     </div>
     <div class="onboarding__appearance-tip">${languages.onboardingAppearanceTip}</div>
     <div class="onboarding__appearance-error" role="alert" hidden>${languages.confirmActionFailed}</div>

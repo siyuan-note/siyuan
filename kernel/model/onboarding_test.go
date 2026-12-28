@@ -10,41 +10,6 @@ import (
 	"github.com/siyuan-note/siyuan/kernel/conf"
 )
 
-func TestPrepareWorkspaceOnboardingProfile(t *testing.T) {
-	for _, tc := range []struct {
-		name            string
-		readOnly, saved bool
-		notebooks       int
-		active, want    string
-	}{
-		{"new workspace", false, false, 0, "full", "simple"},
-		{"existing workspace", false, true, 0, "full", "full"},
-		{"custom profile", false, true, 0, "custom", "custom"},
-		{"read-only", true, false, 0, "full", "full"},
-		{"existing notebooks", false, false, 1, "full", "full"},
-	} {
-		t.Run(tc.name, func(t *testing.T) {
-			c := NewAppConf()
-			c.Onboarding.Store(&conf.Onboarding{ChooseAppearance: tc.saved})
-			c.Appearance.Store(conf.NewAppearance())
-			profiles := c.Appearance.Load().EntryVisibility
-			profiles.Active = tc.active
-			prepareWorkspaceOnboarding(c, tc.readOnly, tc.notebooks, tc.saved)
-			if got := c.Appearance.Load().EntryVisibility; got.Active != tc.want || (tc.saved && got != profiles) {
-				t.Fatalf("unexpected entry visibility: %+v", got)
-			}
-			if !tc.saved && !tc.readOnly && tc.notebooks == 0 {
-				profiles = c.Appearance.Load().EntryVisibility
-				profiles.Active = conf.EntryVisibilityProfileFull
-				prepareWorkspaceOnboarding(c, false, 0, true)
-				if c.Appearance.Load().EntryVisibility.Active != conf.EntryVisibilityProfileFull {
-					t.Fatal("reopening the workspace lost the selected profile")
-				}
-			}
-		})
-	}
-}
-
 func TestPrepareOnboardingForEmptyWorkspace(t *testing.T) {
 	tests := []struct {
 		name             string

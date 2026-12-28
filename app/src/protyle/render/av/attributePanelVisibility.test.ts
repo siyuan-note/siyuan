@@ -6,7 +6,7 @@ import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
 import {ScriptTarget, transpileModule} from "../../../testSupport/typescript.mjs";
-import {compileString} from "sass";
+import {compile} from "sass";
 
 const browserCases = async (source: string, css: string, columnSource: string, blockSource: string, menuSource: string, fieldMenuSource: string, escapeSource: string) => {
     const check: typeof assert = require("node:assert/strict");
@@ -430,7 +430,7 @@ test("attribute panel field rules and date menus preserve defaults, alignment, a
     const source = transpileModule(readFileSync(path.resolve(__dirname, "attributePanel.ts"), "utf8")
         .replace(/^import [\s\S]*?;\r?\n/gm, "").replace(/^export /gm, ""),
         {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
-    const css = compileString(readFileSync("src/assets/scss/business/_custom.scss", "utf8")).css;
+    const css = compile("src/assets/scss/business/_custom.scss").css;
     const capabilitySource = transpileModule(["capabilities.generated.ts", "capabilities.ts"].map(file =>
         readFileSync(path.resolve(__dirname, file), "utf8")
             .replace(/^import [\s\S]*?;\r?\n/gm, "").replace(/^export /gm, "")).join("\n"),

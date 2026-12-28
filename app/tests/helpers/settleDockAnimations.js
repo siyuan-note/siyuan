@@ -13,7 +13,11 @@ const settleDockAnimations = async () => {
                     opacity: getComputedStyle(element).opacity,
                     transform: getComputedStyle(element).transform,
                 }));
-                reject(new Error(`dock animations did not settle within five seconds: ${JSON.stringify(docks)}`));
+                const active = document.getAnimations().filter(animation => animation.pending || animation.playState === "running")
+                    .map(animation => ({state: animation.playState, pending: animation.pending,
+                        target: animation.effect?.target?.outerHTML?.slice(0, 200), timing: animation.effect?.getTiming?.(),
+                        timeline: animation.timeline?.constructor?.name, currentTime: String(animation.currentTime)}));
+                reject(new Error(`dock animations did not settle within five seconds: ${JSON.stringify(docks)}; active: ${JSON.stringify(active)}`));
             }, 5000);
         }), (async () => {
             let idleFrames = 0;
@@ -22,7 +26,8 @@ const settleDockAnimations = async () => {
                 await new Promise(resolve => {
                     frame = requestAnimationFrame(resolve);
                 });
-                const animations = document.getAnimations();
+                // 滚动驱动的渐隐效果不会随时间结束，不属于面板过渡动画。
+                const animations = document.getAnimations().filter(animation => animation.timeline === document.timeline);
                 const closing = document.querySelector(".dock--closing");
                 const active = animations.some(animation => animation.pending || animation.playState === "running");
                 idleFrames = active || closing ? 0 : idleFrames + 1;

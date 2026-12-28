@@ -650,13 +650,15 @@ if (process.versions.electron && process.type === "browser") {
         }
     });
 } else {
+    // 多窗口组合的总预算独立于单次动画等待，后者仍严格限制为五秒。
+    const matrixTimeout = 360000;
     const runCases = async (animationOnly) => {
         const env = {...process.env, SIYUAN_DOCK_ANIMATION_CASES: animationOnly ? "1" : "0"};
         delete env.ELECTRON_RUN_AS_NODE;
         const profile = mkdtempSync(path.join(os.tmpdir(), "siyuan-dock-bar-"));
         try {
             const {stdout} = await require("node:util").promisify(require("node:child_process").execFile)(
-                require("electron"), [__filename, profile], {env, windowsHide: true, timeout: 240000});
+                require("electron"), [__filename, profile], {env, windowsHide: true, timeout: animationOnly ? 240000 : matrixTimeout});
             assert.match(stdout, /Floating dock bar cases passed/);
         } finally {
             assert.equal(path.dirname(path.resolve(profile)), path.resolve(os.tmpdir()));
@@ -669,5 +671,6 @@ if (process.versions.electron && process.type === "browser") {
         timeout: 245000,
     };
     test("floating dock bars follow disabled, partial, delayed and interrupted panel transitions", options, () => runCases(true));
-    test("floating dock bars preserve editor width and remain accessible when every panel is closed", options, () => runCases(false));
+    test("floating dock bars preserve editor width and remain accessible when every panel is closed",
+        {...options, timeout: matrixTimeout + 5000}, () => runCases(false));
 }

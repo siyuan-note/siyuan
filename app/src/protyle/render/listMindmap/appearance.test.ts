@@ -770,7 +770,11 @@ const contrastCases = async (source: string, css: string, legacyPresets: typeof 
                         check.equal(getComputedStyle(mark).color, foreground,
                             `${theme.mode} ${palette.id}: semantic text follows its actual content foreground`);
                         check.ok(contrast(getComputedStyle(mark).color, background) >= 4.5);
-                        check.equal(getComputedStyle(mark).borderBottomStyle, "solid", "link and tag affordances remain visible");
+                        if (kind === "link") {
+                            check.equal(getComputedStyle(mark).borderBottomStyle, "solid", "link underline remains visible");
+                        } else {
+                            check.equal(getComputedStyle(mark, "::before").content, '"#"', "tag prefix remains visible");
+                        }
                     }
                     for (const kind of ["manual-link", "manual-tag", "nested-manual"]) {
                         check.equal(getComputedStyle(semanticElement(node, kind)).color, "rgb(194, 65, 12)",

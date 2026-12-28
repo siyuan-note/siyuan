@@ -20,6 +20,7 @@ const headingNumberStyleStates = new WeakMap<IProtyle, {
     css: string,
     element: HTMLStyleElement,
     scope: string,
+    observer?: ResizeObserver,
 }>();
 const HEADING_NUMBER_SCOPE_ATTRIBUTE = "data-heading-number-scope";
 const headingNumberScopePrefix = Date.now().toString(36);
@@ -27,7 +28,9 @@ let headingNumberScopeID = 0;
 
 const clearHeadingNumberStyles = (protyle: IProtyle) => {
     protyle.wysiwyg.element.removeAttribute(HEADING_NUMBER_SCOPE_ATTRIBUTE);
-    headingNumberStyleStates.get(protyle)?.element.remove();
+    const state = headingNumberStyleStates.get(protyle);
+    state?.observer?.disconnect();
+    state?.element.remove();
     headingNumberStyleStates.delete(protyle);
 };
 
@@ -43,7 +46,7 @@ export const isHeadingNumberEnabled = (protyle: IProtyle) => {
     );
 };
 
-const applyHeadingNumberStyles = (protyle: IProtyle, styles: IHeadingNumberStyle[]) => {
+const applyHeadingNumberStyles = (protyle: IProtyle, styles: IHeadingNumberStyle[], needsMeasurement: boolean) => {
     if (styles.length === 0) {
         clearHeadingNumberStyles(protyle);
         return;
@@ -56,6 +59,20 @@ const applyHeadingNumberStyles = (protyle: IProtyle, styles: IHeadingNumberStyle
         state = {css: "", element, scope};
         headingNumberStyleStates.set(protyle, state);
     }
+    const root = protyle.wysiwyg.element;
+    if (needsMeasurement && !root.getClientRects().length) {
+        if (!state.observer) {
+            state.observer = new ResizeObserver(([entry]) => {
+                if (entry.contentRect.width > 0) {
+                    renderHeadingNumbers(protyle);
+                }
+            });
+            state.observer.observe(root);
+        }
+    } else if (state.observer) {
+        state.observer.disconnect();
+        state.observer = undefined;
+    }
     const css = buildHeadingNumberStyles(state.scope, styles);
     if (state.css !== css) {
         state.element.textContent = css;
@@ -64,7 +81,7 @@ const applyHeadingNumberStyles = (protyle: IProtyle, styles: IHeadingNumberStyle
     if (!state.element.isConnected) {
         protyle.element.appendChild(state.element);
     }
-    protyle.wysiwyg.element.setAttribute(HEADING_NUMBER_SCOPE_ATTRIBUTE, state.scope);
+    root.setAttribute(HEADING_NUMBER_SCOPE_ATTRIBUTE, state.scope);
 };
 
 export const renderHeadingNumbers = (
@@ -83,8 +100,8 @@ export const renderHeadingNumbers = (
     }
 
     const numbers = protyle.block.headingNumbers || {};
-    const {containers, levels, styles} = renderHeadingNumberElements(protyle.wysiwyg.element, numbers);
-    applyHeadingNumberStyles(protyle, styles);
+    const {containers, levels, styles, needsMeasurement} = renderHeadingNumberElements(protyle.wysiwyg.element, numbers);
+    applyHeadingNumberStyles(protyle, styles, needsMeasurement);
     protyle.block.headingNumberLevels = levels;
     headingNumberContainers.set(protyle, containers);
 };

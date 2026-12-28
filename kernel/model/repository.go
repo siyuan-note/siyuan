@@ -1446,7 +1446,9 @@ func checkoutRepoSnapshot(repo *dejavu.Repo, id string, refresh func(error)) err
 		dejavu.IndexOptions{FullCheck: true}); err != nil {
 		return &dejavu.CheckoutError{Stage: "backup", Err: err}
 	}
-	upserts, removes, err := repo.Checkout(id, ctx)
+	var upserts, removes []*entity.File
+	var err error
+	keepPetalsDuringCheckout(func() { upserts, removes, err = repo.Checkout(id, ctx) })
 	if err == nil || !repoCheckoutFailedBeforeApply(err) {
 		memorySyncSourcesChanged(&dejavu.MergeResult{Upserts: upserts, Removes: removes})
 		themes, icons := appearanceChangedPackages(&dejavu.MergeResult{Upserts: upserts, Removes: removes})
@@ -2071,7 +2073,9 @@ func syncRepoDownloadWithDecision(decisions []SyncSourceDecision) (err error) {
 	if err = applySyncSourceDecision(syncContext, decisions); err != nil {
 		return
 	}
-	mergeResult, trafficStat, err := repo.SyncDownload(syncContext)
+	var mergeResult *dejavu.MergeResult
+	var trafficStat *dejavu.TrafficStat
+	keepPetalsDuringCheckout(func() { mergeResult, trafficStat, err = repo.SyncDownload(syncContext) })
 	cloudElapsed := time.Since(cloudStart)
 	elapsed := time.Since(start)
 	if err != nil {

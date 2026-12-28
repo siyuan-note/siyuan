@@ -8,9 +8,12 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"sync/atomic"
 	"testing"
+	"time"
 
 	"github.com/siyuan-note/dejavu"
+	"github.com/siyuan-note/siyuan/kernel/bazaar"
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
 
@@ -114,6 +117,96 @@ func TestPluginSnapshotRestoreAndBackup(t *testing.T) {
 	}
 	if data, err := os.ReadFile(filepath.Join(util.DataDir, "plugins/example/index.js")); err != nil || string(data) != "current after restore" {
 		t.Fatalf("authentication failure changed current files: %q %v", data, err)
+	}
+}
+
+// 恢复快照时，旧目录移走之后、恢复的目录就位之前没有清单。此时读取插件列表，不能丢失该插件在发布服务中的停用状态。
+func TestPluginSnapshotInstallPreservesPetalState(t *testing.T) {
+	injected := errors.New("failed plugin install")
+	for name, failure := range map[string]error{"replace": nil, "roll back": injected} {
+		t.Run(name, func(t *testing.T) {
+			install := setupPetalFilterTest(t)
+			originalConfDir := util.ConfDir
+			util.ConfDir = t.TempDir()
+			t.Cleanup(func() { util.ConfDir = originalConfDir })
+			install("example", false, nil)
+			if _, err := SetPetalPublishEnabled("example", false); err != nil {
+				t.Fatal(err)
+			}
+			roots, _ := pluginSnapshotRoots("example")
+			stage, installPath := t.TempDir(), filepath.Join(util.DataDir, "plugins", "example")
+			if err := os.CopyFS(filepath.Join(stage, "install", "plugins", "example"), os.DirFS(installPath)); err != nil {
+				t.Fatal(err)
+			}
+
+			called := false
+			err := installPluginSnapshot(stage, roots, func(from, to string) error {
+				if to == installPath {
+					called = true
+					if _, err := os.Stat(installPath); !os.IsNotExist(err) {
+						t.Errorf("the plugin folder still exists during the replacement: %v", err)
+					}
+					requireFilteredPetals(t, LoadPetals("desktop", false, nil))
+					if failure != nil {
+						return failure
+					}
+				}
+				return os.Rename(from, to)
+			})
+			if !errors.Is(err, failure) || !called {
+				t.Fatalf("install: called=%v err=%v", called, err)
+			}
+			if petal, ok := readStoredPetals(t)["example"]; !ok || petal.Enabled || !petal.UserDisabledInPublish {
+				t.Fatalf("stored state after the restore = %+v, exists = %v", petal, ok)
+			}
+
+			// 恢复结束后必须释放安装锁，否则不再清理已删除的插件。
+			if err = os.RemoveAll(installPath); err != nil {
+				t.Fatal(err)
+			}
+			requireFilteredPetals(t, getPetals())
+		})
+	}
+}
+
+func TestPluginSnapshotInstallWaitsForPackageInstall(t *testing.T) {
+	previous := util.DataDir
+	util.DataDir = filepath.Join(t.TempDir(), "data")
+	t.Cleanup(func() { util.DataDir = previous })
+	roots, _ := pluginSnapshotRoots("example")
+	stage := t.TempDir()
+	if err := os.MkdirAll(filepath.Join(stage, "install", "plugins", "example"), 0755); err != nil {
+		t.Fatal(err)
+	}
+	if !bazaar.TryLockPackageInstall() {
+		t.Fatal("the package install lock is already held")
+	}
+	var installing atomic.Bool
+	installing.Store(true)
+	done := make(chan error, 1)
+	go func() {
+		done <- installPluginSnapshot(stage, roots, func(from, to string) error {
+			if installing.Load() {
+				t.Error("the plugin folder was replaced during a package install")
+			}
+			return os.Rename(from, to)
+		})
+	}()
+	select {
+	case err := <-done:
+		t.Errorf("the restore did not wait for the package install: %v", err)
+		done <- err
+	case <-time.After(200 * time.Millisecond):
+	}
+	installing.Store(false)
+	bazaar.UnlockPackageInstall()
+	select {
+	case err := <-done:
+		if err != nil {
+			t.Fatal(err)
+		}
+	case <-time.After(10 * time.Second):
+		t.Fatal("the restore did not continue after the package install")
 	}
 }
 

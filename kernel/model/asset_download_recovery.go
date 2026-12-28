@@ -17,7 +17,7 @@ func processAssetDownloadRecovery(repo *dejavu.Repo, recoverFiles bool) error {
 	var changes *dejavu.MergeResult
 	var err error
 	if recoverFiles {
-		id, changes, err = repo.RecoverAssetDownloads(newSyncContext())
+		keepPetalsDuringCheckout(func() { id, changes, err = repo.RecoverAssetDownloads(newSyncContext()) })
 	} else {
 		id, changes, err = repo.AssetDownloadChanges()
 	}

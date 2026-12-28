@@ -34,7 +34,14 @@ func TryLockPackageInstall() bool {
 	return packageInstallLock.TryAcquire(1)
 }
 
-// UnlockPackageInstall 释放由 TryLockPackageInstall 获取的安装锁。
+// LockPackageInstall 等待并获取安装锁，直到调用 UnlockPackageInstall。持有安装锁的操作不会等待同步锁，因此可以在持有同步锁时调用。
+// 读取插件列表时不能等待安装锁，应使用 TryLockPackageInstall。
+func LockPackageInstall() {
+	// 不可取消的上下文只会在获取成功后返回。
+	_ = packageInstallLock.Acquire(context.Background(), 1)
+}
+
+// UnlockPackageInstall 释放由 TryLockPackageInstall 或 LockPackageInstall 获取的安装锁。
 func UnlockPackageInstall() {
 	packageInstallLock.Release(1)
 }

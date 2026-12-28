@@ -5,6 +5,7 @@
 package av
 
 import (
+	"fmt"
 	"testing"
 	"time"
 )
@@ -358,6 +359,73 @@ func TestRollupDateEndpointFilter(t *testing.T) {
 		actual := value.Filter(filter, attrView, "source-item", map[string]*RollupRenderContext{}, map[string]*AttributeView{"target": targetView})
 		if actual != test.expected {
 			t.Fatalf("unexpected %s rollup endpoint result: expected %t, got %t", test.qualifier, test.expected, actual)
+		}
+	}
+}
+
+func TestRollupEmptyFiltersWithQuantifiers(t *testing.T) {
+	amount := func(itemID string, content float64, isNotEmpty bool) *Value {
+		return &Value{KeyID: "amount", BlockID: itemID, Type: KeyTypeNumber,
+			Number: &ValueNumber{Content: content, IsNotEmpty: isNotEmpty}}
+	}
+	// untouched 从未填写，没有保存值；cleared 填写后又被清空，保存的是空值
+	target := &AttributeView{ID: "target", KeyValues: []*KeyValues{{
+		Key:    NewKey("amount", "Amount", "", KeyTypeNumber),
+		Values: []*Value{amount("filled", 10, true), amount("same", 10, true), amount("cleared", 0, false)},
+	}}}
+	original := []CalcOperator{CalcOperatorNone, CalcOperatorUniqueValues}
+	calculated := []CalcOperator{CalcOperatorSum, CalcOperatorCountAll, CalcOperatorAverage}
+
+	for _, test := range []struct {
+		calcs       []CalcOperator
+		items       []string
+		hasEmpty    bool
+		hasNotEmpty bool
+	}{
+		{original, []string{"filled", "same"}, false, true},
+		{original, []string{"filled", "untouched"}, true, true},
+		{original, []string{"filled", "cleared"}, true, true},
+		{original, []string{"cleared"}, true, false},
+		{original, nil, true, false},
+		{calculated, []string{"filled", "same"}, false, true},
+		{calculated, []string{"filled", "untouched", "cleared"}, false, true},
+	} {
+		for _, calc := range test.calcs {
+			for _, filter := range []struct {
+				qualifier FilterQuantifier
+				operator  FilterOperator
+				expected  bool
+			}{
+				{FilterQuantifierAny, FilterOperatorIsEmpty, test.hasEmpty},
+				{FilterQuantifierAny, FilterOperatorIsNotEmpty, test.hasNotEmpty},
+				{FilterQuantifierAll, FilterOperatorIsEmpty, !test.hasNotEmpty},
+				{FilterQuantifierAll, FilterOperatorIsNotEmpty, !test.hasEmpty},
+				{FilterQuantifierNone, FilterOperatorIsEmpty, !test.hasEmpty},
+				{FilterQuantifierNone, FilterOperatorIsNotEmpty, !test.hasNotEmpty},
+			} {
+				name := fmt.Sprintf("%s/%v/%s %s", calc, test.items, filter.qualifier, filter.operator)
+				t.Run(name, func(t *testing.T) {
+					relation := &ValueRelation{BlockIDs: test.items}
+					for _, itemID := range test.items {
+						relation.Contents = append(relation.Contents,
+							&Value{BlockID: itemID, Type: KeyTypeBlock, Block: &ValueBlock{Content: itemID}})
+					}
+					attrView := &AttributeView{KeyValues: []*KeyValues{
+						{Key: &Key{ID: "relation", Type: KeyTypeRelation, Relation: &Relation{AvID: target.ID}},
+							Values: []*Value{{KeyID: "relation", BlockID: "row", Type: KeyTypeRelation, Relation: relation}}},
+						{Key: &Key{ID: "rollup", Type: KeyTypeRollup, Rollup: &Rollup{
+							RelationKeyID: "relation", KeyID: "amount", Calc: &RollupCalc{Operator: calc}}}},
+					}}
+					value := &Value{KeyID: "rollup", BlockID: "row", Type: KeyTypeRollup, Rollup: &ValueRollup{}}
+					viewFilter := &ViewFilter{Column: "rollup", Qualifier: filter.qualifier, Operator: filter.operator,
+						Value: &Value{Type: KeyTypeRollup, Rollup: &ValueRollup{}}}
+					actual := value.Filter(viewFilter, attrView, "row", map[string]*RollupRenderContext{},
+						map[string]*AttributeView{target.ID: target})
+					if actual != filter.expected {
+						t.Fatalf("expected %t, got %t", filter.expected, actual)
+					}
+				})
+			}
 		}
 	}
 }

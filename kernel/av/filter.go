@@ -721,41 +721,26 @@ func (value *Value) Filter(filter *ViewFilter, attrView *AttributeView, itemID s
 			return filterRelationRollupItems(contents.Contents, comparison)
 		}
 		value.Rollup.BuildContents(destAv, destKey, relVal, key.Rollup.Calc, rollupContext)
-		relationContentCount := len(relVal.Relation.Contents)
-		if nil != rollupContext && nil != rollupContext.EligibleItemIDs {
-			relationContentCount = 0
-			for _, content := range relVal.Relation.Contents {
-				if rollupContext.EligibleItemIDs[content.BlockID] {
-					relationContentCount++
+		if FilterOperatorIsEmpty == filter.Operator || FilterOperatorIsNotEmpty == filter.Operator {
+			contents, itemCount := value.Rollup, 1 // 经过计算的汇总只有一个结果，不能和关联条目数比较
+			if isRollupValueList(key) {
+				if nil != key.Rollup.Calc && CalcOperatorUniqueValues == key.Rollup.Calc.Operator {
+					// 去重后的数量少于关联条目数不代表存在空值，需要使用去重前的值
+					contents = &ValueRollup{}
+					contents.BuildContents(destAv, destKey, relVal, nil, rollupContext)
+				}
+				itemCount = 0
+				for _, content := range relVal.Relation.Contents {
+					if nil == rollupContext || nil == rollupContext.EligibleItemIDs || rollupContext.EligibleItemIDs[content.BlockID] {
+						itemCount++
+					}
 				}
 			}
+			return filterRollupEmptiness(contents.Contents, itemCount, filter)
 		}
 
 		switch filter.Qualifier {
 		case FilterQuantifierUndefined, FilterQuantifierAny:
-			if FilterOperatorIsEmpty == filter.Operator {
-				if 1 > len(value.Rollup.Contents) {
-					return true
-				}
-
-				if len(value.Rollup.Contents) < relationContentCount { // 说明汇总的目标字段存在空值
-					return true
-				}
-
-				return slices.ContainsFunc(value.Rollup.Contents, isRollupStoredValueEmpty)
-			} else if FilterOperatorIsNotEmpty == filter.Operator {
-				if 1 > len(value.Rollup.Contents) {
-					return false
-				}
-
-				for _, c := range value.Rollup.Contents {
-					if !isRollupStoredValueEmpty(c) {
-						return true
-					}
-				}
-				return false
-			}
-
 			if 1 > len(filter.Value.Rollup.Contents) {
 				return true
 			}
@@ -770,33 +755,6 @@ func (value *Value) Filter(filter *ViewFilter, attrView *AttributeView, itemID s
 				}
 			}
 		case FilterQuantifierAll:
-			if FilterOperatorIsEmpty == filter.Operator {
-				if 1 > len(value.Rollup.Contents) {
-					return true
-				}
-
-				if len(value.Rollup.Contents) < relationContentCount {
-					return false
-				}
-
-				for _, c := range value.Rollup.Contents {
-					if !isRollupStoredValueEmpty(c) {
-						return false
-					}
-				}
-				return true
-			} else if FilterOperatorIsNotEmpty == filter.Operator {
-				if 1 > len(value.Rollup.Contents) {
-					return false
-				}
-
-				if len(value.Rollup.Contents) < relationContentCount {
-					return false
-				}
-
-				return !slices.ContainsFunc(value.Rollup.Contents, isRollupStoredValueEmpty)
-			}
-
 			if 1 > len(filter.Value.Rollup.Contents) {
 				return true
 			}
@@ -812,29 +770,6 @@ func (value *Value) Filter(filter *ViewFilter, attrView *AttributeView, itemID s
 			}
 			return true
 		case FilterQuantifierNone:
-			if FilterOperatorIsEmpty == filter.Operator {
-				if 1 > len(value.Rollup.Contents) {
-					return false
-				}
-
-				if len(value.Rollup.Contents) < relationContentCount {
-					return true
-				}
-
-				return !slices.ContainsFunc(value.Rollup.Contents, isRollupStoredValueEmpty)
-			} else if FilterOperatorIsNotEmpty == filter.Operator {
-				if 1 > len(value.Rollup.Contents) {
-					return true
-				}
-
-				for _, c := range value.Rollup.Contents {
-					if !isRollupStoredValueEmpty(c) {
-						return false
-					}
-				}
-				return true
-			}
-
 			if 1 > len(filter.Value.Rollup.Contents) {
 				return true
 			}
@@ -1052,15 +987,47 @@ func (value *Value) Filter(filter *ViewFilter, attrView *AttributeView, itemID s
 	return value.filter(filter.Value, filter.RelativeDate, filter.RelativeDate2, filter.Operator, filter.DateEndpoint)
 }
 
-// isRollupFilterValueEmpty 判断汇总筛选是否缺少比较值，相对日期仅依赖相对时间配置。
-func isRollupStoredValueEmpty(value *Value) bool {
-	if nil == value || KeyTypeLocation == value.Type {
-		return value.IsEmpty()
+// filterRollupEmptiness 按量词判断汇总的为空和不为空，值的数量少于 itemCount 说明存在从未填写的单元格。
+func filterRollupEmptiness(contents []*Value, itemCount int, filter *ViewFilter) bool {
+	hasEmpty := 1 > len(contents) || len(contents) < itemCount
+	hasNotEmpty := false
+	for _, content := range contents {
+		if isRollupStoredValueEmpty(content) {
+			hasEmpty = true
+		} else {
+			hasNotEmpty = true
+		}
 	}
-	v := value.GetValByType(value.Type)
-	return nil == v || reflect.ValueOf(v).IsNil()
+
+	isEmpty := FilterOperatorIsEmpty == filter.Operator
+	switch filter.Qualifier {
+	case FilterQuantifierAll, FilterQuantifierNone:
+		if FilterQuantifierNone == filter.Qualifier {
+			// “没有 为空”等同于“所有 不为空”，“没有 不为空”等同于“所有 为空”
+			isEmpty = !isEmpty
+		}
+		if isEmpty {
+			return !hasNotEmpty
+		}
+		return !hasEmpty
+	default:
+		if isEmpty {
+			return hasEmpty
+		}
+		return hasNotEmpty
+	}
 }
 
+// isRollupStoredValueEmpty 判断汇总中的单个值是否为空，填写后又被清空的值也算空。
+func isRollupStoredValueEmpty(value *Value) bool {
+	if nil != value && KeyTypeRelation == value.Type {
+		// 关联的显示内容在渲染时才填充，按保存的关联条目判断
+		return nil == value.Relation || 1 > len(value.Relation.BlockIDs)
+	}
+	return value.IsEmpty()
+}
+
+// isRollupFilterValueEmpty 判断汇总筛选是否缺少比较值，相对日期仅依赖相对时间配置。
 func isRollupFilterValueEmpty(filter *ViewFilter) bool {
 	valueType := filter.Value.Rollup.Contents[0].Type
 	if nil != filter.RelativeDate && (IsDateKeyType(valueType)) {

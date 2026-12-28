@@ -12,7 +12,27 @@ import (
 
 	"github.com/dop251/goja"
 	"github.com/siyuan-note/filelock"
+	"github.com/siyuan-note/siyuan/kernel/model"
+	"github.com/siyuan-note/siyuan/kernel/util"
 )
+
+func TestStorageWriteRechecksWorkspaceAdmission(t *testing.T) {
+	previousConf, previousReadonly := model.Conf, util.ReadOnly
+	t.Cleanup(func() { model.Conf, util.ReadOnly = previousConf, previousReadonly })
+	model.Conf = model.NewAppConf()
+	p := &KernelPlugin{}
+	util.ReadOnly = true
+	if done, err := p.beginStorageWrite(); err == nil {
+		done()
+		t.Fatal("plugin admitted a storage write after the workspace became read-only")
+	}
+	util.ReadOnly = false
+	done, err := p.beginStorageWrite()
+	if err != nil {
+		t.Fatal(err)
+	}
+	done()
+}
 
 func TestStoragePutDrainsBeforeRuntimeClose(t *testing.T) {
 	p := newRPCCancellationTestPlugin(t)

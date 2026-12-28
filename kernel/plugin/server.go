@@ -16,13 +16,9 @@ import (
 	"github.com/dop251/goja"
 	"github.com/gin-gonic/gin"
 	"github.com/siyuan-note/logging"
+	"github.com/siyuan-note/siyuan/kernel/model"
 	"github.com/siyuan-note/siyuan/kernel/plugin/streams"
 	"github.com/siyuan-note/siyuan/kernel/util"
-)
-
-const (
-	SseHeaderAcceptName  = "Accept"
-	SseHeaderAcceptValue = "text/event-stream"
 )
 
 type AccessScope string
@@ -178,11 +174,6 @@ type ResponseProxy struct {
 type ResponseStream struct {
 	ContentType string       `json:"contentType"` // e.g. "text/event-stream"
 	Stream      *goja.Object `json:"-"`           // the ReadableStream<Uint8Array | ArrayBuffer | string> providing the response body
-}
-
-// isSseRequest checks if the incoming HTTP request is a Server-Sent Events (SSE) request by inspecting the "Accept" header for the "text/event-stream" value.
-func isSseRequest(c *gin.Context) bool {
-	return c.GetHeader(SseHeaderAcceptName) == SseHeaderAcceptValue
 }
 
 func isHopByHopHeader(header string) bool {
@@ -499,6 +490,7 @@ func parseRequest(c *gin.Context) (request *Request, err error) {
 		params[param.Key] = append(params[param.Key], param.Value)
 	}
 
+	ws, sse := model.PluginServiceTransport(c)
 	request = &Request{
 		URL: RequestUrl{
 			User:            user,
@@ -537,8 +529,8 @@ func parseRequest(c *gin.Context) (request *Request, err error) {
 			RemoteAddr: c.Request.RemoteAddr,
 			Params:     params,
 
-			IsWebsocket: c.IsWebsocket(),
-			IsSse:       isSseRequest(c),
+			IsWebsocket: ws,
+			IsSse:       sse,
 		},
 	}
 	return

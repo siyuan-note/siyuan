@@ -252,6 +252,7 @@ func TestPluginServiceFileRangesRedirectAndPriority(t *testing.T) {
 func TestPluginServiceStreamingLifecycle(t *testing.T) {
 	p, cancel := newServiceTestPlugin(t, `globalThis.siyuan={server:{private:{es:{handler:(r)=>{r.port.onopen=()=>{r.port.send({event:"custom",id:"7",data:{extension:[true,null,1]}});};}},ws:{handler:(r)=>{r.port.onmessage=(e)=>{r.port.send(e.data);};}}}}};`)
 	engine := gin.New()
+	engine.Use(func(c *gin.Context) { c.Set(model.RoleContextKey, model.RoleAdministrator) }, model.CheckReadonly)
 	engine.Any("/plugin/private/:name/*path", serviceTestHandler)
 	server := httptest.NewServer(engine)
 	defer server.Close()

@@ -212,6 +212,11 @@ func GetCaptcha(c *gin.Context, request apicontract.EmptyRequest) apicontract.Re
 	return apicontract.SuccessHTTPContent(http.StatusOK, "image/png", data.Bytes())
 }
 
+// PluginServiceTransport 让插件服务分发和写入准入使用相同的长连接判定，普通 HTTP 请求仍需全程持锁。
+func PluginServiceTransport(c *gin.Context) (isWebSocket, isSSE bool) {
+	return c.IsWebsocket(), c.GetHeader("Accept") == "text/event-stream"
+}
+
 func CheckReadonly(c *gin.Context) {
 	if util.ReadOnly || IsReadOnlyRoleContext(c) {
 		result := util.NewResult()
@@ -236,11 +241,13 @@ func CheckReadonly(c *gin.Context) {
 			dataImportAccess.RLock()
 		}
 		released := false
-		defer func() {
+		release := func() {
 			if !released {
 				dataImportAccess.RUnlock()
+				released = true
 			}
-		}()
+		}
+		defer release()
 		if err := checkDataImportRecovery(); err != nil {
 			result := util.NewResult()
 			result.Code, result.Msg = -1, err.Error()
@@ -255,13 +262,16 @@ func CheckReadonly(c *gin.Context) {
 			"/api/sync/setSyncProviderS3", "/api/sync/setSyncProviderWebDAV", "/api/sync/setSyncProviderLocal",
 			"/api/sync/importSyncProviderS3", "/api/sync/importSyncProviderWebDAV", "/api/sync/clearSyncProviderConfig",
 			"/api/notebook/enableEncryptedNotebooks", "/mcp":
-			dataImportAccess.RUnlock()
-			released = true
+			release()
 		}
-		// RPC 握手仍做只读及恢复检查，实际方法单独持有写入准入租约。
-		if c.FullPath() == "/ws/plugin/rpc" || c.FullPath() == "/ws/plugin/rpc/:name" {
-			dataImportAccess.RUnlock()
-			released = true
+		// 插件长连接仍做只读及恢复检查，实际 RPC 方法和异步存储写入单独取得读租约。
+		switch c.FullPath() {
+		case "/ws/plugin/rpc", "/ws/plugin/rpc/:name":
+			release()
+		case apicontract.PluginPrivateService.Definition().Path:
+			if ws, sse := PluginServiceTransport(c); ws || sse {
+				release()
+			}
 		}
 		c.Next()
 	}

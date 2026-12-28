@@ -19,6 +19,7 @@ import (
 	"sync"
 	"sync/atomic"
 	"testing"
+	"testing/synctest"
 	"time"
 
 	"github.com/siyuan-note/siyuan/kernel/conf"
@@ -404,6 +405,20 @@ func TestDownloadInstallPkgSourcesRetriesAfterWinnerFailure(t *testing.T) {
 		t.Fatalf("unexpected fallback requests: bad=%d good=%d", badRequests.Load(), goodRequests.Load())
 	}
 	assertInstallPkgDownloaded(t, dir, content)
+}
+
+func TestInstallPkgDownloadTimeout(t *testing.T) {
+	synctest.Test(t, func(t *testing.T) {
+		for _, window := range []time.Duration{0, installPkgProbeWindow} {
+			start := time.Now()
+			ctx, cancel := newInstallPkgDownloadContext(window)
+			<-ctx.Done()
+			cancel()
+			if elapsed := time.Since(start); elapsed != 30*time.Minute+window || ctx.Err() != context.DeadlineExceeded {
+				t.Fatalf("probe window %v: download ended after %v with %v", window, elapsed, ctx.Err())
+			}
+		}
+	})
 }
 
 // 禁用客户端默认超时后，下载上下文仍必须能够终止已建立连接上的阻塞读取。

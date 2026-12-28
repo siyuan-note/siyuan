@@ -81,7 +81,7 @@ func probeAndDownloadInstallPkgWithin(installDir string, urls []string, metadata
 	events := make(chan *installPkgProbe, len(urls))
 	probes := make([]*installPkgProbe, len(urls))
 
-	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Minute+window)
+	ctx, cancel := newInstallPkgDownloadContext(window)
 	defer cancel()
 	for index, pkgURL := range urls {
 		probes[index] = newInstallPkgProbe(ctx, pkgURL, limit, events)

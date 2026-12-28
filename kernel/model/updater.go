@@ -236,9 +236,14 @@ func downloadInstallPkgSources(urls []string, metadata *installPackageMetadata) 
 	return nil
 }
 
+// 每次下载限时 30 分钟，多源下载额外预留选源时间。
+func newInstallPkgDownloadContext(probeWindow time.Duration) (context.Context, context.CancelFunc) {
+	return context.WithTimeout(context.Background(), 30*time.Minute+probeWindow)
+}
+
 // downloadInstallPkgURL 单源下载和按顺序回退时跳过选源，仍复用同一套下载和校验逻辑。
 func downloadInstallPkgURL(pkgURL, installDir string, metadata *installPackageMetadata) error {
-	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Minute)
+	ctx, cancel := newInstallPkgDownloadContext(0)
 	defer cancel()
 	source := &installPkgProbe{url: pkgURL, ctx: ctx}
 	return source.download(nil, installDir, metadata)

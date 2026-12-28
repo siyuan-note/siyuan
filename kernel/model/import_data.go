@@ -32,6 +32,12 @@ var dataImportMu sync.Mutex
 var dataImportAccess sync.RWMutex
 var dataImportRecoveryRequired atomic.Bool
 
+// WaitWorkspaceWritable 等待正在写入工作空间的同步、快照恢复或数据导入结束写保护。不能在持有 dataImportAccess 时调用。
+func WaitWorkspaceWritable() {
+	dataImportAccess.RLock()
+	dataImportAccess.RUnlock()
+}
+
 func checkDataImportRecovery() error {
 	if dataImportRecoveryRequired.Load() {
 		return errors.New(Conf.Language(424))

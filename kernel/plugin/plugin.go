@@ -13,6 +13,7 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"reflect"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -201,6 +202,12 @@ func createEventMessage(eventType string, detail any) R {
 // State returns the current plugin state (safe for concurrent reads).
 func (p *KernelPlugin) State() PluginState {
 	return PluginState(p.state.Load())
+}
+
+// loadedFrom 返回插件是否由与 petal 相同的内容启动，只比较脚本能够直接读取的内容，见 EnableSiyuanModule。
+func (p *KernelPlugin) loadedFrom(petal *model.Petal) bool {
+	return p.Version == petal.Version && p.DisplayName == petal.DisplayName && p.Kernel.JS == petal.Kernel.JS &&
+		reflect.DeepEqual(p.I18n, petal.I18n)
 }
 
 // stopped 返回插件是否已开始关闭连接并取消未完成的操作。

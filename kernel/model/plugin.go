@@ -15,6 +15,8 @@ import (
 	"sync"
 
 	"github.com/88250/gulu"
+	"github.com/siyuan-note/dejavu"
+	"github.com/siyuan-note/dejavu/entity"
 	"github.com/siyuan-note/filelock"
 	"github.com/siyuan-note/logging"
 	"github.com/siyuan-note/siyuan/kernel/bazaar"
@@ -50,6 +52,7 @@ type KernelPetal struct {
 var (
 	OnKernelPluginStart  func(petal *Petal) // Called when a plugin is enabled (after loading and starting the plugin)
 	OnKernelPluginStop   func(petal *Petal) // Called when a plugin is disabled (before stopping and unloading the plugin)
+	OnKernelPluginReload func(name string)  // Called in the background when a plugin may have changed on disk
 	OnKernelPluginsStart func()             // Called to start all valid plugins
 	OnKernelPluginsStop  func()             // Called to stopping all valid plugins
 )
@@ -215,6 +218,57 @@ func LoadKernelPetals() (ret []*Petal) {
 		return []*Petal{}
 	}
 	return v.([]*Petal)
+}
+
+// LoadKernelPetal 从磁盘读取一个内核插件，返回 nil 表示它不应运行：已停用、已删除，或不能作为内核插件运行。kernel.js 存在而插件不完整或
+// 无法读取时返回错误，由调用方保持插件现状，例如同步中断后其余文件尚未到达。与 loadPetals 不同，它不调用 OnKernelPluginStop，因此可以
+// 在持有插件的锁时调用。
+func LoadKernelPetal(name string) (ret *Petal, err error) {
+	petal := GetPetalByName(name)
+	if petal == nil || !petal.Enabled || !filelock.IsExist(filepath.Join(util.DataDir, "plugins", name, "kernel.js")) {
+		return
+	}
+	found, version, displayName, incompatible, disabledInPublish, disallowInstall, kernelIncompatible := bazaar.ParseInstalledPlugin(name, "")
+	if !found {
+		return nil, fmt.Errorf("plugin [%s] manifest is missing or invalid", name)
+	}
+	if disallowInstall || kernelIncompatible {
+		return
+	}
+	petal.Version, petal.DisplayName, petal.Incompatible, petal.DisabledInPublish, petal.DisallowInstall,
+		petal.Kernel.Incompatible = version, displayName, incompatible, disabledInPublish, disallowInstall, kernelIncompatible
+	if loadKernelCode(petal); !petal.Kernel.Existed {
+		return nil, fmt.Errorf("plugin [%s] is incomplete or cannot be read", name)
+	}
+	return petal, nil
+}
+
+// reloadKernelPlugins 在仓库操作写入、删除插件的文件或修改启用状态之后，使这些插件的内核部分跟随变更。onload 与 onunload 可能很久才完成，
+// 并且要在仓库操作结束写保护之后才能保存数据，因此在后台执行，仓库操作不等待它们。
+func reloadKernelPlugins(changes *dejavu.MergeResult) {
+	reload := OnKernelPluginReload
+	if reload == nil {
+		return
+	}
+	names := map[string]struct{}{}
+	for _, files := range [][]*entity.File{changes.Upserts, changes.Removes} {
+		for _, file := range files {
+			if parts := strings.Split(file.Path, "/"); 3 < len(parts) && parts[1] == "plugins" {
+				names[parts[2]] = struct{}{}
+			}
+		}
+	}
+	for _, petals := range [][]string{changes.UpsertPetals, changes.RemovePetals} {
+		for _, name := range petals {
+			names[name] = struct{}{}
+		}
+	}
+	for name := range names {
+		go func() {
+			defer logging.Recover()
+			reload(name)
+		}()
+	}
 }
 
 // LoadSettingsWindowPetals 保留启用、信任、前端兼容和发布权限检查，只返回主动声明支持设置窗口的插件。

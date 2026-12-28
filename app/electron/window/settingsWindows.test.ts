@@ -250,6 +250,22 @@ for (const rendererFirst of [false, true]) {
     });
 }
 
+test("built-in settings windows use the requested default size when no geometry is saved", (t) => {
+    const {policy, owner, open} = setup(t);
+    const builtin = open({width: 1280, height: 972});
+    assert.equal(builtin.create, true);
+    const allowed = policy(owner, builtin);
+    assert.equal(allowed.overrideBrowserWindowOptions.width, 1280);
+    assert.equal(allowed.overrideBrowserWindowOptions.height, 972);
+});
+
+test("built-in settings windows keep the legacy default size without a requested size", (t) => {
+    const {policy, owner, open} = setup(t);
+    const allowed = policy(owner, open());
+    assert.equal(allowed.overrideBrowserWindowOptions.width, 1000);
+    assert.equal(allowed.overrideBrowserWindowOptions.height, 760);
+});
+
 test("plugin windows are distinct from built-in settings and reject other origins", (t) => {
     const {open, owner} = setup(t);
     assert.equal(open().create, true);

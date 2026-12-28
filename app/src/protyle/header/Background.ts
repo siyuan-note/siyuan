@@ -1,4 +1,4 @@
-import {appendTagNavigation, openTagTarget} from "../../util/tagNavigation";
+import {openTagTarget} from "../../util/tagNavigation";
 import {openInputDialog} from "../../dialog/inputDialog";
 import {toggleMenu} from "../../menus/menuToggle";
 import {markMenuInnerScroll} from "../../menus/Menu";
@@ -31,9 +31,7 @@ import {webUtils} from "electron";
 import {getHostCapabilities} from "../../util/hostCapabilities";
 import {isEncryptedBox, originalPath} from "../../util/pathName";
 /// #endif
-/// #if !MOBILE
-import {openDocTagMenu} from "./openDocTagMenu";
-/// #endif
+import {bindDocTagMenu} from "./openDocTagMenu";
 
 const bindPopoverDialog = (dialog: Dialog, ownerElement: HTMLElement) => {
     const popoverElement = ownerElement.closest<HTMLElement>(".block__popover");
@@ -352,37 +350,11 @@ export class Background {
             }
         });
 
-        this.tagsElement.addEventListener("contextmenu", (event: MouseEvent) => {
-            if (event.shiftKey || protyle.disabled) {
-                return;
-            }
-            const tagElement = (event.target as HTMLElement).closest(".b3-chip") as HTMLElement;
-            if (!tagElement || !this.tagsElement.contains(tagElement)) {
-                return;
-            }
-            event.preventDefault();
-            event.stopPropagation();
-            const tagName = tagElement.textContent.trim();
-            /// #if MOBILE
-            toggleMenu({
-                target: tagElement,
-                toggle: false,
-                build: () => appendTagNavigation(protyle.app, tagName),
-                show: menu => menu.popup({x: event.clientX, y: event.clientY}),
-            });
-            /// #else
-            openDocTagMenu({
-                protyle,
-                tagElement,
-                position: {x: event.clientX, y: event.clientY},
-                update: (tag) => {
-                    this.updateTag(protyle, tagName, tag);
-                },
-                remove: () => {
-                    this.removeTagByName(protyle, tagName);
-                }
-            });
-            /// #endif
+        bindDocTagMenu({
+            protyle,
+            tagsElement: this.tagsElement,
+            update: (oldTag, tag) => this.updateTag(protyle, oldTag, tag),
+            remove: tag => this.removeTagByName(protyle, tag),
         });
 
         this.element.addEventListener("mousedown", (event: MouseEvent) => {

@@ -24,8 +24,10 @@ const browserCases = async (sources: Record<string, string>, css: string,
         "protyle/util/compatibility": {getEventName: () => "click", isInMobileApp: () => mobileApp, isPhablet: () => false,
             updateHotkeyTip: (value: string) => value},
         "util/functions": {isMobile: () => mobile},
+        "util/touchDragBridge": {isLastPointerMouse: () => false},
         "layout/getTopBarHeight": {getTopBarHeight: () => 32},
-        constants: {Constants: {TIMEOUT_DBLCLICK: 10, ATTRIBUTE_MENU_KEYMAP: "data-keymap", KEYCODELIST: {38: "↑", 40: "↓"},
+        constants: {Constants: {TIMEOUT_LONGPRESS: 400, SIZE_DRAG_THRESHOLD: 5,
+            TIMEOUT_DBLCLICK: 10, ATTRIBUTE_MENU_KEYMAP: "data-keymap", KEYCODELIST: {38: "↑", 40: "↓"},
             CUSTOM_SY_EMBED_BREADCRUMB_PARENT_PATH: "custom-sy-embed-breadcrumb-parent-path"}},
         "protyle/render/blockRender": {blockRender() {}},
         "protyle/undo": {electronUndo() {}},
@@ -172,14 +174,18 @@ const browserCases = async (sources: Record<string, string>, css: string,
     Object.assign(window.siyuan.languages, {tag: "Tag", close: "Close", new: "New"});
     Object.assign(window, {Lute: {UnEscapeHTMLStr: (value: string) => value}});
     const {hasClosestByClassName} = load("protyle/util/hasClosest");
-    const {openDocTagMenu}: typeof import("../protyle/header/openDocTagMenu") = load("protyle/header/openDocTagMenu");
+    const {bindDocTagMenu}: typeof import("../protyle/header/openDocTagMenu") = load("protyle/header/openDocTagMenu");
+    const tagsElement = document.createElement("div");
     const docTag = document.createElement("div");
+    docTag.className = "b3-chip";
     docTag.textContent = "Current";
-    document.body.append(docTag);
+    tagsElement.append(docTag);
+    document.body.append(tagsElement);
     const edits: string[] = [];
     const editMenu = createMenu();
-    openDocTagMenu({tagElement: docTag, protyle: {} as IProtyle, position: {x: 32, y: 80},
-        update: tag => edits.push(tag), remove: () => check.fail("unexpected removal")});
+    bindDocTagMenu({tagsElement, protyle: {} as IProtyle,
+        update: (oldTag, tag) => edits.push(oldTag + " -> " + tag), remove: () => check.fail("unexpected removal")});
+    docTag.dispatchEvent(new MouseEvent("contextmenu", {bubbles: true, clientX: 32, clientY: 80}));
     const field = editMenu.element.querySelector("input");
     const key = (value: string, isComposing = false) => field.dispatchEvent(new KeyboardEvent("keydown", {
         key: value, isComposing, bubbles: true, cancelable: true,
@@ -198,9 +204,68 @@ const browserCases = async (sources: Record<string, string>, css: string,
     check.equal(key("Enter"), false);
     check.equal(field.value, "Beta");
     check.equal(key("Enter"), false);
-    check.deepEqual(edits, ["Beta"]);
+    check.deepEqual(edits, ["Current -> Beta"]);
     dispose(editMenu);
-    docTag.remove();
+    tagsElement.remove();
+
+    mobile = true;
+    const chips = tagsElement.cloneNode(true) as HTMLElement;
+    const chip = chips.firstElementChild;
+    document.body.append(chips);
+    const editor = {disabled: false} as IProtyle;
+    const removed: string[] = [];
+    const tagSheet = createMenu();
+    bindDocTagMenu({tagsElement: chips, protyle: editor, update: (_oldTag, tag) => edits.push(tag),
+        remove: tag => removed.push(tag)});
+    const press = (duration: number, dx = 0, cancel = false) => {
+        const touch = (type: string, time: number, x: number) => {
+            const event = new Event(type, {bubbles: true, cancelable: true});
+            const point = {identifier: 1, clientX: x, clientY: 80};
+            Object.defineProperties(event, {
+                touches: {value: type === "touchstart" ? [point] : []},
+                changedTouches: {value: [point]}, timeStamp: {value: time},
+            });
+            return chip.dispatchEvent(event);
+        };
+        touch("touchstart", 0, 32);
+        if (cancel) touch("touchcancel", 100, 32);
+        return touch("touchend", duration, 32 + dx);
+    };
+    check.ok(press(150), "short taps navigate");
+    check.ok(press(550, 10), "moving a tag does not open the menu");
+    check.ok(press(550, 0, true));
+    window.siyuan.touchDragActive = true;
+    check.ok(press(550), "a drag returning to its origin is still a drag");
+    window.siyuan.touchDragActive = false;
+    editor.disabled = true;
+    check.ok(press(550));
+    editor.disabled = false;
+    check.ok(tagSheet.element.classList.contains("fn__none"));
+    check.equal(press(550), false, "a long press consumes the tap");
+    await settle();
+    check.ok(tagSheet.element.classList.contains("b3-menu--sheet"));
+    const tagField = tagSheet.element.querySelector("input");
+    check.notEqual(document.activeElement, tagField, "opening the menu does not bring up the keyboard");
+    check.equal(tagField.value, "Current");
+    const fieldRect = tagField.getBoundingClientRect();
+    const rowRect = tagField.closest(".b3-menu__item").getBoundingClientRect();
+    check.ok(Math.abs((fieldRect.top - rowRect.top) - (rowRect.bottom - fieldRect.bottom)) <= 1,
+        "the tag field is vertically centered before suggestions appear");
+    for (const id of ["rename", "copy", "remove"]) check.ok(tagSheet.element.querySelector(`[data-id="${id}"]`));
+    tagField.value = "Draft";
+    tagField.dispatchEvent(new InputEvent("input"));
+    const suggestion = tagSheet.element.querySelector<HTMLElement>(".b3-list-item");
+    check.ok(suggestion.getBoundingClientRect().top >= tagField.getBoundingClientRect().bottom);
+    suggestion.click();
+    check.equal(tagField.value, "Alpha");
+    tagSheet.remove();
+    check.equal(edits.at(-1), "Alpha");
+    check.equal(press(550), false);
+    tagSheet.element.querySelector<HTMLElement>('[data-id="remove"]').click();
+    check.deepEqual(removed, ["Current"]);
+    check.equal(edits.at(-1), "Alpha");
+    dispose(tagSheet);
+    chips.remove();
     const tagTrigger = document.createElement("button");
     document.body.append(tagTrigger);
     for (const touch of [false, true]) {

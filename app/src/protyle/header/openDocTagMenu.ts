@@ -79,8 +79,11 @@ export const openDocTagMenu = (options: IOpenDocTagMenuOptions) => {
                             return;
                         }
                         if (!listElement.classList.contains("fn__none")) {
-                            upDownHint(listElement, event);
-                            if (event.key === "Enter" || event.key === "Escape") {
+                            event.stopPropagation();
+                            if (event.key === "ArrowUp" || event.key === "ArrowDown") {
+                                upDownHint(listElement, event);
+                            } else if (event.key === "Enter" || event.key === "Escape") {
+                                event.preventDefault();
                                 listElement.classList.add("fn__none");
                             }
                             if (event.key === "Enter") {
@@ -90,8 +93,6 @@ export const openDocTagMenu = (options: IOpenDocTagMenuOptions) => {
                                         currentElement.querySelector("mark").textContent.trim() : currentElement.textContent.trim();
                                 }
                             }
-                            event.preventDefault();
-                            event.stopPropagation();
                             return;
                         }
                         if (event.key === "Enter") {

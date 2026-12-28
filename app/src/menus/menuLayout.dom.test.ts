@@ -35,7 +35,15 @@ const browserCases = async (sources: Record<string, string>, css: string,
         "mobile/util/keyboardToolbar": {activeBlur() {}},
         "block/popoverLifecycle": {setPopoverMenuOpen() {}},
         "config/entryVisibility/runtime": {applyMenuEntryVisibility() {}},
-        "menus/menuToggle": {},
+        "protyle/util/normalizeText": {},
+        "protyle/util/inlineElementMarker": {getSemanticInlineVisibleText: (element: Element) => element.textContent},
+        "util/tagNavigation": {appendTagNavigation() {}},
+        "util/noRelyPCFunction": {
+            genTagList(element: HTMLElement) {
+                element.classList.remove("fn__none");
+                element.innerHTML = '<div class="b3-list-item b3-list-item--focus">Alpha</div><div class="b3-list-item">Beta</div>';
+            },
+        },
         "protyle/render/av/panels/registry": {getAVPanelDescriptor: () => ({
             render: (context: {html: string}) => {
                 context.html = '<div class="b3-menu__items"><input style="height:32px">' +
@@ -76,7 +84,6 @@ const browserCases = async (sources: Record<string, string>, css: string,
         }}},
         "layout/dock/agent/path": {},
         "util/pathName": {},
-        "util/upDownHint": {},
         "dialog/message": {},
         "dialog/confirmDialog": {},
         "util/hostCapabilities": {getHostCapabilities: () => ({localFileSystem: false})},
@@ -165,6 +172,35 @@ const browserCases = async (sources: Record<string, string>, css: string,
     Object.assign(window.siyuan.languages, {tag: "Tag", close: "Close", new: "New"});
     Object.assign(window, {Lute: {UnEscapeHTMLStr: (value: string) => value}});
     const {hasClosestByClassName} = load("protyle/util/hasClosest");
+    const {openDocTagMenu}: typeof import("../protyle/header/openDocTagMenu") = load("protyle/header/openDocTagMenu");
+    const docTag = document.createElement("div");
+    docTag.textContent = "Current";
+    document.body.append(docTag);
+    const edits: string[] = [];
+    const editMenu = createMenu();
+    openDocTagMenu({tagElement: docTag, protyle: {} as IProtyle, position: {x: 32, y: 80},
+        update: tag => edits.push(tag), remove: () => check.fail("unexpected removal")});
+    const field = editMenu.element.querySelector("input");
+    const key = (value: string, isComposing = false) => field.dispatchEvent(new KeyboardEvent("keydown", {
+        key: value, isComposing, bubbles: true, cancelable: true,
+    }));
+    field.value = "a";
+    field.dispatchEvent(new InputEvent("input"));
+    for (const value of ["b", "Backspace", "Delete", "ArrowLeft", "ArrowRight", "Home", "End"]) {
+        check.ok(key(value), `Tag suggestions allow native ${value} editing`);
+    }
+    check.ok(key("Enter", true), "IME confirmation stays in the field");
+    check.equal(key("Escape"), false);
+    check.equal(field.value, "a");
+    check.deepEqual(edits, []);
+    field.dispatchEvent(new InputEvent("input"));
+    check.equal(key("ArrowDown"), false);
+    check.equal(key("Enter"), false);
+    check.equal(field.value, "Beta");
+    check.equal(key("Enter"), false);
+    check.deepEqual(edits, ["Beta"]);
+    dispose(editMenu);
+    docTag.remove();
     const tagTrigger = document.createElement("button");
     document.body.append(tagTrigger);
     for (const touch of [false, true]) {
@@ -1158,7 +1194,8 @@ test("menus adapt to layout changes and optional whole-menu mouse scrolling", {
     skip: process.platform === "linux" && !process.env.DISPLAY && !process.env.WAYLAND_DISPLAY,
     timeout: 45000,
 }, async () => {
-    const sources = Object.fromEntries(["menus/Menu", "menus/menuPosition", "menus/menuMouseScroll", "menus/menuGroup", "menus/sheetOpen", "menus/sheetActions", "mobile/util/mobileSheetGesture", "mobile/util/keyboardSheetState",
+    const sources = Object.fromEntries(["protyle/header/openDocTagMenu", "menus/menuToggle", "util/upDownHint",
+        "menus/Menu", "menus/menuPosition", "menus/menuMouseScroll", "menus/menuGroup", "menus/sheetOpen", "menus/sheetActions", "mobile/util/mobileSheetGesture", "mobile/util/keyboardSheetState",
         "util/setPosition", "util/zIndex", "protyle/util/hasClosest", "plugin/Menu", "menus/menuKeyboard", "menus/overlayOwnership", "protyle/render/av/openMenuPanel", "protyle/render/av/cellPanelPosition", "protyle/render/av/renderData", "protyle/render/av/viewVisibility",
         "asset/pdf/viewerTemplate", "asset/pdf/secondary_toolbar.js", "protyle/render/av/calendar/undated", "protyle/gutter/embedBreadcrumbMenu",
         "layout/dock/agent/AgentSessionPanel", "protyle/render/listMindmap/appearance"].map(name => [name,

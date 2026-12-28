@@ -6,6 +6,7 @@ import type {App} from "../../../index";
 import {AGENT_USER_STOP, AgentHttpError, type BuiltinAgentTitleScope, fetchAgentSSE, watchAgentRun, IEditorContext, ISSEResult, IToolEffects} from "./agentSSE";
 import {genUUID} from "../../../util/genID";
 import {AGENT_QUOTE_SELECTOR, AgentQuote, quotePreview, readAgentQuote} from "./agentQuote";
+import {bindSelectionCopy} from "./selectionCopy";
 import {bindSelectionQuote} from "./selectionQuote";
 import {rangeMarkdown} from "../../../ai/selectionMarkdown";
 import {mountComposer, type AgentComposerData} from "./AgentComposer";
@@ -240,6 +241,7 @@ export class AgentChat extends Model {
     private host: AgentChatHost;
     private panelElement: HTMLElement;
     private messagesContainer: HTMLElement;
+    private unbindSelectionCopy: () => void;
     private unbindSelectionQuote: () => void;
     private composerHost: HTMLElement;
     private composerResize?: ReturnType<typeof bindAgentComposerResize>;
@@ -440,6 +442,7 @@ export class AgentChat extends Model {
 
     public destroy() {
         this.stopBuiltinAccountWatch?.();
+        this.unbindSelectionCopy?.();
         this.unbindSelectionQuote?.();
         this.destroyed = true;
         window.clearTimeout(this.runRefreshTimer);
@@ -1419,6 +1422,7 @@ export class AgentChat extends Model {
     }
 
     private bindEvents() {
+        this.unbindSelectionCopy = bindSelectionCopy(this.messagesContainer, this.lute);
         this.unbindSelectionQuote = bindSelectionQuote(this.messagesContainer, (message, text, range) =>
             this.quoteMessage(message, text, false, range));
         // hover 底部 tokens 数字弹出分类明细面板。

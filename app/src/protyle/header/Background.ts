@@ -834,7 +834,7 @@ export class Background {
             build: (_menu, session) => {
                 const menu = new Menu();
                 const mobile = isMobile();
-                const input = `<input class="b3-text-field ${mobile ? "fn__flex-1" : "fn__flex-shrink"}" placeholder="${window.siyuan.languages.tag}"/>`;
+                const input = `<input class="b3-text-field ${mobile ? "fn__flex-1" : "fn__flex-shrink"}" placeholder="${window.siyuan.languages.searchDocumentTags}"/>`;
                 menu.addItem({
                     iconHTML: "",
                     type: "empty",

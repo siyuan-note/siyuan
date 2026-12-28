@@ -1,4 +1,5 @@
 {
+	"searchDocumentTags": "Buscar (selección múltiple)",
 	"shorthandDailyNote": "Guardar en notas diarias",
 	"shorthandDailyNoteTip": "Al activar esta opción cada entrada se añade a la nota del día en que se registró. Las nuevas notas diarias usan la plantilla del cuaderno",
 	"agentCapabilitiesEnabled": "Activar las capacidades del Agent",

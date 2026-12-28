@@ -1,4 +1,5 @@
 {
+	"searchDocumentTags": "Search tags (multi-select)",
 	"shorthandDailyNote": "Save to daily notes",
 	"shorthandDailyNoteTip": "When enabled each entry is appended to the daily note for the day it was recorded. New daily notes use the notebook’s daily note template",
 	"agentCapabilitiesEnabled": "Enable Agent capabilities",

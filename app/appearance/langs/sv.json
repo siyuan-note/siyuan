@@ -1,4 +1,5 @@
 {
+	"searchDocumentTags": "Sök taggar (flerval)",
 	"shorthandDailyNote": "Spara i dagliga anteckningar",
 	"shorthandDailyNoteTip": "När funktionen är aktiverad läggs varje post till i anteckningen för den dag den skrevs. Nya dagliga anteckningar använder anteckningsbokens mall",
 	"agentCapabilitiesEnabled": "Aktivera agentens funktioner",

@@ -1,4 +1,5 @@
 {
+	"searchDocumentTags": "Etiket ara (çoklu seçim)",
 	"shorthandDailyNote": "Günlük notlara kaydet",
 	"shorthandDailyNoteTip": "Etkinleştirildiğinde her kayıt oluşturulduğu günün notuna eklenir. Yeni günlük notlar defterin şablonunu kullanır",
 	"agentCapabilitiesEnabled": "Agent yeteneklerini etkinleştir",

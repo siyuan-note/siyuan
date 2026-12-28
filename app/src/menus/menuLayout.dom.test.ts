@@ -171,7 +171,8 @@ const browserCases = async (sources: Record<string, string>, css: string,
         menu.element.remove();
     };
 
-    Object.assign(window.siyuan.languages, {tag: "Tag", close: "Close", new: "New"});
+    Object.assign(window.siyuan.languages, {tag: "Tag", close: "Close", new: "New",
+        searchDocumentTags: themeLabels.find(item => item.language === "en").labels.searchDocumentTags});
     Object.assign(window, {Lute: {UnEscapeHTMLStr: (value: string) => value}});
     const {hasClosestByClassName} = load("protyle/util/hasClosest");
     const {bindDocTagMenu}: typeof import("../protyle/header/openDocTagMenu") = load("protyle/header/openDocTagMenu");
@@ -286,6 +287,8 @@ const browserCases = async (sources: Record<string, string>, css: string,
         };
         picker.openTag({}, tagTrigger);
         await settle();
+        const search = tagMenu.element.querySelector("input");
+        check.equal(search.placeholder, "Search tags (multi-select)");
         const close = tagMenu.element.querySelector<HTMLButtonElement>('button[data-type="close"]');
         check.equal(Boolean(close), touch, "only the mobile tag sheet has a Close button");
         if (touch) {
@@ -293,7 +296,6 @@ const browserCases = async (sources: Record<string, string>, css: string,
             check.ok(tagMenu.element.classList.contains("b3-menu--sheet"));
             tagMenu.element.querySelector<HTMLElement>(".b3-list-item").click();
             check.ok(tagMenu.element.querySelector(".b3-menu__checked"), "selected tags are marked with the sheet still open");
-            const search = tagMenu.element.querySelector("input");
             search.value = "Unsubmitted";
             search.dispatchEvent(new Event("input"));
             await settle();

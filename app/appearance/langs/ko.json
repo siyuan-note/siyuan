@@ -1,4 +1,5 @@
 {
+	"searchDocumentTags": "태그 검색 (다중 선택 가능)",
 	"shorthandDailyNote": "데일리 노트에 저장",
 	"shorthandDailyNoteTip": "활성화하면 기록한 날짜의 데일리 노트 끝에 추가합니다. 새 데일리 노트에는 노트북의 템플릿을 적용합니다",
 	"agentCapabilitiesEnabled": "Agent 기능 활성화",

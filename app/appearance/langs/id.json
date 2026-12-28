@@ -1,4 +1,5 @@
 {
+	"searchDocumentTags": "Cari label (pilih beberapa)",
 	"shorthandDailyNote": "Simpan ke catatan harian",
 	"shorthandDailyNoteTip": "Jika diaktifkan setiap entri ditambahkan ke catatan pada tanggal pencatatan. Catatan harian baru menggunakan templat buku catatan",
 	"agentCapabilitiesEnabled": "Aktifkan kemampuan Agent",

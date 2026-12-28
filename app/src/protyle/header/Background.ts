@@ -357,6 +357,10 @@ export class Background {
             remove: tag => this.removeTagByName(protyle, tag),
         });
 
+        this.bindTagDrag(protyle);
+    }
+
+    private bindTagDrag(protyle: IProtyle) {
         this.element.addEventListener("mousedown", (event: MouseEvent) => {
             this.dragOccurred = false;
             if (protyle.disabled || event.button !== 0) return;
@@ -382,7 +386,10 @@ export class Background {
 
             event.preventDefault();
 
-            // --- 核心变量初始化 ---
+            const controller = new AbortController();
+            const {signal} = controller;
+            const next = chipElement.nextSibling;
+            const cursor = document.body.style.cursor;
             const startX = event.clientX;
             const startY = event.clientY;
             const initialRect = chipElement.getBoundingClientRect();
@@ -391,18 +398,21 @@ export class Background {
             const offsetX = startX - initialRect.left;
             const offsetY = startY - initialRect.top;
 
-            let isDragging = false;
             let dragClone: HTMLElement | null = null;
 
             const onMouseMove = (moveEvent: MouseEvent) => {
+                // 在窗口外松开后可能只收到下一次移动。触摸桥接合成的鼠标事件没有 buttons。
+                if (moveEvent.isTrusted && !(moveEvent.buttons & 1)) {
+                    cancel();
+                    return;
+                }
                 const deltaX = moveEvent.clientX - startX;
                 const deltaY = moveEvent.clientY - startY;
 
                 // 阈值判断：移动超过 5 像素才视为拖拽，防止手抖误操作
-                if (!isDragging) {
+                if (!dragClone) {
                     if (Math.abs(deltaX) < Constants.SIZE_DRAG_THRESHOLD &&
                         Math.abs(deltaY) < Constants.SIZE_DRAG_THRESHOLD) return;
-                    isDragging = true;
 
                     // 创建克隆体
                     dragClone = chipElement.cloneNode(true) as HTMLElement;
@@ -429,58 +439,70 @@ export class Background {
                     event.preventDefault();
                 }
 
-                if (isDragging && dragClone) {
-                    dragClone.style.left = `${moveEvent.clientX - offsetX}px`;
-                    dragClone.style.top = `${moveEvent.clientY - offsetY}px`;
+                dragClone.style.left = `${moveEvent.clientX - offsetX}px`;
+                dragClone.style.top = `${moveEvent.clientY - offsetY}px`;
 
-                    // 排序碰撞检测
-                    const pointTarget = document.elementFromPoint(moveEvent.clientX, moveEvent.clientY);
-                    const targetChip = pointTarget?.closest(".b3-chip") as HTMLElement;
+                // 排序碰撞检测
+                const pointTarget = document.elementFromPoint(moveEvent.clientX, moveEvent.clientY);
+                const targetChip = pointTarget?.closest(".b3-chip") as HTMLElement;
 
-                    if (targetChip && targetChip !== chipElement && this.tagsElement.contains(targetChip)) {
-                        const rect = targetChip.getBoundingClientRect();
-                        // 根据鼠标位置决定插入在目标的前面还是后面
-                        if (moveEvent.clientX > rect.left + rect.width / 2) {
-                            targetChip.after(chipElement);
-                        } else {
-                            targetChip.before(chipElement);
-                        }
+                if (targetChip && targetChip !== chipElement && this.tagsElement.contains(targetChip)) {
+                    const rect = targetChip.getBoundingClientRect();
+                    // 根据鼠标位置决定插入在目标的前面还是后面
+                    if (moveEvent.clientX > rect.left + rect.width / 2) {
+                        targetChip.after(chipElement);
+                    } else {
+                        targetChip.before(chipElement);
                     }
                 }
             };
 
-            const onMouseUp = (upEvent: MouseEvent) => {
-                document.onmousemove = null;
-                document.onmouseup = null;
-                document.body.style.cursor = "";
-
-                if (isDragging) {
-                    this.dragOccurred = true;
-                    // 阻止拖拽结束后可能触发的点击事件（搜索或打开链接）
-                    upEvent.preventDefault();
-                    upEvent.stopPropagation();
-
-                    if (dragClone) {
-                        dragClone.remove();
-                        dragClone = null;
+            const finish = (upEvent?: MouseEvent) => {
+                controller.abort();
+                if (document.onmousemove === onMouseMove) document.onmousemove = null;
+                if (document.onmouseup === onMouseUp) document.onmouseup = null;
+                if (!dragClone) {
+                    return;
+                }
+                dragClone.remove();
+                dragClone = null;
+                chipElement.classList.remove("b3-chip--dragging");
+                document.body.style.cursor = cursor;
+                this.dragOccurred = true;
+                if (!this.tagsElement.contains(chipElement)) {
+                    return;
+                }
+                if (!upEvent || protyle.disabled) {
+                    if (!next || next.parentElement === this.tagsElement) {
+                        this.tagsElement.insertBefore(chipElement, next);
                     }
-                    chipElement.classList.remove("b3-chip--dragging");
-
-                    // 持久化排序结果
-                    const tags = this.getTags();
-                    const tagsString = tags.toString();
-                    if (tagsString !== this.ial.tags) {
-                        this.ial.tags = tagsString;
-                        fetchPost("/api/attr/setBlockAttrs", {
-                            id: protyle.block.rootID,
-                            attrs: {"tags": tagsString}
-                        });
-                    }
+                    return;
+                }
+                upEvent.preventDefault();
+                upEvent.stopPropagation();
+                const tags = this.getTags().toString();
+                if (tags !== this.ial.tags) {
+                    this.ial.tags = tags;
+                    fetchPost("/api/attr/setBlockAttrs", {
+                        id: protyle.block.rootID,
+                        attrs: {tags}
+                    });
                 }
             };
+            const cancel = () => finish();
+            const onMouseUp = (upEvent: MouseEvent) => finish(upEvent);
 
-            document.onmousemove = (e) => onMouseMove(e as MouseEvent);
-            document.onmouseup = (e) => onMouseUp(e as MouseEvent);
+            // 触摸桥接直接调用文档回调。鼠标松开还需在捕获阶段处理，防止目标拦截事件或覆盖回调。
+            document.onmousemove = onMouseMove;
+            document.onmouseup = onMouseUp;
+            window.addEventListener("mouseup", onMouseUp, {capture: true, signal});
+            window.addEventListener("mousedown", cancel, {capture: true, signal});
+            window.addEventListener("touchcancel", cancel, {capture: true, signal});
+            window.addEventListener("dragstart", cancel, {capture: true, signal});
+            window.addEventListener("blur", cancel, {signal});
+            window.addEventListener("keydown", e => {
+                if (e.key === "Escape") cancel();
+            }, {capture: true, signal});
         });
     }
 

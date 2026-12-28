@@ -273,13 +273,18 @@ const browserCases = async (sources: Record<string, string>, css: string,
         mobile = touch;
         const tagMenu = createMenu();
         const tags: string[] = [];
+        const writes: string[] = [];
         const picker = new Function("toggleMenu", "Menu", "markMenuInnerScroll", "isMobile", "fetchPost",
-            "hasClosestByClassName", "upDownHint", "escapeHtml", sources[touch ? "mobileTagPicker" : "desktopTagPicker"])(
+            "hasClosestByClassName", "upDownHint", "escapeHtml", "Constants", sources[touch ? "mobileTagPicker" : "desktopTagPicker"])(
             ({build}: {build: (menu: unknown, session: {show: (show: () => void) => void}) => void}) =>
                 build(undefined, {show: show => show()}), PluginMenu, markMenuInnerScroll, () => mobile,
-            (_url: string, {k}: {k: string}, callback: (result: unknown) => void) => {
+            (url: string, {k, attrs}: {k: string, attrs?: {tags: string}}, callback: (result: unknown) => void) => {
+                if (url === "/api/attr/setBlockAttrs") {
+                    writes.push(attrs.tags);
+                    return;
+                }
                 queueMicrotask(() => callback({data: {k, tags: k ? [] : ["Existing"]}}));
-            }, hasClosestByClassName, () => {}, (value: string) => value);
+            }, hasClosestByClassName, () => {}, (value: string) => value, externals.constants.Constants);
         picker.getTags = () => tags;
         picker.addTags = (tag: string, _protyle: unknown, saved: () => void) => {
             tags.push(tag);
@@ -305,6 +310,50 @@ const browserCases = async (sources: Record<string, string>, css: string,
             check.deepEqual(tags, ["Existing"], "closing does not submit text in the search field");
         }
         dispose(tagMenu);
+
+        const bar = document.createElement("div");
+        bar.style.cssText = "position: fixed; top: 60px; left: 40px; display: flex";
+        bar.innerHTML = '<span class="b3-chip">Alpha</span><span class="b3-chip">Beta</span>';
+        document.body.append(bar);
+        const [first, second] = Array.from(bar.children);
+        picker.element = picker.tagsElement = bar;
+        picker.ial = {tags: "Alpha,Beta"};
+        picker.getTags = () => Array.from(bar.children, el => el.textContent);
+        picker.bindTagDrag({block: {rootID: "document"}});
+        const mouse = (type: string, target: Element) => {
+            const rect = target.getBoundingClientRect();
+            target.dispatchEvent(new MouseEvent(type, {bubbles: true, cancelable: true,
+                clientX: rect.right - 2, clientY: rect.top + 4, buttons: type === "mouseup" ? 0 : 1}));
+        };
+        const startDrag = () => {
+            mouse("mousedown", first);
+            mouse("mousemove", second);
+            check.ok(document.querySelector(".b3-chip--dragclone"));
+            check.equal(bar.firstElementChild, second);
+        };
+        const checkClean = () => {
+            check.equal(document.querySelector(".b3-chip--dragclone, .b3-chip--dragging"), null);
+            check.notEqual(document.body.style.cursor, "grabbing");
+        };
+        for (const event of [new Event("blur"), new Event("touchcancel"),
+            new KeyboardEvent("keydown", {key: "Escape"}), new MouseEvent("mousedown")]) {
+            startDrag();
+            window.dispatchEvent(event);
+            checkClean();
+            check.equal(bar.firstElementChild, first);
+        }
+        check.deepEqual(writes, []);
+        startDrag();
+        if (touch) {
+            // 触摸桥接直接调用 document.onmouseup。
+            document.onmouseup(new MouseEvent("mouseup"));
+        } else {
+            second.addEventListener("mouseup", event => event.stopPropagation(), {once: true});
+            mouse("mouseup", second);
+        }
+        checkClean();
+        check.deepEqual(writes, ["Beta,Alpha"]);
+        bar.remove();
     }
     tagTrigger.remove();
     mobile = false;
@@ -1279,16 +1328,20 @@ test("menus adapt to layout changes and optional whole-menu mouse scrolling", {
     for (const mobile of [false, true]) {
         const source = createSourceFile("Background.ts", parse(background, {MOBILE: mobile, BROWSER: true}));
         let openTag: string;
+        let bindTagDrag: string;
         const findOpenTag = (node: import("../testSupport/typescript.mjs").Node) => {
             if (isMethodDeclaration(node) && node.name.getText(source) === "openTag") {
                 openTag = node.getText(source);
+            } else if (isMethodDeclaration(node) && node.name.getText(source) === "bindTagDrag") {
+                bindTagDrag = node.getText(source);
             }
             node.forEachChild(findOpenTag);
         };
         findOpenTag(source);
         assert.ok(openTag);
+        assert.ok(bindTagDrag);
         sources[mobile ? "mobileTagPicker" : "desktopTagPicker"] = transpileModule(
-            `class TagPicker {${openTag}} return new TagPicker();`, {
+            `class TagPicker {${openTag} ${bindTagDrag}} return new TagPicker();`, {
                 compilerOptions: {target: ScriptTarget.ES2021},
             }).outputText;
     }

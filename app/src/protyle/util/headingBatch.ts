@@ -6,14 +6,14 @@ import {transaction} from "../wysiwyg/transaction";
 import {reloadProtyle} from "./reload";
 import {waitForPendingTransactions} from "./transactionQueue";
 
-export const canBatchConvertHeadings = (protyle: IProtyle, rootID: string, preview: boolean) => {
+export const canEditOutline = (protyle: IProtyle, rootID: string, preview: boolean) => {
     return !!rootID && !!protyle && protyle.block.rootID === rootID && !preview && !protyle.disabled &&
         !protyle.lite && !window.siyuan.config.readonly && !window.siyuan.isPublish;
 };
 
 export const showHeadingBatchDialog = async (protyle: IProtyle, isCurrent: () => boolean) => {
     const rootID = protyle.block.rootID;
-    const available = () => isCurrent() && canBatchConvertHeadings(protyle, rootID, false);
+    const available = () => isCurrent() && canEditOutline(protyle, rootID, false);
     if (!available()) {
         return;
     }

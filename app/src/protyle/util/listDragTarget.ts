@@ -11,11 +11,12 @@ export const createListDragTarget = () => {
     let dragCache: {node: HTMLElement, rtl: boolean, indent: number, childIndent: number, rgb: {r: number, g: number, b: number}, guides: string};
     return (htmlTarget: HTMLElement, event: Pick<DragEvent, "clientX" | "clientY">) => {
         const node = htmlTarget;
-        const style = getComputedStyle(htmlTarget);
+        // 全局 RTL 只设置标记和正文的方向，列表项本身仍可能是 LTR。
+        const action = htmlTarget.firstElementChild?.classList.contains("protyle-action") ? htmlTarget.firstElementChild : null;
+        const style = getComputedStyle(action || htmlTarget);
         const isRTL = style.direction === "rtl";
         if (!dragCache || dragCache.node !== node || dragCache.rtl !== isRTL) {
-            const contentBlock = Array.from(htmlTarget.children).find(c => (c.hasAttribute("data-node-id") || c.hasAttribute("data-table-cell-node"))) as HTMLElement;
-            const indent = contentBlock ? parseFloat(getComputedStyle(contentBlock)[isRTL ? "marginRight" : "marginLeft"]) || 34 : 34;
+            const indent = action ? parseFloat(style.width) || 34 : 34;
             // 移动端子列表比标记区窄，插入线和祖先引导线跟随层级间距，命中区域仍按标记宽度计算。
             const childIndent = parseFloat(style.getPropertyValue("--protyle-list-indent")) || indent;
             const depth = getListDepth(htmlTarget);
@@ -30,11 +31,10 @@ export const createListDragTarget = () => {
                 // guide 竖线透明度从 0.5（最近）渐变到 0.1（最远），均低于插入线（0.6）以突出目标位置
                 const opacity = depth <= 1 ? 0.3 : 0.5 - (n - 1) / (depth - 1) * 0.4;
                 let offset = (isRTL ? n : -n) * childIndent;
-                if (htmlTarget.hasAttribute("data-auto-direction") && ancestor) {
-                    // 混合方向的祖先引导线使用实际位置，避免将另一侧的层级线镜像到当前侧。
-                    const ancestorRect = ancestor.getBoundingClientRect();
-                    offset = (getComputedStyle(ancestor).direction === "rtl" ?
-                        ancestorRect.right - indent / 2 : ancestorRect.left + indent / 2) - anchor;
+                if (ancestor) {
+                    // 各层序号宽度和书写方向可能不同，引导线与每层实际标记的中心对齐。
+                    const marker = ancestor.querySelector(":scope > .protyle-action")?.getBoundingClientRect();
+                    if (marker) offset = marker.left + marker.width / 2 - anchor;
                     ancestor = ancestor.parentElement?.closest<HTMLElement>(".li");
                 }
                 siblingGuides += `${offset}px 0 0 0 rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${opacity.toFixed(2)})`;

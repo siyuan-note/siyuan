@@ -433,6 +433,68 @@ const runListCases = async () => {
     destroyAutoDirection(preview);
 };
 
+const runOrderedListCases = async () => {
+    const assert = require("node:assert/strict");
+    const {setAutoDirection, destroyAutoDirection} = window.direction;
+    const lute = window.Lute.New();
+    lute.SetProtyleWYSIWYG(true);
+    document.body.innerHTML = '<div class="protyle"><div class="protyle-wysiwyg"></div></div>';
+    const root = document.querySelector(".protyle-wysiwyg");
+    root.style.cssText = "width: 360px; font: 36px Arial";
+    const width = item => item.firstElementChild.getBoundingClientRect().width;
+    const check = (item, rtl = false) => {
+        const action = item.firstElementChild;
+        const marker = action.getBoundingClientRect();
+        const range = document.createRange();
+        range.selectNodeContents(action);
+        const text = range.getBoundingClientRect();
+        const content = action.nextElementSibling.getBoundingClientRect();
+        assert.ok(text.left >= marker.left && text.right <= marker.right, action.textContent);
+        assert.ok(rtl ? content.right <= marker.left : marker.right <= content.left);
+        assert.ok(Math.abs(parseFloat(getComputedStyle(item, "::before")[rtl ? "right" : "left"]) - marker.width / 2) < 1);
+    };
+    const html = lute.Md2BlockDOM(Array.from({length: 200}, (_, i) => `${i + 1}. Item`).join("\n"));
+    root.innerHTML = html;
+    setAutoDirection(root, false);
+    const items = root.querySelectorAll(".li");
+    for (const item of [items[0], items[94], items[99], items[199]]) {
+        item.style.contentVisibility = "auto";
+        item.scrollIntoView();
+        check(item);
+        assert.equal(width(item), width(items[0]));
+        item.style.removeProperty("content-visibility");
+    }
+    assert.doesNotMatch(lute.SpinBlockDOM(root.innerHTML), /data-ordered-list-digits/);
+    root.innerHTML = lute.Md2BlockDOM("999. Parent\n     - Child\n1000. Last");
+    await Promise.resolve();
+    const [parent, child, last] = root.querySelectorAll(".li");
+    check(last);
+    const wide = width(parent);
+    assert.equal(wide, width(last));
+    assert.equal(width(child), 34);
+    const rect = child.getBoundingClientRect();
+    window.listDrag.createListDragTarget()(child, {clientX: rect.left, clientY: rect.bottom}).apply();
+    assert.ok(Math.abs(parseFloat(child.style.getPropertyValue("--drag-guides")) + (wide + 34) / 2) < 1);
+    window.listDrag.cleanupDragIndicators(root);
+    last.remove();
+    await Promise.resolve();
+    assert.ok(width(parent) < wide);
+    parent.setAttribute("data-marker", "123456789.");
+    parent.firstElementChild.textContent = "123456789.";
+    await Promise.resolve();
+    root.parentElement.classList.add("rtl");
+    check(parent, true);
+    assert.ok(width(parent) > wide);
+    const target = last.cloneNode(true);
+    parent.after(target);
+    await Promise.resolve();
+    const box = target.getBoundingClientRect();
+    const drag = window.listDrag.createListDragTarget();
+    assert.equal(drag(target, {clientX: box.right - 50, clientY: box.bottom}).isChild, false);
+    assert.equal(drag(target, {clientX: box.right - width(target) - 5, clientY: box.bottom}).isChild, true);
+    destroyAutoDirection(root);
+};
+
 const runBatchedDirectionCases = async (kind, insert) => {
     const assert = require("node:assert/strict");
     const settle = () => new Promise(resolve => setTimeout(resolve, 0));
@@ -623,9 +685,15 @@ const runElectron = async () => {
                 readFileSync(path.join(__dirname, "../src/protyle/render/blockDirection.ts"), "utf8"), {
                     compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020},
                 }).outputText)})(module.exports);
+            const markers = {};
+            new Function("exports", ${JSON.stringify(ts.transpileModule(
+                readFileSync(path.join(__dirname, "../src/protyle/render/orderedListMarker.ts"), "utf8"), {
+                    compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020},
+                }).outputText)})(markers);
             const exports = {};
             new Function("exports", "require", ${JSON.stringify(compiled)})(exports, name => {
                 if (name === "./blockDirection") return module.exports;
+                if (name === "./orderedListMarker") return markers;
                 throw new Error(name);
             });
             window.blockDirection = module.exports;
@@ -641,6 +709,7 @@ const runElectron = async () => {
         }).outputText;
         await win.webContents.executeJavaScript(`(() => {const exports = {}; ${dragSource}; window.listDrag = exports;})()`);
         await win.webContents.executeJavaScript(`(${runListCases.toString()})()`);
+        await win.webContents.executeJavaScript(`(${runOrderedListCases.toString()})()`);
         win.webContents.debugger.attach("1.3");
         await win.webContents.debugger.sendCommand("Performance.enable");
         const styleCount = async () => (await win.webContents.debugger.sendCommand("Performance.getMetrics"))

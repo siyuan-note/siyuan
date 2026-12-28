@@ -51,12 +51,16 @@
     }
 
     .protyle-wysiwyg [data-node-id].li:not([data-auto-direction]) > [data-node-id] {
-      margin-right: 34px;
+      margin-right: var(--protyle-list-marker-width, 34px);
       margin-left: 0;
+
+      &.list {
+        margin-right: var(--protyle-list-indent, var(--protyle-list-marker-width, 34px));
+      }
     }
 
     .protyle-wysiwyg [data-node-id].li:not([data-auto-direction])::before {
-      right: 17px;
+      right: calc(var(--protyle-list-marker-width, 34px) / 2);
       left: auto;
     }
 

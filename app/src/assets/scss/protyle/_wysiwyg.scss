@@ -6,6 +6,20 @@
 // 导出样式可使用原始方向属性，支持未执行脚本的静态内容。
 $block-rtl-selector: ".protyle-block--rtl" !default;
 
+// 在列表项上将 ch 换算成长度，避免标题等子块按自己的字号重新计算缩进。
+@property --protyle-list-marker-width {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 34px;
+}
+
+// 有序列表最多支持九位序号，额外预留一个字符给分隔符。
+@for $digits from 1 through 9 {
+  .list[data-ordered-list-digits="#{$digits}"] {
+    --protyle-order-width: #{$digits + 1}ch;
+  }
+}
+
 [data-frontend="mobile"],
 [data-frontend="browser-mobile"] {
   --protyle-list-indent: 16px;
@@ -13,10 +27,10 @@ $block-rtl-selector: ".protyle-block--rtl" !default;
 
 // 只收窄子列表的缩进，保留每项自身的标记和点击区域。
 @mixin list-item-margin($side) {
-  margin-#{$side}: 34px;
+  margin-#{$side}: var(--protyle-list-marker-width);
 
   &.list {
-    margin-#{$side}: var(--protyle-list-indent, 34px);
+    margin-#{$side}: var(--protyle-list-indent, var(--protyle-list-marker-width));
   }
 }
 
@@ -235,16 +249,22 @@ $block-rtl-selector: ".protyle-block--rtl" !default;
     }
 
     &.li {
+      --protyle-list-marker-width: 34px;
+
       padding: 0;
       display: flex;
       flex-direction: column;
       min-height: calc(1.625em + 8px);
 
+      &[data-subtype="o"] {
+        --protyle-list-marker-width: max(34px, var(--protyle-order-width, 2ch));
+      }
+
       &::before {
         content: "";
         position: absolute;
         border-left: .5px solid var(--b3-theme-background-light);
-        left: 17px;
+        left: calc(var(--protyle-list-marker-width) / 2);
         height: calc(100% - 1em * 1.625 - 12px);
         top: calc(1em * 1.625 + 12px);
       }
@@ -260,7 +280,7 @@ $block-rtl-selector: ".protyle-block--rtl" !default;
 
       > [data-type="NodeIFrame"],
       > [data-type="NodeWidget"] {
-        max-width: calc(100% - 34px);
+        max-width: calc(100% - var(--protyle-list-marker-width));
       }
 
       & > [data-node-id]:not(.p):not(.code-block),
@@ -298,7 +318,7 @@ $block-rtl-selector: ".protyle-block--rtl" !default;
       & > .protyle-action {
         left: 0;
         position: absolute;
-        width: 34px;
+        width: var(--protyle-list-marker-width);
         top: 0;
         transition: var(--b3-transition);
         color: var(--b3-theme-on-surface);
@@ -356,6 +376,16 @@ $block-rtl-selector: ".protyle-block--rtl" !default;
         &--task::after {
           border-radius: var(--b3-border-radius);
         }
+
+        &--order {
+          font-variant-numeric: tabular-nums;
+
+          &::after {
+            width: max(18px, 1em, var(--protyle-order-width, 2ch));
+            margin-left: 0;
+            transform: translateX(-50%);
+          }
+        }
       }
 
       & > div[fold="1"][data-type="NodeHeading"]::before {
@@ -384,7 +414,7 @@ $block-rtl-selector: ".protyle-block--rtl" !default;
 
       .li:not([data-auto-direction])::before,
       &:not([data-auto-direction])::before {
-        right: 17px;
+        right: calc(var(--protyle-list-marker-width) / 2);
         left: auto;
       }
 
@@ -429,7 +459,7 @@ $block-rtl-selector: ".protyle-block--rtl" !default;
       &::before {
         left: auto;
         right: auto;
-        inset-inline-start: 17px;
+        inset-inline-start: calc(var(--protyle-list-marker-width) / 2);
       }
 
       &:is(.dragover__top--sibling, .dragover__bottom--sibling, .dragover__top--child, .dragover__bottom--child) {

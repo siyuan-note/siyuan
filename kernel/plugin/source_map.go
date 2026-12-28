@@ -5,8 +5,10 @@
 package plugin
 
 import (
+	"crypto/sha256"
 	"encoding/base64"
 	"encoding/json"
+	"errors"
 	"net/url"
 	"path/filepath"
 	"strings"
@@ -25,11 +27,31 @@ func pluginModuleLoader(p *KernelPlugin) require.SourceLoader {
 			return loadSourceMap(name)
 		}
 		source, err := loadSource(name)
+		p.modules.Store(name, moduleSignature(source, err))
 		if err != nil {
 			return nil, err
 		}
 		return []byte(dropBrokenSourceMap(string(source))), nil
 	}
+}
+
+// moduleSignature 返回模块文件内容的摘要，文件不存在或无法读取时为零值。
+func moduleSignature(source []byte, err error) (signature [sha256.Size]byte) {
+	if err == nil {
+		signature = sha256.Sum256(source)
+	}
+	return
+}
+
+// modulesChanged 返回 require 读取过的文件是否已经变化，包括当时不存在的文件。文件暂时无法读取时视为没有变化。
+func (p *KernelPlugin) modulesChanged() (changed bool) {
+	load := pluginSourceLoader(p)
+	p.modules.Range(func(name, signature any) bool {
+		source, err := load(name.(string))
+		changed = (err == nil || errors.Is(err, require.ModuleFileDoesNotExistError)) && moduleSignature(source, err) != signature
+		return !changed
+	})
+	return
 }
 
 // pluginSourceMapLoader 返回源映射的加载器。源映射只能从插件目录加载，引擎忽略此处返回的所有错误。

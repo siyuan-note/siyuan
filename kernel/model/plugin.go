@@ -220,12 +220,23 @@ func LoadKernelPetals() (ret []*Petal) {
 	return v.([]*Petal)
 }
 
-// LoadKernelPetal 从磁盘读取一个内核插件，返回 nil 表示它不应运行：已停用、已删除，或不能作为内核插件运行。kernel.js 存在而插件不完整或
-// 无法读取时返回错误，由调用方保持插件现状，例如同步中断后其余文件尚未到达。与 loadPetals 不同，它不调用 OnKernelPluginStop，因此可以
-// 在持有插件的锁时调用。
+// LoadKernelPetal 从磁盘读取一个内核插件，返回 nil 表示它不应运行：已停用、已删除，或不能作为内核插件运行。已启用的插件缺少 kernel.js 时
+// 返回的 Kernel.Existed 为 false，同样不应运行。kernel.js 存在而插件不完整，或者有文件无法读取时返回错误，由调用方保持插件现状，例如
+// 同步中断后其余文件尚未到达。与 loadPetals 不同，它不调用 OnKernelPluginStop，因此可以在持有插件的锁时调用。
 func LoadKernelPetal(name string) (ret *Petal, err error) {
-	petal := GetPetalByName(name)
-	if petal == nil || !petal.Enabled || !filelock.IsExist(filepath.Join(util.DataDir, "plugins", name, "kernel.js")) {
+	petals, err := readPetals()
+	if err != nil {
+		return nil, err
+	}
+	petal := getPetalByName(name, petals)
+	if petal == nil || !petal.Enabled {
+		return
+	}
+	pluginDir := filepath.Join(util.DataDir, "plugins", name)
+	if !filelock.IsExist(filepath.Join(pluginDir, "kernel.js")) {
+		if filelock.IsExist(filepath.Join(pluginDir, "plugin.json")) {
+			ret = petal
+		}
 		return
 	}
 	found, version, displayName, incompatible, disabledInPublish, disallowInstall, kernelIncompatible := bazaar.ParseInstalledPlugin(name, "")
@@ -237,7 +248,10 @@ func LoadKernelPetal(name string) (ret *Petal, err error) {
 	}
 	petal.Version, petal.DisplayName, petal.Incompatible, petal.DisabledInPublish, petal.DisallowInstall,
 		petal.Kernel.Incompatible = version, displayName, incompatible, disabledInPublish, disallowInstall, kernelIncompatible
-	if loadKernelCode(petal); !petal.Kernel.Existed {
+	if err = loadKernelCode(petal); err != nil {
+		return nil, err
+	}
+	if !petal.Kernel.Existed {
 		return nil, fmt.Errorf("plugin [%s] is incomplete or cannot be read", name)
 	}
 	return petal, nil
@@ -402,16 +416,17 @@ func loadCode(petal *Petal) {
 }
 
 // loadKernelCode 只读取内核插件运行所需的 kernel.js 与 i18n，不读取可能有数 MB 的前端代码。与 loadCode 一致，缺少 index.js 的
-// 插件视为不完整，不加载。
-func loadKernelCode(petal *Petal) {
+// 插件视为不完整，不加载。返回读取 i18n 时的错误，此时仍可以加载没有界面文本的插件。
+func loadKernelCode(petal *Petal) (err error) {
 	pluginDir := filepath.Join(util.DataDir, "plugins", petal.Name)
 	if !filelock.IsExist(filepath.Join(pluginDir, "index.js")) {
 		logging.LogErrorf("plugin [%s] index.js not found", petal.Name)
 		return
 	}
 	if loadKernelJS(petal, pluginDir); petal.Kernel.Existed {
-		loadI18n(petal, pluginDir)
+		err = loadI18n(petal, pluginDir)
 	}
+	return
 }
 
 // loadKernelJS 读取插件的 kernel.js，不存在时保持 petal 不变。
@@ -429,13 +444,14 @@ func loadKernelJS(petal *Petal, pluginDir string) {
 	petal.Kernel.Existed = true
 }
 
-// loadI18n 读取插件的界面文本，按当前语言、英文、简体中文的顺序选取文件。
-func loadI18n(petal *Petal, pluginDir string) {
+// loadI18n 读取插件的界面文本，按当前语言、英文、简体中文的顺序选取文件。只返回读取失败的错误，不返回内容无效的错误，因为后者不会自行恢复。
+func loadI18n(petal *Petal, pluginDir string) (err error) {
 	i18nDir := filepath.Join(pluginDir, "i18n")
 	if gulu.File.IsDir(i18nDir) {
 		langJSONs, readErr := os.ReadDir(i18nDir)
 		if nil != readErr {
 			logging.LogErrorf("read plugin [%s] i18n failed: %s", petal.Name, readErr)
+			err = readErr
 		} else {
 			var langFiles []string
 			found := make(map[string]bool)
@@ -474,19 +490,21 @@ func loadI18n(petal *Petal, pluginDir string) {
 
 				langFilePath := filepath.Join(i18nDir, preferredLang)
 				if gulu.File.IsExist(langFilePath) {
-					data, err := util.ReadFileWithoutFatal(langFilePath)
-					if err != nil {
-						logging.LogErrorf("read plugin [%s] i18n failed: %s", petal.Name, err)
+					data, readErr := util.ReadFileWithoutFatal(langFilePath)
+					if readErr != nil {
+						logging.LogErrorf("read plugin [%s] i18n failed: %s", petal.Name, readErr)
+						err = readErr
 					} else {
 						petal.I18n = map[string]any{}
-						if err = gulu.JSON.UnmarshalJSON(data, &petal.I18n); err != nil {
-							logging.LogErrorf("unmarshal plugin [%s] i18n failed: %s", petal.Name, err)
+						if parseErr := gulu.JSON.UnmarshalJSON(data, &petal.I18n); parseErr != nil {
+							logging.LogErrorf("unmarshal plugin [%s] i18n failed: %s", petal.Name, parseErr)
 						}
 					}
 				}
 			}
 		}
 	}
+	return
 }
 
 var (
@@ -552,23 +570,34 @@ func savePetals0(petals []*Petal) (err error) {
 }
 
 func getPetals() (ret []*Petal) {
+	ret, _ = readPetals()
+	return
+}
+
+func readPetals() (ret []*Petal, err error) {
 	petalsStoreLock.Lock()
 	defer petalsStoreLock.Unlock()
-	return getPetals0()
+	return readPetals0()
 }
 
 func getPetals0() (ret []*Petal) {
+	ret, _ = readPetals0()
+	return
+}
+
+// readPetals0 读取插件列表，无法读取或内容无效时同时返回错误。调用者必须持有 petalsStoreLock。
+func readPetals0() (ret []*Petal, err error) {
 	ret = []*Petal{}
 	petalDir := filepath.Join(util.DataDir, "storage", "petal")
-	if err := os.MkdirAll(petalDir, 0755); err != nil {
+	if err = os.MkdirAll(petalDir, 0755); err != nil {
 		logging.LogErrorf("create petal dir [%s] failed: %s", petalDir, err)
 		return
 	}
 
 	confPath := filepath.Join(petalDir, "petals.json")
 	if !filelock.IsExist(confPath) {
-		data, err := gulu.JSON.MarshalIndentJSON(ret, "", "\t")
-		if err != nil {
+		var data []byte
+		if data, err = gulu.JSON.MarshalIndentJSON(ret, "", "\t"); err != nil {
 			logging.LogErrorf("marshal petals failed: %s", err)
 			return
 		}
@@ -589,6 +618,7 @@ func getPetals0() (ret []*Petal) {
 		logging.LogErrorf("unmarshal petals failed: %s", err)
 		return
 	}
+	ret = slices.DeleteFunc(ret, func(petal *Petal) bool { return petal == nil }) // 忽略内容为 null 的记录
 
 	missing := func(petal *Petal) bool {
 		return !filelock.IsExist(filepath.Join(util.DataDir, "plugins", petal.Name, "plugin.json"))

@@ -293,7 +293,7 @@ func recoverDataImports() (err error) {
 
 // recoverDataImportsForPrepare 在独占写准入、同步和密钥锁下恢复，预检自身不持共享锁执行补偿写入。
 func recoverDataImportsForPrepare() error {
-	dataImportAccess.Lock()
+	lockDataImportAccess()
 	defer dataImportAccess.Unlock()
 	dataImportMu.Lock()
 	defer dataImportMu.Unlock()

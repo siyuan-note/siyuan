@@ -11,6 +11,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -44,6 +45,12 @@ func newSyncTestDevice(t *testing.T) *syncTestDevice {
 		util.StatusBarCfg.Store(statusBar)
 	})
 	base, key := t.TempDir(), []byte("0123456789abcdef0123456789abcdef")
+	// 同步成功后在后台检查索引与清理仓库，它们使用上面的目录与配置。
+	t.Cleanup(func() {
+		waitRuntimeTest(t, "background work of the sync", func() bool {
+			return !runtimeTestCalls("model.checkIndex(") && !runtimeTestCalls("model.autoPurgeRepo(")
+		})
+	})
 	util.Container = util.ContainerStd
 	util.StatusBarCfg.Store(&util.StatusBar{MsgDataSyncDisabled: true})
 	util.WorkspaceDir = filepath.Join(base, "local")
@@ -105,7 +112,8 @@ func (device *syncTestDevice) install(version string, enabled bool) {
 			`{"name": "example", "version": %q, "minAppVersion": "0.0.1", "kernels": ["all"]}`, version),
 		"plugins/example/index.js": "",
 		"plugins/example/kernel.js": fmt.Sprintf(
-			`siyuan.logger.info("example started"); siyuan.rpc.bind("version", () => %q);`, version),
+			`require("./lib/a.js"); siyuan.logger.info("example started"); siyuan.rpc.bind("version", () => %q);`, version),
+		"plugins/example/lib/a.js": "",
 	})
 }
 
@@ -132,17 +140,18 @@ func (device *syncTestDevice) upload() {
 // newSyncTestManager 返回按正式流程响应同步与源码变更的插件管理器，测试结束时停止其中的插件。
 func newSyncTestManager(t *testing.T) *PluginManager {
 	t.Helper()
-	m := newLifecycleTestManager(t)
-	m.sourceWatchMode = pluginSourceWatchEvents
-	m.sourceWatch = newPluginSourceWatchState(m.reloadChangedSource)
+	model.Conf.Bazaar.Store(&conf.Bazaar{Trust: true})
+	m := newPluginManager()
+	m.sourceWatchMode = pluginSourceWatchEvents // 与平台无关，轮询需要另外启动
 	m.sourceWatch.delay = 50 * time.Millisecond
+	stopTestPluginsOnCleanup(t, m)
 	start, stop, reload := model.OnKernelPluginStart, model.OnKernelPluginStop, model.OnKernelPluginReload
+	startAll, stopAll := model.OnKernelPluginsStart, model.OnKernelPluginsStop
 	t.Cleanup(func() {
 		model.OnKernelPluginStart, model.OnKernelPluginStop, model.OnKernelPluginReload = start, stop, reload
+		model.OnKernelPluginsStart, model.OnKernelPluginsStop = startAll, stopAll
 	})
-	model.OnKernelPluginStart = func(petal *model.Petal) { m.StartPlugin(petal) }
-	model.OnKernelPluginStop = func(petal *model.Petal) { m.StopPlugin(petal) }
-	model.OnKernelPluginReload = m.ReloadPlugin
+	m.setModelHooks()
 	return m
 }
 
@@ -178,6 +187,9 @@ func TestKernelPluginsFollowSync(t *testing.T) {
 				"plugins/example/plugin.json":  `{"name": "example", "version": "1.0.1", "minAppVersion": "0.0.1", "kernels": ["all"]}`,
 				"plugins/example/i18n/en.json": `{"label": "new"}`,
 			})
+		}, "1.0.0", 1},
+		{"updated module", func(device *syncTestDevice) {
+			device.write(map[string]string{"plugins/example/lib/a.js": "module.exports = 1;"})
 		}, "1.0.0", 1},
 		{"unrelated change", func(device *syncTestDevice) {
 			device.write(map[string]string{"plugins/example/README.md": "new", "plugins/other/plugin.json": "{}"})
@@ -280,10 +292,184 @@ func TestReloadPluginWaitsForSync(t *testing.T) {
 	}
 }
 
+// 等待插件的锁时，如果下一次同步开始写入，则等到写入结束后才处理，不会在写入期间停止插件或从新旧混合的文件启动。
+func TestReloadPluginWaitsForLaterSync(t *testing.T) {
+	readLog := setRuntimeTestWorkspace(t)
+	device := newSyncTestDevice(t)
+	m := newSyncTestManager(t)
+	device.install("1.0.0", true)
+	device.upload()
+	if err := model.SyncDataDownload(); err != nil {
+		t.Fatal(err)
+	}
+	<-m.startAll()
+	waitRuntimeTest(t, "first start", func() bool { return runningVersion(m) == "1.0.0" })
+	first := m.GetPlugin("example")
+
+	pluginMu := m.getPluginMu("example")
+	pluginMu.Lock()
+	unlock := sync.OnceFunc(pluginMu.Unlock)
+	reloaded := make(chan struct{})
+	go func() { m.ReloadPlugin("example"); close(reloaded) }()
+	t.Cleanup(func() { unlock(); <-reloaded })
+	waitRuntimeTest(t, "waiting reload", func() bool { return pluginMu.reload.Load() != nil })
+
+	// 新的 plugin.json 与 kernel.js 已经写入，而 lib/a.js 尚未写入时释放锁，并留出时间使提前的重新加载生效。
+	device.install("2.0.0", true)
+	device.write(map[string]string{"plugins/example/z.js": "2.0.0", "plugins/example/lib/a.js": "module.exports = 2;"})
+	device.upload()
+	var state atomic.Value
+	if err := eventbus.Subscribe(eventbus.EvtCheckoutUpsertFile, func(map[string]any, int, int) {
+		if _, err := os.Stat(filepath.Join(util.DataDir, "plugins", "example", "z.js")); err != nil || state.Load() != nil {
+			return
+		}
+		unlock()
+		time.Sleep(300 * time.Millisecond)
+		state.Store(fmt.Sprintf("%s, applying: %v", first.State(), model.IsSyncCheckoutApplying()))
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if err := model.SyncData(true); err != nil {
+		t.Fatal(err)
+	}
+	if got := state.Load(); got != "running, applying: true" {
+		t.Errorf("the plugin during the sync = %v", got)
+	}
+	waitRuntimeTest(t, "updated plugin", func() bool { return runningVersion(m) == "2.0.0" })
+	time.Sleep(4 * m.sourceWatch.delay)
+	if started := strings.Count(readLog(), "example started"); started != 2 {
+		t.Fatalf("the plugin was started %d times, want 2: %s", started, readLog())
+	}
+}
+
+// raiseTestLimit 延长时限，使测试在较慢的电脑上也按预定的顺序进行。在创建插件管理器之前调用，使插件停止后才恢复。
+func raiseTestLimit(t *testing.T, limit *time.Duration) {
+	t.Helper()
+	previous := *limit
+	*limit = time.Minute
+	t.Cleanup(func() { *limit = previous })
+}
+
+// 已经为新的内容放弃了正在进行的启动，但获得锁时下一次同步正在写入，写入结束后又无法读取插件时，按放弃启动时的内容启动。
+func TestReloadPluginAfterLaterSyncWithUnreadableFile(t *testing.T) {
+	readLog := setRuntimeTestWorkspace(t)
+	device := newSyncTestDevice(t)
+	raiseTestLimit(t, &pluginInterruptTimeout)
+	m := newSyncTestManager(t)
+	device.install("1.0.0", true)
+	device.write(map[string]string{"plugins/example/kernel.js": `
+		siyuan.logger.info("stuck started");
+		siyuan.plugin.lifecycle.onload = () => new Promise(() => {});`})
+	device.upload()
+	if err := model.SyncDataDownload(); err != nil {
+		t.Fatal(err)
+	}
+	m.startAll()
+	waitRuntimeTest(t, "stuck start", func() bool { return strings.Contains(readLog(), "stuck started") })
+	// 占用事件循环，使启动过程在下一次同步写入期间才能结束并释放锁。
+	entered, leave := make(chan struct{}), make(chan struct{})
+	release := sync.OnceFunc(func() { close(leave) })
+	defer release()
+	m.GetPlugin("example").worker.Run(func(*goja.Runtime) (any, error) { close(entered); <-leave; return nil, nil }, nil)
+	<-entered
+
+	device.install("2.0.0", true)
+	device.upload()
+	if err := model.SyncData(true); err != nil {
+		t.Fatal(err)
+	}
+	waitRuntimeTest(t, "waiting reload", func() bool { return m.getPluginMu("example").reload.Load() != nil })
+
+	device.write(map[string]string{"storage/other.json": "{}"})
+	device.upload()
+	removed := make(chan error, 1)
+	remove := sync.OnceFunc(func() {
+		release()
+		for deadline := time.Now().Add(20 * time.Second); !runtimeTestCalls("model.WaitWorkspaceWritable("); time.Sleep(5 * time.Millisecond) {
+			if time.Now().After(deadline) {
+				removed <- errors.New("the reload did not wait for the sync")
+				return
+			}
+		}
+		removed <- os.Remove(filepath.Join(util.DataDir, "plugins", "example", "index.js"))
+	})
+	if err := eventbus.Subscribe(eventbus.EvtCheckoutUpsertFile, func(map[string]any, int, int) { remove() }); err != nil {
+		t.Fatal(err)
+	}
+	if err := model.SyncData(true); err != nil {
+		t.Fatal(err)
+	}
+	if err := <-removed; err != nil {
+		t.Fatal(err)
+	}
+	waitRuntimeTest(t, "updated plugin", func() bool { return runningVersion(m) == "2.0.0" })
+}
+
+// 一次同步先恢复中断的下载再写入自己的变更时，不能因为它重新启动的插件尚未停止而失败。
+func TestSyncWaitsForPluginsItRestarts(t *testing.T) {
+	readLog := setRuntimeTestWorkspace(t)
+	device := newSyncTestDevice(t)
+	m := newSyncTestManager(t)
+	model.Conf.Sync.Load().AssetDownloadMode = 1
+	install := func(version string) {
+		device.install(version, true)
+		device.write(map[string]string{"plugins/example/kernel.js": fmt.Sprintf(`
+			siyuan.rpc.bind("version", () => %q);
+			siyuan.plugin.lifecycle.onunload = async () => {
+				await new Promise((resolve) => setTimeout(resolve, 2000));
+				siyuan.logger.info("unloaded %s");
+			};`, version, version)})
+	}
+	install("1.0.0")
+	device.upload()
+	if err := model.SyncDataDownload(); err != nil {
+		t.Fatal(err)
+	}
+	<-m.startAll()
+	waitRuntimeTest(t, "first start", func() bool { return runningVersion(m) == "1.0.0" })
+
+	install("2.0.0")
+	device.write(map[string]string{"a.json": "2"}) // 先于插件写入
+	device.upload()
+	cancel := sync.OnceFunc(func() { model.CancelSyncCheckout(model.GetSyncCheckout("", "").Task.TaskID) })
+	if err := eventbus.Subscribe(eventbus.EvtCheckoutUpsertFile, func(map[string]any, int, int) { cancel() }); err != nil {
+		t.Fatal(err)
+	}
+	if err := model.SyncData(true); err == nil {
+		t.Fatal("the sync was not interrupted")
+	}
+	if version := runningVersion(m); version != "1.0.0" {
+		t.Fatalf("running version after the interrupted sync = %q", version)
+	}
+
+	old := m.GetPlugin("example")
+	var overlapped atomic.Bool
+	if err := eventbus.Subscribe(eventbus.EvtCheckoutUpsertFile, func(map[string]any, int, int) {
+		if old.State() == PluginStateStopping {
+			overlapped.Store(true)
+		}
+	}); err != nil {
+		t.Fatal(err)
+	}
+	device.write(map[string]string{"storage/other.json": "{}"})
+	device.upload()
+	if err := model.SyncData(true); err != nil {
+		t.Fatalf("the next sync failed: %v", err)
+	}
+	if _, err := os.Stat(filepath.Join(util.DataDir, "storage", "other.json")); err != nil {
+		t.Error(err)
+	}
+	waitRuntimeTest(t, "updated plugin", func() bool { return runningVersion(m) == "2.0.0" })
+	if overlapped.Load() || !strings.Contains(readLog(), "unloaded 1.0.0") {
+		t.Errorf("the sync wrote files while onunload was running: %s", readLog())
+	}
+}
+
 // 插件的 onload 与 onunload 不能使同步一直等待。
 func TestSyncDoesNotWaitForKernelPlugins(t *testing.T) {
 	readLog := setRuntimeTestWorkspace(t)
 	device := newSyncTestDevice(t)
+	raiseTestLimit(t, &pluginUnloadTimeout)
 	m := newSyncTestManager(t)
 	hooks := func(version, onload, onunload string) map[string]string {
 		return map[string]string{"plugins/example/kernel.js": fmt.Sprintf(`
@@ -317,8 +503,28 @@ func TestSyncDoesNotWaitForKernelPlugins(t *testing.T) {
 	if state := old.State(); state == PluginStateStopped {
 		t.Fatal("the sync waited for onunload")
 	}
+	// 写保护期间不能保存数据，因此 onunload 执行期间到达的同步等到它结束后才写入。
+	waitRuntimeTest(t, "onunload", func() bool { return old.State() == PluginStateStopping })
+	device.write(map[string]string{"storage/other.json": "{}"})
+	device.upload()
+	synced := make(chan error, 1)
+	go func() { synced <- model.SyncData(true) }()
+	waitRuntimeTest(t, "waiting sync", func() bool { return len(synced) > 0 || runtimeTestCalls("model.lockAssetRelink(") })
+	other := filepath.Join(util.DataDir, "storage", "other.json")
+	if _, err := os.Stat(other); !os.IsNotExist(err) {
+		t.Errorf("the next sync wrote files while onunload was running: %v", err)
+	}
 	released.Store(true)
+	if err := <-synced; err != nil {
+		t.Errorf("the next sync failed: %v", err)
+	}
+	if _, err := os.Stat(other); err != nil {
+		t.Errorf("the next sync did not write files: %v", err)
+	}
 	waitRuntimeTest(t, "updated plugin", func() bool { return strings.Contains(readLog(), "example started 2.0.0 with 2.0.0") })
+	if strings.Contains(readLog(), "did not finish within") {
+		t.Errorf("onunload was interrupted: %s", readLog())
+	}
 
 	// 停用后，尚未完成的 onload 不再继续。
 	device.setEnabled(false)
@@ -433,9 +639,12 @@ func TestReloadPluginFollowsDisk(t *testing.T) {
 				if err := test.change(); err != nil {
 					t.Fatal(err)
 				}
-				if test.keep && hook == "starting" {
-					go m.ReloadPlugin("target") // 等待正在进行的启动
-					time.Sleep(50 * time.Millisecond)
+				if name == "other file" && hook == "starting" {
+					// 等待正在进行的启动，结束时先停止全部插件，使它不再启动插件并在恢复数据目录之前返回。
+					reloaded := make(chan struct{})
+					go func() { m.ReloadPlugin("target"); close(reloaded) }()
+					defer func() { m.Stop(); <-reloaded }()
+					waitRuntimeTest(t, "reload", func() bool { return m.getPluginMu("target").reload.Load() != nil })
 				} else {
 					runtimeTestWithin(t, 10*time.Second, "reload", func() { m.ReloadPlugin("target") })
 				}
@@ -531,4 +740,239 @@ func TestReloadPluginDuringStartOfAllPlugins(t *testing.T) {
 			}
 		})
 	}
+}
+
+// 只有一项内容变化时同样重新启动，并使用新的内容，包括 require 读取过的文件和当时不存在的文件。
+func TestReloadPluginComparesContent(t *testing.T) {
+	manifest := func(version, displayName string) string {
+		return fmt.Sprintf(`{"name": "target", "version": %q, "displayName": {"default": %q}, "kernels": ["all"]}`, version, displayName)
+	}
+	for name, test := range map[string]struct {
+		file, content string
+		want          string // 重新启动后的内容，空字符串表示不重新启动
+	}{
+		"version":      {"plugin.json", manifest("2.0.0", "target"), "2.0.0 target old old undefined"},
+		"display name": {"plugin.json", manifest("1.0.0", "new"), "1.0.0 new old old undefined"},
+		"texts":        {"i18n/en.json", `{"label": "new"}`, "1.0.0 target new old undefined"},
+		"module":       {"lib/a.js", `module.exports = "new";`, "1.0.0 target old new undefined"},
+		"new module":   {"lib/b.js", `module.exports = "new";`, "1.0.0 target old old new"},
+		"other file":   {"lib/c.js", `module.exports = "new";`, ""},
+	} {
+		t.Run(name, func(t *testing.T) {
+			m, write, _ := reloadTestWorkspace(t)
+			change := func(name, content string) {
+				file := filepath.Join(util.DataDir, "plugins", "target", filepath.FromSlash(name))
+				if err := errors.Join(os.MkdirAll(filepath.Dir(file), 0755), os.WriteFile(file, []byte(content), 0644)); err != nil {
+					t.Fatal(err)
+				}
+			}
+			write("1", `
+				let added;
+				try { added = require("./lib/b"); } catch (e) {}
+				globalThis.content = [siyuan.plugin.version, siyuan.plugin.displayName, siyuan.plugin.i18n.label, require("./lib/a"), String(added)].join(" ");`)
+			change("plugin.json", manifest("1.0.0", "target"))
+			change("i18n/en.json", `{"label": "old"}`)
+			change("lib/a.js", `module.exports = "old";`)
+			m.state = PluginManagerStateRunning
+			m.ReloadPlugin("target")
+			first := m.GetPlugin("target")
+			m.ReloadPlugin("target")
+			if m.GetPlugin("target") != first {
+				t.Fatal("the plugin was restarted without a change")
+			}
+
+			change(test.file, test.content)
+			m.ReloadPlugin("target")
+			p := m.GetPlugin("target")
+			if test.want == "" {
+				if p != first {
+					t.Fatal("the plugin was restarted by an unrelated file")
+				}
+			} else if got := evalRuntimeTest(t, p, "content"); got != test.want {
+				t.Fatalf("content after the change = %q, want %q", got, test.want)
+			}
+		})
+	}
+}
+
+// 启动失败的插件在缺少的文件到达后再次启动，例如同步在写入较深的目录之前中断。
+func TestReloadPluginAfterMissingModuleArrives(t *testing.T) {
+	m, write, started := reloadTestWorkspace(t)
+	write("1", `require("./lib/a.js");`)
+	m.state = PluginManagerStateRunning
+	m.ReloadPlugin("target")
+	failed := m.GetPlugin("target")
+	if state := failed.State(); state != PluginStateError {
+		t.Fatalf("state without the module = %s", state)
+	}
+	m.ReloadPlugin("target")
+	if m.GetPlugin("target") != failed {
+		t.Fatal("the failed plugin was started again without a change")
+	}
+	lib := filepath.Join(util.DataDir, "plugins", "target", "lib")
+	if err := errors.Join(os.Mkdir(lib, 0755), os.WriteFile(filepath.Join(lib, "a.js"), nil, 0644)); err != nil {
+		t.Fatal(err)
+	}
+	m.ReloadPlugin("target")
+	if state := m.GetPlugin("target").State(); state != PluginStateRunning {
+		t.Fatalf("state with the module = %s", state)
+	}
+	waitRuntimeTest(t, "log", func() bool { return started("1") > 1 })
+	if started("1") != 2 {
+		t.Fatalf("the plugin was started %d times, want 2", started("1"))
+	}
+}
+
+// 开发插件时只修改 kernel.js 也会重新加载。构建工具删除 kernel.js 之后、重新写入之前收到其他报告时，插件停止，写入后再次启动。
+func TestReloadPluginFollowsSourceWatch(t *testing.T) {
+	for reports := range 3 {
+		t.Run(fmt.Sprintf("%d reports without kernel.js", reports), func(t *testing.T) {
+			_, write, started := reloadTestWorkspace(t)
+			m := newSyncTestManager(t)
+			write("1", ``)
+			<-m.startAll()
+			waitRuntimeTest(t, "start", func() bool { return started("1") == 1 })
+			if reports > 0 {
+				// 源码监听可能正在读取该文件，此时在 Windows 上不能删除。
+				waitRuntimeTest(t, "removal of kernel.js", func() bool {
+					return os.Remove(filepath.Join(util.DataDir, "plugins", "target", "kernel.js")) == nil
+				})
+				for range reports {
+					m.ReloadPlugin("target")
+				}
+				if m.GetPlugin("target") != nil {
+					t.Fatal("the plugin is running without kernel.js")
+				}
+			}
+			write("2", ``)
+			waitRuntimeTest(t, "restart", func() bool { return started("2") > 0 })
+			model.OnKernelPluginStop(&model.Petal{Name: "target"})
+			if m.sourceWatch.registered("target") {
+				t.Error("the source is watched after the plugin was stopped")
+			}
+		})
+	}
+
+	// 不再支持的插件不能因为仍在监听而反复处理。
+	_, write, started := reloadTestWorkspace(t)
+	m := newSyncTestManager(t)
+	write("1", ``)
+	<-m.startAll()
+	waitRuntimeTest(t, "start", func() bool { return started("1") == 1 })
+	if err := os.WriteFile(filepath.Join(util.DataDir, "plugins", "target", "plugin.json"),
+		[]byte(`{"name": "target", "version": "1.0.0", "kernels": []}`), 0644); err != nil {
+		t.Fatal(err)
+	}
+	m.ReloadPlugin("target")
+	if m.GetPlugin("target") != nil || m.sourceWatch.registered("target") {
+		t.Error("the unsupported plugin was not stopped")
+	}
+}
+
+// 等待插件的锁期间，重新加载的登记只影响此前的启动，并以获得锁时的状态与内容为准。
+func TestReloadPluginWhileLocked(t *testing.T) {
+	const never = `siyuan.plugin.lifecycle.onload = () => new Promise(() => {});`
+	// queue 持有插件的锁，等待重新加载登记之后执行 change，再释放锁并等待重新加载结束。
+	queue := func(t *testing.T, m *PluginManager, change func()) {
+		t.Helper()
+		pluginMu := m.getPluginMu("target")
+		pluginMu.Lock()
+		reloaded := make(chan struct{})
+		go func() { m.ReloadPlugin("target"); close(reloaded) }()
+		waitRuntimeTest(t, "waiting reload", func() bool { return pluginMu.reload.Load() != nil })
+		change()
+		pluginMu.Unlock()
+		runtimeTestWithin(t, 10*time.Second, "reload", func() { <-reloaded })
+	}
+	running := func(t *testing.T, m *PluginManager, version string) {
+		t.Helper()
+		p := m.GetPlugin("target")
+		if p == nil {
+			t.Fatalf("version %s is not loaded", version)
+		}
+		if p.State() != PluginStateRunning || !strings.Contains(p.Kernel.JS, "target "+version+" started") {
+			t.Fatalf("version %s is not running, state = %s, kernel.js = %s", version, p.State(), p.Kernel.JS)
+		}
+	}
+
+	t.Run("start after the reload", func(t *testing.T) {
+		m, write, _ := reloadTestWorkspace(t)
+		m.state = PluginManagerStateRunning
+		write("1", ``)
+		m.ReloadPlugin("target")
+		write("2", ``)
+		m.StartPlugin(model.LoadKernelPetals()[0])
+		running(t, m, "2")
+	})
+	t.Run("start from the list before the reload", func(t *testing.T) {
+		m, write, _ := reloadTestWorkspace(t)
+		write("old", never)
+		m.state = PluginManagerStateRunning
+		old := model.LoadKernelPetals()[0]
+		pluginMu := m.getPluginMu("target")
+		pluginMu.Lock()
+		unlock := sync.OnceFunc(pluginMu.Unlock)
+		listed := make(chan struct{})
+		go func() { m.startPlugin(old, func() bool { return false }); close(listed) }()
+		defer func() { unlock(); m.Stop(); <-listed }()
+		waitRuntimeTest(t, "start from the list", func() bool {
+			stacks := make([]byte, 1<<20)
+			for stack := range strings.SplitSeq(string(stacks[:runtime.Stack(stacks, true)]), "\n\n") {
+				if strings.Contains(stack, "[sync.Mutex.Lock") && strings.Contains(stack, "(*PluginManager).startPlugin(") {
+					return true
+				}
+			}
+			return false
+		})
+		write("new", ``)
+		reloaded := make(chan struct{})
+		go func() { m.ReloadPlugin("target"); close(reloaded) }()
+		waitRuntimeTest(t, "waiting reload", func() bool { return pluginMu.reload.Load() != nil })
+		unlock()
+		runtimeTestWithin(t, 10*time.Second, "reload", func() { <-reloaded })
+		running(t, m, "new")
+	})
+	t.Run("changed again", func(t *testing.T) {
+		m, write, started := reloadTestWorkspace(t)
+		m.state = PluginManagerStateRunning
+		write("1", ``)
+		queue(t, m, func() { write("2", ``) })
+		running(t, m, "2")
+		waitRuntimeTest(t, "log", func() bool { return started("2") == 1 })
+		if started("1") != 0 {
+			t.Fatal("the outdated version was started")
+		}
+	})
+	t.Run("all plugins stopped", func(t *testing.T) {
+		m, write, _ := reloadTestWorkspace(t)
+		m.state = PluginManagerStateRunning
+		write("1", ``)
+		queue(t, m, func() { m.stopped.Store(true) })
+		if m.GetPlugin("target") != nil {
+			t.Fatal("the plugin was started after all plugins were stopped")
+		}
+	})
+	t.Run("changed again while incomplete", func(t *testing.T) {
+		// 已经为新的内容放弃了无法完成的启动，此后又缺少文件时按新的内容启动，不能使插件一直停止。
+		m, write, started := reloadTestWorkspace(t)
+		m.state = PluginManagerStateRunning
+		write("stuck", never)
+		stuck := make(chan struct{})
+		go func() { m.ReloadPlugin("target"); close(stuck) }()
+		waitRuntimeTest(t, "stuck start", func() bool { return started("stuck") > 0 })
+		// 占用事件循环，使启动过程稍后才能结束并释放锁。
+		entered, leave := make(chan struct{}), make(chan struct{})
+		m.GetPlugin("target").worker.Run(func(*goja.Runtime) (any, error) { close(entered); <-leave; return nil, nil }, nil)
+		<-entered
+		write("new", ``)
+		reloaded := make(chan struct{})
+		go func() { m.ReloadPlugin("target"); close(reloaded) }()
+		waitRuntimeTest(t, "waiting reload", func() bool { return m.getPluginMu("target").reload.Load() != nil })
+		if err := os.Remove(filepath.Join(util.DataDir, "plugins", "target", "index.js")); err != nil {
+			t.Fatal(err)
+		}
+		close(leave)
+		runtimeTestWithin(t, 10*time.Second, "reload", func() { <-stuck; <-reloaded })
+		running(t, m, "new")
+	})
 }

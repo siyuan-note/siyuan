@@ -204,11 +204,30 @@ func TestInterruptedSyncReloadsKernelPlugins(t *testing.T) {
 	reloads.require(t, "by the next sync", map[string]string{"other": "other"})
 }
 
-// 创建快照前恢复中断的下载时没有同步任务，同样要使内核插件跟随其中的变更，包括只修改了启用状态的插件。
+// interruptPetalDownload 使下载在写入任何文件之前中断，留下需要恢复的下载。
+func interruptPetalDownload(t *testing.T, local *dejavu.Repo) {
+	t.Helper()
+	interrupted := errors.New("interrupted")
+	local.SetCheckoutHooks(dejavu.CheckoutHooks{Before: func([]*entity.File) error { return interrupted }})
+	if _, _, err := local.SyncDownload(nil); !errors.Is(err, interrupted) {
+		t.Fatalf("the download was not interrupted: %v", err)
+	}
+	local.SetCheckoutHooks(dejavu.CheckoutHooks{})
+}
+
+// 创建快照前恢复中断的下载时没有同步任务，同样要使内核插件跟随其中的变更，包括只修改了启用状态的插件，不包括没有变化的插件。
 func TestAssetDownloadRecoveryReloadsKernelPlugins(t *testing.T) {
 	remote, local, remoteData := preparePetalCheckoutTest(t, true)
 	t.Cleanup(func() { petalsCheckoutInterrupted = false })
 	writeCheckoutPlugin(t, remoteData)
+	if err := os.CopyFS(filepath.Join(remoteData, "plugins", "other"), os.DirFS(filepath.Join(remoteData, "plugins", "example"))); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(remoteData, "plugins", "other", "plugin.json"),
+		[]byte(`{"name":"other","version":"1.0.0","minAppVersion":"0.0.1","kernels":["all"]}`), 0644); err != nil {
+		t.Fatal(err)
+	}
+	writeCheckoutPetals(t, remoteData, &Petal{Name: "example", Enabled: true}, &Petal{Name: "other", Enabled: true})
 	syncPetalCheckoutRepo(t, remote)
 	if _, _, err := local.SyncDownload(nil); err != nil {
 		t.Fatal(err)
@@ -216,21 +235,88 @@ func TestAssetDownloadRecoveryReloadsKernelPlugins(t *testing.T) {
 	if err := processAssetDownloadRecovery(local, true); err != nil {
 		t.Fatal(err)
 	}
-	requireFilteredPetals(t, LoadKernelPetals(), "example")
+	requireFilteredPetals(t, LoadKernelPetals(), "example", "other")
 
-	writeCheckoutPetals(t, remoteData, &Petal{Name: "example"})
+	writeCheckoutPetals(t, remoteData, &Petal{Name: "example"}, &Petal{Name: "other", Enabled: true})
 	syncPetalCheckoutRepo(t, remote)
-	interrupted := errors.New("interrupted")
-	local.SetCheckoutHooks(dejavu.CheckoutHooks{Before: func([]*entity.File) error { return interrupted }})
-	if _, _, err := local.SyncDownload(nil); !errors.Is(err, interrupted) {
-		t.Fatalf("the download was not interrupted: %v", err)
-	}
-	local.SetCheckoutHooks(dejavu.CheckoutHooks{})
+	interruptPetalDownload(t, local)
 	reloads := recordKernelReloads(t)
 	if err := processAssetDownloadRecovery(local, true); err != nil {
 		t.Fatal(err)
 	}
 	reloads.require(t, "by the recovery", map[string]string{"example": ""})
+}
+
+// 没有需要恢复的下载时不能新建 petals.json，否则新设备首次同步时本机的空列表可能胜出。
+func TestAssetDownloadRecoveryDoesNotCreatePetals(t *testing.T) {
+	_, local, _ := preparePetalCheckoutTest(t, true)
+	petals := filepath.Join(util.DataDir, "storage", "petal", "petals.json")
+	if err := os.Remove(petals); err != nil {
+		t.Fatal(err)
+	}
+	if err := processAssetDownloadRecovery(local, true); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := os.Stat(petals); !os.IsNotExist(err) {
+		t.Fatalf("petals.json was created: %v", err)
+	}
+}
+
+// 一次同步先恢复中断的下载，再写入相反的启用状态时，两次变更都要处理，最后一次以磁盘上的状态为准。
+func TestSyncReloadsKernelPluginsAfterEachApply(t *testing.T) {
+	for name, enabled := range map[string]bool{"enabled again": true, "disabled again": false} {
+		t.Run(name, func(t *testing.T) {
+			remote, local, remoteData := preparePetalCheckoutTest(t, true)
+			t.Cleanup(func() { petalsCheckoutInterrupted = false })
+			upload := func(enabled bool) {
+				writeCheckoutPetals(t, remoteData, &Petal{Name: "example", Enabled: enabled})
+				syncPetalCheckoutRepo(t, remote)
+			}
+			writeCheckoutPlugin(t, remoteData)
+			upload(enabled)
+			if _, _, err := local.SyncDownload(nil); err != nil {
+				t.Fatal(err)
+			}
+			if err := processAssetDownloadRecovery(local, true); err != nil {
+				t.Fatal(err)
+			}
+			upload(!enabled)
+			interruptPetalDownload(t, local)
+			if petal := readStoredPetals(t)["example"]; petal.Enabled != enabled {
+				t.Fatalf("the interrupted download changed the state: %+v", petal)
+			}
+			upload(enabled)
+
+			var states []bool
+			var mutex sync.Mutex
+			previous := OnKernelPluginReload
+			t.Cleanup(func() { OnKernelPluginReload = previous })
+			OnKernelPluginReload = func(name string) {
+				WaitWorkspaceWritable()
+				mutex.Lock()
+				defer mutex.Unlock()
+				petal, err := LoadKernelPetal(name)
+				states = append(states, err == nil && petal != nil)
+			}
+			lockSync()
+			err := syncDataLockedContext(context.Background(), false, true)
+			unlockSync()
+			if err != nil {
+				t.Fatal(err)
+			}
+			for deadline := time.Now().Add(5 * time.Second); ; time.Sleep(5 * time.Millisecond) {
+				mutex.Lock()
+				got := append([]bool{}, states...)
+				mutex.Unlock()
+				if len(got) == 2 && got[1] == enabled {
+					break
+				}
+				if len(got) > 2 || time.Now().After(deadline) {
+					t.Fatalf("reloads = %v, want two and the last one %v", got, enabled)
+				}
+			}
+		})
+	}
 }
 
 // 读取内核插件时区分不应运行与无法读取，后者由调用方保持现状。
@@ -248,10 +334,12 @@ func TestLoadKernelPetal(t *testing.T) {
 		"newer SiYuan": {nil, true, func(dir string) error {
 			return os.WriteFile(filepath.Join(dir, "plugin.json"), []byte(`{"name":"example","version":"1.0.0","minAppVersion":"999.0.0","kernels":["all"]}`), 0644)
 		}, false, false},
-		"without kernel.js": {nil, true, func(dir string) error { return os.Remove(filepath.Join(dir, "kernel.js")) }, false, false},
-		"deleted":           {nil, true, os.RemoveAll, false, false},
-		"without index.js":  {nil, true, func(dir string) error { return os.Remove(filepath.Join(dir, "index.js")) }, false, true},
-		"invalid manifest":  {nil, true, func(dir string) error { return os.WriteFile(filepath.Join(dir, "plugin.json"), []byte(`{`), 0644) }, false, true},
+		"invalid list": {nil, true, func(string) error {
+			return os.WriteFile(filepath.Join(util.DataDir, "storage", "petal", "petals.json"), []byte(`[{"name": "exa`), 0644)
+		}, false, true},
+		"deleted":          {nil, true, os.RemoveAll, false, false},
+		"without index.js": {nil, true, func(dir string) error { return os.Remove(filepath.Join(dir, "index.js")) }, false, true},
+		"invalid manifest": {nil, true, func(dir string) error { return os.WriteFile(filepath.Join(dir, "plugin.json"), []byte(`{`), 0644) }, false, true},
 		"unreadable kernel.js": {nil, true, func(dir string) error {
 			return errors.Join(os.Remove(filepath.Join(dir, "kernel.js")), os.Mkdir(filepath.Join(dir, "kernel.js"), 0755))
 		}, false, true},
@@ -273,15 +361,31 @@ func TestLoadKernelPetal(t *testing.T) {
 			}
 		})
 	}
-	setupPetalFilterTest(t)
+	addPlugin := setupPetalFilterTest(t)
 	if petal, err := LoadKernelPetal("unknown"); petal != nil || err != nil {
 		t.Fatalf("unknown plugin = %+v, %v", petal, err)
+	}
+	addPlugin("example", true, nil)
+	if err := os.Remove(filepath.Join(util.DataDir, "plugins", "example", "kernel.js")); err != nil {
+		t.Fatal(err)
+	}
+	if petal, err := LoadKernelPetal("example"); err != nil || petal == nil || petal.Kernel.Existed || petal.Kernel.JS != "" {
+		t.Fatalf("enabled plugin without kernel.js = %+v, %v", petal, err)
+	}
+	if err := os.WriteFile(filepath.Join(util.DataDir, "storage", "petal", "petals.json"), []byte(`[null, {"name": "example", "enabled": true}]`), 0644); err != nil {
+		t.Fatal(err)
+	}
+	if petal, err := LoadKernelPetal("example"); err != nil || petal == nil {
+		t.Fatalf("plugin listed after an empty record = %+v, %v", petal, err)
 	}
 }
 
 // 写保护结束之前不读取插件，也不启动或停止它们。
 func TestWaitWorkspaceWritable(t *testing.T) {
 	dataImportAccess.Lock()
+	if TryKeepWorkspaceWritable() != nil {
+		t.Fatal("the protected workspace is reported as writable")
+	}
 	writable := make(chan struct{})
 	go func() { WaitWorkspaceWritable(); close(writable) }()
 	select {
@@ -291,6 +395,32 @@ func TestWaitWorkspaceWritable(t *testing.T) {
 	}
 	dataImportAccess.Unlock()
 	<-writable
+	release := TryKeepWorkspaceWritable()
+	if release == nil || dataImportAccess.TryLock() {
+		t.Fatal("the workspace is not kept writable")
+	}
+	// 数据导入等待期间，插件的保存请求仍然可以取得读租约。
+	setupPetalFilterTest(t)
+	imported := make(chan struct{})
+	go func() { CommitDataImport("unknown", "skip", ""); close(imported) }()
+	select {
+	case <-imported:
+		t.Error("the import did not wait")
+	case <-time.After(50 * time.Millisecond):
+	}
+	if !dataImportAccess.TryRLock() {
+		t.Error("the waiting import blocks other requests")
+	} else {
+		dataImportAccess.RUnlock()
+	}
+	release()
+	<-imported
+	// 准备写入时，尚未取得写锁也不能开始停止插件。
+	workspaceKeepAccess.Lock()
+	if TryKeepWorkspaceWritable() != nil {
+		t.Fatal("the workspace is reported as writable while a sync prepares to write")
+	}
+	workspaceKeepAccess.Unlock()
 	if !dataImportAccess.TryLock() {
 		t.Fatal("the workspace lock is still held")
 	}

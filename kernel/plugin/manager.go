@@ -52,7 +52,7 @@ type pluginLock struct {
 	handled atomic.Bool                 // 开始读取插件列表后，又单独启动、停止或重新加载过，见 startAll
 }
 
-// supersedes 返回是否有操作正在等待停止实例 p，或以不同的内容替换它。
+// supersedes 返回是否有操作正在等待停止尚未启动的实例 p，或以不同的内容替换它。
 func (l *pluginLock) supersedes(p *KernelPlugin) bool {
 	reload := l.reload.Load()
 	return l.waiting.Load() > 0 || reload != nil && !p.loadedFrom(reload)
@@ -76,35 +76,42 @@ var (
 // InitManager initializes the global PluginManager singleton and starts it.
 func InitManager() {
 	m := GetManager()
-
-	model.OnKernelPluginStart = func(petal *model.Petal) { GetManager().StartPlugin(petal) }
-	model.OnKernelPluginStop = func(petal *model.Petal) { GetManager().StopPlugin(petal) }
-	model.OnKernelPluginReload = func(name string) { GetManager().ReloadPlugin(name) }
-
-	model.OnKernelPluginsStart = func() { GetManager().Start() }
-	model.OnKernelPluginsStop = func() { GetManager().Stop() }
-
+	m.setModelHooks()
 	m.Start()
+}
+
+// setModelHooks 使 model 通过 m 启动、停止与重新加载内核插件。
+func (m *PluginManager) setModelHooks() {
+	model.OnKernelPluginStart = func(petal *model.Petal) { m.StartPlugin(petal) }
+	model.OnKernelPluginStop = func(petal *model.Petal) { m.StopPlugin(petal) }
+	model.OnKernelPluginReload = m.ReloadPlugin
+
+	model.OnKernelPluginsStart = m.Start
+	model.OnKernelPluginsStop = m.Stop
 }
 
 // GetManager returns the singleton PluginManager.
 func GetManager() *PluginManager {
 	managerOnce.Do(func() {
-		manager = &PluginManager{
-			state: PluginManagerStateStopped,
-
-			pluginsDir: filepath.Join(util.DataDir, "plugins"),
-
-			context:         context.Background(),
-			sourceWatchMode: currentPluginSourceWatchMode(),
-		}
-		manager.sourceWatch = newPluginSourceWatchState(manager.reloadChangedSource)
-
+		manager = newPluginManager()
 		if manager.sourceWatchMode == pluginSourceWatchPolling {
 			go manager.pollPluginSources(manager.context)
 		}
 	})
 	return manager
+}
+
+func newPluginManager() *PluginManager {
+	m := &PluginManager{
+		state: PluginManagerStateStopped,
+
+		pluginsDir: filepath.Join(util.DataDir, "plugins"),
+
+		context:         context.Background(),
+		sourceWatchMode: currentPluginSourceWatchMode(),
+	}
+	m.sourceWatch = newPluginSourceWatchState(m.reloadChangedSource)
+	return m
 }
 
 func (m *PluginManager) State() PluginManagerState {
@@ -327,35 +334,65 @@ func (m *PluginManager) ReloadPlugin(name string) {
 		}
 	}()
 
-	// 写保护期间插件的文件可能只到达一部分，onload 与 onunload 也无法保存数据。
-	model.WaitWorkspaceWritable()
-	// 没有启动全部插件时不处理，之后启动时会读取最新的内容。
-	if m.State() != PluginManagerStateRunning || !model.IsPetalsEnabled() {
-		return
+	var requested *model.Petal
+	var pluginMu *pluginLock
+	var release func()
+	for release == nil {
+		// 写保护期间插件的文件可能只到达一部分，onunload 也无法保存数据。
+		model.WaitWorkspaceWritable()
+		// 没有启动全部插件时不处理，之后启动时会读取最新的内容。
+		if m.State() != PluginManagerStateRunning || !model.IsPetalsEnabled() {
+			return
+		}
+		petal, err := model.LoadKernelPetal(name)
+		if err == nil {
+			requested = petal
+			pluginMu = m.lockPluginForReload(name, requested)
+		} else if requested == nil {
+			logging.LogWarnf("[plugin:%s] not reloaded: %s", name, err)
+			return
+		} else {
+			// 上一轮可能已经为 requested 放弃了正在进行的启动，见下面读取失败时的处理。不再登记，避免放弃此后以更新的内容开始的启动。
+			pluginMu = m.getPluginMu(name)
+			pluginMu.Lock()
+		}
+		// 等待锁期间可能又有操作开始写入。持有插件的锁时不能等待它结束，否则可能与持有读租约并等待此锁的请求互相等待。
+		if release = model.TryKeepWorkspaceWritable(); release == nil {
+			pluginMu.Unlock()
+		}
 	}
-	petal, err := model.LoadKernelPetal(name)
-	if err != nil {
-		logging.LogWarnf("[plugin:%s] not reloaded: %s", name, err)
-		return
-	}
-	pluginMu := m.lockPluginForReload(name, petal)
 	defer pluginMu.Unlock()
+	release = sync.OnceFunc(release)
+	defer release()
 	if m.stopped.Load() {
 		return
 	}
+
 	// 等待锁期间内容可能再次变化，以持有锁时读取的内容为准：此后修改启用状态的操作会等待锁并再次启动或停止插件。
-	if petal, err = model.LoadKernelPetal(name); err != nil {
-		logging.LogWarnf("[plugin:%s] not reloaded: %s", name, err)
-		return
+	petal, err := model.LoadKernelPetal(name)
+	p := m.GetPlugin(name)
+	if err != nil {
+		logging.LogWarnf("[plugin:%s] changed again and cannot be read: %s", name, err)
+		if requested == nil || p == nil || p.State() != PluginStateStopped {
+			return
+		}
+		petal = requested // 已经为它放弃了正在进行的启动，不能使插件一直停止
 	}
 	pluginMu.handled.Store(true)
-	if petal == nil {
-		if m.stopLocked(name) {
-			logging.LogInfof("[plugin:%s] stopped because it is disabled, removed or not supported", name)
-		}
+	if petal != nil && p != nil && p.State() != PluginStateStopped && p.upToDate(petal) {
 		return
 	}
-	if p := m.GetPlugin(name); p != nil && p.State() != PluginStateStopped && p.loadedFrom(petal) {
+
+	watched := m.sourceWatch.registered(name)
+	stopped := m.stopLocked(name)
+	release() // onload 没有时限，不能使仓库操作一直无法写入
+	if petal == nil || !petal.Kernel.Existed {
+		if stopped {
+			logging.LogInfof("[plugin:%s] stopped because it is disabled, removed or not supported", name)
+		}
+		if petal != nil && watched {
+			m.addPluginSourceWatch(name, "") // 构建工具可能先删除 kernel.js，稍后才重新写入
+		}
 		return
 	}
 	logging.LogInfof("[plugin:%s] reloading because its files or state changed", name)
@@ -376,7 +413,7 @@ func (m *PluginManager) lockPluginForReload(name string, petal *model.Petal) *pl
 	}
 	pluginMu := m.getPluginMu(name)
 	pluginMu.reload.Store(petal)
-	if p := m.GetPlugin(name); p != nil && !p.loadedFrom(petal) {
+	if p := m.GetPlugin(name); p != nil && !p.upToDate(petal) {
 		p.requestStop()
 	}
 	pluginMu.Lock()

@@ -47,6 +47,10 @@ func TestLoadPetalsToleratesUnreadableFiles(t *testing.T) {
 				t.Fatalf("unexpected content: %+v", getPetalByName("alpha", petals))
 			}
 			requireFilteredPetals(t, LoadKernelPetals(), item.kernelNames...)
+			// 重新加载内核插件时，它需要的文件无法读取则保持现状。
+			if petal, err := LoadKernelPetal("alpha"); (err != nil) != (item.file != "index.js" && item.file != "index.css") {
+				t.Fatalf("kernel plugin = %+v, err = %v", petal, err)
+			}
 			release()
 
 			petals = LoadPetals("desktop", false, nil)

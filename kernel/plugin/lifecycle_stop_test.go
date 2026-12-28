@@ -44,13 +44,17 @@ func newLifecycleTestManager(t *testing.T) *PluginManager {
 	model.Conf.Bazaar.Store(&conf.Bazaar{Trust: true})
 	m := &PluginManager{context: context.Background(), pluginsDir: filepath.Join(util.DataDir, "plugins"),
 		sourceWatch: newPluginSourceWatchState(func(string) {}), sourceWatchMode: pluginSourceWatchPolling}
+	stopTestPluginsOnCleanup(t, m)
+	return m
+}
+
+func stopTestPluginsOnCleanup(t *testing.T, m *PluginManager) {
 	t.Cleanup(func() {
 		m.plugins.Range(func(name, _ any) bool {
 			m.StopPlugin(&model.Petal{Name: name.(string)})
 			return true
 		})
 	})
-	return m
 }
 
 func lifecycleTestPetal(name, script string) *model.Petal {

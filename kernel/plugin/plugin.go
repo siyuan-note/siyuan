@@ -117,6 +117,7 @@ type KernelPlugin struct {
 	formDataHost *formdata.Host // 当前 runtime 中 Blob、File 与 FormData 的宿主状态，由 EnableExtendModules 设置
 	streamsHost  *streams.Host  // 当前 runtime 中 ReadableStream/WritableStream/TransformStream 的宿主状态，由 EnableExtendModules 设置
 	jsonParse    goja.Callable  // 当前 runtime 的 JSON.parse，由 parseJSON 设置
+	modules      sync.Map       // require 查找过的文件路径 -> 内容的摘要，见 modulesChanged
 
 	formatter *valueFormatter // 当前 runtime 中把脚本的值转换为日志文本，由 EnableExtendModules 设置
 	logs      logQueue        // 等待写入的 console 与 siyuan.logger 日志
@@ -204,10 +205,15 @@ func (p *KernelPlugin) State() PluginState {
 	return PluginState(p.state.Load())
 }
 
-// loadedFrom 返回插件是否由与 petal 相同的内容启动，只比较脚本能够直接读取的内容，见 EnableSiyuanModule。
+// loadedFrom 返回插件是否由与 petal 相同的内容启动，只比较 petal 中脚本能够直接读取的内容，见 EnableSiyuanModule。
 func (p *KernelPlugin) loadedFrom(petal *model.Petal) bool {
 	return p.Version == petal.Version && p.DisplayName == petal.DisplayName && p.Kernel.JS == petal.Kernel.JS &&
 		reflect.DeepEqual(p.I18n, petal.I18n)
+}
+
+// upToDate 返回插件是否由与 petal 相同的内容启动，并且它通过 require 读取的文件也没有变化。
+func (p *KernelPlugin) upToDate(petal *model.Petal) bool {
+	return p.loadedFrom(petal) && !p.modulesChanged()
 }
 
 // stopped 返回插件是否已开始关闭连接并取消未完成的操作。

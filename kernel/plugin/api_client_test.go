@@ -694,10 +694,14 @@ func TestClientFetchReusesConnections(t *testing.T) {
 	p := startClientFetchTest(t, func(w http.ResponseWriter, r *http.Request) {
 		connections.Store(r.RemoteAddr, true)
 		encodings.Store(r.Header.Get("Accept-Encoding"), true)
-		// 等待同一批请求全部到达，使它们同时占用各自的连接。
-		batch.Done()
-		batch.Wait()
-		io.WriteString(w, "done")
+		// 等待同一批请求全部到达，使它们同时占用各自的连接。测试已经失败时不再等待，否则服务器无法关闭。
+		arrived := make(chan struct{})
+		go func() { batch.Done(); batch.Wait(); close(arrived) }()
+		select {
+		case <-arrived:
+			io.WriteString(w, "done")
+		case <-r.Context().Done():
+		}
 	})
 	for range rounds {
 		batch.Add(parallel)

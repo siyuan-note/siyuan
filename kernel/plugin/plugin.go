@@ -748,15 +748,16 @@ func (p *KernelPlugin) startRpcRequest(ctx context.Context, request *JsonRpcRequ
 	if request.IsNotification() {
 		if rpcError == nil {
 			// 通知由插件生命周期管理，HTTP 返回后仍可继续执行。
-			p.startRpcMethod(p.context, request.Method, params)
+			p.startRpcMethod(p.context, request.Method, params, true)
 		}
 		return nil
 	}
 
 	waitMethod := func() (any, *JsonRpcError) { return nil, rpcError }
 	if rpcError == nil {
-		waitMethod = p.startRpcMethod(ctx, request.Method, params)
+		waitMethod = p.startRpcMethod(ctx, request.Method, params, false)
 	}
+	id := request.ID // 等待期间不引用 request，参数交给脚本后即可释放
 	return func() *JsonRpcProcessingResponse {
 		rpcResult, rpcError := waitMethod()
 		if rpcError != nil {
@@ -764,7 +765,7 @@ func (p *KernelPlugin) startRpcRequest(ctx context.Context, request *JsonRpcRequ
 				Error: &JsonRpcErrorResponse{
 					JsonRpc: JsonRpcVersion,
 					Error:   rpcError,
-					ID:      request.ID,
+					ID:      id,
 				},
 			}
 		}
@@ -772,15 +773,15 @@ func (p *KernelPlugin) startRpcRequest(ctx context.Context, request *JsonRpcRequ
 			Response: &JsonRpcRequestResponse{
 				JsonRpc: JsonRpcVersion,
 				Result:  rpcResult,
-				ID:      request.ID,
+				ID:      id,
 			},
 		}
 	}
 }
 
 // startRpcMethod 将 RPC 方法的调用放入事件循环并立即返回，依次启动的调用按相同的顺序开始执行。返回的 wait 等待结果、请求取消或插件停止，
-// 最多调用一次。params 以 JSON 交给脚本，已编码的用 json.RawMessage 传入。
-func (p *KernelPlugin) startRpcMethod(ctx context.Context, method string, params any) (wait func() (any, *JsonRpcError)) {
+// 最多调用一次。params 以 JSON 交给脚本，已编码的用 json.RawMessage 传入。notification 表示调用没有回复。
+func (p *KernelPlugin) startRpcMethod(ctx context.Context, method string, params any, notification bool) (wait func() (any, *JsonRpcError)) {
 	var rpcError *JsonRpcError // 调用没有启动时的错误
 	wait = func() (any, *JsonRpcError) { return nil, rpcError }
 	defer func() {
@@ -850,6 +851,10 @@ func (p *KernelPlugin) startRpcMethod(ctx context.Context, method string, params
 		case <-p.context.Done():
 			return nil, p.context.Err()
 		default:
+		}
+		// 插件开始停止后，排队的调用以错误回复而不再执行，否则会推迟甚至错过 onunload。通知无法回复错误，仍然执行。
+		if state := p.State(); !notification && state != PluginStateRunning {
+			return nil, fmt.Errorf("plugin [%s] not running (state: [%s])", p.Name, state)
 		}
 		var admissionErr error
 		lease, admissionErr = p.acquireRPCWrite()

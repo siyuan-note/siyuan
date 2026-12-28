@@ -81,9 +81,9 @@ func (p *KernelPlugin) startRPCContract(ctx context.Context, request apicontract
 	if err != nil {
 		return nil, err
 	}
-	waitResponses := p.startRpcRequests(ctx, requests)
+	batch, waitResponses := request.Batch, p.startRpcRequests(ctx, requests)
 	return func() (*apicontract.PluginRPCResponse, error) {
-		return pluginRPCResponse(request.Batch, waitResponses())
+		return pluginRPCResponse(batch, waitResponses())
 	}, nil
 }
 

@@ -8,6 +8,8 @@ import (
 	"encoding/json"
 	"fmt"
 	"net"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 	"time"
@@ -207,5 +209,29 @@ func TestRPCWebSocketConcurrentCallsEndWithPlugin(t *testing.T) {
 			}
 			break
 		}
+	}
+}
+
+// 停止插件时，排队的调用立即以错误结束，不推迟 onunload；已收到的通知仍在 onunload 之前执行。
+func TestRPCQueuedCallsDoNotDelayUnload(t *testing.T) {
+	setRuntimeTestWorkspace(t)
+	p := startRuntimeTestPluginOnce(t, `
+		let notified = false;
+		siyuan.rpc.bind("busy", () => { for (const end = Date.now() + 50; Date.now() < end;) {} });
+		siyuan.rpc.bind("notify", () => { notified = true; });
+		siyuan.plugin.lifecycle.onunload = () => siyuan.storage.put("unloaded.txt", String(notified));`)
+
+	const count = 200 // 全部执行需要 10 秒，超过 onunload 开始前最多等待的 5 秒
+	calls := strings.Repeat(`{"jsonrpc":"2.0","method":"busy","id":1},`, count)
+	parsed := parseRpcRequests([]byte("[" + calls + `{"jsonrpc":"2.0","method":"notify"}]`))
+	wait := p.startRpcRequests(p.context, parsed.Requests)
+	runtimeTestWithin(t, 10*time.Second, "stop", func() { p.stop() })
+
+	if data, err := os.ReadFile(filepath.Join(p.storageDir, "unloaded.txt")); err != nil || string(data) != "true" {
+		t.Errorf("onunload saved %q, %v", data, err)
+	}
+	last := wait()[count-1]
+	if last.Error == nil || !strings.Contains(fmt.Sprint(last.Error.Error.Data), "not running") {
+		t.Errorf("last queued call = %+v", last)
 	}
 }

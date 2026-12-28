@@ -33,7 +33,10 @@ func syncRepoWithPublication(repo *dejavu.Repo, context map[string]any) (*dejavu
 	var mergeResult *dejavu.MergeResult
 	var trafficStat *dejavu.TrafficStat
 	var err error
-	keepPetalsDuringCheckout(func() { mergeResult, trafficStat, err = repo.Sync(context) })
+	keepPetalsDuringCheckout(func() bool {
+		mergeResult, trafficStat, err = repo.Sync(context)
+		return err == nil
+	})
 	return mergeResult, trafficStat, nil == err && (uploadingRef.Load() || mergeResult != nil && mergeResult.RecoveredPublication), err
 }
 

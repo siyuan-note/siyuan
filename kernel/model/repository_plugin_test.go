@@ -14,6 +14,7 @@ import (
 
 	"github.com/siyuan-note/dejavu"
 	"github.com/siyuan-note/siyuan/kernel/bazaar"
+	"github.com/siyuan-note/siyuan/kernel/internal/testutil"
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
 
@@ -134,7 +135,8 @@ func TestPluginSnapshotInstallPreservesPetalState(t *testing.T) {
 				t.Fatal(err)
 			}
 			roots, _ := pluginSnapshotRoots("example")
-			stage, installPath := t.TempDir(), filepath.Join(util.DataDir, "plugins", "example")
+			// 与实际恢复一致，暂存目录和数据目录位于同一文件系统，否则不能直接改名。
+			stage, installPath := testutil.PublicDataDir(t), filepath.Join(util.DataDir, "plugins", "example")
 			if err := os.CopyFS(filepath.Join(stage, "install", "plugins", "example"), os.DirFS(installPath)); err != nil {
 				t.Fatal(err)
 			}

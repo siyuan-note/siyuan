@@ -17,7 +17,11 @@ func processAssetDownloadRecovery(repo *dejavu.Repo, recoverFiles bool) error {
 	var changes *dejavu.MergeResult
 	var err error
 	if recoverFiles {
-		keepPetalsDuringCheckout(func() { id, changes, err = repo.RecoverAssetDownloads(newSyncContext()) })
+		keepPetalsDuringCheckout(func() bool {
+			id, changes, err = repo.RecoverAssetDownloads(newSyncContext())
+			// 没有需要恢复的下载时也会成功，但 id 为空，不表示之前中断的仓库操作已写入全部文件。
+			return err == nil && id != ""
+		})
 	} else {
 		id, changes, err = repo.AssetDownloadChanges()
 	}

@@ -5,6 +5,7 @@
 package model
 
 import (
+	"bytes"
 	"encoding/json"
 	"fmt"
 	"os"
@@ -435,21 +436,35 @@ func loadI18n(petal *Petal, pluginDir string) {
 }
 
 var (
-	petalsStoreLock = sync.Mutex{}
-	petalsCheckouts int // 正在执行的可能写入 petals.json 和插件目录的仓库操作数量，由 petalsStoreLock 保护
+	petalsStoreLock           = sync.Mutex{}
+	petalsCheckouts           int  // 正在执行的可能写入 petals.json 和插件目录的仓库操作数量，由 petalsStoreLock 保护
+	petalsCheckoutInterrupted bool // 仓库操作写入 petals.json 之后未能完成，插件目录可能尚未写入，由 petalsStoreLock 保护
 )
 
 // keepPetalsDuringCheckout 执行可能写入 petals.json 和插件目录的仓库操作。petals.json 可能先于插件目录写入，因此操作期间读取插件列表时
 // 保留没有清单的插件，由操作结束之后的读取清理。加锁计数可以等待正在进行的清理结束，避免清理结果覆盖仓库操作写入的 petals.json。
-func keepPetalsDuringCheckout(checkout func()) {
-	addCheckout := func(delta int) {
+//
+// checkout 返回是否已写入全部文件。仓库操作被取消或失败时不会撤回已写入的文件，因此 petals.json 有变化时继续保留，直到之后的仓库操作
+// 写入其余的插件目录。
+func keepPetalsDuringCheckout(checkout func() bool) {
+	confPath := filepath.Join(util.DataDir, "storage", "petal", "petals.json")
+	petalsStoreLock.Lock()
+	petalsCheckouts++
+	before, _ := util.ReadFileWithoutFatal(confPath)
+	petalsStoreLock.Unlock()
+
+	completed := false
+	defer func() {
 		petalsStoreLock.Lock()
 		defer petalsStoreLock.Unlock()
-		petalsCheckouts += delta
-	}
-	addCheckout(1)
-	defer addCheckout(-1)
-	checkout()
+		petalsCheckouts--
+		if completed {
+			petalsCheckoutInterrupted = false
+		} else if after, _ := util.ReadFileWithoutFatal(confPath); !bytes.Equal(before, after) {
+			petalsCheckoutInterrupted = true
+		}
+	}()
+	completed = checkout()
 }
 
 // removePetal 在同一次加锁内读取、移除并保存，避免覆盖同时进行的其他插件的状态修改。
@@ -525,9 +540,9 @@ func getPetals0() (ret []*Petal) {
 		return !filelock.IsExist(filepath.Join(util.DataDir, "plugins", petal.Name, "plugin.json"))
 	}
 	// 更新插件时，旧目录移走之后、新目录就位之前清单暂时不存在，因此只在获取安装锁之后重新检查并清理。安装锁被占用时保留全部记录，由
-	// 之后的读取清理；不能等待安装锁，因为持有安装锁的操作可能正在等待 petalsStoreLock。仓库操作期间同样保留全部记录，这里不能改为查询
-	// 同步任务的状态，因为 startSyncCheckout 在持有同步任务锁时读取插件列表。
-	if petalsCheckouts == 0 && slices.ContainsFunc(ret, missing) && bazaar.TryLockPackageInstall() {
+	// 之后的读取清理；不能等待安装锁，因为持有安装锁的操作可能正在等待 petalsStoreLock。仓库操作期间和中断之后同样保留全部记录，这里
+	// 不能改为查询同步任务的状态，因为 startSyncCheckout 在持有同步任务锁时读取插件列表。
+	if petalsCheckouts == 0 && !petalsCheckoutInterrupted && slices.ContainsFunc(ret, missing) && bazaar.TryLockPackageInstall() {
 		defer bazaar.UnlockPackageInstall()
 		var tmp []*Petal
 		for _, petal := range ret {

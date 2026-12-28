@@ -61,12 +61,8 @@ func syncPetalCheckoutRepo(t *testing.T, repo *dejavu.Repo) {
 // 插件目录之前写入。
 func writeCheckoutPlugin(t *testing.T, dataDir string) {
 	t.Helper()
-	petals, err := json.Marshal([]*Petal{{Name: "example", Enabled: true, UserDisabledInPublish: true}})
-	if err != nil {
-		t.Fatal(err)
-	}
+	writeCheckoutPetals(t, dataDir, &Petal{Name: "example", Enabled: true, UserDisabledInPublish: true})
 	for name, content := range map[string]string{
-		"storage/petal/petals.json":       string(petals),
 		"storage/petal/example/data.json": "{}",
 		"plugins/example/plugin.json":     `{"name":"example","version":"1.0.0","minAppVersion":"0.0.1","frontends":["desktop"],"kernels":["all"]}`,
 		"plugins/example/index.js":        "frontend",
@@ -79,6 +75,21 @@ func writeCheckoutPlugin(t *testing.T, dataDir string) {
 		if err := os.WriteFile(p, []byte(content), 0644); err != nil {
 			t.Fatal(err)
 		}
+	}
+}
+
+func writeCheckoutPetals(t *testing.T, dataDir string, petals ...*Petal) {
+	t.Helper()
+	data, err := json.Marshal(petals)
+	if err != nil {
+		t.Fatal(err)
+	}
+	dir := filepath.Join(dataDir, "storage", "petal")
+	if err = os.MkdirAll(dir, 0755); err != nil {
+		t.Fatal(err)
+	}
+	if err = os.WriteFile(filepath.Join(dir, "petals.json"), data, 0644); err != nil {
+		t.Fatal(err)
 	}
 }
 
@@ -198,6 +209,127 @@ func TestCheckoutPreservesStateOfArrivingPlugin(t *testing.T) {
 			}
 		})
 	}
+}
+
+// 迁出在写入 petals.json 之后、写入插件清单之前中断时，内核随即读取插件列表来通知界面。此时不能删除尚未到达的插件的状态，否则另一个
+// 插件的变更会使本机的 petals.json 在下次同步时胜出，其他设备也会丢失该状态。
+func TestInterruptedCheckoutPreservesStateOfArrivingPlugin(t *testing.T) {
+	for name, checkout := range map[string]func(context.Context) error{
+		"sync":      func(context.Context) error { return syncDataLockedContext(context.Background(), false, true) },
+		"exit sync": func(ctx context.Context) error { return syncDataLockedContext(ctx, true, true) },
+		"download":  func(context.Context) error { return syncRepoDownload() },
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Cleanup(func() { petalsCheckoutInterrupted = false })
+			run := func(ctx context.Context) error {
+				lockSync()
+				defer unlockSync()
+				return checkout(ctx)
+			}
+			remote, local, remoteData := preparePetalCheckoutTest(t, false)
+			writeCheckoutPetals(t, remoteData, &Petal{Name: "other", Enabled: true})
+			other := filepath.Join(remoteData, "plugins", "other")
+			if err := os.MkdirAll(other, 0755); err != nil {
+				t.Fatal(err)
+			}
+			if err := os.WriteFile(filepath.Join(other, "plugin.json"), []byte(`{"name":"other","version":"1.0.0"}`), 0644); err != nil {
+				t.Fatal(err)
+			}
+			syncPetalCheckoutRepo(t, remote)
+			syncPetalCheckoutRepo(t, local)
+			writeCheckoutPlugin(t, remoteData)
+			writeCheckoutPetals(t, remoteData, &Petal{Name: "other"},
+				&Petal{Name: "example", Enabled: true, UserDisabledInPublish: true})
+			syncPetalCheckoutRepo(t, remote)
+			requireStates := func(when string) {
+				t.Helper()
+				stored := readStoredPetals(t)
+				if petal, ok := stored["example"]; !ok || !petal.Enabled || !petal.UserDisabledInPublish {
+					t.Fatalf("stored state %s = %+v, exists = %v", when, petal, ok)
+				}
+				if petal, ok := stored["other"]; !ok || petal.Enabled {
+					t.Fatalf("stored state of the other plugin %s = %+v, exists = %v", when, petal, ok)
+				}
+			}
+
+			ctx, cancel := context.WithCancel(context.Background())
+			defer cancel()
+			var interrupted atomic.Bool
+			t.Cleanup(func() { interrupted.Store(true) })
+			if err := eventbus.Subscribe(eventbus.EvtCheckoutUpsertFile, func(map[string]any, int, int) {
+				if interrupted.Load() {
+					return
+				}
+				if _, ok := readStoredPetals(t)["example"]; !ok {
+					return
+				}
+				interrupted.Store(true)
+				cancel()
+				activeSyncCheckout.Lock()
+				defer activeSyncCheckout.Unlock()
+				if task := activeSyncCheckout.task; task != nil {
+					task.cancel()
+				}
+			}); err != nil {
+				t.Fatal(err)
+			}
+			if err := run(ctx); err == nil || !interrupted.Load() {
+				t.Fatalf("the checkout was not interrupted: interrupted = %v, err = %v", interrupted.Load(), err)
+			}
+			manifest := filepath.Join(util.DataDir, "plugins", "example", "plugin.json")
+			if _, err := os.Stat(manifest); !os.IsNotExist(err) {
+				t.Fatalf("the manifest was written before the interruption: %v", err)
+			}
+			requireStates("after the interruption")
+
+			if err := run(context.Background()); err != nil {
+				t.Fatal(err)
+			}
+			requireStates("after the next checkout")
+			requireFilteredPetals(t, LoadPetals("desktop", false, nil), "example")
+			syncPetalCheckoutRepo(t, local)
+			syncPetalCheckoutRepo(t, remote)
+			if data, err := os.ReadFile(filepath.Join(remoteData, "storage", "petal", "petals.json")); err != nil {
+				t.Fatal(err)
+			} else if petals := []*Petal{}; json.Unmarshal(data, &petals) != nil || getPetalByName("example", petals) == nil {
+				t.Fatalf("the other device lost the plugin: %s", data)
+			}
+
+			// 后续操作成功之后恢复清理。
+			if err := os.RemoveAll(filepath.Dir(manifest)); err != nil {
+				t.Fatal(err)
+			}
+			getPetals()
+			if _, ok := readStoredPetals(t)["example"]; ok {
+				t.Fatal("the state of a deleted plugin was kept after a completed checkout")
+			}
+		})
+	}
+}
+
+// 只有写入了 petals.json 却未完成的仓库操作才推迟清理，没有写入任何文件的操作不改变是否推迟。
+func TestPetalCleanupAfterCheckout(t *testing.T) {
+	setupPetalFilterTest(t)
+	t.Cleanup(func() { petalsCheckoutInterrupted = false })
+	write := func() { writeCheckoutPetals(t, util.DataDir, &Petal{Name: "missing", Enabled: true}) }
+	requireStored := func(when string, want bool) {
+		t.Helper()
+		getPetals()
+		if _, ok := readStoredPetals(t)["missing"]; ok != want {
+			t.Fatalf("the state of a missing plugin exists %s = %v, want %v", when, ok, want)
+		}
+	}
+
+	getPetals()
+	keepPetalsDuringCheckout(func() bool { return false })
+	write()
+	requireStored("after a checkout that failed without changes", false)
+	keepPetalsDuringCheckout(func() bool { write(); return false })
+	requireStored("after an interrupted checkout", true)
+	keepPetalsDuringCheckout(func() bool { return false })
+	requireStored("after a later checkout that changed nothing", true)
+	keepPetalsDuringCheckout(func() bool { return true })
+	requireStored("after a completed checkout", false)
 }
 
 // 另一台设备手动删除插件目录后，同步过来的 petals.json 仍有它的记录，同步结束后必须清理。

@@ -151,6 +151,10 @@
     position: absolute;
     right: 8px;
     z-index: 1;
+
+    &--full {
+      width: calc(100% - 16px);
+    }
   }
 
   &__preview {

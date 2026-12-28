@@ -376,6 +376,61 @@ func TestSyncCheckoutPreparationRejectsUnsavedWindowAndCancellation(t *testing.T
 	}
 }
 
+func TestSyncCheckoutPreparationDrainsFinishingWrite(t *testing.T) {
+	for _, scenario := range []string{"finished", "cancel", "new-window", "still-busy", "recovery"} {
+		t.Run(scenario, func(t *testing.T) {
+			synctest.Test(t, func(t *testing.T) {
+				task := prepareSyncCheckoutStateTest(t)
+				dataImportAccess.RLock()
+				done := make(chan error, 1)
+				go func() { done <- task.prepareApply() }()
+				time.Sleep(35 * time.Millisecond)
+				synctest.Wait()
+				select {
+				case err := <-done:
+					dataImportAccess.RUnlock()
+					t.Fatalf("did not wait for a finishing write: %v", err)
+				default:
+				}
+				switch scenario {
+				case "cancel":
+					CancelSyncCheckout(task.id)
+				case "new-window":
+					addBootSyncSession(t, "new").Set("uiReady", true)
+				case "recovery":
+					util.Langs["en"][424] = "Import recovery required"
+					previous := dataImportRecoveryRequired.Swap(true)
+					defer dataImportRecoveryRequired.Store(previous)
+				case "still-busy":
+					time.Sleep(time.Second)
+				}
+				dataImportAccess.RUnlock()
+				err := <-done
+				if scenario == "finished" {
+					if err != nil || !IsSyncCheckoutApplying() {
+						t.Fatalf("write did not finish before applying: %v", err)
+					}
+					task.completeApply()
+				} else if scenario == "cancel" {
+					if !errors.Is(err, context.Canceled) {
+						t.Fatalf("canceled wait returned %v", err)
+					}
+				} else if scenario == "recovery" {
+					if err == nil || err.Error() != Conf.Language(424) {
+						t.Fatalf("ignored import recovery: %v", err)
+					}
+				} else if !isSyncCheckoutBusy(err) || (err == errSyncWorkspaceBusy) != (scenario == "still-busy") {
+					t.Fatalf("unexpected admission result: %v", err)
+				}
+				if !dataImportAccess.TryLock() {
+					t.Fatal("workspace guard leaked")
+				}
+				dataImportAccess.Unlock()
+			})
+		})
+	}
+}
+
 func TestSyncCheckoutPreparationRetriesWithAdmittedWrite(t *testing.T) {
 	task := prepareSyncCheckoutStateTest(t)
 	util.Langs["en"][239] = "Write requests are still running; retry later"
@@ -387,6 +442,13 @@ func TestSyncCheckoutPreparationRetriesWithAdmittedWrite(t *testing.T) {
 	}
 	if !strings.Contains(formatRepoErrorMsg(err), "Write requests are still running; retry later") {
 		t.Fatalf("write contention was reported as an editor save failure: %v", err)
+	}
+	if got := SyncSourceErrorMessage(err); got != Conf.Language(239) {
+		t.Fatalf("unlocalized write contention: %q", got)
+	}
+	mixed := errors.Join(err, errors.New("backup failed"))
+	if got := SyncSourceErrorMessage(mixed); got != mixed.Error() {
+		t.Fatalf("backup failure masked: %q", got)
 	}
 }
 

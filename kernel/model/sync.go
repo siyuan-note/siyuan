@@ -752,9 +752,13 @@ func SetSyncMode(mode int) {
 	UpdateSyncConf(func(s *conf.Sync) { s.Mode = mode })
 }
 
-func SetSyncProvider(provider int, completeAssets bool) (err error) {
-	release := lockAssetSourceChange()
-	defer release()
+func SetSyncProvider(provider int, completeAssets bool) error {
+	return withSyncSourceRetry(func() error {
+		return setSyncProviderLocked(provider, completeAssets)
+	})
+}
+
+func setSyncProviderLocked(provider int, completeAssets bool) (err error) {
 	if provider != Conf.Sync.Load().Provider {
 		if completeAssets {
 			util.PushEndlessProgress(Conf.Language(398))

@@ -728,6 +728,10 @@
 }
 
 .sy__backlink {
+  > .block__icons {
+    position: relative;
+  }
+
   &--only-backlinks {
     > .backlinkMList__header,
     > .backlinkMList {
@@ -886,7 +890,6 @@
   > .block__icons {
     border-top: 1px solid var(--b3-border-color);
     flex-shrink: 0;
-    position: relative;
 
     > .block__icon.backlinkList__toggle {
       box-sizing: border-box;
@@ -904,12 +907,6 @@
       + .block__logo {
         margin-left: 2px;
       }
-    }
-
-    > .search__label {
-      top: 7px;
-      max-width: calc(100% - 16px);
-      box-sizing: border-box;
     }
   }
 

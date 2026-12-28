@@ -19,7 +19,7 @@ export class MobileTags {
         ${window.siyuan.languages.tag}
     </div>
     <span class="fn__space"></span>
-    <input spellcheck="false" class="b3-text-field search__label fn__none fn__size200" placeholder="${window.siyuan.languages.searchPlaceholder}" />
+    <input spellcheck="false" class="b3-text-field search__label fn__none" placeholder="${window.siyuan.languages.searchPlaceholder}" />
     <svg data-type="search" class="toolbar__icon"><use xlink:href='#iconSearch'></use></svg>
     <span class="fn__space${window.siyuan.config.readonly ? " fn__none" : ""}"></span>
     ${getTagSelectionHTML(true)}

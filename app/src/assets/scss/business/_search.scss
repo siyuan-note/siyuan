@@ -150,10 +150,11 @@
   &__label {
     position: absolute;
     right: 8px;
+    width: calc(100% - 16px);
     z-index: 1;
 
-    &--full {
-      width: calc(100% - 16px);
+    &[type="search"] {
+      box-sizing: border-box;
     }
   }
 

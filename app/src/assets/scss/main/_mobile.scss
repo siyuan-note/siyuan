@@ -1023,6 +1023,10 @@ body.mobile-topbar--merged {
   > .b3-list--mobile {
     padding: 0 env(safe-area-inset-right) 0 env(safe-area-inset-left);
 
+    > [data-type] > .toolbar--dark {
+      position: relative;
+    }
+
     // 留白随列表内容滚动，避免在滚动视口底部形成固定空白。
     > [data-type="sidebar-file"] > .fn__flex-1::after,
     > [data-type="sidebar-file"] > .b3-list > .fn__flex-1::after {
@@ -2299,6 +2303,12 @@ body.mobile-topbar--merged {
     > .backlinkList__header {
       padding: 4px 12px 8px;
       gap: 4px;
+
+      > .search__label {
+        top: 4px;
+        right: 12px;
+        width: calc(100% - 24px);
+      }
 
       > .block__logo {
         flex: 0 0 100%;

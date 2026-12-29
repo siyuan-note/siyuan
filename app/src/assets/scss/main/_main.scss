@@ -251,6 +251,13 @@ body.body--harmony {
     min-height: var(--harmony-window-controls-bottom);
   }
 
+  &.body--card-fullscreen {
+    .fullscreen > .card__v2-session-header,
+    .fullscreen.card__main > .block__icons {
+      padding-right: 8px;
+    }
+  }
+
   &.body--toolbar-hide {
     --harmony-window-top-row-height: max(var(--b3-ui-panel-height, 42px), var(--harmony-window-controls-bottom));
 
@@ -637,6 +644,13 @@ html.window-controls-overlay {
     .fullscreen > .card__v2-session-header {
       padding-right: calc(var(--b3-window-controls-width) + 8px);
       min-height: var(--b3-window-controls-height);
+    }
+
+    &.body--card-fullscreen {
+      .fullscreen > .card__v2-session-header,
+      .fullscreen.card__main > .block__icons {
+        padding-right: 8px;
+      }
     }
 
     &.body--toolbar-hide {

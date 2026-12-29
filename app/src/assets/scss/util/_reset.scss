@@ -267,6 +267,25 @@ body {
     }
   }
 
+  &.body--card-fullscreen {
+    #windowControls,
+    #windowControlsLeft,
+    .toolbar__window {
+      display: none !important;
+    }
+
+    &,
+    &.body--window,
+    &.body--window:not(.body--mac) {
+      .fullscreen {
+        & > .card__v2-session-header,
+        &.card__main > .block__icons {
+          padding-right: 8px;
+        }
+      }
+    }
+  }
+
 
   #maxWindow {
     display: flex;

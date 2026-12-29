@@ -82,6 +82,9 @@ export const setFullscreen = (element: Element, enter: boolean, btnElement?: Ele
         element.classList.remove("fullscreen");
         document.getElementById("drag")?.classList.remove("fn__hidden");
     }
+    if (element.classList.contains("card__v2-session") || element.classList.contains("card__main")) {
+        document.body?.classList.toggle("body--card-fullscreen", enter);
+    }
     /// #if !MOBILE
     const isWindowMode = isWindow();
     const wndsTemp: Wnd[] = [];

@@ -40,7 +40,7 @@ func TestLoadPetalsToleratesUnreadableFiles(t *testing.T) {
 		}},
 	} {
 		t.Run(item.file, func(t *testing.T) {
-			release := testutil.DenyFileSharing(t, filepath.Join(pluginDir, filepath.FromSlash(item.file)))
+			release, _ := testutil.DenyFileRead(t, filepath.Join(pluginDir, filepath.FromSlash(item.file)))
 			petals := LoadPetals("desktop", false, nil)
 			requireFilteredPetals(t, petals, item.names...)
 			if item.missing != nil && !item.missing(getPetalByName("alpha", petals)) {
@@ -69,7 +69,7 @@ func TestGetInstalledPackagesToleratesUnreadableManifest(t *testing.T) {
 	install("beta", true, nil)
 
 	bazaar.InvalidateInstalledPackageCaches("plugins", "alpha")
-	testutil.DenyFileSharing(t, filepath.Join(util.DataDir, "plugins", "alpha", "plugin.json"))
+	testutil.DenyFileRead(t, filepath.Join(util.DataDir, "plugins", "alpha", "plugin.json"))
 	reasons := map[string]string{}
 	for _, pkg := range GetInstalledPackages("plugins", "desktop", "") {
 		reasons[pkg.Name] = pkg.InvalidReason
@@ -90,7 +90,7 @@ func TestGetBootAppearancesToleratesUnreadableManifest(t *testing.T) {
 			"layers": [{"id": "background", "type": "image", "src": "assets/background.png"}]
 		}`)
 	}
-	release := testutil.DenyFileSharing(t, filepath.Join(util.DataDir, "plugins", "provider-one", bootAppearanceDirName, "sunrise",
+	release, _ := testutil.DenyFileRead(t, filepath.Join(util.DataDir, "plugins", "provider-one", bootAppearanceDirName, "sunrise",
 		bootAppearanceManifestName))
 	if appearances := GetBootAppearances(); len(appearances) != 1 || appearances[0].Provider != "provider-two" {
 		t.Fatalf("unexpected boot appearances: %+v", appearances)

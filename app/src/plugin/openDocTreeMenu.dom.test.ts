@@ -93,7 +93,7 @@ const browserCases = async (sources: Record<string, string>, css: string, mobile
         "mobile/util/closePanel": {}, "mobile/menu/search": {}, "util/newFile": {}, "editor/deleteFile": {},
         "editor/util": {}, "layout/tabUtil": {getDockByType: (): undefined => undefined}, "layout/dock/Files": {},
         "layout/dock/docTree/DocTreeController": {getDocTreeController: () => { treeAccess++; throw new Error("Live tree access"); }},
-        "card/openCard": {}, "card/flashcardV2": {}, "history/doc": {},
+        "card/openCard": {}, "card/flashcardV2": {}, "card/flashcardLoading": {withFlashcardLoading: <T>(request: Promise<T>) => request}, "history/doc": {},
         "card/flashcardV2Badge": {}, "dialog/message": {}, "util/genID": {},
         "protyle/wysiwyg/transaction": {}, "protyle/export/exportMd": {},
         "util/fileTreeSort": {}, "util/hostCapabilities": {getHostCapabilities: () => ({documentImportExport: false})},

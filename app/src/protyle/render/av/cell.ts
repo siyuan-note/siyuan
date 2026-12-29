@@ -1888,7 +1888,7 @@ export const getCellValueText = (value: IAVCellValue, column?: IAVColumn, rowInd
     return getCellText(cellElement);
 };
 
-const getAVCopyText = (value: IAVCellValue): string => {
+const getAVCopyText = (value: IAVCellValue, fallback = () => getCellValueText(value)): string => {
     switch (value.type) {
         case "block":
             return value.block?.content || window.siyuan.languages.untitled;
@@ -1897,17 +1897,17 @@ const getAVCopyText = (value: IAVCellValue): string => {
         case "mAsset":
             return (value.mAsset || []).map(asset => asset.content).join(", ");
         case "relation":
-            return (value.relation?.contents || []).filter(item => item?.block).map(getAVCopyText).join(", ");
+            return (value.relation?.contents || []).filter(item => item?.block).map(item => getAVCopyText(item)).join(", ");
         case "rollup":
-            return (value.rollup?.contents || []).map(getAVCopyText).join(", ");
+            return (value.rollup?.contents || []).map(item => getAVCopyText(item)).join(", ");
         default:
-            return getCellValueText(value);
+            return fallback();
     }
 };
 
 export const copyAVCell = (cellElement: HTMLElement, rollup?: IAVCellValue[]) => {
     if (rollup) {
-        writeText(rollup.map(getAVCopyText).join(", "));
+        writeText(rollup.map(item => getAVCopyText(item)).join(", "));
         showMessage(window.siyuan.languages.copied);
         return;
     }
@@ -1928,9 +1928,8 @@ export const copyAVCell = (cellElement: HTMLElement, rollup?: IAVCellValue[]) =>
         writeText(input.value);
     } else if (template) {
         writeText(template.textContent);
-    } else if (cellElement.classList.contains("custom-attr__avvalue") &&
-        ["block", "relation", "rollup", "checkbox", "mAsset"].includes(value.type)) {
-        writeText(getAVCopyText(value));
+    } else if (cellElement.classList.contains("custom-attr__avvalue")) {
+        writeText(getAVCopyText(value, () => getCellText(cellElement)));
     } else {
         writeText(getCellText(cellElement));
     }

@@ -38,7 +38,7 @@ const setup = async (previewData: unknown = {noteTypes: [], decks: [], unsupport
         target: {value: string, disabled: boolean}, content: string, close: () => void}> = [];
     const exports = {} as {openFlashcardV2AnkiPreview: () => void};
     runInNewContext(compile(`${readiness}\n${preview}`), {
-        exports, genUUID: () => `operation-${++uuid}`, createFlashcardV2AnkiImportState: helpers.createFlashcardV2AnkiImportState,
+        exports, withFlashcardLoading: <T>(request: Promise<T>) => request, genUUID: () => `operation-${++uuid}`, createFlashcardV2AnkiImportState: helpers.createFlashcardV2AnkiImportState,
         document: {createElement: () => ({files, ...(selection ? {webkitdirectory: false} : {}), type: "", accept: "",
             addEventListener: (_event: string, cb: () => void) => { fileChange = cb; }, click() {}})},
         window: {siyuan: {notebooks: [{id: "notebook", name: "Notebook"}],

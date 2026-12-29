@@ -465,6 +465,8 @@ ${declaration(keydownSource, "avKeydown")}
 ${declaration(avSelectionSource, "restoreAVCellSelection")}
 ${declaration(cellValueSource, "getStoredCellValueByElement")}
 ${declaration(cellSource, "genCellValueByElement")}
+${declaration(cellSource, "getAVCopyText")}
+${declaration(cellSource, "copyAVCell")}
 ${declaration(richTextValueSource, "AV_RICH_TEXT_SPEC")}
 ${declaration(richTextValueSource, "AV_RICH_TEXT_FORMAT")}
 ${declaration(richTextValueSource, "getAVTextSource")}

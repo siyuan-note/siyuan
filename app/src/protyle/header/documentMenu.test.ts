@@ -104,7 +104,8 @@ const setup = (mobile = false, readonly = false, encrypted = false) => {
         compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
     }).outputText, {
         exports: cardExports,
-        require: (name: string) => name === "../util/fetch" ? {fetchPost: record("blockCard")} : name === "./flashcardV2" ? {
+        require: (name: string) => name === "./flashcardLoading" ? {withFlashcardLoading: <T>(request: Promise<T>) => request} :
+            name === "../util/fetch" ? {fetchPost: record("blockCard")} : name === "./flashcardV2" ? {
             openFlashcardV2DocumentTree: record("tree"), openFlashcardV2ScopeSettings: record("settings"),
         } : {},
         ...globals,

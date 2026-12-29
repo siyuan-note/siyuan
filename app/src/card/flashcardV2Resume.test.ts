@@ -112,6 +112,7 @@ test("resuming a saved session verifies its status and avoids starting a replace
         const released: string[] = [];
         let ready = 0;
         runInNewContext(script, {
+            withFlashcardLoading: <T>(request: Promise<T>) => request,
             resume: checkpoint("saved"), sessionID: "saved", mount: {signal: {aborted: false}, close: () => released.push("close")},
             onSessionReady: () => ready++, clearFlashcardV2ReviewResume: (id: string) => released.push(id),
             resumeReservation: () => released.push("reservation"),

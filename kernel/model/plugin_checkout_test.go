@@ -177,9 +177,22 @@ func TestCheckoutPreservesStateOfArrivingPlugin(t *testing.T) {
 			syncPetalCheckoutRepo(t, remote)
 			interrupted := errors.New("interrupted")
 			local.SetCheckoutHooks(dejavu.CheckoutHooks{Before: func([]*entity.File) error { return interrupted }})
-			if _, _, err := local.SyncDownload(nil); !errors.Is(err, interrupted) {
-				t.Fatalf("the download was not interrupted: %v", err)
-			}
+			// 新版仓库恢复会按路径写入插件清单，再写入 petals.json；仍需兼容旧版先写入列表后中断的状态。
+			// 保留真实下载的待恢复记录，将列表按远端原样写入，模拟旧版已经落盘的那一步。
+			t.Cleanup(func() { petalsCheckoutInterrupted = false })
+			keepPetalsDuringCheckout(func() bool {
+				if _, _, err := local.SyncDownload(nil); !errors.Is(err, interrupted) {
+					t.Fatalf("the download was not interrupted: %v", err)
+				}
+				content, err := os.ReadFile(filepath.Join(remoteData, "storage", "petal", "petals.json"))
+				if err != nil {
+					t.Fatal(err)
+				}
+				if err = os.WriteFile(filepath.Join(util.DataDir, "storage", "petal", "petals.json"), content, 0644); err != nil {
+					t.Fatal(err)
+				}
+				return false
+			})
 			local.SetCheckoutHooks(dejavu.CheckoutHooks{Before: func([]*entity.File) error { reader.read(); return nil }})
 			return func() error { return processAssetDownloadRecovery(local, true) }
 		},

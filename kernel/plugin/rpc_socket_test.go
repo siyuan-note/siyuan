@@ -30,7 +30,7 @@ func startRPCSocketTest(t *testing.T) (*KernelPlugin, func() *websocket.Conn) {
 	dialer := websocket.Dialer{NetDial: func(network, addr string) (net.Conn, error) {
 		conn, err := net.Dial(network, addr)
 		if tcp, ok := conn.(*net.TCPConn); ok {
-			tcp.SetReadBuffer(4096) // 使停止读取的客户端尽快占满发送缓冲区
+			tcp.SetReadBuffer(64 << 10) // 限制停读客户端的缓冲区，同时避免正常读取时过小窗口导致超时
 		}
 		return conn, err
 	}}
@@ -98,6 +98,15 @@ func TestBroadcastSurvivesClientThatStopsReading(t *testing.T) {
 	}
 	waitRuntimeTest(t, "broadcast promises", func() bool { return evalRuntimeTest(t, p, `String(settled)`) == fmt.Sprint(count) })
 
+	// 先确认停读客户端确实积压；不能因测试机的 TCP 缓冲区较大而跳过停读场景。
+	waitRuntimeTest(t, "stalled client", func() bool {
+		for _, socket := range rpcSocketsOf(p) {
+			if socket.stalled.Load() {
+				return true
+			}
+		}
+		return false
+	})
 	// 已知停止读取的客户端不再拖慢后续广播，但连接保留，恢复读取后按顺序收到全部通知。
 	start := time.Now()
 	evalRuntimeTest(t, p, `siyuan.rpc.broadcast("event", ["last"]).then(() => { settled = "last"; }); 0`)
@@ -105,8 +114,8 @@ func TestBroadcastSurvivesClientThatStopsReading(t *testing.T) {
 	if elapsed := time.Since(start); elapsed >= rpcBroadcastWaitLimit {
 		t.Fatalf("broadcast still waited %s for the stalled client", elapsed)
 	}
+	stuck.SetReadDeadline(time.Now().Add(30 * time.Second))
 	for i := range count + 1 {
-		stuck.SetReadDeadline(time.Now().Add(5 * time.Second))
 		_, payload, err := stuck.ReadMessage()
 		want := fmt.Sprintf(`"params":[%d,`, i)
 		if i == count {

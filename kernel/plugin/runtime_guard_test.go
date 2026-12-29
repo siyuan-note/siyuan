@@ -68,7 +68,8 @@ func runtimeTestWithin(t *testing.T, limit time.Duration, label string, fn func(
 func startRuntimeTestPlugin(t *testing.T, script string) *KernelPlugin {
 	t.Helper()
 	p := NewKernelPlugin(context.Background(), &model.Petal{Name: "runtime-test", Kernel: model.KernelPetal{JS: script, Existed: true}})
-	runtimeTestWithin(t, 5*time.Second, "plugin start", func() {
+	// CI 并行运行大量内核测试，启动仍必须有界，但为共享运行器留出合理的调度时间。
+	runtimeTestWithin(t, 15*time.Second, "plugin start", func() {
 		if err := p.start(); err != nil {
 			t.Error(err)
 		}

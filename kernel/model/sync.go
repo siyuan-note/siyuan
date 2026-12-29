@@ -758,12 +758,20 @@ func SetSyncProvider(provider int, completeAssets bool) error {
 	})
 }
 
+// 补齐资源结束后立即关闭对应进度，再让备份任务接管各窗口的写保护和进度展示。
+func completeSyncProviderAssets() error {
+	push := func(code int, message string) {
+		util.BroadcastByType("main", "progress", code, message, map[string]any{"scope": "sync-provider", "current": 1, "total": 1})
+	}
+	push(util.PushProgressCodeEndless, Conf.Language(398))
+	defer push(util.PushProgressCodeEnd, "")
+	return ensureCompleteSyncAssets(func() { push(util.PushProgressCodeEndless, Conf.Language(399)) })
+}
+
 func setSyncProviderLocked(provider int, completeAssets bool) (err error) {
 	if provider != Conf.Sync.Load().Provider {
 		if completeAssets {
-			util.PushEndlessProgress(Conf.Language(398))
-			defer util.ClearPushProgress(100)
-			err = ensureCompleteSyncAssets(func() { util.PushEndlessProgress(Conf.Language(399)) })
+			err = completeSyncProviderAssets()
 			if err != nil {
 				logging.LogWarnf("complete data before switching sync provider [%d -> %d] failed: %s", Conf.Sync.Load().Provider, provider, err)
 				err = fmt.Errorf(Conf.Language(400), err)

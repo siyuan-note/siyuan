@@ -58,6 +58,7 @@ const browserCases = async (sources: string[], styles: string[], inputSource: st
                 "../layout/getAll": {getAllEditor: (): never[] => []},
                 "../util/reloadSync": {waitForSyncReloads: async () => {}},
                 "../util/functions": {isMobile: () => !!mobile},
+                "../mobile/util/mobileSheetLayout": {bindMobileSheetLayout: () => ({dispose() {}})},
                 "../constants": {Constants: {DIALOG_SYNCCHOOSEDIR: "choose-dir", DIALOG_SETPASSWORD: "set-password", DIALOG_SYNCCHOOSEDIRECTION: "direction",
                     SIYUAN_SYNC_NOTICE_HEADER: "X-Siyuan-Sync-Notice", SYNC_RESULT_CLOUD_PENDING: 3}},
                 "../util/hostCapabilities": {sanitizeKernelHTML: (value: string) => value},
@@ -90,14 +91,14 @@ const browserCases = async (sources: string[], styles: string[], inputSource: st
                 },
                 clearTimeout: () => { reveal = undefined; },
                 siyuan: {config, languages: new Proxy({}, {get: (_target, name) => name === "_kernel" ?
-                    {81: "Syncing...", 464: "Review the latest preview and choose again"} : name === "syncSourcePreview" ?
+                    {81: "Syncing...", 436: "Saving edits...", 464: "Review the latest preview and choose again"} : name === "syncSourcePreview" ?
                     "Local ${local}; cloud ${cloud}; ${device}; upload ${upload}; overwrite ${overwrite}; remove ${remove}" :
                     name === "syncManualPreview" ? "Manual: ${local} local; ${cloud} cloud; overwrite ${overwrite}; remove ${remove}" : String(name)})}};
             const inputDialog = {};
             const getDependency = (name: string) => dependencies[name] || {};
             const checkout = {} as typeof import("./checkoutProgress");
-            const progress = {};
-            new Function("exports", progressSource)(progress);
+            const progress = {} as typeof import("../dialog/progress");
+            new Function("exports", "window", progressSource)(progress, browserWindow);
             dependencies["../dialog/progress"] = progress;
             new Function("exports", "require", "window", checkoutSource)(checkout, getDependency, browserWindow);
             dependencies["./checkoutProgress"] = checkout;
@@ -420,6 +421,26 @@ const browserCases = async (sources: string[], styles: string[], inputSource: st
             requests.shift().reply({code: 0});
             await tick();
             check.equal(document.querySelector('[data-key="direction"]'), null);
+
+            // 换源请求和内核共用一个进度层。即使漏收结束帧，展开备份进度也不能叠加两个弹窗。
+            const provider = {code: 1, msg: "Checking files", data: {scope: "sync-provider"}};
+            progress.progressLoading(provider);
+            progress.progressLoading({...provider, msg: "Downloading files"});
+            check.equal(document.querySelectorAll("#progress-sync-provider").length, 1);
+            check.equal(document.getElementById("progress"), null);
+            send("switch", 100);
+            const backup = document.getElementById("sync-checkout-progress");
+            backup.querySelector<HTMLButtonElement>('[data-action="toggle"]').click();
+            check.ok(!backup.classList.contains("sync-checkout--compact"));
+            check.equal(document.getElementById("progress-sync-provider"), null);
+            progress.progressLoading({code: 1, msg: "Another task"});
+            progress.progressLoading({...provider, code: 2});
+            check.ok(document.getElementById("progress"));
+            check.ok(backup.isConnected);
+            send("switch", 101, true);
+            await tick();
+            check.ok(!backup.isConnected);
+            progress.progressLoading({code: 2, msg: ""});
         }
     }
     return "Sync setup directory cases passed";

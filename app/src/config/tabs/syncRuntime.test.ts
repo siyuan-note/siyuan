@@ -62,7 +62,10 @@ const setup = () => {
                 }};
             }
             if (name === "../../dialog/progress") {
-                return {progressLoading: (data: {code: number}) => progress.push(data.code)};
+                return {progressLoading: (data: IWebSocketData) => {
+                    assert.equal(data.data.scope, "sync-provider");
+                    progress.push(data.code);
+                }};
             }
             if (name === "../../dialog/message") {
                 return {showMessage: (message: string) => String(messages.push(message)), hideMessage: (id: string) => hidden.push(id)};

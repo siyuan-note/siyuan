@@ -51,7 +51,7 @@ const setSyncProvider = async (provider: Config.ISync["provider"]) => {
             return;
         }
         started = true;
-        progressLoading({code: 1, msg: window.siyuan.languages._kernel[398]});
+        progressLoading({code: 1, msg: window.siyuan.languages._kernel[398], data: {scope: "sync-provider"}});
         const response = await fetchSyncPost("/api/sync/setSyncProvider", {provider, completeAssets: true});
         if (response.code === 0) {
             window.siyuan.config.sync.provider = provider;
@@ -64,7 +64,7 @@ const setSyncProvider = async (provider: Config.ISync["provider"]) => {
         showMessage(window.siyuan.languages.syncProviderChangeFailed, 7000, "error");
     } finally {
         if (started) {
-            progressLoading({code: 2, msg: ""});
+            progressLoading({code: 2, msg: "", data: {scope: "sync-provider"}});
         }
         pendingSyncProvider = undefined;
         mountSyncProvider(document);

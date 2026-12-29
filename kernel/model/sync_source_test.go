@@ -517,11 +517,35 @@ func TestManualSyncPreviewForUnchangedSource(t *testing.T) {
 }
 
 func TestManualSyncPreviewRechecksContentAtConfirmation(t *testing.T) {
+	t.Run("same-source", func(t *testing.T) { testManualSyncPreviewRecheck(t, false, syncRepoDownloadWithDecision) })
+	t.Run("switch-upload", func(t *testing.T) { testManualSyncPreviewRecheck(t, true, syncRepoUploadWithDecision) })
+	t.Run("switch-download", func(t *testing.T) { testManualSyncPreviewRecheck(t, true, syncRepoDownloadWithDecision) })
+}
+
+func testManualSyncPreviewRecheck(t *testing.T, changed bool, confirm func([]SyncSourceDecision) error) {
 	prepareAssetDownloadRepoTest(t)
 	UpdateSyncConf(func(s *conf.Sync) { s.Mode = 3 })
+	if changed {
+		if err := SetSyncAssetDownloadMode(0); err != nil {
+			t.Fatal(err)
+		}
+		if err := SetCloudSyncDir("other"); err != nil {
+			t.Fatal(err)
+		}
+		empty, err := GetSyncSourceState()
+		if err != nil || empty.CloudID != "" {
+			t.Fatalf("expected empty destination: %+v %v", empty, err)
+		}
+		if err = syncRepoUploadWithDecision([]SyncSourceDecision{{Source: empty.Source, LocalID: empty.LocalID}}); err != nil {
+			t.Fatal(err)
+		}
+		if err = SetCloudSyncDir("main"); err != nil {
+			t.Fatal(err)
+		}
+	}
 	before, err := GetSyncSourceState()
-	if err != nil || before.Pending || before.Source == "" || before.LocalID == "" || before.CloudID == "" {
-		t.Fatalf("same-source manual preview: %+v %v", before, err)
+	if err != nil || before.Pending != changed || before.Source == "" || before.LocalID == "" || before.CloudID == "" {
+		t.Fatalf("manual preview: %+v %v", before, err)
 	}
 
 	path := filepath.Join(util.DataDir, "seed.txt")
@@ -545,11 +569,11 @@ func TestManualSyncPreviewRechecksContentAtConfirmation(t *testing.T) {
 		t.Fatalf("preview did not reuse the file observation: %+v %v", preview, err)
 	}
 	decision := SyncSourceDecision{Source: preview.Source, LocalID: preview.LocalID, CloudID: preview.CloudID}
-	if err = syncRepoDownloadWithDecision([]SyncSourceDecision{decision}); !errors.Is(err, dejavu.ErrSyncSourcePreviewChanged) {
-		t.Fatalf("manual download accepted a stale preview: %v", err)
+	if err = confirm([]SyncSourceDecision{decision}); !errors.Is(err, dejavu.ErrSyncSourcePreviewChanged) {
+		t.Fatalf("manual sync accepted a stale preview: %v", err)
 	}
 	if data, err := os.ReadFile(path); err != nil || string(data) != edited {
-		t.Fatalf("stale download changed the edited file: %q %v", data, err)
+		t.Fatalf("stale decision changed the edited file: %q %v", data, err)
 	}
 	refreshed, err := GetSyncSourceState()
 	if err != nil || refreshed.LocalID == preview.LocalID || refreshed.OverwriteFiles < 1 {

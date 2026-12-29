@@ -70,7 +70,8 @@ func prepareSyncSourceChange() (err error) {
 		return err
 	}
 	defer checkout.finish(repo, &err)
-	_, err = repo.IndexWithOptions("Backup before changing sync source", false, nil, dejavu.IndexOptions{FullCheck: true})
+	ctx := repoProgressContext(repo, newSyncContext())
+	_, err = repo.IndexWithOptions("Backup before changing sync source", false, ctx, dejavu.IndexOptions{FullCheck: true})
 	return
 }
 
@@ -149,8 +150,9 @@ func getSyncSourceStateLocked() (ret apicontract.SyncSourceState, err error) {
 		return ret, err
 	}
 	defer checkout.finish(repo, &err)
-	// 同源预览复用已校验的文件记录，确认同步方向时仍完整校验本地内容。
-	if _, err = repo.IndexWithOptions("Preview one-way sync", false, nil, dejavu.IndexOptions{FullCheck: sourceChanged}); err != nil {
+	// 换源前的备份已经完整读取本地文件，预览复用未变化的文件记录。确认任一方向时仍完整校验，
+	// 即使外部编辑保留了大小和修改时间，也会在写入前拒绝过期预览。
+	if _, err = repo.Index("Preview one-way sync", false, repoProgressContext(repo, newSyncContext())); err != nil {
 		return ret, err
 	}
 	preview, err := repo.PreviewSyncSource(remote, newSyncContext())

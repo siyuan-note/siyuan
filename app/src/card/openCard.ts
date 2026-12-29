@@ -10,7 +10,7 @@ import {Constants} from "../constants";
 import {onGet} from "../protyle/util/onGet";
 import {hasClosestByAttribute, hasClosestByClassName} from "../protyle/util/hasClosest";
 import {hideElements} from "../protyle/ui/hideElements";
-import {fullscreen} from "../protyle/breadcrumb/action";
+import {fullscreen, setFullscreen} from "../protyle/breadcrumb/action";
 import {MenuItem} from "../menus/Menu";
 import {escapeHtml} from "../util/escape";
 /// #if !MOBILE
@@ -928,6 +928,10 @@ export const openCardByData = async (app: App, cardsData: ICardData, cardType: T
         width: isMobile() ? "100vw" : "80vw",
         height: isMobile() ? "100dvh" : "70vh",
         destroyCallback() {
+            /// #if !BROWSER && !MOBILE
+            const surface = dialog.element.querySelector(".card__main.fullscreen");
+            if (surface) setFullscreen(surface, false, surface.querySelector('[data-type="fullscreen"]'));
+            /// #endif
             const editor = state.editor;
             try {
                 editor?.destroy();

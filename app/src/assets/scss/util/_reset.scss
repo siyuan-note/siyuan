@@ -130,8 +130,20 @@ body {
     }
   }
 
-  &.body--window {
+  &.body--card-fullscreen {
+    #windowControls,
+    #windowControlsLeft,
+    .toolbar__window {
+      display: none;
+    }
+
     .fullscreen {
+      --b3-fullscreen-controls-width: 0px;
+    }
+  }
+
+  &.body--window {
+    &:not(.body--card-fullscreen) .fullscreen {
       & > .protyle-breadcrumb,
       & > .block__icons,
       & > .card__v2-session-header {
@@ -139,7 +151,7 @@ body {
       }
     }
 
-    &:not(.body--mac) .fullscreen {
+    &:not(.body--mac):not(.body--card-fullscreen) .fullscreen {
       & > .protyle-breadcrumb,
       & > .block__icons,
       & > .card__v2-session-header {
@@ -264,25 +276,6 @@ body {
     .toolbar__item--close {
       padding: var(--b3-ui-window-control-padding, 13.25px);
       height: var(--b3-ui-panel-height, 42px);
-    }
-  }
-
-  &.body--card-fullscreen {
-    #windowControls,
-    #windowControlsLeft,
-    .toolbar__window {
-      display: none !important;
-    }
-
-    &,
-    &.body--window,
-    &.body--window:not(.body--mac) {
-      .fullscreen {
-        & > .card__v2-session-header,
-        &.card__main > .block__icons {
-          padding-right: 8px;
-        }
-      }
     }
   }
 

@@ -67,6 +67,48 @@ export const net2LocalAssets = (protyle: IProtyle, type: "Assets" | "Img") => {
     });
 };
 
+/// #if !BROWSER && !MOBILE
+let endReviewFullscreen: () => void;
+
+const setReviewFullscreen = (enter: boolean, button: Element) => {
+    endReviewFullscreen?.();
+    if (!enter) return;
+    const root = document.documentElement;
+    const body = document.body;
+    body.classList.add("body--card-fullscreen");
+    // 原生窗口按钮不在页面内，只有进入系统全屏才能移除其点击区域。保留用户原先的全屏状态。
+    const nativeControls = root.classList.contains("window-controls-overlay") || body.classList.contains("body--mac");
+    const request = nativeControls && !body.classList.contains("body--fullscreen") && !document.fullscreenElement &&
+        root.requestFullscreen?.();
+    const onChange = () => {
+        if (!document.fullscreenElement && button instanceof HTMLElement) {
+            button.click();
+        }
+    };
+    const cleanup = () => {
+        endReviewFullscreen = undefined;
+        body.classList.remove("body--card-fullscreen");
+        document.removeEventListener("fullscreenchange", onChange);
+        if (request && document.fullscreenElement === root) {
+            void document.exitFullscreen().catch(() => {});
+        }
+    };
+    endReviewFullscreen = cleanup;
+    if (request) {
+        void request.then(() => {
+            if (endReviewFullscreen === cleanup) {
+                document.addEventListener("fullscreenchange", onChange);
+            } else if (!endReviewFullscreen && document.fullscreenElement === root) {
+                // 在切换完成前已经关闭了复习窗口。
+                return document.exitFullscreen();
+            }
+        }).catch(() => {
+            // 未获得系统全屏权限时保留面板全屏以及原生按钮的避让空间。
+        });
+    }
+};
+/// #endif
+
 export const setFullscreen = (element: Element, enter: boolean, btnElement?: Element) => {
     if (element.classList.contains("fullscreen") === enter) {
         return false;
@@ -82,9 +124,11 @@ export const setFullscreen = (element: Element, enter: boolean, btnElement?: Ele
         element.classList.remove("fullscreen");
         document.getElementById("drag")?.classList.remove("fn__hidden");
     }
+    /// #if !BROWSER && !MOBILE
     if (element.classList.contains("card__v2-session") || element.classList.contains("card__main")) {
-        document.body?.classList.toggle("body--card-fullscreen", enter);
+        setReviewFullscreen(enter, btnElement);
     }
+    /// #endif
     /// #if !MOBILE
     const isWindowMode = isWindow();
     const wndsTemp: Wnd[] = [];

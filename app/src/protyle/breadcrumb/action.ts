@@ -75,11 +75,11 @@ const setReviewFullscreen = (enter: boolean, button: Element) => {
     if (!enter) return;
     const root = document.documentElement;
     const body = document.body;
-    body.classList.add("body--card-fullscreen");
     // 原生窗口按钮不在页面内，只有进入系统全屏才能移除其点击区域。保留用户原先的全屏状态。
     const nativeControls = root.classList.contains("window-controls-overlay") || body.classList.contains("body--mac");
-    const request = nativeControls && !body.classList.contains("body--fullscreen") && !document.fullscreenElement &&
-        root.requestFullscreen?.();
+    const needsNativeFullscreen = nativeControls && !body.classList.contains("body--fullscreen") && !document.fullscreenElement;
+    if (needsNativeFullscreen && (document.hidden || !root.requestFullscreen)) return;
+    const request = needsNativeFullscreen && root.requestFullscreen();
     const onChange = () => {
         if (!document.fullscreenElement && button instanceof HTMLElement) {
             button.click();
@@ -94,18 +94,22 @@ const setReviewFullscreen = (enter: boolean, button: Element) => {
         }
     };
     endReviewFullscreen = cleanup;
-    if (request) {
-        void request.then(() => {
-            if (endReviewFullscreen === cleanup) {
-                document.addEventListener("fullscreenchange", onChange);
-            } else if (!endReviewFullscreen && document.fullscreenElement === root) {
-                // 在切换完成前已经关闭了复习窗口。
-                return document.exitFullscreen();
-            }
-        }).catch(() => {
-            // 未获得系统全屏权限时保留面板全屏以及原生按钮的避让空间。
-        });
+    if (!request) {
+        body.classList.add("body--card-fullscreen");
+        return;
     }
+    // 自动恢复复习面板时可能没有用户手势。等系统全屏成功后再释放原生窗口按钮的占位。
+    void request.then(() => {
+        if (endReviewFullscreen === cleanup) {
+            body.classList.add("body--card-fullscreen");
+            document.addEventListener("fullscreenchange", onChange);
+        } else if (!endReviewFullscreen && document.fullscreenElement === root) {
+            // 在切换完成前已经关闭了复习窗口。
+            return document.exitFullscreen();
+        }
+    }).catch(() => {
+        if (endReviewFullscreen === cleanup) cleanup();
+    });
 };
 /// #endif
 

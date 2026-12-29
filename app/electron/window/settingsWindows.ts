@@ -1,3 +1,4 @@
+import {computeDefaultSettingsWindowSize} from "./settingsWindowSize";
 import {normalizeWindowGeometry, captureWindowGeometry} from "./windowGeometry";
 import {getCaptionHeight, getTitleBarOverlayOptions, withWindowControlsOverlay} from "./windowControlsOverlay";
 import {APP_INDEX_PAGE, APP_PAGE, SETTINGS_PAGE, WINDOW_PAGE} from "../shared/pagePaths";
@@ -32,8 +33,6 @@ type SettingsWindowData = {
     command?: string;
     title?: string;
     compactMode?: boolean;
-    width?: number;
-    height?: number;
     geometry?: SettingsWindowGeometry;
 };
 
@@ -294,9 +293,15 @@ const createSettingsWindows = ({initialize = initializeSettingsWindow,
         return approved;
     };
 
-    // 放行的窗口按授权记录决定外观：标题、标题栏高度与几何都来自该次请求。
-    const positiveDimension = (value: unknown, fallback: number): number =>
-        typeof value === "number" && Number.isFinite(value) && value > 0 ? Math.round(value) : fallback;
+    const initialGeometry = (approved: ApprovedWindow) => {
+        const saved = normalizeWindowGeometry(approved.data.geometry, electron.screen);
+        if (saved) return saved;
+        const owner = approved.data.key === "builtin" && electron.BrowserWindow.fromWebContents(approved.owner);
+        if (!owner || owner.isDestroyed()) return {width: 1000, height: 760};
+        const content = owner.getContentBounds();
+        return computeDefaultSettingsWindowSize(content, electron.screen.getDisplayMatching(content).workArea,
+            approved.owner.getZoomFactor());
+    };
     const approvedWindowOptions = (approved: ApprovedWindow): BrowserWindowConstructorOptions => ({
         show: false,
         title: approved.data.title || "SiYuan",
@@ -308,9 +313,7 @@ const createSettingsWindows = ({initialize = initializeSettingsWindow,
         icon,
         minWidth: MIN_WINDOW_WIDTH,
         minHeight: MIN_WINDOW_HEIGHT,
-        width: positiveDimension(approved.data.width, 1000),
-        height: positiveDimension(approved.data.height, 760),
-        ...normalizeWindowGeometry(approved.data.geometry, electron.screen),
+        ...initialGeometry(approved),
         ...withWindowControlsOverlay(getTitleBarOverlayOptions(platform, getCaptionHeight(approved.data.compactMode, false)), {
             contextIsolation: false,
             nodeIntegration: true,

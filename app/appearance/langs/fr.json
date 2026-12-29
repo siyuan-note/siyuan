@@ -1,4 +1,6 @@
 {
+	"flashcardPurgeSource": "Supprimer définitivement la source",
+	"flashcardPurgeSourceTip": "La source, toutes ses cartes (${cards}), leur planification et les entrées de révision (${reviews}) seront définitivement supprimées. La note, les journaux de synchronisation et les sauvegardes seront conservés. Cette action est irréversible",
 	"flashcardCleanupNoReviewState": "État de révision manquant",
 	"flashcardCleanupReferencesOnly": "La vérification des blocs sources n’a pas pu aboutir. Seuls les problèmes de références des cartes sont affichés",
 	"flashcardCleanupReferences": "Problèmes de références des cartes (lecture seule)",

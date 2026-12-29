@@ -2444,6 +2444,83 @@
 			]
 		},
 		{
+			"ID": "20261229235432-3wu6mh7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261229235432-3wu6mh7",
+				"updated": "20261229235432"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "永久删除卡源会一并删除全部同源卡片、排期和复习记录，无法撤销。笔记原文、同步日志和备份会保留。先用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "移除卡源"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，再到 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "管理闪卡"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "筛选"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "生成状态"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "已删除卡片"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，找到该卡源或其中任意一张卡片，选择 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "更多"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "永久删除卡源"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，核对数量后确认。"
+				}
+			]
+		},
+		{
 			"ID": "20261201172039-bfx1hcj",
 			"Type": "NodeParagraph",
 			"Properties": {

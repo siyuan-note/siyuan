@@ -1,4 +1,6 @@
 {
+	"flashcardPurgeSource": "Permanently delete source",
+	"flashcardPurgeSourceTip": "This will permanently delete the source, all its cards (${cards}), their schedules and review records (${reviews}). The note, sync logs and backups will be kept. This cannot be undone",
 	"flashcardCleanupNoReviewState": "Missing review state",
 	"flashcardCleanupReferencesOnly": "Could not finish checking source blocks. Only flashcard reference issues are shown",
 	"flashcardCleanupReferences": "Flashcard reference issues (read-only)",

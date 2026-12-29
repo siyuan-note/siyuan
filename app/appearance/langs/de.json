@@ -1,4 +1,6 @@
 {
+	"flashcardPurgeSource": "Quelle endgültig löschen",
+	"flashcardPurgeSourceTip": "Die Quelle, alle zugehörigen Karten (${cards}), deren Zeitpläne und die Wiederholungen (${reviews}) werden endgültig gelöscht. Notiztext, Synchronisierungsprotokolle und Sicherungen bleiben erhalten. Dies lässt sich nicht rückgängig machen",
 	"flashcardCleanupNoReviewState": "Wiederholungsstatus fehlt",
 	"flashcardCleanupReferencesOnly": "Die Prüfung der Quellblöcke konnte nicht abgeschlossen werden. Nur fehlerhafte Lernkartenverweise werden angezeigt",
 	"flashcardCleanupReferences": "Fehlerhafte Lernkartenverweise (schreibgeschützt)",

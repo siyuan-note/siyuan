@@ -38262,6 +38262,16 @@
             }
           ]
         },
+        "purgeToken": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "sourceID": {
           "anyOf": [
             {
@@ -38281,12 +38291,35 @@
         "batch": {
           "$ref": "#/$defs/FlashcardV2OperationBatch"
         },
+        "purgePreview": {
+          "$ref": "#/$defs/FlashcardV2SourcePurgePreview"
+        },
         "sourceRevision": {
           "$ref": "#/$defs/FlashcardV2EntityRevision"
         }
       },
       "required": [
         "sourceRevision"
+      ],
+      "additionalProperties": false
+    },
+    "FlashcardV2SourcePurgePreview": {
+      "type": "object",
+      "properties": {
+        "cardCount": {
+          "type": "integer"
+        },
+        "reviewCount": {
+          "type": "integer"
+        },
+        "token": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "cardCount",
+        "reviewCount",
+        "token"
       ],
       "additionalProperties": false
     },

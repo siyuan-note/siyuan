@@ -1730,9 +1730,11 @@ export type FlashcardV2SourceHistoryRequestInput = { "limit"?: number | null; "o
 
 export type FlashcardV2SourceHistoryVersion = { "documents": Record<string, FlashcardV2HistoryDocument> | null; "modes": Array<string> | null; "references": Array<FlashcardV2CardSourceRef> | null; "revision": FlashcardV2EntityRevision; };
 
-export type FlashcardV2SourceLifecycleRequestInput = { "action"?: string | null; "changedAt"?: number | null; "expectedRevision"?: string | null; "operationID"?: string | null; "sourceID"?: string | null; };
+export type FlashcardV2SourceLifecycleRequestInput = { "action"?: string | null; "changedAt"?: number | null; "expectedRevision"?: string | null; "operationID"?: string | null; "purgeToken"?: string | null; "sourceID"?: string | null; };
 
-export type FlashcardV2SourceLifecycleResult = { "batch"?: FlashcardV2OperationBatch; "sourceRevision": FlashcardV2EntityRevision; };
+export type FlashcardV2SourceLifecycleResult = { "batch"?: FlashcardV2OperationBatch; "purgePreview"?: FlashcardV2SourcePurgePreview; "sourceRevision": FlashcardV2EntityRevision; };
+
+export type FlashcardV2SourcePurgePreview = { "cardCount": number; "reviewCount": number; "token": string; };
 
 export type FlashcardV2StatisticsDashboard = { "cardBuckets": Record<string, number> | null; "consecutiveDays": number; "created": Array<FlashcardV2StatisticsDuePoint> | null; "durability": Array<FlashcardV2StatisticsDurabilityPoint> | null; "pastDue": number; "ratingsByStage": Record<string, Record<string, number> | null> | null; "recall": Array<FlashcardV2StatisticsRecallPoint> | null; "retention": Array<FlashcardV2StatisticsRetentionPoint> | null; "studyDays": Array<FlashcardV2StatisticsStudyDay> | null; "today": FlashcardV2StatisticsStudyDay; };
 
@@ -7191,7 +7193,7 @@ export interface APIPOSTRoutes {
         authorization?: readonly ["authenticated","admin","writable"];
     };
     /**
-     * 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+     * 返回单卡复习及管理历史，排除永久删除的记录。失败返回 code=-1 和空 data。
      */
     "/api/flashcard/getCardHistory": {
         request: FlashcardV2GetFlashcardHistoryRequestInput;
@@ -7281,7 +7283,7 @@ export interface APIPOSTRoutes {
         authorization?: readonly ["authenticated","admin"];
     };
     /**
-     * 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+     * 返回卡源修订列表或指定版本。已永久删除的版本不再列出，查询其详情返回 code=-1 和空 data。
      */
     "/api/flashcard/getSourceHistory": {
         request: FlashcardV2SourceHistoryRequestInput;
@@ -7370,7 +7372,11 @@ export interface APIPOSTRoutes {
         authorization?: readonly ["authenticated","admin","writable"];
     };
     /**
-     * 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+     * delete 移除卡源，restore 恢复卡源，均保留卡片排期和复习历史。
+     * 对已移除的卡源，用 sourceID 和 previewPurge 读取 purgePreview 的卡片数、复习记录数和令牌，不写入批次。
+     * 用户确认后用 purge 提交相同 sourceID、purgeToken（token）、expectedRevision（sourceRevision.revisionID）、
+     * operationID 和正数 changedAt。永久删除卡源及全部同源卡片、排期和复习历史，保留笔记原文、同步日志和备份。
+     * 版本、关联记录变化或存在冲突时拒绝提交。重试使用原请求。失败返回 code=-1 和空 data。
      */
     "/api/flashcard/manageSourceLifecycle": {
         request: FlashcardV2SourceLifecycleRequestInput;
@@ -7499,7 +7505,7 @@ export interface APIPOSTRoutes {
         authorization?: readonly ["authenticated","admin","writable"];
     };
     /**
-     * 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+     * 恢复保留的卡源配置，不恢复永久删除的修订或复习历史。失败返回 code=-1 和空 data。
      */
     "/api/flashcard/restoreSourceHistory": {
         request: FlashcardV2RestoreSourceHistoryRequestInput;

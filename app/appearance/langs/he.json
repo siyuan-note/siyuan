@@ -1,4 +1,6 @@
 {
+	"flashcardPurgeSource": "מחיקת המקור לצמיתות",
+	"flashcardPurgeSourceTip": "המקור, כל הכרטיסיות שלו (${cards}), לוחות הזמנים שלהן ורשומות החזרה (${reviews}) יימחקו לצמיתות. ההערה, יומני הסנכרון והגיבויים יישמרו. לא ניתן לבטל פעולה זו",
 	"flashcardCleanupNoReviewState": "מצב החזרה חסר",
 	"flashcardCleanupReferencesOnly": "לא ניתן היה להשלים את בדיקת בלוקי המקור. מוצגות רק בעיות בהפניות לכרטיסיות",
 	"flashcardCleanupReferences": "בעיות בהפניות לכרטיסיות (לקריאה בלבד)",

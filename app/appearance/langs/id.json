@@ -1,4 +1,6 @@
 {
+	"flashcardPurgeSource": "Hapus sumber secara permanen",
+	"flashcardPurgeSourceTip": "Sumber ini, semua kartunya (${cards}), jadwalnya, dan riwayat ulasan (${reviews}) akan dihapus secara permanen. Catatan, log sinkronisasi, dan cadangan tetap disimpan. Tindakan ini tidak dapat diurungkan",
 	"flashcardCleanupNoReviewState": "Status ulasan tidak ditemukan",
 	"flashcardCleanupReferencesOnly": "Pemeriksaan blok sumber tidak dapat diselesaikan. Hanya masalah referensi kartu yang ditampilkan",
 	"flashcardCleanupReferences": "Masalah referensi kartu (hanya baca)",

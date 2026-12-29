@@ -1342,6 +1342,43 @@ ${!grouped && "sortable" in column ? `<button type="button" data-type="sortColum
     }).join("")}</li>`;
 };
 
+const addPurgeSourceAction = (menu: Menu, card: IFlashcardSearchResult, refresh: () => void, signal: AbortSignal, icon?: string) => {
+    if (card?.sourceStatus !== "deleted") { return; }
+    const lang = window.siyuan.languages;
+    const sourceID = card.card.sourceID;
+    menu.addItem({
+        icon,
+        label: lang.flashcardPurgeSource,
+        disabled: window.siyuan.config.readonly || card.hasUnresolvedConflict,
+        click: async () => {
+            const response = await fetchSyncPost("/api/flashcard/manageSourceLifecycle",
+                {sourceID, action: "previewPurge"}, undefined, true, signal);
+            if (signal.aborted || response.code !== 0 || !response.data.purgePreview) { return; }
+            const {cardCount, reviewCount, token} = response.data.purgePreview;
+            const operationID = genUUID();
+            const changedAt = Date.now();
+            const tip = lang.flashcardPurgeSourceTip.replace("${cards}", String(cardCount)).replace("${reviews}", String(reviewCount));
+            confirmDialog({
+                title: lang.flashcardPurgeSource,
+                text: `<strong>${escapeHtml(card.sourceTitle || card.sourceBlockID || sourceID)}</strong><div class="fn__hr"></div>${escapeHtml(tip)}`,
+                isDelete: true,
+                confirmLabel: lang.flashcardPurgeSource,
+                confirm: async () => {
+                    if (signal.aborted || window.siyuan.config.readonly) { return false; }
+                    const result = await fetchSyncPost("/api/flashcard/manageSourceLifecycle", {
+                        operationID, sourceID, action: "purge", changedAt, purgeToken: token,
+                        expectedRevision: response.data.sourceRevision.revisionID,
+                    });
+                    if (result.code !== 0) { return false; }
+                    void refreshFlashcardV2Badges();
+                    refresh();
+                    return true;
+                },
+            });
+        },
+    });
+};
+
 export const confirmFlashcardSourceRemoval = async (sourceID: string, refresh?: () => void, signal?: AbortSignal,
     canRemove = () => true) => {
     if (!canRemove()) { return; }
@@ -4011,6 +4048,8 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                         if (card.sourceStatus !== "deleted") {
                             menu.addItem({icon: "iconTrashcan", label: window.siyuan.languages.flashcardRemoveSource,
                                 click: () => { void confirmFlashcardSourceRemoval(card.card.sourceID, reloadPage, listenerOptions.signal); }});
+                        } else {
+                            addPurgeSourceAction(menu, card, reloadPage, listenerOptions.signal, "iconTrashcan");
                         }
                         if (isMobile()) {
                             session.show(() => menu.fullscreen());
@@ -4479,6 +4518,8 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                                         click: () => actionElement.click(),
                                     });
                                 });
+                            addPurgeSourceAction(menu, cards.find(card => card.card.sourceID === item.dataset.sourceId),
+                                reloadPage, listenerOptions.signal);
                             if (isMobile()) {
                                 session.show(() => menu.fullscreen());
                             } else {

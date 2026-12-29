@@ -1,4 +1,6 @@
 {
+	"flashcardPurgeSource": "Kaynağı kalıcı olarak sil",
+	"flashcardPurgeSourceTip": "Bu kaynak, tüm kartları (${cards}), kartların çalışma planları ve tekrar kayıtları (${reviews}) kalıcı olarak silinecek. Not, eşitleme günlükleri ve yedekler korunacak. Bu işlem geri alınamaz",
 	"flashcardCleanupNoReviewState": "Tekrar durumu eksik",
 	"flashcardCleanupReferencesOnly": "Kaynak blokların denetimi tamamlanamadı. Yalnızca bilgi kartı referans sorunları gösteriliyor",
 	"flashcardCleanupReferences": "Bilgi kartı referans sorunları (salt okunur)",

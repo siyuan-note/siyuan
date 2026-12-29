@@ -1,4 +1,6 @@
 {
+	"flashcardPurgeSource": "Ta bort källan permanent",
+	"flashcardPurgeSourceTip": "Källan, alla dess kort (${cards}), deras scheman och repetitionshistoriken (${reviews} poster) tas bort permanent. Anteckningen, synkroniseringsloggar och säkerhetskopior sparas. Åtgärden kan inte ångras",
 	"flashcardCleanupNoReviewState": "Repetitionsstatus saknas",
 	"flashcardCleanupReferencesOnly": "Kontrollen av källblocken kunde inte slutföras. Endast problem med kortreferenser visas",
 	"flashcardCleanupReferences": "Problem med kortreferenser (skrivskyddat)",

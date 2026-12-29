@@ -215,6 +215,21 @@ func TestAPIContractFlashcardMigratedResponseCompatibility(t *testing.T) {
 	compareFlashcardResponse[apicontract.FlashcardV2SourceHistoryVersion](t, "/api/flashcard/getSourceHistory", model.FlashcardV2SourceHistoryVersion{})
 }
 
+func TestAPIContractFlashcardPurgeSource(t *testing.T) {
+	compareFlashcardRequest[apicontract.FlashcardV2SourceLifecycleRequest, apicontract.FlashcardV2SourceLifecycleResult, flashcardv2.SourceLifecycleRequest](
+		t, apicontract.ManageFlashcardSourceLifecycle, []string{
+			`{"sourceID":"source","action":"delete","operationID":"delete","changedAt":1}`,
+			`{"sourceID":"source","action":"previewPurge"}`,
+			`{"sourceID":"source","action":"purge","expectedRevision":"rev","purgeToken":"token","operationID":"op","changedAt":2}`,
+			`{"purgeToken":false}`,
+		})
+	for _, preview := range []*flashcardv2.SourcePurgePreview{nil, {Token: "token", CardCount: 2, ReviewCount: 5}} {
+		compareFlashcardResponse[apicontract.FlashcardV2SourceLifecycleResult](t, "/api/flashcard/manageSourceLifecycle",
+			flashcardv2.SourceLifecycleResult{PurgePreview: preview, SourceRevision: flashcardv2.EntityRevision{
+				EntityType: flashcardv2.EntityCardSource, EntityID: "source", RevisionID: "rev", Payload: json.RawMessage(`{}`)}})
+	}
+}
+
 func TestAPIContractFlashcardTagDeletionResponses(t *testing.T) {
 	compareFlashcardResponse[apicontract.FlashcardV2TagDeletionPreview](t, "/api/flashcard/previewTagDeletion",
 		flashcardv2.TagDeletionPreview{Token: "token", CardCount: 3, SourceCount: 2,

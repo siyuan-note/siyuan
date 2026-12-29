@@ -2330,7 +2330,7 @@ var DeleteFlashcardReviewSet = define[FlashcardV2DeleteFlashcardReviewSetRequest
 // FinishFlashcardSession 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
 var FinishFlashcardSession = define[FlashcardV2FinishSessionRequest, FlashcardV2StudySession]("finishFlashcardSession", "/api/flashcard/finishSession", AuthenticatedAccess|AdminAccess|WritableAccess, StructJSONBody, ResponseOptions{}, "POST")
 
-// GetFlashcardHistory 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+// GetFlashcardHistory 返回单卡复习及管理历史，排除永久删除的记录。失败返回 code=-1 和空 data。
 var GetFlashcardHistory = define[FlashcardV2GetFlashcardHistoryRequest, FlashcardV2HistoryData]("getFlashcardHistory", "/api/flashcard/getCardHistory", AuthenticatedAccess|AdminAccess, StructJSONBody, ResponseOptions{}, "POST")
 
 // GetFlashcardEntity 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
@@ -2363,7 +2363,7 @@ var GetFlashcardRenderModel = define[FlashcardV2GetFlashcardRenderModelRequest, 
 // GetFlashcardSessionQueue 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
 var GetFlashcardSessionQueue = define[FlashcardV2GetFlashcardSessionQueueRequest, FlashcardV2QueueData]("getFlashcardSessionQueue", "/api/flashcard/getSessionQueue", AuthenticatedAccess|AdminAccess, StructJSONBody, ResponseOptions{}, "POST")
 
-// GetFlashcardSourceHistory 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+// GetFlashcardSourceHistory 返回卡源修订列表或指定版本。已永久删除的版本不再列出，查询其详情返回 code=-1 和空 data。
 var GetFlashcardSourceHistory = define[FlashcardV2SourceHistoryRequest, FlashcardV2SourceHistoryData]("getFlashcardSourceHistory", "/api/flashcard/getSourceHistory", AuthenticatedAccess|AdminAccess, StructJSONBody, ResponseOptions{}, "POST")
 
 // GetFlashcardStatistics 统计指定范围的卡片与复习历史。dashboard=true 时返回仪表板数据，分布仅统计已复习的有效卡片。
@@ -2396,7 +2396,11 @@ var ListFlashcardEntities = define[FlashcardV2ListFlashcardEntitiesRequest, Flas
 // ManageFlashcards 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
 var ManageFlashcards = define[FlashcardV2CardManagementRequest, FlashcardV2CardManagementResult]("manageFlashcards", "/api/flashcard/manageCards", AuthenticatedAccess|AdminAccess|WritableAccess, StructJSONBody, ResponseOptions{}, "POST")
 
-// ManageFlashcardSourceLifecycle 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+// ManageFlashcardSourceLifecycle delete 移除卡源，restore 恢复卡源，均保留卡片排期和复习历史。
+// 对已移除的卡源，用 sourceID 和 previewPurge 读取 purgePreview 的卡片数、复习记录数和令牌，不写入批次。
+// 用户确认后用 purge 提交相同 sourceID、purgeToken（token）、expectedRevision（sourceRevision.revisionID）、
+// operationID 和正数 changedAt。永久删除卡源及全部同源卡片、排期和复习历史，保留笔记原文、同步日志和备份。
+// 版本、关联记录变化或存在冲突时拒绝提交。重试使用原请求。失败返回 code=-1 和空 data。
 var ManageFlashcardSourceLifecycle = define[FlashcardV2SourceLifecycleRequest, FlashcardV2SourceLifecycleResult]("manageFlashcardSourceLifecycle", "/api/flashcard/manageSourceLifecycle", AuthenticatedAccess|AdminAccess|WritableAccess, StructJSONBody, ResponseOptions{}, "POST")
 
 // MutateFlashcardEntities 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
@@ -2421,7 +2425,7 @@ var ReconcileFlashcardSource = define[FlashcardV2ReconcileFlashcardSourceRequest
 // 来源块暂不可用仍可合并修订，加密笔记本限制仍然适用。失败返回 code=-1 和空 data。
 var ResolveFlashcardConflict = define[FlashcardV2ConflictResolutionRequest, FlashcardV2EntityRevision]("resolveFlashcardConflict", "/api/flashcard/resolveConflict", AuthenticatedAccess|AdminAccess|WritableAccess, StructJSONBody, ResponseOptions{}, "POST")
 
-// RestoreFlashcardSourceHistory 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+// RestoreFlashcardSourceHistory 恢复保留的卡源配置，不恢复永久删除的修订或复习历史。失败返回 code=-1 和空 data。
 var RestoreFlashcardSourceHistory = define[FlashcardV2RestoreSourceHistoryRequest, FlashcardV2EntityRevision]("restoreFlashcardSourceHistory", "/api/flashcard/restoreSourceHistory", AuthenticatedAccess|AdminAccess|WritableAccess, StructJSONBody, ResponseOptions{}, "POST")
 
 // ReviewFlashcard 记录正常或强化评分；失败返回 code=-1 和空 data。

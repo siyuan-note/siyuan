@@ -2456,6 +2456,83 @@
 			]
 		},
 		{
+			"ID": "20261229235433-bnd52j2",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261229235433-bnd52j2",
+				"updated": "20261229235433"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "При окончательном удалении источника удаляются все его карточки, расписания и история повторений. Отменить это действие нельзя. Заметка, журналы синхронизации и резервные копии сохраняются. Сначала выберите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Удалить источник карточек"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". В разделе "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Управление карточками"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Фильтр"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Состояние генерации"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Удалённые карточки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " найдите источник или любую его карточку. Выберите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Больше"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Удалить источник навсегда"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " и проверьте количество карточек и повторений перед подтверждением."
+				}
+			]
+		},
+		{
 			"ID": "20261201172039-q1x58ao",
 			"Type": "NodeParagraph",
 			"Properties": {

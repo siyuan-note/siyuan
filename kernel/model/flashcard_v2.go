@@ -913,7 +913,7 @@ func CreateFlashcardV2QuickSources(ctx context.Context,
 	return store.CreateQuickSources(ctx, request)
 }
 
-// ManageFlashcardV2SourceLifecycle 软删除或恢复卡源，并保留卡片排期和历史。
+// ManageFlashcardV2SourceLifecycle 管理卡源，只有确认永久删除才清除排期和历史。
 func ManageFlashcardV2SourceLifecycle(ctx context.Context,
 	request flashcardv2.SourceLifecycleRequest) (flashcardv2.SourceLifecycleResult, error) {
 	store, err := requireFlashcardV2Store(ctx, true)

@@ -549,8 +549,8 @@ func selectCurrentRevision(ctx context.Context, tx *sql.Tx, revision *EntityRevi
 		return err
 	}
 	if incomingIsAncestor {
-		// 跨设备重放时，旧版编辑的预设可能先于中间修订到达。父链补齐后复核此前暂时分叉的预设。
-		if revision.EntityType == EntitySchedulerPreset && len(revision.ParentRevisionIDs) != 0 {
+		// 同步可能先收到删除修订或旧版编辑的预设。父链补齐后只消解已证实是祖先的分支。
+		if (currentDeleted || revision.EntityType == EntitySchedulerPreset) && len(revision.ParentRevisionIDs) != 0 {
 			return resolveEntityConflicts(ctx, tx, &EntityRevision{EntityType: revision.EntityType,
 				EntityID: revision.EntityID, RevisionID: currentID})
 		}
@@ -694,6 +694,13 @@ func isAncestorRevision(ctx context.Context, tx *sql.Tx, ancestorID, descendantI
 }
 
 func applyEvent(ctx context.Context, tx *sql.Tx, batch OperationBatch, event *Event) error {
+	if isCardHistoryEvent(event.EventType) {
+		var purged bool
+		if err := tx.QueryRowContext(ctx, `SELECT EXISTS(SELECT 1 FROM purged_history
+            WHERE record_type = 'event' AND record_id = ?)`, event.EventID).Scan(&purged); err != nil || purged {
+			return err
+		}
+	}
 	digest, err := checksum(event)
 	if err != nil {
 		return err
@@ -718,6 +725,9 @@ func applyEvent(ctx context.Context, tx *sql.Tx, batch OperationBatch, event *Ev
 		if existingDigest != digest {
 			return ErrProjectionConflict
 		}
+	}
+	if event.EventType == eventSourcePurged {
+		return projectSourcePurge(ctx, tx, event)
 	}
 	return projectReviewEvent(ctx, tx, batch, event)
 }

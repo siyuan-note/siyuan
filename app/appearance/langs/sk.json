@@ -1,4 +1,6 @@
 {
+	"flashcardPurgeSource": "Natrvalo odstrániť zdroj",
+	"flashcardPurgeSourceTip": "Zdroj, všetky jeho karty (${cards}), ich rozvrhy a záznamy o opakovaní (${reviews}) sa natrvalo odstránia. Poznámka, záznamy o synchronizácii a zálohy sa zachovajú. Túto akciu nemožno vrátiť späť",
 	"flashcardCleanupNoReviewState": "Chýba stav opakovania",
 	"flashcardCleanupReferencesOnly": "Kontrolu zdrojových blokov sa nepodarilo dokončiť. Zobrazujú sa iba problémy s odkazmi kartičiek",
 	"flashcardCleanupReferences": "Problémy s odkazmi kartičiek (iba na čítanie)",

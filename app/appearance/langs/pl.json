@@ -1,4 +1,6 @@
 {
+	"flashcardPurgeSource": "Usuń źródło na stałe",
+	"flashcardPurgeSourceTip": "Źródło, wszystkie jego karty (${cards}), harmonogramy i wpisy historii powtórek (${reviews}) zostaną trwale usunięte. Notatka, dzienniki synchronizacji i kopie zapasowe zostaną zachowane. Tej operacji nie można cofnąć",
 	"flashcardCleanupNoReviewState": "Brak stanu powtórki",
 	"flashcardCleanupReferencesOnly": "Nie udało się zakończyć sprawdzania bloków źródłowych. Wyświetlane są tylko problemy z odwołaniami fiszek",
 	"flashcardCleanupReferences": "Problemy z odwołaniami fiszek (tylko do odczytu)",

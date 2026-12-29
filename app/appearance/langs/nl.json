@@ -1,4 +1,6 @@
 {
+	"flashcardPurgeSource": "Bron definitief verwijderen",
+	"flashcardPurgeSourceTip": "De bron, alle bijbehorende kaarten (${cards}), hun planning en de herhalingsgeschiedenis (${reviews} vermeldingen) worden definitief verwijderd. De notitie, synchronisatielogboeken en back-ups blijven behouden. Dit kan niet ongedaan worden gemaakt",
 	"flashcardCleanupNoReviewState": "Herhalingsstatus ontbreekt",
 	"flashcardCleanupReferencesOnly": "De controle van de bronblokken kon niet worden voltooid. Alleen problemen met kaartverwijzingen worden getoond",
 	"flashcardCleanupReferences": "Problemen met kaartverwijzingen (alleen-lezen)",

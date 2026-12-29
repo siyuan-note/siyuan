@@ -13,23 +13,27 @@ import (
 )
 
 const (
-	SourceActionDelete  = "delete"
-	SourceActionRestore = "restore"
+	SourceActionDelete       = "delete"
+	SourceActionRestore      = "restore"
+	SourceActionPreviewPurge = "previewPurge"
+	SourceActionPurge        = "purge"
 )
 
-// SourceLifecycleRequest 描述卡源软删除或恢复操作。
+// SourceLifecycleRequest 描述卡源移除、恢复和永久删除操作。
 type SourceLifecycleRequest struct {
 	OperationID      string `json:"operationID"`
 	SourceID         string `json:"sourceID"`
 	Action           string `json:"action"`
 	ExpectedRevision string `json:"expectedRevision,omitempty"`
+	PurgeToken       string `json:"purgeToken,omitempty"`
 	ChangedAt        int64  `json:"changedAt"`
 }
 
-// SourceLifecycleResult 返回卡源的新修订；删除不修改排期和复习历史。
+// SourceLifecycleResult 返回卡源修订，永久删除预览不产生批次。
 type SourceLifecycleResult struct {
-	Batch          *OperationBatch `json:"batch,omitempty"`
-	SourceRevision EntityRevision  `json:"sourceRevision"`
+	PurgePreview   *SourcePurgePreview `json:"purgePreview,omitempty"`
+	Batch          *OperationBatch     `json:"batch,omitempty"`
+	SourceRevision EntityRevision      `json:"sourceRevision"`
 }
 
 // ReconcileSourceAvailability 按批次协调块的可用性，卡源和生成的卡片在同一事务中提交。
@@ -214,6 +218,9 @@ func (store *Store) ManageSourceLifecycle(ctx context.Context,
 	defer store.mu.Unlock()
 	if store.closed {
 		return SourceLifecycleResult{}, errors.New("flashcard store is closed")
+	}
+	if request.Action == SourceActionPreviewPurge || request.Action == SourceActionPurge {
+		return store.purgeSourceLocked(ctx, request)
 	}
 	if strings.TrimSpace(request.OperationID) == "" || strings.TrimSpace(request.SourceID) == "" ||
 		request.ChangedAt <= 0 || (request.Action != SourceActionDelete && request.Action != SourceActionRestore) {

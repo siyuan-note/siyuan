@@ -13,6 +13,11 @@ import (
 )
 
 var businessProjectionSchema = []string{
+	`CREATE TABLE IF NOT EXISTS purged_history (
+        record_type TEXT NOT NULL,
+        record_id TEXT NOT NULL,
+        PRIMARY KEY(record_type, record_id)
+    )`,
 	`CREATE TABLE IF NOT EXISTS card_schemas (
 		id TEXT PRIMARY KEY,
 		name TEXT NOT NULL,
@@ -262,6 +267,7 @@ type projectionObject struct {
 }
 
 var requiredProjectionObjects = []projectionObject{
+	{typ: "table", name: "purged_history"},
 	{typ: "table", name: "applied_changes"},
 	{typ: "table", name: "operation_batches"},
 	{typ: "table", name: "entity_revisions"},

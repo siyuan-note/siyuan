@@ -1,4 +1,6 @@
 {
+	"flashcardPurgeSource": "Xóa vĩnh viễn nguồn thẻ",
+	"flashcardPurgeSourceTip": "Nguồn này, tất cả thẻ của nguồn (${cards}), lịch ôn tập và các bản ghi ôn tập (${reviews}) sẽ bị xóa vĩnh viễn. Ghi chú gốc, nhật ký đồng bộ và bản sao lưu sẽ được giữ lại. Không thể hoàn tác thao tác này",
 	"flashcardCleanupNoReviewState": "Thiếu trạng thái ôn tập",
 	"flashcardCleanupReferencesOnly": "Không thể hoàn tất kiểm tra các khối nguồn. Chỉ hiển thị lỗi tham chiếu thẻ ghi nhớ",
 	"flashcardCleanupReferences": "Lỗi tham chiếu thẻ ghi nhớ (chỉ đọc)",

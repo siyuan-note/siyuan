@@ -2444,6 +2444,83 @@
 			]
 		},
 		{
+			"ID": "20261229235432-ci5b16i",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261229235432-ci5b16i",
+				"updated": "20261229235432"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Permanently deleting a source also deletes all its cards, schedules and review history. This cannot be undone. The note, sync logs and backups are kept. First choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Remove card source"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". In "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Manage flashcards"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Filter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Generation status"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Deleted cards"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", find the source or any of its cards. Choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "More"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Permanently delete source"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and check the counts before confirming."
+				}
+			]
+		},
+		{
 			"ID": "20261201172039-nc5mjmg",
 			"Type": "NodeParagraph",
 			"Properties": {

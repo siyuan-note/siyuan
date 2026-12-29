@@ -2413,6 +2413,83 @@
 			]
 		},
 		{
+			"ID": "20261229235433-eq0jra1",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261229235433-eq0jra1",
+				"updated": "20261229235433"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "カードソースを完全に削除すると、そこから生成されたすべてのカード、スケジュール、復習履歴も削除され、元に戻せません。元のノート、同期ログ、バックアップは残ります。まず "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "カードソースを削除"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選び、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "フラッシュカードを管理"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "フィルタ"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "生成状態"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "削除済みのカード"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で対象のソースまたはそのカードを探します。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "詳細"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "カードソースを完全に削除"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選び、件数を確認してから確定します。"
+				}
+			]
+		},
+		{
 			"ID": "20261201172039-oktkeiq",
 			"Type": "NodeParagraph",
 			"Properties": {

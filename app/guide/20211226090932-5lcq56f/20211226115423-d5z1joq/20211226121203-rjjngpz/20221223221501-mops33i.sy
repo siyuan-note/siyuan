@@ -2444,6 +2444,83 @@
 			]
 		},
 		{
+			"ID": "20261229235432-wcvkft4",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261229235432-wcvkft4",
+				"updated": "20261229235432"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "永久刪除卡源會一併刪除全部同源卡片、排程和複習紀錄，無法復原。筆記原文、同步日誌和備份會保留。先用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "移除卡源"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，再到 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "管理閃卡"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "篩選"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "生成狀態"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "已刪除卡片"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，找到該卡源或其中任一張卡片，選擇 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "更多"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "永久刪除卡源"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，核對數量後確認。"
+				}
+			]
+		},
+		{
 			"ID": "20261201172039-oo9jldz",
 			"Type": "NodeParagraph",
 			"Properties": {

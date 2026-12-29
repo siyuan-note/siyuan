@@ -1,4 +1,6 @@
 {
+	"flashcardPurgeSource": "Eliminar fuente definitivamente",
+	"flashcardPurgeSourceTip": "Se eliminarán definitivamente la fuente, todas sus tarjetas (${cards}), sus programaciones y los registros de repaso (${reviews}). Se conservarán la nota, los registros de sincronización y las copias de seguridad. Esta acción no se puede deshacer",
 	"flashcardCleanupNoReviewState": "Falta el estado de repaso",
 	"flashcardCleanupReferencesOnly": "No se pudo completar la comprobación de los bloques de origen. Solo se muestran problemas de referencias de tarjetas",
 	"flashcardCleanupReferences": "Problemas de referencias de tarjetas (solo lectura)",

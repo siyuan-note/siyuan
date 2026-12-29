@@ -1,4 +1,6 @@
 {
+	"flashcardPurgeSource": "Elimina definitivamente la fonte",
+	"flashcardPurgeSourceTip": "La fonte, tutte le sue schede (${cards}), le relative pianificazioni e le registrazioni dei ripassi (${reviews}) verranno eliminate definitivamente. La nota, i registri di sincronizzazione e i backup verranno conservati. L’operazione è irreversibile",
 	"flashcardCleanupNoReviewState": "Stato di ripasso mancante",
 	"flashcardCleanupReferencesOnly": "Impossibile completare il controllo dei blocchi di origine. Vengono mostrati solo i problemi nei riferimenti delle schede",
 	"flashcardCleanupReferences": "Problemi nei riferimenti delle schede (sola lettura)",

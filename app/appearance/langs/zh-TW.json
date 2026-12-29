@@ -1,4 +1,6 @@
 {
+	"flashcardPurgeSource": "永久刪除卡源",
+	"flashcardPurgeSourceTip": "將永久刪除此卡源、全部 ${cards} 張同源卡片、排程和 ${reviews} 筆複習紀錄，無法復原。筆記原文、同步日誌和備份會保留",
 	"flashcardCleanupNoReviewState": "卡片缺少複習狀態",
 	"flashcardCleanupReferencesOnly": "未能完成原文區塊檢測，僅顯示閃卡引用異常",
 	"flashcardCleanupReferences": "閃卡引用異常（僅供檢視）",

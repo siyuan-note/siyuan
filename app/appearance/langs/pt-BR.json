@@ -1,4 +1,6 @@
 {
+	"flashcardPurgeSource": "Excluir fonte permanentemente",
+	"flashcardPurgeSourceTip": "A fonte, todos os seus cartões (${cards}), os agendamentos e os registros de revisão (${reviews}) serão excluídos permanentemente. A nota, os registros de sincronização e os backups serão mantidos. Esta ação não pode ser desfeita",
 	"flashcardCleanupNoReviewState": "Estado de revisão ausente",
 	"flashcardCleanupReferencesOnly": "Não foi possível concluir a verificação dos blocos de origem. Apenas problemas nas referências dos cartões são exibidos",
 	"flashcardCleanupReferences": "Problemas nas referências dos cartões (somente leitura)",

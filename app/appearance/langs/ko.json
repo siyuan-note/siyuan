@@ -1,4 +1,6 @@
 {
+	"flashcardPurgeSource": "카드 원본 영구 삭제",
+	"flashcardPurgeSourceTip": "이 카드 원본과 모든 관련 카드(${cards}개), 복습 일정 및 복습 기록(${reviews}건)이 영구 삭제됩니다. 원본 노트, 동기화 로그 및 백업은 유지됩니다. 이 작업은 취소할 수 없습니다",
 	"flashcardCleanupNoReviewState": "복습 상태가 없음",
 	"flashcardCleanupReferencesOnly": "원본 블록 검사를 완료하지 못했습니다. 플래시카드 참조 오류만 표시합니다",
 	"flashcardCleanupReferences": "플래시카드 참조 오류(읽기 전용)",

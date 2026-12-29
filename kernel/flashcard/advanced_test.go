@@ -653,13 +653,17 @@ func TestCreateAdvancedSourceFreezesChoiceOptionOrderInSession(t *testing.T) {
 		t.Fatalf("unexpected choice configuration: %+v", config)
 	}
 	cardID := result.Cards.Created[0]
-	for index, blockID := range []string{"dynamic-a", "dynamic-b"} {
+	for index, blockID := range []string{"dynamic-a", "dynamic-b", "deleted"} {
 		_, err = store.CreateBasicSource(ctx, BasicSourceRequest{OperationID: "dynamic-choice-candidate-" + blockID,
 			SourceID: "dynamic-source-" + blockID, BlockIDs: []string{blockID, "answer-" + blockID},
 			Direction: BasicDirectionForward, CreatedAt: int64(20 + index)})
 		if err != nil {
 			t.Fatal(err)
 		}
+	}
+	if _, err = store.ManageSourceLifecycle(ctx, SourceLifecycleRequest{OperationID: "delete-candidate",
+		SourceID: "dynamic-source-deleted", Action: SourceActionDelete, ChangedAt: 24}); err != nil {
+		t.Fatal(err)
 	}
 	if err = store.Projection().ReplaceBlockMetadataAndSourceAvailability(ctx, nil,
 		map[string]bool{"dynamic-source-dynamic-a": false}); err != nil {
@@ -687,6 +691,24 @@ func TestCreateAdvancedSourceFreezesChoiceOptionOrderInSession(t *testing.T) {
 		if option.EntityType != "block" || option.EntityID != "dynamic-b" {
 			t.Fatalf("unexpected dynamic choice option: %+v", option)
 		}
+	}
+	retry := StudyQueueRequest{OperationID: "choice-retry", SessionID: "choice-retry", Now: 10,
+		NewLimit: 20, ReviewLimit: 200}
+	denied := errors.New("access denied")
+	retry.ValidateBlockIDs = func([]string) error { return denied }
+	if _, err = store.StartStudySession(ctx, retry); !errors.Is(err, denied) {
+		t.Fatalf("unexpected result for a restricted distractor: %v", err)
+	}
+	retry.ValidateBlockIDs = func([]string) error { return BlockMissingError("missing") }
+	without, err := store.StartStudySession(ctx, retry)
+	if err != nil || len(without.SessionCards) != 1 || len(without.SessionCards[0].DynamicOptions) != 0 ||
+		len(without.SessionCards[0].OptionOrder) != len(config.Options) {
+		t.Fatalf("missing distractor affected the fixed options: %+v, %v", without.SessionCards, err)
+	}
+	retry.ValidateBlockIDs = nil
+	replayed, err := store.StartStudySession(ctx, retry)
+	if err != nil || len(replayed.SessionCards) != 1 || !equalStrings(replayed.SessionCards[0].OptionOrder, without.SessionCards[0].OptionOrder) {
+		t.Fatalf("retry changed the frozen options: %+v, %v", replayed.SessionCards, err)
 	}
 	plain := config
 	plain.Randomize = false

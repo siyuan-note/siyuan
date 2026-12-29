@@ -76,6 +76,56 @@ func TestFlashcardV2ReviewRefreshesChangedBlocks(t *testing.T) {
 	}
 }
 
+func TestFlashcardV2SessionSkipsDeletedSourceWithMissingBlock(t *testing.T) {
+	box, _ := setupAnkiWorkspaceTest(t)
+	if box == nil {
+		return
+	}
+	ctx := context.Background()
+	tree := treenode.NewTree(box.ID, "/"+ast.NewNodeID()+".sy", "/Cards", "Cards")
+	treenode.UpsertBlockTree(tree)
+	preview, err := PreviewLegacyFlashcardMigration(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err = ActivateLegacyFlashcardMigration(ctx, preview.MigrationID, preview.RecordDigest); err != nil {
+		t.Fatal(err)
+	}
+	store, err := requireFlashcardV2Store(ctx, true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	now := time.Now().UnixMilli()
+	create := func(id string) flashcardv2.QuickSourceResult {
+		t.Helper()
+		result, err := store.CreateQuickSources(ctx, flashcardv2.QuickSourceRequest{
+			OperationID: "create-" + id, BlockIDs: []string{id}, CreatedAt: now})
+		if err != nil {
+			t.Fatal(err)
+		}
+		return result
+	}
+	kept, removed := create(tree.Root.ID), create(tree.Root.FirstChild.ID)
+	lifecycle := flashcardv2.SourceLifecycleRequest{OperationID: "delete", SourceID: removed.SourceIDs[0],
+		Action: flashcardv2.SourceActionDelete, ChangedAt: now + 1}
+	if _, err = ManageFlashcardV2SourceLifecycle(ctx, lifecycle); err != nil {
+		t.Fatal(err)
+	}
+	treenode.RemoveBlockTree(box.ID, tree.Root.FirstChild.ID)
+	if err = validateFlashcardV2Card(ctx, store, removed.CardIDs[0]); err != nil {
+		t.Errorf("validated a deleted source block: %v", err)
+	}
+	result, err := StartFlashcardV2Session(ctx, flashcardv2.StudyQueueRequest{OperationID: "start",
+		SessionID: "session", CardIDs: []string{removed.CardIDs[0], kept.CardIDs[0]}, Now: now + 2})
+	if err != nil || len(result.SessionCards) != 1 || result.SessionCards[0].CardID != kept.CardIDs[0] {
+		t.Fatalf("expected only the active card: %+v, %v", result.SessionCards, err)
+	}
+	lifecycle.OperationID, lifecycle.Action, lifecycle.ChangedAt = "restore", flashcardv2.SourceActionRestore, now+3
+	if _, err = ManageFlashcardV2SourceLifecycle(ctx, lifecycle); err == nil {
+		t.Fatal("restored a source without validating its missing block")
+	}
+}
+
 func TestReconcileFlashcardV2SourceAvailabilityOnlyVersionsChangedSources(t *testing.T) {
 	ctx := context.Background()
 	workspace := t.TempDir()

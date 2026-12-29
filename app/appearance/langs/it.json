@@ -4493,6 +4493,7 @@
 		"508": "Il documento è stato modificato. Riprova a ottimizzare la tipografia",
 		"509": "Verifica dei record dei file delle versioni precedenti %v/%v",
 		"510": "Verifica dei dati di sincronizzazione non riuscita",
-		"511": "Troppe richieste. Riprova più tardi o riduci il numero di richieste simultanee"
+		"511": "Troppe richieste. Riprova più tardi o riduci il numero di richieste simultanee",
+		"512": "I file del taccuino sono cambiati durante il controllo delle schede. Riprova"
 	}
 }

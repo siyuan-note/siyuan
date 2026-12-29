@@ -956,7 +956,7 @@ func ResolveFlashcardV2Conflict(ctx context.Context,
 
 func validateFlashcardV2ConflictSelection(revision flashcardv2.EntityRevision, preservesSourceRef bool) error {
 	err := validateFlashcardV2EntityBoundary(revision.EntityType, revision.Deleted, revision.Payload)
-	var missing flashcardBlockMissingError
+	var missing flashcardv2.BlockMissingError
 	if preservesSourceRef && errors.As(err, &missing) {
 		return nil
 	}
@@ -1055,7 +1055,7 @@ func validateFlashcardV2Sources(ctx context.Context, store *flashcardv2.Store, s
 	}
 	for _, block := range blocks {
 		if err = ValidateFlashcardBlockIDs([]string{block.ID}); err != nil {
-			var missing flashcardBlockMissingError
+			var missing flashcardv2.BlockMissingError
 			if !block.OptionalAnkiField || !errors.As(err, &missing) {
 				return nil, err
 			}
@@ -1296,49 +1296,16 @@ func SaveFlashcardV2StudyPolicy(ctx context.Context,
 }
 
 func validateFlashcardV2Card(ctx context.Context, store *flashcardv2.Store, cardID string) error {
-	cardRevision, found, err := store.Projection().CurrentEntity(ctx, flashcardv2.EntityCard, cardID)
-	if err != nil || !found || cardRevision.Deleted {
-		if err != nil {
-			return err
-		}
-		return flashcardv2.ErrEntityNotFound
-	}
-	var card flashcardv2.Card
-	if err = json.Unmarshal(cardRevision.Payload, &card); err != nil {
-		return err
-	}
-	if card.GenerationStatus != flashcardv2.GenerationActive {
-		return nil
-	}
-	return validateFlashcardV2Source(ctx, store, card.SourceID)
+	return validateFlashcardV2CardIDs(ctx, store, []string{cardID})
 }
 
 func validateFlashcardV2CardIDs(ctx context.Context, store *flashcardv2.Store, cardIDs []string) error {
-	validatedSources := map[string]struct{}{}
-	for _, cardID := range cardIDs {
-		cardRevision, found, err := store.Projection().CurrentEntity(ctx, flashcardv2.EntityCard, cardID)
-		if err != nil || !found || cardRevision.Deleted {
-			if err != nil {
-				return err
-			}
-			return flashcardv2.ErrEntityNotFound
-		}
-		var card flashcardv2.Card
-		if err = json.Unmarshal(cardRevision.Payload, &card); err != nil {
-			return err
-		}
-		if card.GenerationStatus != flashcardv2.GenerationActive {
-			continue
-		}
-		if _, validated := validatedSources[card.SourceID]; validated {
-			continue
-		}
-		if err = validateFlashcardV2Source(ctx, store, card.SourceID); err != nil {
-			return err
-		}
-		validatedSources[card.SourceID] = struct{}{}
+	sourceIDs, err := store.Projection().CardValidationSourceIDs(ctx, cardIDs)
+	if err != nil {
+		return err
 	}
-	return nil
+	_, err = validateFlashcardV2Sources(ctx, store, sourceIDs)
+	return err
 }
 
 func validateFlashcardV2SearchResults(ctx context.Context, store *flashcardv2.Store,

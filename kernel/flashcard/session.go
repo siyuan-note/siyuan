@@ -16,6 +16,11 @@ import (
 // MaxReinforcementSessionCards 限制一次强化会话持久化的卡片数量。
 const MaxReinforcementSessionCards = 500
 
+// BlockMissingError 区分可选内容缺失与禁止访问等必须中止的错误。
+type BlockMissingError string
+
+func (err BlockMissingError) Error() string { return string(err) }
+
 // StudyQueueRequest 保存启动复习会话时冻结的范围、模式和限制。
 type StudyQueueRequest struct {
 	OperationID        string                                `json:"operationID"`
@@ -299,18 +304,9 @@ func (store *Store) StartStudySession(ctx context.Context, request StudyQueueReq
 	changes := []Change{{Kind: RecordEntityRevision, Revision: &sessionRevision}}
 	sessionCards := make([]SessionCard, 0, len(selected))
 	for index, result := range selected {
-		optionOrder, dynamicOptions, optionErr := store.sessionCardChoiceOptions(ctx, result.Card, seed, request.Now)
+		optionOrder, dynamicOptions, optionErr := store.sessionCardChoiceOptions(ctx, result.Card, seed, request.Now, request.ValidateBlockIDs)
 		if optionErr != nil {
 			return StudyQueueResult{}, optionErr
-		}
-		if request.ValidateBlockIDs != nil {
-			blockIDs := make([]string, len(dynamicOptions))
-			for optionIndex, option := range dynamicOptions {
-				blockIDs[optionIndex] = option.EntityID
-			}
-			if optionErr = request.ValidateBlockIDs(blockIDs); optionErr != nil {
-				return StudyQueueResult{}, optionErr
-			}
 		}
 		sessionCard := SessionCard{
 			ID: DeterministicID("session-card", session.ID, result.Card.ID), SessionID: session.ID,
@@ -364,7 +360,7 @@ func (projection *Projection) studyCandidates(ctx context.Context, query *QueryA
 }
 
 func (store *Store) sessionCardChoiceOptions(ctx context.Context, card Card, seed string,
-	now int64) ([]string, []SessionChoiceOption, error) {
+	now int64, validateBlockIDs func([]string) error) ([]string, []SessionChoiceOption, error) {
 	sourceRevision, found, err := store.projection.CurrentEntity(ctx, EntityCardSource, card.SourceID)
 	if err != nil {
 		return nil, nil, err
@@ -390,6 +386,21 @@ func (store *Store) sessionCardChoiceOptions(ctx context.Context, card Card, see
 	if err != nil {
 		return nil, nil, err
 	}
+	// 候选块可能在刷新后被删除。只在首次冻结顺序前跳过缺失的干扰项，保留访问限制和重试时的快照校验。
+	if validateBlockIDs != nil {
+		valid := dynamicOptions[:0]
+		for _, option := range dynamicOptions {
+			if err = validateBlockIDs([]string{option.EntityID}); err != nil {
+				var missing BlockMissingError
+				if errors.As(err, &missing) {
+					continue
+				}
+				return nil, nil, err
+			}
+			valid = append(valid, option)
+		}
+		dynamicOptions = valid
+	}
 	orderConfig := config
 	orderConfig.DistractorQuery = nil
 	orderConfig.DynamicDistractorCount = 0
@@ -411,7 +422,7 @@ func (store *Store) dynamicChoiceOptions(ctx context.Context, card Card, source 
 	if err != nil {
 		return nil, err
 	}
-	where := []string{"(" + compiled.sql + ")", "c.generation_status = ?", "c.source_id <> ?", `NOT EXISTS (
+	where := []string{"(" + compiled.sql + ")", "s.status = 'active'", "c.generation_status = ?", "c.source_id <> ?", `NOT EXISTS (
 		SELECT 1 FROM entity_conflicts ec WHERE ec.resolved = 0 AND (
 			(ec.entity_type IN (?, ?) AND ec.entity_id = c.id) OR
 			(ec.entity_type = ? AND ec.entity_id = c.source_id) OR

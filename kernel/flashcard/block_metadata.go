@@ -49,6 +49,38 @@ type SourceValidationBlock struct {
 	OptionalAnkiField bool
 }
 
+// CardValidationSourceIDs 只校验活动卡片所属的活动卡源。软删除保留卡片原状态，恢复卡源时仍需独立校验原文。
+func (projection *Projection) CardValidationSourceIDs(ctx context.Context, cardIDs []string) ([]string, error) {
+	if len(cardIDs) == 0 {
+		return nil, nil
+	}
+	ids, err := CanonicalJSON(cardIDs)
+	if err != nil {
+		return nil, err
+	}
+	rows, err := projection.db.QueryContext(ctx, `SELECT DISTINCT COALESCE(s.id, '')
+		FROM json_each(?) ids LEFT JOIN cards c ON c.id = ids.value
+		LEFT JOIN card_sources s ON s.id = c.source_id
+		WHERE c.id IS NULL OR (c.generation_status = ? AND (s.id IS NULL OR s.status = 'active'))`,
+		string(ids), GenerationActive)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var sourceIDs []string
+	for rows.Next() {
+		var id string
+		if err = rows.Scan(&id); err != nil {
+			return nil, err
+		}
+		if id == "" {
+			return nil, ErrEntityNotFound
+		}
+		sourceIDs = append(sourceIDs, id)
+	}
+	return sourceIDs, rows.Err()
+}
+
 // SourceValidationBlocks 检查卡源和主引用，并收集需要检查笔记本边界的全部块引用。
 func (projection *Projection) SourceValidationBlocks(ctx context.Context, sourceIDs []string) ([]SourceValidationBlock, error) {
 	if len(sourceIDs) == 0 {

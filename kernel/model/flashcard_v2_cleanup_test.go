@@ -11,6 +11,7 @@ import (
 	"testing"
 
 	flashcardv2 "github.com/siyuan-note/siyuan/kernel/flashcard"
+	"github.com/siyuan-note/siyuan/kernel/util"
 )
 
 func TestFlashcardCleanupScansClosedNotebooksAndPreservesUnknown(t *testing.T) {
@@ -130,6 +131,11 @@ func TestFlashcardCleanupSkipsEncryptedNotebooksAndScansCurrentDocumentSpecs(t *
 }
 
 func TestFlashcardCleanupRejectsFilesChangedDuringScan(t *testing.T) {
+	previousConf, previousLangs := Conf, util.Langs
+	t.Cleanup(func() { Conf, util.Langs = previousConf, previousLangs })
+	Conf = NewAppConf()
+	Conf.Lang = "zh-CN"
+	util.Langs = map[string]map[int]string{"zh-CN": {512: "检查时文件已变化，请重试"}}
 	root := t.TempDir()
 	boxID := "20260101000000-aaaaaaa"
 	boxDir := filepath.Join(root, boxID)
@@ -149,7 +155,7 @@ func TestFlashcardCleanupRejectsFilesChangedDuringScan(t *testing.T) {
 		}
 		return false
 	})
-	if err == nil {
-		t.Fatal("concurrent restoration did not invalidate scan")
+	if err == nil || err.Error() != Conf.Language(512) {
+		t.Fatalf("expected localized retry message after concurrent changes, got %v", err)
 	}
 }

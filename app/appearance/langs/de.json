@@ -4493,6 +4493,7 @@
 		"508": "Das Dokument wurde geändert. Bitte erneut optimieren",
 		"509": "Alte Dateieinträge werden geprüft %v/%v",
 		"510": "Überprüfung der Synchronisierungsdaten fehlgeschlagen",
-		"511": "Zu viele Anfragen. Versuchen Sie es später erneut oder reduzieren Sie die Anzahl gleichzeitiger Anfragen"
+		"511": "Zu viele Anfragen. Versuchen Sie es später erneut oder reduzieren Sie die Anzahl gleichzeitiger Anfragen",
+		"512": "Während der Karteikartenprüfung wurden Notizbuchdateien geändert. Bitte versuche es erneut"
 	}
 }

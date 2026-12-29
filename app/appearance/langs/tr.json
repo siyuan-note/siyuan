@@ -4493,6 +4493,7 @@
 		"508": "Belge değişti. Tipografiyi iyileştirmeyi tekrar deneyin",
 		"509": "Önceki sürümlerin dosya kayıtları doğrulanıyor %v/%v",
 		"510": "Senkronizasyon verileri doğrulanamadı",
-		"511": "Çok fazla istek gönderildi. Daha sonra tekrar deneyin veya eşzamanlı istek sayısını azaltın"
+		"511": "Çok fazla istek gönderildi. Daha sonra tekrar deneyin veya eşzamanlı istek sayısını azaltın",
+		"512": "Bilgi kartları kontrol edilirken not defteri dosyaları değişti. Lütfen tekrar deneyin"
 	}
 }

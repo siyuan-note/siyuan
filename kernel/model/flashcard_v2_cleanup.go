@@ -215,7 +215,7 @@ func scanFlashcardBlockPresence(ctx context.Context, dataDir string, blockIDs []
 		return ret, err
 	}
 	if !reflect.DeepEqual(before, after) {
-		return ret, errors.New("notebook files changed during flashcard inspection")
+		return ret, errors.New(Conf.Language(512))
 	}
 	if complete {
 		for id, state := range ret {

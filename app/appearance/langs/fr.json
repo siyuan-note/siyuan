@@ -4493,6 +4493,7 @@
 		"508": "Le document a été modifié. Relancez l’optimisation de la typographie",
 		"509": "Vérification des enregistrements de fichiers des versions précédentes %v/%v",
 		"510": "Échec de la vérification des données de synchronisation",
-		"511": "Trop de requêtes. Réessayez plus tard ou réduisez le nombre de requêtes simultanées"
+		"511": "Trop de requêtes. Réessayez plus tard ou réduisez le nombre de requêtes simultanées",
+		"512": "Des fichiers du carnet ont changé pendant la vérification des cartes mémoire. Veuillez réessayer"
 	}
 }

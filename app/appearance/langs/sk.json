@@ -4493,6 +4493,7 @@
 		"508": "Dokument sa zmenil. Skúste znova optimalizovať typografiu",
 		"509": "Overujú sa záznamy súborov zo starších verzií %v/%v",
 		"510": "Overenie údajov synchronizácie zlyhalo",
-		"511": "Príliš veľa požiadaviek. Skúste to znova neskôr alebo znížte počet súbežných požiadaviek"
+		"511": "Príliš veľa požiadaviek. Skúste to znova neskôr alebo znížte počet súbežných požiadaviek",
+		"512": "Počas kontroly kartičiek sa zmenili súbory zápisníka. Skúste to znova"
 	}
 }

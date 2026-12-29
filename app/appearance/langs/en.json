@@ -4493,6 +4493,7 @@
 		"508": "The document has changed. Try optimizing typography again",
 		"509": "Verifying legacy file records %v/%v",
 		"510": "Sync data verification failed",
-		"511": "Too many requests. Try again later or reduce the number of concurrent requests"
+		"511": "Too many requests. Try again later or reduce the number of concurrent requests",
+		"512": "Notebook files changed during the flashcard check. Please try again"
 	}
 }

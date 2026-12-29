@@ -1,4 +1,10 @@
 {
+	"flashcardCleanupReferences": "Problem med kortreferenser (skrivskyddat)",
+	"flashcardCleanupNoSource": "Kortkälla saknas",
+	"flashcardCleanupNoTemplate": "Kortmall saknas",
+	"flashcardCleanupSchemaMismatch": "Mallen och källan använder olika korttyper",
+	"flashcardCleanupNoSchema": "Korttyp saknas för den här källan",
+	"flashcardCleanupNoPrimaryRef": "Huvudreferensen saknas eller är ogiltig",
 	"flashcardLoading": "Läser in studiekort...",
 	"onboardingStart": "Kom igång",
 	"searchDocumentTags": "Sök taggar (flerval)",

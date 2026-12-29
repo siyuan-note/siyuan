@@ -1,4 +1,10 @@
 {
+	"flashcardCleanupReferences": "Problemi nei riferimenti delle schede (sola lettura)",
+	"flashcardCleanupNoSource": "Origine della scheda mancante",
+	"flashcardCleanupNoTemplate": "Modello della scheda mancante",
+	"flashcardCleanupSchemaMismatch": "Il modello e l’origine usano tipi di scheda diversi",
+	"flashcardCleanupNoSchema": "Tipo di scheda mancante per questa origine",
+	"flashcardCleanupNoPrimaryRef": "Riferimento principale mancante o non valido",
 	"flashcardLoading": "Caricamento delle schede di ripasso...",
 	"onboardingStart": "Inizia",
 	"searchDocumentTags": "Cerca tag (scelta multipla)",

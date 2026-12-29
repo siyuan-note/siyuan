@@ -84,6 +84,7 @@ test("cleanup shows a concise tip and discloses only block IDs under the status"
         {...source("unknown"), sourceID: "unknown"}]});
     assert.equal(ui.inputs().length, 1);
     assert.equal(ui.inputs()[0].dataset.id, sourceID);
+    assert.equal(ui.html().match(/card__v2-cleanup-selection/g)?.length, 3);
     assert.match(ui.content(), /<div class="ft__on-surface">flashcardCleanupScanTip<\/div>/);
     assert.doesNotMatch(ui.content(), /flashcardCleanupTip/);
     assert.match(ui.html(), /<details class="card__v2-disclosure card__v2-cleanup-details">\s*<summary aria-label="flashcardCardSource - flashcardCleanupMissing">/);
@@ -99,6 +100,40 @@ test("cleanup shows a concise tip and discloses only block IDs under the status"
     ui.inputs()[0].checked = true;
     ui.controls.get("delete").click();
     assert.match(ui.confirmText(), /^flashcardCleanupTip<br>/);
+});
+
+test("reference issues disclose escaped IDs without joining the cleanup selection", async () => {
+    const ui = harness();
+    const referenceIssues = ["missingSource", "missingTemplate", "schemaMismatch", "missingSchema", "missingPrimaryRef"]
+        .map((reason, index) => ({reason, sourceID: "<source" + index, cardIDs: index ? ["<one", "two"] : []}));
+    await ui.requests[0].finish({sources: [], referenceIssues});
+    assert.match(ui.html(), /flashcardCleanupReferences/);
+    assert.doesNotMatch(ui.html(), /card__v2-cleanup-selection/);
+    for (const key of ["NoSource", "NoTemplate", "SchemaMismatch", "NoSchema", "NoPrimaryRef"]) {
+        assert.ok(ui.html().includes("flashcardCleanup" + key));
+    }
+    assert.match(ui.html(), /&lt;source1/);
+    assert.match(ui.html(), /&lt;one/);
+    assert.doesNotMatch(ui.html(), /<source|<one|emptyContent/);
+    assert.match(ui.html(), /riffCard 0/);
+    assert.match(ui.html(), /riffCard 2/);
+    assert.equal(ui.controls.get("select-all").disabled, true);
+    assert.equal(ui.controls.get("delete").disabled, true);
+    ui.controls.get("scan").click();
+    await ui.requests[1].finish({sources: [source()], referenceIssues});
+    ui.controls.get("select-all").checked = true;
+    ui.controls.get("select-all").click();
+    assert.equal(ui.inputs().length, 1);
+    assert.equal(ui.controls.get("summary").textContent, "1/2");
+    ui.controls.get("delete").click();
+    const done = ui.confirm();
+    assert.deepEqual(JSON.parse(JSON.stringify(ui.requests[2].payload)).sources, [source()]);
+    await ui.requests[2].finish({deleted: ["source"], skipped: []});
+    await done;
+    ui.controls.get("scan").click();
+    await ui.requests[3].finish({sources: [], referenceIssues: []});
+    assert.match(ui.html(), /emptyContent/);
+    assert.doesNotMatch(ui.html(), /flashcardCleanupReferences/);
 });
 
 test("failed scans retain results and selection, release controls and show a retryable error", async () => {

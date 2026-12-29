@@ -1,4 +1,10 @@
 {
+	"flashcardCleanupReferences": "Problemas nas referências dos cartões (somente leitura)",
+	"flashcardCleanupNoSource": "Fonte do cartão não encontrada",
+	"flashcardCleanupNoTemplate": "Modelo do cartão não encontrado",
+	"flashcardCleanupSchemaMismatch": "O modelo e a fonte usam tipos de cartão diferentes",
+	"flashcardCleanupNoSchema": "Tipo de cartão não encontrado para esta fonte",
+	"flashcardCleanupNoPrimaryRef": "Referência principal ausente ou inválida",
 	"flashcardLoading": "Carregando cartões...",
 	"onboardingStart": "Começar",
 	"searchDocumentTags": "Buscar tags (seleção múltipla)",

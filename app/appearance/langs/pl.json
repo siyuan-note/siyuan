@@ -1,4 +1,10 @@
 {
+	"flashcardCleanupReferences": "Problemy z odwołaniami fiszek (tylko do odczytu)",
+	"flashcardCleanupNoSource": "Brak źródła karty",
+	"flashcardCleanupNoTemplate": "Brak szablonu karty",
+	"flashcardCleanupSchemaMismatch": "Szablon i źródło używają różnych typów kart",
+	"flashcardCleanupNoSchema": "Brak typu karty dla tego źródła",
+	"flashcardCleanupNoPrimaryRef": "Brak głównego odwołania lub jest ono nieprawidłowe",
 	"flashcardLoading": "Wczytywanie fiszek...",
 	"onboardingStart": "Rozpocznij",
 	"searchDocumentTags": "Szukaj tagów (wybór wielu)",

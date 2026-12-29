@@ -1,4 +1,10 @@
 {
+	"flashcardCleanupReferences": "Problémy s odkazmi kartičiek (iba na čítanie)",
+	"flashcardCleanupNoSource": "Chýba zdroj karty",
+	"flashcardCleanupNoTemplate": "Chýba šablóna karty",
+	"flashcardCleanupSchemaMismatch": "Šablóna a zdroj používajú rôzne typy kariet",
+	"flashcardCleanupNoSchema": "Chýba typ karty pre tento zdroj",
+	"flashcardCleanupNoPrimaryRef": "Hlavný odkaz chýba alebo je neplatný",
 	"flashcardLoading": "Načítavajú sa kartičky...",
 	"onboardingStart": "Začať",
 	"searchDocumentTags": "Hľadať tagy (viac možností)",

@@ -1,4 +1,10 @@
 {
+	"flashcardCleanupReferences": "फ़्लैशकार्ड संदर्भ की समस्याएँ (केवल पढ़ने के लिए)",
+	"flashcardCleanupNoSource": "कार्ड का स्रोत नहीं मिला",
+	"flashcardCleanupNoTemplate": "कार्ड का टेम्पलेट नहीं मिला",
+	"flashcardCleanupSchemaMismatch": "टेम्पलेट और स्रोत के कार्ड प्रकार अलग हैं",
+	"flashcardCleanupNoSchema": "इस स्रोत के लिए कार्ड का प्रकार नहीं मिला",
+	"flashcardCleanupNoPrimaryRef": "मुख्य संदर्भ मौजूद नहीं है या अमान्य है",
 	"flashcardLoading": "फ़्लैशकार्ड लोड हो रहे हैं...",
 	"onboardingStart": "शुरू करें",
 	"searchDocumentTags": "टैग खोजें (बहु-चयन)",

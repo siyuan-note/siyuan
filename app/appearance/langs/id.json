@@ -1,4 +1,10 @@
 {
+	"flashcardCleanupReferences": "Masalah referensi kartu (hanya baca)",
+	"flashcardCleanupNoSource": "Sumber kartu tidak ditemukan",
+	"flashcardCleanupNoTemplate": "Templat kartu tidak ditemukan",
+	"flashcardCleanupSchemaMismatch": "Jenis kartu pada templat dan sumber berbeda",
+	"flashcardCleanupNoSchema": "Jenis kartu untuk sumber ini tidak ditemukan",
+	"flashcardCleanupNoPrimaryRef": "Referensi utama tidak ditemukan atau tidak valid",
 	"flashcardLoading": "Memuat kartu hafalan...",
 	"onboardingStart": "Mulai",
 	"searchDocumentTags": "Cari label (pilih beberapa)",

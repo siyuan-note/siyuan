@@ -1,4 +1,10 @@
 {
+	"flashcardCleanupReferences": "Flashcard reference issues (read-only)",
+	"flashcardCleanupNoSource": "Card source missing",
+	"flashcardCleanupNoTemplate": "Card template missing",
+	"flashcardCleanupSchemaMismatch": "Template and source use different card types",
+	"flashcardCleanupNoSchema": "Card type missing for this source",
+	"flashcardCleanupNoPrimaryRef": "Primary reference missing or invalid",
 	"flashcardLoading": "Loading flashcards...",
 	"onboardingStart": "Get started",
 	"searchDocumentTags": "Search tags (multi-select)",

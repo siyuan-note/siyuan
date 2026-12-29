@@ -1,4 +1,10 @@
 {
+	"flashcardCleanupReferences": "Ошибки ссылок в карточках (только для чтения)",
+	"flashcardCleanupNoSource": "Источник карточки не найден",
+	"flashcardCleanupNoTemplate": "Шаблон карточки не найден",
+	"flashcardCleanupSchemaMismatch": "Типы карточек в шаблоне и источнике не совпадают",
+	"flashcardCleanupNoSchema": "Тип карточки для этого источника не найден",
+	"flashcardCleanupNoPrimaryRef": "Основная ссылка отсутствует или недействительна",
 	"flashcardLoading": "Загрузка карточек...",
 	"onboardingStart": "Начать работу",
 	"searchDocumentTags": "Поиск тегов (мультивыбор)",

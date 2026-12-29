@@ -1,4 +1,10 @@
 {
+	"flashcardCleanupReferences": "闪卡引用异常（仅供查看）",
+	"flashcardCleanupNoSource": "找不到卡源",
+	"flashcardCleanupNoTemplate": "找不到卡片模板",
+	"flashcardCleanupSchemaMismatch": "模板与卡源的卡型不匹配",
+	"flashcardCleanupNoSchema": "找不到卡源对应的卡型",
+	"flashcardCleanupNoPrimaryRef": "卡源的主引用缺失或无效",
 	"flashcardLoading": "正在加载闪卡...",
 	"onboardingStart": "开始使用",
 	"searchDocumentTags": "搜索标签（可多选）",

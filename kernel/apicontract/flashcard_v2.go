@@ -519,8 +519,15 @@ type FlashcardV2InvalidSource struct {
 	Reason     FlashcardV2BlockPresence `json:"reason" api:"optional,nullable,enum=closed|missing|unknown"`
 }
 
+type FlashcardV2ReferenceIssue struct {
+	SourceID string   `json:"sourceID"`
+	Reason   string   `json:"reason" api:"enum=missingSource|missingTemplate|schemaMismatch|missingSchema|missingPrimaryRef"`
+	CardIDs  []string `json:"cardIDs"`
+}
+
 type FlashcardV2InvalidSourcesReport struct {
-	Sources []FlashcardV2InvalidSource `json:"sources" api:"optional,nullable"`
+	ReferenceIssues []FlashcardV2ReferenceIssue `json:"referenceIssues,omitempty" api:"optional"`
+	Sources         []FlashcardV2InvalidSource  `json:"sources" api:"optional,nullable"`
 }
 
 type FlashcardV2LegacyActivationResult struct {

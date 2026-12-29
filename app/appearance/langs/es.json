@@ -1,4 +1,10 @@
 {
+	"flashcardCleanupReferences": "Problemas de referencias de tarjetas (solo lectura)",
+	"flashcardCleanupNoSource": "Falta la fuente de la tarjeta",
+	"flashcardCleanupNoTemplate": "Falta la plantilla de la tarjeta",
+	"flashcardCleanupSchemaMismatch": "La plantilla y la fuente usan tipos de tarjeta distintos",
+	"flashcardCleanupNoSchema": "Falta el tipo de tarjeta de esta fuente",
+	"flashcardCleanupNoPrimaryRef": "La referencia principal falta o no es válida",
 	"flashcardLoading": "Cargando tarjetas...",
 	"onboardingStart": "Empezar",
 	"searchDocumentTags": "Buscar (selección múltiple)",

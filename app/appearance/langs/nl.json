@@ -1,4 +1,10 @@
 {
+	"flashcardCleanupReferences": "Problemen met kaartverwijzingen (alleen-lezen)",
+	"flashcardCleanupNoSource": "Kaartbron ontbreekt",
+	"flashcardCleanupNoTemplate": "Kaartsjabloon ontbreekt",
+	"flashcardCleanupSchemaMismatch": "Sjabloon en bron gebruiken verschillende kaarttypen",
+	"flashcardCleanupNoSchema": "Kaarttype ontbreekt voor deze bron",
+	"flashcardCleanupNoPrimaryRef": "Primaire verwijzing ontbreekt of is ongeldig",
 	"flashcardLoading": "Flitskaarten laden...",
 	"onboardingStart": "Aan de slag",
 	"searchDocumentTags": "Zoeken (meerdere keuzes)",

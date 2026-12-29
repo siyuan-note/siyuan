@@ -1,4 +1,10 @@
 {
+	"flashcardCleanupReferences": "ปัญหาการอ้างอิงของแฟลชการ์ด (อ่านอย่างเดียว)",
+	"flashcardCleanupNoSource": "ไม่พบแหล่งที่มาของบัตร",
+	"flashcardCleanupNoTemplate": "ไม่พบเทมเพลตบัตร",
+	"flashcardCleanupSchemaMismatch": "เทมเพลตและแหล่งที่มาใช้บัตรคนละประเภท",
+	"flashcardCleanupNoSchema": "ไม่พบประเภทบัตรของแหล่งที่มานี้",
+	"flashcardCleanupNoPrimaryRef": "การอ้างอิงหลักหายไปหรือไม่ถูกต้อง",
 	"flashcardLoading": "กำลังโหลดแฟลชการ์ด...",
 	"onboardingStart": "เริ่มใช้งาน",
 	"searchDocumentTags": "ค้นหาแท็ก (เลือกได้หลายแท็ก)",

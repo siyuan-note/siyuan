@@ -2377,7 +2377,9 @@ var GetFlashcardStudyPolicy = define[FlashcardV2GetFlashcardStudyPolicyRequest, 
 // 批量导入时每个包传 preserveMissing="true" 保留同一集合中未包含的卡源，省略或其他值沿用单包清理规则。重试须保持参数不变。
 var ImportAnkiFlashcardPackage = define[FlashcardV2AnkiImportRequest, FlashcardV2AnkiImportReport]("importAnkiFlashcardPackage", "/api/flashcard/importAnkiPackage", AuthenticatedAccess|AdminAccess|WritableAccess, MultipartBody, ResponseOptions{}, "POST")
 
-// InspectInvalidFlashcardSources 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+// InspectInvalidFlashcardSources 只读检查闪卡引用和原文块。referenceIssues 按卡源 ID 和原因分组，列出对应卡片 ID，
+// 卡源没有卡片时 cardIDs 为空数组。无引用异常时或旧版内核省略 referenceIssues。引用异常的卡源不会出现在 sources 中，
+// 仅 sources 中原文块确认缺失的卡源可申请删除，删除前重新核验。失败返回 code=-1 和空 data。
 var InspectInvalidFlashcardSources = define[EmptyRequest, FlashcardV2InvalidSourcesReport]("inspectInvalidFlashcardSources", "/api/flashcard/inspectInvalidSources", AuthenticatedAccess|AdminAccess, NoBody, ResponseOptions{}, "POST")
 
 // ListFlashcardConflicts 返回未解决的闪卡实体冲突。limit 取 1 到 1000；reviewSetID 非空时只查询该复习集。

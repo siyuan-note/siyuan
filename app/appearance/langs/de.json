@@ -1,4 +1,10 @@
 {
+	"flashcardCleanupReferences": "Fehlerhafte Lernkartenverweise (schreibgeschützt)",
+	"flashcardCleanupNoSource": "Kartenquelle fehlt",
+	"flashcardCleanupNoTemplate": "Kartenvorlage fehlt",
+	"flashcardCleanupSchemaMismatch": "Vorlage und Quelle verwenden unterschiedliche Kartentypen",
+	"flashcardCleanupNoSchema": "Kartentyp der Quelle fehlt",
+	"flashcardCleanupNoPrimaryRef": "Hauptverweis fehlt oder ist ungültig",
 	"flashcardLoading": "Lernkarten werden geladen...",
 	"onboardingStart": "Loslegen",
 	"searchDocumentTags": "Suche (Mehrfachauswahl)",

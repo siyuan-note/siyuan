@@ -1,4 +1,10 @@
 {
+	"flashcardCleanupReferences": "フラッシュカードの参照エラー（読み取り専用）",
+	"flashcardCleanupNoSource": "カードソースが見つかりません",
+	"flashcardCleanupNoTemplate": "カードテンプレートが見つかりません",
+	"flashcardCleanupSchemaMismatch": "テンプレートとソースのカードタイプが一致しません",
+	"flashcardCleanupNoSchema": "ソースに対応するカードタイプが見つかりません",
+	"flashcardCleanupNoPrimaryRef": "主参照が見つからないか無効です",
 	"flashcardLoading": "フラッシュカードを読み込んでいます...",
 	"onboardingStart": "使い始める",
 	"searchDocumentTags": "タグを検索（複数選択可）",

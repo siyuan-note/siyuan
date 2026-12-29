@@ -36245,6 +36245,12 @@
     "FlashcardV2InvalidSourcesReport": {
       "type": "object",
       "properties": {
+        "referenceIssues": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/FlashcardV2ReferenceIssue"
+          }
+        },
         "sources": {
           "anyOf": [
             {
@@ -36862,6 +36868,43 @@
         "created",
         "unchanged",
         "updated"
+      ],
+      "additionalProperties": false
+    },
+    "FlashcardV2ReferenceIssue": {
+      "type": "object",
+      "properties": {
+        "cardIDs": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "enum": [
+            "missingSource",
+            "missingTemplate",
+            "schemaMismatch",
+            "missingSchema",
+            "missingPrimaryRef"
+          ]
+        },
+        "sourceID": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "cardIDs",
+        "reason",
+        "sourceID"
       ],
       "additionalProperties": false
     },

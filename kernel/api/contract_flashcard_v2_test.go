@@ -161,6 +161,13 @@ func compareFlashcardResponse[Data, Legacy any](t *testing.T, path string, legac
 }
 
 func TestAPIContractFlashcardMigratedResponseCompatibility(t *testing.T) {
+	compareFlashcardResponse[apicontract.FlashcardV2InvalidSourcesReport](t, "/api/flashcard/inspectInvalidSources",
+		flashcardv2.InvalidSourcesReport{Sources: []flashcardv2.InvalidSource{}})
+	compareFlashcardResponse[apicontract.FlashcardV2InvalidSourcesReport](t, "/api/flashcard/inspectInvalidSources",
+		flashcardv2.InvalidSourcesReport{Sources: []flashcardv2.InvalidSource{}, ReferenceIssues: []flashcardv2.CardReferenceIssue{
+			{SourceID: "source", Reason: "missingTemplate", CardIDs: []string{"card"}},
+			{SourceID: "empty", Reason: "missingPrimaryRef", CardIDs: []string{}},
+		}})
 	compareFlashcardResponse[apicontract.FlashcardV2ReviewSetCardPage](t, "/api/flashcard/previewReviewSet",
 		flashcardv2.ReviewSetCardPage{CardIDs: []string{"card"}, Total: 1, Cards: []flashcardv2.CardSearchResult{
 			{Card: flashcardv2.Card{ID: "card", GenerationStatus: flashcardv2.GenerationActive}, ReviewSetIDs: []string{"one", "two"}},

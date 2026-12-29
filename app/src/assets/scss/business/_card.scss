@@ -1700,6 +1700,12 @@
   }
 
   &__v2-cleanup {
+    &-actions {
+      display: flex;
+      gap: 8px;
+      margin-inline-start: auto;
+    }
+
     &-row {
       align-items: flex-start;
       gap: 8px;
@@ -1723,6 +1729,9 @@
 
     &-ids {
       margin-inline-start: 18px;
+      cursor: text;
+      user-select: text;
+      overflow-wrap: anywhere;
     }
   }
 

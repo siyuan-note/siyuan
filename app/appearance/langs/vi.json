@@ -1,4 +1,10 @@
 {
+	"flashcardCleanupReferences": "Lỗi tham chiếu thẻ ghi nhớ (chỉ đọc)",
+	"flashcardCleanupNoSource": "Không tìm thấy nguồn thẻ",
+	"flashcardCleanupNoTemplate": "Không tìm thấy mẫu thẻ",
+	"flashcardCleanupSchemaMismatch": "Mẫu và nguồn dùng loại thẻ khác nhau",
+	"flashcardCleanupNoSchema": "Không tìm thấy loại thẻ cho nguồn này",
+	"flashcardCleanupNoPrimaryRef": "Tham chiếu chính bị thiếu hoặc không hợp lệ",
 	"flashcardLoading": "Đang tải thẻ ghi nhớ...",
 	"onboardingStart": "Bắt đầu",
 	"searchDocumentTags": "Tìm thẻ (chọn nhiều)",

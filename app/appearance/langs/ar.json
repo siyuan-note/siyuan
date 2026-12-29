@@ -1,4 +1,10 @@
 {
+	"flashcardCleanupReferences": "مشكلات مراجع البطاقات التعليمية (للقراءة فقط)",
+	"flashcardCleanupNoSource": "مصدر البطاقة مفقود",
+	"flashcardCleanupNoTemplate": "قالب البطاقة مفقود",
+	"flashcardCleanupSchemaMismatch": "يختلف نوع البطاقة بين القالب والمصدر",
+	"flashcardCleanupNoSchema": "نوع البطاقة مفقود لهذا المصدر",
+	"flashcardCleanupNoPrimaryRef": "المرجع الأساسي مفقود أو غير صالح",
 	"flashcardLoading": "جارٍ تحميل البطاقات التعليمية...",
 	"onboardingStart": "ابدأ الاستخدام",
 	"searchDocumentTags": "بحث عن علامات (اختيار متعدد)",

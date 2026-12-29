@@ -1,4 +1,10 @@
 {
+	"flashcardCleanupReferences": "Проблеми са референцама картица (само за читање)",
+	"flashcardCleanupNoSource": "Недостаје извор картице",
+	"flashcardCleanupNoTemplate": "Недостаје шаблон картице",
+	"flashcardCleanupSchemaMismatch": "Шаблон и извор користе различите типове картица",
+	"flashcardCleanupNoSchema": "Недостаје тип картице за овај извор",
+	"flashcardCleanupNoPrimaryRef": "Главна референца недостаје или није важећа",
 	"flashcardLoading": "Учитавање картица...",
 	"onboardingStart": "Почни",
 	"searchDocumentTags": "Pretraga (višestruki izbor)",

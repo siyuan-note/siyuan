@@ -1,4 +1,10 @@
 {
+	"flashcardCleanupReferences": "Bilgi kartı referans sorunları (salt okunur)",
+	"flashcardCleanupNoSource": "Kart kaynağı bulunamadı",
+	"flashcardCleanupNoTemplate": "Kart şablonu bulunamadı",
+	"flashcardCleanupSchemaMismatch": "Şablon ve kaynak farklı kart türleri kullanıyor",
+	"flashcardCleanupNoSchema": "Bu kaynağın kart türü bulunamadı",
+	"flashcardCleanupNoPrimaryRef": "Birincil referans eksik veya geçersiz",
 	"flashcardLoading": "Bilgi kartları yükleniyor...",
 	"onboardingStart": "Başla",
 	"searchDocumentTags": "Etiket ara (çoklu seçim)",

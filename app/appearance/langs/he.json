@@ -1,4 +1,10 @@
 {
+	"flashcardCleanupReferences": "בעיות בהפניות לכרטיסיות (לקריאה בלבד)",
+	"flashcardCleanupNoSource": "מקור הכרטיס חסר",
+	"flashcardCleanupNoTemplate": "תבנית הכרטיס חסרה",
+	"flashcardCleanupSchemaMismatch": "סוג הכרטיס בתבנית שונה מזה שבמקור",
+	"flashcardCleanupNoSchema": "סוג הכרטיס של מקור זה חסר",
+	"flashcardCleanupNoPrimaryRef": "ההפניה הראשית חסרה או לא תקינה",
 	"flashcardLoading": "טוען כרטיסיות...",
 	"onboardingStart": "התחלת השימוש",
 	"searchDocumentTags": "חיפוש תגים (בחירה מרובה)",

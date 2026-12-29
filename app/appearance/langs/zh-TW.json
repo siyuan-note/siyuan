@@ -1,4 +1,10 @@
 {
+	"flashcardCleanupReferences": "閃卡引用異常（僅供檢視）",
+	"flashcardCleanupNoSource": "找不到卡片來源",
+	"flashcardCleanupNoTemplate": "找不到卡片模板",
+	"flashcardCleanupSchemaMismatch": "模板與卡片來源的卡型不符",
+	"flashcardCleanupNoSchema": "找不到卡片來源對應的卡型",
+	"flashcardCleanupNoPrimaryRef": "卡片來源的主要引用缺失或無效",
 	"flashcardLoading": "正在載入閃卡...",
 	"onboardingStart": "開始使用",
 	"searchDocumentTags": "搜尋標籤（可多選）",

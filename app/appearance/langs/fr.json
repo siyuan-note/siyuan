@@ -1,4 +1,10 @@
 {
+	"flashcardCleanupReferences": "Problèmes de références des cartes (lecture seule)",
+	"flashcardCleanupNoSource": "Source de la carte introuvable",
+	"flashcardCleanupNoTemplate": "Modèle de carte introuvable",
+	"flashcardCleanupSchemaMismatch": "Le modèle et la source utilisent des types de cartes différents",
+	"flashcardCleanupNoSchema": "Type de carte introuvable pour cette source",
+	"flashcardCleanupNoPrimaryRef": "Référence principale manquante ou non valide",
 	"flashcardLoading": "Chargement des cartes mémoire...",
 	"onboardingStart": "Commencer",
 	"searchDocumentTags": "Recherche (choix multiple)",

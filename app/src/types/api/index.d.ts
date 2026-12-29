@@ -1638,7 +1638,7 @@ export type FlashcardV2InvalidSource = { "blockIDs": Array<string> | null; "card
 
 export type FlashcardV2InvalidSourceInput = { "blockIDs"?: Array<string> | null; "cardCount"?: number | null; "reason"?: "closed" | "missing" | "unknown"; "revisionID"?: string | null; "sourceID"?: string | null; };
 
-export type FlashcardV2InvalidSourcesReport = { "sources": Array<FlashcardV2InvalidSource> | null; };
+export type FlashcardV2InvalidSourcesReport = { "referenceIssues"?: Array<FlashcardV2ReferenceIssue>; "sources": Array<FlashcardV2InvalidSource> | null; };
 
 export type FlashcardV2LegacyActivationResult = { "activationBatch": FlashcardV2OperationBatch; "preparedBatch": FlashcardV2OperationBatch; "status": FlashcardV2LegacyMigrationStatus; };
 
@@ -1675,6 +1675,8 @@ export type FlashcardV2QueueData = { "cards": Array<FlashcardV2SessionQueueCard>
 export type FlashcardV2ReconcileFlashcardSourceRequestInput = { "operationID"?: string | null; "sourceID"?: string | null; "updatedAt"?: number | null; };
 
 export type FlashcardV2ReconcileResult = { "batch"?: FlashcardV2OperationBatch; "created": Array<string> | null; "unchanged": Array<string> | null; "updated": Array<string> | null; };
+
+export type FlashcardV2ReferenceIssue = { "cardIDs": Array<string> | null; "reason": "missingSource" | "missingTemplate" | "schemaMismatch" | "missingSchema" | "missingPrimaryRef"; "sourceID": string; };
 
 export type FlashcardV2ReorderAdvancedSourceRequestInput = { "contentFingerprint": string; "expectedRevisionID": string; "operationID": string; "orderedStepIDs": Array<string>; "sourceID": string; "updatedAt": number; };
 
@@ -7320,7 +7322,9 @@ export interface APIPOSTRoutes {
         authorization?: readonly ["authenticated","admin","writable"];
     };
     /**
-     * 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+     * 只读检查闪卡引用和原文块。referenceIssues 按卡源 ID 和原因分组，列出对应卡片 ID，
+     * 卡源没有卡片时 cardIDs 为空数组。无引用异常时或旧版内核省略 referenceIssues。引用异常的卡源不会出现在 sources 中，
+     * 仅 sources 中原文块确认缺失的卡源可申请删除，删除前重新核验。失败返回 code=-1 和空 data。
      */
     "/api/flashcard/inspectInvalidSources": {
         request: EmptyRequestInput;

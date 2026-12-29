@@ -1,4 +1,10 @@
 {
+	"flashcardCleanupReferences": "Помилки посилань у картках (лише для читання)",
+	"flashcardCleanupNoSource": "Джерело картки не знайдено",
+	"flashcardCleanupNoTemplate": "Шаблон картки не знайдено",
+	"flashcardCleanupSchemaMismatch": "Типи карток у шаблоні та джерелі не збігаються",
+	"flashcardCleanupNoSchema": "Тип картки для цього джерела не знайдено",
+	"flashcardCleanupNoPrimaryRef": "Основне посилання відсутнє або недійсне",
 	"flashcardLoading": "Завантаження карток...",
 	"onboardingStart": "Почати роботу",
 	"searchDocumentTags": "Пошук (мультивибір)",

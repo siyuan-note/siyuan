@@ -11,6 +11,7 @@ import (
 	"net/http"
 	"net/url"
 	"os"
+	"runtime/debug"
 	"strconv"
 	"strings"
 	"sync"
@@ -594,7 +595,16 @@ func Timing(c *gin.Context) {
 }
 
 func Recover(c *gin.Context) {
-	defer logging.Recover()
+	defer func() {
+		failure := recover()
+		if failure == nil {
+			return
+		}
+		if failure == http.ErrAbortHandler {
+			panic(failure) // 处理函数要求断开连接，由 net/http 完成
+		}
+		logging.LogErrorf("PANIC RECOVERED: %v\n%s", failure, debug.Stack())
+	}()
 	c.Next()
 }
 

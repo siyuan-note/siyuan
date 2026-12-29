@@ -5,6 +5,7 @@
 package plugin
 
 import (
+	"bytes"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -12,7 +13,6 @@ import (
 
 	"github.com/dop251/goja"
 	"github.com/samber/lo"
-	"github.com/siyuan-note/filelock"
 	"github.com/siyuan-note/logging"
 	"github.com/siyuan-note/siyuan/kernel/model"
 	"github.com/siyuan-note/siyuan/kernel/plugin/gojaext"
@@ -68,7 +68,7 @@ func injectStorage(p *KernelPlugin, rt *goja.Runtime, siyuan *goja.Object) (err 
 	return
 }
 
-// bindStorageWatcherAdd 安装对应的沙箱方法，异步操作仍通过插件工作线程执行。
+// bindStorageWatcherAdd 安装对应的沙箱方法。
 func bindStorageWatcherAdd(p *KernelPlugin, rt *goja.Runtime, watcher *goja.Object, resolvePath func(string) (string, error)) {
 	lo.Must0(watcher.Set("add", rt.ToValue(func(call goja.FunctionCall, rt *goja.Runtime) goja.Value {
 		promise, resolve, reject := rt.NewPromise()
@@ -81,7 +81,8 @@ func bindStorageWatcherAdd(p *KernelPlugin, rt *goja.Runtime, watcher *goja.Obje
 			argErr = fmt.Errorf("path required")
 		}
 
-		runErr := p.worker.Run(func(rt *goja.Runtime) (result any, err error) {
+		// 与 storage.put 相同，立即执行而不是作为单独的任务，否则同一任务中稍后调用的 storage.put 或 storage.remove 会先于它执行。
+		err := func() (err error) {
 			if argErr != nil {
 				err = argErr
 				return
@@ -95,29 +96,20 @@ func bindStorageWatcherAdd(p *KernelPlugin, rt *goja.Runtime, watcher *goja.Obje
 				err = fmt.Errorf("failed to add storage path to watcher: %v", addErr)
 			}
 			return
-		}, func(rt *goja.Runtime, result any, err error) {
-			if lo.IsNil(err) {
-				if resolveErr := resolve(result); resolveErr != nil {
-					logging.LogErrorf("[plugin:%s] siyuan.storage.watcher.add resolve: %v", p.Name, resolveErr)
-				}
-			} else {
-				if rejectErr := reject(rt.NewGoError(err)); rejectErr != nil {
-					logging.LogErrorf("[plugin:%s] siyuan.storage.watcher.add reject: %v", p.Name, rejectErr)
-				}
+		}()
+		if err == nil {
+			if resolveErr := resolve(nil); resolveErr != nil {
+				logging.LogErrorf("[plugin:%s] siyuan.storage.watcher.add resolve: %v", p.Name, resolveErr)
 			}
-		})
-		if runErr != nil {
-			logging.LogErrorf("[plugin:%s] siyuan.storage.watcher.add worker run: %v", p.Name, runErr)
-			if rejectErr := reject(rt.NewGoError(runErr)); rejectErr != nil {
-				logging.LogErrorf("[plugin:%s] siyuan.storage.watcher.add reject: %v", p.Name, rejectErr)
-			}
+		} else if rejectErr := reject(rt.NewGoError(err)); rejectErr != nil {
+			logging.LogErrorf("[plugin:%s] siyuan.storage.watcher.add reject: %v", p.Name, rejectErr)
 		}
 
 		return rt.ToValue(promise)
 	})))
 }
 
-// bindStorageWatcherRemove 安装对应的沙箱方法，异步操作仍通过插件工作线程执行。
+// bindStorageWatcherRemove 安装对应的沙箱方法。
 func bindStorageWatcherRemove(p *KernelPlugin, rt *goja.Runtime, watcher *goja.Object, resolvePath func(string) (string, error)) {
 	lo.Must0(watcher.Set("remove", rt.ToValue(func(call goja.FunctionCall, rt *goja.Runtime) goja.Value {
 		promise, resolve, reject := rt.NewPromise()
@@ -130,7 +122,8 @@ func bindStorageWatcherRemove(p *KernelPlugin, rt *goja.Runtime, watcher *goja.O
 			argErr = fmt.Errorf("path required")
 		}
 
-		runErr := p.worker.Run(func(rt *goja.Runtime) (result any, err error) {
+		// 与 storage.put 相同，立即执行而不是作为单独的任务，否则同一任务中稍后调用的 storage.put 或 storage.remove 会先于它执行。
+		err := func() (err error) {
 			if argErr != nil {
 				err = argErr
 				return
@@ -144,29 +137,20 @@ func bindStorageWatcherRemove(p *KernelPlugin, rt *goja.Runtime, watcher *goja.O
 				err = fmt.Errorf("failed to remove storage path from watcher: %v", removeErr)
 			}
 			return
-		}, func(rt *goja.Runtime, result any, err error) {
-			if lo.IsNil(err) {
-				if resolveErr := resolve(result); resolveErr != nil {
-					logging.LogErrorf("[plugin:%s] siyuan.storage.watcher.remove resolve: %v", p.Name, resolveErr)
-				}
-			} else {
-				if rejectErr := reject(rt.NewGoError(err)); rejectErr != nil {
-					logging.LogErrorf("[plugin:%s] siyuan.storage.watcher.remove reject: %v", p.Name, rejectErr)
-				}
+		}()
+		if err == nil {
+			if resolveErr := resolve(nil); resolveErr != nil {
+				logging.LogErrorf("[plugin:%s] siyuan.storage.watcher.remove resolve: %v", p.Name, resolveErr)
 			}
-		})
-		if runErr != nil {
-			logging.LogErrorf("[plugin:%s] siyuan.storage.watcher.remove worker run: %v", p.Name, runErr)
-			if rejectErr := reject(rt.NewGoError(runErr)); rejectErr != nil {
-				logging.LogErrorf("[plugin:%s] siyuan.storage.watcher.remove reject: %v", p.Name, rejectErr)
-			}
+		} else if rejectErr := reject(rt.NewGoError(err)); rejectErr != nil {
+			logging.LogErrorf("[plugin:%s] siyuan.storage.watcher.remove reject: %v", p.Name, rejectErr)
 		}
 
 		return rt.ToValue(promise)
 	})))
 }
 
-// bindStorageGet 安装对应的沙箱方法，异步操作仍通过插件工作线程执行。
+// bindStorageGet 安装对应的沙箱方法，文件在后台读取。
 func bindStorageGet(p *KernelPlugin, rt *goja.Runtime, storage *goja.Object, resolvePath func(string) (string, error)) {
 	lo.Must0(storage.Set("get", rt.ToValue(func(call goja.FunctionCall, rt *goja.Runtime) goja.Value {
 		promise, resolve, reject := rt.NewPromise()
@@ -179,7 +163,8 @@ func bindStorageGet(p *KernelPlugin, rt *goja.Runtime, storage *goja.Object, res
 			argErr = fmt.Errorf("path required")
 		}
 
-		runErr := p.worker.Run(func(rt *goja.Runtime) (result any, err error) {
+		// 与 storage.put 相同，立即执行而不是作为单独的任务，否则同一任务中稍后调用的 storage.put 或 storage.remove 会先于它执行。
+		err := func() (err error) {
 			if argErr != nil {
 				err = argErr
 				return
@@ -190,6 +175,7 @@ func bindStorageGet(p *KernelPlugin, rt *goja.Runtime, storage *goja.Object, res
 				return
 			}
 
+			wait := p.beginStorageRead(abs, false)
 			go func() (result []byte, err error) {
 				defer func() {
 					if r := recover(); r != nil {
@@ -221,7 +207,8 @@ func bindStorageGet(p *KernelPlugin, rt *goja.Runtime, storage *goja.Object, res
 					})
 				}()
 
-				data, readErr := filelock.ReadFile(abs)
+				defer wait()()
+				data, readErr := readStorageFile(abs)
 				if readErr != nil {
 					err = readErr
 					return
@@ -232,16 +219,9 @@ func bindStorageGet(p *KernelPlugin, rt *goja.Runtime, storage *goja.Object, res
 			}()
 
 			return
-		}, func(rt *goja.Runtime, result any, err error) {
-			if !lo.IsNil(err) {
-				if rejectErr := reject(rt.NewGoError(err)); rejectErr != nil {
-					logging.LogErrorf("[plugin:%s] siyuan.storage.get reject: %v", p.Name, rejectErr)
-				}
-			}
-		})
-		if runErr != nil {
-			logging.LogErrorf("[plugin:%s] siyuan.storage.get worker run: %v", p.Name, runErr)
-			if rejectErr := reject(rt.NewGoError(runErr)); rejectErr != nil {
+		}()
+		if err != nil {
+			if rejectErr := reject(rt.NewGoError(err)); rejectErr != nil {
 				logging.LogErrorf("[plugin:%s] siyuan.storage.get reject: %v", p.Name, rejectErr)
 			}
 		}
@@ -250,21 +230,40 @@ func bindStorageGet(p *KernelPlugin, rt *goja.Runtime, storage *goja.Object, res
 	})))
 }
 
-// bindStoragePut 安装对应的沙箱方法，异步操作仍通过插件工作线程执行。
+// storageContentOf 取得 storage.put 要写入的内容：ArrayBuffer、TypedArray、DataView、Buffer、Blob 与 File 写入其字节，其他值写入
+// String(value)。没有自定义文本形式的对象只能得到 "[object Object]" 一类与内容无关的文本，此时报错，避免覆盖原有文件。
+func storageContentOf(p *KernelPlugin, rt *goja.Runtime, value goja.Value) ([]byte, error) {
+	content, err := scriptDataOf(p, rt, value)
+	if err != nil {
+		return nil, err
+	}
+	_, isObject := value.(*goja.Object)
+	if isObject && !content.binary && bytes.HasPrefix(content.bytes, []byte("[object ")) {
+		return nil, rt.Try(func() {
+			panic(rt.NewTypeError("the content must be a string, an ArrayBuffer, a TypedArray, a DataView or a Blob, " +
+				"use JSON.stringify() to store an object"))
+		})
+	}
+	return content.bytes, nil
+}
+
+// bindStoragePut 安装对应的沙箱方法，文件在后台写入。
 func bindStoragePut(p *KernelPlugin, rt *goja.Runtime, storage *goja.Object, resolvePath func(string) (string, error)) {
 	lo.Must0(storage.Set("put", rt.ToValue(func(call goja.FunctionCall, rt *goja.Runtime) goja.Value {
 		promise, resolve, reject := rt.NewPromise()
 
 		var argErr error
-		var path, content string
+		var path string
+		var content []byte
 		if len(call.Arguments) < 2 {
 			argErr = fmt.Errorf("path and content required")
 		} else {
 			path = call.Argument(0).String()
-			content = call.Argument(1).String()
+			content, argErr = storageContentOf(p, rt, call.Argument(1))
 		}
 
-		runErr := p.worker.Run(func(rt *goja.Runtime) (result any, err error) {
+		// 立即登记写入，而不是作为单独的任务：同一任务随后陷入死循环或超出调用深度时插件会停止，排队的任务不再执行，内容就会丢失。
+		err := func() (err error) {
 			if argErr != nil {
 				err = argErr
 				return
@@ -280,54 +279,35 @@ func bindStoragePut(p *KernelPlugin, rt *goja.Runtime, storage *goja.Object, res
 				return
 			}
 
-			done, admissionErr := p.beginStorageWrite()
-			if admissionErr != nil {
-				return nil, admissionErr
+			if abs == p.storageDir {
+				err = fmt.Errorf("cannot write to storage root")
+				return
 			}
-			go func() (result any, err error) {
-				defer done()
-				defer func() {
-					if r := recover(); r != nil {
-						err = fmt.Errorf("panic during siyuan.storage.put: %v", r)
-					}
 
-					p.worker.Run(func(rt *goja.Runtime) (_ any, _ error) {
-						if lo.IsNil(err) {
-							if resolveErr := resolve(result); resolveErr != nil {
-								logging.LogErrorf("[plugin:%s] siyuan.storage.put resolve: %v", p.Name, resolveErr)
-							}
-						} else {
-							if rejectErr := reject(rt.NewGoError(err)); rejectErr != nil {
-								logging.LogErrorf("[plugin:%s] siyuan.storage.put reject: %v", p.Name, rejectErr)
-							}
-						}
-						return
-					}, nil)
-				}()
-
-				if mkdirErr := os.MkdirAll(filepath.Dir(abs), 0755); mkdirErr != nil {
-					err = fmt.Errorf("failed to make directory: %w", mkdirErr)
-					return
-				}
-				if writeErr := filelock.WriteFile(abs, []byte(content)); writeErr != nil {
-					err = fmt.Errorf("failed to write file: %w", writeErr)
-					return
+			err = p.changeStorage(abs, false, func() error {
+				if writeErr := writeStorageFile(abs, content); writeErr != nil {
+					return writeErr
 				}
 				model.IncSyncIfNeeded(abs)
-				return
-			}()
-
+				return nil
+			}, func(err error) {
+				p.worker.Run(func(rt *goja.Runtime) (_ any, _ error) {
+					if lo.IsNil(err) {
+						if resolveErr := resolve(nil); resolveErr != nil {
+							logging.LogErrorf("[plugin:%s] siyuan.storage.put resolve: %v", p.Name, resolveErr)
+						}
+					} else {
+						if rejectErr := reject(rt.NewGoError(err)); rejectErr != nil {
+							logging.LogErrorf("[plugin:%s] siyuan.storage.put reject: %v", p.Name, rejectErr)
+						}
+					}
+					return
+				}, nil)
+			})
 			return
-		}, func(rt *goja.Runtime, result any, err error) {
-			if !lo.IsNil(err) {
-				if rejectErr := reject(rt.NewGoError(err)); rejectErr != nil {
-					logging.LogErrorf("[plugin:%s] siyuan.storage.put reject: %v", p.Name, rejectErr)
-				}
-			}
-		})
-		if runErr != nil {
-			logging.LogErrorf("[plugin:%s] siyuan.storage.put worker run: %v", p.Name, runErr)
-			if rejectErr := reject(rt.NewGoError(runErr)); rejectErr != nil {
+		}()
+		if err != nil {
+			if rejectErr := reject(rejectionReasonOf(rt, err)); rejectErr != nil {
 				logging.LogErrorf("[plugin:%s] siyuan.storage.put reject: %v", p.Name, rejectErr)
 			}
 		}
@@ -336,7 +316,7 @@ func bindStoragePut(p *KernelPlugin, rt *goja.Runtime, storage *goja.Object, res
 	})))
 }
 
-// bindStorageRemove 安装对应的沙箱方法，异步操作仍通过插件工作线程执行。
+// bindStorageRemove 安装对应的沙箱方法，文件在后台删除。
 func bindStorageRemove(p *KernelPlugin, rt *goja.Runtime, storage *goja.Object, resolvePath func(string) (string, error)) {
 	lo.Must0(storage.Set("remove", rt.ToValue(func(call goja.FunctionCall, rt *goja.Runtime) goja.Value {
 		promise, resolve, reject := rt.NewPromise()
@@ -349,7 +329,8 @@ func bindStorageRemove(p *KernelPlugin, rt *goja.Runtime, storage *goja.Object, 
 			path = call.Argument(0).String()
 		}
 
-		runErr := p.worker.Run(func(rt *goja.Runtime) (result any, err error) {
+		// 与 storage.put 相同，立即登记，两者按调用顺序执行。
+		err := func() (err error) {
 			if argErr != nil {
 				err = argErr
 				return
@@ -369,31 +350,7 @@ func bindStorageRemove(p *KernelPlugin, rt *goja.Runtime, storage *goja.Object, 
 				return
 			}
 
-			done, admissionErr := p.beginStorageWrite()
-			if admissionErr != nil {
-				return nil, admissionErr
-			}
-			go func() (result any, err error) {
-				defer done()
-				defer func() {
-					if r := recover(); r != nil {
-						err = fmt.Errorf("panic during siyuan.storage.remove: %v", r)
-					}
-
-					p.worker.Run(func(rt *goja.Runtime) (_ any, _ error) {
-						if lo.IsNil(err) {
-							if resolveErr := resolve(result); resolveErr != nil {
-								logging.LogErrorf("[plugin:%s] siyuan.storage.remove resolve: %v", p.Name, resolveErr)
-							}
-						} else {
-							if rejectErr := reject(rt.NewGoError(err)); rejectErr != nil {
-								logging.LogErrorf("[plugin:%s] siyuan.storage.remove reject: %v", p.Name, rejectErr)
-							}
-						}
-						return
-					}, nil)
-				}()
-
+			err = p.changeStorage(abs, true, func() error {
 				_, statErr := os.Lstat(abs)
 				affectsSync := !os.IsNotExist(statErr) && model.PathsAffectSync(abs)
 				// 删除可能部分成功，提前记录目录内是否存在参与同步的文件。
@@ -403,23 +360,27 @@ func bindStorageRemove(p *KernelPlugin, rt *goja.Runtime, storage *goja.Object, 
 					}
 				}()
 				if removeErr := os.RemoveAll(abs); removeErr != nil {
-					err = fmt.Errorf("failed to remove: %w", removeErr)
+					return fmt.Errorf("failed to remove: %w", removeErr)
+				}
+				return nil
+			}, func(err error) {
+				p.worker.Run(func(rt *goja.Runtime) (_ any, _ error) {
+					if lo.IsNil(err) {
+						if resolveErr := resolve(nil); resolveErr != nil {
+							logging.LogErrorf("[plugin:%s] siyuan.storage.remove resolve: %v", p.Name, resolveErr)
+						}
+					} else {
+						if rejectErr := reject(rt.NewGoError(err)); rejectErr != nil {
+							logging.LogErrorf("[plugin:%s] siyuan.storage.remove reject: %v", p.Name, rejectErr)
+						}
+					}
 					return
-				}
-				return
-			}()
-
+				}, nil)
+			})
 			return
-		}, func(rt *goja.Runtime, result any, err error) {
-			if !lo.IsNil(err) {
-				if rejectErr := reject(rt.NewGoError(err)); rejectErr != nil {
-					logging.LogErrorf("[plugin:%s] siyuan.storage.remove reject: %v", p.Name, rejectErr)
-				}
-			}
-		})
-		if runErr != nil {
-			logging.LogErrorf("[plugin:%s] siyuan.storage.remove worker run: %v", p.Name, runErr)
-			if rejectErr := reject(rt.NewGoError(runErr)); rejectErr != nil {
+		}()
+		if err != nil {
+			if rejectErr := reject(rt.NewGoError(err)); rejectErr != nil {
 				logging.LogErrorf("[plugin:%s] siyuan.storage.remove reject: %v", p.Name, rejectErr)
 			}
 		}
@@ -428,7 +389,7 @@ func bindStorageRemove(p *KernelPlugin, rt *goja.Runtime, storage *goja.Object, 
 	})))
 }
 
-// bindStorageList 安装对应的沙箱方法，异步操作仍通过插件工作线程执行。
+// bindStorageList 安装对应的沙箱方法，目录在后台读取。
 func bindStorageList(p *KernelPlugin, rt *goja.Runtime, storage *goja.Object, resolvePath func(string) (string, error)) {
 	lo.Must0(storage.Set("list", rt.ToValue(func(call goja.FunctionCall, rt *goja.Runtime) goja.Value {
 		promise, resolve, reject := rt.NewPromise()
@@ -441,7 +402,8 @@ func bindStorageList(p *KernelPlugin, rt *goja.Runtime, storage *goja.Object, re
 			path = call.Argument(0).String()
 		}
 
-		runErr := p.worker.Run(func(rt *goja.Runtime) (result any, err error) {
+		// 与 storage.put 相同，立即执行而不是作为单独的任务，否则同一任务中稍后调用的 storage.put 或 storage.remove 会先于它执行。
+		err := func() (err error) {
 			if argErr != nil {
 				err = argErr
 				return
@@ -452,6 +414,7 @@ func bindStorageList(p *KernelPlugin, rt *goja.Runtime, storage *goja.Object, re
 				return
 			}
 
+			wait := p.beginStorageRead(abs, true)
 			go func() (result any, err error) {
 				defer func() {
 					if r := recover(); r != nil {
@@ -459,7 +422,7 @@ func bindStorageList(p *KernelPlugin, rt *goja.Runtime, storage *goja.Object, re
 					}
 					p.worker.Run(func(rt *goja.Runtime) (_ any, _ error) {
 						if lo.IsNil(err) {
-							if resolveErr := resolve(result); resolveErr != nil {
+							if resolveErr := resolve(gojaext.FromGo(rt, result)); resolveErr != nil {
 								logging.LogErrorf("[plugin:%s] siyuan.storage.list resolve: %v", p.Name, resolveErr)
 							}
 						} else {
@@ -471,6 +434,7 @@ func bindStorageList(p *KernelPlugin, rt *goja.Runtime, storage *goja.Object, re
 					}, nil)
 				}()
 
+				defer wait()()
 				entries, readErr := os.ReadDir(abs)
 				if readErr != nil {
 					err = fmt.Errorf("failed to read directory: %w", readErr)
@@ -496,16 +460,9 @@ func bindStorageList(p *KernelPlugin, rt *goja.Runtime, storage *goja.Object, re
 			}()
 
 			return
-		}, func(rt *goja.Runtime, result any, err error) {
-			if !lo.IsNil(err) {
-				if rejectErr := reject(rt.NewGoError(err)); rejectErr != nil {
-					logging.LogErrorf("[plugin:%s] siyuan.storage.list reject: %v", p.Name, rejectErr)
-				}
-			}
-		})
-		if runErr != nil {
-			logging.LogErrorf("[plugin:%s] siyuan.storage.list worker run: %v", p.Name, runErr)
-			if rejectErr := reject(rt.NewGoError(runErr)); rejectErr != nil {
+		}()
+		if err != nil {
+			if rejectErr := reject(rt.NewGoError(err)); rejectErr != nil {
 				logging.LogErrorf("[plugin:%s] siyuan.storage.list reject: %v", p.Name, rejectErr)
 			}
 		}

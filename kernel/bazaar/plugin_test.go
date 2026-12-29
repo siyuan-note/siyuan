@@ -36,3 +36,35 @@ func TestParseInstalledPluginRejectsNameMismatch(t *testing.T) {
 		t.Fatalf("expected matching plugin to be found, found=%v version=%q", found, version)
 	}
 }
+
+func TestParseInstalledPluginInUsesListedDirs(t *testing.T) {
+	oldDataDir := util.DataDir
+	util.DataDir = t.TempDir()
+	t.Cleanup(func() { util.DataDir = oldDataDir })
+	if dirs := ListInstalledPluginDirs(); len(dirs) != 0 {
+		t.Fatalf("dirs without a plugins folder = %v", dirs)
+	}
+
+	pluginsDir := filepath.Join(util.DataDir, "plugins")
+	for dir, name := range map[string]string{"alpha": "alpha", "beta": "beta", "gamma": "Gamma"} {
+		if err := os.MkdirAll(filepath.Join(pluginsDir, dir), 0755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(filepath.Join(pluginsDir, dir, "plugin.json"), []byte(`{"name":"`+name+`","version":"1.0.0"}`), 0644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := os.WriteFile(filepath.Join(pluginsDir, "file"), nil, 0644); err != nil {
+		t.Fatal(err)
+	}
+	dirs := ListInstalledPluginDirs()
+	if len(dirs) != 3 {
+		t.Fatalf("dirs = %v", dirs)
+	}
+	// 只接受与目录名完全相同的名称，包括不区分大小写的文件系统。
+	for name, want := range map[string]bool{"alpha": true, "beta": true, "Alpha": false, "gamma": false, "Gamma": false, "file": false, "": false, "../plugins/alpha": false} {
+		if found, _, _, _, _, _, _ := ParseInstalledPluginIn(dirs, name, ""); found != want {
+			t.Errorf("found %q = %t, want %t", name, found, want)
+		}
+	}
+}

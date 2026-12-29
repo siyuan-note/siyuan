@@ -65,7 +65,6 @@ require (
 	github.com/pdfcpu/pdfcpu v0.15.0
 	github.com/pkoukk/tiktoken-go v0.1.8
 	github.com/pkoukk/tiktoken-go-loader v0.0.2
-	github.com/r3labs/sse/v2 v2.10.0
 	github.com/radovskyb/watcher v1.0.7
 	github.com/richardlehane/mscfb v1.0.10
 	github.com/rqlite/sql v0.0.0-20260224021119-1b2524a41372
@@ -235,7 +234,6 @@ require (
 	golang.org/x/oauth2 v0.38.0
 	golang.org/x/tools v0.53.0 // indirect
 	google.golang.org/protobuf v1.36.12
-	gopkg.in/cenkalti/backoff.v1 v1.1.0 // indirect
 	gopkg.in/yaml.v2 v2.4.0 // indirect
 	howett.net/plist v1.0.2-0.20250314012144-ee69052608d9 // indirect
 	modernc.org/fileutil v1.4.0 // indirect

@@ -322,13 +322,14 @@ func TestCheckoutRepoSnapshotStopsWhenBackupFails(t *testing.T) {
 }
 
 func TestCheckoutRepoSnapshotRefreshesPartialFailure(t *testing.T) {
-	previousConf := Conf
+	previousConf, previousDataDir := Conf, util.DataDir
 	Conf = &AppConf{Lang: "en"}
-	t.Cleanup(func() { Conf = previousConf })
+	t.Cleanup(func() { Conf, util.DataDir = previousConf, previousDataDir })
 	for _, fail := range []bool{false, true} {
 		t.Run(map[bool]string{false: "success", true: "partial failure"}[fail], func(t *testing.T) {
 			base := t.TempDir()
 			dataDir := filepath.Join(base, "data")
+			util.DataDir = dataDir
 			repo, err := dejavu.NewRepo(dataDir, filepath.Join(base, "repo"), filepath.Join(base, "history"),
 				filepath.Join(base, "temp"), "device", "device", "windows", []byte("0123456789abcdef0123456789abcdef"), nil, nil)
 			if err != nil {

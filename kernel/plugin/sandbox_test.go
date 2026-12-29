@@ -269,6 +269,19 @@ func (r *dataObjectTestRuntime) await(script string) string {
 	}
 }
 
+// 全局函数的名称与变量名相同，不显示 Go 的包路径。
+func TestGlobalFunctionNames(t *testing.T) {
+	setRuntimeTestWorkspace(t)
+	p := startRuntimeTestPlugin(t, ``)
+	if got := evalRuntimeTest(t, p, `Object.getOwnPropertyNames(globalThis).filter(name => typeof globalThis[name] === "function" && globalThis[name].name !== name).join()`); got != "" {
+		t.Errorf("functions with other names: %s", got)
+	}
+	const want = "[Function: setTimeout] [Function: require] AbortController {} { fetch: [Function (native)] }"
+	if got, _ := formatRuntimeTest(t, p, `[setTimeout, require, new AbortController(), {fetch: siyuan.client.fetch}]`); got != want {
+		t.Errorf("got %s, want %s", got, want)
+	}
+}
+
 // newDataObjectTestPlugin 按 InitRuntime 的方式启用扩展模块，返回事件循环已启动的测试插件，以及在其 runtime 中执行
 // 脚本的辅助对象。
 func newDataObjectTestPlugin(t *testing.T) (*KernelPlugin, *dataObjectTestRuntime) {
@@ -406,5 +419,117 @@ func TestRequestDataObjectsUseContentTypes(t *testing.T) {
 	want := `[["application/json; charset=utf-8","{\"a\":1}"],["text/plain","hello"],["","x"]]`
 	if got != want {
 		t.Fatalf("request blobs = %s, want %s", got, want)
+	}
+}
+
+// plainDataTestScript 定义 plainDataProblems(value)：列出 value 及其嵌套内容与普通对象、普通数组不同的地方，没有时返回空字符串。检查
+// 完成后 value 被冻结。
+const plainDataTestScript = `globalThis.plainDataProblems = (value) => {
+	const problems = [];
+	const check = (path, name, fn) => {
+		try {
+			if (!fn()) { problems.push(path + " " + name); }
+		} catch (e) {
+			problems.push(path + " " + name + ": " + e);
+		}
+	};
+	const visit = (value, path) => {
+		if (typeof value !== "object" || value === null) { return; }
+		check(path, "prototype", () => Object.getPrototypeOf(value) === (Array.isArray(value) ? Array : Object).prototype);
+		for (const key of Object.keys(value)) {
+			check(path + "." + key, "identity", () => value[key] === value[key]);
+			visit(value[key], path + "." + key);
+		}
+		for (const added of [new Date(0), new Map([[1, 2]]), new (class Item {})()]) {
+			check(path, "stored " + added, () => {
+				const key = Array.isArray(value) ? value.length : "added";
+				value[key] = added;
+				const kept = value[key] === added;
+				if (Array.isArray(value)) { value.length = key; } else { delete value[key]; }
+				return kept && !(key in value);
+			});
+		}
+		check(path, "defineProperty", () => Object.defineProperty(value, "hidden", {value: 1}).hidden === 1);
+		check(path, "freeze", () => Object.isFrozen(Object.freeze(value)));
+	};
+	visit(value, "value");
+	return problems.join("; ");
+};`
+
+func TestDataObjectJSONReturnsPlainData(t *testing.T) {
+	p, r := newDataObjectTestPlugin(t)
+	setDataObjects(t, p, r, []byte(`{"b":[1,{"z":0,"y":[]}],"a":{"d":null,"c":"text"},"10":true,"__proto__":{"x":1},"2":false}`),
+		map[string]string{"data": "application/json"})
+	setDataObjects(t, p, r, []byte("\ufeff[1]"), map[string]string{"withBOM": ""})
+	setDataObjects(t, p, r, []byte(`[9007199254740993,12345678901234567890,1.0,1e2,1E21,1e-7,0.1,-0]`), map[string]string{"numbers": ""})
+
+	for _, test := range []struct{ name, script, want string }{
+		{"key order", `data.json().then(JSON.stringify)`,
+			`{"2":false,"10":true,"b":[1,{"z":0,"y":[]}],"a":{"d":null,"c":"text"},"__proto__":{"x":1}}`},
+		{"nested changes", `data.json().then((value) => {
+			value.b.push(2);
+			value.b[1].y.push(3, 4);
+			value.b[1].y.length = 1;
+			return JSON.stringify(value.b);
+		})`, `[1,{"z":0,"y":[3]},2]`},
+		{"plain data", plainDataTestScript + `data.json().then(plainDataProblems)`, ""},
+		{"numbers", `numbers.json().then((values) => values.map((n) => Object.is(n, -0) ? "-0" : String(n)).join())`,
+			"9007199254740992,12345678901234567000,1,100,1e+21,1e-7,0.1,-0"},
+		{"BOM", `withBOM.json().then(JSON.stringify)`, "[1]"},
+		{"replaced global", `(() => {
+			const parse = JSON.parse;
+			JSON.parse = () => "replaced";
+			return data.json().then((value) => value.a.c).finally(() => { JSON.parse = parse; });
+		})()`, "text"},
+	} {
+		if got := r.await(test.script); got != test.want {
+			t.Errorf("%s = %s, want %s", test.name, got, test.want)
+		}
+	}
+}
+
+func TestDataObjectJSONRejectsInvalidText(t *testing.T) {
+	p, r := newDataObjectTestPlugin(t)
+	for _, text := range []string{"", "\ufeff", "{", "[1,]", `{"a":1,}`, "[1] 2", "nul", "NaN", "01", `{a:1}`, "\"a\nb\""} {
+		setDataObjects(t, p, r, []byte(text), map[string]string{"data": ""})
+		got := r.await(`data.json().then(JSON.stringify, (e) => [e instanceof SyntaxError, e.name, e.message !== ""].join())`)
+		if got != "true,SyntaxError,true" {
+			t.Errorf("json() of %q = %s", text, got)
+		}
+	}
+	setDataObjects(t, p, r, []byte("404 page not found"), map[string]string{"data": ""})
+	if got, want := r.await(`data.json().then(String, String)`), "SyntaxError: invalid character 'p' after top-level value"; got != want {
+		t.Errorf("json() of a text response = %s, want %s", got, want)
+	}
+}
+
+func TestRequestIsPlainData(t *testing.T) {
+	p, r := newDataObjectTestPlugin(t)
+	var err error
+	r.withRuntime(func(rt *goja.Runtime) {
+		var value goja.Value
+		if value, err = requestGoToJs(p, rt, &Request{
+			URL: RequestUrl{Query: map[string][]string{"b": {"2"}, "a": {"1", "3"}, "__proto__": {"x"}}},
+			Request: RequestContent{
+				Method:  "POST",
+				Headers: map[string][]string{"X-B": {"b"}, "X-A": {"a"}},
+				Body:    RequestBody{Form: &RequestForm{Value: map[string][]string{"field": {"value"}}}},
+			},
+		}); err == nil {
+			err = rt.Set("request", value)
+		}
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	got := r.await(plainDataTestScript + `Promise.resolve(JSON.stringify([
+		Object.keys(request), request.port, request.url.user, request.url.query, request.request.method, request.request.headers,
+		request.request.body.form, plainDataProblems(request),
+	]))`)
+	want := `[["url","request","context","port"],null,null,{"__proto__":["x"],"a":["1","3"],"b":["2"]},"POST",{"X-A":["a"],"X-B":["b"]},` +
+		`{"values":{"field":["value"]},"files":{}},""]`
+	if got != want {
+		t.Fatalf("request = %s, want %s", got, want)
 	}
 }

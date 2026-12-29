@@ -14,6 +14,11 @@ import (
 )
 
 func ParseInstalledPlugin(name, frontend string) (found bool, version, displayName string, incompatible, disabledInPublish, disallowInstall, kernelIncompatible bool) {
+	return ParseInstalledPluginIn(ListInstalledPluginDirs(), name, frontend)
+}
+
+// ListInstalledPluginDirs 返回插件目录下的目录名集合，连续解析多个插件时只需枚举一次。
+func ListInstalledPluginDirs() (ret map[string]struct{}) {
 	pluginsPath := filepath.Join(util.DataDir, "plugins")
 	if !util.IsPathRegularDirOrSymlinkDir(pluginsPath) {
 		return
@@ -25,28 +30,33 @@ func ParseInstalledPlugin(name, frontend string) (found bool, version, displayNa
 		return
 	}
 
+	ret = make(map[string]struct{}, len(pluginDirs))
 	for _, pluginDir := range pluginDirs {
-		if !util.IsDirRegularOrSymlink(pluginDir) {
-			continue
+		if util.IsDirRegularOrSymlink(pluginDir) {
+			ret[pluginDir.Name()] = struct{}{}
 		}
-		dirName := pluginDir.Name()
-		if name != dirName {
-			continue
-		}
-
-		plugin, parseErr := ParsePackageJSON(filepath.Join(util.DataDir, "plugins", dirName, "plugin.json"))
-		if nil != parseErr || !IsValidInstalledPackage(plugin, dirName) {
-			return
-		}
-
-		found = true
-		version = plugin.Version
-		displayName = GetPreferredLocaleString(plugin.DisplayName, plugin.Name)
-		incompatible = IsIncompatiblePlugin(plugin, frontend)
-		disabledInPublish = plugin.DisabledInPublish
-		disallowInstall = isBelowRequiredAppVersion(plugin)
-		kernelIncompatible = IsIncompatibleKernelPlugin(plugin)
 	}
+	return
+}
+
+// ParseInstalledPluginIn 与 ParseInstalledPlugin 相同，但使用 ListInstalledPluginDirs 先前返回的目录名集合。
+func ParseInstalledPluginIn(pluginDirs map[string]struct{}, name, frontend string) (found bool, version, displayName string, incompatible, disabledInPublish, disallowInstall, kernelIncompatible bool) {
+	if _, ok := pluginDirs[name]; !ok {
+		return
+	}
+
+	plugin, parseErr := ParsePackageJSON(filepath.Join(util.DataDir, "plugins", name, "plugin.json"))
+	if nil != parseErr || !IsValidInstalledPackage(plugin, name) {
+		return
+	}
+
+	found = true
+	version = plugin.Version
+	displayName = GetPreferredLocaleString(plugin.DisplayName, plugin.Name)
+	incompatible = IsIncompatiblePlugin(plugin, frontend)
+	disabledInPublish = plugin.DisabledInPublish
+	disallowInstall = isBelowRequiredAppVersion(plugin)
+	kernelIncompatible = IsIncompatibleKernelPlugin(plugin)
 	return
 }
 

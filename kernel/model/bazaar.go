@@ -859,6 +859,20 @@ func getPackageUninstallPath(pkgType, packageName string) (installPath string, e
 	return "", errors.New("installed package not found")
 }
 
+// restartKernelPlugin 重新启动已停止的内核插件，未启用的插件不会启动。不修改 petals.json，否则会撤销用户同时进行的停用。
+func restartKernelPlugin(name string) {
+	defer logging.Recover()
+	for _, petal := range loadPetals("", false, true, []string{name}) {
+		if OnKernelPluginStart != nil {
+			OnKernelPluginStart(petal)
+		}
+		// 读取启用状态之后，插件可能在启动之前被停用或卸载。
+		if current := GetPetalByName(name); (current == nil || !current.Enabled) && OnKernelPluginStop != nil {
+			OnKernelPluginStop(petal)
+		}
+	}
+}
+
 func UninstallPackage(pkgType, packageName string) error {
 	installPath, err := getPackageUninstallPath(pkgType, packageName)
 	if err != nil {
@@ -866,9 +880,27 @@ func UninstallPackage(pkgType, packageName string) error {
 	}
 
 	if pkgType == "plugins" {
+		// 停止正在运行的内核插件，否则它在卸载后仍继续运行。onunload 可能调用使用 pluginPublishLock 的接口，因此在获取锁之前停止。
+		stopKernelPlugin := func() {
+			if OnKernelPluginStop != nil {
+				OnKernelPluginStop(&Petal{Name: packageName})
+			}
+		}
+		stopKernelPlugin()
+		unchanged := false
+		defer func() {
+			if unchanged {
+				// 没有删除任何内容，插件仍然处于安装状态，恢复运行。插件的 onload 可能很久才完成，不等待它，以便立即返回卸载失败的原因。
+				go restartKernelPlugin(packageName)
+				return
+			}
+			// 卸载期间，启动全部插件的过程仍可能从 petals.json 读取到它并启动，因此卸载完成并释放锁之后再停止一次。
+			stopKernelPlugin()
+		}()
 		pluginPublishLock.Lock()
 		defer pluginPublishLock.Unlock()
 		if err = removePluginPublishData(packageName); err != nil {
+			unchanged = true
 			return err
 		}
 	}
@@ -895,15 +927,7 @@ func UninstallPackage(pkgType, packageName string) error {
 
 	switch pkgType {
 	case "plugins":
-		petals := getPetals()
-		var tmp []*Petal
-		for i, petal := range petals {
-			if petal.Name != packageName {
-				tmp = append(tmp, petals[i])
-			}
-		}
-		petals = tmp
-		savePetals(petals)
+		removePetal(packageName)
 
 		uninstallPluginSet := hashset.New(packageName)
 		PushReloadPlugin(uninstallPluginSet, nil, nil, nil, "", "")

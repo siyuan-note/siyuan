@@ -9,6 +9,7 @@ import (
 	"reflect"
 
 	"github.com/dop251/goja"
+	"github.com/siyuan-note/siyuan/kernel/plugin/gojaext"
 )
 
 // streamStatus 对应规范里流的 [[state]]：readable、closed 或 errored 三态（不含字节流特有的中间态）。
@@ -143,7 +144,7 @@ func typeErrorf(rt *goja.Runtime, format string, args ...any) goja.Value {
 }
 
 // panicToReason 把 recover() 得到的值转换为可用作 reject reason 的 goja.Value：goja 异常原样传递，其余错误
-// 包装为新的 Error，否则按字符串兜底，避免二次 panic 掩盖原始错误路径。
+// 包装为新的 Error，否则按字符串兜底，避免二次 panic 掩盖原始错误路径。脚本无法捕获的错误不是流的错误，继续以 panic 向外传递。
 func panicToReason(rt *goja.Runtime, r any) (reason goja.Value) {
 	if v, ok := r.(goja.Value); ok {
 		return v
@@ -151,6 +152,9 @@ func panicToReason(rt *goja.Runtime, r any) (reason goja.Value) {
 	if err, ok := r.(error); ok {
 		if ex, ok := err.(*goja.Exception); ok {
 			return ex.Value()
+		}
+		if gojaext.IsUncatchable(err) {
+			panic(err)
 		}
 		return rt.NewGoError(err)
 	}
@@ -403,16 +407,14 @@ func readableStreamClose(h *Host, stream *readableState) {
 
 // readableStreamError 对应 ReadableStreamError：置为 errored，拒绝 reader 的 closed Promise，并以同一 reason
 // 拒绝所有挂起的 read() 请求。
-func readableStreamError(_ *Host, stream *readableState, reason goja.Value) {
+func readableStreamError(h *Host, stream *readableState, reason goja.Value) {
 	stream.status = statusErrored
 	stream.storedError = reason
 	reader := stream.reader
 	if reader == nil {
 		return
 	}
-	if err := reader.closed.reject(reason); err != nil {
-		panic(err)
-	}
+	reader.closed.rejectHandled(h.rt, reason)
 	for _, request := range reader.readRequests {
 		if err := request.reject(reason); err != nil {
 			panic(err)
@@ -503,7 +505,7 @@ func readableStreamReaderGenericInitialize(h *Host, reader *readableReaderState,
 		must0(reader.closed.resolve(goja.Undefined()))
 	default:
 		reader.closed = newDeferred(h.rt)
-		must0(reader.closed.reject(stream.storedError))
+		reader.closed.rejectHandled(h.rt, stream.storedError)
 	}
 }
 
@@ -513,12 +515,10 @@ func readableStreamReaderGenericInitialize(h *Host, reader *readableReaderState,
 func readableStreamReaderGenericRelease(h *Host, reader *readableReaderState) {
 	stream := reader.stream
 	releaseErr := typeErrorf(h.rt, "Reader was released")
-	if stream.status == statusReadable {
-		must0(reader.closed.reject(releaseErr))
-	} else {
+	if stream.status != statusReadable {
 		reader.closed = newDeferred(h.rt)
-		must0(reader.closed.reject(releaseErr))
 	}
+	reader.closed.rejectHandled(h.rt, releaseErr)
 	stream.reader = nil
 	reader.stream = nil
 }

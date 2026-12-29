@@ -55,3 +55,32 @@ func LockUserFile(t testing.TB, path string) func() {
 	}
 	return release
 }
+
+// DenyFileSharing 以不共享的方式打开文件，使其他句柄打开该文件时得到共享冲突错误，与读取正在被删除的文件时相同。
+func DenyFileSharing(t testing.TB, path string) func() {
+	t.Helper()
+	name, err := windows.UTF16PtrFromString(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	handle, err := windows.CreateFile(name, windows.GENERIC_READ, 0, nil, windows.OPEN_EXISTING, windows.FILE_ATTRIBUTE_NORMAL, 0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	release := func() {
+		t.Helper()
+		if handle == windows.InvalidHandle {
+			return
+		}
+		closeErr := windows.CloseHandle(handle)
+		handle = windows.InvalidHandle
+		if closeErr != nil {
+			t.Fatalf("release file handle: %v", closeErr)
+		}
+	}
+	t.Cleanup(release)
+	if _, err = os.ReadFile(path); !errors.Is(err, windows.ERROR_SHARING_VIOLATION) {
+		t.Fatalf("expected sharing violation, got %v", err)
+	}
+	return release
+}

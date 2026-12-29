@@ -84,7 +84,7 @@ func TestRPCWebSocketContractWriteAdmission(t *testing.T) {
 				t.Fatal(err)
 			}
 			defer conn.Close()
-			// 同一连接按顺序分发消息；用第二个空闲连接验证已有连接的逐方法准入。
+			// 用第二个空闲连接验证已有连接的逐方法准入。
 			deniedConn, _, err := websocket.DefaultDialer.Dial("ws"+strings.TrimPrefix(server.URL, "http")+path, nil)
 			if err != nil {
 				t.Fatal(err)

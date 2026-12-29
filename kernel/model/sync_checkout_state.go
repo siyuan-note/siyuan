@@ -201,7 +201,12 @@ func (task *syncCheckoutTask) prepareWriteProtection(deferForRecovery bool) erro
 		if err := waitForSyncUI(task.ctx, false, false); err != nil {
 			return err
 		}
-		// 就绪检查后仍可能接入新窗口，确认超时只约束这次取得的已就绪会话。
+		// 等待正在停止的内核插件保存数据，它们有时限，可能就是本次同步上一次写入后重新启动的。此后到取得写锁之前，不再开始停止插件。
+		// onunload 不能等待需要同步锁的操作，例如发起同步，否则会一直等到超过时限。
+		if err := lockAssetRelink(task.ctx, &workspaceKeepAccess); err != nil {
+			return err
+		}
+		// 就绪检查后仍可能接入新窗口，确认超时只约束这次取得的已就绪会话。等待插件期间窗口可能关闭或重新加载，因此在这之后读取。
 		sessions = util.SessionsByType("main")
 		ready := true
 		for _, session := range sessions {
@@ -210,7 +215,9 @@ func (task *syncCheckoutTask) prepareWriteProtection(deferForRecovery bool) erro
 		if ready {
 			break
 		}
+		workspaceKeepAccess.Unlock() // 等待窗口就绪没有时限，不能同时持有
 	}
+	defer workspaceKeepAccess.Unlock()
 	task.Lock()
 	task.phase, task.revision = "preparing", syncCheckoutRevision.Add(1)
 	task.clients = map[*melody.Session]*syncCheckoutClient{}
@@ -309,6 +316,7 @@ func (task *syncCheckoutTask) completeApply() {
 		task.beginIndexing()
 		calcPetalDiff(task.beforePetals, changes)
 		processSyncMergeResult(false, false, changes, &dejavu.TrafficStat{}, "c", 0, true, previousNotebookConfs)
+		task.beforePetals = getPetals() // 一次同步可能多次写入，例如先恢复中断的下载，每次只与上一次写入后的状态比较
 	}
 	task.Lock()
 	if task.indexedPaths == nil {

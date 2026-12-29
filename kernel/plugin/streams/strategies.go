@@ -8,6 +8,7 @@ import (
 	"math"
 
 	"github.com/dop251/goja"
+	"github.com/siyuan-note/siyuan/kernel/plugin/gojaext"
 )
 
 // extractHighWaterMark 对应规范 ExtractHighWaterMark：strategy.highWaterMark 缺省时取 defaultHWM；否则转换为
@@ -57,7 +58,7 @@ func extractSizeAlgorithm(rt *goja.Runtime, strategy goja.Value) func(goja.Value
 	if size == nil || goja.IsUndefined(size) {
 		return defaultSizeAlgorithm
 	}
-	fn, ok := goja.AssertFunction(size)
+	fn, ok := gojaext.AssertCallback(rt, size)
 	if !ok {
 		panic(typeErrorf(rt, "size member of QueuingStrategy must be a function"))
 	}

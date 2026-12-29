@@ -32,6 +32,45 @@ var dataImportMu sync.Mutex
 var dataImportAccess sync.RWMutex
 var dataImportRecoveryRequired atomic.Bool
 
+// workspaceKeepAccess 协调停止内核插件与写入工作空间：停止插件时持有读锁，同步与快照恢复准备写入时持有写锁。插件停止时可能通过 HTTP 保存
+// 数据，写入者直接等待 dataImportAccess 会使这些请求也开始等待，不等待则会因为插件的读租约而失败，因此先取得此锁。
+var workspaceKeepAccess sync.RWMutex
+
+// TryKeepWorkspaceWritable 使同步、快照恢复与数据导入在调用 release 之前不能开始写入工作空间，它们正在写入或准备写入时返回 nil。此方法
+// 不等待，因此可以在持有其他锁时调用。调用方必须在有限的时间内释放。
+func TryKeepWorkspaceWritable() (release func()) {
+	if !workspaceKeepAccess.TryRLock() {
+		return nil
+	}
+	if !dataImportAccess.TryRLock() {
+		workspaceKeepAccess.RUnlock()
+		return nil
+	}
+	return func() {
+		dataImportAccess.RUnlock()
+		workspaceKeepAccess.RUnlock()
+	}
+}
+
+// WaitWorkspaceWritable 等待正在写入工作空间的同步、快照恢复或数据导入结束写保护。不能在持有 dataImportAccess 时调用。
+func WaitWorkspaceWritable() {
+	for {
+		if release := TryKeepWorkspaceWritable(); release != nil {
+			release()
+			return
+		}
+		time.Sleep(10 * time.Millisecond) // 不排队等待读锁，否则同一次同步紧接着的写入可能无法取得写锁
+	}
+}
+
+// lockDataImportAccess 等待内核插件停止后取得独占写准入。等待 dataImportAccess 时不能持有 workspaceKeepAccess，否则可能互相等待：
+// 同步持有同步锁并等待 workspaceKeepAccess，而持有读租约的请求正在等待同步锁。
+func lockDataImportAccess() {
+	workspaceKeepAccess.Lock()
+	workspaceKeepAccess.Unlock()
+	dataImportAccess.Lock()
+}
+
 func checkDataImportRecovery() error {
 	if dataImportRecoveryRequired.Load() {
 		return errors.New(Conf.Language(424))
@@ -330,7 +369,7 @@ func CancelDataImport(id string) error {
 
 // CommitDataImport 在预检全部通过后提交按路径覆盖；跳过的目录与密钥材料保持原样。
 func CommitDataImport(id, mode, password string) (skipped []string, err error) {
-	dataImportAccess.Lock()
+	lockDataImportAccess()
 	defer dataImportAccess.Unlock()
 	dataImportMu.Lock()
 	defer dataImportMu.Unlock()

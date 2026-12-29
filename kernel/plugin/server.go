@@ -6,8 +6,10 @@ package plugin
 
 import (
 	"bytes"
+	"encoding/hex"
 	"fmt"
 	"io"
+	"mime"
 	"net/http"
 	"net/url"
 	"strings"
@@ -93,7 +95,7 @@ type RequestContent struct {
 
 type RequestBody struct {
 	Form *RequestForm `json:"form"` // parsed form data if Content-Type is application/x-www-form-urlencoded or multipart/form-data
-	Data any          `json:"data"` // *[]byte | *goja.Object, content of all request body (if form != nil, it will be an empty byte array)
+	Data any          `json:"data"` // *[]byte | *goja.Object, raw request body, null if it is multipart/form-data
 }
 
 type RequestForm struct {
@@ -215,11 +217,18 @@ func copyProxyHeaders(dst http.Header, src http.Header) {
 	}
 }
 
+// proxyHTTPClient 由全部代理响应共用。每个请求各建一个 Transport 时，读完的连接留在不会再被使用的空闲池中，既不能复用，也不会
+// 超时关闭。对内网地址的限制在建立连接时检查，复用的连接已经通过检查。
+var proxyHTTPClient = newProxyHTTPClient()
+
 func newProxyHTTPClient() *http.Client {
 	return &http.Client{
 		Transport: &http.Transport{
-			DialContext:        util.SSRFSafeDialer(30 * time.Second).DialContext,
-			DisableCompression: true,
+			DialContext:         util.SSRFSafeDialer(30 * time.Second).DialContext,
+			DisableCompression:  true,
+			MaxIdleConns:        100,
+			MaxIdleConnsPerHost: 16,
+			IdleConnTimeout:     30 * time.Second,
 		},
 		CheckRedirect: func(req *http.Request, via []*http.Request) error {
 			if len(via) >= 10 {
@@ -266,12 +275,20 @@ func writeProxyResponse(c *gin.Context, proxy *ResponseProxy) {
 		if !shouldProxyHeader(key, requestConnectionHeaders) {
 			continue
 		}
+		if strings.EqualFold(key, "Accept-Encoding") && c.Writer.Header().Get("Content-Encoding") != "" {
+			continue // 内核会压缩这个响应；上游也压缩时客户端只解压一次，得到的仍是压缩数据
+		}
 		for _, value := range values {
 			req.Header.Add(key, value)
 		}
 	}
 
-	client := newProxyHTTPClient()
+	client := proxyHTTPClient
+	if method == http.MethodHead {
+		// HEAD 的响应头一到达，连接就回到空闲池，而上游可能仍在执行这次请求，复用该连接的下一个请求会一直等待它结束。
+		client = newProxyHTTPClient()
+		defer client.CloseIdleConnections()
+	}
 	resp, err := client.Do(req)
 	if err != nil {
 		c.String(http.StatusBadGateway, "proxy request failed: %s", err.Error())
@@ -281,12 +298,45 @@ func writeProxyResponse(c *gin.Context, proxy *ResponseProxy) {
 
 	copyProxyHeaders(c.Writer.Header(), resp.Header)
 	c.Writer.WriteHeader(resp.StatusCode)
-	if method == http.MethodHead {
+	if method == http.MethodHead || c.Request.Method == http.MethodHead {
 		return
 	}
-	if _, err = io.Copy(c.Writer, resp.Body); err != nil {
-		logging.LogWarnf("plugin proxy copy response failed: %s", err.Error())
+	var writer io.Writer = c.Writer
+	if resp.ContentLength < 0 {
+		// 长度未知的响应可能是逐步产生的（例如 SSE），先发出响应头，之后每次写入都立即刷新，不等待缓冲区写满。
+		flushResponseHeader(c)
+		writer = flushWriter{c.Writer}
 	}
+	if _, err = io.Copy(writer, resp.Body); err != nil {
+		logging.LogWarnf("plugin proxy copy response failed: %s", err.Error())
+		abortServiceResponse(c)
+	}
+}
+
+// abortServiceResponse 断开连接，使客户端读取响应体时得到错误，而不是把不完整的响应当作正常结束。先发出响应头：没有收到任何数据的客户端
+// 可能重新发送请求，使处理函数再次执行。
+func abortServiceResponse(c *gin.Context) {
+	c.Writer.Flush()
+	panic(http.ErrAbortHandler)
+}
+
+// flushResponseHeader 在响应体产生之前发出响应头，使客户端可以开始处理响应。没有声明 Content-Type 时不提前发出，留待写入第一块数据时
+// 由标准库根据内容判断。
+func flushResponseHeader(c *gin.Context) {
+	if c.Writer.Header().Get("Content-Type") != "" {
+		c.Writer.Flush()
+	}
+}
+
+// flushWriter 在每次写入后立即刷新。
+type flushWriter struct {
+	writer gin.ResponseWriter
+}
+
+func (w flushWriter) Write(data []byte) (n int, err error) {
+	n, err = w.writer.Write(data)
+	w.writer.Flush()
+	return
 }
 
 // streamChunk 是从拉取一块数据的 Go 回调传给响应写入循环的一条消息：done 为真时表示流已经结束（err 非 nil
@@ -303,7 +353,7 @@ type streamChunk struct {
 // 请求与到达都经由 p.worker.Run 异步完成，不占用事件循环线程等待任何 I/O，不会因为写入循环暂时写不出数据
 // （例如客户端读取缓慢）而卡住插件的其他脚本任务。chunk 必须是 BufferSource（ArrayBuffer 或其视图，如
 // Uint8Array）或字符串（按 UTF-8 写入），和 siyuan.client.fetch 的 response.body 用同一套鸭子类型。客户端
-// 提前断开连接时取消 reader，不再继续向一个没有人读的响应体生产数据。
+// 提前断开连接时取消 reader，不再继续向一个没有人读的响应体生产数据。流以错误结束或插件停止时响应体不完整，断开连接。
 func (p *KernelPlugin) writeStreamResponse(c *gin.Context, statusCode int, response *ResponseStream) {
 	c.Writer.WriteHeader(statusCode)
 	if response.ContentType != "" {
@@ -351,13 +401,21 @@ func (p *KernelPlugin) writeStreamResponse(c *gin.Context, statusCode int, respo
 				err = fmt.Errorf("panic while starting response stream: %v", r)
 			}
 		}()
-		consumer, err = p.streamsHost.OpenReadableStreamConsumer(response.Stream)
+		if response.Stream == nil {
+			err = fmt.Errorf("response.body.stream.stream is not a ReadableStream")
+			return
+		}
+		if consumer, err = p.streamsHost.OpenReadableStreamConsumer(response.Stream); err != nil {
+			err = fmt.Errorf("%v", err) // 在事件循环上取得错误文本，见 invokeFunction
+		}
 		return
 	})
 	if runErr != nil {
 		logging.LogErrorf("[plugin:%s] start response stream: %v", p.Name, runErr)
+		replaceServiceResponse(c, fmt.Sprintf("[plugin:%s] could not start response stream: %v", p.Name, runErr))
 		return
 	}
+	flushResponseHeader(c)
 
 	// cancelConsumer 让 reader 取消，不必等它自然读完，避免插件继续为无人读取的响应体生产数据；
 	// 写入循环的每一条退出路径（流自然结束之外）都要走这里，不止客户端断开连接那一条。
@@ -368,6 +426,11 @@ func (p *KernelPlugin) writeStreamResponse(c *gin.Context, statusCode int, respo
 		}, nil)
 	}
 
+	if c.Request.Method == http.MethodHead {
+		cancelConsumer("HEAD response has no body")
+		return
+	}
+
 	pullNext()
 	for {
 		select {
@@ -375,6 +438,7 @@ func (p *KernelPlugin) writeStreamResponse(c *gin.Context, statusCode int, respo
 			if chunk.done {
 				if chunk.err != nil {
 					logging.LogWarnf("[plugin:%s] response stream ended with an error: %s", p.Name, chunk.err)
+					abortServiceResponse(c)
 				}
 				return
 			}
@@ -390,7 +454,7 @@ func (p *KernelPlugin) writeStreamResponse(c *gin.Context, statusCode int, respo
 			return
 		case <-p.context.Done():
 			cancelConsumer("plugin stopped")
-			return
+			abortServiceResponse(c)
 		}
 	}
 }
@@ -408,14 +472,55 @@ func streamChunkBytes(p *KernelPlugin, rt *goja.Runtime, chunk goja.Value) ([]by
 	return nil, fmt.Errorf("stream chunk must be a BufferSource or a string, got %T", chunk.Export())
 }
 
+// parseURLEncodedForm 解析 application/x-www-form-urlencoded 请求体，结果与 URLSearchParams 一致：保留重复字段的全部值，不合法的
+// 百分号序列原样保留。url.ParseQuery 会丢弃含有这种序列或分号的字段，并限制字段数量。
+func parseURLEncodedForm(body string) map[string][]string {
+	unescape := func(text string) string {
+		text = strings.ReplaceAll(text, "+", " ")
+		if !strings.Contains(text, "%") {
+			return text
+		}
+		ret := make([]byte, 0, len(text))
+		for i := 0; i < len(text); i++ {
+			if text[i] == '%' && i+2 < len(text) {
+				if decoded, err := hex.DecodeString(text[i+1 : i+3]); err == nil {
+					ret = append(ret, decoded[0])
+					i += 2
+					continue
+				}
+			}
+			ret = append(ret, text[i])
+		}
+		return string(ret)
+	}
+
+	ret := make(map[string][]string)
+	for field := range strings.SplitSeq(body, "&") {
+		if field == "" {
+			continue
+		}
+		name, value, _ := strings.Cut(field, "=")
+		name = unescape(name)
+		ret[name] = append(ret[name], unescape(value))
+	}
+	return ret
+}
+
 func parseRequest(c *gin.Context) (request *Request, err error) {
 	var form *RequestForm
 	var data *[]byte
-	// c.MultipartForm() will parse application/x-www-form-urlencoded and multipart/form-data
-	if multipartForm, formErr := c.MultipartForm(); formErr != nil {
-		// Not a form request, do nothing and leave form as nil
-	} else if multipartForm != nil {
-		// multipart/form-data
+	if mediaType, _, _ := mime.ParseMediaType(c.GetHeader("Content-Type")); mediaType == "application/x-www-form-urlencoded" {
+		// c.MultipartForm() 会读取并丢弃这种请求体，需要先处理。除解析结果外保留原始内容，供处理函数校验签名等用途。
+		if rawData, readErr := c.GetRawData(); readErr == nil {
+			data = &rawData
+			form = &RequestForm{
+				Value: parseURLEncodedForm(string(rawData)),
+				File:  make(map[string][]*RequestFile),
+			}
+		}
+	} else if multipartForm, _ := c.MultipartForm(); multipartForm != nil {
+		// multipart/form-data。查询字符串有语法错误时，请求体已经读完并正确解析，但仍返回错误，因此只检查解析结果。
+		defer multipartForm.RemoveAll() // 文件内容全部读入内存；断开连接时标准库不会删除这些临时文件，见 abortServiceResponse
 		form = &RequestForm{
 			Value: multipartForm.Value,
 			File:  make(map[string][]*RequestFile),
@@ -436,21 +541,14 @@ func parseRequest(c *gin.Context) (request *Request, err error) {
 					return
 				}
 				content := make([]byte, handler.Size)
-				n, readErr := file.Read(content)
+				_, readErr := io.ReadFull(file, content)
 				file.Close()
 				if readErr != nil {
 					err = fmt.Errorf("read form part [%s] file [%s] error: %s", partName, handler.Filename, readErr.Error())
 					return
 				}
-				fileData := content[:n]
-				files[i].Data = &fileData
+				files[i].Data = &content
 			}
-		}
-	} else if len(c.Request.PostForm) > 0 {
-		// application/x-www-form-urlencoded
-		form = &RequestForm{
-			Value: c.Request.PostForm,
-			File:  nil,
 		}
 	}
 

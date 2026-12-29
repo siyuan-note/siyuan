@@ -17,8 +17,17 @@ func processAssetDownloadRecovery(repo *dejavu.Repo, recoverFiles bool) error {
 	var id string
 	var changes *dejavu.MergeResult
 	var err error
+	var beforePetals []*Petal
 	if recoverFiles {
-		id, changes, err = repo.RecoverAssetDownloads(newSyncContext())
+		// 只在有待恢复的下载时读取：读取会新建 petals.json，新设备首次同步时本机的空列表可能因此胜出。
+		if pending, _, pendingErr := repo.AssetDownloadChanges(); pendingErr == nil && pending != "" {
+			beforePetals = getPetals()
+		}
+		keepPetalsDuringCheckout(func() bool {
+			id, changes, err = repo.RecoverAssetDownloads(newSyncContext())
+			// 没有需要恢复的下载时也会成功，但 id 为空，不表示之前中断的仓库操作已写入全部文件。
+			return err == nil && id != ""
+		})
 	} else {
 		id, changes, err = repo.AssetDownloadChanges()
 	}
@@ -27,9 +36,10 @@ func processAssetDownloadRecovery(repo *dejavu.Repo, recoverFiles bool) error {
 		if handled, prepareErr := reconcileSyncCheckoutChanges(changes); prepareErr != nil {
 			return errors.Join(err, prepareErr)
 		} else if !handled {
-			mode := "a"
-			if !recoverFiles {
-				mode = "c"
+			mode := "c"
+			if recoverFiles {
+				mode = "a"
+				calcPetalDiff(beforePetals, changes)
 			}
 			processSyncMergeResult(false, false, changes, &dejavu.TrafficStat{}, mode, 0, true, nil)
 		}

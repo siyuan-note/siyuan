@@ -1,13 +1,15 @@
 // 本文件移植自 https://github.com/grafana/sobek-webapi-encoding 的 encoding/text_decoder.go（提交 5785852a34），
 // 按 Apache License 2.0 使用，许可证全文见同目录 LICENSE。
-// 修改：以 github.com/dop251/goja 替换 github.com/grafana/sobek。
+// 修改：以 github.com/dop251/goja 替换 github.com/grafana/sobek；合法的 UTF-8 不经过转换器，并缩小转换缓冲区。
 
 package encoding
 
 import (
+	"bytes"
 	"errors"
 	"fmt"
 	"strings"
+	"unicode/utf8"
 
 	"golang.org/x/text/encoding"
 	"golang.org/x/text/encoding/unicode"
@@ -131,11 +133,15 @@ func appendReplacementCharUTF8(dst []byte) []byte {
 }
 
 const (
-	// utf8MaxBytesPerCodePoint is the max expansion factor for UTF-8 decoding.
-	utf8MaxBytesPerCodePoint = 4
+	// maxOutputBytesPerCodeUnit 是每两个输入字节最多产生的 UTF-8 字节数：一个 UTF-16 码元最多解码为 3 字节，经过
+	// sanitizeUTF8Bytes 的 UTF-8 输入解码后长度不再增加。
+	maxOutputBytesPerCodeUnit = 3
 	// minTransformBufferSize is the minimum buffer used for streaming transforms.
 	minTransformBufferSize = 64
 )
+
+// utf8BOM 是 UTF-8 编码的字节顺序标记。
+var utf8BOM = []byte{0xEF, 0xBB, 0xBF}
 
 // Decode takes a byte stream as input and returns a string.
 func (td *TextDecoder) Decode(buffer []byte, options TextDecodeOptions) (string, error) {
@@ -152,6 +158,14 @@ func (td *TextDecoder) Decode(buffer []byte, options TextDecodeOptions) (string,
 
 func (td *TextDecoder) decodeUTF8(buffer []byte, options TextDecodeOptions) (string, error) {
 	stream := options.Stream
+
+	// 一次性解码合法的 UTF-8 时，结果就是去掉开头 BOM 后的原字节，直接复制即可。
+	if !stream && td.transform == nil && len(td.buffer) == 0 && utf8.Valid(buffer) {
+		if !td.IgnoreBOM {
+			buffer = bytes.TrimPrefix(buffer, utf8BOM)
+		}
+		return string(buffer), nil
+	}
 
 	if td.transform == nil {
 		decoder := td.decoder.NewDecoder()
@@ -337,7 +351,7 @@ func (td *TextDecoder) applyTransform(input []byte, atEOF bool) (string, int, er
 		return "", 0, nil
 	}
 
-	destSize := max(len(input)*utf8MaxBytesPerCodePoint+minTransformBufferSize, minTransformBufferSize)
+	destSize := (len(input)+1)/2*maxOutputBytesPerCodeUnit + minTransformBufferSize
 	dest := make([]byte, destSize)
 
 	var (
@@ -412,6 +426,9 @@ func (td *TextDecoder) resetState() {
 func sanitizeUTF8Bytes(data []byte, stream bool) (processed []byte, leftover []byte, hadInvalid bool) {
 	if len(data) == 0 {
 		return nil, nil, false
+	}
+	if utf8.Valid(data) {
+		return data, nil, false
 	}
 
 	processed = make([]byte, 0, len(data))

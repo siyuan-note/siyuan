@@ -240,7 +240,7 @@ func ParsePackageJSON(filePath string) (ret *Package, err error) {
 		err = os.ErrNotExist
 		return
 	}
-	data, err := filelock.ReadFile(filePath)
+	data, err := util.ReadFileWithoutFatal(filePath)
 	if err != nil {
 		logging.LogErrorf("read [%s] failed: %s", filePath, err)
 		return

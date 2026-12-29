@@ -32,7 +32,7 @@ func injectPlugin(p *KernelPlugin, rt *goja.Runtime, siyuan *goja.Object) (err e
 	lo.Must0(plugin.Set("version", p.Version))
 	lo.Must0(plugin.Set("displayName", p.DisplayName))
 	lo.Must0(plugin.Set("platform", bazaar.GetCurrentBackend()))
-	lo.Must0(plugin.Set("i18n", p.I18n))
+	lo.Must0(plugin.Set("i18n", gojaext.FromGo(rt, p.I18n)))
 	lo.Must0(plugin.Set("lifecycle", lifecycle))
 	lo.Must0(gojaext.Freeze(rt, plugin))
 

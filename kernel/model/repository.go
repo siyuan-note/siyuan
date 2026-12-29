@@ -1446,11 +1446,18 @@ func checkoutRepoSnapshot(repo *dejavu.Repo, id string, refresh func(error)) err
 		dejavu.IndexOptions{FullCheck: true}); err != nil {
 		return &dejavu.CheckoutError{Stage: "backup", Err: err}
 	}
-	upserts, removes, err := repo.Checkout(id, ctx)
+	var err error
+	beforePetals, changes := getPetals(), &dejavu.MergeResult{}
+	keepPetalsDuringCheckout(func() bool {
+		changes.Upserts, changes.Removes, err = repo.Checkout(id, ctx)
+		return err == nil
+	})
 	if err == nil || !repoCheckoutFailedBeforeApply(err) {
-		memorySyncSourcesChanged(&dejavu.MergeResult{Upserts: upserts, Removes: removes})
-		themes, icons := appearanceChangedPackages(&dejavu.MergeResult{Upserts: upserts, Removes: removes})
+		memorySyncSourcesChanged(changes)
+		themes, icons := appearanceChangedPackages(changes)
 		refreshAppearancePackages(themes, icons)
+		calcPetalDiff(beforePetals, changes)
+		reloadKernelPlugins(changes)
 		refresh(err)
 	}
 	return err
@@ -2071,7 +2078,12 @@ func syncRepoDownloadWithDecision(decisions []SyncSourceDecision) (err error) {
 	if err = applySyncSourceDecision(syncContext, decisions); err != nil {
 		return
 	}
-	mergeResult, trafficStat, err := repo.SyncDownload(syncContext)
+	var mergeResult *dejavu.MergeResult
+	var trafficStat *dejavu.TrafficStat
+	keepPetalsDuringCheckout(func() bool {
+		mergeResult, trafficStat, err = repo.SyncDownload(syncContext)
+		return err == nil
+	})
 	cloudElapsed := time.Since(cloudStart)
 	elapsed := time.Since(start)
 	if err != nil {
@@ -2893,6 +2905,9 @@ func processSyncMergeResult(exit, byHand bool, mergeResult *dejavu.MergeResult, 
 	if needReloadPlugin {
 		PushReloadPlugin(uninstallPluginSet, unloadPluginSet, reloadPluginSet, dataChangePluginSet, "",
 			DataChangeReasonSync)
+		if !exit { // 退出时内核插件已经停止
+			reloadKernelPlugins(mergeResult)
+		}
 	}
 
 	if needReloadSnippet {

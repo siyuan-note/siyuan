@@ -30,7 +30,13 @@ func syncRepoWithPublication(repo *dejavu.Repo, context map[string]any) (*dejavu
 	}
 	uploadingRef := &atomic.Bool{}
 	context[syncCloudRefContextKey] = uploadingRef
-	mergeResult, trafficStat, err := repo.Sync(context)
+	var mergeResult *dejavu.MergeResult
+	var trafficStat *dejavu.TrafficStat
+	var err error
+	keepPetalsDuringCheckout(func() bool {
+		mergeResult, trafficStat, err = repo.Sync(context)
+		return err == nil
+	})
 	return mergeResult, trafficStat, nil == err && (uploadingRef.Load() || mergeResult != nil && mergeResult.RecoveredPublication), err
 }
 

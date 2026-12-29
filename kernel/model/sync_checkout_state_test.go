@@ -134,6 +134,44 @@ func TestSyncCheckoutPreparationStartsTimeoutOnlyAfterUIReady(t *testing.T) {
 	})
 }
 
+// 等待内核插件停止期间窗口可能重新加载，之后只等待仍然存在的窗口确认。
+func TestSyncCheckoutPreparationAfterPluginsStopped(t *testing.T) {
+	synctest.Test(t, func(t *testing.T) {
+		task := prepareSyncCheckoutStateTest(t)
+		old := addBootSyncSession(t, "before-reload")
+		old.Set("uiReady", true)
+		release := TryKeepWorkspaceWritable()
+		if release == nil {
+			t.Fatal("the workspace is not writable")
+		}
+		done := make(chan error, 1)
+		go func() { done <- task.prepareApply() }()
+		time.Sleep(time.Second)
+		if state := GetSyncCheckout("boot-sync-test", "before-reload").Task; state.Phase != "background" {
+			t.Fatalf("preparation did not wait for the plugin: %+v", state)
+		}
+		util.RemovePushChan(old)
+		reloaded := addBootSyncSession(t, "after-reload")
+		release()
+		time.Sleep(time.Second)
+		if release = TryKeepWorkspaceWritable(); release == nil {
+			t.Fatal("initialization wait keeps plugins from stopping")
+		}
+		release()
+		reloaded.Set("uiReady", true)
+		time.Sleep(time.Second)
+		synctest.Wait()
+		state := GetSyncCheckout("boot-sync-test", "after-reload").Task
+		if state.Phase != "preparing" || state.Token == "" {
+			t.Fatalf("reloaded window did not receive a save confirmation: %+v", state)
+		}
+		ConfirmSyncCheckout(task.id, state.Token, true)
+		if err := <-done; err != nil {
+			t.Fatal(err)
+		}
+	})
+}
+
 func TestSyncCheckoutPreparationCanCancelWhileLoading(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
 		task := prepareSyncCheckoutStateTest(t)

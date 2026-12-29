@@ -20,6 +20,7 @@ import (
 	"github.com/siyuan-note/siyuan/kernel/apicontract"
 	"github.com/siyuan-note/siyuan/kernel/model"
 	"github.com/siyuan-note/siyuan/kernel/util"
+	"google.golang.org/protobuf/proto"
 )
 
 func PreparePrivateService(c *gin.Context, _ apicontract.EmptyRequest) apicontract.Response[apicontract.PluginServiceContent] {
@@ -36,6 +37,14 @@ func pluginServiceError(c *gin.Context, status int, message string) apicontract.
 
 func writePluginServiceError(c *gin.Context, status int, message string) {
 	c.String(status, "%s", message)
+}
+
+// replaceServiceResponse 在没有写出任何内容时将响应改为 500，并移除描述原响应体的响应头。
+func replaceServiceResponse(c *gin.Context, message string) {
+	for _, header := range []string{"Content-Disposition", "Content-Type", "Content-Length"} {
+		c.Writer.Header().Del(header)
+	}
+	writePluginServiceError(c, http.StatusInternalServerError, message)
 }
 
 func preparePluginService(c *gin.Context, scope AccessScope) apicontract.Response[apicontract.PluginServiceContent] {
@@ -68,11 +77,19 @@ func preparePluginService(c *gin.Context, scope AccessScope) apicontract.Respons
 	if request.Context.IsSse {
 		return pluginServiceStream(apicontract.PluginServiceSSE, 200, func() {
 			handleErr := p.handleServerSentEventRequest(c, request, scope)
-			if handleErr != nil {
-				msg := fmt.Sprintf("[plugin:%s] Error occurred while handling SSE request: %s", name, handleErr)
-				logging.LogWarn(msg)
-				c.String(http.StatusInternalServerError, msg)
+			if handleErr == nil {
+				return
 			}
+			msg := fmt.Sprintf("[plugin:%s] Error occurred while handling SSE request: %s", name, handleErr)
+			status := http.StatusServiceUnavailable
+			if !p.stopped() {
+				status = http.StatusInternalServerError
+				logging.LogWarn(msg)
+			}
+			if c.Writer.Written() {
+				abortServiceResponse(c) // 正常结束的事件流不会使客户端重新连接
+			}
+			writePluginServiceError(c, status, msg)
 		})
 	}
 
@@ -91,10 +108,14 @@ func preparePluginService(c *gin.Context, scope AccessScope) apicontract.Respons
 
 func pluginServiceHTTPResponse(p *KernelPlugin, c *gin.Context, name string, response *HttpResponse) apicontract.Response[apicontract.PluginServiceContent] {
 
-	// 插件头的重复值依次覆盖，Cookie 则逐个追加。
+	// 插件头覆盖中间件设置的同名响应头，同一响应头的多个值与 Cookie 逐个追加。
 	for headerKey, headerValues := range response.Headers {
-		for _, headerValue := range headerValues {
-			c.Header(headerKey, headerValue)
+		for i, headerValue := range headerValues {
+			if i == 0 {
+				c.Header(headerKey, headerValue)
+			} else {
+				c.Writer.Header().Add(headerKey, headerValue)
+			}
 		}
 	}
 
@@ -120,12 +141,22 @@ func pluginServiceHTTPResponse(p *KernelPlugin, c *gin.Context, name string, res
 				return pluginServiceStream(apicontract.PluginServiceSecureJSON, response.StatusCode, func() { c.SecureJSON(response.StatusCode, response.Body.Data.Data) })
 
 			case SerializedTypeXML:
-				return pluginServiceStream(apicontract.PluginServiceXML, response.StatusCode, func() { c.XML(response.StatusCode, response.Body.Data.Data) })
+				return pluginServiceStream(apicontract.PluginServiceXML, response.StatusCode, func() {
+					writeSerializedServiceData(c, name, func() { c.XML(response.StatusCode, response.Body.Data.Data) })
+				})
 			case SerializedTypeYAML:
-				return pluginServiceStream(apicontract.PluginServiceYAML, response.StatusCode, func() { c.YAML(response.StatusCode, response.Body.Data.Data) })
+				return pluginServiceStream(apicontract.PluginServiceYAML, response.StatusCode, func() {
+					writeSerializedServiceData(c, name, func() { c.YAML(response.StatusCode, response.Body.Data.Data) })
+				})
 			case SerializedTypeTOML:
-				return pluginServiceStream(apicontract.PluginServiceTOML, response.StatusCode, func() { c.TOML(response.StatusCode, response.Body.Data.Data) })
+				return pluginServiceStream(apicontract.PluginServiceTOML, response.StatusCode, func() {
+					writeSerializedServiceData(c, name, func() { c.TOML(response.StatusCode, response.Body.Data.Data) })
+				})
 			case SerializedTypeProtoBuf:
+				if _, ok := response.Body.Data.Data.(proto.Message); !ok {
+					// 脚本返回的数据没有消息定义，无法编码。
+					return pluginServiceError(c, http.StatusInternalServerError, fmt.Sprintf("[plugin:%s] ProtoBuf data must be encoded by the plugin and returned as raw data", name))
+				}
 				return pluginServiceStream(apicontract.PluginServiceProtoBuf, response.StatusCode, func() { c.ProtoBuf(response.StatusCode, response.Body.Data.Data) })
 
 			default:
@@ -157,6 +188,21 @@ func pluginServiceHTTPResponse(p *KernelPlugin, c *gin.Context, name string, res
 		}
 	}
 	return pluginServiceStream(apicontract.PluginServiceEmpty, response.StatusCode, func() { c.Status(response.StatusCode) })
+}
+
+// writeSerializedServiceData 写出由 render 序列化的数据。数据无法用所选格式表示时 gin 只登记错误，这里改为返回错误响应，而不是以成功的状态
+// 返回空的响应体。
+func writeSerializedServiceData(c *gin.Context, name string, render func()) {
+	errorCount := len(c.Errors)
+	render()
+	if len(c.Errors) == errorCount {
+		return
+	}
+	logging.LogWarnf("[plugin:%s] serialize response data failed: %s", name, c.Errors.Last())
+	if c.Writer.Written() {
+		abortServiceResponse(c)
+	}
+	replaceServiceResponse(c, fmt.Sprintf("[plugin:%s] could not serialize response data: %s", name, c.Errors.Last()))
 }
 
 func servePluginServiceFile(c *gin.Context, name, filename, downloadName string) {

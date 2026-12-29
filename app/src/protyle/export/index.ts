@@ -351,6 +351,19 @@ const renderPDF = async (id: string) => {
             max-width: 100%;
         }
 
+        #preview table[data-export-table-fit] {
+            width: auto;
+        }
+
+        #preview table[data-export-table-fit] > tbody > tr > td,
+        #preview table[data-export-table-fit] > thead > tr > th {
+            overflow-wrap: anywhere;
+        }
+
+        #preview th[data-export-keep-header] {
+            text-wrap: nowrap;
+        }
+
         #preview .mindmap-view__toolbar {
             display: none !important;
         }
@@ -625,6 +638,45 @@ ${getIconScript(servePath)}
         }
         return pageSizes[pageSize] || pageSizes.A4;
     };
+    const originalTableZoom = new WeakMap();
+    const fitTables = () => {
+        const tables = previewElement.querySelectorAll("table");
+        // 重新按当前纸张和边距排版，清除上次预览的缩放和表头约束。
+        tables.forEach(table => {
+            if (originalTableZoom.has(table)) {
+                table.style.zoom = originalTableZoom.get(table);
+                originalTableZoom.delete(table);
+            }
+            table.removeAttribute("data-export-table-fit");
+            table.querySelectorAll("th[data-export-keep-header]").forEach(cell => cell.removeAttribute("data-export-keep-header"));
+        });
+        tables.forEach(table => {
+            const available = table.parentElement.clientWidth;
+            if (available <= 1) return;
+            const block = table.parentElement.parentElement;
+            if (block?.dataset.type === "NodeTable") {
+                const adaptive = block.getAttribute("${Constants.CUSTOM_SY_TABLE_FIT_WIDTH}") === "true";
+                if (!adaptive && table.offsetWidth > available) {
+                    table.setAttribute("data-export-table-fit", "");
+                }
+                // 手动列宽优先。空间不足时先允许短表头换行，最后才缩小整张表。
+                if ((adaptive || table.hasAttribute("data-export-table-fit")) &&
+                    block.getAttribute("${Constants.CUSTOM_SY_TABLE_HEADER_ROW}") !== "false" &&
+                    (adaptive || !Array.from(table.querySelectorAll("col")).some(col => col.style.width))) {
+                    const headers = Array.from(table.querySelectorAll(":scope > thead > tr > th"))
+                        .filter(cell => cell.textContent.trim().length <= 8);
+                    headers.forEach(cell => cell.setAttribute("data-export-keep-header", ""));
+                    if (table.offsetWidth > available) {
+                        headers.forEach(cell => cell.removeAttribute("data-export-keep-header"));
+                    }
+                }
+            }
+            if (table.offsetWidth > available) {
+                originalTableZoom.set(table, table.style.zoom);
+                table.style.zoom = (available - 1) / table.offsetWidth;
+            }
+        });
+    };
     const fixBlockWidth = async (printableWidth = false) => {
         const isLandscape = document.querySelector("#landscape").checked;
         const dimensions = getPageSizeDimensions();
@@ -659,12 +711,7 @@ ${getIconScript(servePath)}
             item.style.maxHeight = height + "px";
         })
         await Protyle.mathRender(previewElement, "${servePath}stage/protyle", true);
-        previewElement.querySelectorAll("table").forEach(item => {
-            if (item.clientWidth > item.parentElement.clientWidth) {
-                item.style.zoom = (item.parentElement.clientWidth / item.clientWidth).toFixed(2) - 0.01;
-                item.parentElement.style.overflow = "hidden";
-            }
-        })
+        fitTables();
         const images = Array.from(previewElement.querySelectorAll(".img img"));
         // 先恢复用户设置的尺寸，再按当前纸张、边距和缩放计算，避免重复调整时只能缩小。
         images.forEach(image => image.removeAttribute("data-export-image-fit"));

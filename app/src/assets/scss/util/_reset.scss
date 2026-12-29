@@ -130,8 +130,20 @@ body {
     }
   }
 
-  &.body--window {
+  &.body--card-fullscreen {
+    #windowControls,
+    #windowControlsLeft,
+    .toolbar__window {
+      display: none;
+    }
+
     .fullscreen {
+      --b3-fullscreen-controls-width: 0px;
+    }
+  }
+
+  &.body--window {
+    &:not(.body--card-fullscreen) .fullscreen {
       & > .protyle-breadcrumb,
       & > .block__icons,
       & > .card__v2-session-header {
@@ -139,7 +151,7 @@ body {
       }
     }
 
-    &:not(.body--mac) .fullscreen {
+    &:not(.body--mac):not(.body--card-fullscreen) .fullscreen {
       & > .protyle-breadcrumb,
       & > .block__icons,
       & > .card__v2-session-header {

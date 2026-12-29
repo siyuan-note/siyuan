@@ -170,6 +170,20 @@ const browserCases = async (sources: string[], css: string, nativeEnabled = true
         button.click();
         check.ok(!panel.classList.contains("fullscreen"));
         check.equal(left.style.zIndex, "");
+        if (platform === "linux") {
+            for (const review of ["card__main", "card__v2-session"]) {
+                panel.className = review;
+                const header = panel.firstElementChild;
+                header.className = review === "card__main" ? "block__icons" : "card__v2-session-header";
+                button.click();
+                check.equal(getComputedStyle(container).display, "none");
+                check.equal(getComputedStyle(left).display, "none");
+                check.equal(getComputedStyle(header).paddingRight, "8px");
+                button.click();
+                check.notEqual(getComputedStyle(container).display, "none");
+                check.notEqual(getComputedStyle(left).display, "none");
+            }
+        }
         left.remove();
         check.ok(Math.abs(gap.getBoundingClientRect().width - 24) < 0.1,
             `${platform} restores the drag region after panel fullscreen`);

@@ -1689,6 +1689,10 @@ func uploadCloudAsset(server, token, assetPath, metaType, bizType string) (unaut
 }
 
 func RemoveUnusedAssets() (ret []string, err error) {
+	return RemoveUnusedAssetsWithApp("")
+}
+
+func RemoveUnusedAssetsWithApp(app string) (ret []string, err error) {
 	ret = []string{}
 	verify, release, err := beginOrdinaryAssetCleanup()
 	if err != nil {
@@ -1701,14 +1705,14 @@ func RemoveUnusedAssets() (ret []string, err error) {
 	}
 	var size int64
 
-	msgId := util.PushMsg(Conf.Language(100), 30*1000)
+	msgId := util.PushMsgWithApp(app, Conf.Language(100), 30*1000)
 	defer func() {
 		if err != nil {
-			util.PushUpdateMsg(msgId, err.Error(), 7000)
+			util.PushUpdateMsgWithApp(app, msgId, err.Error(), 7000)
 			return
 		}
 		msg := fmt.Sprintf(Conf.Language(91), len(ret), humanize.BytesCustomCeil(uint64(size), 2))
-		util.PushUpdateMsg(msgId, msg, 7000)
+		util.PushUpdateMsgWithApp(app, msgId, msg, 7000)
 	}()
 
 	for _, unusedAsset := range unusedAssets {

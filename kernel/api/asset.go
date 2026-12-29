@@ -352,7 +352,7 @@ var removeUnusedAsset = contractHandler(apicontract.RemoveUnusedAsset, func(c *g
 var removeUnusedAssets = contractHandler(apicontract.RemoveUnusedAssets, func(c *gin.Context, request apicontract.EmptyRequest) apicontract.Response[apicontract.AssetPathsData] {
 	defer beginSettingTask("clearingUnusedAssets")()
 
-	paths, err := model.RemoveUnusedAssets()
+	paths, err := model.RemoveUnusedAssetsWithApp(resolveRequestAppID(c, ""))
 	if err != nil {
 		return apicontract.Failure[apicontract.AssetPathsData](-1, err.Error())
 	}

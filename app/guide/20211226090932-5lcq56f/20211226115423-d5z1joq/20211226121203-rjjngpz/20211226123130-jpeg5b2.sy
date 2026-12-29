@@ -6,7 +6,7 @@
 		"id": "20211226123130-jpeg5b2",
 		"title": "書籤和標籤",
 		"type": "doc",
-		"updated": "20261226140651"
+		"updated": "20261229180145"
 	},
 	"Children": [
 		{
@@ -666,12 +666,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-9c441el",
-				"updated": "20261226081200"
+				"updated": "20261229180145"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在內文中修改或刪除行內標籤只影響這一處。"
+					"Data": "直接編輯普通標籤的文字、將行內標籤轉換為文字或刪除行內標籤，都只影響目前這一處。"
 				}
 			]
 		},
@@ -680,17 +680,17 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261116215152-20a2423",
-				"updated": "20261116220110"
+				"updated": "20261229180145"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在標籤面板選單中選擇 "
+					"Data": "在行內標籤選單或標籤面板選單中選擇 "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "重命名"
+					"TextMarkTextContent": "重新命名"
 				},
 				{
 					"Type": "NodeText",

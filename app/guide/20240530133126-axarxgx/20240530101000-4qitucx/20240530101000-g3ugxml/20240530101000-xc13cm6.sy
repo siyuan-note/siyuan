@@ -7,7 +7,7 @@
 		"id": "20240530101000-xc13cm6",
 		"title": "ブックマークとタグ",
 		"type": "doc",
-		"updated": "20261226140651"
+		"updated": "20261229180145"
 	},
 	"Children": [
 		{
@@ -655,12 +655,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-zdk1qcz",
-				"updated": "20261226081200"
+				"updated": "20261229180145"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "本文で行内タグを編集または削除すると、その箇所だけが変わります。"
+					"Data": "通常のタグの文字を直接編集した場合も、インラインタグをテキストに変換したり削除したりした場合も、変更はその箇所だけに適用されます。"
 				}
 			]
 		},
@@ -669,12 +669,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261116215152-b9eca1d",
-				"updated": "20261116220110"
+				"updated": "20261229180145"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "タグパネルのメニューで "
+					"Data": "インラインタグまたはタグパネルのメニューで "
 				},
 				{
 					"Type": "NodeTextMark",

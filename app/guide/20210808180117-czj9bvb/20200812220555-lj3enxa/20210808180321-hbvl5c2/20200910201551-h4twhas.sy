@@ -6,7 +6,7 @@
 		"id": "20200910201551-h4twhas",
 		"title": "书签和标签",
 		"type": "doc",
-		"updated": "20261226140651"
+		"updated": "20261229180145"
 	},
 	"Children": [
 		{
@@ -673,12 +673,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-vk7g2yi",
-				"updated": "20261226081200"
+				"updated": "20261229180145"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在正文中修改或删除行级标签只影响这一处。"
+					"Data": "直接编辑普通标签的文字、将行级标签转换为文本或删除行级标签，都只影响当前这一处。"
 				}
 			]
 		},
@@ -687,12 +687,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261116215152-8d44f6e",
-				"updated": "20261116220110"
+				"updated": "20261229180145"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在标签面板菜单中选择 "
+					"Data": "在行级标签菜单或标签面板菜单中选择 "
 				},
 				{
 					"Type": "NodeTextMark",

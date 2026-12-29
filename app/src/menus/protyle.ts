@@ -1991,39 +1991,116 @@ style="margin:4px 0;width: ${isMobile() ? "100%" : "360px"}" class="b3-text-fiel
     };
 };
 
+const appendTagActions = (protyle: IProtyle, tagElement: HTMLElement) => {
+    const menu = window.siyuan.menus.menu;
+    appendTagNavigation(protyle.app, getSemanticInlineVisibleText(tagElement));
+    if (protyle.disabled) return;
+
+    const pending = tagElement.matches('[data-type~="pre-block-ref"]');
+    const reference = pending || tagElement.matches('[data-type~="block-ref"]');
+    const edit = (change: (block: HTMLElement) => void) => {
+        if (protyle.disabled || !protyle.wysiwyg.element.contains(tagElement) || !tagElement.matches('[data-type~="tag"]')) return;
+        const block = hasClosestBlock(tagElement);
+        if (!block) return;
+        const oldHTML = block.outerHTML;
+        change(block);
+        block.setAttribute("updated", dayjs().format("YYYYMMDDHHmmss"));
+        updateTransaction(protyle, block, oldHTML);
+    };
+    if (reference) {
+        menu.append(new MenuItem({
+            id: pending ? "preBlockRef" : "ref",
+            icon: "iconLink",
+            label: pending ? window.siyuan.languages.preBlockRef : window.siyuan.languages.ref,
+            click() {
+                if (pending) {
+                    openPreBlockRef(protyle, tagElement);
+                } else {
+                    refMenu(protyle, tagElement);
+                }
+            },
+        }).element);
+    }
+    menu.append(new MenuItem({
+        id: "rename",
+        label: window.siyuan.languages.rename,
+        icon: "iconEdit",
+        click() {
+            const tagName = getSemanticInlineVisibleText(tagElement);
+            menu.remove();
+            renameTag(tagName);
+        }
+    }).element);
+    menu.append(new MenuItem({id: "separator_2", type: "separator"}).element);
+    if (reference) {
+        menu.append(new MenuItem({
+            id: "convertToRegularTag",
+            icon: "iconTag",
+            label: window.siyuan.languages.convertToRegularTag,
+            click() {
+                if (tagElement.matches('[data-type~="block-ref"], [data-type~="pre-block-ref"]')) {
+                    edit(() => clearTagReference(tagElement));
+                }
+            },
+        }).element);
+    }
+    menu.append(new MenuItem({
+        id: "turnIntoText",
+        label: `${window.siyuan.languages.turnInto} <b>${window.siyuan.languages.text}</b>`,
+        icon: "iconTurnInto",
+        click() {
+            edit(() => {
+                if (reference) clearTagReference(tagElement);
+                removeInlineType(tagElement, "tag", protyle.toolbar.range);
+            });
+        }
+    }).element);
+    for (const action of ["copy", "cut"] as const) {
+        menu.append(new MenuItem({
+            id: action,
+            label: window.siyuan.languages[action],
+            icon: action === "copy" ? "iconCopy" : "iconCut",
+            click() {
+                const range = document.createRange();
+                range.selectNode(tagElement);
+                focusByRange(range);
+                document.execCommand(action);
+            }
+        }).element);
+    }
+    menu.append(new MenuItem({
+        id: "remove",
+        icon: "iconTrashcan",
+        label: window.siyuan.languages.remove,
+        click() {
+            edit(block => {
+                const scrollTop = protyle.contentElement.scrollTop;
+                removeSemanticInlineExternalBoundaries(tagElement);
+                tagElement.insertAdjacentHTML("afterend", "<wbr>");
+                tagElement.remove();
+                focusByWbr(block, protyle.toolbar.range);
+                protyle.contentElement.scrollTop = scrollTop;
+            });
+        }
+    }).element);
+
+    emitOpenMenu({
+        type: "open-menu-tag",
+        detail: {
+            protyle,
+            element: tagElement,
+        },
+        separatorPosition: "top",
+    });
+};
+
 export const tagReferenceMenu = (protyle: IProtyle, target: HTMLElement, position: IPosition) => {
     toggleMenu({
         target,
         toggle: false,
         build: menu => {
-            appendTagNavigation(protyle.app, getSemanticInlineVisibleText(target));
-            if (protyle.disabled) return;
-            const pending = target.matches('[data-type~="pre-block-ref"]');
-            menu.append(new MenuItem({
-                icon: "iconLink",
-                label: pending ? window.siyuan.languages.preBlockRef : window.siyuan.languages.ref,
-                click: () => {
-                    if (pending) {
-                        openPreBlockRef(protyle, target);
-                    } else {
-                        refMenu(protyle, target);
-                    }
-                },
-            }).element);
-            menu.append(new MenuItem({
-                icon: "iconTag",
-                label: window.siyuan.languages.convertToRegularTag,
-                click: () => {
-                    if (protyle.disabled || !protyle.wysiwyg.element.contains(target) ||
-                        !target.matches('[data-type~="tag"]:is([data-type~="block-ref"], [data-type~="pre-block-ref"])')) return;
-                    const block = hasClosestBlock(target);
-                    if (!block) return;
-                    const oldHTML = block.outerHTML;
-                    clearTagReference(target);
-                    block.setAttribute("updated", dayjs().format("YYYYMMDDHHmmss"));
-                    updateTransaction(protyle, block, oldHTML);
-                },
-            }).element);
+            menu.element.setAttribute("data-name", Constants.MENU_INLINE_TAG);
+            appendTagActions(protyle, target);
         },
         show: menu => menu.popup(position),
     });
@@ -2040,7 +2117,7 @@ export const tagMenu = (protyle: IProtyle, tagElement: HTMLElement) => {
     const oldHTML = nodeElement.outerHTML;
     window.siyuan.menus.menu.removeCB = () => {
         // 菜单动作可能替换或删除标签，此时关闭菜单只清理状态。
-        if (!nodeElement.contains(tagElement)) {
+        if (!nodeElement.contains(tagElement) || !tagElement.matches('[data-type~="tag"]')) {
             return;
         }
         tagElement.textContent = Constants.WORD_JOINER + (inputElement.value || "");
@@ -2115,76 +2192,7 @@ export const tagMenu = (protyle: IProtyle, tagElement: HTMLElement) => {
     }).element);
     window.siyuan.menus.menu.append(new MenuItem({id: "separator_1", type: "separator"}).element);
 
-    appendTagNavigation(protyle.app, getSemanticInlineVisibleText(tagElement));
-    window.siyuan.menus.menu.append(new MenuItem({
-        id: "rename",
-        label: window.siyuan.languages.rename,
-        icon: "iconEdit",
-        click() {
-            const tagName = getSemanticInlineVisibleText(tagElement);
-            window.siyuan.menus.menu.remove();
-            renameTag(tagName);
-        }
-    }).element);
-    window.siyuan.menus.menu.append(new MenuItem({id: "separator_2", type: "separator"}).element);
-    window.siyuan.menus.menu.append(new MenuItem({
-        id: "turnIntoText",
-        label: `${window.siyuan.languages.turnInto} <b>${window.siyuan.languages.text}</b>`,
-        icon: "iconTurnInto",
-        click() {
-            protyle.toolbar.range.setStart(tagElement.firstChild, 0);
-            protyle.toolbar.range.setEnd(tagElement.lastChild, tagElement.lastChild.textContent.length);
-            protyle.toolbar.setInlineMark(protyle, "tag", "range");
-        }
-    }).element);
-    window.siyuan.menus.menu.append(new MenuItem({
-        id: "copy",
-        label: window.siyuan.languages.copy,
-        icon: "iconCopy",
-        click() {
-            const range = document.createRange();
-            range.selectNode(tagElement);
-            focusByRange(range);
-            document.execCommand("copy");
-        }
-    }).element);
-    window.siyuan.menus.menu.append(new MenuItem({
-        id: "cut",
-        label: window.siyuan.languages.cut,
-        icon: "iconCut",
-        click() {
-            const range = document.createRange();
-            range.selectNode(tagElement);
-            focusByRange(range);
-            document.execCommand("cut");
-        }
-    }).element);
-    window.siyuan.menus.menu.append(new MenuItem({
-        id: "remove",
-        icon: "iconTrashcan",
-        label: window.siyuan.languages.remove,
-        click() {
-            const scrollTop = protyle.contentElement.scrollTop;
-            removeSemanticInlineExternalBoundaries(tagElement);
-            tagElement.insertAdjacentHTML("afterend", "<wbr>");
-            tagElement.remove();
-            nodeElement.setAttribute("updated", dayjs().format("YYYYMMDDHHmmss"));
-            focusByWbr(nodeElement, protyle.toolbar.range);
-            protyle.contentElement.scrollTop = scrollTop;
-            updateTransaction(protyle, nodeElement, oldHTML);
-        }
-    }).element);
-
-    if (protyle) {
-        emitOpenMenu({
-            type: "open-menu-tag",
-            detail: {
-                protyle,
-                element: tagElement,
-            },
-            separatorPosition: "top",
-        });
-    }
+    appendTagActions(protyle, tagElement);
 
     /// #if MOBILE
     window.siyuan.menus.menu.fullscreen();

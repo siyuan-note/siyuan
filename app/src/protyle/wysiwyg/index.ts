@@ -227,6 +227,7 @@ import {
     hasSemanticInlineType,
     normalizeSemanticCaretAfterClick,
     normalizeSemanticInlineHTML,
+    removeSemanticInlineExternalBoundaries,
     stripSemanticMarkersFromRangeText,
     transformSemanticInlineHTML
 } from "../util/inlineElementMarker";
@@ -3717,6 +3718,13 @@ export class WYSIWYG {
                                 });
                             } else if (!hasClosestByTag(range.startContainer, "CODE")) {
                                 textPlain = semanticRangeText;
+                            }
+                            // 整个标签被剪切时一并清理外侧占位符，保留相邻行级元素共用的边界。
+                            if (range.startContainer === range.endContainer && range.endOffset === range.startOffset + 1) {
+                                const selected = range.startContainer.childNodes[range.startOffset];
+                                if (selected instanceof HTMLElement && selected.matches('[data-type~="tag"]')) {
+                                    removeSemanticInlineExternalBoundaries(selected);
+                                }
                             }
                             range.deleteContents();
                             if (parentElement) {

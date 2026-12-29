@@ -262,6 +262,32 @@ const slashMenuBuiltinOrder = [
     "clearFontStyle",
 ];
 
+test("inline tag actions share the same configurable menu for references and pre-references", t => {
+    const descriptor = Object.getOwnPropertyDescriptor(globalThis, "window");
+    const languages = {ref: "Reference", preBlockRef: "Pre-reference", convertToRegularTag: "Convert to regular tag"};
+    Object.defineProperty(globalThis, "window", {configurable: true, value: {siyuan: {languages}}});
+    t.after(() => {
+        if (descriptor) {
+            Object.defineProperty(globalThis, "window", descriptor);
+        } else {
+            Reflect.deleteProperty(globalThis, "window");
+        }
+    });
+    const path = "inline.tag";
+    assert.deepEqual(getEntryCatalogChildren(path).map(item => item.key), [
+        "tag", "separator_1", "search", "backlinks", "ref", "preBlockRef", "rename", "separator_2",
+        "convertToRegularTag", "turnIntoText", "copy", "cut", "remove",
+    ]);
+    for (const [key, label] of Object.entries(languages)) {
+        const entryPath = `${path}.${key}`;
+        const entry = getEntryCatalogNode(entryPath);
+        assert.equal(getEntryParentPath(entryPath), path);
+        assert.equal(entry.type, "entry");
+        assert.equal(entry.simple, true);
+        assert.equal(entry.label(), label);
+    }
+});
+
 test("definition conversion retains parent paths and registers original block choices", () => {
     for (const id of ["defBlock", "defBlockChildren"]) {
         const path = `inline.ref.turnInto.${id}`;

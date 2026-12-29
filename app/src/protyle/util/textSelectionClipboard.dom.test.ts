@@ -146,6 +146,30 @@ const browserCases = async (source: string) => {
         delete window.JSAndroid;
     }
 
+    for (const type of ["tag", "tag block-ref", "tag pre-block-ref"]) {
+        const attrs = type === "tag block-ref" ? ' data-id="20261119120000-abcdefg" data-subtype="d"' :
+            type === "tag pre-block-ref" ? ' data-target="topic" data-notebook="box" data-subtype="d"' : "";
+        const tag = `<span data-type="${type}"${attrs}>\u2060topic</span>`;
+        const html = paragraph("beforeTAGafter").replace("TAG", `\u200b${tag}\u200b`);
+        const select = (element: HTMLElement, range: Range) => range.selectNode(element.querySelector('[data-type~="tag"]'));
+        for (const cut of [false, true]) {
+            const payload = await copy(html, false, false, select, cut);
+            check.equal(payload.plain, "topic", type);
+            const template = document.createElement("template");
+            template.innerHTML = payload.siyuan;
+            const mark = template.content.querySelector('[data-type~="tag"]');
+            check.equal(mark.getAttribute("data-type"), type);
+            if (type === "tag block-ref") check.equal(mark.getAttribute("data-id"), "20261119120000-abcdefg");
+            if (type === "tag pre-block-ref") check.equal(mark.getAttribute("data-target"), "topic");
+            if (cut) check.equal(root.querySelector("[spellcheck]").textContent, "beforeafter");
+        }
+    }
+
+    const adjacent = paragraph("TAGS").replace("TAGS",
+        '<span data-type="code">\u2060before</span>\u200b<span data-type="tag">\u2060topic</span>\u200bafter');
+    await copy(adjacent, false, false, (element, range) => range.selectNode(element.querySelector('[data-type="tag"]')), true);
+    check.equal(root.querySelector("[spellcheck]").textContent, "\u2060before\u200bafter");
+
     const mirror = await copy('<div class="av" data-node-id="20261119120000-abcdefg" data-type="NodeAttributeView" data-av-id="db" custom-sy-av-view="selected" custom-sy-av-visible-views="selected"><div class="av__cursor" contenteditable="true">&#8203;</div></div>',
         false, false, (element, range) => range.selectNodeContents(element.querySelector(".av__cursor")));
     check.match(mirror.siyuan, /data-type="NodeAttributeView"/);
@@ -289,7 +313,7 @@ test("editor text selections preserve formatting and block structure on the clip
     };
     visit(sourceFile);
     assert.ok(cut);
-    const source = ["queryEmbedClipboard.ts", "hasClosest.ts", "normalizeText.ts", "inlineElementBoundary.ts",
+    const source = ["queryEmbedClipboard.ts", "hasClosest.ts", "normalizeText.ts", "longTextWrap.ts", "inlineElementBoundary.ts",
         "inlineElementMarker.ts", "blockClipboard.ts", "../wysiwyg/removeEmbed.ts"].map(compileModule).join("\n") +
         extract("../render/av/richTextValue.ts", ["projectAVRichTextPlainBlocks", "AV_RICH_TEXT_SPEC", "AV_RICH_TEXT_FORMAT",
             "getAVTextSource", "getAVTextPlainContent", "getAVTextCopyContent"]) +

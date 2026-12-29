@@ -53,10 +53,25 @@ const browserCases = (sources: Record<string, string>, tagSource: string, focusS
     const style = document.createElement("style");
     style.textContent = css;
     document.head.append(style);
-    for (const operation of ["clear", "remove", "block-ref", "pre-block-ref"]) {
-        for (const surrounding of ["", "before\u2060", '<span data-type="code">neighbor</span>']) {
+    for (const type of ["tag", "block-ref", "pre-block-ref"]) {
+        const reference = type !== "tag";
+        const refAction = type === "block-ref" ? "ref" : "preBlockRef";
+        const cases = ["turnIntoText", "copy", "cut", "rename"].map(operation => ({operation, surrounding: "", strong: true}));
+        cases.push({operation: "turnIntoText", surrounding: "", strong: false});
+        if (reference) {
+            for (const operation of ["convertToRegularTag", refAction, "remove"]) {
+                cases.push({operation, surrounding: "", strong: true});
+            }
+        } else {
+            for (const operation of ["clear", "remove"]) {
+                for (const surrounding of ["", "before\u2060", '<span data-type="code">neighbor</span>']) {
+                    cases.push({operation, surrounding, strong: false});
+                }
+            }
+        }
+        for (const {operation, surrounding, strong} of cases) {
             const menuElement = document.createElement("div");
-            document.body.append(menuElement);
+            document.body.replaceChildren(menuElement);
             const options = new Map<string, IMenu>();
             const menu = {element: menuElement, removeCB: undefined as (() => void), remove() {
                 const callback = this.removeCB;
@@ -77,11 +92,11 @@ const browserCases = (sources: Record<string, string>, tagSource: string, focusS
             const editor = document.createElement("div");
             editor.contentEditable = "true";
             editor.className = "editor";
-            const convert = operation.endsWith("-ref");
-            const attrs = operation === "block-ref" ? 'data-id="20261002180001-abcdefg"' :
+            const attrs = type === "block-ref" ? 'data-id="20261002180001-abcdefg"' :
                 'data-target="example" data-notebook="box" data-kind="document" data-candidates="2" data-pre-ref-count="3"';
-            const reference = `<span data-type="strong tag ${operation}" data-subtype="d" ${attrs}>example</span>`;
-            editor.innerHTML = paragraph(convert ? reference + " / " + reference : '<span data-type="tag">example</span>' + surrounding);
+            const mark = `<span data-type="${strong ? "strong " : ""}tag${reference ? " " + type : ""}"` +
+                (reference ? ` data-subtype="d" ${attrs}` : "") + ">example</span>";
+            editor.innerHTML = paragraph(mark + (reference ? ", " + mark : surrounding));
             document.body.append(editor);
             const block = editor.firstElementChild;
             const content = block.firstElementChild;
@@ -93,8 +108,25 @@ const browserCases = (sources: Record<string, string>, tagSource: string, focusS
             const before = block.outerHTML;
             let transaction = "";
             let transactionCount = 0;
+            let invoked = "";
             const dependencies = {
-                Constants, MenuItem, focusByWbr, focusByRange, appendTagNavigation() {},
+                Constants, MenuItem, focusByWbr, focusByRange,
+                appendTagNavigation(_app: unknown, label: string) {
+                    check.equal(label, "example");
+                    for (const id of ["search", "backlinks"]) menu.append(new MenuItem({id}).element);
+                },
+                refMenu() { invoked = "ref"; },
+                openPreBlockRef() { invoked = "preBlockRef"; },
+                renameTag(label: string) { invoked = "rename:" + label; },
+                document: {
+                    createRange: () => document.createRange(),
+                    execCommand(action: string) {
+                        invoked = action;
+                        const selection = getSelection().getRangeAt(0).cloneContents();
+                        check.equal(selection.childNodes.length, 1);
+                        check.equal(selection.firstElementChild.outerHTML, tag.outerHTML);
+                    },
+                },
                 ...marker,
                 hasClosestBlock: (element: Element) => element.closest('[data-type="NodeParagraph"]'),
                 hideElements() {}, dayjs: () => ({format: () => "20261002180000"}),
@@ -112,44 +144,63 @@ const browserCases = (sources: Record<string, string>, tagSource: string, focusS
                 ...Object.values(dependencies));
             const range = document.createRange();
             range.selectNodeContents(tag);
-            if (convert) {
-                const other = content.lastElementChild.outerHTML;
-                const protyle = {disabled: true, wysiwyg: {element: editor}};
-                const label = window.siyuan.languages.convertToRegularTag;
+            const protyle = {disabled: false, wysiwyg: {element: editor}, element: editor, contentElement: {scrollTop: 120}, toolbar: {range}};
+            const other = reference && content.lastElementChild.outerHTML;
+            if (reference) {
+                protyle.disabled = true;
                 tagReferenceMenu(protyle, tag, {x: 0, y: 0});
-                check.ok(!options.has(label));
+                check.deepEqual([...options.keys()], ["search", "backlinks"]);
+                options.clear();
                 protyle.disabled = false;
                 tagReferenceMenu(protyle, tag, {x: 0, y: 0});
-                options.get(label).click(undefined, undefined);
-                check.equal(transactionCount, 1);
-                check.equal(tag.dataset.type, "strong tag");
-                check.equal(marker.getSemanticInlineVisibleText(tag), "example");
-                check.ok(tag.hasAttribute("data-inline-boundary"));
-                check.equal(tag.matches("[data-id],[data-subtype],[data-target],[data-notebook],[data-kind],[data-candidates],[data-pre-ref-count]"), false);
-                check.equal(content.lastElementChild.outerHTML, other);
-                const saved = document.createElement("template");
-                saved.innerHTML = lute.SpinBlockDOM(transaction);
-                const first = saved.content.querySelector<HTMLElement>('[data-type~="tag"]');
-                check.ok(first.matches('[data-type~="strong"]:not([data-type~="block-ref"], [data-type~="pre-block-ref"])'));
-                check.equal(marker.getSemanticInlineVisibleText(first), "example");
-                editor.remove();
-                menuElement.remove();
-                break;
+            } else {
+                tagMenu(protyle, tag);
             }
-            tagMenu({element: editor, contentElement: {scrollTop: 120}, toolbar: {range}}, tag);
+            check.equal(menuElement.dataset.name, Constants.MENU_INLINE_TAG);
+            check.deepEqual([...options.keys()], [
+                ...(reference ? [] : ["tag", "separator_1"]), "search", "backlinks", ...(reference ? [refAction] : []),
+                "rename", "separator_2", ...(reference ? ["convertToRegularTag"] : []), "turnIntoText", "copy", "cut", "remove",
+            ]);
             if (operation === "clear") {
                 menuElement.querySelector("input").value = "";
                 menu.remove();
             } else {
-                options.get("remove").click(undefined, undefined);
+                options.get(operation).click(undefined, undefined);
             }
-            check.equal(transactionCount, 1, "closing the menu submits the deletion once");
-            check.equal(content.querySelector('[data-type="tag"]'), null);
-            check.equal(range.collapsed, true);
-            check.ok(content.contains(range.startContainer));
+            if (reference) check.equal(content.lastElementChild.outerHTML, other);
+            if (["rename", "copy", "cut", refAction].includes(operation)) {
+                check.equal(invoked, operation === "rename" ? "rename:example" : operation);
+                check.equal(transactionCount, 0);
+                check.equal(block.outerHTML, before);
+                continue;
+            }
+            check.equal(transactionCount, 1, "closing the menu submits the change once");
             const template = document.createElement("template");
             template.innerHTML = lute.SpinBlockDOM(transaction);
             const savedContent = template.content.querySelector('[contenteditable="true"]');
+            if (operation === "convertToRegularTag" || operation === "turnIntoText") {
+                const keepTag = operation === "convertToRegularTag";
+                for (const root of [content, savedContent]) {
+                    check.equal(root.querySelectorAll('[data-type~="tag"]').length, Number(reference) + Number(keepTag));
+                    check.equal(root.textContent.replace(/[\u200b\u2060]/g, ""), reference ? "example, example" : "example");
+                    if (strong) {
+                        const first = root.querySelector<HTMLElement>('[data-type~="strong"]');
+                        check.equal(first.matches('[data-type~="tag"]'), keepTag);
+                        check.equal(marker.getSemanticInlineVisibleText(first), "example");
+                        check.equal(first.matches("[data-id],[data-subtype],[data-target],[data-notebook],[data-kind],[data-candidates],[data-pre-ref-count]"), false);
+                    }
+                }
+                check.equal(tag.hasAttribute("data-inline-boundary"), keepTag);
+                continue;
+            }
+            if (reference) {
+                check.equal(savedContent.querySelectorAll(`[data-type~="${type}"]`).length, 1);
+                check.equal(savedContent.textContent.replace(/[\u200b\u2060]/g, ""), ", example");
+                continue;
+            }
+            check.equal(content.querySelector('[data-type="tag"]'), null);
+            check.equal(range.collapsed, true);
+            check.ok(content.contains(range.startContainer));
             if (surrounding === "") {
                 check.equal(content.textContent, "", operation);
                 check.equal(savedContent.textContent, "", operation);
@@ -164,11 +215,10 @@ const browserCases = (sources: Record<string, string>, tagSource: string, focusS
                 check.equal(savedContent.querySelector("span").getAttribute("data-type"), "code");
                 check.equal(savedContent.textContent.replace(/[\u200b\u2060]/g, ""), "neighbor");
             }
-            editor.remove();
-            menuElement.remove();
         }
     }
-    return "Tag deletion cases passed";
+    document.body.replaceChildren();
+    return "Tag menu cases passed";
 };
 
 const renameCases = async (source: string, css: string) => {
@@ -213,7 +263,7 @@ const renameCases = async (source: string, css: string) => {
     check.ok(list.getBoundingClientRect().bottom <= confirm.getBoundingClientRect().top);
 };
 
-test("tag menu preserves adjacent content on deletion and conversion and keeps rename controls accessible", {
+test("tag menus share actions, preserve neighbors and formatting, and keep rename controls accessible", {
     skip: process.platform === "linux" && !process.env.DISPLAY && !process.env.WAYLAND_DISPLAY,
     timeout: 45000,
 }, async () => {
@@ -230,6 +280,7 @@ test("tag menu preserves adjacent content on deletion and conversion and keeps r
     const sources = Object.fromEntries(["protyle/wysiwyg/compositionInput", "protyle/util/longTextWrap",
         "protyle/util/inlineElementBoundary", "protyle/util/inlineElementMarker"].map(name => [name, compile(read(name))]));
     const tagSource = extract("menus/protyle", "tagMenu") + extract("menus/protyle", "tagReferenceMenu") +
+        extract("menus/protyle", "appendTagActions") + extract("protyle/toolbar/util", "removeInlineType") +
         extract("protyle/util/tagReference", "clearTagReference");
     const inlineCSS = compileString('@use "protyle/inline"; .editor { @include inline.interactive-marks; }', {
         loadPaths: [path.resolve(__dirname, "../assets/scss")],
@@ -266,7 +317,7 @@ app.whenReady().then(async () => {
     try {
         const result = await promisify(execFile)(require("electron") as unknown as string, [script],
             {env, timeout: 40000, windowsHide: true});
-        assert.match(result.stdout, /Tag deletion cases passed/);
+        assert.match(result.stdout, /Tag menu cases passed/);
     } finally {
         assert.equal(path.dirname(path.resolve(temporary)), path.resolve(tmpdir()));
         assert.ok(path.basename(temporary).startsWith("siyuan-tag-menu-test-"));

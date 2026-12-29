@@ -176,13 +176,14 @@ test("definition conversion submenus preserve custom order and plugin slots", ()
     }
 });
 
-test("missing table and image actions merge into saved orders while preserving plugin slots", () => {
+test("missing menu actions merge into saved orders while preserving plugin slots", () => {
     [
         {path: "gutter.single.table", added: ["insertTableHeaderRow"]},
         {path: "inline.text", added: ["insertTableHeaderRow"]},
         {path: "gutter.single.table", added: ["cancelMerged", "transposeTable", "pinTableHeaderColumn", "unpinTableHeaderColumn"]},
         {path: "inline.text.more", added: ["cancelMerged", "pinTableHeaderColumn", "unpinTableHeaderColumn"]},
         {path: "inline.image", added: ["openBy"]},
+        {path: "inline.tag", added: ["ref", "preBlockRef", "convertToRegularTag"]},
         {path: "gutter.single.copy", added: ["copyMirror"]},
         {path: "gutter.single.blockEmbed", added: ["refPopover", "embedHeadingLevel", "embedBlockBreadcrumbParentPath"]},
         {path: "gutter.single.blockEmbed", added: ["separator_conversion", "convertToBlocks", "convertToReferences"]},

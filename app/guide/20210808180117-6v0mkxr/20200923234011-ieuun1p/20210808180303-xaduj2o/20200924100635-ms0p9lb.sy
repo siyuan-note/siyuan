@@ -6,7 +6,7 @@
 		"id": "20200924100635-ms0p9lb",
 		"title": "Bookmarks and tags",
 		"type": "doc",
-		"updated": "20261226140651"
+		"updated": "20261229180145"
 	},
 	"Children": [
 		{
@@ -673,12 +673,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-ehhlm9f",
-				"updated": "20261226081200"
+				"updated": "20261229180145"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Editing or deleting an inline tag in the text affects only that occurrence."
+					"Data": "Editing a regular tag directly, converting an inline tag to text or removing it affects only that occurrence."
 				}
 			]
 		},
@@ -687,12 +687,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261116215152-c63f941",
-				"updated": "20261116220110"
+				"updated": "20261229180145"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In the tag panel menu, choose "
+					"Data": "In the inline tag menu or the tag panel menu, choose "
 				},
 				{
 					"Type": "NodeTextMark",

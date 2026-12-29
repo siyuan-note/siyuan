@@ -22,12 +22,30 @@ type SettingsTask = {
 
 // 维护任务先阻塞同一内核的原生窗口并提交待保存输入，任一窗口失败时取消任务。
 const createSettingsTaskBridge = ({getTarget = getWindowKernelTarget,
-    getWindows = getInitializedWindows}: {
+    getWindows = getInitializedWindows, platform = process.platform}: {
+        platform?: NodeJS.Platform;
         getTarget?: (webContentsId: number) => KernelTarget | undefined;
         getWindows?: (origin: string) => BrowserWindow[];
     } = {}): void => {
     const tasks = new Map<string, SettingsTask>();
-    const disabled = new Map<BrowserWindow, {count: number; enabled: boolean}>();
+    const disabled = new Map<BrowserWindow, {count: number; release: () => void}>();
+    const blockInput = (win: BrowserWindow) => {
+        // macOS 的 setEnabled(false) 会弹出原生模态面板，将后台窗口带到前面。
+        // 在渲染进程确认遮罩和编辑保护就绪前，也要拦截键鼠事件和菜单快捷键。
+        if (platform === "darwin") {
+            const prevent = (event: Electron.Event) => event.preventDefault();
+            const contents = win.webContents;
+            contents.on("before-input-event", prevent);
+            contents.on("before-mouse-event", prevent);
+            return () => {
+                contents.removeListener("before-input-event", prevent);
+                contents.removeListener("before-mouse-event", prevent);
+            };
+        }
+        const enabled = win.isEnabled();
+        win.setEnabled(false);
+        return () => win.setEnabled(enabled);
+    };
     let sequence = 0;
     const finish = (task: SettingsTask): void => {
         if (!tasks.delete(task.id)) return;
@@ -37,7 +55,7 @@ const createSettingsTaskBridge = ({getTarget = getWindowKernelTarget,
             const state = disabled.get(win);
             if (state && --state.count === 0) {
                 disabled.delete(win);
-                if (!win.isDestroyed()) win.setEnabled(state.enabled);
+                if (!win.isDestroyed()) state.release();
             }
             if (!win.isDestroyed()) {
                 win.webContents.send(Channel.SIYUAN_SEND_WINDOWS, {cmd: "endSettingTask", data: task.id});
@@ -80,11 +98,10 @@ const createSettingsTaskBridge = ({getTarget = getWindowKernelTarget,
             event.sender.once("destroyed", task.close);
             try {
                 for (const win of windows) {
-                    const state = disabled.get(win) || {count: 0, enabled: win.isEnabled()};
+                    const state = disabled.get(win) || {count: 0, release: blockInput(win)};
                     state.count++;
                     disabled.set(win, state);
                     task.blockedWindows.add(win);
-                    win.setEnabled(false);
                     win.webContents.send(Channel.SIYUAN_SEND_WINDOWS, {cmd: "prepareSettingTask", data: id});
                 }
             } catch (error) {

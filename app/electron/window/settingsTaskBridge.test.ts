@@ -8,7 +8,7 @@ const assert = require("node:assert/strict");
 // 本地内核目标按完整类型构造，用例只关心 origin。
 const localTarget: KernelTarget = {mode: "local", origin: "https://example.com", ownsKernel: false, port: "6806"};
 
-const setup = (t: any) => {
+const setup = (t: any, platform: NodeJS.Platform = "win32") => {
     const handlers = {};
     const windows = [1, 2].map(id => {
         const contents = Object.assign(new EventEmitter(), {id, mainFrame: {}, sent: [],
@@ -25,6 +25,7 @@ const setup = (t: any) => {
     }} as unknown as IpcMain});
     const {createSettingsTaskBridge} = require("./settingsTaskBridge");
     createSettingsTaskBridge({
+        platform,
         getTarget: id => id === 1 || id === 2 ? localTarget : undefined,
         getWindows: () => windows as unknown as BrowserWindow[],
     });
@@ -97,4 +98,38 @@ test("closing a maintenance owner releases windows and rejects the pending prepa
     windows[0].webContents.emit("destroyed");
     await assert.rejects(prepared, /owner closed/);
     assert.equal(windows.every(win => win.isEnabled()), true);
+});
+
+test("macOS blocks input without opening native sheets and releases only after the last task", async (t) => {
+    const {windows, ready, start, end} = setup(t, "darwin");
+    for (const win of windows) {
+        win.setEnabled = () => assert.fail("setEnabled changes native window ordering on macOS");
+    }
+    const first = start(2);
+    const firstID = windows[0].webContents.sent[0][1].data;
+    const second = start(1);
+    const secondID = windows[0].webContents.sent[1][1].data;
+    const checkInput = (blocked: boolean) => {
+        for (const win of windows) {
+            for (const event of ["before-input-event", "before-mouse-event"]) {
+                let prevented = 0;
+                win.webContents.emit(event, {preventDefault: () => prevented++});
+                assert.equal(prevented, blocked ? 1 : 0);
+            }
+        }
+    };
+    checkInput(true);
+    ready(1, firstID, false);
+    await assert.rejects(first, /Could not save/);
+    checkInput(true);
+    ready(1, secondID);
+    ready(2, secondID);
+    assert.equal(await second, secondID);
+    checkInput(true);
+    end(1, secondID);
+    checkInput(false);
+    for (const win of windows) {
+        assert.deepEqual(win.webContents.sent.map(message => message[1].cmd),
+            ["prepareSettingTask", "prepareSettingTask", "endSettingTask", "endSettingTask"]);
+    }
 });

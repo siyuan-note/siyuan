@@ -80,6 +80,7 @@ test("quick creation toggles card sources and reports removal or empty content",
         ];
         runInNewContext(compiled, {
             Constants: {QUICK_DECK_ID: "built-in"}, genUUID: () => "operation",
+            withFlashcardLoading: (request: unknown) => request,
             markFlashcardV2SourceBlock: (id: string, marked: boolean) => {
                 assert.equal(id, "block");
                 badgeStates.push(marked);

@@ -1,3 +1,4 @@
+import {withFlashcardLoading} from "./flashcardLoading";
 import {showMessage} from "../dialog/message";
 import {Constants} from "../constants";
 import type {App} from "../index";
@@ -45,7 +46,7 @@ const createBlockFlashcards = (blockIDs: string[]) => {
     if (blockIDs.length === 0) {
         return;
     }
-    fetchPost("/api/flashcard/getMigrationStatus", {}, (statusResponse) => {
+    void withFlashcardLoading(fetchPost("/api/flashcard/getMigrationStatus", {}, (statusResponse) => {
         if (statusResponse.data.state === "Legacy") {
             transaction(undefined, [{
                 action: "addFlashcards",
@@ -70,7 +71,7 @@ const createBlockFlashcards = (blockIDs: string[]) => {
                 showMessage(window.siyuan.languages.quickMakeCardEmpty);
             }
         });
-    });
+    }));
 };
 
 const flashcardCreationMenuItems = (blockIDs: string[]): IMenu[] => {

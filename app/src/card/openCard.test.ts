@@ -17,6 +17,7 @@ test("document review uses its own title and keeps its document filter", () => {
     const calls: unknown[][] = [];
     const {openCardByScope} = loadModule<typeof import("./openCard")>("src/card/openCard.ts", {
         require: () => ({
+            withFlashcardLoading: (request: unknown) => request,
             fetchPost: (_url: string, _data: unknown, callback: (response: unknown) => void) =>
                 callback({data: {state: "Active"}}),
             openFlashcardV2ReviewSession: (...args: unknown[]) => calls.push(args),
@@ -40,6 +41,7 @@ const globalReviewFixture = (migration = "Active") => {
     let deliverStatus: () => void;
     const {openAllFlashcards, openCard} = loadModule<typeof import("./openCard")>("src/card/openCard.ts", {
         require: () => ({
+            withFlashcardLoading: (request: unknown) => request,
             Constants: {DIALOG_OPENCARD: "review"},
             fetchPost: (url: string, _data: unknown, callback: (response: unknown) => void) => {
                 requests.push(url);

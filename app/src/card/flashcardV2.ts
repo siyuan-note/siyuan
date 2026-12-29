@@ -1,3 +1,4 @@
+import {withFlashcardLoading} from "./flashcardLoading";
 import {addClearButton} from "../util/addClearButton";
 import {openFlashcardV2CardHistory} from "./flashcardV2CardHistory";
 import {availableFlashcardV2ReviewResume, clearFlashcardV2ReviewResume} from "./flashcardV2Resume";
@@ -477,7 +478,7 @@ const activateFlashcardV2 = (callback: () => void, readiness?: IFlashcardV2Readi
 
 export const ensureFlashcardV2 = (callback: () => void, readiness?: IFlashcardV2Readiness) => {
     let statusReceived = false;
-    fetchPost("/api/flashcard/getMigrationStatus", {}, (response) => {
+    void withFlashcardLoading(fetchPost("/api/flashcard/getMigrationStatus", {}, (response) => {
         statusReceived = true;
         if (readiness && !readiness.isCurrent()) {
             readiness.cancelled();
@@ -489,7 +490,7 @@ export const ensureFlashcardV2 = (callback: () => void, readiness?: IFlashcardV2
             return;
         }
         activateFlashcardV2(callback, readiness);
-    }, undefined, readiness?.failed, undefined, readiness ? 30000 : 0)
+    }, undefined, readiness?.failed, undefined, readiness ? 30000 : 0))
         .finally(() => { if (!statusReceived) readiness?.cancelled(); });
 };
 
@@ -5020,7 +5021,7 @@ export const openFlashcardV2ToolbarMenu = (app: App, target: HTMLElement) => {
     toggleMenu({
         target,
         build: async (_menu, session) => {
-            const response = await fetchSyncPost("/api/flashcard/getMigrationStatus", {}, undefined, false);
+            const response = await withFlashcardLoading(fetchSyncPost("/api/flashcard/getMigrationStatus", {}, undefined, false));
             if (response.code !== 0 || response.data.state !== "Active" || !session.isCurrent()) { return; }
             const decks = await loadFlashcardDeckOptions();
             if (!session.isCurrent()) { return; }

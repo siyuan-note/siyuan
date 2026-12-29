@@ -1,4 +1,5 @@
 {
+	"flashcardLoading": "Loading flashcards...",
 	"onboardingStart": "Get started",
 	"searchDocumentTags": "Search tags (multi-select)",
 	"shorthandDailyNote": "Save to daily notes",

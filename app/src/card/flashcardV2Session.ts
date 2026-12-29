@@ -1,3 +1,4 @@
+import {withFlashcardLoading} from "./flashcardLoading";
 import {bindFlashcardV2ImageViewport, resetFlashcardV2ImageViewport, type IFlashcardV2ImageReview} from "./flashcardV2ImageViewport";
 import {setFullscreen} from "../protyle/breadcrumb/action";
 import {breadcrumbArrow, breadcrumbItemContents} from "../protyle/breadcrumb/item";
@@ -3538,14 +3539,14 @@ ${sessionCompletionActions(waiting.due ? weakCount : 0, {waiting: true, early: w
         }
         let queueLoaded = false;
         const queueNow = Date.now();
-        void fetchPost("/api/flashcard/getSessionQueue", {
+        void withFlashcardLoading(fetchPost("/api/flashcard/getSessionQueue", {
             sessionID, now: queueNow, ...flashcardV2ReviewDay(queueNow),
         }, (response) => {
             queueLoaded = true;
             const queue = response.data.cards as IFlashcardV2SessionQueueCard[];
             renderQueue(resume ? queue : queue.filter(item => item.card.generationStatus === "active" &&
                 (item.sessionCard.status === "queued" || item.sessionCard.status === "shown")));
-        }).then(() => {
+        })).then(() => {
             if (!queueLoaded) {
                 releaseOpening();
                 onOpenFailed?.();
@@ -3575,7 +3576,7 @@ ${sessionCompletionActions(waiting.due ? weakCount : 0, {waiting: true, early: w
                 clearFlashcardV2ReviewResume(sessionID);
             }
         });
-        void request.catch(error => console.error("Resuming flashcard review failed", error)).finally(() => {
+        void withFlashcardLoading(request).catch(error => console.error("Resuming flashcard review failed", error)).finally(() => {
             if (!found) {
                 resumeReservation?.();
                 releaseOpening();
@@ -3587,7 +3588,7 @@ ${sessionCompletionActions(waiting.due ? weakCount : 0, {waiting: true, early: w
         });
         return;
     }
-    void fetchPost("/api/flashcard/startSession", {
+    void withFlashcardLoading(fetchPost("/api/flashcard/startSession", {
         operationID: genUUID(),
         sessionID,
         reviewSetID,
@@ -3604,7 +3605,7 @@ ${sessionCompletionActions(waiting.due ? weakCount : 0, {waiting: true, early: w
         includeSuspended: options.reviewMode === "reinforcement" && Boolean(options.includeSuspended),
         includeBuried: options.reviewMode === "reinforcement" && Boolean(options.includeBuried),
         includePaused: options.reviewMode === "reinforcement" && Boolean(options.includePaused),
-    }, onSessionReady).then(() => {
+    }, onSessionReady)).then(() => {
         if (!sessionStarted) {
             releaseOpening();
             onOpenFailed?.();

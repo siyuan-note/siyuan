@@ -138,6 +138,7 @@ test("document tree custom review remembers the confirmed mode and its order and
     }, {
         ...browserSources({options: "src/card/flashcardV2ReviewOptions.ts", config: "src/card/flashcardV2ReviewConfig.ts"}),
         session: compile(`let flashcardV2ReviewOpening = false;
+            const withFlashcardLoading = request => request;
             const openFlashcardReviewTab = () => false, isMobile = () => false, genUUID = () => "session", flashcardV2ReviewDay = () => ({});
             ${source.slice(source.indexOf("export const openFlashcardV2ReviewSession ="))}`),
     }, "", {show: false, width: 360});

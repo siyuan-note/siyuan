@@ -1,3 +1,4 @@
+import {withFlashcardLoading} from "./flashcardLoading";
 import {AdaptiveDialog} from "../dialog/adaptiveDialog";
 import {createMobileSecondaryEditorCloseGuard, registerMobileSecondaryEditor} from "../mobile/util/secondaryEditors";
 import {openInputDialog} from "../dialog/inputDialog";
@@ -857,7 +858,7 @@ const openWorkspaceReview = (app: App, mode: Parameters<typeof openFlashcardV2Re
     if (openOnly && hasOpenFlashcardDialog()) {
         return;
     }
-    fetchPost("/api/flashcard/getMigrationStatus", {}, (statusResponse) => {
+    void withFlashcardLoading(fetchPost("/api/flashcard/getMigrationStatus", {}, (statusResponse) => {
         if (statusResponse.data.state === "Legacy") {
             fetchPost("/api/riff/getRiffDueCards", {deckID: ""}, (cardsResponse) => {
                 openCardByData(app, cardsResponse.data, "all", undefined, undefined, openOnly);
@@ -867,7 +868,7 @@ const openWorkspaceReview = (app: App, mode: Parameters<typeof openFlashcardV2Re
         if (!window.siyuan.config.readonly && (!openOnly || !hasOpenFlashcardDialog())) {
             openFlashcardV2ReviewPicker(app, mode);
         }
-    });
+    }));
 };
 
 export const openCard = (app: App, selectReviewSet = false, openOnly = false) =>
@@ -882,7 +883,7 @@ export const openCardByScope = (app: App, cardType: "doc" | "notebook", id: stri
     if (openOnly && hasOpenFlashcardDialog()) {
         return;
     }
-    fetchPost("/api/flashcard/getMigrationStatus", {}, (statusResponse) => {
+    void withFlashcardLoading(fetchPost("/api/flashcard/getMigrationStatus", {}, (statusResponse) => {
         if (statusResponse.data.state === "Legacy") {
             fetchDueCards(cardType, id, undefined, (cardsResponse) => {
                 openCardByData(app, cardsResponse.data, cardType, id, title, openOnly);
@@ -893,7 +894,7 @@ export const openCardByScope = (app: App, cardType: "doc" | "notebook", id: stri
             reviewMode: "normal",
             query: flashcardV2LocationQuery(cardType === "doc" ? "rootID" : "notebookID", id),
         });
-    });
+    }));
 };
 
 export const openCardByData = async (app: App, cardsData: ICardData, cardType: TCardType, id?: string, title?: string,

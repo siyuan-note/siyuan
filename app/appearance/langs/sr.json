@@ -4187,7 +4187,7 @@
 		"209": "Otpremanje kontrolnog indeksa...",
 		"210": "Provera podataka u oblaku %v/%v",
 		"211": "Provera podataka u oblaku je završena",
-		"212": "Trenutna verzija ima nedostatke u sinhronizaciji sa oblakom, nadogradite na najnoviju. Izvinjavamo se zbog neprijatnosti",
+		"212": "Ova verzija aplikacije SiYuan je prestara za sinhronizaciju sa oblakom. Ažurirajte SiYuan i pokušajte ponovo",
 		"213": "Provera u oblaku nije uspela; nadogradite na najnoviju verziju i prijavite se ponovo u [Podešavanja - Nalog i sinhronizacija - Nalog] pre sinhronizacije",
 		"214": "Ova mogućnost traži prijavu na nalog i kupovinu <a target='_blank' href='${accountServer}/one-time-pay/siyuan'>[PRO mogućnosti]</a> ili <a target='_blank' href='${accountServer}/subscribe/siyuan'>[godišnje pretplate]</a>",
 		"215": "Prikaz baze napravljen u novijoj verziji ne može da se otvori. Nadogradite na najnoviju verziju i pokušajte ponovo",

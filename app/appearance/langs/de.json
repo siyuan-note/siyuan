@@ -4187,7 +4187,7 @@
 		"209": "Hochladen der Überprüfungsindizes...",
 		"210": "Cloud-Daten überprüfen %v/%v",
 		"211": "Überprüfung der Cloud-Daten abgeschlossen",
-		"212": "Es gibt einige Mängel in der aktuellen Version der Cloud-Datensynchronisierung, bitte aktualisieren Sie auf die neueste Version. Wir entschuldigen uns für die Unannehmlichkeiten",
+		"212": "Diese SiYuan-Version ist für die Cloud-Synchronisierung zu alt. Bitte aktualisieren Sie SiYuan und versuchen Sie es erneut",
 		"213": "Cloud-Überprüfung fehlgeschlagen, bitte aktualisieren Sie auf die neueste Version und melden Sie sich unter [Einstellungen - Konto & Synchronisierung - Konto] erneut an, bevor Sie synchronisieren",
 		"214": "Diese Funktion erfordert das Einloggen in das Konto und den Kauf von <a target='_blank' href='${accountServer}/one-time-pay/siyuan'>[Funktionen]</a> oder <a target='_blank' href='${accountServer}/subscribe/siyuan'>[Jahresabonnement]</a> zur Nutzung",
 		"215": "Datenbankansicht, die mit einer neueren Version erstellt wurde, kann nicht geöffnet werden. Bitte auf die neueste Version aktualisieren und erneut versuchen",

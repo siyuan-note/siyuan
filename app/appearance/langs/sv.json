@@ -4187,7 +4187,7 @@
 		"209": "Laddar upp kontrollindex...",
 		"210": "Verifierar molndata %v/%v",
 		"211": "Verifieringen av molndata är klar",
-		"212": "Det finns brister i molnsynkroniseringen i den här versionen; uppgradera till den senaste versionen. Vi ber om ursäkt för besväret",
+		"212": "Den här versionen av SiYuan är för gammal för molnsynkronisering. Uppdatera SiYuan och försök igen",
 		"213": "Molnverifieringen misslyckades; uppgradera till den senaste versionen och logga in igen under [Inställningar - Konto och synkronisering - Konto] före synkronisering",
 		"214": "Den här funktionen kräver att du loggar in på kontot och köper <a target='_blank' href='${accountServer}/one-time-pay/siyuan'>[PRO-funktioner]</a> eller <a target='_blank' href='${accountServer}/subscribe/siyuan'>[Årsprenumeration]</a>",
 		"215": "Det går inte att öppna en databasvy som skapats i en nyare version. Uppgradera till den senaste versionen och försök igen",

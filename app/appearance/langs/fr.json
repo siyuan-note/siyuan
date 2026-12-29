@@ -4187,7 +4187,7 @@
 		"209": "Téléchargement de l'index de vérification...",
 		"210": "Vérification des données cloud %v/%v",
 		"211": "Vérification des données cloud terminée",
-		"212": "Il y a quelques défauts dans la version actuelle de la synchronisation des données cloud, veuillez mettre à niveau vers la dernière version. Désolé pour le désagrément",
+		"212": "Cette version de SiYuan est trop ancienne pour la synchronisation dans le cloud. Mettez SiYuan à jour et réessayez",
 		"213": "Échec de la vérification cloud, veuillez essayer de mettre à niveau vers la dernière version et de vous reconnecter dans [Paramètres - Compte et Synchronisation - Compte] avant de synchroniser",
 		"214": "Cette fonctionnalité nécessite de se connecter au compte et d'acheter <a target='_blank' href='${accountServer}/one-time-pay/siyuan'>[fonctionnalités]</a> ou <a target='_blank' href='${accountServer}/subscribe/siyuan'>[abonnement annuel]</a> pour être utilisée",
 		"215": "Impossible d'ouvrir la vue de base de données créée par une version plus récente. Veuillez mettre à jour vers la dernière version et réessayer",

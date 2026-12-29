@@ -4187,7 +4187,7 @@
 		"209": "Caricamento dell'indice di controllo...",
 		"210": "Verifica dei dati cloud %v/%v",
 		"211": "Verifica dei dati cloud completata",
-		"212": "Ci sono alcuni difetti nella versione attuale della sincronizzazione dei dati cloud, si prega di aggiornare all'ultima versione. Ci scusiamo per l'inconveniente",
+		"212": "Questa versione di SiYuan è troppo vecchia per la sincronizzazione cloud. Aggiorna SiYuan e riprova",
 		"213": "Verifica cloud fallita, si prega di provare ad aggiornare all'ultima versione e accedere nuovamente in [Impostazioni - Account e Sincronizzazione - Account] prima di sincronizzare",
 		"214": "Questa funzione richiede l'accesso all'account e l'acquisto di <a target='_blank' href='${accountServer}/one-time-pay/siyuan'>[funzionalità]</a> o <a target='_blank' href='${accountServer}/subscribe/siyuan'>[abbonamento annuale]</a> per essere utilizzata",
 		"215": "Impossibile aprire la vista del database creata con una versione più recente. Aggiornare all'ultima versione e riprovare",

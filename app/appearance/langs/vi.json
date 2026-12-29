@@ -4187,7 +4187,7 @@
 		"209": "Đang tải lên chỉ mục dùng để kiểm tra...",
 		"210": "Đang xác minh dữ liệu đám mây %v/%v",
 		"211": "Đã xác minh dữ liệu đám mây",
-		"212": "Tính năng đồng bộ đám mây trong phiên bản hiện tại có lỗi. Vui lòng nâng cấp lên phiên bản mới nhất. Rất tiếc vì sự bất tiện này.",
+		"212": "Phiên bản SiYuan này quá cũ để đồng bộ với đám mây. Vui lòng cập nhật SiYuan rồi thử lại",
 		"213": "Không thể xác minh dữ liệu đám mây. Hãy thử nâng cấp lên phiên bản mới nhất rồi đăng nhập lại trong [Cài đặt - Tài khoản & Đồng bộ - Tài khoản] trước khi đồng bộ.",
 		"214": "Để sử dụng tính năng này, hãy đăng nhập và mua <a target='_blank' href='${accountServer}/one-time-pay/siyuan'>[Tính năng PRO]</a> hoặc <a target='_blank' href='${accountServer}/subscribe/siyuan'>[Gói đăng ký hằng năm]</a>.",
 		"215": "Không thể mở chế độ xem cơ sở dữ liệu được tạo bởi phiên bản mới hơn. Vui lòng nâng cấp lên phiên bản mới nhất và thử lại",

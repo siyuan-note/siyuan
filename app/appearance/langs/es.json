@@ -4187,7 +4187,7 @@
 		"209": "Cargando índice de verificación...",
 		"210": "Verificando datos en la nube %v/%v",
 		"211": "Verificación de datos en la nube completada",
-		"212": "Hay algunos defectos en la versión actual de sincronización de datos en la nube, actualice a la versión más reciente. Disculpe las molestias",
+		"212": "Esta versión de SiYuan es demasiado antigua para sincronizar con la nube. Actualice SiYuan y vuelva a intentarlo",
 		"213": "La verificación en la nube falló, intente actualizar a la versión más reciente e inicie sesión de nuevo en [Configuración - Cuenta y Sincronización - Cuenta] antes de sincronizar",
 		"214": "Esta función requiere iniciar sesión en la cuenta y comprar <a target='_blank' href='${accountServer}/one-time-pay/siyuan'>[funcionalidades]</a> o <a target='_blank' href='${accountServer}/subscribe/siyuan'>[suscripción anual]</a> para ser utilizada",
 		"215": "No se puede abrir la vista de base de datos creada por una versión más reciente. Actualice a la última versión e inténtelo de nuevo",

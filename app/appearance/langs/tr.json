@@ -4187,7 +4187,7 @@
 		"209": "Kontrol dizini yükleniyor...",
 		"210": "Bulut verileri doğrulanıyor %v/%v",
 		"211": "Bulut veri doğrulaması tamamlandı",
-		"212": "Mevcut sürümde bulut senkronizasyon hataları var, lütfen en son sürüme güncelle. Verdiğimiz rahatsızlık için özür dileriz",
+		"212": "Bu SiYuan sürümü bulut eşitlemesi için çok eski. Lütfen SiYuan'ı güncelleyip tekrar deneyin",
 		"213": "Bulut doğrulaması başarısız, lütfen en son sürüme güncelle ve [Ayarlar - Hesap ve Senkronizasyon - Hesap] kısmından tekrar giriş yaptıktan sonra senkronizasyonu dene",
 		"214": "Bu özelliği kullanmak için hesabına giriş yapmalı ve <a target='_blank' href='${accountServer}/one-time-pay/siyuan'>[PRO Özellikleri]</a> veya <a target='_blank' href='${accountServer}/subscribe/siyuan'>[Yıllık Abonelik]</a> satın almalısın",
 		"215": "Daha yeni bir sürümde oluşturulmuş veritabanı görünümü açılamıyor. En son sürüme yükseltin ve tekrar deneyin",

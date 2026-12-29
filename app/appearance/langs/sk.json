@@ -4187,7 +4187,7 @@
 		"209": "Nahrávam kontrolný index...",
 		"210": "Overujem cloudové dáta %v/%v",
 		"211": "Overenie cloudových dát dokončené",
-		"212": "Chyba v synchronizácii aktuálnej verzie, prosím aktualizujte",
+		"212": "Táto verzia aplikácie SiYuan je príliš stará na synchronizáciu s cloudom. Aktualizujte SiYuan a skúste to znova",
 		"213": "Cloudové overenie zlyhalo, aktualizujte na najnovšiu verziu a znova sa prihláste v [Nastavenia - Účet a Synchronizácia - Účet] pred synchronizáciou",
 		"214": "Táto funkcia vyžaduje prihlásenie do účtu a zakúpenie <a target='_blank' href='${accountServer}/one-time-pay/siyuan'>[PRO funkcií]</a> alebo <a target='_blank' href='${accountServer}/subscribe/siyuan'>[ročného predplatného]</a> pre použitie",
 		"215": "Nemožno otvoriť zobrazenie databázy z novšej verzie. Aktualizujte na najnovšiu verziu a skúste to znova",

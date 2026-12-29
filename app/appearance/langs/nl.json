@@ -4187,7 +4187,7 @@
 		"209": "Controle-index uploaden...",
 		"210": "Cloudgegevens verifieren %v/%v",
 		"211": "Cloudgegevens verificatie voltooid",
-		"212": "Er zijn enkele gebreken in de huidige versie van cloudgegevenssynchronisatie; upgrade naar de nieuwste versie. Onze excuses voor het ongemak",
+		"212": "Deze versie van SiYuan is te oud voor cloudsynchronisatie. Werk SiYuan bij en probeer het opnieuw",
 		"213": "Cloudverificatie mislukt; upgrade naar de nieuwste versie en log opnieuw in via [Instellingen - Account en synchronisatie - Account] voordat u synchroniseert",
 		"214": "Vereist <a target='_blank' href='${accountServer}/one-time-pay/siyuan'>[PRO-functies]</a> of <a target='_blank' href='${accountServer}/subscribe/siyuan'>[Jaarabonnement]</a>",
 		"215": "Kan databaseweergave die is gemaakt met een nieuwere versie niet openen. Werk bij naar de nieuwste versie en probeer het opnieuw",

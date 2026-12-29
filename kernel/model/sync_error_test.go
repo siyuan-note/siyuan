@@ -150,7 +150,7 @@ func TestFormatRepoCloudLockError(t *testing.T) {
 	Conf = &AppConf{Lang: "en", Sync: NewConfSection(&conf.Sync{Provider: conf.ProviderSiYuan})}
 	util.Langs = map[string]map[int]string{"en": {
 		24: "timeout", 31: "auth", 188: "lock failed", 189: "another device", 249: "forbidden", 408: "DNS failed", 478: "cloud changed",
-		482: "publish pending",
+		212: "update SiYuan", 482: "publish pending",
 	}}
 	dns := fmt.Errorf("%w: %w", dejavu.ErrLockCloudFailed, &url.Error{
 		URL: "https://user:password@up.qbox.me/private?token=secret",
@@ -167,6 +167,7 @@ func TestFormatRepoCloudLockError(t *testing.T) {
 		{fmt.Errorf("wrapped: %w", dejavu.ErrCloudSyncChanged), "cloud changed"},
 		{fmt.Errorf("wrapped: %w", dejavu.ErrSiYuanSyncPublishPending), "publish pending"},
 		{cloud.ErrCloudAuthFailed, "auth"},
+		{fmt.Errorf("wrapped: %w", cloud.ErrDeprecatedVersion), "update SiYuan"},
 		{cloud.ErrCloudForbidden, "forbidden"},
 	} {
 		got := formatRepoErrorMsg(tc.err)

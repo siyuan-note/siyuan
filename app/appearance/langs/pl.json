@@ -4187,7 +4187,7 @@
 		"209": "Przesyłanie indeksu weryfikacji...",
 		"210": "Weryfikacja danych w chmurze %v/%v",
 		"211": "Weryfikacja danych w chmurze zakończona",
-		"212": "W bieżącej wersji synchronizacji danych w chmurze występują pewne defekty, proszę zaktualizować do najnowszej wersji. Przepraszamy za niedogodności",
+		"212": "Ta wersja SiYuan jest zbyt stara do synchronizacji z chmurą. Zaktualizuj SiYuan i spróbuj ponownie",
 		"213": "Weryfikacja w chmurze nie powiodła się, proszę spróbować zaktualizować do najnowszej wersji i zalogować się ponownie w [Ustawienia - Konto i Synchronizacja - Konto] przed synchronizacją",
 		"214": "Ta funkcja wymaga zalogowania się na konto i zakupu <a target='_blank' href='${accountServer}/one-time-pay/siyuan'>[funkcji]</a> lub <a target='_blank' href='${accountServer}/subscribe/siyuan'>[rocznej subskrypcji]</a> przed użyciem",
 		"215": "Nie można otworzyć widoku bazy danych utworzonego w nowszej wersji. Zaktualizuj do najnowszej wersji i spróbuj ponownie",

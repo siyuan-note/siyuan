@@ -4187,7 +4187,7 @@
 		"209": "Uploading check index...",
 		"210": "Verifying cloud data %v/%v",
 		"211": "Cloud data verification complete",
-		"212": "There are some defects in the current version of cloud data sync, please upgrade to the latest version. Sorry for the inconvenience",
+		"212": "This version of SiYuan is too old for cloud sync. Please update SiYuan and try again",
 		"213": "Cloud verification failed, please try to upgrade to the latest version and log in again in [Settings - Account & Sync - Account] before syncing",
 		"214": "This feature requires logging into the account and purchasing <a target='_blank' href='${accountServer}/one-time-pay/siyuan'>[PRO Features]</a> or <a target='_blank' href='${accountServer}/subscribe/siyuan'>[Annual Subscription]</a> to use",
 		"215": "Cannot open database view created by a newer version. Please upgrade to the latest version and try again",

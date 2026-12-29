@@ -132,7 +132,7 @@ const genAVRollupHTML = (value: IAVCellValue) => {
     return html;
 };
 
-export const genAVValueHTML = (value: IAVCellValue, dateFormat: TAVDateFormat = "", renderTemplate?: string, relationLimit = Infinity) => {
+const renderAVValue = (value: IAVCellValue, dateFormat: TAVDateFormat = "", renderTemplate?: string, relationLimit = Infinity) => {
     if (hasAVRenderTemplateResult(value, renderTemplate)) {
         const storedValue = cloneAVCellValueSnapshot(value);
         return `${value.type === "block" ? renderAVBlockIcon(value) : ""}<div class="fn__flex-1 av__celltext--template" data-cell-value="${escapeAttr(encodeURIComponent(JSON.stringify(storedValue)))}" placeholder="${window.siyuan.languages.empty}">${getAVTemplateHTML(value.renderedContent || "")}</div>`;
@@ -235,7 +235,7 @@ ${value.isDetached || !value.block.id ? `<button type="button" data-type="av-bin
         case "rollup":
             value?.rollup?.contents?.forEach((item) => {
                 const rollupText = (usesAVRollupCellRenderer(item.type) || item.type === "checkbox") ?
-                    genAVValueHTML(item) : genAVRollupHTML(item);
+                    renderAVValue(item) : genAVRollupHTML(item);
                 if (rollupText) {
                     html += rollupText.replace("fn__flex-1", "") + ",&nbsp;";
                 }
@@ -246,6 +246,13 @@ ${value.isDetached || !value.block.id ? `<button type="button" data-type="av-bin
             break;
     }
     return html;
+};
+
+export const genAVValueHTML = (value: IAVCellValue, dateFormat: TAVDateFormat = "", renderTemplate?: string,
+                               relationLimit = Infinity, empty = false) => {
+    const html = renderAVValue(value, dateFormat, renderTemplate, relationLimit);
+    // 空值依赖 :empty 显示占位符，汇总中的子项不单独添加按钮。
+    return html ? `${html}<button class="av__cell-action ariaLabel" type="button" data-position="4north" aria-label="${window.siyuan.languages.copy}" data-type="av-attribute-copy"${empty ? " disabled" : ""}><svg><use xlink:href="#iconCopy"></use></svg></button>` : "";
 };
 
 export const genAVAttributeRowHTML = (options: {
@@ -283,6 +290,6 @@ data-options="${options.selectOptions ? escapeAttr(JSON.stringify(options.select
 data-date-format="${escapeAttr(options.dateFormat || "")}"
 ${options.renderTemplate?.trim() ? 'data-render-template="true"' : ""}
 ${hasOwnPlaceholder ? "" : `placeholder="${window.siyuan.languages.empty}"`}
-class="fn__flex-1 fn__flex${textInputType ? "" : " custom-attr__avvalue"}${isAVTimestampType(value.type) ? " custom-attr__avvalue--readonly" : ""}${checkClass}">${genAVValueHTML(value, options.dateFormat, options.renderTemplate, 5)}</div>
+class="fn__flex-1 fn__flex${textInputType ? "" : " custom-attr__avvalue"}${isAVTimestampType(value.type) ? " custom-attr__avvalue--readonly" : ""}${checkClass}">${genAVValueHTML(value, options.dateFormat, options.renderTemplate, 5, options.empty)}</div>
 </div>`;
 };

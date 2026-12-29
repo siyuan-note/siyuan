@@ -8,7 +8,7 @@ import {hasClosestByClassName} from "../../util/hasClosest";
 import {canEditAVHost, getAVHost, getAVHostBlockID, getAVHostIdentity, getAVRelationHost} from "./host";
 import {openMenuPanel} from "./openMenuPanel";
 import {updateAttrViewCellAnimation} from "./action";
-import {isNotCtrl} from "../../util/compatibility";
+import {isNotCtrl, writeBlockDOMClipboard, writeText} from "../../util/compatibility";
 import {isDynamicRef, objEquals} from "../../../util/functions";
 import {fetchPost, fetchSyncPost} from "../../../util/fetch";
 import {focusBlock} from "../../util/selection";
@@ -58,6 +58,8 @@ import {
 } from "./batchValue";
 import {createAVDragFillOperation, genAVDragFillValue, rebindAVCellValue} from "./dragFillValue";
 import {
+    getAVRichTextBlockDOM,
+    getAVRichTextLute,
     getAVRichTextPreviewHTML,
     getAVTextCopyContent,
     getAVTextSource,
@@ -1645,7 +1647,8 @@ export const updateAttrViewCellInOtherElements = (protyle: IProtyle, avID: strin
             renderCellAttr(cellElement, value);
         }
         if (!preserveTemplateDisplay) {
-            cellElement.parentElement.dataset.empty = cellValueIsEmpty(value, true, renderTemplate).toString();
+            const empty = cellValueIsEmpty(value, true, renderTemplate);
+            cellElement.parentElement.dataset.empty = empty.toString();
             // 输入框失焦保存时保留打开按钮，使随后的点击仍能到达该按钮。
             const sourceURLLink = cellElement === sourceElement && value.type === "url" &&
                 cellElement.querySelector<HTMLAnchorElement>("a.block__icon");
@@ -1657,7 +1660,7 @@ export const updateAttrViewCellInOtherElements = (protyle: IProtyle, avID: strin
                 }
             } else {
                 cellElement.innerHTML = genAVValueHTML(value, cellElement.dataset.dateFormat as TAVDateFormat,
-                    renderTemplate, cellElement.dataset.relationExpanded === "true" ? Infinity : 5);
+                    renderTemplate, cellElement.dataset.relationExpanded === "true" ? Infinity : 5, empty);
                 renderAVRichTextElements(cellElement);
             }
         }
@@ -1883,6 +1886,55 @@ export const getCellValueText = (value: IAVCellValue, column?: IAVColumn, rowInd
     cellElement.innerHTML = renderCell(value, rowIndex, true, "table", column?.options, column?.dateFormat,
         column?.renderTemplate);
     return getCellText(cellElement);
+};
+
+const getAVCopyText = (value: IAVCellValue): string => {
+    switch (value.type) {
+        case "block":
+            return value.block?.content || window.siyuan.languages.untitled;
+        case "checkbox":
+            return value.checkbox?.checked ? "true" : "false";
+        case "mAsset":
+            return (value.mAsset || []).map(asset => asset.content).join(", ");
+        case "relation":
+            return (value.relation?.contents || []).filter(item => item?.block).map(getAVCopyText).join(", ");
+        case "rollup":
+            return (value.rollup?.contents || []).map(getAVCopyText).join(", ");
+        default:
+            return getCellValueText(value);
+    }
+};
+
+export const copyAVCell = (cellElement: HTMLElement, rollup?: IAVCellValue[]) => {
+    if (rollup) {
+        writeText(rollup.map(getAVCopyText).join(", "));
+        showMessage(window.siyuan.languages.copied);
+        return;
+    }
+    const template = cellElement.querySelector<HTMLElement>(":scope > .av__celltext--template");
+    const value = genCellValueByElement("text", cellElement);
+    const source = getAVTextSource(value);
+    const blockDOM = !template && source.kind === "rich" ? getAVRichTextBlockDOM(source.content) : "";
+    if (blockDOM) {
+        void writeBlockDOMClipboard(getAVRichTextLute(), blockDOM, getAVTextCopyContent(value)).then(copied => {
+            if (copied) {
+                showMessage(window.siyuan.languages.copied);
+            }
+        });
+        return;
+    }
+    const input = cellElement.querySelector<HTMLInputElement>(":scope > input.b3-text-field--text");
+    if (input) {
+        writeText(input.value);
+    } else if (template) {
+        writeText(template.textContent);
+    } else if (cellElement.classList.contains("custom-attr__avvalue") &&
+        ["block", "relation", "rollup", "checkbox", "mAsset"].includes(value.type)) {
+        writeText(getAVCopyText(value));
+    } else {
+        writeText(getCellText(cellElement));
+    }
+    showMessage(window.siyuan.languages.copied);
 };
 
 export const getAVCellData = (selectedCells: IAVSelectedCell[]) => {

@@ -2,6 +2,7 @@ import * as assert from "node:assert/strict";
 import {describe, it} from "node:test";
 import * as escape from "../../../util/escape";
 import * as imageURL from "../../../util/imageURL";
+import {getStoredCellValueByElement} from "./cellValue";
 import {DOMFixture} from "./testDOM";
 import {loadModule} from "../../../testSupport/loadModule";
 
@@ -27,7 +28,7 @@ const attributeValue = loadModule<typeof import("./attributeValue")>(
                 case "./capabilities":
                     return {
                         usesAVRollupCellRenderer: (type: string) => ["mAsset", "relation"].includes(type),
-                        isAVLinkType: () => false,
+                        isAVLinkType: (type: string) => ["phone", "url", "email"].includes(type),
                         isAVTimestampType: () => false,
                         hasAVAttributePlaceholder: () => false,
                     };
@@ -35,7 +36,7 @@ const attributeValue = loadModule<typeof import("./attributeValue")>(
                     return {};
             }
         },
-        window: {siyuan: {languages: {empty: "Empty", showAll: "Show all"}}},
+        window: {siyuan: {languages: {empty: "Empty", showAll: "Show all", copy: "Copy"}}},
     });
 
 const assetCell = (content: string) => ({
@@ -124,11 +125,22 @@ describe("attribute panel relation preview", () => {
     });
 });
 
-const createRelationPanel = (disabled: boolean) => {
+const createAttributePanel = (disabled: boolean) => {
     const dom = new DOMFixture();
     const panel = dom.createElement("div");
     dom.body.append(panel);
+    const copied: string[] = [];
+    const cells = loadModule<typeof import("./cell")>("src/protyle/render/av/cell.ts", {
+        require: (id: string) => ({
+            "./cellValue": {getStoredCellValueByElement},
+            "./richText": {getAVTextSource: () => ({kind: "plain"})},
+            "../../util/compatibility": {writeText: (text: string) => copied.push(text)},
+            "../../../dialog/message": {showMessage() {}},
+        }[id] || {}),
+        window: {siyuan: {languages: {copied: "Copied"}}},
+    });
     const mocks: Record<string, unknown> = {
+        "./cell": cells,
         "./attributeValue": attributeValue,
         "../../../util/fetch": {fetchPost: (url: string, _data: unknown, callback: (response: unknown) => void) => {
             if (url === "/api/av/getAttributeViewKeys") callback({data: []});
@@ -149,13 +161,61 @@ const createRelationPanel = (disabled: boolean) => {
         nodeID: "node", avID: "av", keyID: "relation", type: "relation",
         name: "Relation", typeIcon: "iconDatabase", value: relationCell(12), empty: false,
     });
-    return {dom, panel, protyle};
+    return {dom, panel, protyle, copied};
 };
+
+describe("attribute panel copy", () => {
+    for (const disabled of [false, true]) {
+        it(`copies all relations from a collapsed ${disabled ? "readonly" : "editable"} field without opening it`, () => {
+            const {dom, panel, copied} = createAttributePanel(disabled);
+            const button = panel.querySelector('[data-type="av-attribute-copy"]');
+            assert.equal(button.getAttribute("aria-label"), "Copy");
+            dom.body.addEventListener("click", () => assert.fail("Copy must not bubble"));
+            assert.equal(button.querySelector("svg").dispatch("click").defaultPrevented, true);
+            assert.deepEqual(copied, [relationCell(12).relation.contents.map(item => item.block.content).join(", ")]);
+            assert.equal(relationCount(panel.innerHTML), 5);
+        });
+    }
+
+    it("copies attachment paths and checkbox states from rollups", () => {
+        const {panel, copied} = createAttributePanel(false);
+        const value = {type: "rollup", keyID: "summary", blockID: "row",
+            rollup: {contents: [assetCell("assets/photo.png"), {type: "checkbox", checkbox: {checked: false}}]},
+        } as IAVCellValue;
+        panel.innerHTML = attributeValue.genAVAttributeRowHTML({
+            nodeID: "node", avID: "av", keyID: "summary", type: "rollup", name: "Summary", typeIcon: "iconDatabase",
+            value, empty: false,
+        });
+        assert.equal(panel.querySelectorAll('[data-type="av-attribute-copy"]').length, 1);
+        panel.querySelector('[data-type="av-attribute-copy"]').dispatch("click");
+        assert.deepEqual(copied, ["assets/photo.png, false"]);
+    });
+
+    it("copies the current input and disables copy when cleared", () => {
+        const {panel, copied} = createAttributePanel(false);
+        panel.innerHTML = attributeValue.genAVAttributeRowHTML({
+            nodeID: "node", avID: "av", keyID: "url", type: "url", name: "URL", typeIcon: "iconLink",
+            value: {type: "url", keyID: "url", blockID: "row", url: {content: ""}}, empty: true,
+        });
+        const button = panel.querySelector('[data-type="av-attribute-copy"]');
+        assert.ok(button.hasAttribute("disabled"));
+        assert.equal(button.parentElement, panel.querySelector("[data-cell-value]"));
+        const input = panel.querySelector("input");
+        input.value = "https://example.org/current";
+        input.dispatch("input");
+        assert.equal(button.disabled, false);
+        button.dispatch("click");
+        assert.deepEqual(copied, [input.value]);
+        input.value = "";
+        input.dispatch("input");
+        assert.equal(button.disabled, true);
+    });
+});
 
 describe("attribute panel show all interaction", () => {
     for (const disabled of [false, true]) {
         it(`shows every remaining relation in ${disabled ? "readonly" : "editable"} panels without editing or bubbling`, () => {
-            const {dom, panel, protyle} = createRelationPanel(disabled);
+            const {dom, panel, protyle} = createAttributePanel(disabled);
             let bubbled = false;
             dom.body.addEventListener("click", () => { bubbled = true; });
             const cell = panel.querySelector('.custom-attr__avvalue[data-type="relation"]');

@@ -6,7 +6,7 @@ import {isAVTextType} from "./capabilities";
 import {fetchPost} from "../../../util/fetch";
 import {addCol, getColIconByType} from "./col";
 import {escapeAttr, escapeHtml, escapeHtmlTextAndAttr} from "../../../util/escape";
-import {cellValueIsEmpty, openAVCellIcon, popTextCell, updateCellsValue} from "./cell";
+import {cellValueIsEmpty, copyAVCell, openAVCellIcon, popTextCell, updateCellsValue} from "./cell";
 import {hasClosestBlock, hasClosestByAttribute, hasClosestByClassName} from "../../util/hasClosest";
 import {unicode2Emoji} from "../../../emoji";
 import {transaction} from "../../wysiwyg/transaction";
@@ -388,7 +388,7 @@ export const renderAVAttribute = (element: HTMLElement, id: string, protyle: IPr
                 }
             });
             element.addEventListener("mousedown", (event) => {
-                if (hasClosestByAttribute(event.target as HTMLElement, "data-type", "av-bind-document")) {
+                if ((event.target as HTMLElement).closest('[data-type="av-bind-document"], [data-type="av-attribute-copy"]')) {
                     event.preventDefault();
                     return;
                 }
@@ -402,6 +402,13 @@ export const renderAVAttribute = (element: HTMLElement, id: string, protyle: IPr
                 event.preventDefault();
             });
             element.addEventListener("click", (event) => {
+                const copy = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-type="av-attribute-copy"]');
+                if (copy?.parentElement.hasAttribute("data-cell-value")) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    copyAVCell(copy.parentElement);
+                    return;
+                }
                 const showAllElement = (event.target as HTMLElement).closest<HTMLElement>('[data-type="av-relation-show-all"]');
                 if (showAllElement?.parentElement.matches('.custom-attr__avvalue[data-type="relation"]')) {
                     const cellElement = showAllElement.parentElement;
@@ -648,6 +655,15 @@ export const renderAVAttribute = (element: HTMLElement, id: string, protyle: IPr
         });
         if (element.dataset.avInputBound !== "true") {
             element.dataset.avInputBound = "true";
+            element.addEventListener("input", (event) => {
+                const item = event.target as HTMLInputElement;
+                if (item.classList.contains("b3-text-field--text") && item.parentElement.dataset.avId) {
+                    const copy = item.parentElement.querySelector<HTMLButtonElement>(':scope > [data-type="av-attribute-copy"]');
+                    if (copy) {
+                        copy.disabled = !item.value;
+                    }
+                }
+            });
             element.addEventListener("change", (event) => {
                 if (protyle.disabled) {
                     return;

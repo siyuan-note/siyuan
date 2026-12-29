@@ -1,4 +1,4 @@
-import {avRender, initUnfoldedGroupTables, setAVGroupFolded} from "./render";
+import {avRender, refreshAVGroupLayout, setAVGroupFolded} from "./render";
 import type {AVAutomaticRefresh} from "./httpRender";
 import {avClick} from "./action";
 import {beginAVRender} from "./locate";
@@ -377,8 +377,9 @@ ${this.host.readonly() ? "" : `<button type="button" class="b3-button b3-button-
             this.rowMenu(target.closest<HTMLElement>(".av__row[data-id]"), rect.left, rect.bottom);
         } else if (type === "av-group-fold") {
             const button = target.closest<HTMLElement>('[data-type="av-group-fold"]');
-            setAVGroupFolded(button, button.firstElementChild.classList.contains("av__group-arrow--open"));
-            initUnfoldedGroupTables(this.hostElement, this.editor);
+            const folded = button.firstElementChild.classList.contains("av__group-arrow--open");
+            setAVGroupFolded(button, folded);
+            refreshAVGroupLayout(this.hostElement, this.editor, !folded);
             this.rendered(getAVData(this.hostElement));
         } else if (target.closest(".layout-tab-bar .item")) {
             const tab = target.closest<HTMLElement>(".layout-tab-bar .item");

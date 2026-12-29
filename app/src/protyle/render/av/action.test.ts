@@ -77,7 +77,7 @@ const setup = (mobile = true, detached = true, viewType: TAVView = "table") => {
         "./subItems": {addSubItemsMenu() {}},
         "./row": {insertRows: (options: typeof inserted[number]) => inserted.push(options)},
         "../../../constants": {Constants: {CUSTOM_SY_AV_VIEW: "custom-sy-av-view"}},
-        "./render": {setAVGroupFolded() {}, initUnfoldedGroupTables() {}},
+        "./render": {setAVGroupFolded() {}, refreshAVGroupLayout: () => events.push("layout")},
         "./groupFold": {updateGroupFoldedStates() {}},
         "./coverPosition": {isCardCoverPositioning: () => false},
         "../../wysiwyg/transaction": {transaction: (_protyle: unknown, doOperations: IOperation[], undoOperations: IOperation[]) =>
@@ -116,6 +116,7 @@ test("folding two database groups queues both changes before an operation can re
         const h = setup(mobile);
         assert.equal(h.foldGroup("first"), true);
         assert.equal(h.foldGroup("second"), true);
+        assert.equal(h.events.filter(event => event === "layout").length, 2);
         assert.deepEqual(h.transactions.map(({doOperations, undoOperations}) => [
             doOperations[0].action, doOperations[0].id, doOperations[0].data, undoOperations[0].data,
         ]), [

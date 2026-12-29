@@ -561,10 +561,15 @@ export const cellScrollIntoView = (blockElement: HTMLElement, cellElement: Eleme
                 keyboardToolbarTop = window.siyuan.mobile.size.portrait.height2 - 48;
             }
         }
+        const body = cellElement.closest(".av__body");
+        const groupTitle = body?.previousElementSibling;
+        const top = groupTitle?.classList.contains("av__group-title--sticky") ?
+            Math.max(110, groupTitle.getBoundingClientRect().bottom,
+                body.querySelector(".av__row--header--fixed")?.getBoundingClientRect().bottom || 0) : 110;
         if (cellRect.bottom > keyboardToolbarTop) {
             contentElement.scrollTop = contentElement.scrollTop + (cellRect.bottom - keyboardToolbarTop);
-        } else if (cellRect.top < 110) {
-            contentElement.scrollTop -= 110 - cellRect.top;
+        } else if (cellRect.top < top) {
+            contentElement.scrollTop -= top - cellRect.top;
         }
     }
     /// #else
@@ -577,7 +582,7 @@ export const cellScrollIntoView = (blockElement: HTMLElement, cellElement: Eleme
         return;
     }
     const isList = blockElement.getAttribute("data-av-type") === "list";
-    const avHeaderRect = (isList ? blockElement.querySelector(".av__views") :
+    const avHeaderRect = (isList ? blockElement.querySelector(".av__group-title--sticky") || blockElement.querySelector(".av__views") :
         bodyElement.querySelector(".av__row--header")).getBoundingClientRect();
     if (avHeaderRect.bottom > cellRect.top) {
         const contentElement = hasClosestByClassName(blockElement, "protyle-content", true);

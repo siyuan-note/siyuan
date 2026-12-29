@@ -45,6 +45,7 @@ test("sticky views follow breadcrumbs and keep wrapped height in sync when resiz
         classList: {contains: () => false},
         dataset: {avType: "gallery"},
         querySelector: (selector: string) => selector === ".av__views" ? views : null,
+        querySelectorAll: (): HTMLElement[] => [],
         getBoundingClientRect: () => ({bottom: 600}),
     };
     let hidden = false;
@@ -124,7 +125,7 @@ test("backlink scrolling clears fixed rows and their spacers without calculating
     const footer = makeRow("av__row--footer--fixed", "av__row--footer--placeholder");
     const block = {
         classList: {contains: (name: string) => name === "av--backlink"},
-        querySelector: () => views,
+        querySelector: (selector: string) => selector === ".av__views" ? views : null,
         querySelectorAll: (selector: string) => selector.includes("header") ? [header] : [footer],
         getBoundingClientRect: () => { throw new Error("Backlink fixed layout must not read window coordinates"); },
     };

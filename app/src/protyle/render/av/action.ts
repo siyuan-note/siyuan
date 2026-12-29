@@ -53,7 +53,7 @@ import {previewAttrViewImages, previewImages} from "../../preview/image";
 import {unicode2Emoji} from "../../../emoji";
 import dayjs from "dayjs";
 import {openCalcMenu} from "./calc";
-import {avRender, initUnfoldedGroupTables, setAVGroupFolded as setGroupFolded} from "./render";
+import {avRender, refreshAVGroupLayout, setAVGroupFolded as setGroupFolded} from "./render";
 import {addView, openViewMenu} from "./view";
 import {isOnlyMeta, writeBlockDOMClipboard, writeText} from "../../util/compatibility";
 import {selectAVItemRange, setAVItemAnchor} from "./rangeSelect";
@@ -774,7 +774,7 @@ export const avClick = (protyle: IProtyle, event: MouseEvent & { target: HTMLEle
                 Object.keys(undoData).forEach((groupID) => {
                     doData[groupID] = folded;
                 });
-                initUnfoldedGroupTables(blockElement, protyle);
+                refreshAVGroupLayout(blockElement, protyle, !folded);
                 updateGroupFoldedStates(blockElement, doData);
                 if (window.siyuan.isPublish || protyle.disabled) {
                     if (window.siyuan.isPublish) {
@@ -802,7 +802,7 @@ export const avClick = (protyle: IProtyle, event: MouseEvent & { target: HTMLEle
             } else {
                 target.setAttribute("data-processed", "true");
                 setGroupFolded(target, isOpen);
-                initUnfoldedGroupTables(blockElement, protyle);
+                refreshAVGroupLayout(blockElement, protyle, !isOpen);
                 updateGroupFoldedStates(blockElement, {[target.dataset.id]: isOpen});
                 if (window.siyuan.isPublish || protyle.disabled) {
                     if (window.siyuan.isPublish) {

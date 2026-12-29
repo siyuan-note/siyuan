@@ -429,7 +429,15 @@ export const setAVGroupFolded = (foldElement: HTMLElement, folded: boolean) => {
     bodyElement.replaceChildren();
 };
 
-export const initUnfoldedGroupTables = (blockElement: HTMLElement, protyle: IProtyle) => {
+export const refreshAVGroupLayout = (blockElement: HTMLElement, protyle: IProtyle, unfolding: boolean) => {
+    if (unfolding) {
+        initUnfoldedGroupTables(blockElement, protyle);
+    }
+    // 折叠可能不触发滚动事件，在一批分组变化完成后统一刷新吸顶位置。
+    stickyRow(blockElement, protyle.contentElement, "all");
+};
+
+const initUnfoldedGroupTables = (blockElement: HTMLElement, protyle: IProtyle) => {
     if (!isTableLikeView(blockElement.dataset.avType)) {
         return;
     }
@@ -1227,6 +1235,7 @@ export const refreshAV = (protyle: IProtyle, operation: IOperation) => {
             : operation.data as Record<string, boolean>;
         getAVElements(protyle, operation.avID, operation.viewID).forEach((item) => {
             updateGroupFoldedStates(item, folded);
+            let changed = false;
             let needsGroupTableInit = false;
             Object.entries(folded).forEach(([groupID, groupFolded]) => {
                 const foldElement = item.querySelector<HTMLElement>(
@@ -1239,11 +1248,12 @@ export const refreshAV = (protyle: IProtyle, operation: IOperation) => {
                     return;
                 }
                 setAVGroupFolded(foldElement, groupFolded);
+                changed = true;
                 needsGroupTableInit = needsGroupTableInit || !groupFolded;
                 foldElement.removeAttribute("data-folding");
             });
-            if (needsGroupTableInit) {
-                initUnfoldedGroupTables(item, protyle);
+            if (changed) {
+                refreshAVGroupLayout(item, protyle, needsGroupTableInit);
             }
         });
         return;

@@ -1,4 +1,6 @@
 {
+	"flashcardCleanupNoReviewState": "מצב החזרה חסר",
+	"flashcardCleanupReferencesOnly": "לא ניתן היה להשלים את בדיקת בלוקי המקור. מוצגות רק בעיות בהפניות לכרטיסיות",
 	"flashcardCleanupReferences": "בעיות בהפניות לכרטיסיות (לקריאה בלבד)",
 	"flashcardCleanupNoSource": "מקור הכרטיס חסר",
 	"flashcardCleanupNoTemplate": "תבנית הכרטיס חסרה",

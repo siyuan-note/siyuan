@@ -34,11 +34,6 @@ var businessReferenceChecks = []referenceCheck{
 		JOIN entities e ON e.entity_type = 'cardSource' AND e.entity_id = s.id
 		LEFT JOIN scheduler_presets p ON p.id = json_extract(e.payload, '$.presetOverrideID')
 		WHERE NULLIF(json_extract(e.payload, '$.presetOverrideID'), '') IS NOT NULL AND p.id IS NULL LIMIT 1`},
-	{name: "card review state", query: `SELECT rs.card_id FROM review_states rs
-		LEFT JOIN cards c ON c.id = rs.card_id WHERE c.id IS NULL LIMIT 1`},
-	{name: "card missing review state", query: `SELECT c.id FROM cards c
-		LEFT JOIN review_states rs ON rs.card_id = c.id
-		WHERE c.generation_status <> 'deleted' AND rs.card_id IS NULL LIMIT 1`},
 	{name: "flashcard tag parent", query: `SELECT t.id FROM tags t
 		LEFT JOIN tags p ON p.id = t.parent_id WHERE t.parent_id <> '' AND p.id IS NULL LIMIT 1`},
 	{name: "flashcard tag assignment", query: `SELECT a.id FROM tag_assignments a
@@ -65,6 +60,43 @@ const sourceReferencesReadySQL = `EXISTS (SELECT 1 FROM card_source_refs r
 // 同步期间卡片可能先于卡源或模板到达，模板还必须属于卡源的卡型。
 const cardTemplateReadySQL = `EXISTS (SELECT 1 FROM card_templates t
 	WHERE t.id = c.template_id AND t.schema_id = s.schema_id)`
+
+const cardReviewStateReadySQL = `EXISTS (SELECT 1 FROM review_states rs WHERE rs.card_id = c.id)`
+
+// 同步时卡片和复习状态可能先后到达。只校验本次写入或删除涉及的配对，保留其他卡片的原始排期。
+func validateReviewStateReferences(ctx context.Context, tx *sql.Tx, changes []Change) error {
+	var cardIDs []string
+	for _, change := range changes {
+		r := change.Revision
+		if r != nil && (r.EntityType == EntityCard || r.EntityType == EntityReviewState) {
+			cardIDs = append(cardIDs, r.EntityID)
+		}
+	}
+	if len(cardIDs) == 0 {
+		return nil
+	}
+	ids, err := CanonicalJSON(cardIDs)
+	if err != nil {
+		return err
+	}
+	var cardID string
+	var missingCard bool
+	err = tx.QueryRowContext(ctx, `SELECT affected.value, c.id IS NULL FROM json_each(?) affected
+		LEFT JOIN cards c ON c.id = affected.value
+		LEFT JOIN review_states rs ON rs.card_id = affected.value
+		WHERE (c.id IS NULL AND rs.card_id IS NOT NULL)
+			OR (c.generation_status <> 'deleted' AND rs.card_id IS NULL) LIMIT 1`, string(ids)).Scan(&cardID, &missingCard)
+	if errors.Is(err, sql.ErrNoRows) {
+		return nil
+	}
+	if err != nil {
+		return fmt.Errorf("validate card review state: %w", err)
+	}
+	if missingCard {
+		return fmt.Errorf("flashcard card review state reference is invalid for entity [%s]", cardID)
+	}
+	return fmt.Errorf("flashcard card missing review state reference is invalid for entity [%s]", cardID)
+}
 
 // 只校验本次写入的卡片和涉及的卡源、模板，避免已有的缺失引用阻塞其他卡片复习。
 func validateGeneratedCardReferences(ctx context.Context, tx *sql.Tx, changes []Change) error {

@@ -1,4 +1,6 @@
 {
+	"flashcardCleanupNoReviewState": "Отсутствует состояние повторения",
+	"flashcardCleanupReferencesOnly": "Не удалось завершить проверку исходных блоков. Показаны только ошибки ссылок в карточках",
 	"flashcardCleanupReferences": "Ошибки ссылок в карточках (только для чтения)",
 	"flashcardCleanupNoSource": "Источник карточки не найден",
 	"flashcardCleanupNoTemplate": "Шаблон карточки не найден",

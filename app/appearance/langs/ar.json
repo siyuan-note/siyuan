@@ -1,4 +1,6 @@
 {
+	"flashcardCleanupNoReviewState": "حالة المراجعة مفقودة",
+	"flashcardCleanupReferencesOnly": "تعذر إكمال فحص الكتل المصدرية. تظهر مشكلات مراجع البطاقات التعليمية فقط",
 	"flashcardCleanupReferences": "مشكلات مراجع البطاقات التعليمية (للقراءة فقط)",
 	"flashcardCleanupNoSource": "مصدر البطاقة مفقود",
 	"flashcardCleanupNoTemplate": "قالب البطاقة مفقود",

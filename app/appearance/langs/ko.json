@@ -1,4 +1,6 @@
 {
+	"flashcardCleanupNoReviewState": "복습 상태가 없음",
+	"flashcardCleanupReferencesOnly": "원본 블록 검사를 완료하지 못했습니다. 플래시카드 참조 오류만 표시합니다",
 	"flashcardCleanupReferences": "플래시카드 참조 오류(읽기 전용)",
 	"flashcardCleanupNoSource": "카드 소스를 찾을 수 없음",
 	"flashcardCleanupNoTemplate": "카드 템플릿을 찾을 수 없음",

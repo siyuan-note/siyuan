@@ -1,4 +1,6 @@
 {
+	"flashcardCleanupNoReviewState": "Wiederholungsstatus fehlt",
+	"flashcardCleanupReferencesOnly": "Die Prüfung der Quellblöcke konnte nicht abgeschlossen werden. Nur fehlerhafte Lernkartenverweise werden angezeigt",
 	"flashcardCleanupReferences": "Fehlerhafte Lernkartenverweise (schreibgeschützt)",
 	"flashcardCleanupNoSource": "Kartenquelle fehlt",
 	"flashcardCleanupNoTemplate": "Kartenvorlage fehlt",

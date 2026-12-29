@@ -1,4 +1,6 @@
 {
+	"flashcardCleanupNoReviewState": "ไม่พบสถานะการทบทวน",
+	"flashcardCleanupReferencesOnly": "ตรวจสอบบล็อกต้นทางไม่สำเร็จ แสดงเฉพาะปัญหาการอ้างอิงของแฟลชการ์ด",
 	"flashcardCleanupReferences": "ปัญหาการอ้างอิงของแฟลชการ์ด (อ่านอย่างเดียว)",
 	"flashcardCleanupNoSource": "ไม่พบแหล่งที่มาของบัตร",
 	"flashcardCleanupNoTemplate": "ไม่พบเทมเพลตบัตร",

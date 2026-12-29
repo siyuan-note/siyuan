@@ -1634,6 +1634,8 @@ export type FlashcardV2ImageOcclusionRegionInput = { "height": number; "width": 
 
 export type FlashcardV2ImageOcclusionShapeInput = { "answer"?: string | null; "explanationBlockID"?: string | null; "height"?: number | null; "id"?: string | null; "label"?: string | null; "points"?: Array<FlashcardV2ImageOcclusionPointInput> | null; "type"?: string | null; "width"?: number | null; "x"?: number | null; "y"?: number | null; };
 
+export type FlashcardV2InspectInvalidSourcesRequestInput = { "referencesOnly"?: boolean | null; };
+
 export type FlashcardV2InvalidSource = { "blockIDs": Array<string> | null; "cardCount": number; "reason": "closed" | "missing" | "unknown"; "revisionID": string; "sourceID": string; };
 
 export type FlashcardV2InvalidSourceInput = { "blockIDs"?: Array<string> | null; "cardCount"?: number | null; "reason"?: "closed" | "missing" | "unknown"; "revisionID"?: string | null; "sourceID"?: string | null; };
@@ -1676,7 +1678,7 @@ export type FlashcardV2ReconcileFlashcardSourceRequestInput = { "operationID"?: 
 
 export type FlashcardV2ReconcileResult = { "batch"?: FlashcardV2OperationBatch; "created": Array<string> | null; "unchanged": Array<string> | null; "updated": Array<string> | null; };
 
-export type FlashcardV2ReferenceIssue = { "cardIDs": Array<string> | null; "reason": "missingSource" | "missingTemplate" | "schemaMismatch" | "missingSchema" | "missingPrimaryRef"; "sourceID": string; };
+export type FlashcardV2ReferenceIssue = { "cardIDs": Array<string> | null; "reason": "missingSource" | "missingTemplate" | "schemaMismatch" | "missingSchema" | "missingPrimaryRef" | "missingReviewState"; "sourceID": string; };
 
 export type FlashcardV2ReorderAdvancedSourceRequestInput = { "contentFingerprint": string; "expectedRevisionID": string; "operationID": string; "orderedStepIDs": Array<string>; "sourceID": string; "updatedAt": number; };
 
@@ -7322,14 +7324,16 @@ export interface APIPOSTRoutes {
         authorization?: readonly ["authenticated","admin","writable"];
     };
     /**
-     * 只读检查闪卡引用和原文块。referenceIssues 按卡源 ID 和原因分组，列出对应卡片 ID，
+     * 只读检查闪卡引用和原文块。省略请求体或 referencesOnly 为 false、null 时检查两者。
+     * referencesOnly 为 true 时仅检查本地闪卡引用，不扫描笔记本，sources 为空数组。
+     * referenceIssues 按卡源 ID 和原因分组，列出对应卡片 ID。missingReviewState 表示卡片缺少复习状态，不会自动重置排期。
      * 卡源没有卡片时 cardIDs 为空数组。无引用异常时或旧版内核省略 referenceIssues。引用异常的卡源不会出现在 sources 中，
      * 仅 sources 中原文块确认缺失的卡源可申请删除，删除前重新核验。失败返回 code=-1 和空 data。
      */
     "/api/flashcard/inspectInvalidSources": {
-        request: EmptyRequestInput;
+        request: FlashcardV2InspectInvalidSourcesRequestInput;
         response: { "code": 0; "data": FlashcardV2InvalidSourcesReport; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
-        body: "none";
+        body: "legacyOptional";
         /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
         authorization?: readonly ["authenticated","admin"];
     };

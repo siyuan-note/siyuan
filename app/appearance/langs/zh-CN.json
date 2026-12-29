@@ -1,4 +1,6 @@
 {
+	"flashcardCleanupNoReviewState": "卡片缺少复习状态",
+	"flashcardCleanupReferencesOnly": "未能完成原文块检测，仅显示闪卡引用异常",
 	"flashcardCleanupReferences": "闪卡引用异常（仅供查看）",
 	"flashcardCleanupNoSource": "找不到卡源",
 	"flashcardCleanupNoTemplate": "找不到卡片模板",

@@ -1,4 +1,6 @@
 {
+	"flashcardCleanupNoReviewState": "Chýba stav opakovania",
+	"flashcardCleanupReferencesOnly": "Kontrolu zdrojových blokov sa nepodarilo dokončiť. Zobrazujú sa iba problémy s odkazmi kartičiek",
 	"flashcardCleanupReferences": "Problémy s odkazmi kartičiek (iba na čítanie)",
 	"flashcardCleanupNoSource": "Chýba zdroj karty",
 	"flashcardCleanupNoTemplate": "Chýba šablóna karty",

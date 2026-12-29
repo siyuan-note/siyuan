@@ -1,4 +1,6 @@
 {
+	"flashcardCleanupNoReviewState": "Недостаје стање понављања",
+	"flashcardCleanupReferencesOnly": "Провера изворних блокова није завршена. Приказани су само проблеми са референцама картица",
 	"flashcardCleanupReferences": "Проблеми са референцама картица (само за читање)",
 	"flashcardCleanupNoSource": "Недостаје извор картице",
 	"flashcardCleanupNoTemplate": "Недостаје шаблон картице",

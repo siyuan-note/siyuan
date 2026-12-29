@@ -1,4 +1,6 @@
 {
+	"flashcardCleanupNoReviewState": "復習状態が見つかりません",
+	"flashcardCleanupReferencesOnly": "元のブロックの確認を完了できませんでした。フラッシュカードの参照エラーのみ表示しています",
 	"flashcardCleanupReferences": "フラッシュカードの参照エラー（読み取り専用）",
 	"flashcardCleanupNoSource": "カードソースが見つかりません",
 	"flashcardCleanupNoTemplate": "カードテンプレートが見つかりません",

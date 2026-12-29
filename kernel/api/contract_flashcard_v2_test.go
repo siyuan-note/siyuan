@@ -40,6 +40,15 @@ func compareFlashcardRequest[Request, Data, Legacy any](t *testing.T, endpoint a
 	}
 }
 
+func TestAPIContractFlashcardReferenceInspection(t *testing.T) {
+	for _, body := range []string{"", "{}", `{"referencesOnly":false}`, `{"referencesOnly":null}`, `{"referencesOnly":true}`} {
+		input, err := apicontract.InspectInvalidFlashcardSources.Decode(strings.NewReader(body))
+		if err != nil || input.ReferencesOnly != (body == `{"referencesOnly":true}`) {
+			t.Fatalf("inspectInvalidSources(%s): %+v %v", body, input, err)
+		}
+	}
+}
+
 func TestAPIContractFlashcardMigratedRequestCompatibility(t *testing.T) {
 	request, err := apicontract.QueryFlashcards.Decode(strings.NewReader(
 		`{"options":{"sortBy":"interval","sortDescending":true,"limit":20,"offset":40}}`))
@@ -167,6 +176,7 @@ func TestAPIContractFlashcardMigratedResponseCompatibility(t *testing.T) {
 		flashcardv2.InvalidSourcesReport{Sources: []flashcardv2.InvalidSource{}, ReferenceIssues: []flashcardv2.CardReferenceIssue{
 			{SourceID: "source", Reason: "missingTemplate", CardIDs: []string{"card"}},
 			{SourceID: "empty", Reason: "missingPrimaryRef", CardIDs: []string{}},
+			{SourceID: "pending", Reason: "missingReviewState", CardIDs: []string{"pending-card"}},
 		}})
 	compareFlashcardResponse[apicontract.FlashcardV2ReviewSetCardPage](t, "/api/flashcard/previewReviewSet",
 		flashcardv2.ReviewSetCardPage{CardIDs: []string{"card"}, Total: 1, Cards: []flashcardv2.CardSearchResult{

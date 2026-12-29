@@ -1,4 +1,6 @@
 {
+	"flashcardCleanupNoReviewState": "Stato di ripasso mancante",
+	"flashcardCleanupReferencesOnly": "Impossibile completare il controllo dei blocchi di origine. Vengono mostrati solo i problemi nei riferimenti delle schede",
 	"flashcardCleanupReferences": "Problemi nei riferimenti delle schede (sola lettura)",
 	"flashcardCleanupNoSource": "Origine della scheda mancante",
 	"flashcardCleanupNoTemplate": "Modello della scheda mancante",

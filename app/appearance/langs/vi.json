@@ -1,4 +1,6 @@
 {
+	"flashcardCleanupNoReviewState": "Thiếu trạng thái ôn tập",
+	"flashcardCleanupReferencesOnly": "Không thể hoàn tất kiểm tra các khối nguồn. Chỉ hiển thị lỗi tham chiếu thẻ ghi nhớ",
 	"flashcardCleanupReferences": "Lỗi tham chiếu thẻ ghi nhớ (chỉ đọc)",
 	"flashcardCleanupNoSource": "Không tìm thấy nguồn thẻ",
 	"flashcardCleanupNoTemplate": "Không tìm thấy mẫu thẻ",

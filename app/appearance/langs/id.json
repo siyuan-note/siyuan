@@ -1,4 +1,6 @@
 {
+	"flashcardCleanupNoReviewState": "Status ulasan tidak ditemukan",
+	"flashcardCleanupReferencesOnly": "Pemeriksaan blok sumber tidak dapat diselesaikan. Hanya masalah referensi kartu yang ditampilkan",
 	"flashcardCleanupReferences": "Masalah referensi kartu (hanya baca)",
 	"flashcardCleanupNoSource": "Sumber kartu tidak ditemukan",
 	"flashcardCleanupNoTemplate": "Templat kartu tidak ditemukan",

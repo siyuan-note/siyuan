@@ -1,4 +1,6 @@
 {
+	"flashcardCleanupNoReviewState": "卡片缺少複習狀態",
+	"flashcardCleanupReferencesOnly": "未能完成原文區塊檢測，僅顯示閃卡引用異常",
 	"flashcardCleanupReferences": "閃卡引用異常（僅供檢視）",
 	"flashcardCleanupNoSource": "找不到卡片來源",
 	"flashcardCleanupNoTemplate": "找不到卡片模板",

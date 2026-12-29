@@ -1,4 +1,6 @@
 {
+	"flashcardCleanupNoReviewState": "Falta el estado de repaso",
+	"flashcardCleanupReferencesOnly": "No se pudo completar la comprobación de los bloques de origen. Solo se muestran problemas de referencias de tarjetas",
 	"flashcardCleanupReferences": "Problemas de referencias de tarjetas (solo lectura)",
 	"flashcardCleanupNoSource": "Falta la fuente de la tarjeta",
 	"flashcardCleanupNoTemplate": "Falta la plantilla de la tarjeta",

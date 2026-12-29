@@ -83,6 +83,7 @@ ${selection}
             schemaMismatch: lang.flashcardCleanupSchemaMismatch,
             missingSchema: lang.flashcardCleanupNoSchema,
             missingPrimaryRef: lang.flashcardCleanupNoPrimaryRef,
+            missingReviewState: lang.flashcardCleanupNoReviewState,
         };
         return `<li class="b3-list-item b3-list-item--header"><strong>${lang.flashcardCleanupReferences}</strong></li>` +
             issues.map((issue) => {
@@ -116,13 +117,23 @@ ${selection}
             }, undefined, undefined, undefined, 30000);
         } catch (error) {
             console.warn(error);
-        } finally {
-            busy = false;
-            if (!closed) {
-                if (!succeeded) { result.textContent = lang.flashcardCleanupUnknown; }
-                refresh();
+        }
+        if (!closed && !succeeded) {
+            // 笔记本扫描失败或超时时，仍可独立核对本地闪卡记录，不能沿用旧的清理候选。
+            result.textContent = lang.flashcardCleanupUnknown;
+            try {
+                await fetchPost("/api/flashcard/inspectInvalidSources", {referencesOnly: true}, (response) => {
+                    if (closed) { return; }
+                    sources = [];
+                    list.innerHTML = referenceRows(response.data.referenceIssues) || `<li class="b3-list-item">${lang.emptyContent}</li>`;
+                    result.textContent = lang.flashcardCleanupReferencesOnly;
+                }, undefined, undefined, undefined, 30000);
+            } catch (error) {
+                console.warn(error);
             }
         }
+        busy = false;
+        if (!closed) { refresh(); }
     };
     all.addEventListener("change", () => {
         list.querySelectorAll<HTMLInputElement>("input").forEach((input) => { input.checked = all.checked; });

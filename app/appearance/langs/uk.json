@@ -1,4 +1,6 @@
 {
+	"flashcardCleanupNoReviewState": "Відсутній стан повторення",
+	"flashcardCleanupReferencesOnly": "Не вдалося завершити перевірку вихідних блоків. Показано лише помилки посилань у картках",
 	"flashcardCleanupReferences": "Помилки посилань у картках (лише для читання)",
 	"flashcardCleanupNoSource": "Джерело картки не знайдено",
 	"flashcardCleanupNoTemplate": "Шаблон картки не знайдено",

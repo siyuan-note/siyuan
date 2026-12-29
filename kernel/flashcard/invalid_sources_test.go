@@ -157,7 +157,7 @@ func TestInvalidSourcesReferenceIssuesAreReadOnly(t *testing.T) {
 	defer store.Close()
 	applyGenerationEntities(t, ctx, store, "preset", 1, testSchedulerPreset(legacyPresetID, false, false))
 	ids := map[string][]string{}
-	for _, id := range []string{"healthy", "template", "mismatch", "schema", "ref", "orphan", "empty", "deleted"} {
+	for _, id := range []string{"healthy", "template", "mismatch", "schema", "ref", "orphan", "empty", "deleted", "state"} {
 		created, err := store.CreateBasicSource(ctx, BasicSourceRequest{OperationID: "create-" + id, SourceID: id,
 			BlockIDs: []string{id + "-question", id + "-answer"}, Direction: BasicDirectionBidirectional, CreatedAt: 100})
 		if err != nil || len(created.Cards.Created) != 2 {
@@ -184,6 +184,10 @@ func TestInvalidSourcesReferenceIssuesAreReadOnly(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
+	if _, err = store.projection.db.ExecContext(ctx, `DELETE FROM review_states WHERE card_id = ?
+		OR card_id IN (SELECT id FROM cards WHERE source_id IN ('empty','deleted'))`, ids["state"][0]); err != nil {
+		t.Fatal(err)
+	}
 	exec(`UPDATE cards SET template_id = 'absent' WHERE source_id IN ('template', 'deleted')`)
 	exec(`UPDATE card_sources SET status = 'deleted' WHERE id = 'deleted'`)
 	exec(`UPDATE cards SET source_id = 'absent' WHERE source_id = 'orphan'`)
@@ -203,19 +207,24 @@ func TestInvalidSourcesReferenceIssuesAreReadOnly(t *testing.T) {
 		{SourceID: "ref", Reason: "missingPrimaryRef", CardIDs: ids["ref"]},
 		{SourceID: "schema", Reason: "missingSchema", CardIDs: ids["schema"]},
 		{SourceID: "schema", Reason: "missingTemplate", CardIDs: ids["schema"]},
+		{SourceID: "state", Reason: "missingReviewState", CardIDs: ids["state"][:1]},
 		{SourceID: "template", Reason: "missingTemplate", CardIDs: ids["template"]},
 	}
 	if err != nil || !reflect.DeepEqual(report.ReferenceIssues, want) || len(report.Sources) != 1 || report.Sources[0].SourceID != "healthy" {
 		t.Fatalf("unexpected diagnostics: %+v %v", report, err)
 	}
+	local, err := store.InspectCardReferences(ctx)
+	if err != nil || !reflect.DeepEqual(local.ReferenceIssues, want) || len(local.Sources) != 0 {
+		t.Fatalf("reference-only inspection: %+v %v", local, err)
+	}
 	request := DeleteInvalidSourcesRequest{OperationID: "delete-stale", ChangedAt: 110}
 	for _, source := range preview.Sources {
-		if source.SourceID == "template" {
+		if source.SourceID == "template" || source.SourceID == "state" {
 			request.Sources = append(request.Sources, source)
 		}
 	}
 	result, err := store.DeleteInvalidSources(ctx, request, resolve)
-	if err != nil || len(result.Deleted) != 0 || !reflect.DeepEqual(result.Skipped, []string{"template"}) || before != len(store.journal.Batches()) {
+	if err != nil || len(result.Deleted) != 0 || !reflect.DeepEqual(result.Skipped, []string{"state", "template"}) || before != len(store.journal.Batches()) {
 		t.Fatalf("stale deletion was not blocked: %+v %v", result, err)
 	}
 	exec(`UPDATE card_sources SET primary_ref_id = (SELECT id FROM card_source_refs WHERE source_id = 'ref' LIMIT 1) WHERE id = 'ref'`)

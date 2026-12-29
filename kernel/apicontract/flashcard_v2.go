@@ -519,9 +519,13 @@ type FlashcardV2InvalidSource struct {
 	Reason     FlashcardV2BlockPresence `json:"reason" api:"optional,nullable,enum=closed|missing|unknown"`
 }
 
+type FlashcardV2InspectInvalidSourcesRequest struct {
+	ReferencesOnly bool `json:"referencesOnly" api:"optional,nullable"`
+}
+
 type FlashcardV2ReferenceIssue struct {
 	SourceID string   `json:"sourceID"`
-	Reason   string   `json:"reason" api:"enum=missingSource|missingTemplate|schemaMismatch|missingSchema|missingPrimaryRef"`
+	Reason   string   `json:"reason" api:"enum=missingSource|missingTemplate|schemaMismatch|missingSchema|missingPrimaryRef|missingReviewState"`
 	CardIDs  []string `json:"cardIDs"`
 }
 

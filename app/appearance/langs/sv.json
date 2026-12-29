@@ -1,4 +1,6 @@
 {
+	"flashcardCleanupNoReviewState": "Repetitionsstatus saknas",
+	"flashcardCleanupReferencesOnly": "Kontrollen av källblocken kunde inte slutföras. Endast problem med kortreferenser visas",
 	"flashcardCleanupReferences": "Problem med kortreferenser (skrivskyddat)",
 	"flashcardCleanupNoSource": "Kortkälla saknas",
 	"flashcardCleanupNoTemplate": "Kortmall saknas",

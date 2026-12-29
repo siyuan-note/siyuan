@@ -1,4 +1,6 @@
 {
+	"flashcardCleanupNoReviewState": "Herhalingsstatus ontbreekt",
+	"flashcardCleanupReferencesOnly": "De controle van de bronblokken kon niet worden voltooid. Alleen problemen met kaartverwijzingen worden getoond",
 	"flashcardCleanupReferences": "Problemen met kaartverwijzingen (alleen-lezen)",
 	"flashcardCleanupNoSource": "Kaartbron ontbreekt",
 	"flashcardCleanupNoTemplate": "Kaartsjabloon ontbreekt",

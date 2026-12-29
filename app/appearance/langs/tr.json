@@ -1,4 +1,6 @@
 {
+	"flashcardCleanupNoReviewState": "Tekrar durumu eksik",
+	"flashcardCleanupReferencesOnly": "Kaynak blokların denetimi tamamlanamadı. Yalnızca bilgi kartı referans sorunları gösteriliyor",
 	"flashcardCleanupReferences": "Bilgi kartı referans sorunları (salt okunur)",
 	"flashcardCleanupNoSource": "Kart kaynağı bulunamadı",
 	"flashcardCleanupNoTemplate": "Kart şablonu bulunamadı",

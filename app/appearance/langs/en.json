@@ -1,4 +1,6 @@
 {
+	"flashcardCleanupNoReviewState": "Missing review state",
+	"flashcardCleanupReferencesOnly": "Could not finish checking source blocks. Only flashcard reference issues are shown",
 	"flashcardCleanupReferences": "Flashcard reference issues (read-only)",
 	"flashcardCleanupNoSource": "Card source missing",
 	"flashcardCleanupNoTemplate": "Card template missing",

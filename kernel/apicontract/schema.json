@@ -36135,6 +36135,22 @@
       },
       "additionalProperties": false
     },
+    "FlashcardV2InspectInvalidSourcesRequestInput": {
+      "type": "object",
+      "properties": {
+        "referencesOnly": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
     "FlashcardV2InvalidSource": {
       "type": "object",
       "properties": {
@@ -36894,7 +36910,8 @@
             "missingTemplate",
             "schemaMismatch",
             "missingSchema",
-            "missingPrimaryRef"
+            "missingPrimaryRef",
+            "missingReviewState"
           ]
         },
         "sourceID": {
@@ -178846,9 +178863,9 @@
         "authenticated",
         "admin"
       ],
-      "body": "none",
+      "body": "legacyOptional",
       "request": {
-        "$ref": "#/$defs/EmptyRequestInput"
+        "$ref": "#/$defs/FlashcardV2InspectInvalidSourcesRequestInput"
       },
       "response": {
         "anyOf": [

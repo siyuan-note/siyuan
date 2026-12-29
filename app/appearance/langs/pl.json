@@ -1,4 +1,6 @@
 {
+	"flashcardCleanupNoReviewState": "Brak stanu powtórki",
+	"flashcardCleanupReferencesOnly": "Nie udało się zakończyć sprawdzania bloków źródłowych. Wyświetlane są tylko problemy z odwołaniami fiszek",
 	"flashcardCleanupReferences": "Problemy z odwołaniami fiszek (tylko do odczytu)",
 	"flashcardCleanupNoSource": "Brak źródła karty",
 	"flashcardCleanupNoTemplate": "Brak szablonu karty",

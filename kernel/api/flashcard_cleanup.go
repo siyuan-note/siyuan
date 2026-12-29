@@ -11,8 +11,8 @@ import (
 	"github.com/siyuan-note/siyuan/kernel/model"
 )
 
-var inspectInvalidFlashcardSources = contractHandler(apicontract.InspectInvalidFlashcardSources, func(c *gin.Context, input apicontract.EmptyRequest) apicontract.Response[apicontract.FlashcardV2InvalidSourcesReport] {
-	report, err := model.InspectInvalidFlashcardV2Sources(c.Request.Context())
+var inspectInvalidFlashcardSources = contractHandler(apicontract.InspectInvalidFlashcardSources, func(c *gin.Context, input apicontract.FlashcardV2InspectInvalidSourcesRequest) apicontract.Response[apicontract.FlashcardV2InvalidSourcesReport] {
+	report, err := model.InspectInvalidFlashcardV2Sources(c.Request.Context(), input.ReferencesOnly)
 	if err != nil {
 		return apicontract.Failure[apicontract.FlashcardV2InvalidSourcesReport](-1, err.Error())
 	}

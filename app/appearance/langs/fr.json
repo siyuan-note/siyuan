@@ -1,4 +1,6 @@
 {
+	"flashcardCleanupNoReviewState": "État de révision manquant",
+	"flashcardCleanupReferencesOnly": "La vérification des blocs sources n’a pas pu aboutir. Seuls les problèmes de références des cartes sont affichés",
 	"flashcardCleanupReferences": "Problèmes de références des cartes (lecture seule)",
 	"flashcardCleanupNoSource": "Source de la carte introuvable",
 	"flashcardCleanupNoTemplate": "Modèle de carte introuvable",

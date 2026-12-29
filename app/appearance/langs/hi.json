@@ -1,4 +1,6 @@
 {
+	"flashcardCleanupNoReviewState": "समीक्षा की स्थिति नहीं मिली",
+	"flashcardCleanupReferencesOnly": "स्रोत ब्लॉक की जाँच पूरी नहीं हो सकी। केवल फ़्लैशकार्ड संदर्भ की समस्याएँ दिखाई गई हैं",
 	"flashcardCleanupReferences": "फ़्लैशकार्ड संदर्भ की समस्याएँ (केवल पढ़ने के लिए)",
 	"flashcardCleanupNoSource": "कार्ड का स्रोत नहीं मिला",
 	"flashcardCleanupNoTemplate": "कार्ड का टेम्पलेट नहीं मिला",

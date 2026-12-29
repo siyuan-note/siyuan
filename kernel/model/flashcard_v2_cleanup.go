@@ -24,10 +24,13 @@ import (
 )
 
 // InspectInvalidFlashcardV2Sources 独立核验源文件，不把可重建索引中的缺失作为删除依据。
-func InspectInvalidFlashcardV2Sources(ctx context.Context) (flashcardv2.InvalidSourcesReport, error) {
+func InspectInvalidFlashcardV2Sources(ctx context.Context, referencesOnly bool) (flashcardv2.InvalidSourcesReport, error) {
 	store, err := requireFlashcardV2Store(ctx, false)
 	if err != nil {
 		return flashcardv2.InvalidSourcesReport{}, err
+	}
+	if referencesOnly {
+		return store.InspectCardReferences(ctx)
 	}
 	return store.InspectInvalidSources(ctx, resolveFlashcardBlockPresence)
 }

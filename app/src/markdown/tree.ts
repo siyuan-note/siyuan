@@ -22,10 +22,13 @@ export const createMarkdownTree = (options: {
 }) => {
     const {element, toggles, bridge, text} = options;
     let activeToggle = toggles[0];
-    element.innerHTML = `<div class="markdown-tree__notice" role="status"></div>
+    element.innerHTML = `<strong class="markdown-tree__heading" hidden><span data-position="east" data-tooltip-touch></span></strong>
+<div class="markdown-tree__notice" role="status"></div>
 <div class="markdown-tree__viewport" role="tree" tabindex="0"><div class="b3-list b3-list--background"></div></div>
 <button type="button" class="b3-button b3-button--text markdown-tree__choose"></button>
 <div class="markdown-tree__resize" role="separator" tabindex="0" aria-orientation="vertical"></div>`;
+    const heading = element.querySelector<HTMLElement>(".markdown-tree__heading");
+    const rootName = heading.querySelector("span");
     const notice = element.querySelector<HTMLElement>(".markdown-tree__notice");
     const viewport = element.querySelector<HTMLElement>(".markdown-tree__viewport");
     const list = viewport.firstElementChild as HTMLElement;
@@ -223,7 +226,9 @@ export const createMarkdownTree = (options: {
         state = next;
         if (next.rootId) expanded.add(next.rootId);
         viewport.setAttribute("aria-label", next.rootName ? `${text("markdownFiles")}: ${next.rootName}` : text("markdownFiles"));
-        viewport.dataset.tooltip = next.rootName ?? "";
+        heading.hidden = next.kind !== "ready" || !next.rootName;
+        rootName.textContent = next.rootName ?? "";
+        rootName.dataset.tooltip = rootName.textContent;
         notice.textContent = next.kind === "permission-required" ? text("markdownFolderPermission") :
             next.kind === "blocked" ? text("markdownFolderError") : "";
         notice.hidden = !notice.textContent;

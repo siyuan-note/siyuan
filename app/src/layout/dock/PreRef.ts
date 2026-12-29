@@ -35,7 +35,7 @@ export class PreRef extends Model {
         if (minimize) element.classList.add("dockPanel");
         element.innerHTML = `<div class="${mobile ? "toolbar toolbar--dark" : "block__icons"}">
     <div class="block__logo block__logo--counter fn__flex-1"><span class="fn__ellipsis">${lang.preBlockRef}</span><span class="counter fn__flex-shrink fn__none"></span></div>
-    <input type="search" spellcheck="false" class="b3-text-field search__label fn__none fn__size200" aria-label="${lang.search}" placeholder="${lang.searchPlaceholder}">
+    <input type="search" spellcheck="false" class="b3-text-field search__label fn__none" aria-label="${lang.search}" placeholder="${lang.searchPlaceholder}">
     ${icon("search", lang.search, "iconSearch")}<span class="fn__space"></span>
     ${icon("sort", lang.sort, "iconSort")}
     ${minimize ? '<span class="fn__space"></span>' + icon("min", lang.min, "iconMin") : ""}

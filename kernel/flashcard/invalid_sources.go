@@ -9,6 +9,7 @@ import (
 	"encoding/json"
 	"errors"
 	"reflect"
+	"slices"
 	"sort"
 )
 
@@ -30,8 +31,15 @@ type InvalidSource struct {
 	Reason     BlockPresence `json:"reason"`
 }
 
+type CardReferenceIssue struct {
+	SourceID string   `json:"sourceID"`
+	Reason   string   `json:"reason"`
+	CardIDs  []string `json:"cardIDs"`
+}
+
 type InvalidSourcesReport struct {
-	Sources []InvalidSource `json:"sources"`
+	Sources         []InvalidSource      `json:"sources"`
+	ReferenceIssues []CardReferenceIssue `json:"referenceIssues,omitempty"`
 }
 
 type DeleteInvalidSourcesRequest struct {
@@ -47,6 +55,60 @@ type DeleteInvalidSourcesResult struct {
 
 type ResolveBlockPresence func(context.Context, []string) (map[string]BlockPresence, error)
 
+// 同步时引用可能暂时不完整，直接检查本地记录，避免复习和块依赖查询过滤掉这些卡源。
+func (projection *Projection) cardReferenceIssues(ctx context.Context) ([]CardReferenceIssue, error) {
+	rows, err := projection.db.QueryContext(ctx, `WITH source_issues AS (
+		SELECT s.id AS source_id, 'missingSchema' AS reason FROM card_sources s
+		WHERE s.status IN ('active', 'orphaned') AND NOT EXISTS (SELECT 1 FROM card_schemas WHERE id = s.schema_id)
+		UNION ALL
+		SELECT s.id, 'missingPrimaryRef' FROM card_sources s
+		WHERE s.status IN ('active', 'orphaned') AND NOT EXISTS (
+			SELECT 1 FROM card_source_refs WHERE id = s.primary_ref_id AND source_id = s.id)
+	)
+	SELECT i.source_id, i.reason, COALESCE(c.id, '') AS card_id FROM source_issues i
+	LEFT JOIN cards c ON c.source_id = i.source_id AND c.generation_status <> 'deleted'
+	UNION ALL
+	SELECT c.source_id, CASE WHEN s.id IS NULL THEN 'missingSource'
+		WHEN t.id IS NULL THEN 'missingTemplate' ELSE 'schemaMismatch' END, c.id
+	FROM cards c
+	LEFT JOIN card_sources s ON s.id = c.source_id
+	LEFT JOIN card_templates t ON t.id = c.template_id
+	WHERE c.generation_status <> 'deleted' AND (s.id IS NULL OR s.status IN ('active', 'orphaned'))
+		AND (s.id IS NULL OR t.id IS NULL OR t.schema_id <> s.schema_id)
+	UNION ALL
+	SELECT c.source_id, 'missingReviewState', c.id FROM cards c
+	LEFT JOIN card_sources s ON s.id = c.source_id
+	WHERE c.generation_status <> 'deleted' AND (s.id IS NULL OR s.status IN ('active', 'orphaned'))
+		AND NOT `+cardReviewStateReadySQL+`
+	ORDER BY 1, 2, 3`)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	issues := []CardReferenceIssue{}
+	for rows.Next() {
+		var sourceID, reason, cardID string
+		if err = rows.Scan(&sourceID, &reason, &cardID); err != nil {
+			return nil, err
+		}
+		if len(issues) == 0 || issues[len(issues)-1].SourceID != sourceID || issues[len(issues)-1].Reason != reason {
+			issues = append(issues, CardReferenceIssue{SourceID: sourceID, Reason: reason, CardIDs: []string{}})
+		}
+		if cardID != "" {
+			issue := &issues[len(issues)-1]
+			issue.CardIDs = append(issue.CardIDs, cardID)
+		}
+	}
+	return issues, rows.Err()
+}
+
+// InspectCardReferences 只检查本地闪卡记录，原文块扫描失败时仍可定位引用异常。
+func (store *Store) InspectCardReferences(ctx context.Context) (InvalidSourcesReport, error) {
+	store.mu.Lock()
+	defer store.mu.Unlock()
+	return store.inspectCardReferencesLocked(ctx)
+}
+
 // InspectInvalidSources 在稳定的卡源视图上核验全部必需引用，不改变生成状态。
 func (store *Store) InspectInvalidSources(ctx context.Context, resolve ResolveBlockPresence) (InvalidSourcesReport, error) {
 	store.mu.Lock()
@@ -54,14 +116,32 @@ func (store *Store) InspectInvalidSources(ctx context.Context, resolve ResolveBl
 	return store.inspectInvalidSourcesLocked(ctx, resolve)
 }
 
-func (store *Store) inspectInvalidSourcesLocked(ctx context.Context, resolve ResolveBlockPresence) (InvalidSourcesReport, error) {
+func (store *Store) inspectCardReferencesLocked(ctx context.Context) (InvalidSourcesReport, error) {
 	ret := InvalidSourcesReport{Sources: []InvalidSource{}}
 	if store.closed {
 		return ret, errors.New("flashcard store is closed")
 	}
+	issues, err := store.projection.cardReferenceIssues(ctx)
+	ret.ReferenceIssues = issues
+	return ret, err
+}
+
+func (store *Store) inspectInvalidSourcesLocked(ctx context.Context, resolve ResolveBlockPresence) (InvalidSourcesReport, error) {
+	ret, err := store.inspectCardReferencesLocked(ctx)
+	if err != nil {
+		return ret, err
+	}
 	dependencies, err := store.projection.SourceBlockDependencies(ctx)
 	if err != nil {
 		return ret, err
+	}
+	// 删除前也会重新扫描。即使原文块已缺失，引用异常的卡源也不能作为清理候选。
+	if len(ret.ReferenceIssues) > 0 {
+		protected := make(map[string]bool, len(ret.ReferenceIssues))
+		for _, issue := range ret.ReferenceIssues {
+			protected[issue.SourceID] = true
+		}
+		dependencies = slices.DeleteFunc(dependencies, func(d SourceBlockDependency) bool { return protected[d.SourceID] })
 	}
 	ids := map[string]struct{}{}
 	for _, dependency := range dependencies {

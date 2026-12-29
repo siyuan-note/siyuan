@@ -8,7 +8,7 @@
 		"id": "20240530101000-bgv304g",
 		"title": "拡張機能の開発",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -17,7 +17,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20240530101000-fsbbc8j",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -152,7 +152,7 @@
 					},
 					"Properties": {
 						"id": "20240530101000-iaenqu1",
-						"updated": "20261201155052"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -160,7 +160,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240530101000-82wzq7c",
-								"updated": "20261201155052"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -168,7 +168,7 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20240530101000-8m2dowc",
 									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "プラグイン"
+									"TextMarkTextContent": "プラグインとマーケットプレイス"
 								},
 								{
 									"Type": "NodeText",
@@ -267,21 +267,12 @@
 			"Properties": {
 				"ID": "20240530101000-fykwqee",
 				"id": "20240530101000-uh55ojh",
-				"updated": "20240530101000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "​"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "注意事項"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​:"
+					"Data": "拡張機能を開発する際は、ファイルへのアクセス方法と日記の判定条件に注意してください。"
 				}
 			]
 		},
@@ -292,7 +283,7 @@
 			"Properties": {
 				"ID": "20240530101000-b2725rd",
 				"id": "20240530101000-qnks6ak",
-				"updated": "20261016202856"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -387,7 +378,7 @@
 					"Properties": {
 						"ID": "20240530101000-zxgq11b",
 						"id": "20240530101000-10khdl7",
-						"updated": "20261016202856"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -420,45 +411,45 @@
 							"Properties": {
 								"ID": "20240530101000-hdmojvl",
 								"id": "20240530101000-kkp18xy",
-								"updated": "20260804235500"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeBlockquoteMarker",
 									"Data": ">"
-								}
-							]
-						},
-						{
-							"ID": "20240530101000-srolhfo",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-2fa9u5q",
-								"id": "20240530101000-srolhfo",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "例えば 2026 年 5 月 4 日のデイリーノートなら、属性名は "
 								},
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "custom-dailynote-20260504"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "、値は "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "20260504"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " です"
+									"ID": "20240530101000-srolhfo",
+									"Type": "NodeParagraph",
+									"Properties": {
+										"ID": "20240530101000-2fa9u5q",
+										"id": "20240530101000-srolhfo",
+										"updated": "20261226081200"
+									},
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "例えば 2026 年 5 月 4 日のデイリーノートなら、属性名は "
+										},
+										{
+											"Type": "NodeTextMark",
+											"TextMarkType": "code",
+											"TextMarkTextContent": "custom-dailynote-20260504"
+										},
+										{
+											"Type": "NodeText",
+											"Data": "、値は "
+										},
+										{
+											"Type": "NodeTextMark",
+											"TextMarkType": "code",
+											"TextMarkTextContent": "20260504"
+										},
+										{
+											"Type": "NodeText",
+											"Data": " です"
+										}
+									]
 								}
 							]
 						},

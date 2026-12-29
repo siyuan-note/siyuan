@@ -7,10 +7,13 @@ package model
 import (
 	"encoding/json"
 	"errors"
+	"fmt"
 	"io"
 	"os"
 	"path/filepath"
+	"slices"
 	"testing"
+	"time"
 
 	"github.com/siyuan-note/siyuan/kernel/conf"
 	"github.com/siyuan-note/siyuan/kernel/internal/testutil"
@@ -33,7 +36,7 @@ func setupPluginPublishTest(t *testing.T) func(string) {
 		if err := os.MkdirAll(dir, 0755); err != nil {
 			t.Fatal(err)
 		}
-		manifest := `{"name":"example","version":"1.0.0","minAppVersion":"0.0.1","publish":` + declaration + `}`
+		manifest := `{"name":"example","version":"1.0.0","minAppVersion":"0.0.1","kernels":["all"],"publish":` + declaration + `}`
 		if err := os.WriteFile(filepath.Join(dir, "plugin.json"), []byte(manifest), 0644); err != nil {
 			t.Fatal(err)
 		}
@@ -149,6 +152,84 @@ func TestPluginPublishDataLifecycle(t *testing.T) {
 	}
 	if _, err = LoadPluginPublishData("example"); !errors.Is(err, ErrPluginPublishDenied) {
 		t.Fatalf("reinstall inherited grant: %v", err)
+	}
+}
+
+// 卸载前停止内核插件，此时插件目录仍然存在，并且 onunload 可以调用使用 pluginPublishLock 的接口。
+func TestUninstallPluginStopsKernelPlugin(t *testing.T) {
+	setupPluginPublishTest(t)
+	previous := OnKernelPluginStop
+	t.Cleanup(func() { OnKernelPluginStop = previous })
+	var stopped []string
+	OnKernelPluginStop = func(petal *Petal) {
+		_, err := os.Stat(filepath.Join(util.DataDir, "plugins", petal.Name))
+		stopped = append(stopped, fmt.Sprintf("%s installed=%v listed=%v", petal.Name, err == nil, GetPetalByName(petal.Name) != nil))
+		if !pluginPublishLock.TryLock() {
+			t.Error("the kernel plugin is stopped while pluginPublishLock is held")
+		} else {
+			pluginPublishLock.Unlock()
+		}
+	}
+	if err := UninstallPackage("plugins", "example"); err != nil {
+		t.Fatal(err)
+	}
+	// 第一次停止时 onunload 仍可使用插件的文件；启动全部插件时可能又启动了它，因此从列表中移除之后再次停止。
+	want := []string{"example installed=true listed=true", "example installed=false listed=false"}
+	if !slices.Equal(stopped, want) {
+		t.Fatalf("stopped kernel plugins = %q, want %q", stopped, want)
+	}
+}
+
+// 卸载在删除任何内容之前失败时，已启用的内核插件恢复运行，并且不等待它启动完成，不撤销用户同时进行的停用。
+func TestFailedUninstallRestartsKernelPlugin(t *testing.T) {
+	setupPluginPublishTest(t)
+	start, stop := OnKernelPluginStart, OnKernelPluginStop
+	t.Cleanup(func() { OnKernelPluginStart, OnKernelPluginStop = start, stop })
+	events := make(chan string, 10)
+	loaded := make(chan struct{})
+	OnKernelPluginStart = func(petal *Petal) {
+		events <- "start " + petal.Name + " " + petal.Kernel.JS
+		<-loaded
+	}
+	OnKernelPluginStop = func(petal *Petal) { events <- "stop " + petal.Name }
+	expect := func(want string) {
+		t.Helper()
+		select {
+		case got := <-events:
+			if got != want {
+				t.Fatalf("event = %q, want %q", got, want)
+			}
+		case <-time.After(5 * time.Second):
+			t.Fatalf("no event, want %q", want)
+		}
+	}
+	// 状态文件的位置是非空目录，无法删除。
+	if err := os.MkdirAll(filepath.Join(pluginPublishStatePath("example"), "blocker"), 0755); err != nil {
+		t.Fatal(err)
+	}
+	if err := UninstallPackage("plugins", "example"); err == nil {
+		t.Fatal("uninstall succeeded")
+	}
+	expect("stop example")
+	expect("start example private kernel")
+	// 插件仍在启动时停用它。
+	if _, err := SetPetalEnabled("example", false); err != nil {
+		t.Fatal(err)
+	}
+	expect("stop example")
+	close(loaded)
+	expect("stop example")
+	if petal := GetPetalByName("example"); petal == nil || petal.Enabled {
+		t.Errorf("the plugin was enabled again: %+v", petal)
+	}
+	if err := UninstallPackage("plugins", "example"); err == nil {
+		t.Fatal("uninstall succeeded")
+	}
+	expect("stop example")
+	select {
+	case event := <-events:
+		t.Errorf("event of the disabled plugin: %q", event)
+	case <-time.After(100 * time.Millisecond):
 	}
 }
 

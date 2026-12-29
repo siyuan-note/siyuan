@@ -116,6 +116,12 @@ func (s *pluginSourceWatchState) unregister(name string) {
 	delete(s.entries, name)
 }
 
+func (s *pluginSourceWatchState) registered(name string) bool {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return s.entries[name] != nil
+}
+
 func (s *pluginSourceWatchState) scan() {
 	s.mu.Lock()
 	entries := make(map[string]pluginSourceWatchSnapshot, len(s.entries))

@@ -615,11 +615,35 @@ const syncFixedRowPos = (item: HTMLElement, bodyRect: DOMRect, scrollLeft: numbe
     syncFixedRowScroll(item, scrollLeft);
 };
 
-export const stickyRow = (blockElement: HTMLElement, scrollElement: HTMLElement, status: "top" | "bottom" | "all") => {
-    updateFrozenColumns(blockElement);
+interface IStickyGroup {
+    title: HTMLElement;
+    offset: number;
+    clip: number;
+}
+
+const updateStickyGroup = (block: HTMLElement, group?: IStickyGroup) => {
+    const previous = block.querySelector<HTMLElement>(".av__group-title--sticky");
+    if (previous && previous !== group?.title) {
+        previous.classList.remove("av__group-title--sticky");
+        previous.style.transform = "";
+        previous.style.clipPath = "";
+    }
+    if (group) {
+        if (previous !== group.title) {
+            group.title.classList.add("av__group-title--sticky");
+        }
+        group.title.style.transform = `translateY(${group.offset}px)`;
+        group.title.style.clipPath = group.clip > 0 ? `inset(${group.clip}px 0 0)` : "";
+    }
+};
+
+export const stickyRow = (blockElement: HTMLElement, scrollElement: HTMLElement, status: "top" | "bottom" | "all",
+                          scrollOnly = false) => {
+    updateFrozenColumns(blockElement, scrollOnly);
     // 内部滚动的反链数据库不使用相对窗口固定的表头，避免占位和固定坐标干扰内部布局。
     const skipFixed = blockElement.classList.contains("av--backlink") || hasTopClosestByAttribute(blockElement, "fold", "1");
     if (skipFixed) {
+        updateStickyGroup(blockElement);
         const viewsElement = blockElement.querySelector(".av__views") as HTMLElement;
         if (viewsElement) {
             removeFixedRow(viewsElement, "av__views--fixed", "av__views-placeholder");
@@ -673,7 +697,8 @@ export const stickyRow = (blockElement: HTMLElement, scrollElement: HTMLElement,
                 viewsElement.style.width = width;
             }
         }
-        const height = viewsElement.offsetHeight;
+        // 高分屏上工具栏高度可能包含半个 CSS 像素，取整会在工具栏和表头之间露出滚动的内容。
+        const height = placeholderElement === viewsElement ? viewsRect.height : viewsElement.getBoundingClientRect().height;
         if (placeholderElement !== viewsElement && placeholderElement.style.height !== height + "px") {
             placeholderElement.style.height = height + "px";
         }
@@ -693,11 +718,34 @@ export const stickyRow = (blockElement: HTMLElement, scrollElement: HTMLElement,
         }
     }
 
+    // 标题留在原位参与排版，保留横向吸附和折叠、新增操作依赖的相邻关系。
+    // 用未移动的分组内容上沿计算位移。组末让标题和列头一起退出，避免遮挡下一组。
+    let stickyGroup: IStickyGroup | undefined;
+    const measureGroup = (body: HTMLElement, rect: DOMRect, headerHeight: number) => {
+        const title = body.previousElementSibling;
+        if (stickyGroup || rect.bottom <= headerStickyTop || rect.top >= elementRect.bottom || !(title instanceof HTMLElement) ||
+            !title.classList.contains("av__group-title")) {
+            return headerStickyTop;
+        }
+        const target = headerStickyTop + title.getBoundingClientRect().height;
+        // 窄屏下长标题可能换行，无法为内容留出空间时只保留原有固定栏。
+        if (target + headerHeight >= elementRect.bottom) {
+            return headerStickyTop;
+        }
+        const bottom = Math.min(target, rect.bottom - headerHeight);
+        if (bottom > rect.top) {
+            stickyGroup = {title, offset: bottom - rect.top, clip: target - bottom};
+            return bottom;
+        }
+        return headerStickyTop;
+    };
+
     // 第一遍：纯读取，收集每个 header/footer 的几何与判定结果
     const headerTasks: Array<{
         item: HTMLElement;
         bodyRect: DOMRect;
         headerH: number;
+        top: number;
         shouldFix: boolean;
     }> = [];
     const footerTasks: Array<{
@@ -710,14 +758,24 @@ export const stickyRow = (blockElement: HTMLElement, scrollElement: HTMLElement,
         blockElement.querySelectorAll(".av__row--header").forEach((item: HTMLElement) => {
             const body = item.parentElement as HTMLElement;
             const bodyRect = body.getBoundingClientRect();
-            const headerH = item.offsetHeight;
+            const headerH = item.getBoundingClientRect().height;
+            const top = measureGroup(body, bodyRect, headerH);
             headerTasks.push({
                 item,
                 bodyRect,
                 headerH,
-                shouldFix: bodyRect.top < headerStickyTop && bodyRect.bottom > headerStickyTop,
+                top,
+                shouldFix: bodyRect.top < top && bodyRect.bottom > headerStickyTop,
             });
         });
+    } else if (doTop && (blockElement.dataset.avType === "list" || blockElement.dataset.avType === "gallery")) {
+        for (const body of blockElement.querySelectorAll<HTMLElement>(".av__group-title + .av__body:not(.fn__none)")) {
+            const rect = body.getBoundingClientRect();
+            if (rect.bottom > headerStickyTop) {
+                measureGroup(body, rect, 0);
+                break;
+            }
+        }
     }
     if (doBottom && isTable) {
         blockElement.querySelectorAll(".av__row--footer").forEach((item: HTMLElement) => {
@@ -741,6 +799,9 @@ export const stickyRow = (blockElement: HTMLElement, scrollElement: HTMLElement,
     }
 
     // 第二遍：应用固定栏位置。
+    if (doTop) {
+        updateStickyGroup(blockElement, stickyGroup);
+    }
     const fixedRows: HTMLElement[] = [];
     const stickyBottom = Math.round(window.innerHeight - elementRect.bottom);
     if (viewsTask) {
@@ -761,9 +822,7 @@ export const stickyRow = (blockElement: HTMLElement, scrollElement: HTMLElement,
             if (!item.classList.contains("av__row--header--fixed")) {
                 addFixedRow(item, "av__row--header--fixed", "av__row--header-placeholder", headerH, Math.round(bodyRect.width));
             }
-            item.style.top = bodyRect.bottom < headerStickyTop + headerH
-                ? Math.round(bodyRect.bottom - headerH) + "px"
-                : headerStickyTop + "px";
+            item.style.top = Math.min(task.top, bodyRect.bottom - headerH) + "px";
             syncFixedRowPos(item, bodyRect, scrollLeft);
             fixedRows.push(item);
         } else {

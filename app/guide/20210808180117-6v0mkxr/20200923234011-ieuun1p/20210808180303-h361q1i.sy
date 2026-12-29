@@ -7,7 +7,7 @@
 		"id": "20210808180303-h361q1i",
 		"title": "Editor",
 		"type": "doc",
-		"updated": "20261128142325"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128142325-6pwlqsc",
-				"updated": "20261128142325"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -53,12 +53,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128142325-ovndd7p",
-				"updated": "20261128142325"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "To move a paragraph or change its block type, see “Select and operate content blocks”. For text formatting, see “Formatting elements”."
+					"Data": "Drag the block icon to the left of a paragraph to move the entire paragraph. Its menu lets you turn the paragraph into a heading, a list or another kind of block."
 				}
 			]
 		},
@@ -67,7 +67,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240508004216-2xo697q",
-				"updated": "20240508004216"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -75,7 +75,7 @@
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20200924093441-ft2rhps",
 					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Formatting elements"
+					"TextMarkTextContent": "Markdown and formatting"
 				}
 			]
 		},
@@ -84,7 +84,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260830213256-hfs4974",
-				"updated": "20260830213256"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -92,7 +92,7 @@
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20260830213256-fgl32qu",
 					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Select and operate content blocks"
+					"TextMarkTextContent": "Select and work with blocks"
 				}
 			]
 		},
@@ -118,7 +118,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240508004216-4uhl2nh",
-				"updated": "20260809232000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -126,7 +126,24 @@
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20221016204105-qx2aq0g",
 					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Heading and list layout"
+					"TextMarkTextContent": "Combine headings and lists"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-548hqiu",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-548hqiu",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261226081200-6anianf",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Mind maps"
 				}
 			]
 		},
@@ -153,67 +170,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260920102915-4hhz1ko",
-				"updated": "20260920102915"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Spell Check"
-				}
-			]
-		},
-		{
-			"ID": "20260920102915-3kq9ofr",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260920102915-3kq9ofr",
-				"updated": "20260920102915"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Enable this feature in "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Settings"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Editor"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Spell Check"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". Misspelled words are marked with wavy underlines."
-				}
-			]
-		},
-		{
-			"ID": "20260920102915-8dfar3l",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260920102915-8dfar3l",
-				"updated": "20260920102915"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "On desktop, right-click an underlined word to choose a correction or add the word to your dictionary."
+					"Data": "Spell check"
 				}
 			]
 		},
@@ -222,12 +184,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260920102915-kl8nygu",
-				"updated": "20260920102915"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Browser: enable spell checking and select the languages to check in your browser settings. In Chrome, hold "
+					"Data": "When using SiYuan in Chrome, select the spellcheck languages in the browser settings. Hold "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -236,21 +198,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " and right-click an underlined word to open the browser's native spelling menu."
-				}
-			]
-		},
-		{
-			"ID": "20260920102915-7eun9ey",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260920102915-7eun9ey",
-				"updated": "20260920102915"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "If underlines don’t appear, click in the text and wait a moment."
+					"Data": " and right-click an underlined word to open Chrome’s spelling suggestions."
 				}
 			]
 		},
@@ -260,7 +208,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260928091724-mshqwvb",
-				"updated": "20261024164212"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -274,12 +222,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260927164841-n9zgr7r",
-				"updated": "20261024164212"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "On mobile, open "
+					"Data": "On mobile, the slash menu requires an active custom profile with the menu enabled in "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -302,99 +250,119 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Controls"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
 					"TextMarkTextContent": "Menu and button visibility and order"
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", turn on the slash menu in a custom profile and activate the profile."
+					"Data": "."
 				}
 			]
 		},
 		{
-			"ID": "20261024164212-9kmphmj",
+			"ID": "20261024163013-3cctil8",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024163013-3cctil8",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Customize menu profiles"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20260927164841-clwu05c",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261024164212-9kmphmj",
+				"id": "20260927164841-clwu05c",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "New empty workspaces use the Full profile by default. You can switch to Simple on the welcome screen."
+				}
+			]
+		},
+		{
+			"ID": "20261024161816-5rsqqov",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024161816-5rsqqov",
+				"updated": "20261030103731"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "To customize the menus, copy a built-in profile, edit the copy and activate it. Profiles are local to this device."
+				}
+			]
+		},
+		{
+			"ID": "20261024161816-clrr7ge",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024161816-clrr7ge",
+				"updated": "20261024161816"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Profiles based on Simple or Full inherit new defaults unless you’ve changed the order or visibility yourself."
+				}
+			]
+		},
+		{
+			"ID": "20261024161816-aog0a1w",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024161816-aog0a1w",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Clear the search box before reordering menu items or resetting their order."
+				}
+			]
+		},
+		{
+			"ID": "20261024164212-hm3f99e",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024164212-hm3f99e",
 				"updated": "20261024164212"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "By default the slash menu is on for desktop and off for mobile."
+					"Data": "Resetting the order keeps visibility and dock positions intact."
 				}
 			]
 		},
 		{
-			"ID": "20261020212341-1sz2i9r",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261020212341-1sz2i9r",
-				"updated": "20261128144607"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Backlinks at the bottom of documents"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20261020212341-idextig",
+			"ID": "20261226081200-gcefjvx",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261020212341-idextig",
-				"updated": "20261128144607"
+				"id": "20261226081200-gcefjvx",
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Enable "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Settings"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Editor"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Bidirectional Links"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Show the backlinks panel at the bottom of the document"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to see backlinks and mentions at the end of a document. The panel stays hidden when there are no results. Set "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Backlink content font size"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " on the same page to change the size of expanded text. Use 0 for the default."
+					"Data": "Activate an imported profile to use it. Importing leaves your existing profiles and current selection intact."
 				}
 			]
 		},
@@ -403,7 +371,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128142325-wkdlkui",
-				"updated": "20261128142325"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -425,69 +393,9 @@
 			},
 			"Properties": {
 				"id": "20210419175558-p7doxbn",
-				"updated": "20261128144607"
+				"updated": "20261226140651"
 			},
 			"Children": [
-				{
-					"ID": "20210419175558-f0dh89l",
-					"Type": "NodeListItem",
-					"Data": "*",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20210419175558-f0dh89l"
-					},
-					"Children": [
-						{
-							"ID": "20210419175558-rr763ws",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20210419175558-rr763ws"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Move paragraphs, images and lists as individual blocks"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20210419175558-931w9pb",
-					"Type": "NodeListItem",
-					"Data": "*",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20210419175558-931w9pb"
-					},
-					"Children": [
-						{
-							"ID": "20210419175558-1vwlm9o",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20210419175558-1vwlm9o"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Indent nested list items or align them with their parent"
-								}
-							]
-						}
-					]
-				},
 				{
 					"ID": "20210419175558-oorcy24",
 					"Type": "NodeListItem",
@@ -501,7 +409,7 @@
 					},
 					"Properties": {
 						"id": "20210419175558-oorcy24",
-						"updated": "20260809232000"
+						"updated": "20261226140651"
 					},
 					"Children": [
 						{
@@ -509,12 +417,19 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20210419175558-7s6a7wb",
-								"updated": "20260809232000"
+								"updated": "20261226140651"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Focus on a heading to see just that section"
+									"Data": "Split a section into a new document or "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20210104091550-5sh49go",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "merge one document into another"
 								}
 							]
 						}
@@ -532,19 +447,28 @@
 						"Num": -1
 					},
 					"Properties": {
-						"id": "20210419175558-zqid77i"
+						"id": "20210419175558-zqid77i",
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
 							"ID": "20210419175558-b3vziix",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20210419175558-b3vziix"
+								"id": "20210419175558-b3vziix",
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Long documents load in sections as you scroll"
+									"Data": "Show the hierarchy of sections with "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20210604225720-p4ywemu",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "automatic heading numbers"
 								}
 							]
 						}
@@ -584,128 +508,126 @@
 			]
 		},
 		{
-			"ID": "20261024163013-3cctil8",
+			"ID": "20261226081200-gnihjnb",
 			"Type": "NodeHeading",
 			"Properties": {
-				"id": "20261024163013-3cctil8",
-				"updated": "20261128142325"
+				"id": "20261226081200-gnihjnb",
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Customize menu profiles"
+					"Data": "Read long documents"
 				}
 			],
-			"HeadingLevel": 3
+			"HeadingLevel": 2
 		},
 		{
-			"ID": "20260927164841-clwu05c",
+			"ID": "20261226081200-hb4jad6",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260927164841-clwu05c",
-				"updated": "20261024161816"
+				"id": "20261226081200-hb4jad6",
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20210428225947-bkizd86",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Focus on a heading"
+				},
+				{
 					"Type": "NodeText",
-					"Data": "If you skip profile selection in a new empty workspace, SiYuan uses Full. Clear the search box before reordering items."
+					"Data": " to read one section. Dragging a heading in the outline moves the entire section."
 				}
 			]
 		},
 		{
-			"ID": "20261024161816-5rsqqov",
+			"ID": "20261226081200-l0qneki",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261024161816-5rsqqov",
-				"updated": "20261030103731"
+				"id": "20261226081200-l0qneki",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "To customize the menus, copy a built-in profile, edit the copy and activate it. Profiles are local to this device."
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-clrr7ge",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161816-clrr7ge",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Profiles based on Simple or Full inherit new defaults unless you’ve changed the order or visibility yourself."
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-aog0a1w",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161816-aog0a1w",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Clear the search box to reset the order at one level or across all menus."
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-hm3f99e",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-hm3f99e",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Resetting the order keeps visibility and dock positions intact."
-				}
-			]
-		},
-		{
-			"ID": "20261107104457-nrq65rr",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261107104457-nrq65rr",
-				"updated": "20261107224449"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "To simplify reference search results, hide any of the options "
+					"Data": "SiYuan loads long documents in sections. Before selecting text across sections that haven’t loaded, choose "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "New Doc"
+					"TextMarkTextContent": "More"
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", "
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Create sub doc"
+					"TextMarkTextContent": "Load all content"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " and "
+					"Data": ". If you scroll back and forth, "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Choose location and create document"
+					"TextMarkTextContent": "More"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " under "
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Keep loaded content"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " reduces reloading at the cost of more memory."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-00pk0sy",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-00pk0sy",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Avoid accidental edits"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261226081200-t1odwgq",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-t1odwgq",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "To lock only one document’s body, turn off "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -719,11 +641,52 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Ref"
+					"TextMarkTextContent": "Behavior"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " in your custom profile."
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Read-only mode"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " globally, then enable "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "More"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Read-only mode"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in that document."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-u0pgex4",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-u0pgex4",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "This lock prevents accidental typing in the document body. You can still change titles, replace text across documents or write through the API."
 				}
 			]
 		}

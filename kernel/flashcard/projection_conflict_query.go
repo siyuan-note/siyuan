@@ -14,7 +14,11 @@ import (
 
 // CardHasUnresolvedConflict 检查会影响评分、队列或管理语义的全部当前依赖冲突。
 func (projection *Projection) CardHasUnresolvedConflict(ctx context.Context, cardID string) (bool, error) {
-	conflict := unresolvedCardConflict()
+	return projection.cardHasConflict(ctx, cardID, false)
+}
+
+func (projection *Projection) cardHasConflict(ctx context.Context, cardID string, forStudy bool) (bool, error) {
+	conflict := unresolvedCardConflict(forStudy)
 	var found bool
 	err := projection.db.QueryRowContext(ctx, "SELECT "+conflict.sql+` FROM cards c
 		JOIN card_sources s ON s.id = c.source_id WHERE c.id = ?`, append(conflict.args, cardID)...).Scan(&found)

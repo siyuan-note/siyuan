@@ -369,7 +369,8 @@ func resetDuplicateBlocksOnFileSysBeforeWrite(beforeWrite func(*parse.Tree)) err
 					return writeErr
 				}
 			}
-			if !duplicateRoot && (needOverwrite || !indexRepairIdentitiesMatch(tree)) {
+			// 已关闭的笔记本仍参与重复 ID 检查，但没有块树是正常状态，重新打开时才建索引。
+			if !duplicateRoot && (needOverwrite || (!box.Closed && !indexRepairIdentitiesMatch(tree))) {
 				var mirrors []*ast.Node
 				ast.Walk(tree.Root, func(node *ast.Node, entering bool) ast.WalkStatus {
 					if entering && node.Type == ast.NodeAttributeView {
@@ -379,6 +380,9 @@ func resetDuplicateBlocksOnFileSysBeforeWrite(beforeWrite func(*parse.Tree)) err
 				})
 				if err := av.AddCopiedBlockRels(boundary, mirrors); err != nil {
 					return err
+				}
+				if box.Closed {
+					return nil
 				}
 				// Queue recovery before publishing the new block identities. If interrupted before
 				// this point, the next scan still sees the source/index mismatch, even at equal timestamps.

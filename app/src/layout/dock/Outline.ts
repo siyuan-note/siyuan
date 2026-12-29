@@ -41,7 +41,7 @@ import {
 } from "../../protyle/util/headingNumberCore";
 import {applyHeadingLevelUpdates, getHeadingLevelUpdateOperations} from "../../protyle/util/headingTransform";
 import {syncDocTitleIAL} from "../../protyle/util/docTitleIAL";
-import {canBatchConvertHeadings, showHeadingBatchDialog} from "../../protyle/util/headingBatch";
+import {canEditOutline, showHeadingBatchDialog} from "../../protyle/util/headingBatch";
 import {waitForPendingTransactions} from "../../protyle/util/transactionQueue";
 import {renderDocumentTitlePreview} from "../../protyle/header/documentTitlePreview";
 
@@ -83,7 +83,7 @@ export class Outline extends Model {
         }
         options.tab.panelElement.innerHTML = `<div class="block__icons fn__hidescrollbar">
     <div class="block__logo fn__flex-1">${window.siyuan.languages.outline}</div>
-    <input spellcheck="false" class="b3-text-field search__label fn__none fn__size200" placeholder="${window.siyuan.languages.searchPlaceholder}" />
+    <input spellcheck="false" class="b3-text-field search__label fn__none" placeholder="${window.siyuan.languages.searchPlaceholder}" />
     <span data-type="search" class="block__icon ariaLabel" data-position="north" aria-label="${window.siyuan.languages.search}">
         <svg><use xlink:href='#iconSearch'></use></svg>
     </span>
@@ -1023,7 +1023,21 @@ export class Outline extends Model {
 
                 window.siyuan.menus.menu.element.setAttribute("data-name", Constants.MENU_OUTLINE_CONTEXT);
                 const id = element.getAttribute("data-node-id");
-                if (!window.siyuan.config.readonly) {
+                const rootID = this.blockId;
+                const protyle = getAllModels().editor.find(item =>
+                    item.editor.protyle.block.rootID === rootID)?.editor.protyle;
+                const canEdit = () => rootID === this.blockId && protyle?.element.isConnected &&
+                    canEditOutline(protyle, rootID, this.isPreview);
+                const getEditableBlock = () => {
+                    if (!canEdit()) {
+                        return;
+                    }
+                    const blockElement = protyle.wysiwyg.element.querySelector<HTMLElement>(`[data-node-id="${id}"]`);
+                    if (blockElement) {
+                        return {protyle, blockElement};
+                    }
+                };
+                if (canEdit()) {
                     // 升级
                     if (currentLevel > 1) {
                         window.siyuan.menus.menu.append(new MenuItem({
@@ -1031,7 +1045,7 @@ export class Outline extends Model {
                             icon: "iconUp",
                             label: window.siyuan.languages.upgrade,
                             click: () => {
-                                const data = this.getProtyleAndBlockElement(element);
+                                const data = getEditableBlock();
                                 if (data) {
                                     turnsIntoTransaction({
                                         protyle: data.protyle,
@@ -1051,7 +1065,7 @@ export class Outline extends Model {
                             icon: "iconDown",
                             label: window.siyuan.languages.downgrade,
                             click: () => {
-                                const data = this.getProtyleAndBlockElement(element);
+                                const data = getEditableBlock();
                                 if (data) {
                                     turnsIntoTransaction({
                                         protyle: data.protyle,
@@ -1076,25 +1090,11 @@ export class Outline extends Model {
                         });
                     });
                     const headingSubMenu = [];
-                    if (currentLevel !== 1) {
-                        headingSubMenu.push(this.genHeadingTransform(id, 1));
+                    for (let level = 1; level <= 6; level++) {
+                        if (level !== currentLevel) {
+                            headingSubMenu.push(this.genHeadingTransform(id, level, protyle, canEdit));
+                        }
                     }
-                    if (currentLevel !== 2) {
-                        headingSubMenu.push(this.genHeadingTransform(id, 2));
-                    }
-                    if (currentLevel !== 3) {
-                        headingSubMenu.push(this.genHeadingTransform(id, 3));
-                    }
-                    if (currentLevel !== 4) {
-                        headingSubMenu.push(this.genHeadingTransform(id, 4));
-                    }
-                    if (currentLevel !== 5) {
-                        headingSubMenu.push(this.genHeadingTransform(id, 5));
-                    }
-                    if (currentLevel !== 6) {
-                        headingSubMenu.push(this.genHeadingTransform(id, 6));
-                    }
-
                     if (headingSubMenu.length > 0) {
                         window.siyuan.menus.menu.append(new MenuItem({
                             id: "tWithSubtitle",
@@ -1105,17 +1105,13 @@ export class Outline extends Model {
                         }).element);
                     }
 
-                    const rootID = this.blockId;
                     window.siyuan.menus.menu.append(new MenuItem({
                         id: "headingBatch",
                         icon: "iconHeadings",
                         label: window.siyuan.languages.headingBatch,
                         click: () => {
-                            const protyle = getAllModels().editor.find(item =>
-                                item.editor.protyle.block.rootID === rootID)?.editor.protyle;
-                            if (canBatchConvertHeadings(protyle, rootID, this.isPreview)) {
-                                void showHeadingBatchDialog(protyle, () => rootID === this.blockId &&
-                                    canBatchConvertHeadings(protyle, rootID, this.isPreview) && protyle.element.isConnected);
+                            if (canEdit()) {
+                                void showHeadingBatchDialog(protyle, canEdit);
                             }
                         }
                     }).element);
@@ -1127,7 +1123,7 @@ export class Outline extends Model {
                         icon: "iconBefore",
                         label: window.siyuan.languages.insertSameLevelHeadingBefore,
                         click: () => {
-                            const data = this.getProtyleAndBlockElement(element);
+                            const data = getEditableBlock();
                             if (!data) {
                                 return;
                             }
@@ -1160,7 +1156,7 @@ export class Outline extends Model {
                             fetchPost("/api/block/getHeadingDeleteTransaction", {
                                 id,
                             }, (deleteResponse) => {
-                                const data = this.getProtyleAndBlockElement(element);
+                                const data = getEditableBlock();
                                 if (!data || !deleteResponse.data?.doOperations?.length) {
                                     return;
                                 }
@@ -1214,7 +1210,7 @@ export class Outline extends Model {
                                     });
 
 
-                                    const data = this.getProtyleAndBlockElement(element);
+                                    const data = getEditableBlock();
                                     if (!data) {
                                         return;
                                     }
@@ -1250,24 +1246,29 @@ export class Outline extends Model {
                     icon: "iconCopy",
                     label: `${window.siyuan.languages.copy} ${window.siyuan.languages.headings1}`,
                     click: () => {
-                        const data = this.getProtyleAndBlockElement(element);
+                        if (!protyle) {
+                            return;
+                        }
                         fetchPost("/api/block/getHeadingChildrenDOM", {
                             id,
                             removeFoldAttr: false
                         }, async (response) => {
-                            await writeBlockDOMClipboard(data.protyle.lute, response.data);
+                            await writeBlockDOMClipboard(protyle.lute, response.data);
                         });
                     }
                 }).element);
 
-                if (!window.siyuan.config.readonly) {
+                if (canEdit()) {
                     // 剪切带子标题
                     window.siyuan.menus.menu.append(new MenuItem({
                         id: "cutHeadings1",
                         icon: "iconCut",
                         label: `${window.siyuan.languages.cut} ${window.siyuan.languages.headings1}`,
                         click: () => {
-                            const data = this.getProtyleAndBlockElement(element);
+                            const data = getEditableBlock();
+                            if (!data) {
+                                return;
+                            }
                             fetchPost("/api/block/getHeadingChildrenDOM", {
                                 id,
                                 removeFoldAttr: false
@@ -1286,13 +1287,13 @@ export class Outline extends Model {
                                     }, data.protyle)) {
                                         return;
                                     }
-                                    if (!data.protyle.wysiwyg.element.querySelector(`[data-node-id="${id}"]`)) {
+                                    if (!getEditableBlock()) {
                                         return;
                                     }
                                     if (!await writeBlockDOMClipboard(data.protyle.lute, response.data)) {
                                         return;
                                     }
-                                    if (!data.protyle.wysiwyg.element.querySelector(`[data-node-id="${id}"]`)) {
+                                    if (!getEditableBlock()) {
                                         return;
                                     }
                                     headingTransaction.doOperations.forEach((operation: IOperation) => {
@@ -1328,7 +1329,10 @@ export class Outline extends Model {
                         icon: "iconTrashcan",
                         label: `${window.siyuan.languages.delete} ${window.siyuan.languages.headings1}`,
                         click: () => {
-                            const data = this.getProtyleAndBlockElement(element);
+                            const data = getEditableBlock();
+                            if (!data) {
+                                return;
+                            }
                             fetchPost("/api/block/getHeadingDeleteTransaction", {
                                 id,
                             }, async (response) => {
@@ -1342,7 +1346,7 @@ export class Outline extends Model {
                                 }, data.protyle)) {
                                     return;
                                 }
-                                if (!data.protyle.wysiwyg.element.querySelector(`[data-node-id="${id}"]`)) {
+                                if (!getEditableBlock()) {
                                     return;
                                 }
                                 headingTransaction.doOperations.forEach((operation: IOperation) => {
@@ -1436,53 +1440,24 @@ export class Outline extends Model {
         });
     }
 
-    private getProtyleAndBlockElement(element: HTMLElement) {
-        const id = element.getAttribute("data-node-id");
-        let protyle: IProtyle;
-        let blockElement: HTMLElement;
-        getAllModels().editor.find(editItem => {
-            if (editItem.editor.protyle.block.rootID === this.blockId) {
-                protyle = editItem.editor.protyle;
-                blockElement = protyle.wysiwyg.element.querySelector(`[data-node-id="${id}"]`);
-                return true;
-            }
-        });
-
-        if (!protyle || !blockElement) {
-            return;
-        }
-        return {
-            protyle, blockElement
-        };
-    }
-
     /**
      * 生成标题级别转换菜单项
      */
-    private genHeadingTransform(id: string, level: number) {
+    private genHeadingTransform(id: string, level: number, protyle: IProtyle, canEdit: () => boolean) {
         return {
             id: "heading" + level,
             iconHTML: "",
             icon: "iconHeading" + level,
             label: window.siyuan.languages["heading" + level],
             click: () => {
-                let protyle: IProtyle;
-                getAllModels().editor.find(editItem => {
-                    if (editItem.editor.protyle.block.rootID === this.blockId) {
-                        protyle = editItem.editor.protyle;
-                        return true;
-                    }
-                });
-
-                if (!protyle) {
+                if (!canEdit()) {
                     return;
                 }
-
                 fetchPost("/api/block/getHeadingLevelTransaction", {
                     id,
                     level
                 }, (response) => {
-                    if (!response.data?.doOperations?.length) {
+                    if (!canEdit() || !response.data?.doOperations?.length || !response.data.undoOperations) {
                         return;
                     }
                     applyHeadingLevelUpdates(protyle, response.data.doOperations, mathRender);
@@ -1495,7 +1470,9 @@ export class Outline extends Model {
                         operation.action === "unfoldHeading");
                     transaction(protyle, response.data.doOperations, response.data.undoOperations, hasUnfoldOperation ? {
                         callback() {
-                            applyHeadingLevelUpdates(protyle, childUpdateOperations, mathRender);
+                            if (canEdit()) {
+                                applyHeadingLevelUpdates(protyle, childUpdateOperations, mathRender);
+                            }
                         }
                     } : undefined);
                 });

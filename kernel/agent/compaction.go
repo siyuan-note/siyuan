@@ -47,6 +47,7 @@ func isContextOverflow(err error) bool {
 	return kernelModel.BuiltinAIErrorReason(err) == "TEXT_LIMIT" ||
 		strings.Contains(msg, "context_length_exceeded") ||
 		strings.Contains(msg, "maximum context length") ||
+		strings.Contains(msg, "prompt is longer than the context length") ||
 		strings.Contains(msg, "reduce the length") ||
 		strings.Contains(msg, "too many tokens") ||
 		strings.Contains(msg, "input is too long") ||

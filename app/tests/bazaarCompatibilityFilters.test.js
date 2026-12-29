@@ -23,7 +23,8 @@ const compileSources = () => {
     const object = declaration(source, "bazaar").declarationList.declarations[0].initializer;
     const methods = ["_activateMount", "_invalidateMount", "_captureMount", "_beginBazaarRequest",
         "_isMountCurrent", "_isBazaarRequestCurrent", "genHTML", "_genCardHTML", "_genPackageIconHTML",
-        "_sortDownloadedPackages", "_preserveDownloadedOrder", "_reorderDownloadedCards", "_genPluginDragHTML",
+        "_getDownloadedSortValue", "_updateDownloadedSortSelect", "_sortDownloadedPackages",
+        "_preserveDownloadedOrder", "_reorderDownloadedCards", "_genPluginDragHTML",
         "_genFundingHTML", "_genIncompatibleChipHTML", "_genDeprecatedChipHTML", "_genUpdateButtonHTML",
         "_genUpdateButtonAriaLabel", "_cacheBazaarDeprecations", "_initBazaarPanel", "_getDetailKey",
         "_getPackageDetail", "_stopBazaarCardWatcher", "_disposeBazaarCardRender", "_isBazaarCardRenderCurrent",
@@ -425,7 +426,13 @@ const runInteractionCases = async () => {
     assert.equal(currentState.cursor, 25);
     const list = bazaar.element.querySelector("#configBazaarDownloaded");
     const sort = bazaar.element.querySelector('[data-type="downloaded-sort"]');
-    const plugins = ["alpha", "beta", "gamma"].map(name => ({name}));
+    assert.equal(sort.querySelector('[value="0"]'), null);
+    for (const type of types) {
+        bazaar._updateDownloadedSortSelect(type);
+        assert.equal(sort.value, "1");
+    }
+    bazaar._updateDownloadedSortSelect("plugins");
+    const plugins = ["alpha", "beta", "gamma"].map((name, installTime) => ({name, installTime}));
     bazaar._data.downloadedType = "plugins";
     bazaar._data.downloadedDefault = plugins;
     list.dataset.filtered = "false";
@@ -435,6 +442,10 @@ const runInteractionCases = async () => {
         sort.dispatchEvent(new Event("change"));
     };
     changeSort("7");
+    bazaar._updateDownloadedSortSelect("themes");
+    assert.equal(sort.value, "1");
+    bazaar._updateDownloadedSortSelect("plugins");
+    assert.equal(sort.value, "7");
     const handle = list.lastElementChild.firstElementChild;
     assert.equal(handle.draggable, true);
     assert.equal(handle.getAttribute("aria-keyshortcuts"), "ArrowUp ArrowDown");
@@ -454,9 +465,9 @@ const runInteractionCases = async () => {
     handle.dispatchEvent(new KeyboardEvent("keydown", {key: "ArrowDown", bubbles: true}));
     assert.deepEqual(writes.at(-1).value.pluginOrder, ["alpha", "gamma", "beta"]);
     list.dataset.filtered = "false";
-    changeSort("0");
+    changeSort("1");
     assert.equal(getComputedStyle(handle).display, "none");
-    assert.deepEqual(bazaar._data.downloaded, plugins);
+    assert.deepEqual(bazaar._data.downloaded, [...plugins].reverse());
     changeSort("7");
     assert.deepEqual(bazaar._sortDownloadedPackages([{name: "new"}, {name: "beta", enabled: true},
         {name: "gamma", updateTime: 2}], "7").map(item => item.name), ["gamma", "beta", "new"]);

@@ -5,9 +5,9 @@
 	"Properties": {
 		"ID": "20240530101000-5mlzvxo",
 		"id": "20240530101000-dro2zi9",
-		"title": "ドキュメントと見出しの変換",
+		"title": "ドキュメント・見出し・リスト項目の変換",
 		"type": "doc",
-		"updated": "20261128144007"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -17,7 +17,7 @@
 			"Properties": {
 				"ID": "20240530101000-8uu3hxh",
 				"id": "20240530101000-v8h5d6g",
-				"updated": "20261128144007"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -32,98 +32,12 @@
 			"Properties": {
 				"ID": "20240530101000-5bpsdkk",
 				"id": "20240530101000-310cqne",
-				"updated": "20261128144007"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "デスクトップでは、ドラッグ操作で文書をまとめたり、ノートの一部を独立した文書にしたりできます。"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-3bwjg7y",
-			"Type": "NodeList",
-			"ListData": {
-				"Tight": true,
-				"BulletChar": 42,
-				"Padding": 2,
-				"Marker": "Kg==",
-				"Num": -1
-			},
-			"Properties": {
-				"ID": "20240530101000-jr7smid",
-				"id": "20240530101000-3bwjg7y",
-				"updated": "20261128144608"
-			},
-			"Children": [
-				{
-					"ID": "20240530101000-xrgsojx",
-					"Type": "NodeListItem",
-					"Data": "*",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"ID": "20240530101000-wnwarde",
-						"id": "20240530101000-xrgsojx",
-						"updated": "20261128144608"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-6swgr1w",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-2q1hc9o",
-								"id": "20240530101000-6swgr1w",
-								"updated": "20261128144007"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "ドキュメントから見出しへ：文書全体を別の文書にまとめる"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240530101000-y7bvbuo",
-					"Type": "NodeListItem",
-					"Data": "*",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"ID": "20240530101000-qfoaem9",
-						"id": "20240530101000-y7bvbuo",
-						"updated": "20261128144608"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-pz02sna",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-zeppa6b",
-								"id": "20240530101000-pz02sna",
-								"updated": "20261128144007"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "見出しまたはリストアイテムからドキュメントへ：内容を独立した文書にする"
-								}
-							]
-						}
-					]
+					"Data": "デスクトップでは、文書やブロックのドラッグで文書を結合したり分割したりできます。"
 				}
 			]
 		},
@@ -149,7 +63,7 @@
 			"Properties": {
 				"ID": "20240530101000-g3g26mu",
 				"id": "20240530101000-7z8z1w9",
-				"updated": "20261016202856"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -159,11 +73,25 @@
 			]
 		},
 		{
+			"ID": "20261226081200-jmpo00g",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-jmpo00g",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "元の文書に子文書があれば先に別の場所へ移します。ノートブック自体のページは見出しに変換できません。暗号化ノートブックでは、ロックを解除した同じノートブック内でのみ変換できます。"
+				}
+			]
+		},
+		{
 			"ID": "20240530101000-281oxo0",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240530101000-281oxo0",
-				"updated": "20241214173436"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -173,7 +101,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を押しながら文書ツリーから別の文書の本文へドラッグします。ドロップ先で見出しのレベルが決まります。"
+					"Data": "（macOS では "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "⌥"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）を押しながら、文書パネルから別の文書の本文にドラッグします。元の文書は移動先に組み込まれ、文書ツリーからは消えます。"
 				}
 			]
 		},
@@ -192,7 +129,7 @@
 			"Properties": {
 				"ID": "20240530101000-ckmc3x2",
 				"id": "20240530101000-v217xcf",
-				"updated": "20261016202856"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -211,7 +148,7 @@
 					"Properties": {
 						"ID": "20240530101000-h64xxcv",
 						"id": "20240530101000-elb68dq",
-						"updated": "20261016202856"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -220,12 +157,12 @@
 							"Properties": {
 								"ID": "20240530101000-f03wbti",
 								"id": "20240530101000-a5mvc9t",
-								"updated": "20261016202856"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "見出しの上にドロップすると、同じレベルの見出しがその下に入る"
+									"Data": "見出しの位置にドロップすると、その見出しと同じレベルになる"
 								}
 							]
 						}
@@ -275,12 +212,12 @@
 			"Properties": {
 				"ID": "20240530101000-rjt7c28",
 				"id": "20240530101000-xcjx0cr",
-				"updated": "20240530101000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "ドキュメントブロックが見出しブロックに変換されると:"
+					"Data": "結合した節の構成は次のようになります。"
 				}
 			]
 		},
@@ -296,7 +233,7 @@
 			"Properties": {
 				"ID": "20240530101000-c3feaso",
 				"id": "20240530101000-tdkgtet",
-				"updated": "20261016202856"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -312,7 +249,7 @@
 					"Properties": {
 						"ID": "20240530101000-oluj246",
 						"id": "20240530101000-ee7cd2h",
-						"updated": "20240530101000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -321,12 +258,12 @@
 							"Properties": {
 								"ID": "20240530101000-kseko34",
 								"id": "20240530101000-ioghod1",
-								"updated": "20240530101000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "ドキュメントの名前が見出しの名前になります"
+									"Data": "文書タイトルの書式は見出しに引き継がれ、文書タグはその下に移る"
 								}
 							]
 						}
@@ -346,7 +283,7 @@
 					"Properties": {
 						"ID": "20240530101000-nn1lptc",
 						"id": "20240530101000-vczlr01",
-						"updated": "20240530101000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -355,12 +292,12 @@
 							"Properties": {
 								"ID": "20240530101000-q68s6yw",
 								"id": "20240530101000-eyjqz9n",
-								"updated": "20240530101000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "レベルを調整する際は、元の文書名がレベル 1 の見出しに当たる"
+									"Data": "元の本文で最も上位の見出しは、新しい見出しの一つ下のレベルになる"
 								}
 							]
 						}
@@ -380,7 +317,7 @@
 					"Properties": {
 						"ID": "20240530101000-r78x78n",
 						"id": "20240530101000-ex699aj",
-						"updated": "20261016202856"
+						"updated": "20261226122605"
 					},
 					"Children": [
 						{
@@ -389,98 +326,12 @@
 							"Properties": {
 								"ID": "20240530101000-mrl6vdf",
 								"id": "20240530101000-sdd4x1i",
-								"updated": "20240530101000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "元のドキュメントに含まれるの各見出しレベルも挿入位置に応じて調整されます:"
-								}
-							]
-						},
-						{
-							"ID": "20240530101000-e4e3ked",
-							"Type": "NodeList",
-							"ListData": {
-								"Tight": true,
-								"BulletChar": 42,
-								"Padding": 2,
-								"Marker": "Kg==",
-								"Num": -1
-							},
-							"Properties": {
-								"ID": "20240530101000-4iebvov",
-								"id": "20240530101000-e4e3ked",
-								"updated": "20261016202856"
-							},
-							"Children": [
-								{
-									"ID": "20240530101000-5jscbil",
-									"Type": "NodeListItem",
-									"Data": "*",
-									"ListData": {
-										"Tight": true,
-										"BulletChar": 42,
-										"Padding": 2,
-										"Marker": "Kg==",
-										"Num": -1
-									},
-									"Properties": {
-										"ID": "20240530101000-nafa2n0",
-										"id": "20240530101000-5jscbil",
-										"updated": "20261016202856"
-									},
-									"Children": [
-										{
-											"ID": "20240530101000-cvxrajp",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"ID": "20240530101000-1ztd0k9",
-												"id": "20240530101000-cvxrajp",
-												"updated": "20261016202856"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "レベル 2 の見出しにドロップすると、文書名はレベル 2、本文の見出し 1～3 はレベル 2～4 になる"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20240530101000-3usvo7h",
-									"Type": "NodeListItem",
-									"Data": "*",
-									"ListData": {
-										"Tight": true,
-										"BulletChar": 42,
-										"Padding": 2,
-										"Marker": "Kg==",
-										"Num": -1
-									},
-									"Properties": {
-										"ID": "20240530101000-qckicse",
-										"id": "20240530101000-3usvo7h",
-										"updated": "20261016202856"
-									},
-									"Children": [
-										{
-											"ID": "20240530101000-2bs72le",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"ID": "20240530101000-e4yt3yy",
-												"id": "20240530101000-2bs72le",
-												"updated": "20261016202856"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "その見出しの下の段落にドロップすると、文書名はレベル 3、本文の見出し 1～3 はレベル 3～5 になる"
-												}
-											]
-										}
-									]
+									"Data": "ほかの見出しも同じ段数だけ変わり、最も深いレベルは 6 になる"
 								}
 							]
 						}
@@ -495,7 +346,7 @@
 			"Properties": {
 				"ID": "20240530101000-5vxf106",
 				"id": "20240530101000-0zk926s",
-				"updated": "20261016202856"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -541,7 +392,7 @@
 			"Properties": {
 				"ID": "20240530101000-2eenc2a",
 				"id": "20240530101000-k75r2el",
-				"updated": "20261016202856"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -584,7 +435,7 @@
 					"Properties": {
 						"ID": "20240530101000-d1oulaq",
 						"id": "20240530101000-ayi8ow0",
-						"updated": "20261016202856"
+						"updated": "20261226122605"
 					},
 					"Children": [
 						{
@@ -599,21 +450,6 @@
 								{
 									"Type": "NodeText",
 									"Data": "最上位の小見出しはレベル 2 になり、ほかの小見出しも元の階層関係を保って変わる"
-								}
-							]
-						},
-						{
-							"ID": "20240530101000-rfnbo70",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-jd7kw4r",
-								"id": "20240530101000-rfnbo70",
-								"updated": "20261016202856"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "たとえば、元の見出しブロックにレベル 3、4、5 の小見出しが含まれていたとすると、それらの小見出しは文書ブロックに変換された後、レベル 2、3、4 の見出しに変換されます"
 								}
 							]
 						}

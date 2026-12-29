@@ -773,10 +773,12 @@ const focusElementById = (protyle: IProtyle, action: string[], scrollAttr?: IScr
         bgFade(focusElement);
     }
     if (!suppressFocus && (action.includes(Constants.CB_GET_FOCUS) || action.includes(Constants.CB_GET_FOCUSFIRST))) {
-        setTimeout(() => {
+        const restoreOffsets = savedFocusElement === focusElement && hasFocusOffsets(scrollAttr);
+        const restoreFocus = (target: Element) => {
+            focusElement = target;
             const previousActiveElement = protyle.wysiwyg.element.ownerDocument.activeElement;
             let range: Range;
-            if (savedFocusElement === focusElement && hasFocusOffsets(scrollAttr)) {
+            if (restoreOffsets) {
                 range = focusByOffset(focusElement, scrollAttr.focusStart, scrollAttr.focusEnd) as Range;
             } else {
                 range = focusBlock(focusElement, undefined, !action.includes(Constants.CB_GET_OUTLINE),
@@ -788,7 +790,13 @@ const focusElementById = (protyle: IProtyle, action: string[], scrollAttr?: IScr
                 pushBack(protyle, range, focusElement);
             }
             /// #endif
-        }, focusElement.getAttribute("data-type") === "NodeCodeBlock" ? Constants.TIMEOUT_TRANSITION : 0);
+        };
+        if (focusElement && focusElement === protyle.title?.editElement) {
+            void protyle.title.focusAfterLoad(restoreFocus).catch(error => console.error(error));
+        } else {
+            setTimeout(() => restoreFocus(focusElement),
+                focusElement.getAttribute("data-type") === "NodeCodeBlock" ? Constants.TIMEOUT_TRANSITION : 0);
+        }
     }
     /// #if !MOBILE
     else if (isPhablet() && !action.includes(Constants.CB_GET_UNUNDO) &&

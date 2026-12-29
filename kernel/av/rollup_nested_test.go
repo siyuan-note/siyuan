@@ -106,3 +106,66 @@ func TestNestedRollupBuildContentsDoesNotFallBackToStaleStoredValues(t *testing.
 		})
 	}
 }
+
+func TestNestedRollupEmptyFiltersCountRelatedItemsBeforeFlattening(t *testing.T) {
+	relation := NewKey("link", "Link", "", KeyTypeRelation)
+	relation.Relation = &Relation{AvID: "target"}
+	summary := NewKey("summary", "Summary", "", KeyTypeRollup)
+	inner := NewKey("numbers", "Numbers", "", KeyTypeRollup)
+	target := &AttributeView{ID: "target", KeyValues: []*KeyValues{{Key: inner}}}
+	links := &ValueRelation{BlockIDs: []string{"first", "second"}}
+	rows := &Table{}
+	for _, id := range links.BlockIDs {
+		links.Contents = append(links.Contents, &Value{Type: KeyTypeBlock, BlockID: id, Block: &ValueBlock{Content: id}})
+		value := &Value{KeyID: inner.ID, BlockID: id, Type: KeyTypeRollup, Rollup: &ValueRollup{}}
+		if "first" == id {
+			// 第一个条目提供两个相同的值，第二个条目没有值。去重前后都要识别第二个条目的空值。
+			for range 2 {
+				value.Rollup.Contents = append(value.Rollup.Contents, &Value{Type: KeyTypeNumber,
+					Number: &ValueNumber{Content: 1, IsNotEmpty: true, FormattedContent: "1"}})
+			}
+		}
+		rows.Rows = append(rows.Rows, &TableRow{ID: id, Cells: []*TableCell{{
+			BaseValue: &BaseValue{Value: value, ValueType: KeyTypeRollup},
+		}}})
+	}
+	source := &AttributeView{KeyValues: []*KeyValues{
+		{Key: relation, Values: []*Value{{Type: KeyTypeRelation, KeyID: relation.ID, BlockID: "row", Relation: links}}},
+		{Key: summary},
+	}}
+	for _, tc := range []struct {
+		calc         CalcOperator
+		excludeEmpty bool
+		wantEmpty    bool
+		displayCount int
+	}{
+		{CalcOperatorNone, false, true, 2},
+		{CalcOperatorUniqueValues, false, true, 1},
+		{CalcOperatorUniqueValues, true, false, 1},
+		{CalcOperatorSum, false, false, 1},
+	} {
+		summary.Rollup = &Rollup{RelationKeyID: relation.ID, KeyID: inner.ID, Calc: &RollupCalc{Operator: tc.calc}}
+		ctx := &RollupRenderContext{FurtherCollection: rows}
+		if tc.excludeEmpty {
+			ctx.EligibleItemIDs = map[string]bool{"first": true}
+		}
+		for _, check := range []struct {
+			qualifier FilterQuantifier
+			operator  FilterOperator
+			want      bool
+		}{
+			{FilterQuantifierAny, FilterOperatorIsEmpty, tc.wantEmpty},
+			{FilterQuantifierAll, FilterOperatorIsNotEmpty, !tc.wantEmpty},
+			{FilterQuantifierNone, FilterOperatorIsEmpty, !tc.wantEmpty},
+		} {
+			value := &Value{KeyID: summary.ID, BlockID: "row", Type: KeyTypeRollup, Rollup: &ValueRollup{}}
+			filter := &ViewFilter{Column: summary.ID, Qualifier: check.qualifier, Operator: check.operator,
+				Value: &Value{Type: KeyTypeRollup, Rollup: &ValueRollup{}}}
+			got := value.Filter(filter, source, "row", map[string]*RollupRenderContext{summary.ID: ctx},
+				map[string]*AttributeView{target.ID: target})
+			if got != check.want || len(value.Rollup.Contents) != tc.displayCount {
+				t.Errorf("%+v %s %s: matched %t, displayed %d values", tc, check.qualifier, check.operator, got, len(value.Rollup.Contents))
+			}
+		}
+	}
+}

@@ -4,124 +4,59 @@
 	"Type": "NodeDocument",
 	"Properties": {
 		"id": "20230104152135-1iei0xa",
-		"title": "Share a document to the community",
+		"title": "Share a document with the community",
 		"type": "doc",
-		"updated": "20261128160020"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20230104152142-rmqe7vt",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20230104152142-rmqe7vt",
-				"updated": "20260809232000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Overview"
-				}
-			]
-		},
 		{
 			"ID": "20230104152142-hk6claf",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230104152142-hk6claf",
-				"updated": "20260809232000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Publish one of your documents as a Markdown post in the community. Pages in the bundled User Guide can’t be shared this way."
+					"Data": "After signing in to SiYuan, choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "More"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Share to community"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in a document to publish a public post. The community may charge points for posting. Documents in the built-in guide can’t be shared directly."
 				}
 			]
 		},
 		{
-			"ID": "20230104152142-9t7oojd",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"ID": "20230104152142-ozxm2wp",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20230104152142-9t7oojd",
-				"updated": "20261128160200"
+				"id": "20230104152142-ozxm2wp",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "Note"
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "Check the text, references and attachments for private information before publishing."
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​"
-				}
-			]
-		},
-		{
-			"ID": "20230104152142-l7x5k2g",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20230104152142-l7x5k2g",
-				"updated": "20261128160200"
-			},
-			"Children": [
-				{
-					"ID": "20230104152142-z9vvov0",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230104152142-z9vvov0",
-						"updated": "20260809232000"
-					},
-					"Children": [
-						{
-							"ID": "20230104152142-2uwf36x",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230104152142-2uwf36x",
-								"updated": "20260809232000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "The community may require points for publishing; refer to its point rules"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20230104152142-b5o3qpm",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230104152142-b5o3qpm",
-						"updated": "20230104152253"
-					},
-					"Children": [
-						{
-							"ID": "20230104152142-ozxm2wp",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230104152142-ozxm2wp",
-								"updated": "20230104152253"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Files uploaded to the image host can’t be deleted. Check the document and its attachments for private information before sharing"
-								}
-							]
-						}
-					]
+					"Data": " SiYuan uploads assets from the document and its embedded query results. You can’t delete files uploaded with a community post from within SiYuan."
 				}
 			]
 		},
@@ -130,175 +65,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230104152142-xyhgano",
-				"updated": "20261128160200"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "SiYuan uploads the document’s assets when you share it. It skips files over the size limit."
-				}
-			]
-		},
-		{
-			"ID": "20230104152142-v2a1mld",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20230104152142-v2a1mld",
-				"updated": "20261128160200"
-			},
-			"Children": [
-				{
-					"ID": "20230104152142-hgi5ovd",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230104152142-hgi5ovd",
-						"updated": "20230104152142"
-					},
-					"Children": [
-						{
-							"ID": "20230104152142-9dny0v9",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230104152142-9dny0v9",
-								"updated": "20230104152142"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Free accounts allow up to 3 MiB per file"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20230104152142-id98tnx",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230104152142-id98tnx",
-						"updated": "20230104152142"
-					},
-					"Children": [
-						{
-							"ID": "20230104152142-jcf89uj",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230104152142-jcf89uj",
-								"updated": "20230104152142"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Subscribers can upload up to 10 MiB per file"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20230104152142-ffu9ddj",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20230104152142-ffu9ddj",
-				"updated": "20261128160200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "How to use"
-				}
-			]
-		},
-		{
-			"ID": "20230104152142-5whzbmo",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20230104152142-5whzbmo",
-				"updated": "20261128160200"
-			},
-			"Children": [
-				{
-					"ID": "20230104152142-i2xkriy",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230104152142-i2xkriy",
-						"updated": "20260809232000"
-					},
-					"Children": [
-						{
-							"ID": "20230104152142-sjznahd",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230104152142-sjznahd",
-								"updated": "20260809232000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "You need to register and log in to your SiYuan account"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20230104152142-r0zanmc",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230104152142-r0zanmc",
-						"updated": "20261128160200"
-					},
-					"Children": [
-						{
-							"ID": "20230104152142-9hf2y34",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230104152142-9hf2y34",
-								"updated": "20260809232000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "In the editor, choose "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "︙"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Share to community"
-								}
-							]
-						}
-					]
+					"Data": "The limit per file is 3 MiB for free accounts and 10 MiB for subscribers. Larger files are skipped, so check the images and attachments in the published post."
 				}
 			]
 		},
@@ -307,150 +79,30 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128160020-3mcc2es",
-				"updated": "20261128160020"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "After publishing, open the community post and check its title, tags, body and images to confirm the result."
+					"Data": "The post uses the document’s title and tags. SiYuan exports the body as Markdown and turns block references into footnotes."
 				}
 			]
 		},
 		{
-			"ID": "20261128160020-x9l78xr",
-			"Type": "NodeHeading",
+			"ID": "20230104152142-10g0vrg",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261128160020-x9l78xr",
-				"updated": "20261128160020"
+				"id": "20230104152142-10g0vrg",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Reference: how a post maps to its document"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20230104152142-zehcrat",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20230104152142-zehcrat",
-				"updated": "20261128160200"
-			},
-			"Children": [
-				{
-					"ID": "20230104152142-3b86zbu",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230104152142-3b86zbu",
-						"updated": "20261128160200"
-					},
-					"Children": [
-						{
-							"ID": "20230104152142-rb6w1rn",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230104152142-rb6w1rn",
-								"updated": "20261128160200"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Document title as post title"
-								}
-							]
-						}
-					]
+					"Data": "SiYuan saves the post ID in the document. If the post still exists, sharing the document again updates that post"
 				},
 				{
-					"ID": "20230104152142-o8p2qb9",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230104152142-o8p2qb9",
-						"updated": "20261128160200"
-					},
-					"Children": [
-						{
-							"ID": "20230104152142-8hhweqd",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230104152142-8hhweqd",
-								"updated": "20261128160200"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Document tags as post tags"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20230104152142-4n9qvjj",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230104152142-4n9qvjj",
-						"updated": "20261128160200"
-					},
-					"Children": [
-						{
-							"ID": "20230104152142-vlbrnqh",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230104152142-vlbrnqh",
-								"updated": "20261128160200"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Documentation exported Markdown as post content with references converted to footnotes"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20230104152142-1bqvmk9",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230104152142-1bqvmk9",
-						"updated": "20261128160200"
-					},
-					"Children": [
-						{
-							"ID": "20230104152142-10g0vrg",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230104152142-10g0vrg",
-								"updated": "20261128160200"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "SiYuan saves the post ID in the document. If the post still exists, sharing the document again updates that post"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		}

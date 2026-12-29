@@ -1,6 +1,6 @@
 import {describe, it} from "node:test";
 import * as assert from "node:assert/strict";
-import {appendFlashcardV2ClozeTargets, resolveFlashcardV2InlineOcclusions} from "./flashcardV2Occlusion";
+import {appendFlashcardV2ClozeTargets, flashcardV2OrderedOcclusions, resolveFlashcardV2InlineOcclusions} from "./flashcardV2Occlusion";
 
 describe("flashcardV2Occlusion", () => {
     it("adds new marks in separate groups while preserving edited existing assignments and order", () => {
@@ -31,6 +31,15 @@ describe("flashcardV2Occlusion", () => {
         assert.deepEqual(result.targets, [added]);
         assert.deepEqual(result.groupOrder, ["original-group", "replacement-group"]);
         assert.deepEqual(result.assignments, {replacement: ["replacement-group"]});
+    });
+
+    it("honors saved steps and custom reveal order even when the marks now touch", () => {
+        const targets = ["a", "b", "c"].map((id, displayOrder) => ({id, displayOrder, blockID: "block", label: id}));
+        const result = flashcardV2OrderedOcclusions(targets, new Map([["b", "a"], ["c", "b"]]), [
+            {displayOrder: 1, occlusionIDs: ["a"]}, {displayOrder: 0, occlusionIDs: ["b", "c"]},
+        ]);
+        assert.deepEqual(result.map(item => [item.id, item.displayOrder, !!item.joinPrevious]),
+            [["b", 0, false], ["c", 1, true], ["a", 2, false]]);
     });
 
     it("keeps a shared identity across styled parts of the same occlusion", () => {

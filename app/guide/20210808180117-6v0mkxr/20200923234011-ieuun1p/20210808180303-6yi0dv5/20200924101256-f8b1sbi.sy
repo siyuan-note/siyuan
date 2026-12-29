@@ -6,7 +6,7 @@
 		"id": "20200924101256-f8b1sbi",
 		"title": "Reference content blocks",
 		"type": "doc",
-		"updated": "20261219162727"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20200924101312-jj4e0v3",
-				"updated": "20261201183337"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -24,35 +24,198 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "Overview"
+					"Data": "How can I connect two notes?"
 				}
 			]
 		},
 		{
-			"ID": "20220623200920-67ob14v",
-			"Type": "NodeParagraph",
+			"ID": "20261226140651-5d1quj8",
+			"Type": "NodeTable",
 			"Properties": {
-				"id": "20220623200920-67ob14v",
-				"updated": "20261201155052"
+				"id": "20261226140651-5d1quj8",
+				"updated": "20261226140651"
 			},
+			"TableAligns": [
+				0,
+				0
+			],
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "Reference a decision from your meeting notes in a project plan, and you can jump back to the original passage whenever you need it. The clickable words are the anchor text. Hover over them on desktop to preview the source."
-				}
-			]
-		},
-		{
-			"ID": "20261201155052-4mt6tvs",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261201155052-4mt6tvs",
-				"updated": "20261201155052"
-			},
-			"Children": [
+					"Type": "NodeTableHead",
+					"Data": "thead",
+					"Children": [
+						{
+							"Type": "NodeTableRow",
+							"Data": "tr",
+							"Children": [
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "What you want to do"
+										}
+									]
+								},
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "What to use"
+										}
+									]
+								}
+							]
+						}
+					]
+				},
 				{
-					"Type": "NodeText",
-					"Data": "If the target block is hidden inside a folded section, SiYuan opens it in focus. If the heading, list item or first paragraph of a list item is still visible, the link takes you to it in context."
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Jump from the project plan to a paragraph in the meeting notes"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261024163828-2skrjys",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "Block reference"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Show tasks from several notes in the project plan"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20210630172523-9xe9jj2",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "Embedded block"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Refer to a document before you create it"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261219162727-uxc77yh",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "Pre-reference"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "See possible connections without changing the text"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20211010212318-3wx2kqb",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "Virtual reference"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Return to a paragraph from another app, such as your calendar"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20210331201142-4g923es",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "Block hyperlink"
+								}
+							]
+						}
+					]
 				}
 			]
 		},
@@ -61,7 +224,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024163828-2skrjys",
-				"updated": "20261201183337"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -72,25 +235,39 @@
 			"HeadingLevel": 3
 		},
 		{
-			"ID": "20261024163828-j5aiqzx",
+			"ID": "20220623200920-67ob14v",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261024163828-j5aiqzx",
-				"updated": "20261201183337"
+				"id": "20220623200920-67ob14v",
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In your project plan, type "
+					"Data": "A block reference links to a specific block. The words you see in the reference are its anchor text."
+				}
+			]
+		},
+		{
+			"ID": "20261024163828-j5aiqzx",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024163828-j5aiqzx",
+				"updated": "20261226140651"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Suppose “Meeting notes” contains the decision “Send the first draft on Friday”. Type "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": "(("
+					"TextMarkTextContent": "((draft"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " followed by a few words from the decision. Select the matching paragraph."
+					"Data": " in “Project plan” to find and reference that paragraph."
 				}
 			]
 		},
@@ -120,6 +297,20 @@
 					"Type": "NodeTextMark",
 					"TextMarkType": "tag",
 					"TextMarkTextContent": "Content Block/Reference"
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-4mt6tvs",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-4mt6tvs",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "If the target block is hidden inside a folded section, SiYuan opens it in focus. If the heading, list item or first paragraph of a list item is still visible, the link takes you to it in context."
 				}
 			]
 		},
@@ -196,15 +387,15 @@
 		{
 			"ID": "20261219162727-uxc77yh",
 			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261219162727-uxc77yh",
-				"updated": "20261219162727"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeHeadingC8hMarker",
-					"Data": "### "
+					"Data": "## "
 				},
 				{
 					"Type": "NodeText",
@@ -217,12 +408,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261219162727-je2e8lw",
-				"updated": "20261219162727"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "To refer to a document before creating it, type "
+					"Data": "To refer to a document before you create it, type "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -231,30 +422,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " and choose Pre-reference. Alternatively, select text in one block, choose "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Ref"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " on the toolbar, then select the pre-reference. You can change the search term to target a different title without changing the selected text. You can reuse the title by typing its first few letters. On desktop, hover over the pre-reference to see all its sources. Click a source to open it. Click the text to open the menu, or tap it on mobile to open the bottom sheet. You can create a document, create a child document or choose a location."
-				}
-			]
-		},
-		{
-			"ID": "20261220152315-qr9caso",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261220152315-qr9caso",
-				"updated": "20261220152315"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "To see pending pre-references, click the "
+					"Data": " and choose "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -263,30 +431,39 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " icon below "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Backlinks"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " in the right dock on desktop. On mobile, open the panel from the right sidebar. All pre-references appear in one list. Each row shows the title or date, target notebook and number of occurrences. Select a row to see its sources, create a document or reference an existing block. Pre-references in encrypted notebooks are visible only within those notebooks."
+					"Data": ". Type part of the title next time to reuse the same pre-reference."
 				}
 			]
 		},
 		{
-			"ID": "20261219162727-37ewlw0",
+			"ID": "20261226081200-nxgjuj8",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261219162727-37ewlw0",
-				"updated": "20261219162727"
+				"id": "20261226081200-nxgjuj8",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "When exactly one document in the target notebook has that title, matching pre-references in other documents become block references. Those inside the target document stay as they are. Open a pre-reference to see its sources. Scroll through the list to see more. Use the pencil to edit its target or anchor. For duplicate titles, choose a path and confirm whether to convert this occurrence, selected source blocks or all sources. Selecting a block converts every matching occurrence in it. Creating in another regular notebook affects only this occurrence unless you choose all sources."
+					"Data": "You can also select text within a block, choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Ref"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " on the toolbar, then choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Pre-reference"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Change the search term to set a different target title while keeping the selected text in your note."
 				}
 			]
 		},
@@ -295,12 +472,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261219162727-zjbgs2e",
-				"updated": "20261219162727"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Type "
+					"Data": "To refer to tomorrow’s daily note, type "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -309,7 +486,82 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " and choose Pre-reference with the calendar icon to save tomorrow’s date. The date stays fixed. SiYuan will not create the note when that date arrives. In an unlocked encrypted notebook, pre-references are limited to that notebook."
+					"Data": " and choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Pre-reference"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " with the calendar icon. The date is fixed when you insert it. You still need to create the daily note yourself."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-jmapugl",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-jmapugl",
+				"updated": "20261226122605"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "View sources and create a document"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261220152315-qr9caso",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261220152315-qr9caso",
+				"updated": "20261226122605"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "The "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Pre-reference"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " panel groups links by destination notebook and title, or by notebook and date for daily notes. Each group can link to an existing block or a new document. In encrypted notebooks, handle pre-references in the original text after unlocking the notebook. The target must be in the same notebook."
+				}
+			]
+		},
+		{
+			"ID": "20261219162727-37ewlw0",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261219162727-37ewlw0",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "When exactly one document in the target notebook has the matching title, SiYuan converts the group’s pre-references in other documents into block references. Any in the target document itself remain pre-references."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-mmxwzd1",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-mmxwzd1",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "If several titles match, choose the document by path. Selecting a source block converts every occurrence in that group within the block. Creating the document in a different unencrypted notebook converts only the current occurrence by default."
 				}
 			]
 		},
@@ -318,27 +570,63 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261123123905-yw9b1tq",
-				"updated": "20261128041434"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Checks before deleting or cutting"
+					"Data": "Check references before deleting or cutting"
 				}
 			],
-			"HeadingLevel": 3
+			"HeadingLevel": 2
 		},
 		{
 			"ID": "20261123123905-nab9czh",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261123123905-nab9czh",
-				"updated": "20261128041434"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Turn on “Check block references before deleting or cutting” in editor settings to get a warning if a block is referenced or linked to a database. Canceling the check also cancels the deletion or cut. This check is off by default."
+					"Data": "In "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Editor"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Bidirectional Links"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", enable "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Check block references before deleting or cutting"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " for a warning if the block has incoming references or is bound to a database."
 				}
 			]
 		},
@@ -348,7 +636,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210104091542-v1yca4p",
-				"updated": "20261024163828"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -357,7 +645,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "Direction of the ref link"
+					"Data": "Incoming and outgoing links"
 				}
 			]
 		},
@@ -434,20 +722,6 @@
 							]
 						}
 					]
-				}
-			]
-		},
-		{
-			"ID": "20210104091542-hbzfsn5",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20210104091542-hbzfsn5",
-				"updated": "20261024163828"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "To see which notes are connected to a passage, use either of these views."
 				}
 			]
 		},
@@ -556,7 +830,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220623201008-is3nn7u",
-				"updated": "20260803171606"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -566,26 +840,12 @@
 			]
 		},
 		{
-			"ID": "20220623201008-piboygr",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20220623201008-piboygr",
-				"updated": "20220623201008"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Whether the text of a reference changes when you edit the source depends on its anchor text type."
-				}
-			]
-		},
-		{
 			"ID": "20220623201008-h2pdjtl",
 			"Type": "NodeList",
 			"ListData": {},
 			"Properties": {
 				"id": "20220623201008-h2pdjtl",
-				"updated": "20260803171606"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -625,7 +885,7 @@
 					},
 					"Properties": {
 						"id": "20220623201008-zy2xzyl",
-						"updated": "20260803171606"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -633,7 +893,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20220623201008-l0p1dr3",
-								"updated": "20260803171606"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -670,6 +930,15 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Bidirectional Links"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
 									"TextMarkTextContent": "The maximum length of block ref dynamic anchor text"
 								}
 							]
@@ -679,26 +948,12 @@
 			]
 		},
 		{
-			"ID": "20220623201008-xeb8r8l",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20220623201008-xeb8r8l",
-				"updated": "20220623201008"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "You can change the text of an existing reference."
-				}
-			]
-		},
-		{
 			"ID": "20220623201008-i8gh5d4",
 			"Type": "NodeList",
 			"ListData": {},
 			"Properties": {
 				"id": "20220623201008-i8gh5d4",
-				"updated": "20220623201008"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -724,34 +979,6 @@
 								{
 									"Type": "NodeText",
 									"Data": "Edit the reference text in place to make it static"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20220623201008-ni0hyaa",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220623201008-ni0hyaa",
-						"updated": "20220623201008"
-					},
-					"Children": [
-						{
-							"ID": "20220623201008-6h4smq5",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220623201008-6h4smq5",
-								"updated": "20220623201008"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "You can also right-click the reference and set fixed text in the menu"
 								}
 							]
 						}
@@ -788,35 +1015,12 @@
 			]
 		},
 		{
-			"ID": "20230420185940-emsw72v",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20230420185940-emsw72v",
-				"updated": "20230420185940"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "In the "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "(("
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​ search result list:"
-				}
-			]
-		},
-		{
 			"ID": "20230420185940-z74ufig",
 			"Type": "NodeList",
 			"ListData": {},
 			"Properties": {
 				"id": "20230420185940-z74ufig",
-				"updated": "20250115145507"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -828,7 +1032,7 @@
 					},
 					"Properties": {
 						"id": "20230420185940-g8mpohi",
-						"updated": "20230420190018"
+						"updated": "20261226122605"
 					},
 					"Children": [
 						{
@@ -836,30 +1040,39 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230420185940-ro5d977",
-								"updated": "20230420190018"
+								"updated": "20261226122605"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Direct "
+									"Data": "References inserted with "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "(("
+								},
+								{
+									"Type": "NodeText",
+									"Data": " use dynamic anchor text by default. Hold "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Enter"
+									"TextMarkTextContent": "Ctrl"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ or "
+									"Data": " ("
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Click"
+									"TextMarkTextContent": "⌘"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ will use dynamic anchor text"
+									"Data": " on macOS) when selecting a result to keep the search text as static anchor text"
 								}
 							]
 						}
@@ -874,7 +1087,7 @@
 					},
 					"Properties": {
 						"id": "20230420185940-ksegxpq",
-						"updated": "20250115145507"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -882,12 +1095,21 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230420185940-ajmbc76",
-								"updated": "20250115145507"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Press "
+									"Data": "Select text and use "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Ref"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " on the toolbar to keep the selection as static text. On desktop, hold "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -896,34 +1118,16 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​+"
+									"Data": " ("
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Enter"
+									"TextMarkTextContent": "⌘"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ or "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Click"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ to use static anchor text"
+									"Data": " on macOS) while choosing an existing block for dynamic text"
 								}
 							]
 						}
@@ -936,7 +1140,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128142011-hxn1y06",
-				"updated": "20261128142011"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -951,7 +1155,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024163828-szunoty",
-				"updated": "20261128144607"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -966,7 +1170,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261014130425-k3pzlyv",
-				"updated": "20261128144607"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1007,7 +1211,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to insert the matching closing brackets when you type [[ or 【【. This option is off by default."
+					"Data": " to insert the matching closing brackets when you type [[ or 【【."
 				}
 			]
 		},
@@ -1072,101 +1276,17 @@
 			]
 		},
 		{
-			"ID": "20261022133332-4f7jodf",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20261022133332-4f7jodf",
-				"updated": "20261128142011"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Filter backlinks by database fields"
-				}
-			]
-		},
-		{
-			"ID": "20261022133332-rl5m4fh",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261022133332-rl5m4fh",
-				"updated": "20261128144607"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "In the sidebar or at the bottom of a document, open "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Filter backlink sources"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Database fields"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " in the backlinks panel. Choose a database to see only sources linked to it."
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-bsi0cti",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-bsi0cti",
-				"updated": "20261128144607"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Use field conditions to narrow the list. These filters leave database views and mentions unchanged."
-				}
-			]
-		},
-		{
-			"ID": "20261022133332-hnpzneg",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261022133332-hnpzneg",
-				"updated": "20261128144607"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "To clear only the database conditions, choose "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Reset"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " in the database menu. Other source filters remain active."
-				}
-			]
-		},
-		{
 			"ID": "20230420123242-xsz318y",
 			"Type": "NodeHeading",
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20230420123242-xsz318y",
-				"updated": "20261128142011"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Filter"
+					"Data": "Limit reference suggestions"
 				}
 			]
 		},
@@ -1175,12 +1295,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230518100549-bu599ue",
-				"updated": "20261024163013"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "After enabling "
+					"Data": "Enable "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1189,7 +1309,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ in "
+					"Data": " in "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1207,7 +1327,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ": "
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Bidirectional Links"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to use the following search scopes."
 				}
 			]
 		},
@@ -1316,7 +1445,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220623201008-0h3iwvb",
-				"updated": "20261128142011"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -1443,21 +1572,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220623201008-zjpwqy3",
-				"updated": "20220623201008"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "This syntax is useful for external tools and API calls. In the editor, type "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "(("
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to search."
+					"Data": "This syntax is useful for external tools and API calls."
 				}
 			]
 		}

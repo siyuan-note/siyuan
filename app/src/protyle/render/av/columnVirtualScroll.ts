@@ -53,12 +53,14 @@ interface IAVColumnRow {
     minHeightPriority: string;
     minimum: number;
     signature: string;
+    windowSignature?: string;
 }
 
 interface IAVColumnBody {
     columns: IAVColumnWindowColumn[];
     columnIDs: Set<string>;
     signature: string;
+    windowSignature: string;
 }
 
 const getBoxSize = (element: HTMLElement, dimension: "width" | "height") => {
@@ -185,6 +187,9 @@ export class AVColumnVirtualScroll {
                 target = target.parentElement;
             }
         });
+        if (!changed.size) {
+            return;
+        }
         this.observer.disconnect();
         changed.forEach(row => {
             if (this.rows.get(row.element) === row) {
@@ -285,6 +290,7 @@ export class AVColumnVirtualScroll {
             return;
         }
         return {columns, columnIDs: window.columnIDs,
+            windowSignature: JSON.stringify([...window.columnIDs]),
             signature: `${leadingWidth}|${columns.map(column => `${column.id}:${column.width}`).join("|")}`};
     }
 
@@ -320,9 +326,6 @@ export class AVColumnVirtualScroll {
 
     private applyRow(row: IAVColumnRow, body: IAVColumnBody) {
         const wanted = new Set(row.cells.filter(cell => body.columnIDs.has(cell.dataset.colId)));
-        if (wanted.size === row.mounted.size && Array.from(wanted).every(cell => row.mounted.has(cell))) {
-            return;
-        }
         row.element.style.setProperty("min-height", `${row.minimum}px`, row.minHeightPriority);
         const nodes: HTMLElement[] = [];
         let gap = 0;
@@ -368,6 +371,7 @@ export class AVColumnVirtualScroll {
             next = node;
         }
         row.mounted = wanted;
+        row.windowSignature = body.windowSignature;
     }
 
     update() {
@@ -418,7 +422,10 @@ export class AVColumnVirtualScroll {
                         this.rows.set(element, row);
                         row.cells.forEach(cell => this.cellRows.set(cell, row));
                     }
-                    updates.push({row, body});
+                    // 纵向滚动仍需裁剪新行和重新测量的行，已有行只在可见列变化时更新。
+                    if (row.windowSignature !== body.windowSignature) {
+                        updates.push({row, body});
+                    }
                 });
             });
             // 完整行的尺寸读取集中在卸载之前，避免逐行交替读取和修改导致重复布局。

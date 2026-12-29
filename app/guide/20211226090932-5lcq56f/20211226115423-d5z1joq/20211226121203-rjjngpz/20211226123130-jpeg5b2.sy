@@ -6,7 +6,7 @@
 		"id": "20211226123130-jpeg5b2",
 		"title": "書籤和標籤",
 		"type": "doc",
-		"updated": "20261128142011"
+		"updated": "20261229180145"
 	},
 	"Children": [
 		{
@@ -14,12 +14,185 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128142011-4m4file",
-				"updated": "20261128142011"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "經常要回看某段內容，可以給它加個書籤。想把不同筆記裡的內容按主題歸類，可以用標籤。"
+					"Data": "以閱讀筆記為例，同一段書摘可以加書籤、加標籤，也可以在"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20211226120833-wzobna4",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "區塊屬性"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "中設定命名和別名。"
+				}
+			]
+		},
+		{
+			"ID": "20261226140651-0u9wlig",
+			"Type": "NodeTable",
+			"Properties": {
+				"id": "20261226140651-0u9wlig",
+				"updated": "20261226140651"
+			},
+			"TableAligns": [
+				0,
+				0
+			],
+			"Children": [
+				{
+					"Type": "NodeTableHead",
+					"Data": "thead",
+					"Children": [
+						{
+							"Type": "NodeTableRow",
+							"Data": "tr",
+							"Children": [
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "想做什麼"
+										}
+									]
+								},
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "使用哪項功能"
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "收藏經常重讀的段落"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20211226123145-atmx4pn",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "書籤"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "將不同筆記中的書摘按主題分類"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20211226123145-fgyfo0x",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "標籤"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "替一段長文取個簡短的名字，保留原文"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20211226120833-wzobna4",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "命名"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "用幾種不同的稱呼尋找同一段文字"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261012014537-90xrgx0",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "別名"
+								}
+							]
+						}
+					]
 				}
 			]
 		},
@@ -29,7 +202,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226123145-atmx4pn",
-				"updated": "20261024161440"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -43,12 +216,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20211226123145-786ipku",
-				"updated": "20260730184353"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "從區塊圖示選單開啟屬性面板，輸入書籤名稱。"
+					"Data": "書籤是區塊屬性，可從區塊標選單設定。"
 				}
 			]
 		},
@@ -57,26 +230,17 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20211226123145-3rhy0b6",
-				"updated": "20261024161440"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "收藏的內容區塊會列在書籤面板中（"
+					"Data": "在書籤面板中查看收藏的區塊（"
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "Alt"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "+"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "3"
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Alt+3"
 				},
 				{
 					"Type": "NodeText",
@@ -84,21 +248,12 @@
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "Control"
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "⌃3"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "+"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "3"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "）。取消收藏時，清空區塊的書籤屬性，或使用書籤面板中的刪除操作；這只移除書籤，不會刪除內容區塊。"
+					"Data": "）。清空書籤屬性或從面板中刪除書籤，都會保留原區塊。"
 				}
 			]
 		},
@@ -108,12 +263,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226123145-fgyfo0x",
-				"updated": "20261128144607"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "標籤"
+					"Data": "新增標籤"
 				}
 			]
 		},
@@ -122,12 +277,48 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128142011-xi3kni2",
-				"updated": "20261128142011"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "要直接輸入標籤，請先在編輯器設定中啟用行內標籤語法。"
+					"Data": "如果輸入標籤後仍顯示為一般文字，請檢查 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "編輯器"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Markdown 行級語法"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "標籤語法"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 是否已啟用。"
 				}
 			]
 		},
@@ -136,12 +327,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20211226123145-nxlldt1",
-				"updated": "20260730184353"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在標籤名稱前後各加一個 "
+					"Data": "標籤名稱前後各加一個 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -150,7 +341,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。例如，輸入 "
+					"Data": "，例如 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -159,7 +350,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，就能為這個區塊加上「閱讀」標籤。"
+					"Data": "。"
 				}
 			]
 		},
@@ -196,16 +387,117 @@
 			]
 		},
 		{
-			"ID": "20211226123145-ucilhpd",
-			"Type": "NodeParagraph",
+			"ID": "20261226081200-rfgnvf2",
+			"Type": "NodeHeading",
 			"Properties": {
-				"id": "20211226123145-ucilhpd",
-				"updated": "20260810212846"
+				"id": "20261226081200-rfgnvf2",
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "開啟標籤面板（"
+					"Data": "尋找加上標籤的內容"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20211226123145-ucilhpd",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20211226123145-ucilhpd",
+				"updated": "20261226122605"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在標籤面板（"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Alt+4"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，macOS 為 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "⌃4"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）中，按住 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Ctrl"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "（macOS 為 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "⌘"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）點選多個標籤可組合搜尋。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-mhm4m2o",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-mhm4m2o",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "若想優先查看反向連結，請在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "編輯器"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "行為"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "標籤點擊行為"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中變更預設操作。按住 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -214,57 +506,172 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​+"
+					"Data": "（macOS 為 "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "4"
+					"TextMarkTextContent": "⌥"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " / "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "⌃"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "+"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "4"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​）。在桌面端點選標籤，會在全域搜尋中顯示相符的內容區塊。若要移除內容區塊上的標籤，直接在區塊中刪除該標籤即可。"
+					"Data": "）點選可暫時使用另一種操作。"
 				}
 			]
 		},
 		{
-			"ID": "20261124191611-q7b8e3p",
+			"ID": "20261226081200-pg4avsq",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261124191611-q7b8e3p",
-				"updated": "20261124191611"
+				"id": "20261226081200-pg4avsq",
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "行動版可在文件頂部點 "
+					"Data": "文件頂部的標籤也會出現在標籤反向連結中。一般標籤不計入區塊引用次數。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-4hhct8d",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-4hhct8d",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "用標籤引用文件"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261225090500-2l0tp0i",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261225090500-2l0tp0i",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在 "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "新增標籤"
+					"TextMarkTextContent": "設定"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，給整篇文件加標籤。"
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "編輯器"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "行為"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中啟用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "標籤作為引用"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，新輸入的行內標籤會依完整標籤名稱關聯文件。目標筆記本中沒有同名文件時，會先保留為 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261219162727-tfqr73e",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "預引用"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。出現唯一符合的文件時，思源會自動關聯。"
+				}
+			]
+		},
+		{
+			"ID": "20261225090500-c72meyb",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261225090500-c72meyb",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "有多份同名文件時，在預引用面板中選定目標，會關聯這一組裡該標籤的所有預引用。一般預引用分開處理。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-3d4j6pw",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-3d4j6pw",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "若要讓某一處標籤停止關聯，請在該行內標籤的選單中選擇 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "轉為普通標籤"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。它仍會出現在標籤反向連結中，但不再自動關聯文件。若將引用轉移到非文件區塊，標籤也會保留原名，停止依文件標題關聯。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-zqkyjer",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-zqkyjer",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "重新命名和刪除標籤"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261226081200-9c441el",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-9c441el",
+				"updated": "20261229180145"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "直接編輯普通標籤的文字、將行內標籤轉換為文字或刪除行內標籤，都只影響目前這一處。"
 				}
 			]
 		},
@@ -273,21 +680,72 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261116215152-20a2423",
-				"updated": "20261116220110"
+				"updated": "20261229180145"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在標籤面板選單中選擇 "
+					"Data": "在行內標籤選單或標籤面板選單中選擇 "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "重命名"
+					"TextMarkTextContent": "重新命名"
 				},
 				{
 					"Type": "NodeText",
 					"Data": "，可跨文件統一修改該標籤及其子標籤。可在任一受影響文件中復原，並在該文件中重做；資料庫中已有的項目及其欄位值會保留。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-c9s1v28",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-c9s1v28",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "重新命名也會更改該標籤及其子標籤關聯的文件標題，確認前請核對文件數量。只要有一個關聯標題含有富文字格式，整次重新命名就會取消。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-eek9qwy",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-eek9qwy",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "刪除標籤會保留關聯文件。刪除文件後，原來的標籤式引用會變回預引用，日後仍可自動關聯。"
+				}
+			]
+		},
+		{
+			"ID": "20261227105513-ldudqwn",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261227105513-ldudqwn",
+				"updated": "20261227105513"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在標籤面板頂端選擇 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "多選"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，一次最多可選取 100 個標籤，選取父標籤不會自動選取子標籤。刪除前請核對完整清單，包括篩選後隱藏的選項，並確認要從哪些資料庫移出自動收集的項目。可一次復原整批操作。"
 				}
 			]
 		},
@@ -297,21 +755,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230928114735-uks4kf5",
-				"updated": "20230928114758"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "​"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "注意"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​"
+					"Data": "書籤和標籤的命名限制"
 				}
 			]
 		},
@@ -496,12 +945,12 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128142011-g8v37fh",
-				"updated": "20261128142011"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "標籤排序參考"
+					"Data": "標籤排序"
 				}
 			],
 			"HeadingLevel": 2
@@ -511,12 +960,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261118205131-60be77f",
-				"updated": "20261128144607"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在標籤面板中清除篩選條件，選擇 "
+					"Data": "若要調整同層標籤的順序，請先清除標籤面板的篩選條件，再用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -534,7 +983,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，再拖曳同一級的標籤調整順序。行動版要先長按再拖曳。排序會隨工作空間資料儲存。刪除標籤後再新增同名標籤，它會排在同級已排序的標籤之後。"
+					"Data": "。行動版需長按後拖曳。順序會隨工作空間資料儲存。刪除標籤後再新增同名標籤，它會排在同層已排序的標籤之後。"
 				}
 			]
 		},
@@ -543,13 +992,9 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261118220329-b5e193c",
-				"updated": "20261128144607"
+				"updated": "20261226112200"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在標籤面板中選擇 "
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -566,7 +1011,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，即可依標籤最近一次新增到文件或內容區塊的時間排列同層標籤。新增時間未知的標籤排在最後。"
+					"Data": " 依標籤上次加入文件或內容區塊的時間排列同層標籤。新增時間不明的標籤排在末尾。"
 				}
 			]
 		}

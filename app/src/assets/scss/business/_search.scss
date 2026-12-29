@@ -150,7 +150,12 @@
   &__label {
     position: absolute;
     right: 8px;
+    width: calc(100% - 16px);
     z-index: 1;
+
+    &[type="search"] {
+      box-sizing: border-box;
+    }
   }
 
   &__preview {

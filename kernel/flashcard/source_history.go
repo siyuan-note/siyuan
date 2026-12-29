@@ -22,7 +22,7 @@ type SourceHistoryVersion struct {
 	Modes []string `json:"modes"`
 }
 
-// SourceHistory 返回按 UpdatedAt、RevisionID 依次降序排列的卡源修订，包含保留的墓碑。
+// SourceHistory 返回按 UpdatedAt、RevisionID 依次降序排列的卡源修订，排除已永久删除的历史。
 // sourceID 不能为空白，limit 范围为 1 至 100，offset 不能为负数；没有匹配记录时返回空切片。
 // 分页顺序用于浏览，不用于判断引用归属或恢复因果关系；历史记录可随权威批次重建投影。
 func (projection *Projection) SourceHistory(ctx context.Context, sourceID string, limit, offset int) ([]EntityRevision, error) {
@@ -30,7 +30,9 @@ func (projection *Projection) SourceHistory(ctx context.Context, sourceID string
 		return nil, errors.New("invalid flashcard source history query")
 	}
 	rows, err := projection.db.QueryContext(ctx, `SELECT revision_id FROM entity_revisions
-		WHERE entity_type = ? AND entity_id = ? ORDER BY updated_at DESC, revision_id DESC LIMIT ? OFFSET ?`,
+		WHERE entity_type = ? AND entity_id = ?
+        AND NOT EXISTS(SELECT 1 FROM purged_history WHERE record_type = 'source' AND record_id = revision_id)
+        ORDER BY updated_at DESC, revision_id DESC LIMIT ? OFFSET ?`,
 		EntityCardSource, sourceID, limit, offset)
 	if err != nil {
 		return nil, err
@@ -74,6 +76,14 @@ func (projection *Projection) SourceHistoryVersion(ctx context.Context, sourceID
 		return result, err
 	}
 	if !found || revision.EntityType != EntityCardSource || revision.EntityID != sourceID || revision.Deleted {
+		return result, ErrEntityNotFound
+	}
+	var purged bool
+	if err = projection.db.QueryRowContext(ctx, `SELECT EXISTS(SELECT 1 FROM purged_history
+        WHERE record_type = 'source' AND record_id = ?)`, revisionID).Scan(&purged); err != nil {
+		return result, err
+	}
+	if purged {
 		return result, ErrEntityNotFound
 	}
 	result.Revision = revision

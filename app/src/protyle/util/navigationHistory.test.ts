@@ -11,7 +11,7 @@ const compiled = transpileModule(declaration.getText(source) + "\nglobalThis.nav
     compilerOptions: {target: ScriptTarget.ES2021},
 }).outputText;
 
-const navigate = (action: string[], tablet = true, suppressFocus = false) => {
+const navigate = (action: string[], tablet = true, suppressFocus = false, titleOffset?: number) => {
     const records: unknown[] = [];
     let focused = 0;
     const element = {
@@ -19,11 +19,19 @@ const navigate = (action: string[], tablet = true, suppressFocus = false) => {
         getAttribute: () => "NodeParagraph",
     };
     const range = {selectNodeContents: (target: unknown) => assert.equal(target, element), collapse: () => {}};
+    const title = titleOffset === undefined ? undefined : {
+        editElement: {...element, getAttribute: () => "false"},
+        focusAfterLoad: async (restore: (target: Element) => void) => {
+            title.editElement = element;
+            restore(element as unknown as Element);
+        },
+    };
+    const saved = titleOffset > 0 ? {focusId: "root", focusStart: titleOffset, focusEnd: titleOffset} : undefined;
     const context: any = {
         Constants: Object.fromEntries(["FOCUS", "FOCUSFIRST", "SCROLL", "HL", "UNUNDO", "UNCHANGEID", "OUTLINE"]
             .map(key => ["CB_GET_" + key, key])),
         isPhablet: () => tablet,
-        hasFocusOffsets: () => false,
+        hasFocusOffsets: () => Boolean(saved),
         isInEmbedBlock: () => false,
         resolveVisibleListMindmapBlock: (): undefined => undefined,
         hasClosestByAttribute: () => false,
@@ -33,7 +41,18 @@ const navigate = (action: string[], tablet = true, suppressFocus = false) => {
             assert.equal(target, element);
             records.push(savedRange);
         },
-        focusBlock: () => { focused++; return range; },
+        focusBlock: (target: unknown) => {
+            assert.equal(target, element);
+            assert.equal(saved, undefined);
+            focused++;
+            return range;
+        },
+        focusByOffset: (target: unknown, start: number, end: number) => {
+            assert.equal(target, element);
+            assert.deepEqual([start, end], [titleOffset, titleOffset]);
+            focused++;
+            return range;
+        },
         preventScroll: () => {},
         recordRestoredSpellcheckFocus: () => {},
         bgFade: () => {},
@@ -45,11 +64,13 @@ const navigate = (action: string[], tablet = true, suppressFocus = false) => {
     runInNewContext(compiled, context);
     context.navigate({
         element: {addEventListener: () => {}},
-        block: {id: "block", rootID: "root"},
-        wysiwyg: {element: {ownerDocument: {activeElement: null}, querySelectorAll: () => [element], firstElementChild: element}},
+        title,
+        block: {id: title ? "root" : "block", rootID: "root"},
+        wysiwyg: {element: {ownerDocument: {activeElement: null}, querySelector: (): null => null,
+            querySelectorAll: () => title ? [] : [element], firstElementChild: element}},
         contentElement: {addEventListener: () => {}},
         observer: {unobserve: () => {}},
-    }, action, undefined, undefined, false, suppressFocus);
+    }, action, saved, undefined, false, suppressFocus);
     return {records, focused};
 };
 
@@ -58,6 +79,15 @@ test("tablet browsing records navigation without focusing the editor", () => {
         const result = navigate([action], true, true);
         assert.equal(result.records.length, 1);
         assert.equal(result.focused, 0);
+    }
+});
+
+test("document references focus the loaded title and preserve saved offsets", () => {
+    for (const offset of [0, 4]) {
+        const result = navigate(["FOCUS"], false, false, offset);
+        assert.equal(result.focused, 1);
+        assert.equal(result.records.length, 1);
+        assert.equal(navigate(["FOCUS"], false, true, offset).focused, 0);
     }
 });
 

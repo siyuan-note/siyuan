@@ -576,7 +576,7 @@ func refreshDynamicRefTexts0(updatedDefNodes map[string]*ast.Node, updatedTrees 
 		}
 		maps.Copy(updatedRefNodes, changedRefNodes)
 		for _, update := range updates {
-			appendSetRefDynamicTextTask(refTreeID, update.blockID, update.defNode.id, update.defNode.refText, refTree.Box)
+			appendSetRefDynamicTextTask(refTreeID, update.blockID, update.defNode.id, update.defNode.refText, refTree.Box, update.defNode.tag)
 		}
 	}
 
@@ -600,8 +600,11 @@ var (
 	setRefDynamicTextLatestTasks  = map[string]uint64{}
 )
 
-func appendSetRefDynamicTextTask(rootID, blockID, defBlockID, refText, boxID string) {
+func appendSetRefDynamicTextTask(rootID, blockID, defBlockID, refText, boxID string, tag bool) {
 	key := rootID + "\x00" + blockID + "\x00" + defBlockID
+	if tag {
+		key += "\x00tag"
+	}
 	setRefDynamicTextTaskLock.Lock()
 	setRefDynamicTextTaskSequence++
 	sequence := setRefDynamicTextTaskSequence
@@ -609,10 +612,10 @@ func appendSetRefDynamicTextTask(rootID, blockID, defBlockID, refText, boxID str
 	setRefDynamicTextTaskLock.Unlock()
 
 	task.AppendAsyncTaskWithDelay(task.SetRefDynamicText, 200*time.Millisecond, pushLatestRefDynamicText,
-		key, sequence, rootID, blockID, defBlockID, refText, boxID)
+		key, sequence, rootID, blockID, defBlockID, refText, boxID, tag)
 }
 
-func pushLatestRefDynamicText(key string, sequence uint64, rootID, blockID, defBlockID, refText, boxID string) {
+func pushLatestRefDynamicText(key string, sequence uint64, rootID, blockID, defBlockID, refText, boxID string, tag bool) {
 	setRefDynamicTextTaskLock.Lock()
 	latest := setRefDynamicTextLatestTasks[key] == sequence
 	if latest {
@@ -620,7 +623,7 @@ func pushLatestRefDynamicText(key string, sequence uint64, rootID, blockID, defB
 	}
 	setRefDynamicTextTaskLock.Unlock()
 	if latest {
-		util.PushSetRefDynamicText(rootID, blockID, defBlockID, refText, boxID)
+		util.PushSetRefDynamicText(rootID, blockID, defBlockID, refText, boxID, tag)
 	}
 }
 

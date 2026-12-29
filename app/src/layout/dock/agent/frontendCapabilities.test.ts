@@ -23,7 +23,9 @@ for (const platform of ["desktop", "browser", "mobile"]) {
         const fetchedPages: unknown[] = [];
         let page = {html: "<main>Rendered</main>", text: "Rendered", plain: false};
         let fetchError: Error | undefined;
-        const siyuan = {dialogs: [dialog], config: {ai: {embedding: {enabled: true}, web: {timeout: 60}}}};
+        const agent = {capabilitiesDisabled: false, capabilityPolicy: {default: "deny",
+            overrides: {"native/frontend/open_document": "allow"}}};
+        const siyuan = {dialogs: [dialog], config: {ai: {agent, embedding: {enabled: true}, web: {timeout: 60}}}};
         const dependencies: Record<string, unknown> = {
             "../../../config": {openSetting: () => { actions.push("settings"); return dialog; }},
             "../../getAll": {getAllEditor: () => [{protyle: {wysiwyg: {element: {querySelector: (): null => null}}}}, editor]},
@@ -73,6 +75,13 @@ for (const platform of ["desktop", "browser", "mobile"]) {
             return "# Rendered";
         }})}, Event: class {}, InputEvent: class {}, setTimeout: (callback: () => void) => delayed.push(callback)});
         const capability = (name: string) => exports.lookupCapability("native/frontend/" + name);
+        assert.equal(exports.isCapabilityEnabled("native/frontend/open_document"), true);
+        agent.capabilitiesDisabled = true;
+        assert.equal(exports.listCapabilityManifests().length, 0);
+        assert.equal(exports.isCapabilityEnabled("native/frontend/open_document"), false);
+        agent.capabilitiesDisabled = false;
+        assert.equal(exports.isCapabilityEnabled("native/frontend/open_document"), true);
+        assert.equal(exports.isCapabilityEnabled("native/frontend/open_search"), false);
         // 内核离线协议测试使用同一份声明，新增工具或修改参数时同步更新夹具。
         const inputs = exports.listCapabilityManifests().map(({id, inputSchema}) => ({id, inputSchema}))
             .sort((a, b) => a.id.localeCompare(b.id));

@@ -423,10 +423,10 @@ func renderBlockContentByNodes(nodes []*ast.Node) string {
 }
 
 func resolveEmbedR(n *ast.Node, blockEmbedMode int, luteEngine *lute.Lute, resolved *[]string, depth *int, accessChecker ...EmbedBlockAccessChecker) {
-	resolveEmbedWithPublishAccess(n, blockEmbedMode, luteEngine, resolved, depth, nil, accessChecker...)
+	resolveEmbedWithPublishAccess(n, blockEmbedMode, luteEngine, resolved, depth, nil, false, accessChecker...)
 }
 
-func resolveEmbedWithPublishAccess(n *ast.Node, blockEmbedMode int, luteEngine *lute.Lute, resolved *[]string, depth *int, access *BlockDOMPublishAccess, accessChecker ...EmbedBlockAccessChecker) {
+func resolveEmbedWithPublishAccess(n *ast.Node, blockEmbedMode int, luteEngine *lute.Lute, resolved *[]string, depth *int, access *BlockDOMPublishAccess, markQueryEmbeds bool, accessChecker ...EmbedBlockAccessChecker) {
 	var children []*ast.Node
 	if ast.NodeHeading == n.Type {
 		children = append(children, n)
@@ -623,13 +623,17 @@ func resolveEmbedWithPublishAccess(n *ast.Node, blockEmbedMode int, luteEngine *
 					}
 				}
 				for _, insert := range inserts {
+					if markQueryEmbeds {
+						// 只标记导出副本中的查询结果，供打印样式区分普通引述块，不保留查询语句。
+						insert.SetIALAttr("data-export-query-embed", "true")
+					}
 					n.InsertBefore(insert)
 
 					if gulu.Str.Contains(sqlBlock.ID, *resolved) {
 						return ast.WalkContinue
 					}
 
-					resolveEmbedWithPublishAccess(insert, blockEmbedMode, luteEngine, resolved, depth, access, accessChecker...)
+					resolveEmbedWithPublishAccess(insert, blockEmbedMode, luteEngine, resolved, depth, access, markQueryEmbeds, accessChecker...)
 					*depth--
 				}
 			}

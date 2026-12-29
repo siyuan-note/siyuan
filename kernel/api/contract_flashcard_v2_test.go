@@ -40,6 +40,15 @@ func compareFlashcardRequest[Request, Data, Legacy any](t *testing.T, endpoint a
 	}
 }
 
+func TestAPIContractFlashcardReferenceInspection(t *testing.T) {
+	for _, body := range []string{"", "{}", `{"referencesOnly":false}`, `{"referencesOnly":null}`, `{"referencesOnly":true}`} {
+		input, err := apicontract.InspectInvalidFlashcardSources.Decode(strings.NewReader(body))
+		if err != nil || input.ReferencesOnly != (body == `{"referencesOnly":true}`) {
+			t.Fatalf("inspectInvalidSources(%s): %+v %v", body, input, err)
+		}
+	}
+}
+
 func TestAPIContractFlashcardMigratedRequestCompatibility(t *testing.T) {
 	request, err := apicontract.QueryFlashcards.Decode(strings.NewReader(
 		`{"options":{"sortBy":"interval","sortDescending":true,"limit":20,"offset":40}}`))
@@ -161,6 +170,14 @@ func compareFlashcardResponse[Data, Legacy any](t *testing.T, path string, legac
 }
 
 func TestAPIContractFlashcardMigratedResponseCompatibility(t *testing.T) {
+	compareFlashcardResponse[apicontract.FlashcardV2InvalidSourcesReport](t, "/api/flashcard/inspectInvalidSources",
+		flashcardv2.InvalidSourcesReport{Sources: []flashcardv2.InvalidSource{}})
+	compareFlashcardResponse[apicontract.FlashcardV2InvalidSourcesReport](t, "/api/flashcard/inspectInvalidSources",
+		flashcardv2.InvalidSourcesReport{Sources: []flashcardv2.InvalidSource{}, ReferenceIssues: []flashcardv2.CardReferenceIssue{
+			{SourceID: "source", Reason: "missingTemplate", CardIDs: []string{"card"}},
+			{SourceID: "empty", Reason: "missingPrimaryRef", CardIDs: []string{}},
+			{SourceID: "pending", Reason: "missingReviewState", CardIDs: []string{"pending-card"}},
+		}})
 	compareFlashcardResponse[apicontract.FlashcardV2ReviewSetCardPage](t, "/api/flashcard/previewReviewSet",
 		flashcardv2.ReviewSetCardPage{CardIDs: []string{"card"}, Total: 1, Cards: []flashcardv2.CardSearchResult{
 			{Card: flashcardv2.Card{ID: "card", GenerationStatus: flashcardv2.GenerationActive}, ReviewSetIDs: []string{"one", "two"}},
@@ -198,6 +215,21 @@ func TestAPIContractFlashcardMigratedResponseCompatibility(t *testing.T) {
 	compareFlashcardResponse[apicontract.FlashcardV2SourceHistoryVersion](t, "/api/flashcard/getSourceHistory", model.FlashcardV2SourceHistoryVersion{})
 }
 
+func TestAPIContractFlashcardPurgeSource(t *testing.T) {
+	compareFlashcardRequest[apicontract.FlashcardV2SourceLifecycleRequest, apicontract.FlashcardV2SourceLifecycleResult, flashcardv2.SourceLifecycleRequest](
+		t, apicontract.ManageFlashcardSourceLifecycle, []string{
+			`{"sourceID":"source","action":"delete","operationID":"delete","changedAt":1}`,
+			`{"sourceID":"source","action":"previewPurge"}`,
+			`{"sourceID":"source","action":"purge","expectedRevision":"rev","purgeToken":"token","operationID":"op","changedAt":2}`,
+			`{"purgeToken":false}`,
+		})
+	for _, preview := range []*flashcardv2.SourcePurgePreview{nil, {Token: "token", CardCount: 2, ReviewCount: 5}} {
+		compareFlashcardResponse[apicontract.FlashcardV2SourceLifecycleResult](t, "/api/flashcard/manageSourceLifecycle",
+			flashcardv2.SourceLifecycleResult{PurgePreview: preview, SourceRevision: flashcardv2.EntityRevision{
+				EntityType: flashcardv2.EntityCardSource, EntityID: "source", RevisionID: "rev", Payload: json.RawMessage(`{}`)}})
+	}
+}
+
 func TestAPIContractFlashcardTagDeletionResponses(t *testing.T) {
 	compareFlashcardResponse[apicontract.FlashcardV2TagDeletionPreview](t, "/api/flashcard/previewTagDeletion",
 		flashcardv2.TagDeletionPreview{Token: "token", CardCount: 3, SourceCount: 2,
@@ -225,9 +257,13 @@ func TestAPIContractFlashcardPresetMetadataAndDailyLimit(t *testing.T) {
 	} {
 		compareFlashcardResponse[apicontract.FlashcardV2EntityPage](t, "/api/flashcard/listEntities", page)
 	}
-	for _, limited := range []bool{false, true} {
-		compareFlashcardResponse[apicontract.FlashcardV2StudyQueueResult](t, "/api/flashcard/startSession",
-			flashcardv2.StudyQueueResult{SessionCards: []flashcardv2.SessionCard{}, PresetDailyLimited: limited})
+	for _, result := range []flashcardv2.StudyQueueResult{
+		{SessionCards: []flashcardv2.SessionCard{}},
+		{SessionCards: []flashcardv2.SessionCard{}, PresetDailyLimited: true},
+		{SessionCards: []flashcardv2.SessionCard{}, ConflictBlocked: true},
+		{SessionCards: []flashcardv2.SessionCard{{CardID: "card", Status: "queued"}}, MigrationLimitConflict: true},
+	} {
+		compareFlashcardResponse[apicontract.FlashcardV2StudyQueueResult](t, "/api/flashcard/startSession", result)
 	}
 }
 

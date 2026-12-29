@@ -24,8 +24,10 @@ const browserCases = async (sources: Record<string, string>, css: string,
         "protyle/util/compatibility": {getEventName: () => "click", isInMobileApp: () => mobileApp, isPhablet: () => false,
             updateHotkeyTip: (value: string) => value},
         "util/functions": {isMobile: () => mobile},
+        "util/touchDragBridge": {isLastPointerMouse: () => false},
         "layout/getTopBarHeight": {getTopBarHeight: () => 32},
-        constants: {Constants: {TIMEOUT_DBLCLICK: 10, ATTRIBUTE_MENU_KEYMAP: "data-keymap", KEYCODELIST: {38: "↑", 40: "↓"},
+        constants: {Constants: {TIMEOUT_LONGPRESS: 400, SIZE_DRAG_THRESHOLD: 5,
+            TIMEOUT_DBLCLICK: 10, ATTRIBUTE_MENU_KEYMAP: "data-keymap", KEYCODELIST: {38: "↑", 40: "↓"},
             CUSTOM_SY_EMBED_BREADCRUMB_PARENT_PATH: "custom-sy-embed-breadcrumb-parent-path"}},
         "protyle/render/blockRender": {blockRender() {}},
         "protyle/undo": {electronUndo() {}},
@@ -35,7 +37,15 @@ const browserCases = async (sources: Record<string, string>, css: string,
         "mobile/util/keyboardToolbar": {activeBlur() {}},
         "block/popoverLifecycle": {setPopoverMenuOpen() {}},
         "config/entryVisibility/runtime": {applyMenuEntryVisibility() {}},
-        "menus/menuToggle": {},
+        "protyle/util/normalizeText": {},
+        "protyle/util/inlineElementMarker": {getSemanticInlineVisibleText: (element: Element) => element.textContent},
+        "util/tagNavigation": {appendTagNavigation() {}},
+        "util/noRelyPCFunction": {
+            genTagList(element: HTMLElement) {
+                element.classList.remove("fn__none");
+                element.innerHTML = '<div class="b3-list-item b3-list-item--focus">Alpha</div><div class="b3-list-item">Beta</div>';
+            },
+        },
         "protyle/render/av/panels/registry": {getAVPanelDescriptor: () => ({
             render: (context: {html: string}) => {
                 context.html = '<div class="b3-menu__items"><input style="height:32px">' +
@@ -76,8 +86,8 @@ const browserCases = async (sources: Record<string, string>, css: string,
         }}},
         "layout/dock/agent/path": {},
         "util/pathName": {},
-        "util/upDownHint": {},
         "dialog/message": {},
+        "dialog/confirmDialog": {},
         "util/hostCapabilities": {getHostCapabilities: () => ({localFileSystem: false})},
         "asset/pdf/internal_evt.js": {internalOpt: {}},
         "asset/pdf/pdf_viewer.js": {PagesCountLimit: {FORCE_SCROLL_MODE_PAGE: 10000}},
@@ -161,22 +171,120 @@ const browserCases = async (sources: Record<string, string>, css: string,
         menu.element.remove();
     };
 
-    Object.assign(window.siyuan.languages, {tag: "Tag", close: "Close", new: "New"});
+    Object.assign(window.siyuan.languages, {tag: "Tag", close: "Close", new: "New",
+        searchDocumentTags: themeLabels.find(item => item.language === "en").labels.searchDocumentTags});
     Object.assign(window, {Lute: {UnEscapeHTMLStr: (value: string) => value}});
     const {hasClosestByClassName} = load("protyle/util/hasClosest");
+    const {bindDocTagMenu}: typeof import("../protyle/header/openDocTagMenu") = load("protyle/header/openDocTagMenu");
+    const tagsElement = document.createElement("div");
+    const docTag = document.createElement("div");
+    docTag.className = "b3-chip";
+    docTag.textContent = "Current";
+    tagsElement.append(docTag);
+    document.body.append(tagsElement);
+    const edits: string[] = [];
+    const editMenu = createMenu();
+    bindDocTagMenu({tagsElement, protyle: {} as IProtyle,
+        update: (oldTag, tag) => edits.push(oldTag + " -> " + tag), remove: () => check.fail("unexpected removal")});
+    docTag.dispatchEvent(new MouseEvent("contextmenu", {bubbles: true, clientX: 32, clientY: 80}));
+    const field = editMenu.element.querySelector("input");
+    const key = (value: string, isComposing = false) => field.dispatchEvent(new KeyboardEvent("keydown", {
+        key: value, isComposing, bubbles: true, cancelable: true,
+    }));
+    field.value = "a";
+    field.dispatchEvent(new InputEvent("input"));
+    for (const value of ["b", "Backspace", "Delete", "ArrowLeft", "ArrowRight", "Home", "End"]) {
+        check.ok(key(value), `Tag suggestions allow native ${value} editing`);
+    }
+    check.ok(key("Enter", true), "IME confirmation stays in the field");
+    check.equal(key("Escape"), false);
+    check.equal(field.value, "a");
+    check.deepEqual(edits, []);
+    field.dispatchEvent(new InputEvent("input"));
+    check.equal(key("ArrowDown"), false);
+    check.equal(key("Enter"), false);
+    check.equal(field.value, "Beta");
+    check.equal(key("Enter"), false);
+    check.deepEqual(edits, ["Current -> Beta"]);
+    dispose(editMenu);
+    tagsElement.remove();
+
+    mobile = true;
+    const chips = tagsElement.cloneNode(true) as HTMLElement;
+    const chip = chips.firstElementChild;
+    document.body.append(chips);
+    const editor = {disabled: false} as IProtyle;
+    const removed: string[] = [];
+    const tagSheet = createMenu();
+    bindDocTagMenu({tagsElement: chips, protyle: editor, update: (_oldTag, tag) => edits.push(tag),
+        remove: tag => removed.push(tag)});
+    const press = (duration: number, dx = 0, cancel = false) => {
+        const touch = (type: string, time: number, x: number) => {
+            const event = new Event(type, {bubbles: true, cancelable: true});
+            const point = {identifier: 1, clientX: x, clientY: 80};
+            Object.defineProperties(event, {
+                touches: {value: type === "touchstart" ? [point] : []},
+                changedTouches: {value: [point]}, timeStamp: {value: time},
+            });
+            return chip.dispatchEvent(event);
+        };
+        touch("touchstart", 0, 32);
+        if (cancel) touch("touchcancel", 100, 32);
+        return touch("touchend", duration, 32 + dx);
+    };
+    check.ok(press(150), "short taps navigate");
+    check.ok(press(550, 10), "moving a tag does not open the menu");
+    check.ok(press(550, 0, true));
+    window.siyuan.touchDragActive = true;
+    check.ok(press(550), "a drag returning to its origin is still a drag");
+    window.siyuan.touchDragActive = false;
+    editor.disabled = true;
+    check.ok(press(550));
+    editor.disabled = false;
+    check.ok(tagSheet.element.classList.contains("fn__none"));
+    check.equal(press(550), false, "a long press consumes the tap");
+    await settle();
+    check.ok(tagSheet.element.classList.contains("b3-menu--sheet"));
+    const tagField = tagSheet.element.querySelector("input");
+    check.notEqual(document.activeElement, tagField, "opening the menu does not bring up the keyboard");
+    check.equal(tagField.value, "Current");
+    const fieldRect = tagField.getBoundingClientRect();
+    const rowRect = tagField.closest(".b3-menu__item").getBoundingClientRect();
+    check.ok(Math.abs((fieldRect.top - rowRect.top) - (rowRect.bottom - fieldRect.bottom)) <= 1,
+        "the tag field is vertically centered before suggestions appear");
+    for (const id of ["rename", "copy", "remove"]) check.ok(tagSheet.element.querySelector(`[data-id="${id}"]`));
+    tagField.value = "Draft";
+    tagField.dispatchEvent(new InputEvent("input"));
+    const suggestion = tagSheet.element.querySelector<HTMLElement>(".b3-list-item");
+    check.ok(suggestion.getBoundingClientRect().top >= tagField.getBoundingClientRect().bottom);
+    suggestion.click();
+    check.equal(tagField.value, "Alpha");
+    tagSheet.remove();
+    check.equal(edits.at(-1), "Alpha");
+    check.equal(press(550), false);
+    tagSheet.element.querySelector<HTMLElement>('[data-id="remove"]').click();
+    check.deepEqual(removed, ["Current"]);
+    check.equal(edits.at(-1), "Alpha");
+    dispose(tagSheet);
+    chips.remove();
     const tagTrigger = document.createElement("button");
     document.body.append(tagTrigger);
     for (const touch of [false, true]) {
         mobile = touch;
         const tagMenu = createMenu();
         const tags: string[] = [];
+        const writes: string[] = [];
         const picker = new Function("toggleMenu", "Menu", "markMenuInnerScroll", "isMobile", "fetchPost",
-            "hasClosestByClassName", "upDownHint", "escapeHtml", sources[touch ? "mobileTagPicker" : "desktopTagPicker"])(
+            "hasClosestByClassName", "upDownHint", "escapeHtml", "Constants", sources[touch ? "mobileTagPicker" : "desktopTagPicker"])(
             ({build}: {build: (menu: unknown, session: {show: (show: () => void) => void}) => void}) =>
                 build(undefined, {show: show => show()}), PluginMenu, markMenuInnerScroll, () => mobile,
-            (_url: string, {k}: {k: string}, callback: (result: unknown) => void) => {
+            (url: string, {k, attrs}: {k: string, attrs?: {tags: string}}, callback: (result: unknown) => void) => {
+                if (url === "/api/attr/setBlockAttrs") {
+                    writes.push(attrs.tags);
+                    return;
+                }
                 queueMicrotask(() => callback({data: {k, tags: k ? [] : ["Existing"]}}));
-            }, hasClosestByClassName, () => {}, (value: string) => value);
+            }, hasClosestByClassName, () => {}, (value: string) => value, externals.constants.Constants);
         picker.getTags = () => tags;
         picker.addTags = (tag: string, _protyle: unknown, saved: () => void) => {
             tags.push(tag);
@@ -184,6 +292,8 @@ const browserCases = async (sources: Record<string, string>, css: string,
         };
         picker.openTag({}, tagTrigger);
         await settle();
+        const search = tagMenu.element.querySelector("input");
+        check.equal(search.placeholder, "Search tags (multi-select)");
         const close = tagMenu.element.querySelector<HTMLButtonElement>('button[data-type="close"]');
         check.equal(Boolean(close), touch, "only the mobile tag sheet has a Close button");
         if (touch) {
@@ -191,7 +301,6 @@ const browserCases = async (sources: Record<string, string>, css: string,
             check.ok(tagMenu.element.classList.contains("b3-menu--sheet"));
             tagMenu.element.querySelector<HTMLElement>(".b3-list-item").click();
             check.ok(tagMenu.element.querySelector(".b3-menu__checked"), "selected tags are marked with the sheet still open");
-            const search = tagMenu.element.querySelector("input");
             search.value = "Unsubmitted";
             search.dispatchEvent(new Event("input"));
             await settle();
@@ -201,6 +310,50 @@ const browserCases = async (sources: Record<string, string>, css: string,
             check.deepEqual(tags, ["Existing"], "closing does not submit text in the search field");
         }
         dispose(tagMenu);
+
+        const bar = document.createElement("div");
+        bar.style.cssText = "position: fixed; top: 60px; left: 40px; display: flex";
+        bar.innerHTML = '<span class="b3-chip">Alpha</span><span class="b3-chip">Beta</span>';
+        document.body.append(bar);
+        const [first, second] = Array.from(bar.children);
+        picker.element = picker.tagsElement = bar;
+        picker.ial = {tags: "Alpha,Beta"};
+        picker.getTags = () => Array.from(bar.children, el => el.textContent);
+        picker.bindTagDrag({block: {rootID: "document"}});
+        const mouse = (type: string, target: Element) => {
+            const rect = target.getBoundingClientRect();
+            target.dispatchEvent(new MouseEvent(type, {bubbles: true, cancelable: true,
+                clientX: rect.right - 2, clientY: rect.top + 4, buttons: type === "mouseup" ? 0 : 1}));
+        };
+        const startDrag = () => {
+            mouse("mousedown", first);
+            mouse("mousemove", second);
+            check.ok(document.querySelector(".b3-chip--dragclone"));
+            check.equal(bar.firstElementChild, second);
+        };
+        const checkClean = () => {
+            check.equal(document.querySelector(".b3-chip--dragclone, .b3-chip--dragging"), null);
+            check.notEqual(document.body.style.cursor, "grabbing");
+        };
+        for (const event of [new Event("blur"), new Event("touchcancel"),
+            new KeyboardEvent("keydown", {key: "Escape"}), new MouseEvent("mousedown")]) {
+            startDrag();
+            window.dispatchEvent(event);
+            checkClean();
+            check.equal(bar.firstElementChild, first);
+        }
+        check.deepEqual(writes, []);
+        startDrag();
+        if (touch) {
+            // 触摸桥接直接调用 document.onmouseup。
+            document.onmouseup(new MouseEvent("mouseup"));
+        } else {
+            second.addEventListener("mouseup", event => event.stopPropagation(), {once: true});
+            mouse("mouseup", second);
+        }
+        checkClean();
+        check.deepEqual(writes, ["Beta,Alpha"]);
+        bar.remove();
     }
     tagTrigger.remove();
     mobile = false;
@@ -941,7 +1094,28 @@ const browserCases = async (sources: Record<string, string>, css: string,
     const trigger = document.createElement("button");
     document.body.append(trigger);
     const deletedSessions: string[] = [];
+    Object.assign(window.siyuan.languages, themeLabels.find(item => item.language === "zh-CN").labels);
+    const checkBatchLayout = async (root: HTMLElement) => {
+        root.querySelector<HTMLButtonElement>('[data-type="multi"]').click();
+        await settle();
+        root.querySelector<HTMLInputElement>('[data-type="all"]').click();
+        const remove = root.querySelector<HTMLButtonElement>('[data-type="delete"]');
+        check.equal(remove.textContent, "删除");
+        check.equal(remove.disabled, false);
+        for (const mode of ["light", "dark"]) {
+            root.style.colorScheme = mode;
+            root.style.fontSize = mode === "light" ? "16px" : "22px";
+            root.style.width = "280px";
+            const list = root.querySelector<HTMLElement>(".b3-list");
+            const bounds = root.getBoundingClientRect();
+            const button = remove.getBoundingClientRect();
+            check.ok(button.bottom <= bounds.bottom && button.right <= bounds.right && button.width > 0);
+            check.ok(list.clientHeight > 0 && list.getBoundingClientRect().bottom <= button.top);
+            check.ok(list.scrollHeight > list.clientHeight, "Session results scroll independently of batch controls");
+        }
+    };
     const sessions = new AgentSessionPanel(trigger, document.body, () => "", () => "Untitled", {
+        isBusy: () => false,
         onRename: async () => {},
         onDelete: async (id: string) => { deletedSessions.push(id); },
     });
@@ -1007,6 +1181,7 @@ const browserCases = async (sources: Record<string, string>, css: string,
     pointer(sessionItems, .3);
     pointer(sessionItems, .7);
     check.notEqual(sessionItems.scrollTop, afterSubmenu, "The result list scrolls again when the action submenu closes");
+    await checkBatchLayout(sessionRoot);
     sessions.destroy();
     trigger.remove();
 
@@ -1116,7 +1291,7 @@ const browserCases = async (sources: Record<string, string>, css: string,
 
     const mobileTrigger = document.createElement("button");
     document.body.append(mobileTrigger);
-    const mobileSessions = new AgentSessionPanel(mobileTrigger, document.body, () => "", () => "Untitled", {}, true);
+    const mobileSessions = new AgentSessionPanel(mobileTrigger, document.body, () => "", () => "Untitled", {isBusy: () => false}, true);
     await mobileSessions.render();
     const mobileSessionRoot = document.querySelector<HTMLElement>(".agent-session-popup--mobile");
     mobileSessionRoot.getAnimations().forEach(animation => animation.cancel());
@@ -1125,6 +1300,7 @@ const browserCases = async (sources: Record<string, string>, css: string,
     pointer(mobileSessionItems, .3);
     pointer(mobileSessionItems, .7);
     check.equal(mobileSessionItems.scrollTop, 0, "Mobile session lists preserve their touch interaction");
+    await checkBatchLayout(mobileSessionRoot);
     mobileSessions.destroy();
     mobileTrigger.remove();
     return "Menu layout cases passed";
@@ -1134,7 +1310,8 @@ test("menus adapt to layout changes and optional whole-menu mouse scrolling", {
     skip: process.platform === "linux" && !process.env.DISPLAY && !process.env.WAYLAND_DISPLAY,
     timeout: 45000,
 }, async () => {
-    const sources = Object.fromEntries(["menus/Menu", "menus/menuPosition", "menus/menuMouseScroll", "menus/menuGroup", "menus/sheetOpen", "menus/sheetActions", "mobile/util/mobileSheetGesture", "mobile/util/keyboardSheetState",
+    const sources = Object.fromEntries(["protyle/header/openDocTagMenu", "menus/menuToggle", "util/upDownHint",
+        "menus/Menu", "menus/menuPosition", "menus/menuMouseScroll", "menus/menuGroup", "menus/sheetOpen", "menus/sheetActions", "mobile/util/mobileSheetGesture", "mobile/util/keyboardSheetState",
         "util/setPosition", "util/zIndex", "protyle/util/hasClosest", "plugin/Menu", "menus/menuKeyboard", "menus/overlayOwnership", "protyle/render/av/openMenuPanel", "protyle/render/av/cellPanelPosition", "protyle/render/av/renderData", "protyle/render/av/viewVisibility",
         "asset/pdf/viewerTemplate", "asset/pdf/secondary_toolbar.js", "protyle/render/av/calendar/undated", "protyle/gutter/embedBreadcrumbMenu",
         "layout/dock/agent/AgentSessionPanel", "protyle/render/listMindmap/appearance"].map(name => [name,
@@ -1151,20 +1328,24 @@ test("menus adapt to layout changes and optional whole-menu mouse scrolling", {
     for (const mobile of [false, true]) {
         const source = createSourceFile("Background.ts", parse(background, {MOBILE: mobile, BROWSER: true}));
         let openTag: string;
+        let bindTagDrag: string;
         const findOpenTag = (node: import("../testSupport/typescript.mjs").Node) => {
             if (isMethodDeclaration(node) && node.name.getText(source) === "openTag") {
                 openTag = node.getText(source);
+            } else if (isMethodDeclaration(node) && node.name.getText(source) === "bindTagDrag") {
+                bindTagDrag = node.getText(source);
             }
             node.forEachChild(findOpenTag);
         };
         findOpenTag(source);
         assert.ok(openTag);
+        assert.ok(bindTagDrag);
         sources[mobile ? "mobileTagPicker" : "desktopTagPicker"] = transpileModule(
-            `class TagPicker {${openTag}} return new TagPicker();`, {
+            `class TagPicker {${openTag} ${bindTagDrag}} return new TagPicker();`, {
                 compilerOptions: {target: ScriptTarget.ES2021},
             }).outputText;
     }
-    const css = ["component/_menu.scss", "component/_list.scss", "component/_text-field.scss", "util/_function.scss",
+    const css = ["component/_button.scss", "component/_menu.scss", "component/_list.scss", "component/_text-field.scss", "util/_function.scss",
         "business/_av.scss", "business/_av-calendar.scss", "business/_ai_agent.scss", "pdf/_pdf.scss",
         "protyle/_mindmap-view.scss"].map(name =>
         compile(path.join(__dirname, "../assets/scss", name), {logger: Logger.silent}).css).join("\n");

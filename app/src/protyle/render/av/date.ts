@@ -55,10 +55,12 @@ export const getDateHTML = (cellElements: HTMLElement[], format?: TAVDateFormat)
     <label class="date-picker__endpoint${cellValue.hasEndDate ? "" : " fn__none"}"><span class="ft__smaller">${window.siyuan.languages.endDate}</span>
     <input data-date-endpoint type="${isNotTime ? "date" : "datetime-local"}" max="${isNotTime ? "9999-12-31" : "9999-12-31 23:59"}" value="${value2}" data-original-timestamp="${originalEnd}" data-value="${endWithTime}" class="b3-text-field${cellValue.hasEndDate ? "" : " fn__none"}"></label>
     <div data-date-inline></div>
-    <button class="b3-menu__item" data-type="clearDate">
-        <svg class="b3-menu__icon"><use xlink:href="#iconTrashcan"></use></svg>
-        <span class="b3-menu__label">${window.siyuan.languages.clear}</span>
-    </button>
+    <div class="date-picker__actions">
+        <button type="button" class="b3-button b3-button--cancel b3-button--wrap" data-type="clearDate">
+            <svg><use xlink:href="#iconTrashcan"></use></svg>${window.siyuan.languages.clear}
+        </button>
+        <button type="button" class="b3-button b3-button--text b3-button--wrap" data-date-confirm>${window.siyuan.languages.confirm}</button>
+    </div>
 </div>
 </div>`;
 };
@@ -96,9 +98,6 @@ export const bindDateEvent = (options: {
         },
     });
     picker.activate(start);
-    const validate = () => picker.validate() &&
-        endpoints.every(input => validateInlineDateInput(input));
-
     const buildDateStr = (index: number): string => {
         const inputVal = getInlineDateValue(endpoints[index]);
         if (inputVal) {
@@ -108,15 +107,27 @@ export const bindDateEvent = (options: {
     };
 
     const timestamp = (index: number) => {
-        const value = buildDateStr(index);
-        const parsed = getFullYearTime(value) || 0;
+        const value = getInlineDateValue(endpoints[index]);
+        if (!value) { return 0; }
+        const parsed = getFullYearTime(value);
         const original = Number(endpoints[index].dataset.originalTimestamp);
-        if (!parsed || !original || timeEdited[index] || !includeTime.checked ||
+        if (!original || timeEdited[index] || !includeTime.checked ||
             value.substring(11) !== dayjs(original).format("HH:mm")) { return parsed; }
         // 分钟界面未编辑时间时，保留存量值中不可见的秒和毫秒。
         if (value.substring(0, 10) === dayjs(original).format("YYYY-MM-DD")) { return original; }
         return parsed + ((original % 60000) + 60000) % 60000;
     };
+    const validateEndpoint = (input: HTMLInputElement, index: number) => {
+        if (!validateInlineDateInput(input)) { return false; }
+        // 数据库以时间戳 0 表示空值，不允许将输入的日期静默清空。
+        if (getInlineDateValue(input) && !timestamp(index)) {
+            input.setCustomValidity(window.siyuan.languages.invalid);
+            input.setAttribute("aria-invalid", "true");
+            return false;
+        }
+        return true;
+    };
+    const validate = () => picker.validate() && endpoints.every(validateEndpoint);
     const submit = () => {
         if (submitted || !validate() || !shouldSubmitDateEdit(dirty, options.requireExplicitChange === true)) {
             return;
@@ -140,9 +151,15 @@ export const bindDateEvent = (options: {
         submit();
         if (submitted) {
             options.menuElement.closest(".av__panel")?.dispatchEvent(new CustomEvent("click", {detail: "close"}));
+        } else {
+            endpoints.find(input => !input.validity.valid)?.reportValidity();
         }
     };
 
+    options.menuElement.querySelector("[data-date-confirm]").addEventListener("click", event => {
+        event.stopPropagation();
+        confirmDate();
+    });
     [start, end, hasEnd, includeTime].forEach(item => {
         item.addEventListener("keydown", (event) => {
             if (event.key !== "Escape") {
@@ -152,6 +169,7 @@ export const bindDateEvent = (options: {
                 return;
             }
             if (event.key === "Enter") {
+                event.preventDefault();
                 confirmDate();
             }
         });
@@ -165,6 +183,11 @@ export const bindDateEvent = (options: {
         end.dataset.value = buildDateStr(1);
     });
     hasEnd.addEventListener("change", () => {
+        if (!hasEnd.checked && !validateEndpoint(end, 1)) {
+            hasEnd.checked = true;
+            end.reportValidity();
+            return;
+        }
         dirty = true;
         if (hasEnd.checked) {
             if (!getInlineDateValue(end) && validateInlineDateInput(start)) {
@@ -212,12 +235,12 @@ export const bindDateEvent = (options: {
 };
 
 const getFullYearTime = (dateStr: string) => {
-    const year = dateStr.split("-")[0];
-    const date = new Date(dateStr);
-    if (year.startsWith("00") || year.startsWith("000") || year.length < 3) {
-        date.setFullYear(parseInt(year));
-        return date.getTime();
-    } else {
-        return date.getTime();
+    // ISO 本地时间保留 0001 至 0099 年，避免浏览器将年份当作月份或转换为两位年份。
+    const date = new Date(dateStr.length === 10 ? dateStr + "T00:00" : dateStr.replace(" ", "T"));
+    // 夏令时跳过的时刻不能自动进位。全天日期只校验日期，兼容当地午夜跳时。
+    if (date.getDate() !== Number(dateStr.slice(8, 10)) || dateStr.length > 10 &&
+        (date.getHours() !== Number(dateStr.slice(11, 13)) || date.getMinutes() !== Number(dateStr.slice(14, 16)))) {
+        return NaN;
     }
+    return date.getTime();
 };

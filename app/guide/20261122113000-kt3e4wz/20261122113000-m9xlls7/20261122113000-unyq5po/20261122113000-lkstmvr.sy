@@ -6,50 +6,21 @@
 		"id": "20261122113000-lkstmvr",
 		"title": "Статистика содержимого",
 		"type": "doc",
-		"updated": "20261201183337"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20261122113000-9d3k8n3",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-9d3k8n3",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Обзор"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-mm10c92",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-mm10c92",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "После открытия документа в настольной версии статистику текущего документа можно посмотреть в нижней строке состояния редактора и в меню сведений о документе."
-				}
-			]
-		},
 		{
 			"ID": "20261122113000-g2164gy",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-g2164gy",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Статистика в строке состояния"
+					"Data": "Что входит в статистику"
 				}
 			]
 		},
@@ -58,59 +29,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-k369v1l",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "В строке состояния внизу редактора отображается количество "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "strong",
-					"TextMarkTextContent": "символов"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "strong",
-					"TextMarkTextContent": "слов"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", ссылок, изображений, ссылок на блоки и блоков. Если выделить текст или несколько блоков, статистика будет показана только для выделенного фрагмента."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-9vbx161",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-9vbx161",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Статистика в сведениях о документе"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-xatirab",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-xatirab",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Нажмите кнопку "
+					"Data": "В настольной версии строка состояния показывает статистику документа. При выделении текста или нескольких блоков учитывается только выделенный фрагмент. Общая статистика по-прежнему доступна в меню "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -119,7 +43,62 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ справа от заголовка документа, чтобы посмотреть полную статистику в открывшемся меню."
+					"Data": " справа от заголовка."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-xatirab",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-xatirab",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "По счётчику изображений или ссылок на блоки в строке состояния можно перейти к нужному блоку. Переход доступен только для документа целиком и не работает на опубликованных страницах."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-133qq59",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-133qq59",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "По умолчанию в число символов и слов не входят результаты встроенных запросов. Чтобы учесть их, наведите указатель на "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Знаки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " или "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Слова"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " в статистике документа. Знак "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "≈"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " означает неполный подсчёт, например из-за запроса JavaScript, циклического встраивания или ограничения на число результатов."
 				}
 			]
 		},
@@ -129,35 +108,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-a7t8tcx",
-				"updated": "20261201183337"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Описание показателей статистики"
-				}
-			]
-		},
-		{
-			"ID": "20261201183337-hjdezht",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261201183337-hjdezht",
-				"updated": "20261201183337"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Например, в тексте "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "思源 PDF"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " пять символов и три слова. Каждый из двух иероглифов считается отдельным словом, PDF — одним словом. Пробел не учитывается."
+					"Data": "Как считаются символы и слова"
 				}
 			]
 		},
@@ -171,7 +127,7 @@
 			"Properties": {
 				"colgroup": "|",
 				"id": "20261122113000-1uau9pl",
-				"updated": "20261128171300"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -226,7 +182,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Количество символов Unicode в учитываемом тексте документа: включаются иероглифы, буквы, цифры и знаки препинания; пробелы, переносы строк и другие пробельные символы не учитываются"
+									"Data": "Каждый символ Unicode, включая знаки препинания, считается один раз. Пробелы, переносы строк и другие пробельные символы исключаются"
 								}
 							]
 						}
@@ -252,111 +208,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Количество слов: непрерывная последовательность символов ASCII считается одним словом, а каждый символ вне ASCII — отдельным словом. Пробельные символы разделяют последовательности; кириллица считается посимвольно"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Ссылки"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Общее количество гиперссылок в текущем документе"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Изображения"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Общее количество изображений в текущем документе"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Упоминания"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Общее количество ссылок на блоки в текущем документе"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Блоки"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Общее количество блоков содержимого в текущем документе"
+									"Data": "Непрерывная последовательность непробельных символов ASCII считается одним словом. Каждый непробельный символ вне ASCII, в том числе каждая буква кириллицы, считается отдельным словом"
 								}
 							]
 						}
@@ -365,12 +217,27 @@
 			]
 		},
 		{
-			"ID": "20261122113000-efj3ix1",
+			"ID": "20261201183337-hjdezht",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261122113000-efj3ix1",
-				"updated": "20261122113000"
-			}
+				"id": "20261201183337-hjdezht",
+				"updated": "20261201183337"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Например, в тексте "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "思源 PDF"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " пять символов и три слова. Каждый из двух иероглифов считается отдельным словом, PDF — одним словом. Пробел не учитывается."
+				}
+			]
 		}
 	]
 }

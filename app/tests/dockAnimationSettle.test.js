@@ -47,6 +47,15 @@ test("dock settling waits for animations created on the next rendering frame", a
     assert.equal(fixture.frame(), 5);
 });
 
+test("dock settling ignores scroll-driven animations but still waits for time-driven transitions", async () => {
+    const scrollTimeline = {};
+    const fixture = run(frame => ({
+        animations: [{timeline: scrollTimeline, playState: "running"}, ...(frame < 4 ? [{playState: "running"}] : [])],
+    }));
+    await fixture.settle();
+    assert.equal(fixture.frame(), 5);
+});
+
 test("dock settling waits for finished-animation cleanup", async () => {
     const fixture = run(frame => ({animations: [{playState: "finished"}], closing: frame < 4}));
     await fixture.settle();

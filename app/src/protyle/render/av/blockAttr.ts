@@ -6,7 +6,7 @@ import {isAVTextType} from "./capabilities";
 import {fetchPost} from "../../../util/fetch";
 import {addCol, getColIconByType} from "./col";
 import {escapeAttr, escapeHtml, escapeHtmlTextAndAttr} from "../../../util/escape";
-import {cellValueIsEmpty, openAVCellIcon, popTextCell, updateCellsValue} from "./cell";
+import {cellValueIsEmpty, copyAVCell, openAVCellIcon, popTextCell, updateCellsValue} from "./cell";
 import {hasClosestBlock, hasClosestByAttribute, hasClosestByClassName} from "../../util/hasClosest";
 import {unicode2Emoji} from "../../../emoji";
 import {transaction} from "../../wysiwyg/transaction";
@@ -158,13 +158,13 @@ export const renderAVAttribute = (element: HTMLElement, id: string, protyle: IPr
             const hasHiddenFields = table.keyValues.some(item => ["hide", "hide-empty"].includes(item.key.attributePanelVisibility));
             const showAll = hasHiddenFields && element.querySelector<HTMLElement>(`[data-av-id="${table.avID}"]`)?.dataset.panelShowAll === "true";
             let innerHTML = `<div class="custom-attr__avheader">
-    <div class="block__logo block__logo--icon popover__block" style="max-width:calc(100% - 40px)" data-id='${JSON.stringify(table.blockIDs)}'>
+    <div class="block__logo block__logo--icon popover__block" style="max-width:calc(100% - 40px)" data-id="${escapeHtmlTextAndAttr(JSON.stringify(table.blockIDs))}">
         <svg class="block__logoicon"><use xlink:href="#iconDatabase"></use></svg>
         <span class="fn__ellipsis">${table.avName ? escapeHtmlTextAndAttr(table.avName) : window.siyuan.languages.database}</span>
     </div>
     <div class="fn__flex-1"></div>
     ${element.classList.contains("protyle-db-attr__body") ? "" : `<button type="button" data-type="toggle-panel-visibility" class="block__icon block__icon--show ariaLabel${hasHiddenFields ? "" : " fn__none"}" data-position="4west" aria-label="${window.siyuan.languages.edit}" aria-pressed="${showAll}"><svg><use xlink:href="#iconEdit"></use></svg></button>`}
-    <span data-type="remove" data-row-id="${primaryValue?.blockID || ""}" class="block__icon block__icon--warning block__icon--show b3-tooltips__w b3-tooltips" aria-label="${window.siyuan.languages.removeAV}"><svg><use xlink:href="#iconTrashcan"></use></svg></span>
+    <span data-type="remove" data-row-id="${escapeHtmlTextAndAttr(primaryValue?.blockID || "")}" class="block__icon block__icon--warning block__icon--show b3-tooltips__w b3-tooltips" aria-label="${window.siyuan.languages.removeAV}"><svg><use xlink:href="#iconTrashcan"></use></svg></span>
 </div>`;
             table.keyValues?.forEach(item => {
                 if (!row && item.key.globalID) {
@@ -195,7 +195,7 @@ export const renderAVAttribute = (element: HTMLElement, id: string, protyle: IPr
             innerHTML += `<div class="fn__hr"></div>
 <button data-type="addColumn" class="b3-button b3-button--cancel"><svg><use xlink:href="#iconAdd"></use></svg>${window.siyuan.languages.newCol}</button>
 <div class="fn__hr--b"></div><div class="fn__hr--b"></div>`;
-            const tableHTML = `<div data-av-id="${table.avID}" data-panel-show-all="${showAll}" data-av-type="table" data-node-id="${blockID}" data-attribute-id="${id}" data-type="NodeAttributeView">${innerHTML}</div>`;
+            const tableHTML = `<div data-av-id="${escapeHtmlTextAndAttr(table.avID)}" data-panel-show-all="${showAll}" data-av-type="table" data-node-id="${escapeHtmlTextAndAttr(blockID)}" data-attribute-id="${escapeHtmlTextAndAttr(id)}" data-type="NodeAttributeView">${innerHTML}</div>`;
             html += tableHTML;
 
             if (element.innerHTML) {
@@ -393,7 +393,7 @@ export const renderAVAttribute = (element: HTMLElement, id: string, protyle: IPr
                 }
             });
             element.addEventListener("mousedown", (event) => {
-                if (hasClosestByAttribute(event.target as HTMLElement, "data-type", "av-bind-document")) {
+                if ((event.target as HTMLElement).closest('[data-type="av-bind-document"], [data-type="av-attribute-copy"]')) {
                     event.preventDefault();
                     return;
                 }
@@ -407,6 +407,13 @@ export const renderAVAttribute = (element: HTMLElement, id: string, protyle: IPr
                 event.preventDefault();
             });
             element.addEventListener("click", (event) => {
+                const copy = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-type="av-attribute-copy"]');
+                if (copy?.parentElement.hasAttribute("data-cell-value")) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    copyAVCell(copy.parentElement);
+                    return;
+                }
                 const showAllElement = (event.target as HTMLElement).closest<HTMLElement>('[data-type="av-relation-show-all"]');
                 if (showAllElement?.parentElement.matches('.custom-attr__avvalue[data-type="relation"]')) {
                     const cellElement = showAllElement.parentElement;
@@ -653,6 +660,15 @@ export const renderAVAttribute = (element: HTMLElement, id: string, protyle: IPr
         });
         if (element.dataset.avInputBound !== "true") {
             element.dataset.avInputBound = "true";
+            element.addEventListener("input", (event) => {
+                const item = event.target as HTMLInputElement;
+                if (item.classList.contains("b3-text-field--text") && item.parentElement.dataset.avId) {
+                    const copy = item.parentElement.querySelector<HTMLButtonElement>(':scope > [data-type="av-attribute-copy"]');
+                    if (copy) {
+                        copy.disabled = !item.value;
+                    }
+                }
+            });
             element.addEventListener("change", (event) => {
                 if (protyle.disabled) {
                     return;

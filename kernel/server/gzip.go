@@ -15,5 +15,5 @@ func gzipMiddleware() gin.HandlerFunc {
 	return gzip.Gzip(gzip.DefaultCompression,
 		gzip.WithExcludedExtensions([]string{".png", ".gif", ".jpeg", ".jpg", ".webp", ".avif", ".pdf", ".mp3", ".wav", ".ogg", ".mov", ".weba", ".mkv", ".mp4", ".webm", ".flac", ".gz"}),
 		// 集市列表由 api 包自行压缩并缓存结果，这里排除以免重复压缩
-		gzip.WithExcludedPathsRegexs([]string{`(?i)\.hei[cf]$`, `^/api/ai/agent/chat$`, api.JSONGzipCachePathPattern.String()}))
+		gzip.WithExcludedPathsRegexs([]string{`(?i)\.hei[cf]$`, `^/api/ai/agent/(chat|watchRun)$`, api.JSONGzipCachePathPattern.String()}))
 }

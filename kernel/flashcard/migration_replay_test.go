@@ -7,6 +7,7 @@ package flashcard
 import (
 	"bytes"
 	"context"
+	"encoding/json"
 	"errors"
 	"io/fs"
 	"os"
@@ -512,5 +513,286 @@ func TestLegacyMigrationAvailabilityReplayPreservesLegacyDivergence(t *testing.T
 	if err != nil || after.State != MigrationStateLegacyDiverged || after.Diverged.EventID != before.Diverged.EventID ||
 		after.Activated.EventID == old.Status.Activated.EventID {
 		t.Fatalf("replay lost legacy write protection: %+v, %v", after, err)
+	}
+}
+
+func TestLegacyMigrationDifferentLimits(t *testing.T) {
+	ctx := context.Background()
+	legacy, options := legacyMigrationReplayFixture(t)
+	root, peerRoot := t.TempDir(), t.TempDir()
+	path := filepath.Join(t.TempDir(), "projection.db")
+	migrate := func(root, database, writer string, limit int) *Store {
+		t.Helper()
+		store, err := OpenStore(ctx, root, database, writer, &JournalOptions{WriterID: writer})
+		if err != nil {
+			t.Fatal(err)
+		}
+		t.Cleanup(func() { _ = store.Close() })
+		options.ReviewLimit = limit
+		plan, err := PrepareLegacyMigration(ctx, legacy, options)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if _, err = store.ActivateLegacyMigration(ctx, legacy, plan); err != nil {
+			t.Fatal(err)
+		}
+		return store
+	}
+	store := migrate(root, path, testWriterB, 5)
+	peer := migrate(peerRoot, filepath.Join(t.TempDir(), "peer.db"), testWriterA, 10)
+	oldCard := LegacyQuickCardID(replayBlock)
+	now := replayReview + 2*86400000
+	_, err := peer.ReviewCard(ctx, ReviewRequest{OperationID: "peer-score", CardID: oldCard,
+		Rating: ReviewGood, ReviewedAt: now, ReviewMode: "normal"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err = peer.Close(); err != nil {
+		t.Fatal(err)
+	}
+	copyMigrationWriter(t, root, peerRoot, testWriterA)
+	check := func(wantEvents int) {
+		t.Helper()
+		groups, err := store.Projection().ListEntityConflicts(ctx, 100, "")
+		if err != nil {
+			t.Fatal(err)
+		}
+		var types []EntityType
+		for _, group := range groups {
+			types = append(types, group.EntityType)
+		}
+		if !slices.Equal(types, []EntityType{EntityReviewSet, EntitySchedulerPreset}) {
+			t.Fatalf("expected only deck and preset limit conflicts, got %v", types)
+		}
+		for _, group := range groups {
+			limits := map[int]bool{}
+			for _, revision := range group.Revisions {
+				var value struct {
+					ReviewLimit int `json:"reviewLimit"`
+				}
+				if err = json.Unmarshal(revision.Payload, &value); err != nil {
+					t.Fatal(err)
+				}
+				limits[value.ReviewLimit] = true
+			}
+			if !limits[5] || !limits[10] {
+				t.Fatalf("lost limit versions: %v", limits)
+			}
+		}
+		state, found, err := store.Projection().CurrentEntity(ctx, EntityReviewState, oldCard)
+		if err != nil || !found || state.RevisionID != OperationRevisionID("peer-score", EntityReviewState, oldCard) {
+			t.Fatalf("lost peer score: %v, %v", state, err)
+		}
+		var events int
+		if err = store.projection.db.QueryRow("SELECT count(*) FROM review_events").Scan(&events); err != nil || events != wantEvents {
+			t.Fatalf("review events: %d, %v", events, err)
+		}
+	}
+	if err = store.Refresh(ctx); err != nil {
+		t.Fatal(err)
+	}
+	check(2)
+	deckID := LegacyReviewSetID("replay")
+	summaries, err := store.projection.ReviewSetSummaries(ctx, []string{deckID}, now)
+	if err != nil || summaries[deckID].Cards != 1 {
+		t.Fatalf("deck summary unavailable: %+v, %v", summaries, err)
+	}
+	deck, err := store.StartStudySession(ctx, StudyQueueRequest{OperationID: "open-deck", SessionID: "deck",
+		ReviewMode: "reinforcement", ReviewSetID: deckID, Now: now + 1})
+	if err != nil || !deck.MigrationLimitConflict || len(deck.SessionCards) != 1 || deck.SessionCards[0].CardID != oldCard {
+		t.Fatalf("migrated deck queue: %+v, %v", deck.SessionCards, err)
+	}
+	created, err := store.CreateQuickSources(ctx, QuickSourceRequest{OperationID: "after-sync",
+		BlockIDs: []string{"new-block"}, CreatedAt: now + 1})
+	if err != nil {
+		t.Fatal(err)
+	}
+	newCard := created.CardIDs[0]
+	if err = store.projection.ReplaceBlockMetadata(ctx, []BlockMetadata{
+		{BlockID: "new-block", NotebookID: "notebook", RootID: "doc", Path: "/doc.sy"},
+	}); err != nil {
+		t.Fatal(err)
+	}
+	for _, field := range []string{"blockID", "rootID"} {
+		value := "new-block"
+		if field == "rootID" {
+			value = "doc"
+		}
+		query := predicateQuery(field, QueryEqual, mustCanonicalJSON(t, value))
+		session, err := store.StartStudySession(ctx, StudyQueueRequest{OperationID: "session-" + field, SessionID: field,
+			Query: &query, Now: now + 2, NewLimit: 1, ReviewLimit: 1})
+		if err != nil || !session.MigrationLimitConflict || session.ConflictBlocked ||
+			len(session.SessionCards) != 1 || session.SessionCards[0].CardID != newCard {
+			t.Fatalf("%s queue: %+v, %v", field, session.SessionCards, err)
+		}
+	}
+	queue, err := store.projection.SessionQueueAt(ctx, "rootID", StudyDayOptions{Now: now + 3})
+	if err != nil || len(queue) != 1 || queue[0].SessionCard.Status != "queued" {
+		t.Fatalf("queue recheck: %+v, %v", queue, err)
+	}
+	preset, found, err := store.projection.CurrentEntity(ctx, EntitySchedulerPreset, legacyPresetID)
+	if err != nil || !found {
+		t.Fatal("missing selected preset", err)
+	}
+	result, err := store.ReviewCard(ctx, ReviewRequest{OperationID: "score-new", CardID: newCard,
+		SessionID: "rootID", StateRevisionID: queue[0].SessionCard.StateRevisionID,
+		Rating: ReviewGood, ReviewedAt: now + 3, ReviewMode: "normal"})
+	if err != nil || result.PresetRevisionID != preset.RevisionID {
+		t.Fatal("review did not use selected preset", err)
+	}
+	if err = store.Refresh(ctx); err != nil {
+		t.Fatal(err)
+	}
+	check(3)
+	// 模拟上一版已经登记全部批次和伪冲突的本地投影，升级时必须从日志修复。
+	if _, err = store.projection.db.Exec(`INSERT INTO entity_conflicts
+		(entity_type,entity_id,revision_id,selected_revision_id,detected_at)
+		SELECT r.entity_type,r.entity_id,r.revision_id,e.revision_id,1 FROM entity_revisions r
+		JOIN entities e USING(entity_type,entity_id) WHERE r.entity_type = 'cardTemplate';
+		PRAGMA user_version=6`); err != nil {
+		t.Fatal(err)
+	}
+	if err = store.Close(); err != nil {
+		t.Fatal(err)
+	}
+	store, err = OpenStore(ctx, root, path, "reopen", nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer store.Close()
+	check(3)
+	if err = store.RebuildProjection(ctx); err != nil {
+		t.Fatal(err)
+	}
+	check(3)
+	groups, err := store.projection.ListEntityConflicts(ctx, 10, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, group := range groups {
+		_, err = store.ResolveEntityConflict(ctx, ConflictResolutionRequest{OperationID: "resolve-" + group.EntityID,
+			EntityID: group.EntityID, EntityType: group.EntityType, SelectedRevision: group.Revisions[0].RevisionID, ResolvedAt: now + 4})
+		if err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err = store.RebuildProjection(ctx); err != nil {
+		t.Fatal(err)
+	}
+	if count, err := store.projection.ConflictCount(ctx); err != nil || count != 0 {
+		t.Fatalf("resolved limits reappeared: %d, %v", count, err)
+	}
+}
+
+func TestLegacyMigrationSchedulerConflictBlocksOnlyMatchingQueues(t *testing.T) {
+	ctx := context.Background()
+	legacy, options := legacyMigrationReplayFixture(t)
+	store := newGenerationTestStore(t, ctx)
+	defer store.Close()
+	for _, retention := range []float64{0.9, 0.95} {
+		options.RequestRetention = retention
+		plan, err := PrepareLegacyMigration(ctx, legacy, options)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if _, err = store.Apply(ctx, plan.OperationID, plan.Changes); err != nil {
+			t.Fatal(err)
+		}
+	}
+	groups, err := store.projection.ListEntityConflicts(ctx, 10, "")
+	if err != nil || len(groups) != 1 || groups[0].EntityType != EntitySchedulerPreset {
+		t.Fatalf("expected only real scheduler differences: %+v, %v", groups, err)
+	}
+	now := replayReview + 2*86400000
+	for _, test := range []struct {
+		id, block string
+		at        int64
+		blocked   bool
+	}{
+		{"different-scope", "other-block", now, false},
+		{"not-due", replayBlock, replayReview, false},
+		{"due", replayBlock, now, true},
+	} {
+		query := predicateQuery("blockID", QueryEqual, mustCanonicalJSON(t, test.block))
+		session, err := store.StartStudySession(ctx, StudyQueueRequest{OperationID: test.id, SessionID: test.id,
+			Query: &query, Now: test.at, NewLimit: 5, ReviewLimit: 5})
+		if err != nil || session.MigrationLimitConflict || session.ConflictBlocked != test.blocked || len(session.SessionCards) != 0 {
+			t.Fatalf("%s queue: %+v, %v", test.id, session, err)
+		}
+	}
+	if _, err = store.ReviewCard(ctx, ReviewRequest{OperationID: "blocked-score", CardID: LegacyQuickCardID(replayBlock),
+		Rating: ReviewGood, ReviewedAt: now, ReviewMode: "normal"}); err == nil {
+		t.Fatal("scheduler conflict allowed a review")
+	}
+}
+
+func TestLegacyMigrationKeepsIndependentScheduleChanges(t *testing.T) {
+	ctx := context.Background()
+	legacy, options := legacyMigrationReplayFixture(t)
+	store := newGenerationTestStore(t, ctx)
+	defer store.Close()
+	cardID := LegacyQuickCardID(replayBlock)
+	var branches []string
+	for index, operation := range []string{"local-due", "peer-due"} {
+		options.ReviewLimit = 5 * (index + 1)
+		plan, err := PrepareLegacyMigration(ctx, legacy, options)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if _, err = store.Apply(ctx, plan.OperationID, plan.Changes); err != nil {
+			t.Fatal(err)
+		}
+		parent := OperationRevisionID(plan.OperationID, EntityReviewState, cardID)
+		base, found, err := store.projection.entityRevisionByID(ctx, parent)
+		if err != nil || !found {
+			t.Fatal("missing original migration revision", err)
+		}
+		var state ReviewState
+		if err = decodeStrictJSON(base.Payload, &state); err != nil {
+			t.Fatal(err)
+		}
+		state.Due += int64(index+1) * 86400000
+		state.StateRevisionID = OperationRevisionID(operation, EntityReviewState, cardID)
+		branches = append(branches, state.StateRevisionID)
+		revision, err := NewOperationEntityRevision(operation, EntityReviewState, cardID, []string{parent}, replayReview+1, false, state)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if _, err = store.Apply(ctx, operation, []Change{{Kind: RecordEntityRevision, Revision: &revision}}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	// 两台设备的修改产生真实冲突后，继续同步到达的同分支修改必须取代旧版本。
+	current, found, err := store.projection.CurrentEntity(ctx, EntityReviewState, cardID)
+	if err != nil || !found {
+		t.Fatal("missing selected schedule", err)
+	}
+	var next ReviewState
+	if err = decodeStrictJSON(current.Payload, &next); err != nil {
+		t.Fatal(err)
+	}
+	next.Due++
+	next.StateRevisionID = OperationRevisionID("later-due", EntityReviewState, cardID)
+	revision, err := NewOperationEntityRevision("later-due", EntityReviewState, cardID, []string{current.RevisionID}, replayReview+2, false, next)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err = store.Apply(ctx, "later-due", []Change{{Kind: RecordEntityRevision, Revision: &revision}}); err != nil {
+		t.Fatal(err)
+	}
+	index := slices.Index(branches, current.RevisionID)
+	if index < 0 {
+		t.Fatalf("selected a migration root instead of a later schedule: %s", current.RevisionID)
+	}
+	branches[index] = next.StateRevisionID
+	slices.Sort(branches)
+	ids, err := store.projection.conflictRevisionIDs(ctx, EntityReviewState, cardID)
+	if err != nil || !slices.Equal(ids, branches) {
+		t.Fatalf("expected both schedule edits %v, got %v, %v", branches, ids, err)
+	}
+	session, err := store.StartStudySession(ctx, StudyQueueRequest{OperationID: "due", SessionID: "due",
+		ReviewSetID: LegacyReviewSetID("replay"), Now: replayReview + 4*86400000})
+	if err != nil || !session.ConflictBlocked || len(session.SessionCards) != 0 {
+		t.Fatalf("schedule edits did not block the deck queue: %+v, %v", session, err)
 	}
 }

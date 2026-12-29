@@ -23,7 +23,7 @@ import (
 
 func TestRPCWebSocketContractMessages(t *testing.T) {
 	ctx, cancel := context.WithCancel(context.Background())
-	p := &KernelPlugin{Petal: &model.Petal{Name: "contract-rpc-ws"}, context: ctx, sockets: map[*gws.Conn]bool{}}
+	p := &KernelPlugin{Petal: &model.Petal{Name: "contract-rpc-ws"}, context: ctx, sockets: map[*gws.Conn]*rpcSocket{}}
 	p.state.Store(int64(PluginStateRunning))
 	manager := GetManager()
 	manager.plugins.Store(p.Name, p)
@@ -83,7 +83,7 @@ func TestRPCWebSocketContractMessages(t *testing.T) {
 	if payload := read(); json.Unmarshal(payload, &reply) != nil || reply.ID != "after-notification" {
 		t.Fatalf("notification unexpectedly produced a reply: %s", payload)
 	}
-	p.BroadcastNotification("event", util.Optional[any]{Exists: true, Value: []string{"value"}})
+	p.BroadcastNotification("event", util.Optional[any]{Exists: true, Value: []string{"value"}}, func() {})
 	if payload := read(); string(payload) != `{"jsonrpc":"2.0","method":"event","params":["value"]}` {
 		t.Fatalf("server notification changed: %s", payload)
 	}
@@ -98,7 +98,7 @@ func TestRPCWebSocketContractMessages(t *testing.T) {
 
 func TestRPCWebSocketOriginCheck(t *testing.T) {
 	ctx, cancel := context.WithCancel(context.Background())
-	p := &KernelPlugin{Petal: &model.Petal{Name: "contract-rpc-origin"}, context: ctx, sockets: map[*gws.Conn]bool{}}
+	p := &KernelPlugin{Petal: &model.Petal{Name: "contract-rpc-origin"}, context: ctx, sockets: map[*gws.Conn]*rpcSocket{}}
 	p.state.Store(int64(PluginStateRunning))
 	manager := GetManager()
 	manager.plugins.Store(p.Name, p)

@@ -59,7 +59,7 @@ func importSyncProviderWebDAVContract(c *gin.Context, request apicontract.SyncPr
 	err = model.SetSyncProviderWebDAV(webdav)
 	if err != nil {
 		logging.LogErrorf("import WebDAV provider failed: %s", err)
-		ret = apicontract.Failure[apicontract.SyncWebDAVData](-1, err.Error())
+		ret = apicontract.Failure[apicontract.SyncWebDAVData](-1, model.SyncSourceErrorMessage(err))
 		return
 	}
 
@@ -145,7 +145,7 @@ func importSyncProviderS3Contract(c *gin.Context, request apicontract.SyncProvid
 	err = model.SetSyncProviderS3(s3)
 	if err != nil {
 		logging.LogErrorf("import S3 provider failed: %s", err)
-		ret = apicontract.Failure[apicontract.SyncS3Data](-1, err.Error())
+		ret = apicontract.Failure[apicontract.SyncS3Data](-1, model.SyncSourceErrorMessage(err))
 		return
 	}
 
@@ -354,7 +354,7 @@ func syncFailureMessage(c *gin.Context, err error) string {
 	if repoNotice != "" {
 		return repoMessage
 	}
-	return err.Error()
+	return model.SyncSourceErrorMessage(err)
 }
 
 var performBootSync = contractHandler(apicontract.PerformBootSync, performBootSyncContract)
@@ -402,7 +402,7 @@ func removeCloudSyncDirContract(c *gin.Context, request apicontract.SyncNameRequ
 	// 删除云端目录是网络操作，不持有配置互斥锁；删除当前目录时回退的目录名在完成后统一通知
 	err := model.RemoveCloudSyncDir(name)
 	if err != nil {
-		ret = apicontract.FailureWithTimeout[string](-1, err.Error(), 5000)
+		ret = apicontract.FailureWithTimeout[string](-1, model.SyncSourceErrorMessage(err), 5000)
 		return
 	}
 	settingMutationMu.Lock()
@@ -517,7 +517,7 @@ func setSyncProviderContract(c *gin.Context, request apicontract.SyncProviderReq
 	provider := request.Provider
 	err := model.SetSyncProvider(int(provider), request.CompleteAssets)
 	if err != nil {
-		ret = apicontract.FailureWithTimeout[apicontract.Null](-1, err.Error(), 5000)
+		ret = apicontract.FailureWithTimeout[apicontract.Null](-1, model.SyncSourceErrorMessage(err), 5000)
 		return
 	}
 	return
@@ -528,7 +528,7 @@ var setSyncProviderS3 = contractHandler(apicontract.SetSyncProviderS3, setSyncPr
 var clearSyncProviderConfig = contractHandler(apicontract.ClearSyncProviderConfig, func(c *gin.Context, request apicontract.ClearSyncProviderConfigRequest) apicontract.Response[apicontract.ClearSyncProviderConfigData] {
 
 	if err := model.ClearSyncProviderConfig(request.Provider); err != nil {
-		return apicontract.Failure[apicontract.ClearSyncProviderConfigData](-1, err.Error())
+		return apicontract.Failure[apicontract.ClearSyncProviderConfigData](-1, model.SyncSourceErrorMessage(err))
 	}
 	confSyncSnapshot := model.Conf.LoadSync()
 	data := apicontract.ClearSyncProviderConfigData{Enabled: confSyncSnapshot.Enabled}
@@ -560,7 +560,7 @@ func setSyncProviderS3Contract(c *gin.Context, request apicontract.SetSyncS3Requ
 
 	err := model.SetSyncProviderS3(s3)
 	if err != nil {
-		ret = apicontract.FailureWithTimeout[apicontract.SyncS3Data](-1, err.Error(), 5000)
+		ret = apicontract.FailureWithTimeout[apicontract.SyncS3Data](-1, model.SyncSourceErrorMessage(err), 5000)
 		return
 	}
 
@@ -579,7 +579,7 @@ func setSyncProviderWebDAVContract(c *gin.Context, request apicontract.SetSyncWe
 
 	err := model.SetSyncProviderWebDAVWithDirectory(webdav, request.CloudName)
 	if err != nil {
-		ret = apicontract.FailureWithTimeout[apicontract.SyncWebDAVData](-1, err.Error(), 5000)
+		ret = apicontract.FailureWithTimeout[apicontract.SyncWebDAVData](-1, model.SyncSourceErrorMessage(err), 5000)
 		return
 	}
 
@@ -598,7 +598,7 @@ func setSyncProviderLocalContract(c *gin.Context, request apicontract.SetSyncLoc
 
 	err := model.SetSyncProviderLocal(local)
 	if err != nil {
-		ret = apicontract.FailureWithTimeout[apicontract.SyncLocalData](-1, err.Error(), 5000)
+		ret = apicontract.FailureWithTimeout[apicontract.SyncLocalData](-1, model.SyncSourceErrorMessage(err), 5000)
 		return
 	}
 
@@ -613,7 +613,7 @@ func setCloudSyncDirContract(c *gin.Context, request apicontract.SyncNameRequest
 
 	name := request.Name
 	if err := model.SetCloudSyncDir(name); err != nil {
-		ret = apicontract.Failure[apicontract.Null](-1, err.Error())
+		ret = apicontract.Failure[apicontract.Null](-1, model.SyncSourceErrorMessage(err))
 	}
 	return
 }

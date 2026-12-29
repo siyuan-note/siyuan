@@ -24,6 +24,29 @@ import (
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
 
+func TestOrdinaryAssetCleanupBusy(t *testing.T) {
+	setupUnusedAssetWorkspace(t)
+	previous := util.Langs
+	util.Langs = map[string]map[int]string{"en": {222: "sync in progress", 239: "busy"}}
+	t.Cleanup(func() { util.Langs = previous })
+	const asset = "assets/unused.png"
+	path := filepath.Join(util.DataDir, asset)
+	if err := os.WriteFile(path, []byte("keep"), 0644); err != nil {
+		t.Fatal(err)
+	}
+	lockSync()
+	defer unlockSync()
+	if _, err := RemoveUnusedAsset(asset); err == nil || err.Error() != Conf.Language(222) {
+		t.Fatalf("single removal: %v", err)
+	}
+	if _, err := RemoveUnusedAssets(); err == nil || err.Error() != Conf.Language(222) {
+		t.Fatalf("bulk removal: %v", err)
+	}
+	if data, err := os.ReadFile(path); err != nil || string(data) != "keep" {
+		t.Fatalf("asset changed: %q, %v", data, err)
+	}
+}
+
 func TestOrdinaryAssetCleanupReferenceChanges(t *testing.T) {
 	for _, source := range []string{"document", "new document", "template", "database", "session", "runtime", "cleanup ignore"} {
 		for _, stage := range []string{"after backup", "during removal"} {

@@ -91,7 +91,7 @@ Check the affected group when inserting or editing a pre-reference. After creati
 
 Use the existing location picker and document creation plan. The same target notebook follows the automatic unique-match rule. Only when the plan resolves to a different regular notebook does the user see the destination and scope before creation. Default to this occurrence. Redirect the original group only when the user explicitly selects all sources. Canceling creates nothing. Stop a group redirect if the original notebook now has a candidate or the new title differs. Other groups stay unchanged.
 
-Show a brief message after converting multiple occurrences. A single success is silent. Report the successful and pending counts separately on partial failure. “View sources” opens the target’s backlinks, including earlier references. Deleting the target uses existing broken-reference handling. Never rebind by its former title.
+Show a brief message after converting multiple occurrences. A single success is silent. Report the successful and pending counts separately on partial failure. “View sources” opens the target’s backlinks, including earlier references. Deleting a target leaves ordinary references broken and ineligible for rebinding by title. Tag references retain the tag and revert to pre-references eligible for automatic resolution. Keep existing targets when a notebook is closed or its index is unavailable.
 
 ## Documents and indexes
 
@@ -176,6 +176,8 @@ The frontend exposes the action in [reference completion](../app/src/protyle/hin
 `POST /api/block/getPreBlockRef` accepts the source `notebook` and a `target` and returns candidates and sources with plain text `context` excerpts. The target notebook defaults to the source notebook. For suggestions and counts used to size the mobile sheet, pass `hints` with up to 127 `additional` targets. `related: true` adds up to six title groups containing the keyword. This mode returns only group keys, occurrence counts, match counts and unique match IDs. It skips source paths and content. Show ordinary search results first and ignore stale responses.
 
 `POST /api/block/resolvePreBlockRef` also requires a candidate document `id` and either selected source `blockIDs` or `all: true` for the entire group. Pass `destination` to explicitly redirect an entire group to a different regular notebook. Look up the original group and recheck the new notebook, full title and ID. Daily notes and encrypted notebooks do not allow this redirect.
+
+A source with `tag: true` is a tag pre-reference. Use `referenceKind` set to `block` for ordinary pre-references or `tag` for tag pre-references. Selecting a same-title document for tags requires `all: true` and applies to the tag group only. Omitting the kind preserves the requested source range across both kinds. Editing the text of an inline tag re-evaluates that occurrence only. Transferring its reference to a content block keeps the label and the selected block ID.
 
 When the user explicitly selects an existing block in the panel, pass `existingBlock: true`, its ID and the confirmed source `blockIDs` to `resolvePreBlockRef`. This option excludes `all: true` and is limited to open regular notebooks. It accepts a differently titled document or a content block. Omitting the option retains candidate validation.
 

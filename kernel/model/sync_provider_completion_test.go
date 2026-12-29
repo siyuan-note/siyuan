@@ -204,6 +204,52 @@ func TestSyncProviderCompletionHistoricalDocument(t *testing.T) {
 	}
 }
 
+func TestSyncProviderProgressEndsBeforeBackup(t *testing.T) {
+	prepareAssetDownloadRepoTest(t)
+	connection := connectSyncCheckoutClient(t, "switch-provider")
+	done := make(chan error, 1)
+	go func() { done <- SetSyncProvider(conf.ProviderS3, true) }()
+	_ = connection.SetReadDeadline(time.Now().Add(10 * time.Second))
+	var active, completed, backup bool
+	for {
+		var event struct {
+			Cmd  string
+			Code int
+			Data struct {
+				Scope, TaskID, Token, Phase string
+			}
+		}
+		if err := connection.ReadJSON(&event); err != nil {
+			t.Fatal(err)
+		}
+		switch event.Cmd {
+		case "progress":
+			if event.Data.Scope != "sync-provider" || backup {
+				t.Errorf("unexpected progress during switch: %+v", event)
+			}
+			if event.Code == util.PushProgressCodeEnd {
+				completed, active = active, false
+			} else {
+				active = true
+			}
+		case "syncProgress":
+			if active || !completed {
+				t.Error("asset progress overlapped backup")
+			}
+			backup = true
+			if event.Data.Phase == "preparing" && event.Data.Token != "" {
+				ConfirmSyncCheckout(event.Data.TaskID, event.Data.Token, true)
+			}
+			if event.Code == 2 {
+				if err := <-done; err != nil {
+					t.Fatal(err)
+				}
+				return
+			}
+		}
+	}
+}
+
 func TestSyncProviderCompletionOfflineCompleteRepo(t *testing.T) {
 	_, partial, _ := prepareAssetDownloadRepoTest(t)
 	if err := SetSyncAssetDownloadMode(0); err != nil {

@@ -6,7 +6,7 @@
 		"id": "20230805232903-erdoerp",
 		"title": "對接第三方雲端儲存",
 		"type": "doc",
-		"updated": "20261217152626"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -227,31 +227,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614133445-rbjxue8",
-				"updated": "20261128162557"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "注意"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​"
-				}
-			]
-		},
-		{
-			"ID": "20260614133445-sz38qml",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260614133445-sz38qml",
-				"updated": "20261128162557"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "同步前，請檢查以下幾項。"
+					"Data": "連線前的準備"
 				}
 			]
 		},
@@ -261,7 +242,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260614133445-l4ui3pr",
-				"updated": "20261128162557"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -287,34 +268,6 @@
 								{
 									"Type": "NodeText",
 									"Data": "各裝置的系統時間相差不超過一分鐘"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260614133445-mxodbwy",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614133445-mxodbwy",
-						"updated": "20260614133445"
-					},
-					"Children": [
-						{
-							"ID": "20260614133445-qupfkjd",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614133445-qupfkjd",
-								"updated": "20260614133445"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "選擇所有裝置都能穩定存取的服務"
 								}
 							]
 						}
@@ -356,12 +309,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614133445-cca54fs",
-				"updated": "20261217152626"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "使用方式"
+					"Data": "選擇儲存服務"
 				}
 			]
 		},
@@ -370,13 +323,9 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614133445-uinovva",
-				"updated": "20261024163013"
+				"updated": "20261226112200"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在 "
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -411,7 +360,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中選擇服務，填寫連線資訊。"
+					"Data": " 支援下列方式。"
 				}
 			]
 		},
@@ -586,6 +535,110 @@
 			]
 		},
 		{
+			"ID": "20261226081200-2n2t5a9",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-2n2t5a9",
+				"updated": "20261226122605"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "測試連線"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261226081200-cw1dhol",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-cw1dhol",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "測試連線"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 會在目標位置寫入少量暫存資料，檢查能否列出或讀回，再嘗試刪除。測試不會儲存設定或啟用同步。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-ip62gfj",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-ip62gfj",
+				"updated": "20261226122605"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "使用 S3 時，請勿在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "Endpoint"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 和 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "Bucket"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中重複填入儲存桶名稱。已有同步資料時，請先備份並確認原儲存路徑，再修改位址，以免連到空目錄。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-l8edk61",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-l8edk61",
+				"updated": "20261226122605"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在另一台裝置沿用連線"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261226081200-ebd3eui",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-ebd3eui",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "資料遷移"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中分別匯出或匯入 S3、WebDAV 設定。壓縮檔包含連線憑證，請妥善保管。匯入後仍需核對雲端目錄，並使用與原裝置相同的資料倉庫金鑰。"
+				}
+			]
+		},
+		{
 			"ID": "20260614133445-411klld",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -615,7 +668,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128161308-w6jx66l",
-				"updated": "20261217152626"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -631,7 +684,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。首次同步後，請在另一台裝置上確認文件和附件都能開啟。"
+					"Data": "。"
 				}
 			]
 		}

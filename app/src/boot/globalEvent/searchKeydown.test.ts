@@ -37,9 +37,14 @@ const runEnter = (targetId: string, method: number, resultType: string | undefin
         return {querySelector: () => current};
     }};
     const dialog = {element: {contains: () => true, querySelector: (selector: string) => selector === "#searchList" ? {} : element},
-        data: {method}, editors: {edit: {protyle: {}}}};
+        data: {method}, editors: {edit: {protyle: {}}},
+        destroy: (options?: {focus: string}) => calls.push(`close:${options?.focus}`)};
     const dependencies = {matchHotKey: () => false, hasClosestByClassName: () => false, getKeysByLiElement: (): string[] => [], Constants: {KEYCODELIST: {}},
-        replace: () => calls.push("replace"), newFile: () => calls.push("newFile"), openSearchEditor: () => calls.push("open")};
+        replace: () => calls.push("replace"), newFile: (_app: unknown, name: string, onCreated?: () => void) => {
+            assert.equal(name, keyword);
+            calls.push("newFile");
+            onCreated?.();
+        }, openSearchEditor: () => calls.push("open")};
     const exports: Record<string, unknown> = {};
     runInNewContext(transpileModule(readFileSync(__dirname + "/searchKeydown.ts", "utf8"), {
         compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
@@ -76,7 +81,7 @@ test("replace Enter never creates a document for an empty result in any search m
 });
 
 test("search input Enter retains keyword document creation and ordinary result opening", () => {
-    assert.deepEqual(runEnter("searchInput", 0, "search-new"), {calls: ["newFile"], handled: true});
+    assert.deepEqual(runEnter("searchInput", 0, "search-new"), {calls: ["newFile", "close:false"], handled: true});
     assert.deepEqual(runEnter("searchInput", 1, "search-new"), {calls: [], handled: false});
     assert.deepEqual(runEnter("searchInput", 0, "search-result"), {calls: ["open"], handled: true});
     assert.deepEqual(runEnter("searchInput", 2, "search-result"), {calls: [], handled: false});
@@ -94,7 +99,7 @@ test("search input Enter reaches global result opening while beforeinput prevent
             assert.deepEqual(runEnter("searchInput", method, "search-result", true, keyword), {calls: ["open"], handled: true});
         }
     }
-    assert.deepEqual(runEnter("searchInput", 0, "search-new", true), {calls: ["newFile"], handled: true});
+    assert.deepEqual(runEnter("searchInput", 0, "search-new", true), {calls: ["newFile", "close:false"], handled: true});
 });
 
 test("search input rejects non-SQL line breaks and preserves SQL multiline editing", () => {

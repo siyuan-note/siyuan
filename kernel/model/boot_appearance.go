@@ -369,7 +369,7 @@ func loadBootAppearance(pluginDir string, pkg *bazaar.Package, appearanceID stri
 		err = resolveErr
 		return
 	}
-	data, readErr := filelock.ReadFile(manifestPath)
+	data, readErr := util.ReadFileWithoutFatal(manifestPath)
 	if readErr != nil {
 		err = readErr
 		return

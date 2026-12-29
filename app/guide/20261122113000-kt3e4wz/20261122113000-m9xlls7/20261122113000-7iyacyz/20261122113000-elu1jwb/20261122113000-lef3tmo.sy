@@ -6,7 +6,7 @@
 		"id": "20261122113000-lef3tmo",
 		"title": "Подключение стороннего облачного хранилища",
 		"type": "doc",
-		"updated": "20261217152720"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -227,31 +227,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-m14h0te",
-				"updated": "20261128162557"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "Примечание"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-gs0rni5",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-gs0rni5",
-				"updated": "20261128162557"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Перед синхронизацией проверьте настройки."
+					"Data": "Подготовка к подключению"
 				}
 			]
 		},
@@ -261,7 +242,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20261122113000-g9djnou",
-				"updated": "20261128162557"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -287,34 +268,6 @@
 								{
 									"Type": "NodeText",
 									"Data": "Системное время на всех устройствах совпадает (расхождение не более одной минуты)"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-rdp10eb",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-rdp10eb",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-kypsibb",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-kypsibb",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Выберите сервис, к которому есть стабильное подключение со всех устройств"
 								}
 							]
 						}
@@ -356,12 +309,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-cm93qei",
-				"updated": "20261217152720"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Способ использования"
+					"Data": "Выбор хранилища"
 				}
 			]
 		},
@@ -370,12 +323,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-f6257n7",
-				"updated": "20261126150544"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Выберите сервис в разделе "
+					"Data": "В разделе "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -411,7 +364,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " и введите параметры подключения."
+					"Data": " доступны следующие варианты."
 				}
 			]
 		},
@@ -582,6 +535,114 @@
 			]
 		},
 		{
+			"ID": "20261226081200-aedwgo8",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-aedwgo8",
+				"updated": "20261226122605"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Проверка подключения"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261226081200-hvi3d9z",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-hvi3d9z",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "При выполнении команды "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Проверить подключение"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " SiYuan запишет в хранилище немного временных данных, проверит их наличие в списке или прочтёт их и попытается удалить. Проверка не сохраняет настройки и не включает синхронизацию."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-jxzl6im",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-jxzl6im",
+				"updated": "20261226122605"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "При настройке S3 не дублируйте имя бакета в "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "Endpoint"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " и "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "Bucket"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Если в бакете уже есть данные, перед сменой адреса сделайте резервную копию и уточните исходный путь. Другой путь может вести в пустой каталог."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-5y0w9i6",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-5y0w9i6",
+				"updated": "20261226122605"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Перенос подключения на другое устройство"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261226081200-rwff6d7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-rwff6d7",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "В разделе "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Миграция данных"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " можно отдельно экспортировать и импортировать настройки S3 и WebDAV. В архиве есть данные для доступа, храните его в защищённом месте. После импорта проверьте облачный каталог и используйте тот же ключ репозитория, что и на исходном устройстве."
+				}
+			]
+		},
+		{
 			"ID": "20261122113000-nan8bd9",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -611,7 +672,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128161308-2xocuj4",
-				"updated": "20261217152720"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -627,7 +688,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". После первой синхронизации проверьте, что документы и вложения открываются на другом устройстве."
+					"Data": "."
 				}
 			]
 		},

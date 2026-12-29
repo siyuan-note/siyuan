@@ -2194,6 +2194,7 @@ const (
 	NumberFormatSGD NumberFormat = "SGD" // 新加坡元
 	NumberFormatNZD NumberFormat = "NZD" // 新西兰元
 	NumberFormatILS NumberFormat = "ILS" // 以色列新谢克尔
+	NumberFormatPLN NumberFormat = "PLN" // 波兰兹罗提
 	NumberFormatSKK NumberFormat = "SKK" // 斯洛伐克克朗
 )
 
@@ -2288,6 +2289,9 @@ func formatNumber(content float64, format NumberFormat) string {
 	case NumberFormatILS:
 		p := message.NewPrinter(language.Hebrew)
 		return p.Sprintf("₪%.2f", content)
+	case NumberFormatPLN:
+		p := message.NewPrinter(language.Polish)
+		return p.Sprintf("%.2f\u00a0zł", content)
 	case NumberFormatSKK:
 		p := message.NewPrinter(language.Slovak)
 		return p.Sprintf("%.2f\u00a0SKK", content)
@@ -2636,10 +2640,18 @@ type RollupRenderContext struct {
 
 func (r *ValueRollup) BuildContents(attrView *AttributeView, destKey *Key, relationVal *Value, calc *RollupCalc,
 	context *RollupRenderContext) {
-	r.Contents = nil
 	if nil == attrView {
+		r.Contents = nil
 		return
 	}
+	r.collectContents(attrView, destKey, relationVal, context)
+	r.calcContents(calc, destKey)
+}
+
+// collectContents 返回实际提供了值的关联条目数。一个嵌套汇总可以展开为多个值，不能用展开后的值数判断其他条目是否为空。
+func (r *ValueRollup) collectContents(attrView *AttributeView, destKey *Key, relationVal *Value,
+	context *RollupRenderContext) (populated int) {
+	r.Contents = nil
 	var customColors []*AttributeViewCustomColor
 	if KeyTypeSelect == destKey.Type || KeyTypeMSelect == destKey.Type {
 		customColors, _ = attrView.customColorPalette()
@@ -2660,18 +2672,23 @@ func (r *ValueRollup) BuildContents(attrView *AttributeView, destKey *Key, relat
 				// 没有编辑过复选框的时候没有值，没有值等同于未选中，所以这里补一个未选中的值 https://github.com/siyuan-note/siyuan/issues/15858
 				defaultVal := GetAttributeViewDefaultValue(ast.NewNodeID(), destKey.ID, blockID, destKey.Type, false)
 				r.Contents = append(r.Contents, defaultVal)
+				populated++
 			}
 			continue
 		}
 
 		if KeyTypeRollup == destKey.Type {
 			// 嵌套汇总使用目标字段的计算结果，保持外层显示、筛选和统计的值类型一致。
+			before := len(r.Contents)
 			if nil != destVal.Rollup {
 				for _, content := range destVal.Rollup.Contents {
 					if nil != content {
 						r.Contents = append(r.Contents, content.Clone())
 					}
 				}
+			}
+			if len(r.Contents) > before {
+				populated++
 			}
 			continue
 		}
@@ -2698,9 +2715,9 @@ func (r *ValueRollup) BuildContents(attrView *AttributeView, destKey *Key, relat
 			resolveValueSelectColors(cloned, customColors)
 		}
 		r.Contents = append(r.Contents, cloned)
+		populated++
 	}
-
-	r.calcContents(calc, destKey)
+	return
 }
 
 func (r *ValueRollup) calcContents(calc *RollupCalc, destKey *Key) {

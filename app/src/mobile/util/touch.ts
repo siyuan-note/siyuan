@@ -655,6 +655,13 @@ export const handleTouchMove = (event: TouchEvent) => {
         }
         firstDirection = xDiff > 0 ? "toLeft" : "toRight";
         if (firstXY === "x") {
+            // 浏览器可能把标题边缘的触摸派给相邻图标，但原生滚动仍从手指落点开始。
+            if (swipeStartSidebar && target.closest(".file-tree__row")) {
+                const title = document.elementFromPoint(clientX, clientY)?.closest<HTMLElement>(".file-tree__row > .b3-list-item__text");
+                if (title && isHorizontalScrollable(title, xDiff)) {
+                    scrollBlock = true;
+                }
+            }
             const menuElement = hasClosestByAttribute(target, "id", "menu", true);
             if (menuElement && !shouldCloseGlobalMenu(firstDirection, false)) {
                 firstXY = "y";

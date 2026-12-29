@@ -12,7 +12,9 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"sync"
 	"testing"
+	"testing/synctest"
 	"time"
 
 	"github.com/gin-gonic/gin"
@@ -61,6 +63,150 @@ func TestSyncSourcePreviewDoesNotPushNotifications(t *testing.T) {
 	}
 	if notifications != 1 {
 		t.Fatalf("real sync error notification count: %d", notifications)
+	}
+}
+
+func TestSyncSourcePreviewRejectsMissingPublishedIndex(t *testing.T) {
+	_, repo, _ := prepareAssetDownloadRepoTest(t)
+	UpdateSyncConf(func(s *conf.Sync) { s.Mode = 3 })
+	remote, err := repo.GetCloudLatest(nil)
+	if err != nil || remote.ID == "" {
+		t.Fatalf("missing cloud fixture: %v", err)
+	}
+	index := filepath.Join(Conf.Sync.Load().Local.Endpoint, "main", "indexes", remote.ID)
+	if err = os.Remove(index); err != nil {
+		t.Fatal(err)
+	}
+	if state, err := GetSyncSourceState(); !errors.Is(err, cloud.ErrCloudObjectNotFound) {
+		t.Fatalf("preview treated a missing published snapshot as an empty source: %+v %v", state, err)
+	}
+}
+
+func TestSyncSourceRetryChecksState(t *testing.T) {
+	for _, scenario := range []string{"released", "changed", "recovery", "still-busy", "canceled", "new-window"} {
+		t.Run(scenario, func(t *testing.T) {
+			synctest.Test(t, func(t *testing.T) {
+				prepareSyncDirectoryTest(t)
+				previous := dataImportRecoveryRequired.Swap(false)
+				defer dataImportRecoveryRequired.Store(previous)
+				var writers sync.WaitGroup
+				attempts := 0
+				err := withSyncSourceRetry(func() error {
+					attempts++
+					if attempts > 1 {
+						return nil
+					}
+					switch scenario {
+					case "canceled":
+						return context.Canceled
+					case "new-window":
+						return fmt.Errorf("%w: main session changed", errSyncCheckoutBusy)
+					}
+					dataImportAccess.RLock()
+					writers.Go(func() {
+						defer dataImportAccess.RUnlock()
+						time.Sleep(20 * time.Millisecond)
+						release := lockAssetSourceChange()
+						defer release()
+						switch scenario {
+						case "changed":
+							settings := cloneConfSection(Conf.Sync.Load())
+							settings.Local = &conf.Local{Endpoint: "new-target"}
+							Conf.Sync.Store(settings)
+						case "recovery":
+							dataImportRecoveryRequired.Store(true)
+						case "still-busy":
+							time.Sleep(2 * time.Second)
+						}
+					})
+					return errSyncWorkspaceBusy
+				})
+				writers.Wait()
+				if scenario == "released" {
+					if err != nil || attempts != 2 {
+						t.Fatalf("retry after release: attempts=%d, err=%v", attempts, err)
+					}
+				} else if err == nil || attempts != 1 {
+					t.Fatalf("unexpected retry: attempts=%d, err=%v", attempts, err)
+				}
+			})
+		})
+	}
+}
+
+func TestSyncSourceSwitchAndPreviewRetryAfterAssetWrite(t *testing.T) {
+	_, repo, _ := prepareAssetDownloadRepoTest(t)
+	if err := SetSyncAssetDownloadMode(0); err != nil {
+		t.Fatal(err)
+	}
+	// 模拟已补齐资源、尚未记录来源的旧工作空间，从 S3 切回已有数据的本地目录。
+	if err := os.Remove(filepath.Join(repo.Path, "sync-source.json")); err != nil {
+		t.Fatal(err)
+	}
+	UpdateSyncConf(func(s *conf.Sync) {
+		s.Mode, s.Provider = 3, conf.ProviderS3
+		s.S3 = &conf.S3{Endpoint: "http://127.0.0.1:1", Region: "us-east-1", Bucket: "notes", PathStyle: true, Timeout: 2}
+	})
+	addBootSyncSession(t, "source").Set("uiReady", true)
+	for _, step := range []string{"switch", "preview"} {
+		done := make(chan error, 1)
+		var previewID string
+		go func() {
+			if step == "switch" {
+				done <- SetSyncProvider(conf.ProviderLocal, true)
+				return
+			}
+			state, err := GetSyncSourceState()
+			previewID = state.LocalID
+			if err == nil && (!state.Pending || state.CloudID == "") {
+				t.Errorf("expected a decision for the changed source: %+v", state)
+			}
+			done <- err
+		}()
+		var token string
+		confirmations := 0
+		content := "edit during " + step
+	wait:
+		for {
+			select {
+			case err := <-done:
+				if err != nil || confirmations != 2 || Conf.Sync.Load().Provider != conf.ProviderLocal {
+					t.Fatalf("%s: confirmations=%d, err=%v", step, confirmations, err)
+				}
+				break wait
+			case <-time.After(10 * time.Millisecond):
+				task := GetSyncCheckout("boot-sync-test", "source").Task
+				if task == nil || task.Token == "" || task.Token == token {
+					continue
+				}
+				token = task.Token
+				confirmations++
+				if confirmations == 1 {
+					// 已准入的写请求必须等切换流程让出来源锁，第二轮窗口确认后才能取快照。
+					dataImportAccess.RLock()
+					ConfirmSyncCheckout(task.TaskID, token, true)
+					assetDownloadSourceMu.RLock()
+					err := os.WriteFile(filepath.Join(util.DataDir, "new.txt"), []byte(content), 0644)
+					assetDownloadSourceMu.RUnlock()
+					dataImportAccess.RUnlock()
+					if err != nil {
+						t.Error(err)
+					}
+				} else {
+					ConfirmSyncCheckout(task.TaskID, token, true)
+				}
+			}
+		}
+		latest, err := repo.Latest()
+		if err != nil {
+			t.Fatal(err)
+		}
+		if step == "switch" && latest.Memo != "Backup before changing sync source" || step == "preview" && latest.ID != previewID {
+			t.Fatalf("%s used the wrong snapshot: %s %s", step, latest.ID, latest.Memo)
+		}
+		if got := repoSnapshotTestContent(t, repo, latest.ID, "/new.txt"); got != content {
+			t.Fatalf("%s missed the last edit: %q", step, got)
+		}
 	}
 }
 
@@ -371,11 +517,35 @@ func TestManualSyncPreviewForUnchangedSource(t *testing.T) {
 }
 
 func TestManualSyncPreviewRechecksContentAtConfirmation(t *testing.T) {
+	t.Run("same-source", func(t *testing.T) { testManualSyncPreviewRecheck(t, false, syncRepoDownloadWithDecision) })
+	t.Run("switch-upload", func(t *testing.T) { testManualSyncPreviewRecheck(t, true, syncRepoUploadWithDecision) })
+	t.Run("switch-download", func(t *testing.T) { testManualSyncPreviewRecheck(t, true, syncRepoDownloadWithDecision) })
+}
+
+func testManualSyncPreviewRecheck(t *testing.T, changed bool, confirm func([]SyncSourceDecision) error) {
 	prepareAssetDownloadRepoTest(t)
 	UpdateSyncConf(func(s *conf.Sync) { s.Mode = 3 })
+	if changed {
+		if err := SetSyncAssetDownloadMode(0); err != nil {
+			t.Fatal(err)
+		}
+		if err := SetCloudSyncDir("other"); err != nil {
+			t.Fatal(err)
+		}
+		empty, err := GetSyncSourceState()
+		if err != nil || empty.CloudID != "" {
+			t.Fatalf("expected empty destination: %+v %v", empty, err)
+		}
+		if err = syncRepoUploadWithDecision([]SyncSourceDecision{{Source: empty.Source, LocalID: empty.LocalID}}); err != nil {
+			t.Fatal(err)
+		}
+		if err = SetCloudSyncDir("main"); err != nil {
+			t.Fatal(err)
+		}
+	}
 	before, err := GetSyncSourceState()
-	if err != nil || before.Pending || before.Source == "" || before.LocalID == "" || before.CloudID == "" {
-		t.Fatalf("same-source manual preview: %+v %v", before, err)
+	if err != nil || before.Pending != changed || before.Source == "" || before.LocalID == "" || before.CloudID == "" {
+		t.Fatalf("manual preview: %+v %v", before, err)
 	}
 
 	path := filepath.Join(util.DataDir, "seed.txt")
@@ -399,11 +569,11 @@ func TestManualSyncPreviewRechecksContentAtConfirmation(t *testing.T) {
 		t.Fatalf("preview did not reuse the file observation: %+v %v", preview, err)
 	}
 	decision := SyncSourceDecision{Source: preview.Source, LocalID: preview.LocalID, CloudID: preview.CloudID}
-	if err = syncRepoDownloadWithDecision([]SyncSourceDecision{decision}); !errors.Is(err, dejavu.ErrSyncSourcePreviewChanged) {
-		t.Fatalf("manual download accepted a stale preview: %v", err)
+	if err = confirm([]SyncSourceDecision{decision}); !errors.Is(err, dejavu.ErrSyncSourcePreviewChanged) {
+		t.Fatalf("manual sync accepted a stale preview: %v", err)
 	}
 	if data, err := os.ReadFile(path); err != nil || string(data) != edited {
-		t.Fatalf("stale download changed the edited file: %q %v", data, err)
+		t.Fatalf("stale decision changed the edited file: %q %v", data, err)
 	}
 	refreshed, err := GetSyncSourceState()
 	if err != nil || refreshed.LocalID == preview.LocalID || refreshed.OverwriteFiles < 1 {

@@ -509,16 +509,19 @@ func TestAgentChatReusesOnlyCompatibleCompaction(t *testing.T) {
 }
 
 func TestAgentChatNativeCompactsCurrentTurn(t *testing.T) {
-	for _, failCompaction := range []bool{false, true} {
-		name := "success"
-		if failCompaction {
-			name = "native-failure-preserves-history"
-		}
-		t.Run(name, func(t *testing.T) { testAgentChatNativeCompactsCurrentTurn(t, failCompaction) })
+	for _, tc := range []struct {
+		name          string
+		fail, chatGPT bool
+	}{
+		{"success", false, false},
+		{"native-failure-preserves-history", true, false},
+		{"chatgpt-keeps-protected-tool-output-above-custom-threshold", false, true},
+	} {
+		t.Run(tc.name, func(t *testing.T) { testAgentChatNativeCompactsCurrentTurn(t, tc.fail, tc.chatGPT) })
 	}
 }
 
-func testAgentChatNativeCompactsCurrentTurn(t *testing.T, failCompaction bool) {
+func testAgentChatNativeCompactsCurrentTurn(t *testing.T, failCompaction, chatGPT bool) {
 	setupCompactionAgentTest(t)
 	const toolName = "test_native_current_compaction"
 	var executions atomic.Int32
@@ -579,7 +582,13 @@ func testAgentChatNativeCompactsCurrentTurn(t *testing.T, failCompaction bool) {
 				map[string]any{"type": "function_call", "id": "function", "call_id": "call-native", "name": toolName, "arguments": "{}", "status": "completed"},
 			}, 100, 20)
 		} else {
-			if !strings.Contains(string(payload["input"]), "native-summary") {
+			if chatGPT {
+				for _, part := range []string{"signed-reasoning", "call-native", "native tool result"} {
+					if !strings.Contains(string(payload["input"]), part) {
+						t.Errorf("ChatGPT continuation lost %s", part)
+					}
+				}
+			} else if !strings.Contains(string(payload["input"]), "native-summary") {
 				t.Error("native compaction was not reused in the continuation")
 			}
 			writeResponsesTestEvent(t, w, flusher, "response.output_text.delta", map[string]any{"type": "response.output_text.delta", "output_index": 0, "delta": "done"})
@@ -591,7 +600,16 @@ func testAgentChatNativeCompactsCurrentTurn(t *testing.T, failCompaction bool) {
 	defer server.Close()
 	ctx := util.ContextWithOpenAIResponsesBaseURL(context.Background(), "https://api.openai.com/v1")
 	errorSeen := false
-	for event := range AgentChat(ctx, newTestOpenAIClient(server.URL), util.OpenAIProtocolResponses, "test-model", "scope", 7000,
+	client := newTestOpenAIClient(server.URL)
+	limit := 7000
+	expectedCompactions := int32(1)
+	if chatGPT {
+		client.ChatGPT = true
+		ctx = ContextWithCompactionThreshold(ctx, 7000)
+		limit = 1000000
+		expectedCompactions = 0
+	}
+	for event := range AgentChat(ctx, client, util.OpenAIProtocolResponses, "test-model", "scope", limit,
 		testSessionID, "user", 1, "complete task", nil, "English", nil, EditorContext{}, nil, false,
 		time.Second, 0, "", time.Second, time.Second) {
 		if event.Type == "error" {
@@ -605,7 +623,7 @@ func testAgentChatNativeCompactsCurrentTurn(t *testing.T, failCompaction bool) {
 	if failCompaction {
 		expectedRequests, expectedEntries = 1, 2
 	}
-	if errorSeen != failCompaction || executions.Load() != 1 || requests.Load() != expectedRequests || compactions.Load() != 1 {
+	if errorSeen != failCompaction || executions.Load() != 1 || requests.Load() != expectedRequests || compactions.Load() != expectedCompactions {
 		t.Fatalf("unexpected native compaction flow: executions=%d requests=%d compactions=%d", executions.Load(), requests.Load(), compactions.Load())
 	}
 	recovered, err := GetSession(testSessionID)
@@ -642,5 +660,90 @@ func TestAgentChatCanceledCompactionKeepsCurrentTurn(t *testing.T) {
 	if err != nil || runtime.Compaction != nil || runtime.ActiveTurn == nil || runtime.ActiveTurn.State != "interrupted" ||
 		len(runtime.ActiveTurn.Delta) != 1 || runtime.ActiveTurn.Delta[0].ToolCalls[0].Result != result || requests.Load() != 1 {
 		t.Fatalf("canceled compaction lost completed operations: %+v %v requests=%d", runtime, err, requests.Load())
+	}
+}
+
+func TestAgentEarlyCompaction(t *testing.T) {
+	const limit = 1000000
+	for _, tc := range []struct {
+		name          string
+		threshold     int
+		effective     int
+		fail, compact bool
+	}{
+		{"automatic", 0, 0, false, false},
+		{"above safety trigger", limit, 0, false, false},
+		{"too small", 100, 100, false, false},
+		{"early", 50000, 50000, false, true},
+		{"summary failure", 50000, 50000, true, false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			setupCompactionAgentTest(t)
+			entries := []SessionEntry{
+				{ID: "old", Type: "user", Content: "read paper"},
+				{ID: "result", Type: "assistant", Content: strings.Repeat("old paper result ", 20000)},
+				{ID: "current", Type: "user", Content: "compare papers"},
+			}
+			if _, _, err := SaveSessionState(marshalSession(t, map[string]any{"id": testSessionID, "title": "papers", "createdAt": int64(1), "updatedAt": int64(1), "entries": entries})); err != nil {
+				t.Fatal(err)
+			}
+			var summaries, chats atomic.Int32
+			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+				var req openai.ChatCompletionRequest
+				if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+					t.Error(err)
+					return
+				}
+				if len(req.Tools) == 0 {
+					summaries.Add(1)
+					if estimateChatRequestTokens("test-model", req.Messages, nil) > tc.threshold {
+						t.Error("summary exceeds custom threshold")
+					}
+					if tc.fail {
+						http.Error(w, "summary unavailable", http.StatusBadRequest)
+						return
+					}
+					writeCompactionSummaryStream(t, w, "summary of paper", 100, 12)
+					return
+				}
+				chats.Add(1)
+				body, _ := json.Marshal(req.Messages)
+				if strings.Contains(string(body), "old paper result") == tc.compact || !strings.Contains(string(body), "compare papers") {
+					t.Error("unexpected conversation projection")
+				}
+				writeCompactionSummaryStream(t, w, "compared", 600, 10)
+			}))
+			defer server.Close()
+			ctx := ContextWithCompactionThreshold(context.Background(), tc.threshold)
+			done, usage := false, false
+			for ev := range AgentChat(ctx, newTestOpenAIClient(server.URL), "openai", "test-model", "", limit, testSessionID, "current", 1, "compare papers", nil, "English", nil, EditorContext{}, nil, false, time.Second, 0, "", 5*time.Second, 5*time.Second) {
+				switch ev.Type {
+				case "error":
+					t.Fatal(ev.Error)
+				case "done":
+					done = true
+				case "usage":
+					usage = ev.ContextLimit == limit && ev.CompactionThreshold == tc.effective
+				}
+			}
+			if !done || !usage || chats.Load() != 1 || tc.compact && summaries.Load() < 2 || tc.fail && summaries.Load() != 1 || !tc.compact && !tc.fail && summaries.Load() != 0 {
+				t.Fatalf("done=%v usage=%v chats=%d summaries=%d", done, usage, chats.Load(), summaries.Load())
+			}
+			runtime, err := loadRuntimeState(testSessionID)
+			if err != nil || (runtime.Compaction != nil) != tc.compact {
+				t.Fatalf("invalid runtime compaction, err=%v", err)
+			}
+		})
+	}
+}
+
+func TestEarlyCompactionReservesOverflowRequests(t *testing.T) {
+	count := compactionMaxRequests / 2
+	ctx := context.WithValue(context.Background(), compactionRequestBudgetKey{}, &count)
+	if !errors.Is(consumeCompactionRequest(context.WithValue(ctx, earlyCompactionKey{}, true)), errCompactionLimit) || consumeCompactionRequest(ctx) != nil || count != compactionMaxRequests/2+1 {
+		t.Fatal("overflow reserve was not protected")
+	}
+	if effectiveCompactionThreshold(ContextWithCompactionThreshold(ctx, 1000), 0) != 0 {
+		t.Fatal("unknown window enabled early compaction")
 	}
 }

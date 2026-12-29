@@ -10,6 +10,7 @@ import (
 	"github.com/dop251/goja"
 	"github.com/samber/lo"
 	"github.com/siyuan-note/logging"
+	"github.com/siyuan-note/siyuan/kernel/plugin/gojaext"
 )
 
 // injectEvent adds siyuan.event to the goja context.
@@ -36,8 +37,11 @@ func injectEvent(p *KernelPlugin, rt *goja.Runtime, siyuan *goja.Object) (err er
 			topic = call.Argument(0).String()
 			if topic == "" {
 				argErr = fmt.Errorf("topic required")
+			} else if event := call.Argument(1); topic == EventBusTopicPlugin {
+				// 总线执行处理函数时持有锁，此时执行脚本的 getter，一旦它不返回，停止插件时发布事件会一直等待这个锁。
+				eventData = event.Export()
 			} else {
-				eventData = call.Argument(1).Export()
+				eventData = gojaext.CopyData(rt, event) // 处理函数得到的是调用时的内容
 			}
 		}
 

@@ -5,6 +5,7 @@
 package model
 
 import (
+	"encoding/json"
 	"errors"
 	"fmt"
 	"os"
@@ -284,6 +285,29 @@ func collectBoxDeletedAttributeViewBlocks(boxID string) (ret map[string]map[stri
 	return groupDeletedAttributeViewBlocks(boundAVIDs), nil
 }
 
+// 删除历史仍按关闭状态恢复笔记本。只修改备份中的开关，保留新版本写入的其他字段，
+// 在历史、附件和数据库准备好之前不关闭工作区内的笔记本。
+func closeNotebookHistory(dir string) error {
+	name := filepath.Join(dir, ".siyuan", "conf.json")
+	raw, err := filelock.ReadFile(name)
+	if err != nil {
+		return err
+	}
+	var fields map[string]json.RawMessage
+	if err = json.Unmarshal(raw, &fields); err != nil {
+		return err
+	}
+	if fields == nil {
+		return errors.New("notebook configuration is missing")
+	}
+	fields["closed"] = json.RawMessage("true")
+	raw, err = json.MarshalIndent(fields, "", "  ")
+	if err != nil {
+		return err
+	}
+	return filelock.WriteFile(name, raw)
+}
+
 func RemoveBox(boxID string) (err error) {
 	if !ast.IsNodeIDPattern(boxID) {
 		return errors.New("invalid notebook ID")
@@ -334,9 +358,21 @@ func RemoveBox(boxID string) (err error) {
 			return
 		}
 	}
+	var historyDir string
 	if !isUserGuide {
 		if err = EnsureAssetPrefixLocal(localPath); err != nil {
 			return
+		}
+		historyDir, err = getHistoryDir(HistoryOpDelete)
+		if err != nil {
+			logging.LogErrorf("get history dir failed: %s", err)
+			return
+		}
+		// 复制前可能要下载全局同名资源，避免在索引锁内等待网络。加密笔记本的资源不提升到全局。
+		if !isEncrypted {
+			if err = copyBoxAssetsToDataAssets(boxID); err != nil {
+				return
+			}
 		}
 	}
 	if isEncrypted {
@@ -351,21 +387,11 @@ func RemoveBox(boxID string) (err error) {
 	if err = recoverSortConfAppend(filepath.Join(util.DataDir, boxID, ".siyuan", "sort.json")); err != nil {
 		return
 	}
-	if !isEncrypted {
-		unmount0(boxID)
-	}
-	ClearRichClipboardBox(boxID)
-	if !isEncrypted {
-		unindex(boxID)
+	if isEncrypted {
+		ClearRichClipboardBox(boxID)
 	}
 
 	if !isUserGuide {
-		var historyDir string
-		historyDir, err = getHistoryDir(HistoryOpDelete)
-		if err != nil {
-			logging.LogErrorf("get history dir failed: %s", err)
-			return
-		}
 		// 删除前备份到历史目录（密文原样拷贝，加密笔记本的整个目录保持密文）
 		p := strings.TrimPrefix(localPath, util.DataDir)
 		historyPath := filepath.Join(historyDir, p)
@@ -374,6 +400,11 @@ func RemoveBox(boxID string) (err error) {
 			return
 		}
 		if !isEncrypted {
+			if Conf.Box(boxID) != nil {
+				if err = closeNotebookHistory(historyPath); err != nil {
+					return
+				}
+			}
 			pages, walkErr := pagedPathsWithError(localPath, 32)
 			if walkErr != nil {
 				return walkErr
@@ -396,13 +427,6 @@ func RemoveBox(boxID string) (err error) {
 				}
 			}
 		}
-
-		// 加密笔记本的 assets 不提升到全局 data/assets，避免密文污染全局或被全局索引
-		if !isEncrypted {
-			if err = copyBoxAssetsToDataAssets(boxID); err != nil {
-				return
-			}
-		}
 	}
 
 	// 加密笔记本删除前先清理导出临时目录并撤销托管下载注册表。
@@ -418,6 +442,16 @@ func RemoveBox(boxID string) (err error) {
 	if !isEncrypted {
 		if err = boundDeletion.saveAttributeViewFieldChanges(&attributeViewFieldsSnapshot{}, before, after); err != nil {
 			return
+		}
+		// 删除时立即清理索引，不再排队，以免旧任务清掉同步恢复的同一笔记本。
+		box := Conf.Box(boxID)
+		if box != nil {
+			closeNormalBox(box)
+		}
+		ClearRichClipboardBox(boxID)
+		unindex(boxID)
+		if box != nil {
+			refreshBoxIndexCache()
 		}
 	}
 	if err = removeBoxDir(localPath); err != nil {
@@ -514,12 +548,17 @@ func unmount0(boxID string) {
 		return
 	}
 
+	closeNormalBox(box)
+	box.Unindex()
+}
+
+func closeNormalBox(box *Box) {
+	suspendTagReferences(box.ID)
 	boxConf := box.GetConf()
 	boxConf.Closed = true
 	if err := box.SaveConfAndSync(boxConf); err != nil {
 		logging.LogErrorf("save box conf [%s] failed: %s", box.ID, err)
 	}
-	box.Unindex()
 }
 
 func Mount(boxID string) (alreadyMount bool, err error) {

@@ -4,6 +4,26 @@ import {test} from "node:test";
 import {runInNewContext} from "node:vm";
 import {ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
+test("About hides the donation button and its search keyword together on native iOS", () => {
+    const source = readFileSync("src/config/tabs/aboutTab.ts", "utf8");
+    const snippet = source.slice(source.indexOf("const registerAboutInfoGroup ="), source.indexOf("export const registerAboutTab ="));
+    const languages = {siyuanNote: "SiYuan", sponsor: "Donate"};
+    for (const ios of [true, false]) {
+        const register = runInNewContext(transpileModule(snippet + "\nregisterAboutInfoGroup;", {
+            compilerOptions: {target: ScriptTarget.ES2021},
+        }).outputText, {
+            window: {siyuan: {config: {system: {}}, languages}},
+            Constants: {SIYUAN_IMAGE_SPONSOR: ""}, isInIOS: () => ios,
+        });
+        const slots: {key: string; keywords: string[]; html: () => string}[] = [];
+        register({group: () => ({slot: (slot: typeof slots[number]) => slots.push(slot)})});
+        const logo = slots.find(slot => slot.key === "aboutLogo");
+        assert.match(logo.html(), /SiYuan/);
+        assert.equal(logo.html().includes("sponsorBtn"), !ios);
+        assert.equal(logo.keywords.includes(languages.sponsor), !ios);
+    }
+});
+
 test("runtime info reports effective customization settings without disclosing names", () => {
     const source = readFileSync("src/config/tabs/aboutTab.ts", "utf8");
     const snippet = source.slice(source.indexOf("const runtimeCustomizationInfo ="), source.indexOf("const mountAboutVersionSlot ="));

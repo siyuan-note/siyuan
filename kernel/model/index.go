@@ -70,7 +70,7 @@ func RemoveIndexes(paths []string) {
 	}
 
 	syFiles = gulu.Str.RemoveDuplicatedElem(syFiles)
-	removeIndexes(syFiles)
+	removeIndexes(syFiles, false)
 }
 
 func listSyFiles(dir string) (ret []string) {
@@ -99,10 +99,14 @@ func listSyFiles(dir string) (ret []string) {
 
 func (box *Box) Unindex() {
 	task.AppendTask(task.DatabaseIndex, unindex, box.ID)
-	go func() {
+	refreshBoxIndexCache()
+}
+
+func refreshBoxIndexCache() {
+	backgroundRefreshWaitGroup.Go(func() {
 		sql.FlushQueue()
 		ResetVirtualBlockRefCache()
-	}()
+	})
 }
 
 func unindex(boxID string) {
@@ -121,10 +125,7 @@ func (box *Box) Index() {
 	task.AppendTask(task.DatabaseIndexRef, removeBoxRefs, box.ID)
 	task.AppendTask(task.DatabaseIndex, indexBox, box.ID)
 	task.AppendTask(task.DatabaseIndexRef, IndexRefs)
-	go func() {
-		sql.FlushQueue()
-		ResetVirtualBlockRefCache()
-	}()
+	refreshBoxIndexCache()
 }
 
 func removeBoxRefs(boxID string) {

@@ -124,6 +124,8 @@ const render = () => {
     if (!state) return;
     setEditingGuard(state.blocking);
     if (state.blocking && !statePoll) {
+        // 断线重连可能漏收补齐资源的结束帧，只移除换源请求留下的进度层。
+        document.getElementById("progress-sync-provider")?.remove();
         statePoll = window.setInterval((): void => { void reconcileSyncCheckout(); }, 1500);
     }
     if (manualProgress) {

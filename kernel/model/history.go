@@ -15,6 +15,7 @@ import (
 	"os"
 	"path"
 	"path/filepath"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -25,6 +26,7 @@ import (
 	"github.com/88250/lute/ast"
 	"github.com/88250/lute/parse"
 	"github.com/88250/lute/render"
+	"github.com/siyuan-note/dejavu"
 	"github.com/siyuan-note/eventbus"
 	"github.com/siyuan-note/filelock"
 	"github.com/siyuan-note/logging"
@@ -379,6 +381,14 @@ func rollbackDocHistory(historyPath string, removeOldDoc func(string, []byte) er
 	if encrypted && tree.Root.ID+".sy" != filepath.Base(historyPath) {
 		return errors.New("encrypted document history root ID does not match its filename")
 	}
+	// 移动后的现用文档属于另一本，回滚同步历史只能在原笔记本创建副本。
+	sharedSyncHistory := !encrypted && strings.HasSuffix(parts[0], "-"+HistoryOpSync)
+	var movedBlocks map[string]bool
+	if sharedSyncHistory && workingDoc == nil && !needResetTree {
+		if movedBlocks, err = movedSyncDocumentBlocks(boxID, rootID); err != nil {
+			return err
+		}
+	}
 	var unlockBoxTitle func()
 	if !needResetTree && IsBoxDoc(boxID, tree.ID) {
 		boxDocTitleNameLock.Lock()
@@ -411,6 +421,10 @@ func rollbackDocHistory(historyPath string, removeOldDoc func(string, []byte) er
 			srcAvPath := filepath.Join(historyDir, "storage", "av", avNode.AttributeViewID+".json")
 			// 加密笔记本的 AV 定义在笔记本级目录
 			destAvPath := filepath.Join(util.DataDir, "storage", "av", avNode.AttributeViewID+".json")
+			if sharedSyncHistory && filelock.IsExist(destAvPath) {
+				// 同步历史里的数据库快照供恢复缺失的数据库和绑定行使用，不能回滚其他行的后续编辑。
+				continue
+			}
 			if IsEncryptedBox(boxID) {
 				// 历史目录里 AV 也可能在 boxID 子目录下
 				boxSrcAvPath := filepath.Join(historyDir, boxID, "storage", "av", avNode.AttributeViewID+".json")
@@ -460,6 +474,11 @@ func rollbackDocHistory(historyPath string, removeOldDoc func(string, []byte) er
 		ids = append(ids, nodeID)
 	}
 	idMap := treenode.ExistBlockTreesInBox(ids, boxID)
+	for _, id := range ids {
+		if movedBlocks[id] {
+			idMap[id] = true
+		}
+	}
 	var duplicatedIDs []string
 	for nodeID, exist := range idMap {
 		if exist {
@@ -476,7 +495,11 @@ func rollbackDocHistory(historyPath string, removeOldDoc func(string, []byte) er
 	remappedIDs := map[string]string{}
 	for _, nodeID := range duplicatedIDs {
 		node := nodes[nodeID]
-		treenode.ResetNodeID(node)
+		if movedBlocks[rootID] {
+			setCopiedBlockID(node, ast.NewNodeID())
+		} else {
+			treenode.ResetNodeID(node)
+		}
 		remappedIDs[nodeID] = node.ID
 		if ast.NodeDocument == node.Type {
 			tree.ID = node.ID
@@ -525,7 +548,10 @@ func rollbackDocHistory(historyPath string, removeOldDoc func(string, []byte) er
 	if workingDoc != nil {
 		treenode.RemoveBlockTreesByRootID(boxID, rootID)
 	}
-	sql.RemoveTreeQueue(boxID, rootID)
+	// 普通笔记本共用搜索索引。生成副本后，原 ID 仍属于其他文档。
+	if workingDoc != nil || rootID == tree.ID {
+		sql.RemoveTreeQueue(boxID, rootID)
+	}
 	treenode.IndexBlockTree(tree)
 	av.BatchUpsertBlockRel(tree.Root.ChildrenByType(ast.NodeAttributeView))
 	sql.IndexTreeQueue(tree)
@@ -602,16 +628,15 @@ func loadTreeByData0(data []byte) (ret *parse.Tree, err error) {
 func getRollbackDockPath(boxID, historyPath string, workingDoc *treenode.BlockTree) (destPath, parentHPath string, err error) {
 	var parentID string
 	baseName := filepath.Base(historyPath)
-	var parentWorkingDoc *treenode.BlockTree
 	if nil != workingDoc {
 		parentID = path.Base(path.Dir(workingDoc.Path))
-		parentWorkingDoc = treenode.GetBlockTree(parentID)
 	} else {
 		parentID = filepath.Base(filepath.Dir(historyPath))
-		parentWorkingDoc = treenode.GetBlockTree(parentID)
 	}
 
-	if nil != parentWorkingDoc && !IsBoxDoc(boxID, parentWorkingDoc.RootID) {
+	// 父文档已跨本移动时，将副本放在原笔记本的根目录，避免创建没有父文档的目录。
+	parentWorkingDoc := treenode.GetBlockTreeInExactBox(parentID, boxID)
+	if parentWorkingDoc != nil && parentWorkingDoc.Type == "d" && !IsBoxDoc(boxID, parentWorkingDoc.RootID) {
 		// 父路径如果是文档，则恢复到父路径下
 		parentDir := strings.TrimSuffix(parentWorkingDoc.Path, ".sy")
 		parentDir = filepath.Join(util.DataDir, boxID, parentDir)
@@ -796,13 +821,29 @@ func rollbackNotebookHistory(historyPath string, copyHistory func(string, string
 	if err = os.MkdirAll(util.DataDir, 0755); err != nil {
 		return
 	}
-	staging, err := os.MkdirTemp(util.DataDir, ".notebook-history-"+boxID+"-")
+	// 临时目录不参与索引。里面保留笔记本目录名，让数据库恢复能遍历合入本机文件后的全部文档。
+	temp, err := os.MkdirTemp(util.DataDir, ".notebook-history-")
 	if err != nil {
 		return
 	}
-	defer func() { err = errors.Join(err, os.RemoveAll(staging)) }()
+	defer func() { err = errors.Join(err, os.RemoveAll(temp)) }()
+	staging := filepath.Join(temp, boxID)
+	if err = os.Mkdir(staging, 0700); err != nil {
+		return
+	}
 	if err = copyHistory(from, staging); err != nil {
 		return
+	}
+	if strings.HasSuffix(filepath.Base(filepath.Dir(from)), "-"+HistoryOpSync) {
+		if err = restoreNotebookHistoryAssets(from, staging); err != nil {
+			return err
+		}
+		if err = restoreLocalNotebookFiles(from, staging, boxID); err != nil {
+			return err
+		}
+		if err = remapSyncedNotebookHistory(staging, boxID); err != nil {
+			return err
+		}
 	}
 
 	FlushTxQueue()
@@ -810,7 +851,7 @@ func rollbackNotebookHistory(historyPath string, copyHistory func(string, string
 	defer flushLock.Unlock()
 	boundRecovery := &Transaction{trees: map[string]*parse.Tree{}}
 	defer func() { boundRecovery.finishAttributeViewMutation(err != nil) }()
-	if err = boundRecovery.restoreNotebookAttributeViewHistory(from, boxID); err != nil {
+	if err = boundRecovery.restoreNotebookAttributeViewHistory(filepath.Dir(from), staging, boxID); err != nil {
 		return err
 	}
 
@@ -830,17 +871,94 @@ func rollbackNotebookHistory(historyPath string, copyHistory func(string, string
 	return nil
 }
 
+const syncLocalNotebookPrefix = ".sync-local-"
+
+func localNotebookHistoryPath(archived string) string {
+	return filepath.Join(filepath.Dir(archived), syncLocalNotebookPrefix+filepath.Base(archived))
+}
+
+// 配置最后删除，工作区中剩下的是没有参与同步的本机文件。将它们整体移到同一份历史中，
+// 避免复制大型附件，也避免在清理残留目录时另存到没有配置、无法整本恢复的删除历史。
+func archiveLocalNotebookFiles(boxDir, archived string) {
+	if util.IsSymlinkPath(boxDir) {
+		return
+	}
+	if err := archiveSyncedBoxResidual(boxDir, localNotebookHistoryPath(archived)); err != nil && !os.IsNotExist(err) {
+		logging.LogWarnf("archive local files of synced notebook [%s] failed: %s", boxDir, err)
+	}
+}
+
+func restoreLocalNotebookFiles(archived, staging, boxID string) error {
+	local := localNotebookHistoryPath(archived)
+	info, err := os.Lstat(local)
+	if errors.Is(err, os.ErrNotExist) {
+		return nil
+	}
+	if err != nil {
+		return err
+	}
+	if !info.IsDir() || util.IsSymlink(fs.FileInfoToDirEntry(info)) {
+		return fmt.Errorf("invalid local notebook history [%s]", local)
+	}
+	// CopyFS 对文件使用独占创建。同名时不能覆盖已恢复的版本，也不能发布不完整的暂存目录。
+	if err = os.CopyFS(staging, os.DirFS(local)); err != nil {
+		return err
+	}
+	return checkDocumentAddressingCopy(staging, boxID)
+}
+
+// 同步删除时可能尚未下载笔记本内的附件。先在暂存目录补齐归档版本，失败时保留历史以便重试。
+func restoreNotebookHistoryAssets(from, staging string) error {
+	if pending, err := dejavu.HasSyncHistoryAssets(util.RepoDir, from); err != nil || !pending {
+		return err
+	}
+	assetDownloadSourceMu.RLock()
+	defer assetDownloadSourceMu.RUnlock()
+	repo, err := newRepositoryWithAssetSourceLocked()
+	if err != nil {
+		return err
+	}
+	ctx := newSyncContext()
+	accessErr := checkAssetDownloadAccess()
+	ctx[dejavu.CtxAssetDownloadsAllowed] = accessErr == nil
+	handleCloudError := cloudRepoErrorHandler()
+	err = repo.RestoreSyncHistoryAssets(from, staging, ctx)
+	if errors.Is(err, dejavu.ErrAssetNotDownloaded) && accessErr != nil {
+		return accessErr
+	}
+	handleCloudError(err)
+	return err
+}
+
 func validateNotebookHistoryPath(historyPath string) (boxID string, err error) {
 	rel, err := filepath.Rel(util.HistoryDir, historyPath)
 	if err != nil {
 		return "", fmt.Errorf("invalid notebook history path [%s]", historyPath)
 	}
 	parts := strings.Split(filepath.ToSlash(rel), "/")
-	if len(parts) != 2 || !strings.HasSuffix(parts[0], "-"+HistoryOpDelete) || !ast.IsNodeIDPattern(parts[1]) ||
+	if len(parts) != 2 || !ast.IsNodeIDPattern(parts[1]) ||
 		!gulu.File.IsDir(historyPath) || !filelock.IsExist(filepath.Join(historyPath, ".siyuan", "conf.json")) {
 		return "", fmt.Errorf("invalid notebook history path [%s]", historyPath)
 	}
+	if !strings.HasSuffix(parts[0], "-"+HistoryOpDelete) &&
+		(!strings.HasSuffix(parts[0], "-"+HistoryOpSync) || !slices.Contains(syncHistoryRemovedDirs(filepath.Dir(historyPath)), parts[1])) {
+		return "", fmt.Errorf("invalid notebook history path [%s]", historyPath)
+	}
 	return parts[1], nil
+}
+
+// 普通同步历史可能只有冲突文件。仅从整目录归档完成后写入的清单中查找可恢复的笔记本。
+func syncHistoryRemovedDirs(historyDir string) []string {
+	data, err := os.ReadFile(filepath.Join(historyDir, dejavu.SyncRemovedDirsFile))
+	if err != nil {
+		return nil
+	}
+	var dirs []string
+	if err = json.Unmarshal(data, &dirs); err != nil {
+		logging.LogWarnf("read removed sync directories [%s] failed: %s", historyDir, err)
+		return nil
+	}
+	return dirs
 }
 
 func RollbackAttributeViewHistory(historyPath string) (err error) {
@@ -1043,43 +1161,71 @@ func GetNotebookHistory() (ret []*History, err error) {
 		return
 	}
 
-	historyNotebookConfs, err := filepath.Glob(historyDir + "/*-delete/*/.siyuan/conf.json")
+	// 工作空间路径可能包含方括号，不能把用户路径当作通配符模式。同步历史只读取完整归档清单。
+	entries, err := os.ReadDir(historyDir)
 	if err != nil {
 		logging.LogErrorf("read dir [%s] failed: %s", historyDir, err)
 		return
 	}
-	sort.Slice(historyNotebookConfs, func(i, j int) bool {
-		iTimeDir := filepath.Base(filepath.Dir(filepath.Dir(filepath.Dir(historyNotebookConfs[i]))))
-		jTimeDir := filepath.Base(filepath.Dir(filepath.Dir(filepath.Dir(historyNotebookConfs[j]))))
-		return iTimeDir > jTimeDir
-	})
-
-	for _, historyNotebookConf := range historyNotebookConfs {
-		timeDir := filepath.Base(filepath.Dir(filepath.Dir(filepath.Dir(historyNotebookConf))))
-		t := timeDir[:strings.LastIndex(timeDir, "-")]
-		if ti, parseErr := time.Parse("2006-01-02-150405", t); nil == parseErr {
-			t = ti.Format("2006-01-02 15:04:05")
-		}
-
-		var c conf.BoxConf
-		data, readErr := os.ReadFile(historyNotebookConf)
-		if nil != readErr {
-			logging.LogErrorf("read notebook conf [%s] failed: %s", historyNotebookConf, readErr)
+	for _, entry := range entries {
+		name := entry.Name()
+		sep := strings.LastIndex(name, "-")
+		if !entry.IsDir() || sep < 0 {
 			continue
 		}
-		if err = json.Unmarshal(data, &c); err != nil {
-			logging.LogErrorf("parse notebook conf [%s] failed: %s", historyNotebookConf, err)
+		dir, op := filepath.Join(historyDir, name), name[sep+1:]
+		var ids []string
+		switch op {
+		case HistoryOpDelete:
+			boxes, readErr := os.ReadDir(dir)
+			if readErr != nil {
+				logging.LogErrorf("read dir [%s] failed: %s", dir, readErr)
+				continue
+			}
+			for _, box := range boxes {
+				if box.IsDir() {
+					ids = append(ids, box.Name())
+				}
+			}
+		case HistoryOpSync:
+			ids = syncHistoryRemovedDirs(dir)
+		default:
 			continue
 		}
-
-		ret = append(ret, &History{
-			HCreated: t,
-			Items: []*HistoryItem{{
-				Title: c.Name,
-				Path:  filepath.ToSlash(strings.TrimPrefix(filepath.Dir(filepath.Dir(historyNotebookConf)), util.WorkspaceDir)),
-				Op:    HistoryOpDelete,
-			}},
-		})
+		if len(ids) == 0 {
+			continue
+		}
+		created := name[:sep]
+		if ti, parseErr := time.Parse("2006-01-02-150405", created); parseErr == nil {
+			created = ti.Format("2006-01-02 15:04:05")
+		}
+		for _, id := range ids {
+			if !ast.IsNodeIDPattern(id) {
+				continue
+			}
+			boxPath := filepath.Join(dir, id)
+			confPath := filepath.Join(boxPath, ".siyuan", "conf.json")
+			data, readErr := os.ReadFile(confPath)
+			if readErr != nil {
+				if !os.IsNotExist(readErr) {
+					logging.LogErrorf("read notebook conf [%s] failed: %s", confPath, readErr)
+				}
+				continue
+			}
+			var c conf.BoxConf
+			if parseErr := json.Unmarshal(data, &c); parseErr != nil {
+				logging.LogErrorf("parse notebook conf [%s] failed: %s", confPath, parseErr)
+				continue
+			}
+			ret = append(ret, &History{
+				HCreated: created,
+				Items: []*HistoryItem{{
+					Title: c.Name,
+					Path:  filepath.ToSlash(strings.TrimPrefix(boxPath, util.WorkspaceDir)),
+					Op:    op,
+				}},
+			})
+		}
 	}
 
 	sort.Slice(ret, func(i, j int) bool {
@@ -1458,6 +1604,14 @@ func indexHistoryDir(name string, luteEngine *lute.Lute) {
 	entryPath := filepath.Join(util.HistoryDir, name)
 	var docs, assets, databases []string
 	filelock.Walk(entryPath, func(path string, d fs.DirEntry, err error) error {
+		if err != nil {
+			logging.LogWarnf("read history entry [%s] failed: %s", path, err)
+			return nil
+		}
+		// 本机文件随整本历史恢复，不能把辅助目录名当成笔记本 ID 单独索引。
+		if op == HistoryOpSync && d.IsDir() && strings.HasPrefix(d.Name(), syncLocalNotebookPrefix) && filepath.Dir(path) == entryPath {
+			return filepath.SkipDir
+		}
 		if strings.HasSuffix(d.Name(), ".sy") {
 			docs = append(docs, path)
 		} else if strings.Contains(path, "assets"+string(os.PathSeparator)) {

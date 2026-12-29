@@ -17,7 +17,8 @@ const runElectron = async () => {
             assert.ok(offset >= 0 && limit > offset);
             return source.slice(offset, limit);
         };
-        const prepare = section("    const getPageSizeDimensions =", "    const setPadding =") +
+        const prepare = section("    const prepareMindmapPrint =", "    let previewReady =") +
+            section("    const getPageSizeDimensions =", "    const setPadding =") +
             section("        const buildExportConfig =", "        const reserveEmbeddedAssetSpace =")
                 .replaceAll("${currentWindowId}", "0")
                 .replaceAll("${toScriptLiteral(`${window.siyuan.languages.export} PDF`)}", '"Export PDF"') +

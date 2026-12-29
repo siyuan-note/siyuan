@@ -188,3 +188,54 @@ test("saving patches only its own mode field and refreshes the document tree", a
     assert.equal(h.saved.length, 2);
     assert.equal(h.updates.length, 2);
 });
+
+test("shorthand daily notes share the mobile kernel notebook setting and preserve the custom path", () => {
+    const code = compile("fileTab.ts", "\nexport {registerFileNewDocumentGroup};");
+    for (const container of ["android", "ios", "harmony", "std"]) {
+        const exports: {registerFileNewDocumentGroup?: (tab: unknown) => void} = {};
+        let pathHidden = false;
+        let tipHidden = false;
+        let change: () => void;
+        const path = {
+            value: "",
+            classList: {toggle: (_: string, hidden: boolean) => pathHidden = hidden},
+            closest: () => ({querySelector: () => ({classList: {toggle: (_: string, hidden: boolean) => tipHidden = hidden}})}),
+        };
+        const toggle = {checked: true, addEventListener: (_: string, listener: () => void) => change = listener};
+        const config = {system: {container}, fileTree: {shorthandSavePath: "/Inbox"}};
+        const languages = {fileTree26: "Shorthand path", shorthandDailyNote: "Save to daily notes", shorthandDailyNoteTip: "Daily note tip"};
+        runInNewContext(code, {exports, CSS: {escape: (id: string) => id}, window: {siyuan: {languages, config}},
+            require: (name: string) => name === "../setting/control" ? require(name) : {}});
+        const order: string[] = [];
+        exports.registerFileNewDocumentGroup({group: () => ({
+            switch: (id: string, spec: {title: string, desc: string, keywords: string[]}) => {
+                if (id !== "fileTree.shorthandDailyNote") {
+                    return;
+                }
+                order.push(id);
+                assert.equal(spec.title, languages.shorthandDailyNote);
+                assert.equal(spec.desc, languages.shorthandDailyNoteTip);
+                assert.ok(spec.keywords.includes(languages.fileTree26));
+            },
+            composite: (spec: {key: string, keywords: string[], controls: {control: {id: string}}[], afterMount: (root: unknown) => void}) => {
+                if (spec.key !== "shorthandSavePath") {
+                    return;
+                }
+                order.push(...spec.controls.map(item => item.control.id));
+                assert.ok(spec.keywords.includes(languages.shorthandDailyNote));
+                spec.afterMount({querySelector: (selector: string) => selector === "#fileTree.shorthandDailyNote" ? toggle : path});
+            },
+        })});
+        assert.deepEqual(order, container === "std" ? [] :
+            ["fileTree.shorthandSaveBox", "fileTree.shorthandSavePath", "fileTree.shorthandDailyNote"]);
+        if (container !== "std") {
+            assert.equal(pathHidden, true);
+            assert.equal(tipHidden, true);
+            toggle.checked = false;
+            change();
+            assert.equal(pathHidden, false);
+            assert.equal(tipHidden, false);
+            assert.equal(path.value, "/Inbox");
+        }
+    }
+});

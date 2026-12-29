@@ -50,6 +50,21 @@ const browserCases = async (sources: Record<string, string>, css: string) => {
     const month = () => host.querySelector<HTMLButtonElement>('[data-month][aria-pressed="true"]').dataset.month;
     const monthButton = (value: number) => host.querySelector<HTMLButtonElement>(`[data-month="${value}"]`);
     const openMonths = () => host.querySelector<HTMLButtonElement>(".date-picker__month-toggle").click();
+    const checkRepeatedNavigation = () => {
+        const [previous, next] = navigation();
+        for (const [button, step] of [[next, 1], [previous, -1]] as const) {
+            const {x, y, width, height} = button.getBoundingClientRect();
+            for (let i = 0; i < 12; i++) {
+                const target = document.elementFromPoint(x + width / 2, y + height / 2)?.closest("button");
+                equal(target, button, "The same arrow remains under the pointer in month " + month());
+                const before = Number(month());
+                button.click();
+                equal(Number(month()), (before - 1 + step + 12) % 12 + 1, "Each click moves one month");
+                const rect = button.getBoundingClientRect();
+                ok(Math.abs(rect.x - x) < 1 && Math.abs(rect.y - y) < 1, "Month arrows stay in place after month " + before);
+            }
+        }
+    };
     const visible = (button: HTMLButtonElement) => {
         const label = button.getAttribute("aria-label");
         const computed = getComputedStyle(button);
@@ -87,6 +102,7 @@ const browserCases = async (sources: Record<string, string>, css: string) => {
     previous.click(); equal(month(), "1", "Previous navigates to January");
     equal(caption.textContent, "January 2024", "Month navigation updates the live caption");
     next.click(); equal(month(), "2", "Next navigates to February");
+    checkRepeatedNavigation();
     equal(field.commit(), "2024-02-28", "Month navigation does not select a date");
     ok(host.scrollWidth <= host.clientWidth + 1, "Navigation fits the narrow host");
     field.destroy(); host.replaceChildren();
@@ -95,8 +111,10 @@ const browserCases = async (sources: Record<string, string>, css: string) => {
         languages: {...languages, calendarToday: "Aujourd’hui"}});
     compact.element.classList.add("date-picker--inline");
     checkToolbar();
+    checkRepeatedNavigation();
     openMonths();
     checkToolbar();
+    checkRepeatedNavigation();
     compact.destroy(); host.replaceChildren();
 
     for (const [value, expected] of [["2024-01-31", "2024-02-29"], ["2025-01-31", "2025-02-28"], ["2025-01-04", "2025-02-04"]]) {
@@ -161,6 +179,7 @@ const browserCases = async (sources: Record<string, string>, css: string) => {
     host.replaceChildren(); host.dir = "rtl";
     const rtl = create({locale: "ar-EG"});
     checkToolbar();
+    checkRepeatedNavigation();
     const [rtlPrevious, rtlNext] = navigation();
     equal(rtlPrevious.querySelector("use").getAttribute("xlink:href"), "#iconRight", "RTL previous points toward earlier months");
     equal(rtlNext.querySelector("use").getAttribute("xlink:href"), "#iconLeft", "RTL next points toward later months");

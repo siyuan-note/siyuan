@@ -48,6 +48,12 @@ export const getBlockDragSelectBlock = (element: Element, boundaryElement: Eleme
     return block;
 };
 
+export const getBlockDragSelectFocus = (editor: Element, target: Node, selected: ArrayLike<Element>, upwards: boolean) => {
+    if (selected.length > 0 && !editor.contains(target)) {
+        return selected[upwards ? 0 : selected.length - 1];
+    }
+};
+
 export const getBlockDragSelectProbeX = (startX: number, selectRect: TDragSelectRect,
                                          contentLeft: number, contentRight: number) => {
     let probeX = selectRect.left;

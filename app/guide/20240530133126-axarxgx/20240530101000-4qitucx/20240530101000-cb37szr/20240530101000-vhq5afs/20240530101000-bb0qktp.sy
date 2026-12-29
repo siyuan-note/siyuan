@@ -7,7 +7,7 @@
 		"id": "20240530101000-bb0qktp",
 		"title": "ストレージ",
 		"type": "doc",
-		"updated": "20261128154110"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -70,7 +70,7 @@
 			"Properties": {
 				"ID": "20240530101000-12nw50r",
 				"id": "20240530101000-qtljhep",
-				"updated": "20261128154408"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -95,29 +95,13 @@
 			]
 		},
 		{
-			"ID": "20240530101000-4z590r6",
+			"ID": "20240530101000-7tvg538",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
-				"ID": "20240530101000-0udjd26",
-				"id": "20240530101000-4z590r6",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "よくある質問"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-7tvg538",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
 				"ID": "20240530101000-92mv76k",
 				"id": "20240530101000-7tvg538",
-				"updated": "20240530101000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -132,23 +116,25 @@
 			"Properties": {
 				"ID": "20240530101000-bwnd7b5",
 				"id": "20240530101000-3lgbda9",
-				"updated": "20240530101000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "いいえ。リポジトリキーを紛失すると、開発者でもクラウドのデータを復元できません。"
+					"Data": "いいえ。リポジトリキーを紛失すると、開発者もクラウドデータを復元できません。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240530101000-0fn4grk",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "リポジトリキー"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "のコピーを別に保管してください。"
 				}
 			]
-		},
-		{
-			"ID": "20240530101000-nd5ifgm",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-gvcka3i",
-				"id": "20240530101000-nd5ifgm",
-				"updated": "20240530101000"
-			}
 		}
 	]
 }

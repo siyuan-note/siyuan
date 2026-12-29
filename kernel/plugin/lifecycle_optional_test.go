@@ -5,6 +5,7 @@
 package plugin
 
 import (
+	"context"
 	"os"
 	"path/filepath"
 	"strings"
@@ -59,5 +60,46 @@ func TestOptionalLifecycleHooks(t *testing.T) {
 				t.Fatalf("lifecycle error logged=%v, want %v", found, test.wantError)
 			}
 		})
+	}
+}
+
+// 运行期间只保留内核需要的代码；传入的 petal 还用于接口响应，不能修改。
+func TestNewKernelPluginDropsFrontendCode(t *testing.T) {
+	petal := &model.Petal{Name: "example", JS: "index", CSS: "style", I18n: map[string]any{"key": "text", "group": map[string]any{"key": "nested"}},
+		Kernel: model.KernelPetal{JS: "kernel", Existed: true}}
+	p := NewKernelPlugin(context.Background(), petal)
+	if p.JS != "" || p.CSS != "" {
+		t.Error("frontend code is still referenced")
+	}
+	if p.Name != "example" || p.Kernel != petal.Kernel || p.I18n["key"] != "text" {
+		t.Errorf("kernel plugin = %+v", p.Petal)
+	}
+	if petal.JS != "index" || petal.CSS != "style" {
+		t.Errorf("the caller's petal was changed: %+v", petal)
+	}
+}
+
+func TestPluginI18nIsPlainData(t *testing.T) {
+	setRuntimeTestWorkspace(t)
+	petal := &model.Petal{Name: "i18n-test", I18n: map[string]any{"b": "text", "a": map[string]any{"list": []any{"nested"}}}, Kernel: model.KernelPetal{
+		JS: plainDataTestScript + `
+			const i18n = siyuan.plugin.i18n;
+			i18n.b = "changed";
+			i18n.a.list.push("added");
+			globalThis.result = JSON.stringify([i18n, plainDataProblems(i18n)]);
+		`, Existed: true}}
+	for _, want := range []string{`[{"a":{"list":["nested","added"]},"b":"changed"},""]`, "null"} {
+		p := NewKernelPlugin(context.Background(), petal)
+		if err := p.start(); err != nil {
+			t.Fatal(err)
+		}
+		if got := evalRuntimeTest(t, p, "result"); got != want {
+			t.Errorf("i18n = %s, want %s", got, want)
+		}
+		p.stop()
+		if petal.I18n["b"] != nil && (petal.I18n["b"] != "text" || len(petal.I18n["a"].(map[string]any)["list"].([]any)) != 1) {
+			t.Errorf("the caller's petal was changed: %+v", petal.I18n)
+		}
+		petal = &model.Petal{Name: petal.Name, Kernel: model.KernelPetal{JS: `globalThis.result = String(siyuan.plugin.i18n);`, Existed: true}}
 	}
 }

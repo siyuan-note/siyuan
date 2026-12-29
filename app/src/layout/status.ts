@@ -345,9 +345,10 @@ const showStatLocations = (target: HTMLButtonElement, protyle: IProtyle, rootID:
                     },
                 }).element);
             });
+            menu.element.dataset.name = "status-locations";
             menu.element.lastElementChild.append(fragment);
             const rect = target.getBoundingClientRect();
-            session.show(() => menu.popup({x: rect.right, y: rect.bottom, h: rect.height, isLeft: true}));
+            session.show(() => menu.popup({x: rect.right, y: rect.bottom, h: rect.height, isLeft: true, target}));
         },
     });
 };

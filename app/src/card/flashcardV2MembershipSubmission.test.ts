@@ -108,10 +108,45 @@ test("different mode or target gets a new identity without retaining an unbounde
     assert.equal(new Set(requests.map(r => r.payload.operationID)).size, 4);
 });
 
+test("batch changes skip existing matches and absent cards and resume from actual deck membership", async () => {
+    const members = new Map([["a", new Set(["x"])], ["b", new Set(["y"])], ["c", new Set<string>()]]);
+    const writes: string[] = [];
+    let failing = true;
+    const submitter = {submit: async (deck: string, ids: string[], mode: string) => {
+        writes.push([deck, mode, ...ids].join("/"));
+        if (failing && deck === "y") { return false; }
+        ids.forEach(id => mode === "include" ? members.get(id).add(deck) : members.get(id).delete(deck));
+        return true;
+    }};
+    const save = runInNewContext(js(submission + "\nsaveFlashcardV2Membership;"), {
+        flashcardV2ManagementBatchSize: 2,
+        fetchSyncPost: async (url: string, request: {query: {root: {value: string[]}}, options: {includeReviewSetIDs: boolean}}) => {
+            assert.equal(url, "/api/flashcard/queryCards");
+            assert.ok(request.options.includeReviewSetIDs);
+            assert.ok(request.query.root.value.length <= 2);
+            return {code: 0, data: {cards: request.query.root.value.filter(id => members.has(id)).map(id =>
+                ({card: {id}, reviewSetIDs: [...members.get(id)]}))}};
+        },
+    }) as (decks: string[], ids: string[], mode: string, submission: typeof submitter, saved: () => void) => Promise<boolean>;
+    const apply = (mode: string, ids = ["a", "b", "b", "c"]) => save(["x", "y"], ids, mode, submitter, () => {});
+    assert.equal(await apply("automatic"), false);
+    assert.equal(await apply("exclude", ["missing"]), false);
+    assert.deepEqual(writes, []);
+    assert.equal(await apply("include"), false);
+    failing = false;
+    assert.equal(await apply("include"), true);
+    assert.equal(await apply("include"), true);
+    assert.deepEqual(writes.splice(0), ["x/include/b", "y/include/a", "y/include/a", "x/include/c", "y/include/c"]);
+    members.get("b").delete("x");
+    assert.equal(await apply("exclude"), true);
+    assert.equal(await apply("exclude"), true);
+    assert.deepEqual(writes, ["x/exclude/a", "y/exclude/a/b", "x/exclude/c", "y/exclude/c"]);
+});
+
 test("dialog submission freezes controls, retries failure, and keeps data refresh after closing", async () => {
     const form = forms.slice(forms.indexOf("export const submitFlashcardV2Form ="), forms.indexOf("// 多选使用"))
         .replace("export const", "const");
-    const start = source.indexOf("const openFlashcardV2Membership =");
+    const start = source.indexOf("const saveFlashcardV2Membership =");
     const dialogSource = source.slice(start, source.indexOf("const basicSourceDirection =", start));
     for (const closing of [false, true]) {
         const {requests, factory} = setup();
@@ -124,10 +159,10 @@ test("dialog submission freezes controls, retries failure, and keeps data refres
         const element = {isConnected: true, dataset: {} as Record<string, string>,
             getAttribute: (key: string) => attrs.get(key), setAttribute: (key: string, value: string) => attrs.set(key, value),
             removeAttribute: (key: string) => attrs.delete(key), querySelectorAll: () => controls,
-            querySelector: () => ({value: "include", querySelector: () => ({value: "deck"}),
+            querySelector: () => ({value: "automatic", options: [{}, {}, {}], querySelectorAll: () => [{value: "deck"}],
                 addEventListener: () => {}, classList: {toggle: () => {}}})};
         runInNewContext(js(`${form}\n${dialogSource}\nopenFlashcardV2Membership("card", changed);`), {
-            window: {siyuan: {languages: new Proxy({}, {get: (_, key) => String(key)})}},
+            window: {siyuan: {config: {lang: "en"}, languages: new Proxy({}, {get: (_, key) => String(key)})}},
             isMobile: () => false, escapeHtml: (s: string) => s, escapeAttr: (s: string) => s,
             loadFlashcardDeckRevisions: (open: (decks: unknown[]) => void) => open([{entityID: "deck", payload: {name: "Deck"}}]),
             getFlashcardDeckDisplayName: (deck: {name: string}) => deck.name,

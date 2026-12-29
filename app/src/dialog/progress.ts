@@ -19,7 +19,13 @@ export const updateProgressContent = (element: Element, message: string, current
     element.querySelector('[data-type="message"]').textContent = message;
 };
 
-export const progressLoading = (data: IWebSocketData, id = data.data?.scope === "ai" ? "progress-ai" : "progress",
+const progressID = (scope?: string) => {
+    if (scope === "ai") return "progress-ai";
+    if (scope === "sync-provider") return "progress-sync-provider";
+    return "progress";
+};
+
+export const progressLoading = (data: IWebSocketData, id = progressID(data.data?.scope),
                                 action?: {label: string, callback: () => void},
                                 scrim: "frosted" | "standard" = "frosted") => {
     let progressElement = document.getElementById(id);

@@ -7,7 +7,7 @@
 		"id": "20211226120933-vnjgwwh",
 		"title": "搜尋進階",
 		"type": "doc",
-		"updated": "20261203143030"
+		"updated": "20261226142817"
 	},
 	"Children": [
 		{
@@ -15,12 +15,12 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128140431-9mbp9xt",
-				"updated": "20261128140431"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "先找回一段筆記"
+					"Data": "選擇搜尋範圍"
 				}
 			],
 			"HeadingLevel": 2
@@ -30,7 +30,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128140431-wni03a7",
-				"updated": "20261128140431"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -53,7 +53,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "）開啟全域搜尋，行動版點搜尋圖示。"
+					"Data": "）開啟全域搜尋。"
 				}
 			]
 		},
@@ -62,12 +62,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128140431-qohaohw",
-				"updated": "20261128140431"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "只查目前文件，按 "
+					"Data": "在目前文件中尋找，按 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -85,21 +85,70 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "）。要查附件裡的文字，選擇「搜尋資源檔案內容」。"
+					"Data": "）。要找附件內文，請用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20230805232920-5fdco36",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "搜尋資源檔案內容"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。圖片經過 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20230117003901-ze4mbzz",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "OCR 辨識"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 後，可在全域搜尋中查找辨識出的文字。"
 				}
 			]
 		},
 		{
-			"ID": "20261128140431-xgaclo9",
+			"ID": "20261226142817-z3pkst1",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261128140431-xgaclo9",
-				"updated": "20261128140431"
+				"id": "20261226142817-z3pkst1",
+				"updated": "20261226142817"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "「全部取代」會處理所有匹配項，包括其他頁的結果。請先核對搜尋範圍。"
+					"Data": "在全域或目前文件中搜尋關鍵字時，每頁最多顯示 32 筆結果。每頁筆數固定，不受 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "搜尋"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "搜尋結果顯示數"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 影響。"
 				}
 			]
 		},
@@ -109,7 +158,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613193945-kyzslnl",
-				"updated": "20261024161058"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -137,12 +186,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261130093000-avmshtw",
-				"updated": "20261130093000"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "同一個資料庫可能出現在多份文件裡。用單一關鍵字搜尋且不分組時，同一個資料庫只列一次。點選「其他鏡像」可查看它還出現在哪些文件裡。"
+					"Data": "使用單一關鍵字搜尋且不分組時，同一資料庫的多個鏡像只占一筆結果。"
 				}
 			]
 		},
@@ -151,7 +200,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260929000700-1t67phl",
-				"updated": "20260929000700"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -166,7 +215,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260929000700-ba18qgo",
-				"updated": "20260929000700"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -189,7 +238,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 裡。要單獨查詢分支，勾選「心智圖項目區塊」。預設只搜尋整張心智圖。"
+					"Data": " 裡。要單獨查詢分支，勾選「心智圖項目區塊」。"
 				}
 			]
 		},
@@ -347,7 +396,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613193945-4wxkgoj",
-				"updated": "20261024163828"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -357,74 +406,14 @@
 			]
 		},
 		{
-			"ID": "20260613193945-fkxigni",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613193945-fkxigni",
-				"updated": "20260613193945"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "比如專案改名後，可以一次找出筆記裡的舊名稱，再逐條或批次替換。"
-				}
-			]
-		},
-		{
 			"ID": "20260613193945-4hfyr20",
 			"Type": "NodeList",
 			"ListData": {},
 			"Properties": {
 				"id": "20260613193945-4hfyr20",
-				"updated": "20261010225402"
+				"updated": "20261226112200"
 			},
 			"Children": [
-				{
-					"ID": "20260613193945-0ha8zyc",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613193945-0ha8zyc",
-						"updated": "20260809232000"
-					},
-					"Children": [
-						{
-							"ID": "20260613193945-o4p9q8d",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613193945-o4p9q8d",
-								"updated": "20260809232000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "按 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "P"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 搜尋舊名稱，再點替換圖示，輸入新名稱"
-								}
-							]
-						}
-					]
-				},
 				{
 					"ID": "20260613193945-hf84no5",
 					"Type": "NodeListItem",
@@ -434,7 +423,7 @@
 					},
 					"Properties": {
 						"id": "20260613193945-hf84no5",
-						"updated": "20260613193945"
+						"updated": "20261226112200"
 					},
 					"Children": [
 						{
@@ -442,12 +431,21 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260613193945-o6gybx0",
-								"updated": "20260613193945"
+								"updated": "20261226112200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "核對搜尋結果，選擇要替換的內容"
+									"Data": "例如專案改名時，如果只想改文件標題，先在 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "替換類型"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 中限定範圍，以免同時改動內文"
 								}
 							]
 						},
@@ -457,7 +455,7 @@
 							"ListData": {},
 							"Properties": {
 								"id": "20260613193945-sru4bx1",
-								"updated": "20260613193945"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -469,7 +467,7 @@
 									},
 									"Properties": {
 										"id": "20260613193945-gs7bi13",
-										"updated": "20260613193945"
+										"updated": "20261226081200"
 									},
 									"Children": [
 										{
@@ -477,12 +475,17 @@
 											"Type": "NodeParagraph",
 											"Properties": {
 												"id": "20260613193945-1t3u0c8",
-												"updated": "20260613193945"
+												"updated": "20261226081200"
 											},
 											"Children": [
 												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "kbd",
+													"TextMarkTextContent": "替換"
+												},
+												{
 													"Type": "NodeText",
-													"Data": "只改一處，選取這條結果，點「↵ 替換」"
+													"Data": " 只處理選取的結果。同一區塊內可能有多處相符"
 												}
 											]
 										}
@@ -497,7 +500,7 @@
 									},
 									"Properties": {
 										"id": "20260613193945-671t1ed",
-										"updated": "20260613193945"
+										"updated": "20261226081200"
 									},
 									"Children": [
 										{
@@ -505,12 +508,17 @@
 											"Type": "NodeParagraph",
 											"Properties": {
 												"id": "20260613193945-exv52e6",
-												"updated": "20260613193945"
+												"updated": "20261226081200"
 											},
 											"Children": [
 												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "kbd",
+													"TextMarkTextContent": "全部替換"
+												},
+												{
 													"Type": "NodeText",
-													"Data": "「全部替換」會修改目前搜尋結果中的所有匹配項"
+													"Data": " 會處理所有頁面的相符結果。摺疊群組不會縮小替換範圍"
 												}
 											]
 										}
@@ -529,7 +537,7 @@
 					},
 					"Properties": {
 						"id": "20260613193945-3m1fcdq",
-						"updated": "20260613193945"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -537,12 +545,23 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260613193945-wf0i28v",
-								"updated": "20260730184353"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "如果只想改正文，或者還要改區塊的命名、別名或備註，先在替換過濾器裡選好範圍"
+									"Data": "全域替換無法用復原快捷鍵還原。需要還原時，請到 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20211226122707-8cr09co",
+									"TextMarkBlockRefSubtype": "d",
+									"TextMarkTextContent": "資料歷史"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 尋找替換前的版本"
 								}
 							]
 						}
@@ -557,7 +576,7 @@
 					},
 					"Properties": {
 						"id": "20260613193945-iabr67h",
-						"updated": "20261010225402"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -565,35 +584,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260613193945-a1m8biq",
-								"updated": "20261010225402"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "全域替換"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "不能用 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Z"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 撤銷。要恢復替換前的內容，請從「資料歷史」找回自動儲存的版本。若有文件在儲存前被修改或刪除，替換會停止。該文件保留最新狀態，之前儲存的替換仍然有效。請核對結果後再試"
+									"Data": "如果文件在儲存取代結果前被修改或刪除，取代會停止。該文件保留最新狀態，已儲存的取代仍然有效。請先核對結果再重試"
 								}
 							]
 						}
@@ -602,96 +598,11 @@
 			]
 		},
 		{
-			"ID": "20240508002838-b2inby3",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20240508002838-b2inby3",
-				"updated": "20240508002838"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20220415232129-shpzg6r",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "查詢語法"
-				}
-			]
-		},
-		{
-			"ID": "20240508002838-mfvpbim",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20240508002838-mfvpbim",
-				"updated": "20261024163828"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20211226121808-fnxmngk",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "SQL 索引資料表"
-				}
-			]
-		},
-		{
-			"ID": "20240508002838-uuy698x",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20240508002838-uuy698x",
-				"updated": "20240508002838"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20211226121322-9argcys",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "類型過濾"
-				}
-			]
-		},
-		{
-			"ID": "20240508002838-ocrviez",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20240508002838-ocrviez",
-				"updated": "20240508002838"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20240119210914-a2tm8c4",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "忽略索引"
-				}
-			]
-		},
-		{
-			"ID": "20240508002838-c82g88v",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20240508002838-c82g88v",
-				"updated": "20240508002838"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20240119212000-qkldbjm",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "忽略搜尋"
-				}
-			]
-		},
-		{
 			"ID": "20261128142554-y5s0cws",
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128142554-y5s0cws",
-				"updated": "20261128142554"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -706,12 +617,12 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261009182324-g42svwc",
-				"updated": "20261128142554"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "各種搜尋方式支援哪些操作"
+					"Data": "關鍵字和查詢語法"
 				}
 			],
 			"HeadingLevel": 3
@@ -721,92 +632,58 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261009182324-g6i7omp",
-				"updated": "20261128144607"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "使用關鍵字或查詢語法搜尋時，可依區塊類型、筆記本和文件路徑篩選，選擇是否包含子文件，也能排序、分組或取代。直接搜尋區塊 ID 時，篩選和忽略規則仍然生效。使用多個關鍵字搜尋時，百分號、底線和反斜線都按原字元比對。依文件分組只會整理目前這一頁，同一份文件的內容可能分布在多頁。分組後才能依正文順序排列。"
-				}
-			]
-		},
-		{
-			"ID": "20261114162405-31b1f46",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261114162405-31b1f46",
-				"updated": "20261128144607"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "按文件分組時，可在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "更多"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "分組結果"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中選擇 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "預設展開"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 或 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "預設摺疊"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。"
+					"Data": "直接搜尋區塊 ID 時，篩選和忽略規則仍然生效。使用多個關鍵字搜尋時，百分號、底線和反斜線都按原字元比對。依文件分組只會整理目前這一頁，同一份文件的內容可能分布在多頁。分組後才能依正文順序排列。"
 				}
 			]
 		},
 		{
 			"ID": "20261118224805-aqzlzpg",
-			"Type": "NodeParagraph",
+			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261118224805-aqzlzpg",
-				"updated": "20261128144607"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "如果單行搜尋結果中的第一處醒目標示會被截斷，清單會省略部分前文，讓符合的文字出現在可見範圍內。"
+					"Data": "正規表示式"
 				}
-			]
+			],
+			"HeadingLevel": 3
 		},
 		{
 			"ID": "20261009182324-ugt9zh5",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261009182324-ugt9zh5",
-				"updated": "20261128144607"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "正規表示式搜尋支援相同的篩選、分組和取代，以及依類型、建立時間和更新時間排序。不支援依相關度排序；依內容順序僅用於文件分組內的結果。"
+					"Data": "正規表示式搜尋不支援依相關度排序。若要依內文順序排列結果，請先依文件分組。"
 				}
 			]
+		},
+		{
+			"ID": "20261226081200-is6u8m1",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-is6u8m1",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "SQL"
+				}
+			],
+			"HeadingLevel": 3
 		},
 		{
 			"ID": "20261009182324-rfoi2nj",
@@ -873,6 +750,21 @@
 			]
 		},
 		{
+			"ID": "20261226081200-g41jiiu",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-g41jiiu",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "語意搜尋"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
 			"ID": "20261009182324-7v8lo26",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -887,16 +779,131 @@
 			]
 		},
 		{
-			"ID": "20261009182324-vejc0gc",
-			"Type": "NodeParagraph",
+			"ID": "20261226081200-v138qgj",
+			"Type": "NodeHeading",
 			"Properties": {
-				"id": "20261009182324-vejc0gc",
-				"updated": "20261128144607"
+				"id": "20261226081200-v138qgj",
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "儲存查詢條件時會一併儲存排序和分組方式。行動版的儲存和重設入口在「更多」選單裡。"
+					"Data": "儲存查詢條件"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261009182324-vejc0gc",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261009182324-vejc0gc",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "儲存查詢條件時會一併儲存排序和分組方式。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-a40ebie",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-a40ebie",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "查詢與篩選參考"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20240508002838-b2inby3",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20240508002838-b2inby3",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20220415232129-shpzg6r",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "查詢語法"
+				}
+			]
+		},
+		{
+			"ID": "20240508002838-mfvpbim",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20240508002838-mfvpbim",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20211226121808-fnxmngk",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "SQL 索引資料表"
+				}
+			]
+		},
+		{
+			"ID": "20240508002838-uuy698x",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20240508002838-uuy698x",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20211226121322-9argcys",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "類型過濾"
+				}
+			]
+		},
+		{
+			"ID": "20240508002838-ocrviez",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20240508002838-ocrviez",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240119210914-a2tm8c4",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "忽略索引"
+				}
+			]
+		},
+		{
+			"ID": "20240508002838-c82g88v",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20240508002838-c82g88v",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240119212000-qkldbjm",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "忽略搜尋"
 				}
 			]
 		}

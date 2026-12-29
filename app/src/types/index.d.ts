@@ -180,6 +180,7 @@ interface Window {
             openAuthURL: { postMessage: (url: string) => void }
             startKernelFast: { postMessage: (url: string) => void }
             changeStatusBar: { postMessage: (url: string) => void }
+            setReviewFullscreen?: { postMessage: (enabled: boolean) => void }
             setClipboard: { postMessage: (url: string) => void }
             purchase: { postMessage: (url: string) => void }
             print: { postMessage: (html: string) => void }
@@ -215,6 +216,8 @@ interface Window {
         saveExportFileV2?(url: string, requestID: string): void
         saveAssetToGallery?(url: string): void
         changeStatusBarColor(color: string, mode: number): void
+        supportsReviewFullscreen?(): boolean
+        setReviewFullscreen?(enabled: boolean): void
         writeClipboard(text: string): void
         writeHTMLClipboard(text: string, html: string): void
         writeSiYuanHTMLClipboard(text: string, html: string, siyuanHTML: string): void
@@ -246,6 +249,8 @@ interface Window {
         saveExportFile(url: string): void
         saveExportFileV2?(url: string, requestID: string): void
         changeStatusBarColor(color: string, mode: number): void
+        supportsReviewFullscreen?(): boolean
+        setReviewFullscreen?(enabled: boolean): void
         writeClipboard(text: string): boolean | void
         writeHTMLClipboard(text: string, html: string): boolean | void
         writeSiYuanHTMLClipboard(text: string, html: string, siyuanHTML: string): boolean | void

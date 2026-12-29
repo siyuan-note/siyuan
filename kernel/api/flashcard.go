@@ -155,6 +155,14 @@ var getFlashcardSourceBlockIDs = contractHandler(apicontract.GetFlashcardSourceB
 	return apicontract.Success(ids)
 })
 
+var getFlashcardSourceBlockMarkers = contractHandler(apicontract.GetFlashcardSourceBlockMarkers, func(c *gin.Context, request apicontract.FlashcardSourceBlockIDsRequest) apicontract.Response[map[string]string] {
+	markers, err := model.ResolveFlashcardSourceBlockMarkers(c.Request.Context(), request.BlockIDs)
+	if err != nil {
+		return apicontract.Failure[map[string]string](-1, err.Error())
+	}
+	return apicontract.Success(markers)
+})
+
 var previewFlashcardMigration = contractHandler(apicontract.PreviewFlashcardMigration, func(c *gin.Context, input apicontract.EmptyRequest) apicontract.Response[apicontract.FlashcardV2LegacyFlashcardMigrationPreview] {
 	preview, err := model.PreviewLegacyFlashcardMigration(c.Request.Context())
 	if err != nil {
@@ -258,6 +266,7 @@ var createQuickFlashcardSources = contractHandler(apicontract.CreateQuickFlashca
 	return apicontract.Success(data)
 })
 
+// manageFlashcardSourceLifecycle 复用卡源的写权限。previewPurge 只读，purge 需要确认预览和当前卡源修订。
 var manageFlashcardSourceLifecycle = contractHandler(apicontract.ManageFlashcardSourceLifecycle, func(c *gin.Context, input apicontract.FlashcardV2SourceLifecycleRequest) apicontract.Response[apicontract.FlashcardV2SourceLifecycleResult] {
 	request, err := convertFlashcardPayload[flashcardv2.SourceLifecycleRequest](input)
 	if err != nil {
@@ -555,7 +564,7 @@ var getFlashcardHistory = contractHandler(apicontract.GetFlashcardHistory, func(
 // 指定 revisionID 时，data 包含 revision、references、modes、documents，不使用分页参数。
 // documents 以仍可访问的块 ID 为键，返回当前 rootID、notebookID 和可读 title 路径；缺失块不产生条目。
 // 列表时间排序只用于浏览，版本引用沿父修订与操作批次还原；详情不提供历史正文或完整历史卡面。
-// 跨卡源修订、墓碑、无法唯一还原或缺少必需引用的版本返回错误；独立修改引用的历史不按时间猜测版本。
+// 永久删除的修订不再列出。查询这些修订、跨卡源修订、墓碑、无法唯一还原或缺少必需引用的版本返回错误。
 var getFlashcardSourceHistory = contractHandler(apicontract.GetFlashcardSourceHistory, func(c *gin.Context, input apicontract.FlashcardV2SourceHistoryRequest) apicontract.Response[apicontract.FlashcardV2SourceHistoryData] {
 	request := input
 	if request.RevisionID != "" {

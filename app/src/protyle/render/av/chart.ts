@@ -328,13 +328,23 @@ export const renderDatabaseChart = (block: HTMLElement, protyle: IProtyle, data:
                 const carrier = block.isConnected ? block : owner.wysiwyg?.element.querySelector<HTMLElement>(`[data-node-id="${CSS.escape(block.dataset.nodeId)}"][data-av-id="${CSS.escape(data.id)}"]`);
                 return {owner, carrier};
             };
+            // 图表和视图标签会阻止点击冒泡，需在捕获阶段收起菜单，并让外部点击自行决定焦点。
+            let restoreFocus = true;
+            const closeOutside = (click: MouseEvent) => {
+                const target = click.target as Node;
+                if (!button.contains(target) && !menu.element.contains(target)) {
+                    restoreFocus = false;
+                    menu.close();
+                }
+            };
             const menu = new Menu(menuName(control.key), () => {
+                window.removeEventListener("click", closeOutside, true);
                 const {carrier} = getCarrier();
                 const trigger = carrier && getAVData(carrier)?.viewID === data.viewID &&
                     carrier.querySelector<HTMLButtonElement>(`[data-chart-setting="${control.key}"]`);
                 if (trigger) {
                     trigger.setAttribute("aria-expanded", "false");
-                    if (!isMobile() && (document.activeElement === document.body || menu.element.contains(document.activeElement))) {
+                    if (restoreFocus && !isMobile() && (document.activeElement === document.body || menu.element.contains(document.activeElement))) {
                         trigger.focus({preventScroll: true});
                     }
                 }
@@ -362,6 +372,7 @@ export const renderDatabaseChart = (block: HTMLElement, protyle: IProtyle, data:
                 if (isMobile()) {
                     menu.fullscreen("bottom");
                 } else {
+                    window.addEventListener("click", closeOutside, true);
                     const rect = button.getBoundingClientRect();
                     menu.open({x: rect.left, y: rect.bottom, h: rect.height, target: button});
                     const item = menu.element.querySelector(".b3-menu__checked")?.closest("button") ||

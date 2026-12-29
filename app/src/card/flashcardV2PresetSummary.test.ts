@@ -12,13 +12,13 @@ assert.ok(start > 0 && end > start);
 const compiled = transpileModule(source.slice(start, end), {
     compilerOptions: {target: ScriptTarget.ES2021},
 }).outputText;
-const render = (retention: number, mobile = false, newLimit = 5, reviewLimit = 10, defaultPresetID?: string) => {
-    const payload = {name: "QA <preset>", requestRetention: retention, maximumInterval: 36500, newLimit, reviewLimit};
+const render = (retention: number, mobile = false, newLimit = 5, reviewLimit = 10, defaultPresetID?: string, includeNewInReviewLimit = false) => {
+    const payload = {name: "QA <preset>", requestRetention: retention, maximumInterval: 36500, newLimit, reviewLimit, includeNewInReviewLimit};
     const original = JSON.stringify(payload);
     const html = runInNewContext(`${compiled}\nrenderFlashcardV2Preset(revision, defaultPresetID);`, {
         revision: {entityID: "preset", revisionID: "revision", payload}, defaultPresetID, escapeAttr, escapeHtml,
         isMobile: () => mobile, window: {siyuan: {languages: {
-            flashcardDailyNewLimit: "New <limit>", flashcardDailyReviewLimit: "Review limit", default: "Default",
+            flashcardDailyTotalLimit: "Daily total", flashcardDailyNewLimit: "New <limit>", flashcardDailyReviewLimit: "Review limit", default: "Default",
             flashcardTargetRetention: "Target retention", copy: "Copy", edit: "Edit", delete: "Delete",
         }}},
     }) as string;
@@ -48,6 +48,9 @@ test("preset summary preserves zero limits and formats percentages without float
 test("preset summary retains row identity and copy edit delete actions on desktop and mobile", () => {
     for (const mobile of [false, true]) {
         const html = render(0.9, mobile);
+        const shared = render(0.9, mobile, 5, 10, undefined, true);
+        assert.match(shared, /<dt>Daily total<\/dt><dd>10<\/dd>/);
+        assert.doesNotMatch(shared, /Review limit/);
         assert.match(html, /data-id="preset" data-revision="revision"/);
         assert.match(html, /class="b3-list-item__graphic b3-list-item__graphic--first-line"/);
         for (const action of ["copy", "edit", "delete"]) {
@@ -138,7 +141,7 @@ test("new presets disable sibling burying while copies and edits keep both switc
     const end = source.indexOf("\nconst openFlashcardV2ReviewSetSession", start);
     const script = transpileModule(source.slice(start, end).replace("export const", "const") +
         "\nopenFlashcardV2Presets();", {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
-    const payload = {name: "Preset", newLimit: 17, buryNewSiblings: true, buryReviewSiblings: true};
+    const payload = {name: "Preset", newLimit: 17, includeNewInReviewLimit: true, buryNewSiblings: true, buryReviewSiblings: true};
     const revision = {entityID: "preset", payload};
     let click: (event: object) => void;
     const values: typeof payload[] = [];
@@ -160,7 +163,7 @@ test("new presets disable sibling burying while copies and edits keep both switc
         click({target: {closest: () => target}});
     }
     assert.deepEqual(structuredClone(values), [
-        {...payload, name: "", buryNewSiblings: false, buryReviewSiblings: false}, {...payload, name: ""}, payload,
+        {...payload, name: "", includeNewInReviewLimit: false, buryNewSiblings: false, buryReviewSiblings: false}, {...payload, name: ""}, payload,
     ]);
 });
 

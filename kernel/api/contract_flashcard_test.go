@@ -17,6 +17,27 @@ import (
 	"github.com/siyuan-note/siyuan/kernel/model"
 )
 
+func TestAPIContractFlashcardSourceBlockMarkers(t *testing.T) {
+	const path = "/api/flashcard/getSourceBlockMarkers"
+	engine := gin.New()
+	engine.POST(path, getFlashcardSourceBlockMarkers)
+	for _, test := range []struct {
+		body string
+		want string
+	}{
+		{`{"blockIDs":[]}`, `"data":{}`},
+		{`{"blockIDs":["missing"]}`, `"data":{}`},
+		{`{"blockIDs":false}`, `"code":-1`},
+	} {
+		recorder := httptest.NewRecorder()
+		engine.ServeHTTP(recorder, httptest.NewRequest("POST", path, strings.NewReader(test.body)))
+		requireAPIContract(t, "POST", path, recorder)
+		if !strings.Contains(recorder.Body.String(), test.want) {
+			t.Fatalf("unexpected markers for %s: %s", test.body, recorder.Body.String())
+		}
+	}
+}
+
 func TestAPIContractFlashcardQueryCompatibility(t *testing.T) {
 	for _, body := range []string{
 		`{}`, `null`, `{"options":{"includeReviewSetIDs":true}}`, `{"QUERY":null,"OPTIONS":null,"unknown":1}`,

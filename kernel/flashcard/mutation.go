@@ -9,6 +9,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"reflect"
 	"strings"
 )
 
@@ -54,10 +55,14 @@ func (store *Store) mutateEntitiesLocked(ctx context.Context, operationID string
 	if strings.TrimSpace(operationID) == "" || len(mutations) == 0 {
 		return EntityMutationResult{}, errors.New("flashcard mutation operation and entities are required")
 	}
+	mutations, events, err := splitPresetLimits(operationID, mutations)
+	if err != nil {
+		return EntityMutationResult{}, err
+	}
 	if existing, found, err := store.findAppliedOperationLocked(ctx, operationID); err != nil {
 		return EntityMutationResult{}, err
 	} else if found {
-		return mutationResultFromBatch(existing, mutations)
+		return mutationResultFromBatch(existing, mutations, events)
 	}
 
 	seen := make(map[string]struct{}, len(mutations))
@@ -126,6 +131,7 @@ func (store *Store) mutateEntitiesLocked(ctx context.Context, operationID string
 		}
 		changes = append(changes, Change{Kind: RecordEntityRevision, Revision: &revision})
 	}
+	changes = append(changes, events...)
 	if err := store.projection.ValidateBusinessChanges(ctx, changes); err != nil {
 		return EntityMutationResult{}, err
 	}
@@ -133,11 +139,12 @@ func (store *Store) mutateEntitiesLocked(ctx context.Context, operationID string
 	if err != nil {
 		return EntityMutationResult{}, err
 	}
-	return mutationResultFromBatch(batch, mutations)
+	return mutationResultFromBatch(batch, mutations, events)
 }
 
-func mutationResultFromBatch(batch OperationBatch, mutations []EntityMutation) (EntityMutationResult, error) {
-	if len(batch.Changes) != len(mutations) {
+func mutationResultFromBatch(batch OperationBatch, mutations []EntityMutation, events []Change) (EntityMutationResult, error) {
+	if len(batch.Changes) != len(mutations)+len(events) ||
+		len(events) > 0 && !reflect.DeepEqual(batch.Changes[len(mutations):], events) {
 		return EntityMutationResult{}, ErrOperationConflict
 	}
 	requested := make(map[string]EntityMutation, len(mutations))
@@ -149,7 +156,7 @@ func mutationResultFromBatch(batch OperationBatch, mutations []EntityMutation) (
 		requested[key] = mutation
 	}
 	result := EntityMutationResult{Batch: batch, Revisions: make([]EntityRevision, 0, len(mutations))}
-	for _, change := range batch.Changes {
+	for _, change := range batch.Changes[:len(mutations)] {
 		if change.Kind != RecordEntityRevision || change.Revision == nil {
 			return EntityMutationResult{}, ErrOperationConflict
 		}

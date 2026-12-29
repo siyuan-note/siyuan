@@ -1,5 +1,6 @@
 import {Dialog} from "../dialog";
 import {confirmDialog} from "../dialog/confirmDialog";
+import type {FlashcardV2ReferenceIssue} from "../types/api";
 import {fetchPost} from "../util/fetch";
 import {escapeAttr, escapeHtml} from "../util/escape";
 import {createFlashcardV2Operation, flashcardV2DisclosureIcon} from "./flashcardV2Form";
@@ -40,8 +41,9 @@ export const openFlashcardV2Cleanup = (onChanged: () => void) => {
 <div class="card__v2-panel-toolbar">
 <label class="card__v2-checkbox"><input data-select-all type="checkbox" disabled><span>${lang.selectAll}</span></label>
 <span class="fn__space"></span><span data-summary class="fn__flex-1"></span>
+<div class="card__v2-cleanup-actions">
 <button data-scan class="b3-button b3-button--outline">${lang.refresh}</button>
-<span class="fn__space"></span><button data-delete class="b3-button b3-button--text" disabled>${lang.delete}</button>
+<button data-delete class="b3-button b3-button--text" disabled>${lang.delete}</button></div>
 </div><div data-result role="status"></div>
 <ul data-sources class="b3-list b3-list--background fn__flex-1 card__v2-panel-list"></ul></div>`,
     });
@@ -66,6 +68,31 @@ export const openFlashcardV2Cleanup = (onChanged: () => void) => {
             .replace("${sources}", selection.length.toString())
             .replace("${cards}", selection.reduce((sum, source) => sum + source.cardCount, 0).toString());
     };
+    const row = (reason: string, ids: string, cardCount: number, selection = "") => `<li class="b3-list-item card__v2-cleanup-row">
+${selection}
+<details class="card__v2-disclosure card__v2-cleanup-details">
+<summary aria-label="${escapeAttr(`${lang.flashcardCardSource} - ${reason}`)}">${flashcardV2DisclosureIcon}<span>${reason}</span></summary>
+<div class="card__v2-cleanup-ids ft__breakword">${ids}</div>
+</details>
+<span class="b3-list-item__meta">${lang.riffCard} ${cardCount}</span></li>`;
+    const referenceRows = (issues?: FlashcardV2ReferenceIssue[] | null) => {
+        if (!issues?.length) { return ""; }
+        const reasons: Record<FlashcardV2ReferenceIssue["reason"], string> = {
+            missingSource: lang.flashcardCleanupNoSource,
+            missingTemplate: lang.flashcardCleanupNoTemplate,
+            schemaMismatch: lang.flashcardCleanupSchemaMismatch,
+            missingSchema: lang.flashcardCleanupNoSchema,
+            missingPrimaryRef: lang.flashcardCleanupNoPrimaryRef,
+            missingReviewState: lang.flashcardCleanupNoReviewState,
+        };
+        return `<li class="b3-list-item b3-list-item--header"><strong>${lang.flashcardCleanupReferences}</strong></li>` +
+            issues.map((issue) => {
+                const cards = issue.cardIDs || [];
+                const ids = [`${lang.flashcardCardSource} <bdi>${escapeHtml(issue.sourceID)}</bdi>`,
+                    ...cards.map(id => `${lang.riffCard} <bdi>${escapeHtml(id)}</bdi>`)];
+                return row(reasons[issue.reason] || lang.flashcardCleanupUnknown, ids.join("<br>"), cards.length);
+            }).join("");
+    };
     const scan = async () => {
         if (closed || busy) { return; }
         busy = true;
@@ -76,29 +103,37 @@ export const openFlashcardV2Cleanup = (onChanged: () => void) => {
             await fetchPost("/api/flashcard/inspectInvalidSources", {}, (response) => {
                 if (closed) { return; }
                 sources = response.data.sources;
-                list.innerHTML = sources.map((source) => {
+                const blockRows = sources.map((source) => {
                     const reason = source.reason === "missing" ? lang.flashcardCleanupMissing :
                         source.reason === "closed" ? lang.flashcardCleanupClosed : lang.flashcardCleanupUnknown;
                     const checkboxLabel = source.blockIDs[0] ? `${reason} - ${source.blockIDs[0]}` : reason;
-                    return `<li class="b3-list-item card__v2-cleanup-row">
-<span class="card__v2-cleanup-selection">${source.reason === "missing" ? `<input type="checkbox" data-id="${escapeAttr(source.sourceID)}" aria-label="${escapeAttr(checkboxLabel)}">` : ""}</span>
-<details class="card__v2-disclosure card__v2-cleanup-details">
-<summary aria-label="${escapeAttr(`${lang.flashcardCardSource} - ${reason}`)}">${flashcardV2DisclosureIcon}<span>${reason}</span></summary>
-<div class="card__v2-cleanup-ids ft__breakword">${source.blockIDs.map(id => escapeHtml(id)).join("<br>")}</div>
-</details>
-<span class="b3-list-item__meta">${lang.riffCard} ${source.cardCount}</span></li>`;
-                }).join("") || `<li class="b3-list-item">${lang.emptyContent}</li>`;
+                    const checkbox = source.reason === "missing" ?
+                        `<input type="checkbox" data-id="${escapeAttr(source.sourceID)}" aria-label="${escapeAttr(checkboxLabel)}">` : "";
+                    return row(reason, source.blockIDs.map(id => escapeHtml(id)).join("<br>"), source.cardCount,
+                        `<span class="card__v2-cleanup-selection">${checkbox}</span>`);
+                }).join("");
+                list.innerHTML = blockRows + referenceRows(response.data.referenceIssues) || `<li class="b3-list-item">${lang.emptyContent}</li>`;
                 succeeded = true;
             }, undefined, undefined, undefined, 30000);
         } catch (error) {
             console.warn(error);
-        } finally {
-            busy = false;
-            if (!closed) {
-                if (!succeeded) { result.textContent = lang.flashcardCleanupUnknown; }
-                refresh();
+        }
+        if (!closed && !succeeded) {
+            // 笔记本扫描失败或超时时，仍可独立核对本地闪卡记录，不能沿用旧的清理候选。
+            result.textContent = lang.flashcardCleanupUnknown;
+            try {
+                await fetchPost("/api/flashcard/inspectInvalidSources", {referencesOnly: true}, (response) => {
+                    if (closed) { return; }
+                    sources = [];
+                    list.innerHTML = referenceRows(response.data.referenceIssues) || `<li class="b3-list-item">${lang.emptyContent}</li>`;
+                    result.textContent = lang.flashcardCleanupReferencesOnly;
+                }, undefined, undefined, undefined, 30000);
+            } catch (error) {
+                console.warn(error);
             }
         }
+        busy = false;
+        if (!closed) { refresh(); }
     };
     all.addEventListener("change", () => {
         list.querySelectorAll<HTMLInputElement>("input").forEach((input) => { input.checked = all.checked; });

@@ -1,3 +1,4 @@
+import {withFlashcardLoading} from "./flashcardLoading";
 import {bindFlashcardV2ImageViewport, resetFlashcardV2ImageViewport, type IFlashcardV2ImageReview} from "./flashcardV2ImageViewport";
 import {setFullscreen} from "../protyle/breadcrumb/action";
 import {breadcrumbArrow, breadcrumbItemContents} from "../protyle/breadcrumb/item";
@@ -33,7 +34,7 @@ import {flushMobileSecondaryEditor, flushSecondaryEditorSave, registerMobileSeco
 import {registerEditorSave} from "../protyle/util/editorSave";
 import {openMobileReferencedBlock} from "../mobile/util/openReference";
 import {fetchPost, fetchSyncPost} from "../util/fetch";
-import type {QueryFlashcardsData} from "../types/api";
+import type {FlashcardV2StudyQueueResult, QueryFlashcardsData} from "../types/api";
 import {isFlashcardV2Object, readFlashcardV2Revision} from "./flashcardV2Contract";
 import {isBrowser, isMobile, isWindow} from "../util/functions";
 import {genUUID} from "../util/genID";
@@ -42,7 +43,7 @@ import {
     hasFlashcardAnswer,
     hideFlashcardAnswer,
     prepareFlashcardBlockReference,
-    removeHiddenFlashcardAnswers,
+    getHiddenFlashcardAnswers,
     shouldShowFlashcardRatingsImmediately,
     showFlashcardAnswer,
 } from "./flashcardMode";
@@ -815,20 +816,43 @@ const bindFlashcardSourcePath = (app: App, surface: HTMLElement) => {
 
 const flashcardV2SpeechText = (element: Element, surface: Element, model: IFlashcardV2RenderModel,
     spec?: IFlashcardV2RenderModel["template"]["frontSpec"]) => {
-    const clone = element.cloneNode(true) as Element;
-    removeHiddenFlashcardAnswers(clone, surface);
-    clone.querySelectorAll(".fn__none,.card__v2-multi-line-answer--hidden,[hidden],[inert],input,button,script,style,svg")
-        .forEach((item) => item.remove());
+    const hidden = getHiddenFlashcardAnswers(element, surface);
+    element.querySelectorAll(".fn__none,.card__v2-multi-line-answer--hidden,[hidden],[inert],input,button,script,style,svg")
+        .forEach((item) => hidden.add(item));
     if (spec?.tts?.fieldIDs?.length) {
         const blockIDs = new Set(model.references.filter((reference) =>
             reference.fieldID && spec.tts.fieldIDs.includes(reference.fieldID)).map((reference) => reference.entityID));
-        clone.querySelectorAll("[data-flashcard-reference]").forEach((reference) => {
+        element.querySelectorAll("[data-flashcard-reference]").forEach((reference) => {
             if (!blockIDs.has((reference as HTMLElement).dataset.flashcardReference)) {
-                reference.remove();
+                hidden.add(reference);
             }
         });
     }
-    return clone.textContent?.replace(/\s+/g, " ").trim() || "";
+    // 语音引擎返回的是合并空白后的字符位置。逐段记录原文偏移，跨格式朗读时也不选中隐藏答案。
+    let text = "";
+    let pendingSpace = false;
+    const parts: Array<{node: Text, start: number, end: number, offset: number}> = [];
+    const visit = (node: Node) => {
+        if (node.nodeType === Node.TEXT_NODE) {
+            const value = node.textContent;
+            for (const match of value.matchAll(/\s+|\S+/g)) {
+                if (/^\s/.test(match[0])) {
+                    pendingSpace = !!text;
+                    continue;
+                }
+                if (pendingSpace) {
+                    text += " ";
+                    pendingSpace = false;
+                }
+                parts.push({node: node as Text, start: text.length, end: text.length + match[0].length, offset: match.index});
+                text += match[0];
+            }
+        } else if (!hidden.has(node as Element)) {
+            node.childNodes.forEach(visit);
+        }
+    };
+    visit(element);
+    return {text, parts};
 };
 
 const prepareFlashcardV2Playback = (model: IFlashcardV2RenderModel, surface: Element, front: Element, back: Element,
@@ -836,16 +860,25 @@ const prepareFlashcardV2Playback = (model: IFlashcardV2RenderModel, surface: Ele
     const root = (side: "front" | "back") => side === "front" || specialFront ? front : back;
     const spec = (side: "front" | "back") => side === "front" ? model.template.frontSpec : model.template.backSpec;
     let active: SpeechSynthesisUtterance;
+    let highlight: Highlight;
+    const clearHighlight = () => {
+        if (highlight && CSS.highlights.get("flashcard-speech") === highlight) {
+            CSS.highlights.delete("flashcard-speech");
+        }
+        highlight = undefined;
+    };
     const stopSpeech = () => {
         if (active) {
             active = undefined;
+            clearHighlight();
             window.speechSynthesis.cancel();
         }
     };
     const speak = (side: "front" | "back", automatic: boolean) => {
         const tts = spec(side)?.tts;
+        const {autoRead, speechRate} = window.siyuan.config.flashcard;
         if (typeof window.speechSynthesis === "undefined" || typeof SpeechSynthesisUtterance === "undefined" ||
-            tts?.enabled === false || automatic && !tts?.autoPlay) {
+            tts?.enabled === false || automatic && !tts?.autoPlay && !(autoRead && side === "front")) {
             return;
         }
         if (!automatic && active) {
@@ -854,18 +887,44 @@ const prepareFlashcardV2Playback = (model: IFlashcardV2RenderModel, surface: Ele
         }
         const face = root(side);
         const speech = (element: Element) => flashcardV2SpeechText(element, surface, model, spec(side));
-        const text = speech(face) || (face === back ? speech(front) : "");
+        const current = speech(face);
+        const {text, parts} = !current.text && face === back ? speech(front) : current;
         if (!text) {
             return;
         }
         window.speechSynthesis.cancel();
         const utterance = new SpeechSynthesisUtterance(text);
         utterance.lang = tts?.lang?.slice(0, 35) || window.siyuan.config.appearance.lang;
-        utterance.rate = Math.min(2, Math.max(.5, tts?.rate || 1));
+        utterance.rate = Math.min(2, Math.max(.5, speechRate / 100 || tts?.rate || 1));
         utterance.pitch = Math.min(2, Math.max(.5, tts?.pitch || 1));
         active = utterance;
+        if (typeof Highlight !== "undefined" && CSS.highlights) {
+            utterance.onboundary = ({charIndex, charLength}) => {
+                if (active !== utterance) {
+                    return;
+                }
+                clearHighlight();
+                // 部分引擎只提供起始位置，此时只标记当前位置的完整字符。
+                const end = charIndex + (charLength || (text.codePointAt(charIndex) > 0xffff ? 2 : 1));
+                highlight = new Highlight();
+                for (const part of parts) {
+                    if (part.start >= end) {
+                        break;
+                    }
+                    if (part.end <= charIndex || !part.node.isConnected || part.node.length < part.offset + part.end - part.start) {
+                        continue;
+                    }
+                    const range = new Range();
+                    range.setStart(part.node, part.offset + Math.max(0, charIndex - part.start));
+                    range.setEnd(part.node, part.offset + Math.min(end, part.end) - part.start);
+                    highlight.add(range);
+                }
+                CSS.highlights.set("flashcard-speech", highlight);
+            };
+        }
         const finish = () => {
             if (active === utterance) {
+                clearHighlight();
                 active = undefined;
             }
         };
@@ -950,35 +1009,59 @@ export const abandonFlashcardV2ReviewResume = async (app: App, resume: IFlashcar
 const isFlashcardV2Flag = (value: unknown): value is {flag: number, name: string} => isFlashcardV2Object(value) &&
     typeof value.flag === "number" && typeof value.name === "string";
 
-const sessionCompletionActions = (weakCount: number, waiting = false, early = false) => {
+const sessionCompletionActions = (weakCount: number, {waiting = false, early = false, nextRound = false} = {}) => {
     const lang = window.siyuan.languages;
     return `<span class="card__v2-completion-actions">
 ${early ? `<button type="button" data-type="learn-ahead" class="b3-button b3-button--primary b3-button--wrap">${lang.flashcardLearnAhead}</button>` : ""}
+${nextRound ? `<button type="button" data-type="next-round" class="b3-button b3-button--outline b3-button--wrap">${lang.nextRound}</button>` : ""}
 <button type="button" data-type="pending-edits" class="b3-button b3-button--outline b3-button--wrap${waiting ? " fn__none" : ""}">${lang.flashcardPendingEdits}</button>
 ${weakCount ? `<button type="button" data-type="practice-weak" class="b3-button b3-button--outline b3-button--wrap">${escapeHtml(lang.flashcardRetryWeak.replace("${count}", weakCount.toString()))}</button>` : ""}
 <button type="button" data-type="finish" class="b3-button b3-button--wrap ${early ? "b3-button--outline" : "b3-button--text"}">${lang.flashcardFinishSession}</button></span>`;
 };
 
+const sessionConflictMessage = (message: string) => {
+    const lang = window.siyuan.languages;
+    return escapeHtml(message.replace("${path}", `${lang.flashcardManageCards} - ${lang.conflict}`));
+};
+
 const sessionCompletionContent = (reviewMode: IFlashcardV2ReviewSessionOptions["reviewMode"],
-    weakCount = 0, presetDailyLimited = false) => `<div class="card__empty-icon">🔮</div>
-<span>${escapeHtml(presetDailyLimited ? window.siyuan.languages.flashcardPresetDailyLimited : window.siyuan.languages.flashcardNoEligibleCards)}</span>
-${reviewMode === "normal" && !presetDailyLimited ? `<span class="ft__on-surface card__v2-completion-tip">${escapeHtml(window.siyuan.languages.flashcardNoEligibleCardsTip)}</span>` : ""}
-${weakCount ? `<div class="fn__hr"></div><span class="ft__on-surface">${window.siyuan.languages.flashcardReviewReinforcementTip}</span>` : ""}
-${sessionCompletionActions(weakCount)}`;
+    {weakCount = 0, presetDailyLimited = false, conflictBlocked = false, nextRound = false} = {}) => {
+    const lang = window.siyuan.languages;
+    const message = presetDailyLimited ? lang.flashcardPresetDailyLimited :
+        nextRound ? lang.flashcardRoundComplete : lang.flashcardNoEligibleCards;
+    const explainEligibility = reviewMode === "normal" && !presetDailyLimited && !conflictBlocked && !nextRound;
+    return `<div class="card__empty-icon">🔮</div>
+<span>${conflictBlocked ? sessionConflictMessage(lang.flashcardReviewConflictBlocked) : escapeHtml(message)}</span>
+${explainEligibility ? `<span class="ft__on-surface card__v2-completion-tip">${escapeHtml(lang.flashcardNoEligibleCardsTip)}</span>` : ""}
+${weakCount ? `<div class="fn__hr"></div><span class="ft__on-surface">${lang.flashcardReviewReinforcementTip}</span>` : ""}
+${sessionCompletionActions(weakCount, {nextRound})}`;
+};
+
+const mobileReviewFullscreen = (): ((enabled: boolean) => void) | undefined => {
+    const container = window.siyuan.config.system.container;
+    if (container === "ios") {
+        const handler = window.webkit?.messageHandlers?.setReviewFullscreen;
+        return handler && (enabled => handler.postMessage(enabled));
+    }
+    const bridge = container === "android" ? window.JSAndroid : container === "harmony" ? window.JSHarmony : undefined;
+    if (bridge?.setReviewFullscreen && bridge.supportsReviewFullscreen?.()) {
+        return enabled => bridge.setReviewFullscreen(enabled);
+    }
+};
 
 const flashcardSessionTitle = (name: string) => `<span class="fn__flex">
     <svg class="block__logoicon fn__flex-center fn__flex-shrink" aria-hidden="true"><use xlink:href="#iconRiffCard"></use></svg>
     <span class="fn__ellipsis fn__flex-center">${escapeHtml(name)}</span>
 </span>`;
 
-const sessionContent = (mobile: boolean, name: string, reinforcement: boolean, embedded = false) => {
+const sessionContent = (mobile: boolean, name: string, reinforcement: boolean, embedded = false, ratingButtonSize = 0, phone = false) => {
     const actionClasses = "block__icon block__icon--show ariaLabel";
     const toolbarClasses = mobile ? "toolbar__button ariaLabel" : actionClasses;
     const queueClasses = mobile ? actionClasses + " block__icon--touch block__icon--large" : actionClasses;
     const lang = window.siyuan.languages;
     const iconButton = (type: string, label: string, icon: string, attrs = "", classes = toolbarClasses) =>
         `<button data-type="${type}" class="${classes}" aria-label="${escapeAriaLabel(label)}" ${attrs}><svg aria-hidden="true"><use xlink:href="#${icon}"></use></svg></button>`;
-    const decks = iconButton("card-decks", lang.flashcardReviewSet, "iconDeck", 'aria-haspopup="dialog" disabled',
+    const decks = iconButton("card-decks", lang.flashcardCurrentCardDecks, "iconDeck", 'aria-haspopup="dialog" disabled',
         mobile ? actionClasses + " block__icon--touch" : actionClasses);
     const marks = iconButton("flag", lang.flashcardFlag, "iconFlag", 'aria-haspopup="menu" disabled') +
         iconButton("card-tags", lang.flashcardCurrentCardTags, "iconTag", "disabled") + (mobile ? "" : decks) +
@@ -987,11 +1070,11 @@ const sessionContent = (mobile: boolean, name: string, reinforcement: boolean, e
         iconButton("read-aloud", lang.flashcardReadAloud, "iconPlay", 'aria-keyshortcuts="R" data-tooltip-shortcut="R"',
             typeof window.speechSynthesis === "undefined" ? toolbarClasses + " fn__none" : toolbarClasses) +
         iconButton("more", lang.more, "iconMore", 'aria-haspopup="menu"') +
-        (mobile || embedded ? "" : iconButton("review-placement", lang.openBy, "iconOpen", 'aria-haspopup="menu"') +
-            iconButton("review-fullscreen", lang.fullscreen, "iconFullscreen", 'aria-pressed="false"'));
+        (mobile || embedded ? "" : iconButton("review-placement", lang.openBy, "iconOpen", 'aria-haspopup="menu"')) +
+        (phone || (!mobile && !embedded) ? iconButton("review-fullscreen", lang.fullscreen, "iconFullscreen", 'aria-pressed="false"') : "");
     const undo = `<button data-flashcard-undo data-type="undo-review" class="block__icon block__icon--show ariaLabel" aria-label="${escapeAriaLabel(lang.undo)}" aria-keyshortcuts="P Q" data-tooltip-shortcut="P / Q" disabled><svg aria-hidden="true"><use xlink:href="#iconLeft"></use></svg></button>`;
     return `<div class="b3-dialog__content fn__flex-column card__v2-session">
-<div class="card__v2-session-header${mobile ? " toolbar toolbar--border" : ""}">
+<div class="card__v2-session-header${mobile ? " toolbar toolbar--border" : ""}"${phone ? " data-review-phone" : ""}>
 ${mobile ? `<span class="toolbar__title toolbar__title--readonly">${flashcardSessionTitle(lang.riffCard)}</span>` : `<div class="fn__flex card__v2-session-heading">
     <span data-flashcard-title class="card__v2-session-title">${flashcardSessionTitle(name)}</span>
     ${flashcardV2ReviewCounterHTML(false)}
@@ -1028,7 +1111,7 @@ ${mobile ? `<div class="protyle-breadcrumb card__v2-session-meta">
     <span class="ft__error">${window.siyuan.languages.flashcardSkipIncomplete}</span>
     <button data-type="retry-skip" class="b3-button b3-button--outline">${window.siyuan.languages.retry}</button>
 </div>
-<div class="card__v2-session-footer">
+<div data-rating-button-size="${ratingButtonSize}" class="card__v2-session-footer">
 ${mobile ? "" : undo}
 <div data-flashcard-action="reveal" class="fn__flex card__action card__v2-session-actions">
     <button data-type="show" aria-keyshortcuts="Space Enter" data-tooltip-shortcut="Space / Enter" class="b3-button b3-button--text" disabled><div class="card__icon" aria-hidden="true">👀</div>${lang.cardShowAnswer}</button>
@@ -1328,7 +1411,7 @@ const renderFlashcardV2Card = (dialog: IFlashcardSessionSurface,
     let modelLoaded = false;
     void fetchPost("/api/flashcard/getRenderModel", {cardID: current.cardID, includeRatingIntervals}, (response) => {
         modelLoaded = true;
-        renderModel(readFlashcardV2RenderModel(response.data));
+        renderModel(readFlashcardV2RenderModel(response.data, window.siyuan?.storage?.[Constants.LOCAL_FLASHCARD]?.hiddenAnkiFields));
     }).then(() => {
         if (!modelLoaded && isCurrent()) {
             unavailable();
@@ -1443,16 +1526,18 @@ ${draft ? `<button data-type="back" class="b3-button b3-button--outline">${windo
 };
 
 export const openFlashcardV2SourceEditor = (app: App, blockID: string, callback: () => void, locate = false,
-    references: readonly IFlashcardV2SourceReference[] = [], focusEditor = false) => {
+    model?: Pick<IFlashcardV2RenderModel, "references" | "schema">, focusEditor = false) => {
     const lang = window.siyuan.languages;
     const blocks = new Map<string, string>();
-    for (const ref of references.filter(ref => ref.entityType === "block").sort((a, b) => a.sort - b.sort)) {
-        if (!blocks.has(ref.entityID)) {
-            blocks.set(ref.entityID, ref.role === "front" || ref.role === "question" ? lang.flashcardQuestion :
-                ref.role === "back" || ref.role.startsWith("answer:") ? lang.flashcardManagementAnswer : lang.block);
-        }
+    const fields = new Map(model?.schema?.fields.map(field => [field.id, field.name]));
+    for (const ref of (model?.references || []).filter(ref => ref.entityType === "block").sort((a, b) => a.sort - b.sort)) {
+        if (blocks.has(ref.entityID)) { continue; }
+        const label = ref.role === "front" || ref.role === "question" ? lang.flashcardQuestion :
+            ref.role === "back" || ref.role.startsWith("answer:") ? lang.flashcardManagementAnswer : lang.contentBlock;
+        const name = ref.role === "container" ? lang.flashcardCardSource : ref.role === "field" && fields.get(ref.fieldID);
+        blocks.set(ref.entityID, name || `${label} ${blocks.size + 1}`);
     }
-    if (!blocks.size) { blocks.set(blockID, lang.block); }
+    if (!blocks.size) { blocks.set(blockID, lang.contentBlock); }
     const multiple = blocks.size > 1;
     const mobile = isMobile();
     const saves = new Map<Protyle, ReturnType<typeof registerEditorSave>>();
@@ -1463,8 +1548,8 @@ export const openFlashcardV2SourceEditor = (app: App, blockID: string, callback:
         title: lang.edit,
         width: mobile ? "100vw" : "80vw",
         height: mobile ? "100dvh" : "78vh",
-        content: `<div class="card__v2-source-editor">${Array.from(blocks.values(), (label, index) =>
-            (multiple ? `<div class="card__v2-source-label ft__smaller">${escapeHtml(label)} ${index + 1}</div>` : "") +
+        content: `<div class="card__v2-source-editor">${Array.from(blocks.values(), label =>
+            (multiple ? `<div class="card__v2-source-label ft__smaller ft__breakword">${escapeHtml(label)}</div>` : "") +
             '<div class="card__v2-source-editor-body"></div>').join("")}</div>`,
         beforeClose: () => {
             if (saved) { return true; }
@@ -1571,14 +1656,18 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
     const resumeReservation = resume && trackOpenFlashcardV2Review(sessionID);
     const now = Date.now();
     let sessionStarted = false;
-    const onSessionReady = (response?: {data: {session: {reinforcementTotal?: number}, sessionCards: unknown[], presetDailyLimited?: boolean}}) => {
+    const onSessionReady = (response?: {data: FlashcardV2StudyQueueResult}) => {
         const total = response?.data?.session?.reinforcementTotal;
         const loaded = response?.data?.sessionCards?.length;
         if (total > loaded && !mount?.signal.aborted) {
             showMessage(window.siyuan.languages.flashcardReinforcementTruncated
                 .replace("${loaded}", loaded.toLocaleString()).replace("${total}", total.toLocaleString()), 8000);
         }
+        if (response?.data?.migrationLimitConflict && !mount?.signal.aborted) {
+            showMessage(sessionConflictMessage(window.siyuan.languages.flashcardMigrationLimitConflict), 8000);
+        }
         const initiallyLimited = Boolean(response?.data?.presetDailyLimited);
+        const conflictBlocked = Boolean(response?.data?.conflictBlocked);
         sessionStarted = true;
         const renderQueue = (queue: IFlashcardV2SessionQueueCard[]) => {
             if (!transfer && !resume) {
@@ -1622,7 +1711,7 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                         title: escapeHtml(name),
                         mobileSheet,
                         width: "520px",
-                        content: `<div class="b3-dialog__content card__empty card__empty--space card__v2-completion">${sessionCompletionContent(options.reviewMode, 0, initiallyLimited)}</div>`,
+                        content: `<div class="b3-dialog__content card__empty card__empty--space card__v2-completion">${sessionCompletionContent(options.reviewMode, {presetDailyLimited: initiallyLimited, conflictBlocked})}</div>`,
                         destroyCallback: () => completionProbe.abort(),
                     }, mount, true);
                     completionDialog.element.setAttribute("data-flashcard-v2-review", "");
@@ -1795,6 +1884,7 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                     status,
                 });
             };
+            const setMobileFullscreen = mobile ? mobileReviewFullscreen() : undefined;
             let restoreFullscreen: (() => void) | undefined;
             let dismissLeechNotice: (() => void) | undefined;
             const createReviewSurface = mobile || mount?.embedded ? createSessionSurface : createMovableSessionSurface;
@@ -1807,7 +1897,7 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                 positionId: Constants.DIALOG_OPENCARD,
                 width: "min(80vw, 1024px)",
                 height: "70vh",
-                content: sessionContent(mobile, name, reinforcement, mount?.embedded),
+                content: sessionContent(mobile, name, reinforcement, mount?.embedded, window.siyuan.config.flashcard.ratingButtonSize, Boolean(setMobileFullscreen)),
                 beforeClose: mobile ? undefined : () => {
                     const editor = getFlashcardV2InlineEditor(dialog.element);
                     if (!editor) { return true; }
@@ -1884,7 +1974,12 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
             const fullscreen = surface.querySelector<HTMLButtonElement>('[data-type="review-fullscreen"]');
             const changeFullscreen = (enabled: boolean) => {
                 if (fullscreen) {
-                    setFullscreen(surface, enabled, fullscreen);
+                    if (setMobileFullscreen) {
+                        setMobileFullscreen(enabled);
+                        fullscreen.querySelector("use").setAttribute("xlink:href", enabled ? "#iconFullscreenExit" : "#iconFullscreen");
+                    } else {
+                        setFullscreen(surface, enabled, fullscreen);
+                    }
                     fullscreen.setAttribute("aria-pressed", String(enabled));
                     fullscreen.setAttribute("aria-label", window.siyuan.languages[enabled ? "exitFullscreen" : "fullscreen"]);
                     restoreFullscreen = enabled ? () => changeFullscreen(false) : undefined;
@@ -1893,12 +1988,13 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
             };
             const imageReview: IFlashcardV2ImageReview = {
                 openFullscreen: () => {
-                    if (!fullscreen || surface.classList.contains("fullscreen")) { return false; }
+                    if (setMobileFullscreen || !fullscreen || surface.classList.contains("fullscreen")) { return false; }
                     changeFullscreen(true);
                     return true;
                 },
             };
-            fullscreen?.addEventListener("click", () => changeFullscreen(!surface.classList.contains("fullscreen")));
+            fullscreen?.addEventListener("click", () => changeFullscreen(setMobileFullscreen ?
+                !restoreFullscreen : !surface.classList.contains("fullscreen")));
             let outlineSourceOpen = false;
             const outline = bindWorkspaceReviewOutline(app, dialog.element, mobile, (blockID) => {
                 if (inlineEditing() || outlineSourceOpen || sessionFinished || requestPending || renderPending ||
@@ -2075,6 +2171,7 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                 renderPending = Boolean(waiting);
                 completedPending = !waiting;
                 waitingForLearning = Boolean(waiting?.due);
+                if (setMobileFullscreen) { restoreFullscreen?.(); }
                 surface.classList.add("card__v2-session--complete");
                 revealController?.destroy?.();
                 setReviewActionsEnabled(dialog, true);
@@ -2089,10 +2186,11 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                 contentElement.querySelector("[data-flashcard-context]").classList.add("fn__none");
                 frontElement.className = "card__empty card__empty--space card__v2-completion";
                 const weakCount = reinforcement ? 0 : weakCards.cards(queue).length;
+                const nextRound = !reinforcement && !window.siyuan.config.readonly && (waitingForLearning || completedPending);
                 frontElement.innerHTML = waiting ?
                     `<div class="card__empty-icon">⏳</div><span data-flashcard-wait></span>
-${sessionCompletionActions(waiting.due ? weakCount : 0, true, waiting.canLearnAhead)}` :
-                    sessionCompletionContent(options.reviewMode, weakCount, queueHasDailyLimit());
+${sessionCompletionActions(waiting.due ? weakCount : 0, {waiting: true, early: waiting.canLearnAhead, nextRound})}` :
+                    sessionCompletionContent(options.reviewMode, {weakCount, presetDailyLimited: queueHasDailyLimit(), nextRound});
                 if (!waiting || waiting.due) { updatePendingEditCount(dialog.element, Boolean(waiting)); }
                 contentElement.querySelector("[data-flashcard-answer]").classList.add("fn__none");
                 dialog.element.querySelector('[data-flashcard-action="reveal"]').classList.add("fn__none");
@@ -2745,7 +2843,10 @@ ${sessionCompletionActions(waiting.due ? weakCount : 0, true, waiting.canLearnAh
                             }
                         }});
                     closeManagementActivity = () => management.destroy();
-                    if (mobile) { surface.classList.add("fn__none"); }
+                    if (mobile) {
+                        restoreFullscreen?.();
+                        surface.classList.add("fn__none");
+                    }
                     openFlashcardReviewManagement(context, {element: management.element.querySelector("[data-review-management]"),
                         signal: controller.signal, close: closeManagementActivity,
                         setTitle: title => {
@@ -3059,8 +3160,9 @@ ${sessionCompletionActions(waiting.due ? weakCount : 0, true, waiting.canLearnAh
             };
             let movingReview = false;
             dialog.element.addEventListener("dblclick", (event: MouseEvent) => {
-                const source = (event.target as Element).closest<HTMLElement>("[data-flashcard-reference]");
-                if (revealedSources.has(source) && isFlashcardV2InlineEditClick(event, source) && startInlineEdit(source)) {
+                const reference = (event.target as Element).closest<HTMLElement>("[data-flashcard-reference]");
+                const source = revealedSources.has(reference) ? reference : mobile ? inlineSource : undefined;
+                if (source && isFlashcardV2InlineEditClick(event, source) && startInlineEdit(source)) {
                     event.preventDefault();
                 }
             });
@@ -3084,7 +3186,7 @@ ${sessionCompletionActions(waiting.due ? weakCount : 0, true, waiting.canLearnAh
                         return;
                     }
                 }
-                if (inlineSource && isFlashcardV2InlineEditClick(event, inlineSource) && startInlineEdit()) { return; }
+                if (!mobile && inlineSource && isFlashcardV2InlineEditClick(event, inlineSource) && startInlineEdit()) { return; }
                 if (target.closest('[data-type="retry-skip"]')) {
                     retryManagedSkip?.();
                     return;
@@ -3235,34 +3337,35 @@ ${sessionCompletionActions(waiting.due ? weakCount : 0, true, waiting.canLearnAh
                     }
                     return;
                 }
-                if ((target.closest('[data-type="finish"]') || practiceWeak && completedPending) && !requestPending) {
+                const nextRound = !reinforcement && (waitingForLearning || completedPending) &&
+                    !window.siyuan.config.readonly && Boolean(target.closest('[data-type="next-round"]'));
+                if ((target.closest('[data-type="finish"]') || nextRound || practiceWeak && completedPending) &&
+                    !requestPending && !sessionFinished) {
                     const practiceIDs = practiceWeak ? weakCards.cards(queue) : [];
                     if (practiceWeak && practiceIDs.length === 0) {
                         return;
                     }
                     requestPending = true;
-                    let finished = false;
-                    void finishSession(sessionID, "completed", () => {
-                        finished = true;
-                        if (!sessionFinished) {
-                            sessionFinished = true;
-                            emitSessionEnded("completed");
-                            if (practiceWeak) {
-                                const currentMount = dialog.mount;
-                                dialog.dispose(() => openFlashcardV2ReviewSession(app, "", name, {
-                                    ...flashcardV2SubsetOptions("", undefined, practiceIDs, "reinforcement"),
-                                    includeSuspended: options.includeSuspended,
-                                    includeBuried: options.includeBuried,
-                                    includePaused: options.includePaused,
-                                }, currentMount));
-                            } else {
-                                dialog.destroy();
-                            }
+                    void trackReviewWrite(finishSession(sessionID, "completed", () => {
+                        if (sessionFinished) { return; }
+                        sessionFinished = true;
+                        emitSessionEnded("completed");
+                        if (reviewDisposed) { return; }
+                        if (nextRound || practiceWeak) {
+                            const currentMount = dialog.mount;
+                            const nextOptions = nextRound ? checkpointOptions : {
+                                ...flashcardV2SubsetOptions("", undefined, practiceIDs, "reinforcement"),
+                                includeSuspended: options.includeSuspended,
+                                includeBuried: options.includeBuried,
+                                includePaused: options.includePaused,
+                            };
+                            dialog.dispose(() => openFlashcardV2ReviewSession(app, nextRound ? reviewSetID : "", name,
+                                nextOptions, currentMount, undefined, undefined, currentMount?.close));
+                        } else {
+                            dialog.destroy();
                         }
-                    }).then(() => {
-                        if (!finished && !sessionFinished) {
-                            requestPending = false;
-                        }
+                    })).finally(() => {
+                        if (!sessionFinished) { requestPending = false; }
                     });
                     return;
                 }
@@ -3318,7 +3421,7 @@ ${sessionCompletionActions(waiting.due ? weakCount : 0, true, waiting.canLearnAh
                         dialog.element.focus({preventScroll: true});
                     };
                     if (!singleBlockSource) {
-                        openFlashcardV2SourceEditor(app, sourceBlockID, onClose, false, currentModel?.references, true);
+                        openFlashcardV2SourceEditor(app, sourceBlockID, onClose, false, currentModel, true);
                     } else if (mobile) {
                         void openMobileReferencedBlock({app, isCurrent, onClose, title: window.siyuan.languages.edit,
                             focusOnOpen: true, bindKeys: (element, close) => {
@@ -3436,14 +3539,14 @@ ${sessionCompletionActions(waiting.due ? weakCount : 0, true, waiting.canLearnAh
         }
         let queueLoaded = false;
         const queueNow = Date.now();
-        void fetchPost("/api/flashcard/getSessionQueue", {
+        void withFlashcardLoading(fetchPost("/api/flashcard/getSessionQueue", {
             sessionID, now: queueNow, ...flashcardV2ReviewDay(queueNow),
         }, (response) => {
             queueLoaded = true;
             const queue = response.data.cards as IFlashcardV2SessionQueueCard[];
             renderQueue(resume ? queue : queue.filter(item => item.card.generationStatus === "active" &&
                 (item.sessionCard.status === "queued" || item.sessionCard.status === "shown")));
-        }).then(() => {
+        })).then(() => {
             if (!queueLoaded) {
                 releaseOpening();
                 onOpenFailed?.();
@@ -3473,7 +3576,7 @@ ${sessionCompletionActions(waiting.due ? weakCount : 0, true, waiting.canLearnAh
                 clearFlashcardV2ReviewResume(sessionID);
             }
         });
-        void request.catch(error => console.error("Resuming flashcard review failed", error)).finally(() => {
+        void withFlashcardLoading(request).catch(error => console.error("Resuming flashcard review failed", error)).finally(() => {
             if (!found) {
                 resumeReservation?.();
                 releaseOpening();
@@ -3485,7 +3588,7 @@ ${sessionCompletionActions(waiting.due ? weakCount : 0, true, waiting.canLearnAh
         });
         return;
     }
-    void fetchPost("/api/flashcard/startSession", {
+    void withFlashcardLoading(fetchPost("/api/flashcard/startSession", {
         operationID: genUUID(),
         sessionID,
         reviewSetID,
@@ -3502,7 +3605,7 @@ ${sessionCompletionActions(waiting.due ? weakCount : 0, true, waiting.canLearnAh
         includeSuspended: options.reviewMode === "reinforcement" && Boolean(options.includeSuspended),
         includeBuried: options.reviewMode === "reinforcement" && Boolean(options.includeBuried),
         includePaused: options.reviewMode === "reinforcement" && Boolean(options.includePaused),
-    }, onSessionReady).then(() => {
+    }, onSessionReady)).then(() => {
         if (!sessionStarted) {
             releaseOpening();
             onOpenFailed?.();

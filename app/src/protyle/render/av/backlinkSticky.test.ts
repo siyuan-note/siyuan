@@ -31,7 +31,10 @@ test("sticky views follow breadcrumbs and keep wrapped height in sync when resiz
                 top: 24, bottom: selector === ".layout-tab-container" ? paneBottom : 800, left: 0, right: 500,
             }),
         }),
-        getBoundingClientRect: () => ({top: parseFloat(views.style.top), bottom: parseFloat(views.style.top) + views.offsetHeight, left: 20, right: 20 + viewsWidth}),
+        getBoundingClientRect: () => ({
+            top: parseFloat(views.style.top), bottom: parseFloat(views.style.top) + views.offsetHeight,
+            height: views.offsetHeight, left: 20, right: 20 + viewsWidth,
+        }),
         nextElementSibling: {
             classList: {contains: (name: string) => name === "av__views-placeholder"},
             style: {height: "40px"},
@@ -42,6 +45,7 @@ test("sticky views follow breadcrumbs and keep wrapped height in sync when resiz
         classList: {contains: () => false},
         dataset: {avType: "gallery"},
         querySelector: (selector: string) => selector === ".av__views" ? views : null,
+        querySelectorAll: (): HTMLElement[] => [],
         getBoundingClientRect: () => ({bottom: 600}),
     };
     let hidden = false;
@@ -121,7 +125,7 @@ test("backlink scrolling clears fixed rows and their spacers without calculating
     const footer = makeRow("av__row--footer--fixed", "av__row--footer--placeholder");
     const block = {
         classList: {contains: (name: string) => name === "av--backlink"},
-        querySelector: () => views,
+        querySelector: (selector: string) => selector === ".av__views" ? views : null,
         querySelectorAll: (selector: string) => selector.includes("header") ? [header] : [footer],
         getBoundingClientRect: () => { throw new Error("Backlink fixed layout must not read window coordinates"); },
     };
@@ -167,7 +171,7 @@ test("sticky views preserve wrapping at fractional widths across scroll and resi
             const top = classes.has("av__views--fixed") ? parseFloat(this.style.top) : naturalTop;
             const width = classes.has("av__views--fixed") ? parseFloat(this.style.width) :
                 Math.min(naturalWidth, availableWidth);
-            return {top, bottom: top + this.offsetHeight, left: 20, right: 20 + width, width};
+            return {top, bottom: top + this.offsetHeight, height: this.offsetHeight, left: 20, right: 20 + width, width};
         },
         closest: (): HTMLElement | null => null,
         insertAdjacentElement: (_position: string, element: ReturnType<typeof makePlaceholder>) => {

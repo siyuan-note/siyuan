@@ -330,12 +330,44 @@ const cleanAVRichTextBlockDOMStructure = (blockDOM: string, preserveBlockIDs = f
     return (template.innerHTML || "").trim();
 };
 
-const protectAVRichTextStyleBackslashes = (
+// 输入阶段已识别实际格式，剩余行级标记按字面文本保存，避免存储解析器重新解释。
+const protectAVRichTextMarkers = (root: DocumentFragment) => {
+    root.querySelectorAll('[data-type="NodeParagraph"] > [contenteditable="true"], ' +
+        '[data-type="NodeHeading"] > [contenteditable="true"]').forEach(editable => {
+        // 一对标记可能分布在已有格式的两侧。避免把 user_name 等单个标记的普通主键升级为富文本。
+        if (!/([*_~～^#$=])[\s\S]*?\1/.test(editable.textContent)) {
+            return;
+        }
+        Array.from(editable.childNodes).forEach(node => {
+            if (node.nodeType !== Node.TEXT_NODE || !/[*_~～^#$=]/.test(node.textContent)) {
+                return;
+            }
+            // 行级标记不能跨越可能被解析为新块的行首。
+            const fragment = document.createDocumentFragment();
+            node.textContent.split("\n").forEach((line, index) => {
+                if (index) fragment.append("\n");
+                if (!line) return;
+                const span = document.createElement("span");
+                span.dataset.type = "text";
+                span.textContent = line;
+                fragment.append(span);
+            });
+            node.replaceWith(fragment);
+        });
+    });
+};
+
+const protectAVRichTextForStorage = (
     blockDOM: string,
     encoding: ReturnType<typeof createAVRichTextStyleBackslashEncoding>,
+    tableCell: boolean,
 ) => {
     const template = document.createElement("template");
     template.innerHTML = blockDOM;
+    // 普通表格已在处理单元格空白时单独转义。
+    if (!tableCell) {
+        protectAVRichTextMarkers(template.content);
+    }
     template.content.querySelectorAll<HTMLElement>('span[data-type~="text"][style]').forEach((element) => {
         element.setAttribute("style", encoding.protectStyle(element.getAttribute("style") || ""));
     });
@@ -388,7 +420,7 @@ const parseAVRichTextKramdown = (markdown: string, lute = getAVRichTextLute()) =
         protectedStyle.protections);
 };
 
-const getAVRichTextPlainContent = (blockDOM: string, lute: Lute) => {
+export const getAVRichTextPlainContent = (blockDOM: string, lute: Lute) => {
     const template = document.createElement("template");
     template.innerHTML = blockDOM;
     const blocks = Array.from(template.content.querySelectorAll<HTMLElement>(
@@ -415,7 +447,7 @@ export const serializeAVRichTextBlockDOM = (blockDOM: string, lute = getAVRichTe
         cleanBlockDOM = cleanAVRichTextBlockDOMStructure(sanitizedBlockDOM, true);
     }
     const styleBackslashEncoding = createAVRichTextStyleBackslashEncoding(cleanBlockDOM);
-    const protectedBlockDOM = protectAVRichTextStyleBackslashes(cleanBlockDOM, styleBackslashEncoding);
+    const protectedBlockDOM = protectAVRichTextForStorage(cleanBlockDOM, styleBackslashEncoding, tableCellCustomInline);
     const markdown = protectedBlockDOM ?
         styleBackslashEncoding.encodeMarkdown(lute.BlockDOM2Md(protectedBlockDOM).trim()) : "";
     const normalizedBlockDOM = markdown ?

@@ -92,7 +92,8 @@ func TestAssetWatcherFileEvents(t *testing.T) {
 		t.Fatal("metadata or temporary paths scheduled sync")
 	}
 
-	watchAssets()
+	WatchAssets()
+	assetsWatcher.opening.Wait()
 	t.Cleanup(CloseWatchAssets)
 	staging := t.TempDir()
 	staged := filepath.Join(staging, "incoming.txt")

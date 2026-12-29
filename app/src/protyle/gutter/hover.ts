@@ -1,6 +1,6 @@
 import {hasClosestBlock} from "../util/hasClosest";
 
-const pendingGutterHovers = new WeakMap<HTMLElement, number>();
+const pendingGutterHovers = new WeakMap<HTMLElement, {timer: number; scrollTarget?: Element}>();
 const gutterHoverPaths = new WeakMap<HTMLElement, {
     button: HTMLElement;
     rect: DOMRect;
@@ -22,9 +22,9 @@ export const cancelGutterHover = (element?: HTMLElement) => {
     if (!element) {
         return;
     }
-    const timer = pendingGutterHovers.get(element);
-    if (timer !== undefined) {
-        window.clearTimeout(timer);
+    const pending = pendingGutterHovers.get(element);
+    if (pending) {
+        window.clearTimeout(pending.timer);
         pendingGutterHovers.delete(element);
     }
 };
@@ -47,6 +47,10 @@ export const bindGutterHover = (protyle: IProtyle, pointerEvents: boolean) => {
         const gutter = protyle.gutter;
         const button = gutter && getVerticalGutterButton(gutter.element);
         if (!button) {
+            // 鼠标刚移到单元格时，紧随 mouseover 的同目标 mousemove 仍属于同一次悬停。
+            if (gutter && pendingGutterHovers.get(gutter.element)?.scrollTarget === event.target) {
+                return;
+            }
             reset();
             return;
         }
@@ -103,7 +107,7 @@ export const bindGutterHover = (protyle: IProtyle, pointerEvents: boolean) => {
 };
 
 // 移向竖排块标时允许短暂经过相邻块，停留在新块上才切换整组块标。
-export const renderGutterOnHover = (protyle: IProtyle, element: HTMLElement, target?: Element) => {
+export const renderGutterOnHover = (protyle: IProtyle, element: HTMLElement, target?: Element, scrollingAV = false) => {
     const gutter = protyle.gutter;
     const gutterElement = gutter.element;
     cancelGutterHover(gutterElement);
@@ -112,22 +116,26 @@ export const renderGutterOnHover = (protyle: IProtyle, element: HTMLElement, tar
     if (currentButton && path?.button === currentButton && path.protected) {
         return;
     }
-    if (!currentButton || currentButton.dataset.nodeId === element.getAttribute("data-node-id")) {
+    const restoreAfterScroll = scrollingAV && gutterElement.classList.contains("fn__none");
+    if (!restoreAfterScroll && (!currentButton || currentButton.dataset.nodeId === element.getAttribute("data-node-id"))) {
         gutter.render(protyle, element, target);
         return;
     }
     const timer = window.setTimeout(() => {
-        if (pendingGutterHovers.get(gutterElement) !== timer) {
+        if (pendingGutterHovers.get(gutterElement)?.timer !== timer) {
             return;
         }
         pendingGutterHovers.delete(gutterElement);
-        // 隐藏、切换文档或其他入口重绘块标后，不恢复过期的悬停目标。
-        if (protyle.gutter === gutter && gutterElement.isConnected && element.isConnected &&
-            !gutterElement.classList.contains("fn__none") && gutterElement.contains(currentButton) &&
-            protyle.wysiwyg.element.contains(element)) {
+        // 滚动后只恢复鼠标仍指向的数据库。切换文档或其他入口重绘块标后，不恢复过期的悬停目标。
+        if (protyle.gutter !== gutter || !gutterElement.isConnected || !element.isConnected ||
+            !protyle.wysiwyg.element.contains(element)) {
+            return;
+        }
+        const hidden = gutterElement.classList.contains("fn__none");
+        if (restoreAfterScroll ? hidden && (target || element).matches(":hover") : !hidden && gutterElement.contains(currentButton)) {
             gutterHoverPaths.delete(gutterElement);
             gutter.render(protyle, element, target);
         }
     }, 150);
-    pendingGutterHovers.set(gutterElement, timer);
+    pendingGutterHovers.set(gutterElement, {timer, scrollTarget: restoreAfterScroll ? target : undefined});
 };

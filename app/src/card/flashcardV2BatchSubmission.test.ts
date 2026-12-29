@@ -79,7 +79,8 @@ const harness = (reviewSetID = "", mobile = false, targets = ["a", "b"], conflic
             requests.push({payload, complete: (saved: boolean, msg = "") => resolve({code: saved ? 0 : -1, msg})});
         }),
     };
-    const script = transpileModule([operation, busy, source.slice(start, end), "({openBatchMenu, openCardMenu});"].join("\n"),
+    const removalText = source.slice(source.indexOf("const flashcardRemovalText ="), source.indexOf("export const confirmFlashcardV2RemovalByRoots ="));
+    const script = transpileModule([operation, busy, removalText, source.slice(start, end), "({openBatchMenu, openCardMenu});"].join("\n"),
         {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
     const {openBatchMenu, openCardMenu} = runInNewContext(script, context);
     const target = {getBoundingClientRect: () => ({left: 0, bottom: 0})};
@@ -118,7 +119,7 @@ test("matching cards are updated in bounded batches and conflicted cards are ski
 test("batch menu shows the prototype icons and a short pause label with its explanation", async () => {
     for (const mobile of [false, true]) {
         const {items, lang, apply, requests} = harness("", mobile);
-        for (const [label, icon] of [[lang.tag, "iconTag"], [lang.flashcardEditLater, "iconClock"],
+        for (const [label, icon] of [[lang.flashcardTag, "iconTag"], [lang.flashcardEditLater, "iconClock"],
             [lang.flashcardReviewSet, "iconDeck"], [lang.flashcardReviewState, "iconPause"], [lang.setDueTime, "iconCalendar"],
             [lang.flashcardFlag, "iconFlag"], [lang.flashcardPreset, "iconSettings"], [lang.flashcardPriority, "iconUp"],
             [lang.removeCard, "iconTrashcan"], [lang.cancel, "iconClose"]]) {
@@ -141,7 +142,7 @@ test("batch menu shows the prototype icons and a short pause label with its expl
 
 const documentRemoval = () => {
     const source = readFileSync("src/card/flashcardV2.ts", "utf8");
-    const action = source.slice(source.indexOf("export const confirmFlashcardV2RemovalByRoots ="),
+    const action = source.slice(source.indexOf("const flashcardRemovalText ="),
         source.indexOf("export const openFlashcardV2NotebookReviewOptions ="));
     const script = transpileModule(action.replaceAll("export const", "const") + "\nconfirmFlashcardV2RemovalByRoots;", {
         compilerOptions: {target: ScriptTarget.ES2021},
@@ -158,7 +159,7 @@ const documentRemoval = () => {
     const messages: string[] = [];
     const dialogs: Array<{isDelete: boolean; text: string; confirm: () => Promise<boolean>}> = [];
     const config = {readonly: false};
-    const lang = {removeCard: "Remove flashcard", selected: "Selected", flashcardSessionSkipped: "Skipped",
+    const lang = {...JSON.parse(readFileSync("appearance/langs/en.json", "utf8")), flashcardSessionSkipped: "Skipped",
         flashcardConflictTip: "Resolve conflicts", flashcardSaveFailed: "Save failed", flashcardLoadFailed: "Load failed",
         emptyContent: "Empty"};
     let fail = true;
@@ -199,7 +200,7 @@ test("document removal previews all pages and retries only the confirmed cards",
     assert.equal(h.dialogs.length, 1);
     const [dialog] = h.dialogs;
     assert.equal(dialog.isDelete, true);
-    assert.match(dialog.text, /Selected 201.+Skipped 2/);
+    assert.match(dialog.text, /Remove 201 flashcards\?.+Skipped 2/);
     h.config.readonly = true;
     assert.equal(await dialog.confirm(), false);
     assert.equal(h.changes.length, 0);
@@ -301,7 +302,7 @@ test("desktop and mobile menu choices open configuration for just the checked ca
         const h = harness("", mobile);
         assert.equal(h.presentation, mobile ? "mobile" : "desktop");
         h.selectedCardIDs.delete("a");
-        h.apply(h.lang.tag);
+        h.apply(h.lang.flashcardTag);
         h.apply(h.lang.setDueTime);
         h.apply(h.lang.flashcardReviewSet);
         assert.deepEqual(h.forms, [["tags", ["b"]], ["due", ["b"]], ["membership", ["b"]]]);
@@ -456,13 +457,19 @@ test("single-card removal respects deletion, conflicts, read-only mode and stale
     assert.equal(h.owner.batchPending, undefined);
 });
 
+test("batch removal counts only cards without conflicts", () => {
+    const h = harness("", false, ["a", "b", "c"], new Set(["b"]));
+    h.apply(h.lang.removeCard);
+    assert.equal(h.confirms[0].text, "Remove 2 flashcards?");
+});
+
 test("removing cards asks for confirmation and only submits the checked card IDs", async () => {
     const h = harness();
     h.selectedCardIDs.delete("b");
     h.apply(h.lang.removeCard);
     assert.equal(h.requests.length, 0);
     assert.equal(h.confirms[0].title, "Remove flashcard");
-    assert.equal(h.confirms[0].text, "Selected 1");
+    assert.equal(h.confirms[0].text, "Remove 1 flashcard?");
     assert.equal(h.confirms[0].isDelete, true);
     h.confirms[0].cancel();
     assert.equal(h.requests.length, 0);

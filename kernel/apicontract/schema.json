@@ -236,6 +236,9 @@
             }
           ]
         },
+        "operationID": {
+          "type": "string"
+        },
         "reasoningEffort": {
           "anyOf": [
             {
@@ -290,6 +293,38 @@
           ]
         }
       },
+      "additionalProperties": false
+    },
+    "AIAgentFailure": {
+      "type": "object",
+      "properties": {
+        "reason": {
+          "type": "string"
+        },
+        "userEntryID": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "userEntryID"
+      ],
+      "additionalProperties": false
+    },
+    "AIAgentFailureInput": {
+      "type": "object",
+      "properties": {
+        "reason": {
+          "type": "string"
+        },
+        "userEntryID": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "userEntryID"
+      ],
       "additionalProperties": false
     },
     "AIAgentGoogleToolCallProviderData": {
@@ -524,6 +559,22 @@
           ]
         }
       },
+      "additionalProperties": false
+    },
+    "AIAgentRunRequestInput": {
+      "type": "object",
+      "properties": {
+        "operationID": {
+          "type": "string"
+        },
+        "sessionID": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "operationID",
+        "sessionID"
+      ],
       "additionalProperties": false
     },
     "AIAgentToolCall": {
@@ -2007,6 +2058,26 @@
         "name",
         "runtime",
         "source"
+      ],
+      "additionalProperties": false
+    },
+    "AIClaimBrowserCapabilityRequestInput": {
+      "type": "object",
+      "properties": {
+        "callID": {
+          "type": "string"
+        },
+        "operationID": {
+          "type": "string"
+        },
+        "sessionID": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "callID",
+        "operationID",
+        "sessionID"
       ],
       "additionalProperties": false
     },
@@ -3527,6 +3598,50 @@
       },
       "additionalProperties": false
     },
+    "AIRemoveSessionsData": {
+      "type": "object",
+      "properties": {
+        "deleted": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "failed": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "running": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "deleted",
+        "failed",
+        "running"
+      ],
+      "additionalProperties": false
+    },
+    "AIRemoveSessionsRequestInput": {
+      "type": "object",
+      "properties": {
+        "ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "ids"
+      ],
+      "additionalProperties": false
+    },
     "AIRerankTestData": {
       "type": "object",
       "properties": {
@@ -3657,6 +3772,22 @@
       },
       "required": [
         "finishReason"
+      ],
+      "additionalProperties": false
+    },
+    "AISSEInteractionClosed": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "status"
       ],
       "additionalProperties": false
     },
@@ -3851,6 +3982,9 @@
       "type": "object",
       "properties": {
         "cachedTokens": {
+          "type": "integer"
+        },
+        "compactionThreshold": {
           "type": "integer"
         },
         "completionTokens": {
@@ -4561,6 +4695,62 @@
           "anyOf": [
             {
               "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/JSONValue"
+      }
+    },
+    "AISessionExtensionAIAgentFailure": {
+      "type": "object",
+      "properties": {
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "userEntryID": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/JSONValue"
+      }
+    },
+    "AISessionExtensionAIAgentFailureInput": {
+      "type": "object",
+      "properties": {
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "userEntryID": {
+          "anyOf": [
+            {
+              "type": "string"
             },
             {
               "type": "null"
@@ -6223,6 +6413,16 @@
     "AISessionExtensionAISessionFields": {
       "type": "object",
       "properties": {
+        "agentOperationID": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "agentRunning": {
           "anyOf": [
             {
@@ -6247,6 +6447,16 @@
           "anyOf": [
             {
               "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "compactionThreshold": {
+          "anyOf": [
+            {
+              "type": "integer"
             },
             {
               "type": "null"
@@ -6341,6 +6551,26 @@
         },
         "id": {
           "type": "string"
+        },
+        "lastAgentFailure": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AISessionExtensionAIAgentFailure"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lastAgentOperationID": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "lastCommittedTurnID": {
           "anyOf": [
@@ -6522,6 +6752,16 @@
     "AISessionExtensionAISessionFieldsInput": {
       "type": "object",
       "properties": {
+        "agentOperationID": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "agentRunning": {
           "anyOf": [
             {
@@ -6546,6 +6786,16 @@
           "anyOf": [
             {
               "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "compactionThreshold": {
+          "anyOf": [
+            {
+              "type": "integer"
             },
             {
               "type": "null"
@@ -6640,6 +6890,26 @@
         },
         "id": {
           "type": "string"
+        },
+        "lastAgentFailure": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AISessionExtensionAIAgentFailureInput"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lastAgentOperationID": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "lastCommittedTurnID": {
           "anyOf": [
@@ -6821,6 +7091,9 @@
     "AISessionFields": {
       "type": "object",
       "properties": {
+        "agentOperationID": {
+          "type": "string"
+        },
         "agentRunning": {
           "type": "boolean"
         },
@@ -6829,6 +7102,9 @@
         },
         "commitTurnID": {
           "type": "string"
+        },
+        "compactionThreshold": {
+          "type": "integer"
         },
         "completionTokens": {
           "type": "integer"
@@ -6861,6 +7137,12 @@
           "type": "integer"
         },
         "id": {
+          "type": "string"
+        },
+        "lastAgentFailure": {
+          "$ref": "#/$defs/AIAgentFailure"
+        },
+        "lastAgentOperationID": {
           "type": "string"
         },
         "lastCommittedTurnID": {
@@ -6929,6 +7211,9 @@
     "AISessionFieldsInput": {
       "type": "object",
       "properties": {
+        "agentOperationID": {
+          "type": "string"
+        },
         "agentRunning": {
           "anyOf": [
             {
@@ -6953,6 +7238,16 @@
           "anyOf": [
             {
               "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "compactionThreshold": {
+          "anyOf": [
+            {
+              "type": "integer"
             },
             {
               "type": "null"
@@ -7046,6 +7341,19 @@
           ]
         },
         "id": {
+          "type": "string"
+        },
+        "lastAgentFailure": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AIAgentFailureInput"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lastAgentOperationID": {
           "type": "string"
         },
         "lastCommittedTurnID": {
@@ -19997,6 +20305,26 @@
               "items": {
                 "type": "string"
               }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "includeSubtags": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "referenceKind": {
+          "anyOf": [
+            {
+              "type": "string"
             },
             {
               "type": "null"
@@ -33039,6 +33367,9 @@
               "type": "null"
             }
           ]
+        },
+        "joinPrevious": {
+          "type": "boolean"
         }
       },
       "additionalProperties": false
@@ -33137,6 +33468,12 @@
         },
         "mode": {
           "type": "string"
+        },
+        "pendingInlineOcclusionIDs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         },
         "randomizeOptions": {
           "type": "boolean"
@@ -35834,6 +36171,22 @@
       },
       "additionalProperties": false
     },
+    "FlashcardV2InspectInvalidSourcesRequestInput": {
+      "type": "object",
+      "properties": {
+        "referencesOnly": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
     "FlashcardV2InvalidSource": {
       "type": "object",
       "properties": {
@@ -35944,6 +36297,12 @@
     "FlashcardV2InvalidSourcesReport": {
       "type": "object",
       "properties": {
+        "referenceIssues": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/FlashcardV2ReferenceIssue"
+          }
+        },
         "sources": {
           "anyOf": [
             {
@@ -36561,6 +36920,44 @@
         "created",
         "unchanged",
         "updated"
+      ],
+      "additionalProperties": false
+    },
+    "FlashcardV2ReferenceIssue": {
+      "type": "object",
+      "properties": {
+        "cardIDs": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "enum": [
+            "missingSource",
+            "missingTemplate",
+            "schemaMismatch",
+            "missingSchema",
+            "missingPrimaryRef",
+            "missingReviewState"
+          ]
+        },
+        "sourceID": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "cardIDs",
+        "reason",
+        "sourceID"
       ],
       "additionalProperties": false
     },
@@ -37901,6 +38298,16 @@
             }
           ]
         },
+        "purgeToken": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "sourceID": {
           "anyOf": [
             {
@@ -37920,12 +38327,35 @@
         "batch": {
           "$ref": "#/$defs/FlashcardV2OperationBatch"
         },
+        "purgePreview": {
+          "$ref": "#/$defs/FlashcardV2SourcePurgePreview"
+        },
         "sourceRevision": {
           "$ref": "#/$defs/FlashcardV2EntityRevision"
         }
       },
       "required": [
         "sourceRevision"
+      ],
+      "additionalProperties": false
+    },
+    "FlashcardV2SourcePurgePreview": {
+      "type": "object",
+      "properties": {
+        "cardCount": {
+          "type": "integer"
+        },
+        "reviewCount": {
+          "type": "integer"
+        },
+        "token": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "cardCount",
+        "reviewCount",
+        "token"
       ],
       "additionalProperties": false
     },
@@ -38878,6 +39308,12 @@
       "properties": {
         "batch": {
           "$ref": "#/$defs/FlashcardV2OperationBatch"
+        },
+        "conflictBlocked": {
+          "type": "boolean"
+        },
+        "migrationLimitConflict": {
+          "type": "boolean"
         },
         "presetDailyLimited": {
           "type": "boolean"
@@ -49524,6 +49960,9 @@
         },
         "rootID": {
           "type": "string"
+        },
+        "tag": {
+          "type": "boolean"
         }
       },
       "required": [
@@ -50391,11 +50830,27 @@
     "RenameTagRequestInput": {
       "type": "object",
       "properties": {
+        "documents": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "newLabel": {
           "type": "string"
         },
         "oldLabel": {
           "type": "string"
+        },
+        "targetIDs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         }
       },
       "required": [
@@ -51851,6 +52306,9 @@
           "type": "string"
         },
         "notebook": {
+          "type": "string"
+        },
+        "referenceKind": {
           "type": "string"
         },
         "target": {
@@ -55781,6 +56239,26 @@
             }
           ]
         },
+        "tagAsRef": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tagClickMode": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "uploadImgMaxWidthPercent": {
           "anyOf": [
             {
@@ -56359,6 +56837,16 @@
             }
           ]
         },
+        "shorthandDailyNote": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "shorthandSaveBox": {
           "anyOf": [
             {
@@ -56495,6 +56983,16 @@
             }
           ]
         },
+        "autoRead": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "blockquote": {
           "anyOf": [
             {
@@ -56575,6 +57073,16 @@
             }
           ]
         },
+        "managementOpenMode": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "mark": {
           "anyOf": [
             {
@@ -56625,6 +57133,16 @@
             }
           ]
         },
+        "ratingButtonSize": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "requestRetention": {
           "anyOf": [
             {
@@ -56659,6 +57177,16 @@
           "anyOf": [
             {
               "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "speechRate": {
+          "anyOf": [
+            {
+              "type": "integer"
             },
             {
               "type": "null"
@@ -57872,6 +58400,9 @@
             }
           ]
         },
+        "capabilitiesDisabled": {
+          "type": "boolean"
+        },
         "capabilityPolicy": {
           "anyOf": [
             {
@@ -57923,6 +58454,7 @@
       "required": [
         "approvalPolicy",
         "builtinDefault",
+        "capabilitiesDisabled",
         "capabilityPolicy",
         "confirmTimeout",
         "maxCompletionTokens",
@@ -57954,6 +58486,16 @@
           "anyOf": [
             {
               "$ref": "#/$defs/SettingBuiltinAIDefaultInput"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "capabilitiesDisabled": {
+          "anyOf": [
+            {
+              "type": "boolean"
             },
             {
               "type": "null"
@@ -60469,6 +61011,12 @@
             }
           ]
         },
+        "tagAsRef": {
+          "type": "boolean"
+        },
+        "tagClickMode": {
+          "type": "integer"
+        },
         "uploadImgMaxWidthPercent": {
           "anyOf": [
             {
@@ -60569,6 +61117,8 @@
         "rtlFollowLang",
         "spellcheck",
         "spellcheckLanguages",
+        "tagAsRef",
+        "tagClickMode",
         "uploadImgMaxWidthPercent",
         "virtualBlockRef",
         "virtualBlockRefExclude",
@@ -61455,6 +62005,26 @@
             }
           ]
         },
+        "tagAsRef": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tagClickMode": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "uploadImgMaxWidthPercent": {
           "anyOf": [
             {
@@ -62332,6 +62902,9 @@
             }
           ]
         },
+        "shorthandDailyNote": {
+          "type": "boolean"
+        },
         "shorthandSaveBox": {
           "type": "string"
         },
@@ -62402,6 +62975,7 @@
         "refCreateSavePath",
         "removeDocWithoutConfirm",
         "restoreDocPosition",
+        "shorthandDailyNote",
         "shorthandSaveBox",
         "shorthandSavePath",
         "showLockedNotebooks",
@@ -62675,6 +63249,16 @@
             }
           ]
         },
+        "shorthandDailyNote": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "shorthandSaveBox": {
           "anyOf": [
             {
@@ -62760,6 +63344,9 @@
         "ankiConnectNotebook": {
           "type": "string"
         },
+        "autoRead": {
+          "type": "boolean"
+        },
         "blockquote": {
           "type": "boolean"
         },
@@ -62784,6 +63371,9 @@
         "list": {
           "type": "boolean"
         },
+        "managementOpenMode": {
+          "type": "integer"
+        },
         "mark": {
           "type": "boolean"
         },
@@ -62799,6 +63389,9 @@
         "preferredReviewSetID": {
           "type": "string"
         },
+        "ratingButtonSize": {
+          "type": "integer"
+        },
         "requestRetention": {
           "type": "number"
         },
@@ -62811,6 +63404,9 @@
         "showOtherImageMasks": {
           "type": "boolean"
         },
+        "speechRate": {
+          "type": "integer"
+        },
         "superBlock": {
           "type": "boolean"
         },
@@ -62822,6 +63418,7 @@
         "ankiConnectEnabled",
         "ankiConnectLocalWithoutKey",
         "ankiConnectNotebook",
+        "autoRead",
         "blockquote",
         "callout",
         "deck",
@@ -62830,15 +63427,18 @@
         "documentReviewMode",
         "heading",
         "list",
+        "managementOpenMode",
         "mark",
         "maximumInterval",
         "newCardLimit",
         "openMode",
         "preferredReviewSetID",
+        "ratingButtonSize",
         "requestRetention",
         "reviewCardLimit",
         "reviewMode",
         "showOtherImageMasks",
+        "speechRate",
         "superBlock",
         "weights"
       ],
@@ -62877,6 +63477,16 @@
             }
           ]
         },
+        "autoRead": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "blockquote": {
           "anyOf": [
             {
@@ -62957,6 +63567,16 @@
             }
           ]
         },
+        "managementOpenMode": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "mark": {
           "anyOf": [
             {
@@ -63001,6 +63621,16 @@
           "anyOf": [
             {
               "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ratingButtonSize": {
+          "anyOf": [
+            {
+              "type": "integer"
             },
             {
               "type": "null"
@@ -63041,6 +63671,16 @@
           "anyOf": [
             {
               "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "speechRate": {
+          "anyOf": [
+            {
+              "type": "integer"
             },
             {
               "type": "null"
@@ -63878,6 +64518,9 @@
     "SettingModel": {
       "type": "object",
       "properties": {
+        "compactionThreshold": {
+          "type": "integer"
+        },
         "contextLength": {
           "type": "integer"
         },
@@ -63904,6 +64547,16 @@
     "SettingModelInput": {
       "type": "object",
       "properties": {
+        "compactionThreshold": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "contextLength": {
           "anyOf": [
             {
@@ -69692,6 +70345,65 @@
         "label",
         "name",
         "type"
+      ],
+      "additionalProperties": false
+    },
+    "TagReferenceInfo": {
+      "type": "object",
+      "properties": {
+        "blocked": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "direct": {
+          "type": "boolean"
+        },
+        "documents": {
+          "type": "integer"
+        },
+        "targetIDs": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "blocked",
+        "direct",
+        "documents",
+        "targetIDs"
+      ],
+      "additionalProperties": false
+    },
+    "TagReferenceRequestInput": {
+      "type": "object",
+      "properties": {
+        "directOnly": {
+          "type": "boolean"
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "label"
       ],
       "additionalProperties": false
     },
@@ -146478,6 +147190,9 @@
           "error": {
             "$ref": "#/$defs/AISSEAgentError"
           },
+          "interaction_closed": {
+            "$ref": "#/$defs/AISSEInteractionClosed"
+          },
           "interrupted": {
             "$ref": "#/$defs/AISSEMessage"
           },
@@ -146512,6 +147227,89 @@
             "$ref": "#/$defs/AISSEUsage"
           }
         }
+      },
+      "additionalErrorStatuses": [
+        409
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/ai/agent/claimBrowserCapability",
+      "handler": "agentClaimBrowserCapability",
+      "authorization": [
+        "authenticated",
+        "admin",
+        "writable"
+      ],
+      "body": "json",
+      "request": {
+        "$ref": "#/$defs/AIClaimBrowserCapabilityRequestInput"
+      },
+      "response": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  0
+                ]
+              },
+              "data": {
+                "type": "null"
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  -1
+                ]
+              },
+              "data": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "closeTimeout": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "closeTimeout"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": true
+          }
+        ]
       },
       "additionalErrorStatuses": [
         409
@@ -147442,6 +148240,86 @@
     },
     {
       "method": "POST",
+      "path": "/api/ai/agent/removeSessions",
+      "handler": "removeSessions",
+      "authorization": [
+        "authenticated",
+        "admin",
+        "writable"
+      ],
+      "body": "structJSON",
+      "request": {
+        "$ref": "#/$defs/AIRemoveSessionsRequestInput"
+      },
+      "response": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  0
+                ]
+              },
+              "data": {
+                "$ref": "#/$defs/AIRemoveSessionsData"
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  -1
+                ]
+              },
+              "data": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "closeTimeout": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "closeTimeout"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": true
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
       "path": "/api/ai/agent/removeSkill",
       "handler": "removeSkill",
       "authorization": [
@@ -148010,6 +148888,89 @@
     },
     {
       "method": "POST",
+      "path": "/api/ai/agent/stopRun",
+      "handler": "agentStopRun",
+      "authorization": [
+        "authenticated",
+        "admin",
+        "writable"
+      ],
+      "body": "json",
+      "request": {
+        "$ref": "#/$defs/AIAgentRunRequestInput"
+      },
+      "response": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  0
+                ]
+              },
+              "data": {
+                "type": "null"
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  -1
+                ]
+              },
+              "data": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "closeTimeout": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "closeTimeout"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": true
+          }
+        ]
+      },
+      "additionalErrorStatuses": [
+        409
+      ]
+    },
+    {
+      "method": "POST",
       "path": "/api/ai/agent/title",
       "handler": "agentChatTitle",
       "authorization": [
@@ -148086,6 +149047,122 @@
           }
         ]
       }
+    },
+    {
+      "method": "POST",
+      "path": "/api/ai/agent/watchRun",
+      "handler": "agentWatchRun",
+      "authorization": [
+        "authenticated",
+        "admin",
+        "writable"
+      ],
+      "body": "json",
+      "request": {
+        "$ref": "#/$defs/AIAgentRunRequestInput"
+      },
+      "response": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  -1
+                ]
+              },
+              "data": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "closeTimeout": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "closeTimeout"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": true
+          }
+        ]
+      },
+      "output": "sse",
+      "sse": {
+        "events": {
+          "confirm": {
+            "$ref": "#/$defs/AISSEConfirm"
+          },
+          "content": {
+            "$ref": "#/$defs/AISSEToken"
+          },
+          "done": {
+            "$ref": "#/$defs/AISSETurn"
+          },
+          "error": {
+            "$ref": "#/$defs/AISSEAgentError"
+          },
+          "interaction_closed": {
+            "$ref": "#/$defs/AISSEInteractionClosed"
+          },
+          "interrupted": {
+            "$ref": "#/$defs/AISSEMessage"
+          },
+          "permission": {
+            "$ref": "#/$defs/AIPermissionData"
+          },
+          "question": {
+            "$ref": "#/$defs/AISSEQuestion"
+          },
+          "reasoning": {
+            "$ref": "#/$defs/AISSEToken"
+          },
+          "retry": {
+            "$ref": "#/$defs/AISSERetry"
+          },
+          "snapshot": {
+            "$ref": "#/$defs/AISSESnapshot"
+          },
+          "thinking": {
+            "$ref": "#/$defs/AISSEThinking"
+          },
+          "tool_call": {
+            "$ref": "#/$defs/AISSEToolCall"
+          },
+          "tool_result": {
+            "$ref": "#/$defs/AISSEToolResult"
+          },
+          "turn": {
+            "$ref": "#/$defs/AISSETurn"
+          },
+          "usage": {
+            "$ref": "#/$defs/AISSEUsage"
+          }
+        }
+      },
+      "additionalErrorStatuses": [
+        409
+      ]
     },
     {
       "method": "POST",
@@ -178921,6 +179998,95 @@
     },
     {
       "method": "POST",
+      "path": "/api/flashcard/getSourceBlockMarkers",
+      "handler": "getFlashcardSourceBlockMarkers",
+      "authorization": [
+        "authenticated",
+        "admin"
+      ],
+      "body": "structJSON",
+      "request": {
+        "$ref": "#/$defs/FlashcardSourceBlockIDsRequestInput"
+      },
+      "response": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  0
+                ]
+              },
+              "data": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string"
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  -1
+                ]
+              },
+              "data": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "closeTimeout": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "closeTimeout"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": true
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
       "path": "/api/flashcard/getSourceHistory",
       "handler": "getFlashcardSourceHistory",
       "authorization": [
@@ -179251,9 +180417,9 @@
         "authenticated",
         "admin"
       ],
-      "body": "none",
+      "body": "legacyOptional",
       "request": {
-        "$ref": "#/$defs/EmptyRequestInput"
+        "$ref": "#/$defs/FlashcardV2InspectInvalidSourcesRequestInput"
       },
       "response": {
         "anyOf": [
@@ -208948,6 +210114,85 @@
                     "type": "null"
                   }
                 ]
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  -1
+                ]
+              },
+              "data": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "closeTimeout": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "closeTimeout"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": true
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/tag/getTagReference",
+      "handler": "getTagReference",
+      "authorization": [
+        "authenticated",
+        "admin"
+      ],
+      "body": "json",
+      "request": {
+        "$ref": "#/$defs/TagReferenceRequestInput"
+      },
+      "response": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  0
+                ]
+              },
+              "data": {
+                "$ref": "#/$defs/TagReferenceInfo"
               },
               "msg": {
                 "type": "string"

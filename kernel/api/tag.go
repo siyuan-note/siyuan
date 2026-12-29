@@ -43,8 +43,19 @@ var getTag = contractHandler(apicontract.GetTag, func(c *gin.Context, request ap
 	return apicontract.Success(tagContracts(*tags))
 })
 
+var getTagReference = contractHandler(apicontract.GetTagReference, func(_ *gin.Context, request apicontract.TagReferenceRequest) apicontract.Response[apicontract.TagReferenceInfo] {
+	info, err := model.GetTagReference(request.Label, request.DirectOnly)
+	if err != nil {
+		return apicontract.Failure[apicontract.TagReferenceInfo](-1, err.Error())
+	}
+	return apicontract.Success(info)
+})
+
 var renameTag = contractHandler(apicontract.RenameTag, func(c *gin.Context, request apicontract.RenameTagRequest) apicontract.Response[apicontract.Null] {
-	tx, err := model.RenameTagWithTransaction(request.OldLabel, request.NewLabel)
+	tx, err := model.RenameTagWithPreview(request.OldLabel, request.NewLabel, request.Documents, request.TargetIDs)
+	if err == model.ErrTagPreviewChanged {
+		return apicontract.FailureWithTimeout[apicontract.Null](-1, model.Conf.Language(258), 5000)
+	}
 	if err != nil {
 		return apicontract.FailureWithTimeout[apicontract.Null](-1, err.Error(), 5000)
 	}

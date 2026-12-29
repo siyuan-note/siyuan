@@ -5,7 +5,7 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
-import {compileString} from "sass";
+import {compile} from "sass";
 import {ModuleKind, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 import type {App} from "../index";
 
@@ -236,7 +236,7 @@ for (const frontend of ["app", "browser", "mobile"]) {
                 compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
             }).outputText);
         const css = ["_block.scss", "_resize.scss"].map(file =>
-            compileString(readFileSync("src/assets/scss/business/" + file, "utf8")).css).join("\n");
+            compile("src/assets/scss/business/" + file).css).join("\n");
         const temporary = mkdtempSync(path.join(tmpdir(), "siyuan-panel-resize-touch-test-"));
         const script = path.join(temporary, "run.cjs");
         const expected = mobile ? "Block panel mobile boundary cases passed" : "Block panel touch cases passed";

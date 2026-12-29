@@ -1,3 +1,4 @@
+import {openTagTarget} from "../../util/tagNavigation";
 import {toggleMenu} from "../../menus/menuToggle";
 import {bindEditorFocusMemory} from "../util/editorFocusMemory";
 import {recordNativeInputUndo} from "./nativeInputUndo";
@@ -72,6 +73,7 @@ import {
     linkMenu,
     refMenu,
     tagMenu,
+    tagReferenceMenu,
     zoomOut
 } from "../../menus/protyle";
 import dayjs from "dayjs";
@@ -101,6 +103,9 @@ import {ipcRenderer} from "electron";
 import {getEnableHTML, removeEmbed} from "./removeEmbed";
 import {keydown} from "./keydown";
 import {openMobileFileById} from "../../mobile/editor";
+/// #if MOBILE
+import {openMobileReference} from "../../mobile/util/openReference";
+/// #endif
 import {
     getImageBlockRefCheckTargets,
     getRangeBlockRefCheckTargets,
@@ -121,9 +126,7 @@ import {pushBack, pushBackByClick} from "../../util/backForward";
 import {bindTouchNavigation} from "./touchNavigation";
 import {openTouchReference} from "./touchReference";
 import {openFileById} from "../../editor/util";
-import {openGlobalSearch} from "../../search/util";
 /// #else
-import {popSearch} from "../../mobile/menu/search";
 /// #endif
 import {
     copyPlainText,
@@ -172,6 +175,7 @@ import {canInput} from "../../mobile/util/mobileAppUtil";
 import {notifyMobileKeyboardChange} from "../../mobile/util/mobileKeyboardChange";
 import {commonClick} from "./commonClick";
 import {avClick, avContextmenu, switchAVView, updateAVName} from "../render/av/action";
+import {getAVRichTextPlainContent} from "../render/av/richText";
 import {selectRow, stickyRow, updateHeader} from "../render/av/row";
 import {getAVSelectedItemIDs, getAVSelectedTableCells, updateAVRowSelect} from "../render/av/virtualScroll";
 import {autoFitAVColumns, setFreezeColumn, showAVColumnWidthMenu, showColMenu} from "../render/av/col";
@@ -223,6 +227,7 @@ import {
     hasSemanticInlineType,
     normalizeSemanticCaretAfterClick,
     normalizeSemanticInlineHTML,
+    removeSemanticInlineExternalBoundaries,
     stripSemanticMarkersFromRangeText,
     transformSemanticInlineHTML
 } from "../util/inlineElementMarker";
@@ -245,6 +250,7 @@ import {
     clampBlockDragSelectY,
     getBlockDragSelectBlock,
     getBlockDragSelectContentBounds,
+    getBlockDragSelectFocus,
     getBlockDragSelectProbeX,
     isBlockDragSelectBottomReached,
     isBlockDragSelectTopReached,
@@ -714,7 +720,7 @@ export class WYSIWYG {
         });
     }
 
-    // text block-ref file-annotation-ref a 结尾处打字应为普通文本
+    // 行内元素边界处的普通文本输入
     private escapeInline(protyle: IProtyle, range: Range, event: InputEvent) {
         if (!event.data && event.inputType !== "insertLineBreak") {
             return;
@@ -735,27 +741,23 @@ export class WYSIWYG {
             return;
         }
 
-        let dataLength = inputData.length;
-        if (inputData === "<" || inputData === ">") {
-            // 使用 inlineElement.innerHTML 会出现 https://ld246.com/article/1627185027423 中的第2个问题
-            dataLength = 4;
-        } else if (inputData === "&") {
-            // https://github.com/siyuan-note/siyuan/issues/12239
-            dataLength = 5;
-        }
         // https://github.com/siyuan-note/siyuan/issues/5924
-        if (currentTypes.length > 0 && range.toString() === "" && range.startOffset === inputData.length &&
-            inlineElement.tagName === "SPAN" &&
-            inlineElement.textContent.replace(Constants.ZWSP, "") !== inputData &&
-            inlineElement.textContent.replace(Constants.ZWSP, "").length >= inputData.length &&
-            !hasPreviousSibling(range.startContainer) && !hasPreviousSibling(inlineElement)) {
-            const html = inlineElement.innerHTML.replace(Constants.ZWSP, "");
-            inlineElement.innerHTML = html.substr(dataLength);
-            const textNode = document.createTextNode(inputData);
-            inlineElement.before(textNode);
-            range.selectNodeContents(textNode);
-            range.collapse(false);
-            return;
+        if (currentTypes.length > 0 && range.collapsed && range.startOffset === inputData.length &&
+            inlineElement.tagName === "SPAN" && range.startContainer instanceof Text &&
+            !hasPreviousSibling(range.startContainer) &&
+            inlineElement.textContent.replace(Constants.ZWSP, "").length > inputData.length) {
+            const previous = hasPreviousSibling(inlineElement);
+            // 软换行后的链接与段首链接一样，首字符前输入的文字不属于链接。
+            const afterBreak = previous && (previous.nodeName === "BR" ||
+                (previous.nodeType === Node.TEXT_NODE && previous.textContent.endsWith("\n")));
+            if (!previous || (afterBreak && currentTypes.includes("a"))) {
+                const textNode = range.startContainer;
+                textNode.splitText(range.startOffset);
+                inlineElement.before(textNode);
+                range.selectNodeContents(textNode);
+                range.collapse(false);
+                return;
+            }
         }
         if (// 表格行内公式之前无法插入文字 https://github.com/siyuan-note/siyuan/issues/3908
             inlineElement.tagName === "SPAN" &&
@@ -772,6 +774,14 @@ export class WYSIWYG {
             const position = getSelectionOffset(inlineElement, protyle.wysiwyg.element, range);
             const html = inlineElement.innerHTML;
             if (position.start === inlineElement.textContent.length) {
+                let dataLength = inputData.length;
+                if (inputData === "<" || inputData === ">") {
+                    // 使用 inlineElement.innerHTML 会出现 https://ld246.com/article/1627185027423 中的第2个问题
+                    dataLength = 4;
+                } else if (inputData === "&") {
+                    // https://github.com/siyuan-note/siyuan/issues/12239
+                    dataLength = 5;
+                }
                 // 使用 inlineElement.textContent **$a$b** 中数学公式消失
                 inlineElement.innerHTML = html.substr(0, html.length - dataLength);
                 const textNode = document.createTextNode(inputData);
@@ -1289,7 +1299,11 @@ export class WYSIWYG {
             }
             const externalBlockDOM = selectAVElement ? externalHTML :
                 transformSemanticInlineHTML(normalizeSemanticInlineHTML(externalHTML), "legacy");
-            textPlain = textPlain || protyle.lute.BlockDOM2StdMd(externalBlockDOM).trimEnd();
+            if (!textPlain && !selectAVElement) {
+                // 数据库字段内整块复制时从当前编辑内容提取纯文本，避免 Markdown 包含行内样式标签。
+                textPlain = selectElements.length > 0 && protyle.lite && protyle.element.classList.contains("av__richtext-host") ?
+                    getAVRichTextPlainContent(externalBlockDOM, protyle.lute) : protyle.lute.BlockDOM2StdMd(externalBlockDOM).trimEnd();
+            }
             textPlain = removeZWJ(nbsp2space(textPlain)) // Replace non-breaking spaces with normal spaces when copying https://github.com/siyuan-note/siyuan/issues/9382
                 // Remove ZWSP when copying inline elements https://github.com/siyuan-note/siyuan/issues/13882
                 .replaceAll(Constants.ZWSP, "");
@@ -3192,6 +3206,15 @@ export class WYSIWYG {
                         ids.push(item.getAttribute("data-node-id"));
                     });
                     countBlockWord(ids, protyle);
+                    if (startsFromPadding && avDragSelectMode === "blocks" && !isMobile()) {
+                        // 在正文外松开时，后续 click 不会在编辑器内恢复光标，原生复制事件会发给 body。
+                        const focus = getBlockDragSelectFocus(this.element, mouseUpEvent.target as Node, selectElement,
+                            mouseUpEvent.clientY < event.clientY);
+                        if (focus) {
+                            focusBlock(focus);
+                            return;
+                        }
+                    }
                 }
                 // 修正三击及跨块选区落在块边界时的 range
                 if (getSelection().rangeCount > 0) {
@@ -3696,6 +3719,13 @@ export class WYSIWYG {
                             } else if (!hasClosestByTag(range.startContainer, "CODE")) {
                                 textPlain = semanticRangeText;
                             }
+                            // 整个标签被剪切时一并清理外侧占位符，保留相邻行级元素共用的边界。
+                            if (range.startContainer === range.endContainer && range.endOffset === range.startOffset + 1) {
+                                const selected = range.startContainer.childNodes[range.startOffset];
+                                if (selected instanceof HTMLElement && selected.matches('[data-type~="tag"]')) {
+                                    removeSemanticInlineExternalBoundaries(selected);
+                                }
+                            }
                             range.deleteContents();
                             if (parentElement) {
                                 // 引用文本剪切 https://ld246.com/article/1647689760545
@@ -3824,6 +3854,7 @@ export class WYSIWYG {
         /// #if MOBILE
         let lastTouchPointerDown = -Infinity;
         let androidTouchDoubleClick = false;
+        let androidWordBlock: HTMLElement;
         const isRecentTouch = (event: MouseEvent) => event.timeStamp >= lastTouchPointerDown &&
             event.timeStamp - lastTouchPointerDown < Constants.TIMEOUT_LONGPRESS;
         const isAndroidTouchDoubleClick = (event: MouseEvent) => event.button === 0 && event.detail === 2 &&
@@ -3858,12 +3889,23 @@ export class WYSIWYG {
             /// #if MOBILE
             // Android WebView 双击选词时会派发无鼠标按钮的 contextmenu，指针类型却是 mouse。
             const mouseContextMenu = event instanceof PointerEvent && event.pointerType === "mouse" &&
-                (event.button !== -1 || !isRecentTouch(event));
+                (event.button !== -1 || (!isRecentTouch(event) && !androidWordBlock));
             if (!event.detail.target && !mouseContextMenu &&
                 selectElements.length === 0 && !isInEmbedBlock(target) && shouldUseNativeTextMenu(target, this.element)) {
-                if (androidTouchDoubleClick && isRecentTouch(event) && getMobileWordSelection(target)) {
-                    // 保留 WebView 已建立的选区，由后续 dblclick 显示思源工具栏。
+                const word = getMobileWordSelection(target);
+                if (word && word.nodeElement === androidWordBlock) {
+                    // 原生分词完成和拖动选择手柄后 WebView 会再次请求菜单，此时直接使用实时选区。
                     event.preventDefault();
+                    protyle.toolbar.range = word.range;
+                    contentMenu(protyle, word.nodeElement);
+                    return;
+                }
+                if (word && androidTouchDoubleClick && isRecentTouch(event)) {
+                    androidWordBlock = word.nodeElement;
+                    // 放行首次分词请求，由 WebView 调整选区，避免脚本替换选区后丢失手柄。
+                    if (!event.isTrusted || protyle.disabled || !expandAndroidWordSelection(word.nodeElement, true)) {
+                        event.preventDefault();
+                    }
                     return;
                 }
                 // 长按沿用系统文字菜单和选择手柄。
@@ -4026,6 +4068,11 @@ export class WYSIWYG {
                 if (types.length > 0) {
                     removeSearchMark(target);
                 }
+                if (types.includes("tag") && (types.includes("pre-block-ref") || types.includes("block-ref") || protyle.disabled)) {
+                    event.preventDefault();
+                    tagReferenceMenu(protyle, target, {x, y});
+                    return false;
+                }
                 if (types.includes("pre-block-ref") && !protyle.disabled) {
                     event.preventDefault();
                     openPreBlockRef(protyle, target);
@@ -4125,6 +4172,7 @@ export class WYSIWYG {
             /// #if MOBILE
             lastTouchPointerDown = event.pointerType === "touch" ? event.timeStamp : -Infinity;
             androidTouchDoubleClick = false;
+            androidWordBlock = undefined;
             /// #endif
             clearTouchBlockSelection(protyle, event);
             if (getSelection().rangeCount > 0) {
@@ -5020,7 +5068,11 @@ export class WYSIWYG {
             const wordSelection = getMobileWordSelection(target);
             if (wordSelection && !isAndroidWordSelectionPending(wordSelection.nodeElement)) {
                 const {nodeElement, range} = wordSelection;
-                protyle.toolbar.range = expandAndroidWordSelection(nodeElement) || range;
+                if (isAndroidTouchDoubleClick(event)) {
+                    androidWordBlock = nodeElement;
+                }
+                protyle.toolbar.range = androidWordBlock && window.JSAndroid?.prepareWordSelection ? range :
+                    expandAndroidWordSelection(nodeElement) || range;
                 contentMenu(protyle, nodeElement);
             }
             /// #endif
@@ -5165,6 +5217,15 @@ export class WYSIWYG {
                 event.stopPropagation();
                 return;
             }
+            const tagElement = hasClosestByAttribute(event.target, "data-type", "tag");
+            if (tagElement && !event.shiftKey && !window.getSelection()?.toString()) {
+                openTagTarget(protyle.app, getSemanticInlineVisibleText(tagElement), event);
+                /// #if !MOBILE
+                hideElements(["dialog"]);
+                /// #endif
+                return;
+            }
+
             const preRef = hasClosestByAttribute(event.target, "data-type", "pre-block-ref");
             if (preRef && !protyle.disabled && !window.getSelection()?.toString()) {
                 event.preventDefault();
@@ -5225,6 +5286,14 @@ export class WYSIWYG {
                     } else if (aElement) {
                         refBlockId = aLink.substring(16, 38);
                     }
+                    /// #if MOBILE
+                    // 闪卡复习会遮住主编辑器，在当前抽屉中查看引用，关闭后仍可继续复习。
+                    if (protyle.element.closest("[data-flashcard-source-editor], [data-flashcard-inline-editor]")) {
+                        mobileBlur = true;
+                        void openMobileReference(protyle, refBlockId);
+                        return;
+                    }
+                    /// #endif
                     checkReferenceFold(refBlockId, (zoomIn, action, isRoot) => {
                         // 块引用跳转后需要短暂高亮目标块 https://github.com/siyuan-note/siyuan/issues/11542
                         if (!isRoot) {
@@ -5355,26 +5424,6 @@ export class WYSIWYG {
                     index,
                     rect: aElement.getBoundingClientRect()
                 });
-                return;
-            }
-
-            const tagElement = hasClosestByAttribute(event.target, "data-type", "tag");
-            if (tagElement && !event.altKey && !event.shiftKey && range.toString() === "") {
-                const tagName = getSemanticInlineVisibleText(tagElement);
-                /// #if !MOBILE
-                openGlobalSearch(protyle.app, `#${tagName}#`, !ctrlIsPressed, {method: 0});
-                hideElements(["dialog"]);
-                /// #else
-                popSearch(protyle.app, {
-                    hasReplace: false,
-                    method: 0,
-                    hPath: "",
-                    idPath: [],
-                    k: `#${tagName}#`,
-                    r: "",
-                    page: 1,
-                });
-                /// #endif
                 return;
             }
 

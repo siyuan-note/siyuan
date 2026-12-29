@@ -34,14 +34,16 @@ const loadClick = (mobile: boolean, context: Record<string, unknown>) => {
 
 const harness = (mobile: boolean, mode: 1 | 2 = 2, expanded = false) => {
     const calls: string[] = [];
-    const config = {parentDocTitleClickMode: mode};
+    const config: {parentDocTitleClickMode: number} = {parentDocTitleClickMode: mode};
     const attributes: Record<string, string> = {
         "data-type": "navigation-file", "data-node-id": "doc",
     };
     const item = {id: "doc", notebookId: "box", occurrenceKey: "box/doc", path: "/doc.sy", subFileCount: 4};
     const expansion = {value: expanded};
     const row = {isConnected: true, getAttribute: (key: string) => attributes[key],
-        dataset: {treeKey: "box/doc"}};
+        dataset: {treeKey: "box/doc"}, tagName: "LI", isEqualNode: () => false, classList: {contains: () => false},
+        closest: (selector: string): unknown => selector.startsWith("li[data-tree-key") ? row : null,
+        setAttribute: (key: string, value: string) => { attributes[key] = value; }};
     const text = {tagName: "SPAN", parentElement: row, closest: (selector: string) => selector.startsWith("li[") ? row : text,
         classList: {contains: (name: string) => name === "b3-list-item__text"}, isEqualNode: () => false};
     const event = {target: text, button: 0, preventDefault() {}, stopPropagation() {}};
@@ -51,7 +53,7 @@ const harness = (mobile: boolean, mode: 1 | 2 = 2, expanded = false) => {
     const parentDocClick = new ParentDocClick();
     const toggle = () => { parentDocClick.cancel(); calls.push("toggle"); };
     const panel = {
-        element: {}, app: {}, parentDocClick,
+        element: {querySelector: (): null => null}, app: {}, parentDocClick,
         setCurrent() {}, toggleLeaf: toggle, toggleTreeItem: toggle,
         docTree: {
             getItemFromElement: () => item,
@@ -70,11 +72,12 @@ const harness = (mobile: boolean, mode: 1 | 2 = 2, expanded = false) => {
         window: {siyuan: {config: {fileTree: config}, menus: {menu: {remove() {}}}}},
         getDocTreeItem: () => item,
         options: {app: {}, tab: {panelElement: {}}}, Constants: {SIYUAN_APPID: "app"},
-        isNotCtrl: () => true, isPhablet: () => false, setPanelFocus() {},
+        isNotCtrl: () => true, isOnlyMeta: () => false, isPhablet: () => false, setPanelFocus() {},
         openFileById: () => calls.push("open"), openMobileFileById: () => calls.push("open"),
     });
     return {calls, config, attributes, item, row, expansion,
         click: () => click.call(panel, ...(mobile ? [row, "box"] : [event])),
+        clickRow: () => click.call(panel, {...event, target: row}),
         resolve: (code = 0) => resolveRequest({...response, code})};
 };
 
@@ -89,6 +92,33 @@ test("desktop and mobile titles toggle immediately in expand-only mode", () => {
             assert.equal(h.calls.includes("request"), false);
         }
     }
+});
+
+test("desktop clicks beside a parent title toggle it like clicks on the title", () => {
+    for (const expanded of [false, true]) {
+        const h = harness(false, 1, expanded);
+        h.clickRow();
+        assert.deepEqual(h.calls, ["toggle"]);
+    }
+});
+
+test("desktop double clicks can combine the title and the space beside it", () => {
+    for (const clicks of [["clickRow", "clickRow"], ["click", "clickRow"], ["clickRow", "click"]] as const) {
+        const h = harness(false, 2);
+        clicks.forEach(name => h[name]());
+        assert.deepEqual(h.calls, ["request", "open"], clicks.join(", "));
+    }
+});
+
+test("desktop clicks beside a title still open documents that do not expand", () => {
+    const childless = harness(false, 1);
+    childless.item.subFileCount = 0;
+    const openOnClick = harness(false, 1);
+    openOnClick.config.parentDocTitleClickMode = 0;
+    [childless, openOnClick].forEach(h => {
+        h.clickRow();
+        assert.deepEqual(h.calls, ["open"]);
+    });
 });
 
 test("double-click mode prefetches immediately and double clicks discard child responses", async () => {

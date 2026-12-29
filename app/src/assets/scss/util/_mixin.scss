@@ -17,6 +17,15 @@ $field-hover-border: var(--b3-field-hover-border-color, var(--b3-border-color));
   outline-offset: $offset;
 }
 
+@mixin inline-tag {
+  padding-inline: 1px;
+  color: var(--b3-protyle-inline-tag-color);
+
+  &::before {
+    content: "#";
+  }
+}
+
 @mixin protyle-list-action-background($radius: 50%) {
   content: "";
   position: absolute;
@@ -42,6 +51,41 @@ $field-hover-border: var(--b3-field-hover-border-color, var(--b3-border-color));
   box-shadow: $shadow;
   border-radius: var(--b3-border-radius);
   display: flex;
+}
+
+// 只有文字溢出时才启用滚动时间线。滚到末尾后取消渐隐，露出完整的末字。
+@mixin overflow-fade {
+  overflow: hidden;
+  text-overflow: clip;
+
+  @supports (animation-timeline: scroll(self inline)) {
+    animation: overflow-fade step-end;
+    animation-timeline: scroll(self inline);
+
+    &:dir(rtl) {
+      --overflow-fade-direction: to right;
+    }
+  }
+}
+
+// 滚动条隐藏时，只在还有内容的方向渐隐。未溢出时滚动时间线不生效。
+@mixin scroll-fade($axis: inline) {
+  @supports (animation-timeline: scroll(self #{$axis})) {
+    animation: scroll-fade step-end;
+    animation-timeline: scroll(self #{$axis});
+    // 显式设置范围，避免 Chromium 在滚到末尾再缩减内容时保留最后一帧的遮罩。
+    animation-range: 0% 100%;
+
+    @if $axis == block {
+      --scroll-fade-start: to top;
+      --scroll-fade-end: to bottom;
+    } @else {
+      &:where(:dir(rtl)) {
+        --scroll-fade-start: to right;
+        --scroll-fade-end: to left;
+      }
+    }
+  }
 }
 
 @mixin text-clamp($line: 2) {

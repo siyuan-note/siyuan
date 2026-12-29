@@ -75,3 +75,52 @@ test("source restoration keeps the original source identity and lifecycle endpoi
     assert.equal(requests[0].data.sourceID, "original-source");
     assert.equal(requests[0].data.action, "restore");
 });
+
+test("only removed sources offer a purge and the confirmed preview is bound to its revision", async () => {
+    const snippet = source.slice(source.indexOf("const addPurgeSourceAction ="), source.indexOf("export const confirmFlashcardSourceRemoval"));
+    const requests: Array<{action: string, sourceID: string, purgeToken?: string, expectedRevision?: string}> = [];
+    const controller = new AbortController();
+    let dialog: {text: string, isDelete: boolean, confirm: () => Promise<boolean>};
+    let action: {disabled: boolean, click: () => Promise<void>};
+    let refreshed = 0;
+    const run = runInNewContext(transpileModule(`${snippet}\naddPurgeSourceAction;`, {
+        compilerOptions: {target: ScriptTarget.ES2021},
+    }).outputText, {
+        window: {siyuan: {config: {readonly: false}, languages: {
+            flashcardPurgeSource: "Delete permanently", flashcardPurgeSourceTip: "Cards ${cards}, reviews ${reviews}",
+        }}},
+        escapeHtml: (text: string) => text.replace("<", "&lt;"),
+        genUUID: () => "operation",
+        confirmDialog: (value: typeof dialog) => { dialog = value; },
+        refreshFlashcardV2Badges: () => {},
+        fetchSyncPost: async (url: string, data: typeof requests[number]) => {
+            assert.equal(url, "/api/flashcard/manageSourceLifecycle");
+            requests.push(data);
+            return {code: 0, data: {sourceRevision: {revisionID: "rev"}, purgePreview: {token: "token", cardCount: 3, reviewCount: 7}}};
+        },
+    });
+    const menu = {addItem: (item: typeof action) => { action = item; }};
+    const open = (sourceStatus: string, hasUnresolvedConflict = false) => run(menu, {
+        card: {sourceID: "source"}, sourceStatus, sourceTitle: "<title>", hasUnresolvedConflict,
+    }, () => { refreshed++; }, controller.signal);
+    open("active");
+    open("orphaned");
+    assert.equal(action, undefined);
+    open("deleted", true);
+    assert.ok(action.disabled);
+    open("deleted");
+    await action.click();
+    assert.equal(requests.length, 1);
+    assert.equal(requests[0].action, "previewPurge");
+    assert.ok(dialog.isDelete);
+    assert.match(dialog.text, /&lt;title>.*Cards 3, reviews 7/);
+    assert.equal(await dialog.confirm(), true);
+    assert.equal(requests[1].sourceID, "source");
+    assert.equal(requests[1].action, "purge");
+    assert.equal(requests[1].purgeToken, "token");
+    assert.equal(requests[1].expectedRevision, "rev");
+    assert.equal(refreshed, 1);
+    controller.abort();
+    assert.equal(await dialog.confirm(), false);
+    assert.equal(requests.length, 2);
+});

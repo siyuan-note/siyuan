@@ -259,6 +259,10 @@ button:focus-visible,
   overscroll-behavior: contain;
   z-index: 4;
 
+  [role="menuitemcheckbox"][aria-checked="false"] .b3-menu__icon--small {
+    visibility: hidden;
+  }
+
   &--workspace .b3-menu__label {
     white-space: nowrap;
     overflow: hidden;
@@ -349,6 +353,16 @@ button:focus-visible,
   inset: 0;
   background: var(--b3-mask-background);
   z-index: 1;
+}
+
+.markdown-tree__heading {
+  flex-shrink: 0;
+  margin: 8px 16px 0;
+  line-height: 1.6;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  user-select: none;
 }
 
 .markdown-tree__notice {
@@ -572,6 +586,30 @@ button:focus-visible,
 .markdown-editor .vditor-wysiwyg > .vditor-reset > h5,
 .markdown-editor .vditor-wysiwyg > .vditor-reset > h6 {
   line-height: 1.25em;
+}
+
+@media (width > 520px) {
+  .markdown-editor--full-width {
+    --markdown-heading-gutter: 44px;
+
+    .vditor-ir .vditor-reset > h1::before,
+    .vditor-ir .vditor-reset > h2::before,
+    .vditor-ir .vditor-reset > h3::before,
+    .vditor-ir .vditor-reset > h4::before,
+    .vditor-ir .vditor-reset > h5::before,
+    .vditor-ir .vditor-reset > h6::before,
+    .vditor-wysiwyg > .vditor-reset > h1::before,
+    .vditor-wysiwyg > .vditor-reset > h2::before,
+    .vditor-wysiwyg > .vditor-reset > h3::before,
+    .vditor-wysiwyg > .vditor-reset > h4::before,
+    .vditor-wysiwyg > .vditor-reset > h5::before,
+    .vditor-wysiwyg > .vditor-reset > h6::before {
+      width: var(--markdown-heading-gutter);
+      margin-left: calc(-1 * var(--markdown-heading-gutter));
+      padding-right: 0;
+      text-align: center;
+    }
+  }
 }
 
 .markdown-footer {

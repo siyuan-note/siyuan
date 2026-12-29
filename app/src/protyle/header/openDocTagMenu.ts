@@ -1,3 +1,6 @@
+import {isMobile} from "../../util/functions";
+import {isLastPointerMouse} from "../../util/touchDragBridge";
+import {appendTagNavigation} from "../../util/tagNavigation";
 import {toggleMenu} from "../../menus/menuToggle";
 import {escapeHtmlTextAndAttr} from "../../util/escape";
 import {MenuItem} from "../../menus/Menu";
@@ -8,19 +11,17 @@ import {setPosition} from "../../util/setPosition";
 import {encodeBase64, writeText} from "../util/compatibility";
 import {removeZWJ} from "../util/normalizeText";
 import {hasClosestByClassName} from "../util/hasClosest";
-import {openGlobalSearch} from "../../search/util";
 import {
     buildSemanticInlineHTML,
     getSemanticInlineVisibleText,
     transformSemanticInlineHTML
 } from "../util/inlineElementMarker";
 
-interface IOpenDocTagMenuOptions {
+interface IDocTagMenuOptions {
     protyle: IProtyle;
-    tagElement: HTMLElement;
-    position: IPosition;
-    update: (tag: string) => void;
-    remove: () => void;
+    tagsElement: HTMLElement;
+    update: (oldTag: string, tag: string) => void;
+    remove: (tag: string) => void;
 }
 
 const copyTag = async (protyle: IProtyle, tag: string) => {
@@ -39,33 +40,79 @@ const copyTag = async (protyle: IProtyle, tag: string) => {
     }
 };
 
-export const openDocTagMenu = (options: IOpenDocTagMenuOptions) => {
+export const bindDocTagMenu = (options: IDocTagMenuOptions) => {
+    const {tagsElement, protyle} = options;
+    let press: {tag: HTMLElement, touch: Touch, time: number};
+    tagsElement.addEventListener("contextmenu", event => {
+        press = undefined;
+        const tag = (event.target as Element).closest<HTMLElement>(".b3-chip");
+        if (event.shiftKey || protyle.disabled || !tag || !tagsElement.contains(tag)) {
+            return;
+        }
+        event.preventDefault();
+        event.stopPropagation();
+        openDocTagMenu(options, tag, {x: event.clientX, y: event.clientY});
+    });
+    if (!isMobile()) {
+        return;
+    }
+    // 文档标签由拖动桥接处理，原生长按菜单会被拦截，松手时再区分长按和排序。
+    tagsElement.addEventListener("touchstart", event => {
+        const tag = event.target as HTMLElement;
+        press = !protyle.disabled && event.touches.length === 1 && tag.matches(".b3-chip") && !isLastPointerMouse() ?
+            {tag, touch: event.touches[0], time: event.timeStamp} : undefined;
+    }, {passive: true});
+    tagsElement.addEventListener("touchcancel", () => {
+        press = undefined;
+    });
+    tagsElement.addEventListener("touchend", event => {
+        const start = press;
+        press = undefined;
+        const end = event.changedTouches[0];
+        if (!start || event.defaultPrevented || event.touches.length || !end || end.identifier !== start.touch.identifier ||
+            event.timeStamp - start.time < Constants.TIMEOUT_LONGPRESS || window.siyuan.touchDragActive ||
+            Math.abs(end.clientX - start.touch.clientX) >= Constants.SIZE_DRAG_THRESHOLD ||
+            Math.abs(end.clientY - start.touch.clientY) >= Constants.SIZE_DRAG_THRESHOLD ||
+            protyle.disabled || !tagsElement.contains(start.tag)) {
+            return;
+        }
+        event.preventDefault();
+        openDocTagMenu(options, start.tag, {x: end.clientX, y: end.clientY});
+    }, {passive: false});
+};
+
+const openDocTagMenu = (options: IDocTagMenuOptions, tagElement: HTMLElement, position: IPosition) => {
+    const mobile = isMobile();
     toggleMenu({
-        target: options.tagElement,
+        target: tagElement,
+        toggle: !mobile,
         build: (_menu, session) => {
-            const tagName = getSemanticInlineVisibleText(options.tagElement).trim();
+            const tagName = getSemanticInlineVisibleText(tagElement).trim();
             let inputElement: HTMLInputElement;
             let skipUpdate = false;
             window.siyuan.menus.menu.removeCB = () => {
-                if (!skipUpdate) {
-                    options.update(inputElement.value.trim());
+                if (!skipUpdate && !options.protyle.disabled && options.tagsElement.contains(tagElement)) {
+                    options.update(tagName, inputElement.value.trim());
                 }
             };
             window.siyuan.menus.menu.element.setAttribute("data-name", Constants.MENU_DOC_TAG);
+            const suggestions = mobile ? '<div class="fn__none b3-list b3-list--background"></div>' :
+                '<div class="fn__none b3-list fn__flex-1 b3-list--background protyle-hint" style="position: fixed"></div>';
             window.siyuan.menus.menu.append(new MenuItem({
                 id: "tag",
                 iconHTML: "",
                 type: "readonly",
-                label: `<input ${Constants.ATTRIBUTE_MENU_KEYMAP}="true" class="b3-text-field fn__block" style="margin: 4px 0" placeholder="${window.siyuan.languages.tag}">
-        <div class="fn__none b3-list fn__flex-1 b3-list--background protyle-hint" style="position: fixed"></div>`,
+                label: `<input ${Constants.ATTRIBUTE_MENU_KEYMAP}="true" class="b3-text-field fn__block" style="margin: 4px 0" placeholder="${window.siyuan.languages.tag}">${suggestions}`,
                 bind(element) {
                     const listElement = element.querySelector(".b3-list") as HTMLElement;
                     inputElement = element.querySelector("input");
                     inputElement.value = tagName;
                     const renderTagList = () => {
                         genTagList(listElement, inputElement.value.trim());
-                        const inputRect = inputElement.getBoundingClientRect();
-                        setPosition(listElement, inputRect.right + 8, inputRect.top, inputRect.height);
+                        if (!mobile) {
+                            const inputRect = inputElement.getBoundingClientRect();
+                            setPosition(listElement, inputRect.right + 8, inputRect.top, inputRect.height);
+                        }
                     };
                     inputElement.addEventListener("compositionend", renderTagList);
                     inputElement.addEventListener("input", (event: InputEvent) => {
@@ -79,8 +126,11 @@ export const openDocTagMenu = (options: IOpenDocTagMenuOptions) => {
                             return;
                         }
                         if (!listElement.classList.contains("fn__none")) {
-                            upDownHint(listElement, event);
-                            if (event.key === "Enter" || event.key === "Escape") {
+                            event.stopPropagation();
+                            if (event.key === "ArrowUp" || event.key === "ArrowDown") {
+                                upDownHint(listElement, event);
+                            } else if (event.key === "Enter" || event.key === "Escape") {
+                                event.preventDefault();
                                 listElement.classList.add("fn__none");
                             }
                             if (event.key === "Enter") {
@@ -90,8 +140,6 @@ export const openDocTagMenu = (options: IOpenDocTagMenuOptions) => {
                                         currentElement.querySelector("mark").textContent.trim() : currentElement.textContent.trim();
                                 }
                             }
-                            event.preventDefault();
-                            event.stopPropagation();
                             return;
                         }
                         if (event.key === "Enter") {
@@ -115,15 +163,7 @@ export const openDocTagMenu = (options: IOpenDocTagMenuOptions) => {
                 }
             }).element);
             window.siyuan.menus.menu.append(new MenuItem({id: "separator_1", type: "separator"}).element);
-            window.siyuan.menus.menu.append(new MenuItem({
-                id: "search",
-                label: window.siyuan.languages.search,
-                accelerator: window.siyuan.languages.click,
-                icon: "iconSearch",
-                click() {
-                    openGlobalSearch(options.protyle.app, `#${tagName}#`, false, {method: 0});
-                }
-            }).element);
+            appendTagNavigation(options.protyle.app, tagName);
             window.siyuan.menus.menu.append(new MenuItem({
                 id: "rename",
                 label: window.siyuan.languages.rename,
@@ -148,13 +188,18 @@ export const openDocTagMenu = (options: IOpenDocTagMenuOptions) => {
                 icon: "iconTrashcan",
                 click() {
                     skipUpdate = true;
-                    options.remove();
+                    if (!options.protyle.disabled && options.tagsElement.contains(tagElement)) {
+                        options.remove(tagName);
+                    }
                 }
             }).element);
-            session.show(() => window.siyuan.menus.menu.popup(options.position));
-            inputElement.focus();
-            inputElement.select();
-
+            if (mobile) {
+                session.show(() => window.siyuan.menus.menu.fullscreen());
+            } else {
+                session.show(() => window.siyuan.menus.menu.popup(position));
+                inputElement.focus();
+                inputElement.select();
+            }
         },
     });
 };

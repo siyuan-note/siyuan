@@ -1,9 +1,24 @@
 import {Constants, TAG_SORT_MANUAL} from "../../constants";
+import {showMessage} from "../../dialog/message";
+import {confirmCollectionRemoval} from "../../protyle/util/collectionRemoval";
 import {escapeHtml} from "../../util/escape";
 import {fetchSyncPost} from "../../util/fetch";
 import {getTreeItemTailHTML} from "../../util/treeItemTail";
 import {getDocTreeWindow} from "./docTree/DocTreeModel";
 import {filterTagData, getTagFilterKeywords} from "./tagFilter";
+
+// 批量接口单次最多接收 100 个标签，不能拆分事务，否则会影响数据库清理预览和撤销。
+const maxSelectedTags = 100;
+
+export const getTagSelectionHTML = (mobile: boolean) => {
+    if (window.siyuan.config.readonly) {
+        return "";
+    }
+    const icon = mobile ? "toolbar__button" : "block__icon ariaLabel";
+    return `<button type="button" class="${icon}" data-type="selectTags" data-position="north" aria-label="${window.siyuan.languages.multiSelect}" aria-pressed="false"><svg><use xlink:href="#iconCheck"></use></svg></button>
+    <span class="counter fn__none" data-tag-count aria-live="polite"></span>
+    <button type="button" class="${icon} fn__none" data-type="removeTags" data-position="north" aria-label="${window.siyuan.languages.delete}"><svg><use xlink:href="#iconTrashcan"></use></svg></button>`;
+};
 
 interface ITagRow {
     label: string;
@@ -37,6 +52,10 @@ export class TagTree {
     private moving = false;
     private disposed = false;
     private selected: string;
+    private checked: Set<string>;
+    private removing = false;
+    private readonly selectButton: HTMLButtonElement;
+    private readonly removeButton: HTMLButtonElement;
     private drag: {source: ITagRow; x: number; y: number; ghost?: HTMLElement};
     private drop: ITagDrop;
     private dragFrame = 0;
@@ -45,11 +64,17 @@ export class TagTree {
         element: HTMLElement;
         input: HTMLInputElement;
         mobile?: boolean;
-        open: (label: string) => void;
+        open: (label: string, event: MouseEvent) => void;
         menu: (element: HTMLElement, event: MouseEvent, label: string) => void;
         setLoading: (loading: boolean) => void;
     }) {
         const element = options.element;
+        const header = options.input.parentElement;
+        this.selectButton = header.querySelector('[data-type="selectTags"]');
+        this.removeButton = header.querySelector('[data-type="removeTags"]');
+        this.selectButton?.addEventListener("click", () => this.toggleSelection());
+        this.removeButton?.addEventListener("click", () => { void this.removeChecked(); });
+        header.addEventListener("keydown", this.keydown);
         this.rowHeight = options.mobile ? 37 : 30;
         element.classList.add("tag-tree");
         this.list = document.createElement("ul");
@@ -73,6 +98,66 @@ export class TagTree {
         this.disposed = true;
         this.cancelDrag();
         this.observer.disconnect();
+    }
+
+    private toggleSelection() {
+        if (this.removing || this.disposed || (!this.checked && window.siyuan.config.readonly)) {
+            return;
+        }
+        this.cancelDrag();
+        this.checked = this.checked ? undefined : new Set();
+        const active = !!this.checked;
+        this.selectButton.setAttribute("aria-pressed", String(active));
+        this.selectButton.setAttribute("aria-label", active ? window.siyuan.languages.cancel : window.siyuan.languages.multiSelect);
+        this.selectButton.querySelector("use").setAttribute("href", active ? "#iconClose" : "#iconCheck");
+        this.options.input.parentElement.querySelector("[data-tag-tools]").classList.toggle("fn__none", active);
+        this.renderSelection();
+    }
+
+    private renderSelection() {
+        const count = this.options.input.parentElement.querySelector("[data-tag-count]");
+        count.classList.toggle("fn__none", !this.checked);
+        count.textContent = this.checked ? `${this.checked.size}/${maxSelectedTags}` : "";
+        this.removeButton.classList.toggle("fn__none", !this.checked?.size);
+        this.selectButton.disabled = this.removing;
+        this.removeButton.disabled = this.removing;
+        this.render();
+    }
+
+    private async removeChecked() {
+        if (!this.checked?.size || this.removing || this.disposed || window.siyuan.config.readonly) {
+            return;
+        }
+        this.removing = true;
+        this.renderSelection();
+        const labels = Array.from(this.checked);
+        let removed = false;
+        try {
+            const preview = await fetchSyncPost("/api/tag/previewTagRemoval", {labels});
+            if (preview.code !== 0 || this.disposed || window.siyuan.config.readonly) {
+                return;
+            }
+            const list = labels.map(label => `<li>${escapeHtml(label)}</li>`).join("");
+            const collections = await confirmCollectionRemoval(preview.data, `<ul class="tag-tree__removal">${list}</ul>`);
+            if (collections === null || this.disposed || window.siyuan.config.readonly) {
+                return;
+            }
+            const response = await fetchSyncPost("/api/tag/batchRemoveTag", {labels, collections});
+            removed = response.code === 0;
+        } catch (error) {
+            console.error(error);
+            showMessage(window.siyuan.languages.confirmActionFailed);
+        } finally {
+            this.removing = false;
+            if (!this.disposed) {
+                if (removed) {
+                    this.toggleSelection();
+                    void this.update();
+                } else {
+                    this.renderSelection();
+                }
+            }
+        }
     }
 
     public async update() {
@@ -139,7 +224,7 @@ export class TagTree {
     }
 
     private get canReorder() {
-        return !this.disposed && !this.filterValue && !window.siyuan.config.readonly &&
+        return !this.checked && !this.disposed && !this.filterValue && !window.siyuan.config.readonly &&
             this.sort === TAG_SORT_MANUAL && this.sort === window.siyuan.config.tag.sort;
     }
 
@@ -255,12 +340,13 @@ export class TagTree {
             node.removeAttribute("draggable");
             node.removeAttribute("tabindex");
         }
-        const menu = window.siyuan.config.readonly ? "" :
+        const menu = this.checked || window.siyuan.config.readonly ? "" :
             '<span class="b3-list-item__action" data-tag-menu><svg><use xlink:href="#iconMore"></use></svg></span>';
         const count = item.count ? '<span class="counter">' + item.count + "</span>" : "";
         const text = '<span class="b3-list-item__text ariaLabel" data-position="parentE">' + escapeHtml(item.name) + "</span>";
         const html = '<span class="b3-list-item__toggle' + (expandable ? " b3-list-item__toggle--hl" : " fn__hidden") + '">' +
             '<svg class="b3-list-item__arrow"><use xlink:href="#iconRight"></use></svg></span>' +
+            (this.checked ? '<input type="checkbox" class="fn__flex-shrink"><span class="fn__space"></span>' : "") +
             text + getTreeItemTailHTML(count, menu, mobile);
         if (this.markup.get(node) !== html) {
             node.innerHTML = html;
@@ -268,7 +354,14 @@ export class TagTree {
         }
         node.querySelector(".b3-list-item__arrow").classList.toggle("b3-list-item__arrow--open", open);
         node.style.setProperty("--file-tree-depth", String(item.depth));
-        node.classList.toggle("b3-list-item--focus", this.selected === label);
+        if (this.checked) {
+            const checkbox = node.querySelector("input");
+            checkbox.setAttribute("aria-label", label);
+            checkbox.checked = this.checked.has(label);
+            // 只有子标签的路径节点没有自身标签，不能当作整组删除。
+            checkbox.disabled = !item.count || this.removing || (!checkbox.checked && this.checked.size >= maxSelectedTags);
+        }
+        node.classList.toggle("b3-list-item--focus", this.checked ? this.checked.has(label) : this.selected === label);
         node.classList.toggle("dragover__top", this.drop?.label === label && this.drop.position === "before");
         node.classList.toggle("dragover__bottom", this.drop?.label === label && this.drop.position === "after");
         return node;
@@ -287,12 +380,21 @@ export class TagTree {
         }
         const label = node.dataset.label;
         if (target.closest(".b3-list-item__toggle--hl") && !window.siyuan.ctrlIsPressed && !window.siyuan.altIsPressed) {
-            this.selected = label;
+            if (!this.checked) {
+                this.selected = label;
+            }
             if (!this.folded.delete(label)) {
                 this.folded.add(label);
             }
             this.rebuild();
             event.preventDefault();
+        } else if (this.checked) {
+            if (!node.querySelector("input").disabled && !window.siyuan.config.readonly) {
+                if (!this.checked.delete(label)) {
+                    this.checked.add(label);
+                }
+                this.renderSelection();
+            }
         } else if (target.closest("[data-tag-menu]")) {
             this.options.menu(node, event, label);
             event.preventDefault();
@@ -300,13 +402,13 @@ export class TagTree {
         } else {
             this.selected = label;
             this.render();
-            this.options.open(label);
+            this.options.open(label, event);
         }
     };
 
     private contextMenu = (event: MouseEvent) => {
         const node = this.getRow(event.target as Element);
-        if (node && !window.siyuan.config.readonly && !this.drag) {
+        if (node && !this.checked && !window.siyuan.config.readonly && !this.drag) {
             this.options.menu(node, event, node.dataset.label);
             event.preventDefault();
             event.stopPropagation();
@@ -314,6 +416,12 @@ export class TagTree {
     };
 
     private keydown = (event: KeyboardEvent) => {
+        if (event.key === "Escape" && this.checked && event.target !== this.options.input) {
+            this.toggleSelection();
+            this.selectButton.focus();
+            event.stopPropagation();
+            return;
+        }
         if (event.key === "Escape" && this.drag) {
             this.cancelDrag();
             event.stopPropagation();

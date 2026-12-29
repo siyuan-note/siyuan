@@ -1,7 +1,7 @@
 import {toggleMenu} from "../../menus/menuToggle";
 import {bindPanelSearch} from "../../layout/dock/panelSearch";
-import {TagTree} from "../../layout/dock/TagTree";
-import {popSearch} from "../menu/search";
+import {getTagSelectionHTML, TagTree} from "../../layout/dock/TagTree";
+import {openTagTarget} from "../../util/tagNavigation";
 import type {App} from "../../index";
 import {openTagMenu} from "../../menus/tag";
 import {appendTagSortMenu} from "../../layout/dock/tagSortMenu";
@@ -19,14 +19,18 @@ export class MobileTags {
         ${window.siyuan.languages.tag}
     </div>
     <span class="fn__space"></span>
-    <input spellcheck="false" class="b3-text-field search__label fn__none fn__size200" placeholder="${window.siyuan.languages.searchPlaceholder}" />
+    <input spellcheck="false" class="b3-text-field search__label fn__none" placeholder="${window.siyuan.languages.searchPlaceholder}" />
     <svg data-type="search" class="toolbar__icon"><use xlink:href='#iconSearch'></use></svg>
-    <span class="fn__space"></span>
-    <svg data-type="expand" class="toolbar__icon"><use xlink:href="#iconExpand"></use></svg>
-    <span class="fn__space"></span>
-    <svg data-type="collapse" class="toolbar__icon"><use xlink:href="#iconContract"></use></svg>
     <span class="fn__space${window.siyuan.config.readonly ? " fn__none" : ""}"></span>
-    <svg data-type="sort" class="toolbar__icon${window.siyuan.config.readonly ? " fn__none" : ""}"><use xlink:href="#iconSort"></use></svg>
+    ${getTagSelectionHTML(true)}
+    <div class="fn__flex" data-tag-tools>
+        <span class="fn__space"></span>
+        <svg data-type="expand" class="toolbar__icon"><use xlink:href="#iconExpand"></use></svg>
+        <span class="fn__space"></span>
+        <svg data-type="collapse" class="toolbar__icon"><use xlink:href="#iconContract"></use></svg>
+        <span class="fn__space${window.siyuan.config.readonly ? " fn__none" : ""}"></span>
+        <svg data-type="sort" class="toolbar__icon${window.siyuan.config.readonly ? " fn__none" : ""}"><use xlink:href="#iconSort"></use></svg>
+    </div>
 </div>
 <div class="fn__flex-1 tagList"></div>
 <div class="fn__loading" style="left:0"><span class="b3-loading b3-loading--large" aria-hidden="true"></span></div>`;
@@ -41,16 +45,8 @@ export class MobileTags {
             element: this.element.querySelector<HTMLElement>(".tagList"),
             input: inputElement,
             mobile: true,
-            open: label => popSearch(app, {
-                hasReplace: false,
-                method: 0,
-                hPath: "",
-                idPath: [],
-                k: `#${label}#`,
-                r: "",
-                page: 1,
-            }),
-            menu: openTagMenu,
+            open: (label, event) => openTagTarget(app, label, event),
+            menu: (element, event, label) => openTagMenu(element, event, label, app),
             setLoading: loading => loadingElement.classList.toggle("fn__none", !loading),
         });
         this.element.addEventListener("click", (event) => {

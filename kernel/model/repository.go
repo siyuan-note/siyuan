@@ -14,7 +14,6 @@ import (
 	"errors"
 	"fmt"
 	"math"
-	mathRand "math/rand"
 	"mime"
 	"net/url"
 	"os"
@@ -70,125 +69,63 @@ var (
 	purgeCancel   context.CancelFunc
 )
 
+// 同步后的任务和定时任务可能同时到达。取消只发信号，任务退出前仍占有清理资格。
+func beginAutoPurge(cron bool) context.Context {
+	purgeCancelMu.Lock()
+	defer purgeCancelMu.Unlock()
+	if purgeCancel != nil || cron && !autoPurgeRepoAfterFirstSync || time.Since(lastAutoPurgeRepo) < 6*time.Hour {
+		return nil
+	}
+	// 退出开始后不再注册新任务，以免错过 closeKernel 发出的取消信号。
+	if !exitLock.TryLock() {
+		return nil
+	}
+	defer exitLock.Unlock()
+	if util.IsExiting.Load() {
+		return nil
+	}
+	autoPurgeRepoAfterFirstSync = true
+	var ctx context.Context
+	ctx, purgeCancel = context.WithCancel(context.Background())
+	return ctx
+}
+
 func autoPurgeRepo(cron bool) {
-	confRepoReadSnapshot := Conf.LoadRepo()
+	ctx := beginAutoPurge(cron)
+	if ctx == nil {
+		return
+	}
+	defer func() {
+		purgeCancelMu.Lock()
+		purgeCancel()
+		purgeCancel = nil
+		lastAutoPurgeRepo = time.Now()
+		purgeCancelMu.Unlock()
+	}()
 
 	assetDownloadSourceMu.RLock()
 	defer assetDownloadSourceMu.RUnlock()
-	if cron && !autoPurgeRepoAfterFirstSync {
+	if ctx.Err() != nil {
 		return
 	}
-	if time.Since(lastAutoPurgeRepo) < 6*time.Hour {
+	settings := Conf.LoadRepo()
+	if len(settings.Key) == 0 {
 		return
 	}
-
-	autoPurgeRepoAfterFirstSync = true
-	defer func() {
-		lastAutoPurgeRepo = time.Now()
-	}()
-
-	if 1 > len(confRepoReadSnapshot.Key) {
-		return
-	}
-
 	repo, err := newRepositoryWithAssetSourceLocked()
 	if err != nil {
 		return
 	}
-
-	now := time.Now()
-
-	dateGroupedIndexes := map[string][]*entity.Index{} // 按照日期分组
-	// 收集指定日期内需要保留的索引
-	var date string
-	page := 1
-	for {
-		indexes, pageCount, _, err := repo.GetIndexes(page, 512)
-		if nil != err {
-			logging.LogErrorf("get data repo index logs failed: %s", err)
-			return
-		}
-		if 1 > len(indexes) {
-			break
-		}
-
-		tooOld := false
-		for _, index := range indexes {
-			if now.UnixMilli()-index.Created <= int64(confRepoReadSnapshot.IndexRetentionDays)*24*60*60*1000 {
-				date = time.UnixMilli(index.Created).Format("2006-01-02")
-				if _, ok := dateGroupedIndexes[date]; !ok {
-					dateGroupedIndexes[date] = []*entity.Index{}
-				}
-				dateGroupedIndexes[date] = append(dateGroupedIndexes[date], index)
-			} else {
-				tooOld = true
-				break
-			}
-		}
-		if tooOld {
-			break
-		}
-		page++
-		if page > pageCount {
-			break
-		}
+	if _, err = repo.PurgeWithRetention(ctx, settings.IndexRetentionDays, settings.RetentionIndexesDaily); err != nil {
+		logging.LogErrorf("auto purge data repo failed: %s", err)
 	}
-
-	todayDate := now.Format("2006-01-02")
-	// 过滤出每日需要保留的索引
-	var retentionIndexIDs []string
-	for date, indexes := range dateGroupedIndexes {
-		if len(indexes) <= confRepoReadSnapshot.RetentionIndexesDaily || todayDate == date {
-			for _, index := range indexes {
-				retentionIndexIDs = append(retentionIndexIDs, index.ID)
-			}
-			continue
-		}
-
-		keepIndexes := hashset.New()
-		keepIndexes.Add(indexes[0]) // 每天最后一个固定保留
-		// 随机保留指定数量的索引
-		for i := 0; i < confRepoReadSnapshot.RetentionIndexesDaily*7; i++ {
-			keepIndexes.Add(indexes[mathRand.Intn(len(indexes)-1)])
-			if keepIndexes.Size() >= confRepoReadSnapshot.RetentionIndexesDaily {
-				break
-			}
-		}
-
-		for _, keepIndex := range keepIndexes.Values() {
-			retentionIndexIDs = append(retentionIndexIDs, keepIndex.(*entity.Index).ID)
-		}
-	}
-
-	retentionIndexIDs = gulu.Str.RemoveDuplicatedElem(retentionIndexIDs)
-	if 3 > len(retentionIndexIDs) {
-		logging.LogInfof("no index to purge [ellapsed=%.2fs]", time.Since(now).Seconds())
-		return
-	}
-
-	purgeCancelMu.Lock()
-	var ctx context.Context
-	ctx, purgeCancel = context.WithCancel(context.Background())
-	cancelCtx := ctx
-	purgeCancelMu.Unlock()
-	defer func() {
-		purgeCancelMu.Lock()
-		if nil != purgeCancel {
-			purgeCancel()
-			purgeCancel = nil
-		}
-		purgeCancelMu.Unlock()
-	}()
-
-	_, err = repo.Purge(cancelCtx, retentionIndexIDs...)
 }
 
 func cancelPurge() {
 	purgeCancelMu.Lock()
 	defer purgeCancelMu.Unlock()
-	if nil != purgeCancel {
+	if purgeCancel != nil {
 		purgeCancel()
-		purgeCancel = nil
 	}
 }
 
@@ -1490,7 +1427,7 @@ func prepareRepoCheckout(repo *dejavu.Repo) (*syncCheckoutTask, error) {
 	prepare := func() error { return checkout.prepareWriteProtection(false) }
 	repo.SetCheckoutHooks(dejavu.CheckoutHooks{
 		Context: checkout.ctx, Apply: prepare, Before: checkCheckoutSpace,
-		Preflight: documentAddressingPreflight(repo),
+		Preflight: documentAddressingPreflight(repo), ReloadIgnoreLines: getSyncIgnoreLines,
 	})
 	if err := prepare(); err != nil {
 		checkout.finish(repo, &err)
@@ -1509,11 +1446,18 @@ func checkoutRepoSnapshot(repo *dejavu.Repo, id string, refresh func(error)) err
 		dejavu.IndexOptions{FullCheck: true}); err != nil {
 		return &dejavu.CheckoutError{Stage: "backup", Err: err}
 	}
-	upserts, removes, err := repo.Checkout(id, ctx)
+	var err error
+	beforePetals, changes := getPetals(), &dejavu.MergeResult{}
+	keepPetalsDuringCheckout(func() bool {
+		changes.Upserts, changes.Removes, err = repo.Checkout(id, ctx)
+		return err == nil
+	})
 	if err == nil || !repoCheckoutFailedBeforeApply(err) {
-		memorySyncSourcesChanged(&dejavu.MergeResult{Upserts: upserts, Removes: removes})
-		themes, icons := appearanceChangedPackages(&dejavu.MergeResult{Upserts: upserts, Removes: removes})
+		memorySyncSourcesChanged(changes)
+		themes, icons := appearanceChangedPackages(changes)
 		refreshAppearancePackages(themes, icons)
+		calcPetalDiff(beforePetals, changes)
+		reloadKernelPlugins(changes)
 		refresh(err)
 	}
 	return err
@@ -2092,18 +2036,18 @@ func syncRepoDownloadWithDecision(decisions []SyncSourceDecision) (err error) {
 	}
 
 	logging.LogInfof("downloading data repo [device=%s, kernel=%s, provider=%d, mode=%s/%t]", Conf.System.Load().ID, KernelID, Conf.Sync.Load().Provider, "d", true)
-	passwordRecovery, err := preparePasswordRecoveryDownload(repo)
+	recoveryRules, err := passwordRecoveryDownloadRules()
 	if err != nil {
 		return err
 	}
 	start := time.Now()
 	defer reportSyncCompletion(start, &err)
-	checkoutTask := startSyncCheckout(repo)
+	checkoutTask := startSyncCheckout(repo, recoveryRules...)
 	defer checkoutTask.finish(repo, &err)
+	if checkoutTask == nil && (len(recoveryRules) > 0 || len(decisions) > 0) {
+		return errSyncCheckoutBusy
+	}
 	if len(decisions) > 0 {
-		if checkoutTask == nil {
-			return errSyncCheckoutBusy
-		}
 		if err = checkoutTask.prepareApply(); err != nil {
 			return
 		}
@@ -2134,10 +2078,16 @@ func syncRepoDownloadWithDecision(decisions []SyncSourceDecision) (err error) {
 	if err = applySyncSourceDecision(syncContext, decisions); err != nil {
 		return
 	}
-	mergeResult, trafficStat, err := repo.SyncDownload(syncContext)
+	var mergeResult *dejavu.MergeResult
+	var trafficStat *dejavu.TrafficStat
+	keepPetalsDuringCheckout(func() bool {
+		mergeResult, trafficStat, err = repo.SyncDownload(syncContext)
+		return err == nil
+	})
 	cloudElapsed := time.Since(cloudStart)
 	elapsed := time.Since(start)
 	if err != nil {
+		indexInterruptedSyncHistory(mergeResult)
 		planSyncAfter(fixSyncInterval)
 
 		logging.LogErrorf("sync data repo download failed: %s", err)
@@ -2157,7 +2107,7 @@ func syncRepoDownloadWithDecision(decisions []SyncSourceDecision) (err error) {
 	calcPetalDiff(beforeSyncPetals, mergeResult)
 	postProcessStart := time.Now()
 	err = processAssetSyncMergeResult(repo, false, true, mergeResult, trafficStat, "d", elapsed)
-	if passwordRecovery {
+	if len(recoveryRules) > 0 {
 		// Reapply the retained envelopes to notebooks brought back by download.
 		// Final backup authentication still requires the user's new password.
 		notebookCryptoMu.Lock()
@@ -2268,7 +2218,7 @@ func syncRepoUploadWithDecision(decisions []SyncSourceDecision) (err error) {
 
 var isBootSyncing = atomic.Bool{}
 
-func bootSyncRepo(complete func(error)) (scheduled bool, err error) {
+func bootSyncRepo(complete func(bool, error)) (scheduled bool, err error) {
 	if err = checkDataImportRecovery(); err != nil {
 		return
 	}
@@ -2322,7 +2272,7 @@ func bootSyncRepo(complete func(error)) (scheduled bool, err error) {
 		start := time.Now()
 		syncContext := newSyncContext()
 		cloudLatest, cloudLatestErr = repo.GetCloudLatestFast(syncContext)
-		if nil != cloudLatestErr && !errors.Is(cloudLatestErr, cloud.ErrCloudObjectNotFound) {
+		if nil != cloudLatestErr {
 			logging.LogErrorf("download cloud latest failed: %s", cloudLatestErr)
 		}
 
@@ -2331,16 +2281,30 @@ func bootSyncRepo(complete func(error)) (scheduled bool, err error) {
 	waitGroup.Wait()
 	if nil != indexErr {
 		err = indexErr
-	} else if nil != cloudLatestErr && !errors.Is(cloudLatestErr, cloud.ErrCloudObjectNotFound) {
+	} else if nil != cloudLatestErr {
 		err = cloudLatestErr
+	} else if cloudLatest == nil {
+		err = cloud.ErrCloudCheckFailed
 	}
 
-	var fetchedFiles []*entity.File
+	// 仅有删除或本地有待上传的变更时也可能无需下载文件记录。只在已应用的同步点仍与两端匹配时跳过合并，
+	// 包括旧设备隐藏配置后，两端分别保留了不同清单的情况。
+	var upToDate bool
+	if err == nil {
+		var local *entity.Index
+		local, err = repo.Latest()
+		if err == nil && local != nil && cloudLatest.ID != "" {
+			upToDate, err = syncCloudAlreadyApplied(repo.Path, local.ID)
+			if err == nil && upToDate {
+				upToDate, err = repo.SyncViewVerified(local, cloudLatest)
+			}
+		}
+	}
 	var prefetchTraffic *dejavu.DownloadTrafficStat
-	if nil == err {
+	syncContext := newSyncContext()
+	if err == nil && !upToDate && cloudLatest.ID != "" {
 		start := time.Now()
-		syncContext := newSyncContext()
-		fetchedFiles, prefetchTraffic, err = repo.GetSyncCloudFilesWithTraffic(cloudLatest, syncContext)
+		_, prefetchTraffic, err = repo.GetSyncCloudFilesWithTraffic(cloudLatest, syncContext)
 		logging.LogInfof("boot get sync cloud files elapsed [%.2fs]", time.Since(start).Seconds())
 	}
 
@@ -2357,24 +2321,23 @@ func bootSyncRepo(complete func(error)) (scheduled bool, err error) {
 		return
 	}
 
-	if 1 > len(fetchedFiles) {
+	if upToDate {
 		cleanupSyncedBoxResiduals(nil)
-	}
-
-	if 0 < len(fetchedFiles) {
+	} else {
 		scheduled = true
 		go func() {
 			defer logging.Recover()
 			// 预取结束后不再用文件标记阻塞初始化，实际应用由 checkout 的保存确认和写保护负责。
 			if waitErr := waitForSyncUI(context.Background(), false, true); waitErr != nil {
-				complete(waitErr)
+				complete(false, waitErr)
 				return
 			}
 
 			lockSync()
 			defer unlockSync()
 			syncErr := errSyncRemoteRequestSkipped
-			defer func() { complete(syncErr) }()
+			var cloudPublished bool
+			defer func() { complete(cloudPublished, syncErr) }()
 			if !checkSync(true, false, false) {
 				return
 			}
@@ -2397,7 +2360,7 @@ func bootSyncRepo(complete func(error)) (scheduled bool, err error) {
 			_, syncErr = indexRepoBeforeCloudSync(context.Background(), repo, nil)
 			indexElapsed := time.Since(indexStart)
 			if nil == syncErr {
-				syncErr = syncIndexedRepoAfterBootWithDNSRetry(repo, syncStart, indexElapsed, prefetchTraffic)
+				cloudPublished, syncErr = syncIndexedRepoAfterBootWithDNSRetry(repo, syncStart, indexElapsed, syncContext, prefetchTraffic)
 			}
 			if syncErr != nil {
 				logging.LogErrorf("boot background sync repo failed: %s", syncErr)
@@ -2503,6 +2466,7 @@ func syncIndexedRepo(repo *dejavu.Repo, exit, byHand bool, start time.Time, inde
 	cloudElapsed := time.Since(cloudStart)
 	elapsed := time.Since(start)
 	if err != nil {
+		indexInterruptedSyncHistory(mergeResult)
 		recordAutoSyncFailure(err)
 		planSyncAfter(fixSyncInterval)
 
@@ -2536,23 +2500,22 @@ func syncIndexedRepo(repo *dejavu.Repo, exit, byHand bool, start time.Time, inde
 		indexElapsed.Seconds(), cloudElapsed.Seconds(), postProcessElapsed.Seconds(), time.Since(start).Seconds(), preflightElapsed.Seconds())
 
 	if !exit {
-		go func() {
+		backgroundRefreshWaitGroup.Go(func() {
 			// 首次数据同步执行完成后再执行索引订正 Index fixing should not be performed before data synchronization https://github.com/siyuan-note/siyuan/issues/10761
 			checkIndex()
 			// 索引订正结束后执行数据仓库清理 Automatic purge for local data repo https://github.com/siyuan-note/siyuan/issues/13091
 			autoPurgeRepo(false)
-		}()
+		})
 	}
 	return
 }
 
-func syncIndexedRepoAfterBootWithDNSRetry(repo *dejavu.Repo, start time.Time, indexElapsed time.Duration, prefetchTraffic *dejavu.DownloadTrafficStat) (err error) {
-	// 启动同步已经读取过云端索引并预取了文件，锁内同步会再次校验最新版本。
-	syncContext := newSyncContext()
+func syncIndexedRepoAfterBootWithDNSRetry(repo *dejavu.Repo, start time.Time, indexElapsed time.Duration, syncContext map[string]any, prefetchTraffic *dejavu.DownloadTrafficStat) (cloudPublished bool, err error) {
+	// 保留启动预取时读取的旧文件版本，锁内再次核对同步来源和云端快照后再复用。
 	syncContext["skipCloudPreflight"] = true
-	_, err = syncIndexedRepo(repo, false, false, start, indexElapsed, syncContext, prefetchTraffic)
+	cloudPublished, err = syncIndexedRepo(repo, false, false, start, indexElapsed, syncContext, prefetchTraffic)
 	if nil != err && flushAndRetryOnDNSError(err) {
-		_, err = syncRepo(false, false)
+		cloudPublished, err = syncRepo(false, false)
 	}
 	return
 }
@@ -2581,8 +2544,26 @@ func calcPetalDiff(beforeSyncPetals []*Petal, mergeResult *dejavu.MergeResult) {
 	mergeResult.RemovePetals = gulu.Str.RemoveDuplicatedElem(removePetals)
 }
 
+// 历史先于工作区变更落盘。中断时只索引已写入的历史，不能把整个未完成计划当作已执行。
+func indexInterruptedSyncHistory(merge *dejavu.MergeResult) {
+	if merge != nil && len(merge.HistoryPaths) > 0 {
+		indexSyncHistoryDirs(merge, util.NewLute())
+	}
+}
+
+func indexSyncHistoryDirs(merge *dejavu.MergeResult, engine *lute.Lute) {
+	indexHistoryDir(merge.Time.Format("2006-01-02-150405")+"-sync", engine)
+	if !merge.AdditionalHistoryTime.IsZero() {
+		indexHistoryDir(merge.AdditionalHistoryTime.Format("2006-01-02-150405")+"-sync", engine)
+	}
+}
+
 func processSyncMergeResult(exit, byHand bool, mergeResult *dejavu.MergeResult, trafficStat *dejavu.TrafficStat, mode string,
 	elapsed time.Duration, immediateIndex bool, previousNotebookConfs map[string][]byte) {
+	isRule := func(file *entity.File) bool { return file.Path == "/"+syncIgnoreRulePath }
+	if slices.ContainsFunc(mergeResult.Upserts, isRule) || slices.ContainsFunc(mergeResult.Removes, isRule) {
+		invalidateSyncIgnoreRules(filepath.Join(util.DataDir, syncIgnoreRulePath))
+	}
 	memorySyncSourcesChanged(mergeResult)
 	reloadSyncedDAV(mergeResult, &calendars, &contacts)
 	if !exit {
@@ -2605,6 +2586,11 @@ func processSyncMergeResult(exit, byHand bool, mergeResult *dejavu.MergeResult, 
 	themes, icons := appearanceChangedPackages(mergeResult)
 	refreshAppearancePackages(themes, icons)
 
+	removedBoxConfs := removedSyncNotebookConfs(mergeResult)
+	restoredBoxConfs := recoverSyncedNotebookConfs(mergeResult.Upserts, removedBoxConfs)
+	if len(restoredBoxConfs) > 0 {
+		IncSync()
+	}
 	var needReloadFiletree bool
 	conflictCount := mergeResult.ConflictCount()
 	if 0 < conflictCount || mergeResult.HasHistory() {
@@ -2613,15 +2599,15 @@ func processSyncMergeResult(exit, byHand bool, mergeResult *dejavu.MergeResult, 
 			// 云端同步发生冲突时生成副本 https://github.com/siyuan-note/siyuan/issues/5687
 
 			for _, file := range mergeResult.ConflictCopyFiles() {
-				if !strings.HasSuffix(file.Path, ".sy") {
+				if checkoutDocumentID(file.Path) == "" {
 					continue
 				}
 
-				parts := strings.Split(file.Path[1:], "/")
-				if 2 > len(parts) {
+				boxID, _, _ := strings.Cut(strings.TrimPrefix(file.Path, "/"), "/")
+				// 已分批完成索引的删除可能不再出现在 Removes 中。不能向已删除或缺少配置的目录写冲突副本。
+				if removedBoxConfs[boxID] || syncedBoxConfMissing(filepath.Join(util.DataDir, boxID)) {
 					continue
 				}
-				boxID := parts[0]
 
 				absPath := filepath.Join(util.TempDir, "repo", "sync", "conflicts", mergeResult.Time.Format("2006-01-02-150405"), file.Path)
 				// 加密笔记本的冲突 .sy 在临时目录里是密文，loadTree 无法从 temp 路径反推 box 解密
@@ -2647,9 +2633,8 @@ func processSyncMergeResult(exit, byHand bool, mergeResult *dejavu.MergeResult, 
 					continue
 				}
 				tree.Box = boxID
-				tree.Path = strings.TrimPrefix(file.Path, "/"+boxID)
-
-				previousPath := tree.Path
+				previousPath, sibling := syncConflictCopyPath(boxID, strings.TrimPrefix(file.Path, "/"+boxID))
+				tree.Path = previousPath
 				fromBoxDoc := IsBoxDocPath(boxID, previousPath)
 				if resetErr := resetTree(tree, "Conflicted", true); resetErr != nil {
 					logging.LogErrorf("reset conflicted document [%s] failed: %s", absPath, resetErr)
@@ -2666,7 +2651,7 @@ func processSyncMergeResult(exit, byHand bool, mergeResult *dejavu.MergeResult, 
 				needReloadFiletree = true
 				box := Conf.Box(boxID)
 				if nil != box {
-					if fromBoxDoc {
+					if fromBoxDoc || !sibling {
 						box.setSortByConf(path.Dir(tree.Path), tree.ID)
 					} else {
 						box.addSort(previousPath, tree.ID)
@@ -2676,8 +2661,7 @@ func processSyncMergeResult(exit, byHand bool, mergeResult *dejavu.MergeResult, 
 		}
 
 		if mergeResult.HasHistory() {
-			historyDir := filepath.Join(util.HistoryDir, mergeResult.Time.Format("2006-01-02-150405")+"-sync")
-			indexHistoryDir(filepath.Base(historyDir), luteEngine)
+			indexSyncHistoryDirs(mergeResult, luteEngine)
 		}
 	}
 
@@ -2706,11 +2690,22 @@ func processSyncMergeResult(exit, byHand bool, mergeResult *dejavu.MergeResult, 
 	reloadPluginSet := hashset.New()     // 插件代码变更 data/plugins/
 	dataChangePluginSet := hashset.New() // 插件存储数据变更 data/storage/petal/
 	needUnindexBoxes, needIndexBoxes := map[string]bool{}, map[string]bool{}
+	for _, id := range restoredBoxConfs {
+		forgetRuntimeNormalBox(id)
+		needReloadFiletree = true
+		needIndexBoxes[id] = true
+	}
 	closedSyncedBoxes := map[string]bool{}
 	refreshBoxSettings := map[string]syncedNotebookConfChange{}
-	removedBoxConfs, removedBoxCryptoBackups := map[string]bool{}, map[string]bool{}
+	removedBoxCryptoBackups := map[string]bool{}
 	for _, file := range mergeResult.Upserts {
 		upserts = append(upserts, file.Path)
+		if rootID := checkoutDocumentID(file.Path); rootID != "" {
+			if skipClosedSyncDocument(closedSyncedBoxes, file.Path, rootID) {
+				continue
+			}
+			upsertTrees++
+		}
 		if file.Path == "/storage/pinned-docs.json" {
 			needReloadFiletree = true
 		}
@@ -2765,10 +2760,6 @@ func processSyncMergeResult(exit, byHand bool, mergeResult *dejavu.MergeResult, 
 			}
 		}
 
-		if strings.HasSuffix(file.Path, ".sy") {
-			upsertTrees++
-		}
-
 		if util.IsMobileContainer() && strings.HasPrefix(file.Path, "/assets/") {
 			absPath := filepath.Join(util.DataDir, file.Path)
 			HandleAssetsChangeEvent(absPath)
@@ -2813,7 +2804,6 @@ func processSyncMergeResult(exit, byHand bool, mergeResult *dejavu.MergeResult, 
 			needReloadFiletree = true
 			if boxID := syncNotebookConfBoxID(file.Path); boxID != "" {
 				needUnindexBoxes[boxID] = true
-				removedBoxConfs[boxID] = true
 			}
 		}
 		if strings.HasSuffix(file.Path, "/.siyuan/"+notebookCryptoBackupFilename) {
@@ -2915,6 +2905,9 @@ func processSyncMergeResult(exit, byHand bool, mergeResult *dejavu.MergeResult, 
 	if needReloadPlugin {
 		PushReloadPlugin(uninstallPluginSet, unloadPluginSet, reloadPluginSet, dataChangePluginSet, "",
 			DataChangeReasonSync)
+		if !exit { // 退出时内核插件已经停止
+			reloadKernelPlugins(mergeResult)
+		}
 	}
 
 	if needReloadSnippet {
@@ -2932,6 +2925,12 @@ func processSyncMergeResult(exit, byHand bool, mergeResult *dejavu.MergeResult, 
 	}
 	removedEncryptedBox := false
 	for boxID := range removedBoxConfs {
+		if !syncedBoxConfMissing(filepath.Join(util.DataDir, boxID)) {
+			// 配置文件在同步落盘后已恢复，不能再按旧删除记录清除笔记本状态。
+			delete(removedBoxConfs, boxID)
+			needIndexBoxes[boxID] = true
+			continue
+		}
 		if IsEncryptedBox(boxID) || removedBoxCryptoBackups[boxID] {
 			finalizeSyncedEncryptedBoxRemoval(boxID)
 			unindex(boxID)
@@ -2970,7 +2969,7 @@ func processSyncMergeResult(exit, byHand bool, mergeResult *dejavu.MergeResult, 
 	}
 	for boxID := range needIndexBoxes {
 		if box := Conf.GetBox(boxID); nil != box {
-			if box.Encrypted && box.Closed {
+			if box.Closed {
 				continue
 			}
 			if _, err := EnsureBoxDoc(boxID); nil != err {
@@ -3027,13 +3026,7 @@ func processSyncMergeResult(exit, byHand bool, mergeResult *dejavu.MergeResult, 
 		util.ReloadUI()
 	}
 
-	if len(closedSyncedBoxes) > 0 {
-		upserts = slices.DeleteFunc(upserts, func(name string) bool {
-			boxID, _, _ := strings.Cut(strings.TrimPrefix(name, "/"), "/")
-			return closedSyncedBoxes[boxID] && strings.HasSuffix(name, ".sy")
-		})
-	}
-	upsertRootIDs, removeRootIDs := incReindex(upserts, removes)
+	upsertRootIDs, removeRootIDs := incReindex(upserts, removes, closedSyncedBoxes)
 	indexOCRAssetTexts(changedOCRAssets, refreshAllOCRAssets)
 	if immediateIndex {
 		sql.FlushQueue()
@@ -3059,7 +3052,7 @@ func processSyncMergeResult(exit, byHand bool, mergeResult *dejavu.MergeResult, 
 		if 0 < mergeResult.ConflictCount() {
 			syConflict := false
 			for _, path := range mergeResult.ConflictPaths() {
-				if strings.HasSuffix(path, ".sy") {
+				if checkoutDocumentID(path) != "" {
 					syConflict = true
 					break
 				}
@@ -3083,49 +3076,47 @@ func removeEmptyPackageDirs(basePath string, dirNames *hashset.Set) {
 	}
 }
 
-// cleanupSyncedBoxResiduals 备份并删除同步确认移除的笔记本目录，以及不含正文的历史残留目录。
-func cleanupSyncedBoxResiduals(removedBoxIDs map[string]bool) {
-	boxIDs := map[string]bool{}
-	for boxID := range removedBoxIDs {
-		boxIDs[boxID] = true
+func syncedBoxConfMissing(boxDir string) bool {
+	_, err := os.Lstat(filepath.Join(boxDir, ".siyuan", "conf.json"))
+	if err != nil && !errors.Is(err, os.ErrNotExist) {
+		logging.LogWarnf("check synced notebook configuration [%s] failed: %s", boxDir, err)
 	}
+	return errors.Is(err, os.ErrNotExist)
+}
 
+func removedSyncNotebookConfs(merge *dejavu.MergeResult) map[string]bool {
+	removed := map[string]bool{}
+	for _, file := range merge.Removes {
+		if boxID := syncNotebookConfBoxID(file.Path); boxID != "" {
+			removed[boxID] = true
+		}
+	}
+	return removed
+}
+
+// cleanupSyncedBoxResiduals 仅对同步明确移除的笔记本执行备份和整目录清理。其他目录可能仍有附件或恢复材料。
+func cleanupSyncedBoxResiduals(removedBoxIDs map[string]bool) {
 	dirs, err := os.ReadDir(util.DataDir)
 	if err != nil {
 		logging.LogErrorf("read data dir before cleaning up synced box residuals failed: %s", err)
 		return
 	}
+	var historyDir string
 	for _, dir := range dirs {
 		boxID := dir.Name()
-		if !dir.IsDir() || !ast.IsNodeIDPattern(boxID) || boxIDs[boxID] {
+		if !dir.IsDir() || !ast.IsNodeIDPattern(boxID) || util.IsSymlink(dir) {
 			continue
 		}
 		boxDirPath := filepath.Join(util.DataDir, boxID)
-		if filelock.IsExist(filepath.Join(boxDirPath, ".siyuan", "conf.json")) {
+		if !syncedBoxConfMissing(boxDirPath) {
 			continue
 		}
-		hasDocuments, scanErr := hasLiveBoxDocuments(boxDirPath)
-		if scanErr != nil {
-			logging.LogErrorf("scan synced box residual [%s] failed: %s", boxDirPath, scanErr)
-			continue
-		}
-		if hasDocuments || IsEncryptedBox(boxID) {
-			continue
-		}
-		boxIDs[boxID] = true
-	}
-
-	var historyDir string
-	for boxID := range boxIDs {
-		if !ast.IsNodeIDPattern(boxID) {
-			continue
-		}
-		boxDirPath := filepath.Join(util.DataDir, boxID)
-		if !filelock.IsExist(boxDirPath) {
-			continue
-		}
-		if !gulu.File.IsDir(boxDirPath) {
-			logging.LogWarnf("refuse to clean up synced box residual because it is not a directory [%s]", boxDirPath)
+		if !removedBoxIDs[boxID] {
+			if !IsEncryptedBox(boxID) {
+				if _, removeErr := removeEmptyDirectoryTree(boxDirPath); removeErr != nil {
+					logging.LogWarnf("clean up empty synced box directory [%s] failed: %s", boxDirPath, removeErr)
+				}
+			}
 			continue
 		}
 
@@ -3138,16 +3129,24 @@ func cleanupSyncedBoxResiduals(removedBoxIDs map[string]bool) {
 			}
 		}
 		historyPath := filepath.Join(historyDir, boxID)
-		if err := filelock.Copy(boxDirPath, historyPath); err != nil {
-			logging.LogErrorf("backup synced box residual [%s] failed: %s", boxDirPath, err)
+		if err := archiveSyncedBoxResidual(boxDirPath, historyPath); err != nil {
+			logging.LogWarnf("preserve synced box residual [%s], archive failed: %s", boxDirPath, err)
 			continue
 		}
-		if err := removeBoxDir(boxDirPath); err != nil {
-			logging.LogErrorf("remove synced box residual [%s] failed: %s", boxDirPath, err)
-			continue
-		}
-		logging.LogInfof("removed synced box residual [%s]", boxDirPath)
 	}
+}
+
+// 工作空间内直接移动整目录，避免复制期间新增的文件被后续递归删除。历史重名、跨卷或目录占用时保留原件。
+func archiveSyncedBoxResidual(boxDirPath, historyPath string) error {
+	if _, err := os.Lstat(historyPath); err == nil {
+		return os.ErrExist
+	} else if !errors.Is(err, os.ErrNotExist) {
+		return err
+	}
+	if !syncedBoxConfMissing(boxDirPath) {
+		return nil
+	}
+	return os.Rename(boxDirPath, historyPath)
 }
 
 func appendLANSyncTrafficStat(message string, trafficStat *dejavu.TrafficStat) string {
@@ -3347,6 +3346,11 @@ func newRepositoryWithAssetSourceLocked() (ret *dejavu.Repo, err error) {
 		DeviceID: confSystemSnapshot.ID, DeviceName: confSystemSnapshot.Name, DeviceOS: confSystemSnapshot.OS,
 		AESKey: confRepoSnapshot.Key, IgnoreLines: ignoreLines, Cloud: cloudRepo,
 		IgnoreRulePath: syncIgnoreRulePath, HiddenDirectoryNames: []string{".siyuan"},
+		SyncDirectoryFromConfig:        syncNotebookConfBoxID,
+		SyncConfigForDocument:          syncConfigForNotebookFile,
+		AllowCrossDirectoryMove:        syncNotebookAllowsCrossMove,
+		SyncDirectoryMetadata:          syncNotebookDatabase,
+		OnSyncDirectoryRemoved:         archiveLocalNotebookFiles,
 		RepairWidgetPathsOnDownload:    true,
 		PreferCanonicalPathsOnDownload: true,
 		OnCloudIndexList:               newSyncCloudIndexListObserver(scope, confSyncSnapshot.Provider),
@@ -3469,6 +3473,13 @@ func subscribeRepoEvents() {
 		msg := fmt.Sprintf(Conf.Language(164), id[:7])
 		util.IncBootProgress(1, util.BootStageSyncing)
 		pushRepoProgress(context, msg)
+	})
+
+	eventbus.Subscribe(dejavu.EvtVerifyLegacySyncFiles, func(context map[string]any, count, total int) {
+		if repoProgressDue("verify-legacy-files", count == 0 || count == total) {
+			util.UpdateBootProgress(0, util.BootStageSyncing, int64(count), int64(total))
+			pushRepoProgress(context, fmt.Sprintf(Conf.Language(509), count, total))
+		}
 	})
 
 	eventbus.Subscribe(eventbus.EvtCloudBeforeDownloadFiles, func(context map[string]any, total int) {

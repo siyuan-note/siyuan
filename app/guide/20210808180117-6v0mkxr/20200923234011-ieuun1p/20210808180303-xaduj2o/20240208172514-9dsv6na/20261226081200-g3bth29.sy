@@ -1,0 +1,692 @@
+{
+	"ID": "20261226081200-g3bth29",
+	"Type": "NodeDocument",
+	"Spec": "2",
+	"Properties": {
+		"icon": "1f4ca",
+		"title": "Database views",
+		"type": "doc",
+		"id": "20261226081200-g3bth29",
+		"updated": "20261226140651"
+	},
+	"Children": [
+		{
+			"ID": "20261024161058-v4cp9kf",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024161058-v4cp9kf",
+				"updated": "20261226122605"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "View layouts"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261110134234-mano130",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261110134234-mano130",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Icon settings under "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Editor"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Database"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " apply only to new databases and views. Existing views keep their own settings under "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Layout"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", even when copied or switched to another layout."
+				}
+			]
+		},
+		{
+			"ID": "20261112174810-27e8617",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261112174810-27e8617",
+				"updated": "20261226122605"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Hiding a field affects only the current view. Only kanban and gallery views can hide the primary key. Deleting a field removes the column and its data from the entire database."
+				}
+			]
+		},
+		{
+			"ID": "20261121231653-f9e7b2w",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261121231653-f9e7b2w",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "You can temporarily switch views while the editor is locked. On mobile, the current view name opens the view list."
+				}
+			]
+		},
+		{
+			"ID": "20260613162855-gkemixn",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20260613162855-gkemixn",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Tables and lists"
+				}
+			]
+		},
+		{
+			"ID": "20260613162855-6ui96ya",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260613162855-6ui96ya",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Tables work well for "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261110155812-vnwu8jk",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "batch entry"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Column widths can differ across views. After "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Apply column width to other views"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", a single undo restores each view’s previous widths."
+				}
+			]
+		},
+		{
+			"ID": "20260920084445-92ydsjz",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260920084445-92ydsjz",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "A list keeps its selected fields when you switch to another layout and back."
+				}
+			]
+		},
+		{
+			"ID": "20260920225154-tz8a00o",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20260920225154-tz8a00o",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Calendar view"
+				}
+			]
+		},
+		{
+			"ID": "20260920225154-vz01ydx",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260920225154-vz01ydx",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "The calendar reopens on today’s date in the last month or week layout you used. The daily entry limit applies only in month view. For navigation by ISO week number, the Thursday in each row determines the week."
+				}
+			]
+		},
+		{
+			"ID": "20260920225154-5g31u7h",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260920225154-5g31u7h",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "The end date can come from a separate field. If only one end of the range is filled in, the entry appears on that day."
+				}
+			]
+		},
+		{
+			"ID": "20260920225154-3lkyx9g",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260920225154-3lkyx9g",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Dragging a calendar entry shifts the entire date range. Assigning a day to an entry under No date makes it an all-day entry."
+				}
+			]
+		},
+		{
+			"ID": "20260920225154-ql3yigi",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260920225154-ql3yigi",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "When you use creation or update time, the calendar follows the entry or its bound block. You cannot reschedule it by dragging or create an entry on a specific day."
+				}
+			]
+		},
+		{
+			"ID": "20260920225154-l8by5pi",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260920225154-l8by5pi",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "All-day ranges include the end date. A timed entry ending at midnight appears through the previous day. A reversed range is flagged and its original dates are preserved."
+				}
+			]
+		},
+		{
+			"ID": "20260929122307-ftq006m",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260929122307-ftq006m",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "If a date has a "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260830120000-a1dspen",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "display template"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", the calendar uses the calculated date and keeps the stored value. Change the source or the template to reschedule. You cannot drag, clear, or assign a calculated date on creation. Empty or invalid results appear neither on the calendar nor in the undated list."
+				}
+			]
+		},
+		{
+			"ID": "20260920225154-4wsrq3z",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260920225154-4wsrq3z",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Return a plain-text date. Use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "YYYY-MM-DD"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " across languages, or use the field’s numeric format or the current language’s date format. Separate an optional "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "HH:mm"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " or "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "HH:mm:ss"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " time with a space or "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "T"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Times use the device’s time zone. For dates with slashes, the field format determines the month and day order."
+				}
+			]
+		},
+		{
+			"ID": "20260613162855-cdeorum",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20260613162855-cdeorum",
+				"updated": "20261226122605"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Kanban and gallery views"
+				}
+			]
+		},
+		{
+			"ID": "20260613162855-3g52lzy",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260613162855-3g52lzy",
+				"updated": "20261226140651"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "When a board is grouped by a select or multi-select field, creating a card in a column or moving it to another column updates the field value. For example, moving The Three-Body Problem from Unread to Read sets its Reading status to Read."
+				}
+			]
+		},
+		{
+			"ID": "20261203123101-f8u72q8",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20261203123101-f8u72q8",
+				"updated": "20261226122605"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Chart view"
+				}
+			]
+		},
+		{
+			"ID": "20261203123101-yshw0eo",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261203123101-yshw0eo",
+				"updated": "20261226122605"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Charts can group entries by text, single-select, multi-select, or date fields."
+				}
+			]
+		},
+		{
+			"ID": "20261203123101-fzjizyc",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261203123101-fzjizyc",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "A chart includes all entries that match its filters and updates when the data changes. Blank values are skipped, and zero is counted. When grouping by a multi-select field, an entry can appear in several groups."
+				}
+			]
+		},
+		{
+			"ID": "20260613171129-edm1pru",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20260613171129-edm1pru",
+				"updated": "20261226122605"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Filtering, sorting, and grouping"
+				}
+			]
+		},
+		{
+			"ID": "20260613171129-5e9n0cc",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260613171129-5e9n0cc",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "To find unread books in either History or Biography, group the two categories with OR and combine that group with the Unread condition."
+				}
+			]
+		},
+		{
+			"ID": "20261012014537-jjsv2yc",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261012014537-jjsv2yc",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "For a relation rollup using Show original values or Show unique values, use Contains any item or Does not contain any item to test the full set. Selecting entries from the target database distinguishes identical names by ID."
+				}
+			]
+		},
+		{
+			"ID": "20261012014537-jtpgxzc",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261012014537-jtpgxzc",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Context filter"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20260904022100-h1drat7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260904022100-h1drat7",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Context filter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " uses a relation field to find entries linked to the current document. A rollup of a relation also works if it uses Show original values or Show unique values."
+				}
+			]
+		},
+		{
+			"ID": "20261012014737-oo845s9",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261012014737-oo845s9",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Every view in this database block adds “Contains any item - Current document”. Entries must also match the filters already set for that view."
+				}
+			]
+		},
+		{
+			"ID": "20261012014737-507hutv",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261012014737-507hutv",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "First bind the document to an entry in the final related database. Otherwise, this block shows no matches and you can’t add entries here. With a relation filter, new entries link to the document automatically. With a rollup, creating an entry leaves the intermediate relations and the calculated field untouched, so the new entry may be hidden."
+				}
+			]
+		},
+		{
+			"ID": "20260613171129-vqc74gs",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20260613171129-vqc74gs",
+				"updated": "20261226122605"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Sort"
+				}
+			]
+		},
+		{
+			"ID": "20260613171129-rv2bk0b",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260613171129-rv2bk0b",
+				"updated": "20261226122605"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Select and multi-select fields use the order of options in the field settings."
+				}
+			]
+		},
+		{
+			"ID": "20260613171129-wfww2an",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260613171129-wfww2an",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Entries tied on all sort fields retain their manual order. Unedited rows come last in their manual order. Row numbers cannot be used for sorting or filtering."
+				}
+			]
+		},
+		{
+			"ID": "20261016130603-ca75uwv",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261016130603-ca75uwv",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "While editing is locked, click the sort icon in the database toolbar and choose a field and ascending or descending order. This temporary sort applies only to the current database block and view in this window, without changing the saved sort rules. Choose Restore default sorting, unlock editing, or close the document to restore the saved rules."
+				}
+			]
+		},
+		{
+			"ID": "20260613171129-y8inb0t",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20260613171129-y8inb0t",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Group"
+				}
+			]
+		},
+		{
+			"ID": "20260613171129-hjdzw4d",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260613171129-hjdzw4d",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "You can group numbers into ranges and dates into relative periods such as today and yesterday. To group assets, set a display template and group by its result. Rollups, row numbers, and locations cannot be used for grouping."
+				}
+			]
+		},
+		{
+			"ID": "20260613171129-l092i7g",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260613171129-l092i7g",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Kanban is always grouped. Calendars ignore grouping and keep the settings for when you switch back."
+				}
+			]
+		},
+		{
+			"ID": "20260927112821-dmce6cp",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20260927112821-dmce6cp",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Conditional colors"
+				}
+			]
+		},
+		{
+			"ID": "20260927112821-xoxibjc",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260927112821-xoxibjc",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Each view stores its own color rules. Rules that color just the cell being tested apply only in table layouts. Switching layouts preserves them."
+				}
+			]
+		},
+		{
+			"ID": "20260927112821-7hfkus2",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260927112821-7hfkus2",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "SiYuan checks rules from top to bottom. Each rule tests a single field. The first matching rule for a field sets its color, even if that color is the default background. A matching rule for the whole entry fills the remaining area and stops further checks."
+				}
+			]
+		},
+		{
+			"ID": "20260927112821-qw0iuyn",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260927112821-qw0iuyn",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Suppose the first rule colors the Priority cell blue for high-priority tasks, and the second makes completed rows green. When a high-priority task is complete, Priority stays blue and the rest turns green. Put the whole-row rule first and the entire row turns green."
+				}
+			]
+		},
+		{
+			"ID": "20260927112821-e6uldts",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260927112821-e6uldts",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "For select and multi-select fields, Match first option uses the first selected option in the entry, including its default color; it does not use the order of option definitions. Conditions use the existing filter operators and can use rendered values when available."
+				}
+			]
+		},
+		{
+			"ID": "20260927112821-ks3ham9",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260927112821-ks3ham9",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Rules can use hidden fields. Incomplete rules and rules that reference deleted fields have no effect. A copied view has an independent set of rules. Earlier calendars keep their option colors as a rule."
+				}
+			]
+		}
+	]
+}

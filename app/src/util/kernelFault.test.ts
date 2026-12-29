@@ -16,7 +16,7 @@ const fixture = (platform = "desktop", probe: () => Promise<boolean> = async () 
         "../constants": {Constants: {SIYUAN_VERSION: "test", DIALOG_KERNELFAULT: "dialog-kernelfault"}},
         "../dialog/adaptiveDialog": {AdaptiveDialog: Dialog},
         "../dialog/processSystem": {isHostQuitStarted: () => state.quitting},
-        "./functions": {isBrowser: () => platform === "browser", isMobile: () => platform === "mobile",
+        "./functions": {isBrowser: () => platform !== "desktop", isMobile: () => ["mobileBrowser", "mobile", "ios"].includes(platform),
             isKernelInContainer: () => false},
         "../protyle/util/compatibility": {isInIOS: () => platform === "ios",
             isInMobileApp: () => platform === "mobile" || platform === "ios"},
@@ -30,16 +30,20 @@ const fixture = (platform = "desktop", probe: () => Promise<boolean> = async () 
     return {api, state, dialogs};
 };
 
-test("desktop faults require failed liveness confirmation and concurrent reports create one dialog", async () => {
-    const alive = fixture("desktop", async () => true);
-    await alive.api.kernelError();
-    assert.equal(alive.dialogs.length, 0);
-    const offline = fixture();
-    await Promise.all([offline.api.kernelError(), offline.api.kernelError()]);
-    assert.equal(offline.dialogs.length, 1);
-    assert.equal(offline.dialogs[0].options.disableClose, true);
-    assert.match(offline.dialogs[0].options.content, /kernelFault1/);
-});
+for (const platform of ["desktop", "browser", "mobileBrowser"]) {
+    test(`${platform} confirms kernel failure before showing a single dialog`, async () => {
+        const alive = fixture(platform, async () => true);
+        await alive.api.kernelError();
+        assert.equal(alive.state.probes, 1);
+        assert.equal(alive.dialogs.length, 0);
+        const offline = fixture(platform);
+        await Promise.all([offline.api.kernelError(), offline.api.kernelError()]);
+        assert.equal(offline.dialogs.length, 1);
+        assert.equal(offline.dialogs[0].options.disableClose, true);
+        assert.match(offline.dialogs[0].options.content, /kernelFault1/);
+        assert.equal(offline.dialogs[0].options.content.includes("safeQuit"), platform === "desktop");
+    });
+}
 
 test("shutdown and obsolete socket diagnoses cannot open late fatal dialogs", async () => {
     let finish: (alive: boolean) => void;
@@ -60,13 +64,12 @@ test("shutdown and obsolete socket diagnoses cannot open late fatal dialogs", as
     assert.equal(dialogs.length, 0);
 });
 
-test("browser and mobile retain their existing connection and recovery dialogs", async () => {
-    for (const platform of ["browser", "mobile", "ios"]) {
+test("native mobile apps retain their immediate recovery dialogs", async () => {
+    for (const platform of ["mobile", "ios"]) {
         const {api, state, dialogs} = fixture(platform);
         await api.kernelError();
         assert.equal(state.probes, 0);
         assert.equal(dialogs.length, 1);
-        assert.match(dialogs[0].options.content, new RegExp(platform === "mobile" ? "mobileKernelReconnectPrompt" :
-            platform === "ios" ? "reconnectPrompt" : "kernelFault1"));
+        assert.match(dialogs[0].options.content, platform === "mobile" ? /mobileKernelReconnectPrompt/ : /reconnectPrompt/);
     }
 });

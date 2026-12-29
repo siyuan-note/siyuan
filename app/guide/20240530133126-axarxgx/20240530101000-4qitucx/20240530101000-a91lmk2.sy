@@ -8,7 +8,7 @@
 		"id": "20240530101000-a91lmk2",
 		"title": "高度な検索",
 		"type": "doc",
-		"updated": "20261203143030"
+		"updated": "20261226142817"
 	},
 	"Children": [
 		{
@@ -16,12 +16,12 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128140431-tks6sd1",
-				"updated": "20261128140431"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "まず一つの文章を見つける"
+					"Data": "検索範囲を選ぶ"
 				}
 			],
 			"HeadingLevel": 2
@@ -31,7 +31,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128140431-gmlsx0u",
-				"updated": "20261128140431"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -54,7 +54,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "）でグローバル検索を開きます。モバイルでは検索アイコンをタップします。"
+					"Data": "）でグローバル検索を開きます。"
 				}
 			]
 		},
@@ -63,12 +63,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128140431-46kki4g",
-				"updated": "20261128140431"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "現在の文書内を検索するには "
+					"Data": "現在の文書内の検索には "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -77,7 +77,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "（macOS は "
+					"Data": "（macOS では "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -86,21 +86,70 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "）を押します。添付ファイル内の文字は「アセットの内容検索」で探せます。"
+					"Data": "）を使います。添付ファイルの本文については "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240530101000-5k5d5i3",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "アセットの内容検索"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を参照してください。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240530101000-9evyuhr",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "OCR"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で読み取った画像内の文字はグローバル検索で探せます。"
 				}
 			]
 		},
 		{
-			"ID": "20261128140431-0u4rsot",
+			"ID": "20261226142817-aqw7jav",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261128140431-0u4rsot",
-				"updated": "20261128140431"
+				"id": "20261226142817-aqw7jav",
+				"updated": "20261226142817"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "「すべて置換」はほかのページの結果にも適用されます。先に検索範囲を確認してください。"
+					"Data": "グローバル検索と文書内検索では、キーワードの検索結果が 1 ページに最大 32 件表示されます。この件数は固定で、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "検索"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "検索結果の表示件数"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を変更しても変わりません。"
 				}
 			]
 		},
@@ -110,7 +159,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613193509-xedpmdl",
-				"updated": "20261024161058"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -138,12 +187,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261130093000-avmshja",
-				"updated": "20261130093000"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "単一のキーワードでコンテンツブロックを検索し、グループ化を無効にしている場合、同じデータベースのミラーは 1 件にまとめて表示されます。「ほかのミラー」を開いてドキュメントを選ぶと、その中のデータベースブロックが開きます。"
+					"Data": "単一のキーワードで検索し、グループ化を無効にしている場合、同じデータベースのミラーは 1 件にまとまります。"
 				}
 			]
 		},
@@ -152,7 +201,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260929000700-6p02njw",
-				"updated": "20261024164212"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -199,12 +248,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024164212-uywtgpr",
-				"updated": "20261024164212"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "枝を個別に探すには「マインドマップ項目ブロック」を有効にします。既定ではマップ全体だけが対象です。"
+					"Data": "枝を個別に探すには「マインドマップ項目ブロック」を有効にします。"
 				}
 			]
 		},
@@ -362,7 +411,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613193509-byuidqn",
-				"updated": "20261024163828"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -372,70 +421,14 @@
 			]
 		},
 		{
-			"ID": "20260613193509-f05vi6z",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613193509-f05vi6z",
-				"updated": "20260613193509"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "プロジェクト名を変更したときなどに、古い名前を検索して、個別に、またはまとめて置換できます。"
-				}
-			]
-		},
-		{
 			"ID": "20260613193509-i2in6rr",
 			"Type": "NodeList",
 			"ListData": {},
 			"Properties": {
 				"id": "20260613193509-i2in6rr",
-				"updated": "20261010225402"
+				"updated": "20261226112200"
 			},
 			"Children": [
-				{
-					"ID": "20260613193509-01mcz0t",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613193509-01mcz0t",
-						"updated": "20260809232000"
-					},
-					"Children": [
-						{
-							"ID": "20260613193509-3a19rho",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613193509-3a19rho",
-								"updated": "20260809232000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "P"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " で古い名前を検索し、置換アイコンを押して新しい名前を入力します"
-								}
-							]
-						}
-					]
-				},
 				{
 					"ID": "20260613193509-iy4g4jw",
 					"Type": "NodeListItem",
@@ -445,7 +438,7 @@
 					},
 					"Properties": {
 						"id": "20260613193509-iy4g4jw",
-						"updated": "20260613193509"
+						"updated": "20261226112200"
 					},
 					"Children": [
 						{
@@ -453,12 +446,21 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260613193509-ukgmyq1",
-								"updated": "20260613193509"
+								"updated": "20261226112200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "検索結果を確認し、置換する箇所を選びます"
+									"Data": "たとえばプロジェクト名を変更するとき、本文はそのままにするには "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "種類の置換"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " で文書タイトルだけを対象にします"
 								}
 							]
 						},
@@ -468,7 +470,7 @@
 							"ListData": {},
 							"Properties": {
 								"id": "20260613193509-5ssc4xe",
-								"updated": "20260613193509"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -480,7 +482,7 @@
 									},
 									"Properties": {
 										"id": "20260613193509-4w8c0rk",
-										"updated": "20260613193509"
+										"updated": "20261226081200"
 									},
 									"Children": [
 										{
@@ -488,12 +490,17 @@
 											"Type": "NodeParagraph",
 											"Properties": {
 												"id": "20260613193509-wderbmd",
-												"updated": "20260613193509"
+												"updated": "20261226081200"
 											},
 											"Children": [
 												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "kbd",
+													"TextMarkTextContent": "置換"
+												},
+												{
 													"Type": "NodeText",
-													"Data": "1 件だけなら、該当する結果を選んで「↵ 置換」を押します"
+													"Data": " は選択した検索結果が対象です。1 つのブロック内に複数の一致箇所がある場合があります"
 												}
 											]
 										}
@@ -508,7 +515,7 @@
 									},
 									"Properties": {
 										"id": "20260613193509-ayr0q5u",
-										"updated": "20260613193509"
+										"updated": "20261226081200"
 									},
 									"Children": [
 										{
@@ -516,12 +523,17 @@
 											"Type": "NodeParagraph",
 											"Properties": {
 												"id": "20260613193509-gb3x5qf",
-												"updated": "20260613193509"
+												"updated": "20261226081200"
 											},
 											"Children": [
 												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "kbd",
+													"TextMarkTextContent": "すべて置換"
+												},
+												{
 													"Type": "NodeText",
-													"Data": "「すべて置換」では現在の検索結果すべてが対象になります"
+													"Data": " は全ページの検索結果に適用されます。折りたたんだグループも対象です"
 												}
 											]
 										}
@@ -540,7 +552,7 @@
 					},
 					"Properties": {
 						"id": "20260613193509-osc4f74",
-						"updated": "20260613193509"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -548,12 +560,23 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260613193509-ymtfly6",
-								"updated": "20260613193509"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "置換フィルターで本文、ブロック名、別名、メモなどを選べます"
+									"Data": "全体検索での置換はショートカットで元に戻せません。"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20240530101000-txrc7z1",
+									"TextMarkBlockRefSubtype": "d",
+									"TextMarkTextContent": "データ履歴"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " で置換前の版を探して復元してください"
 								}
 							]
 						}
@@ -568,7 +591,7 @@
 					},
 					"Properties": {
 						"id": "20260613193509-xvgjid2",
-						"updated": "20261010225402"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -576,35 +599,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260613193509-x2zxtbc",
-								"updated": "20261010225402"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "注意事項"
-								},
-								{
 									"Type": "NodeText",
-									"Data": " — 全体検索での置換は "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Z"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " で取り消せません。置換前の文書は「データ履歴」から復元できます。保存前に文書が編集または削除されると、その文書の最新の状態を保って置換を中止します。すでに保存した置換は残るので、再実行の前に結果を確認してください"
+									"Data": "保存前に文書が変更または削除されると、置換は止まります。その文書は最新の状態のままで、他の文書に保存済みの置換も残ります。結果を確認してから再試行してください"
 								}
 							]
 						}
@@ -613,101 +613,11 @@
 			]
 		},
 		{
-			"ID": "20240530101000-lgs50ee",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-146ibor",
-				"id": "20240530101000-lgs50ee",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20240530101000-vejnh1k",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "クエリ構文"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-8tt1kq0",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-chom53o",
-				"id": "20240530101000-8tt1kq0",
-				"updated": "20261024163828"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20240530101000-58z6rjh",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "SQL インデックステーブル"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-szjzma8",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-d2ulwp1",
-				"id": "20240530101000-szjzma8",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20240530101000-zj4k048",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "種類によるフィルタリング"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-4rmp52e",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-wpe4fbk",
-				"id": "20240530101000-4rmp52e",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20240530101000-mrlr6e9",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "インデックスから除外"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-t1szv36",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-ib5z8wp",
-				"id": "20240530101000-t1szv36",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20240530101000-h0cp5vx",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "検索から除外"
-				}
-			]
-		},
-		{
 			"ID": "20261128142554-c05aov6",
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128142554-c05aov6",
-				"updated": "20261128142554"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -722,12 +632,12 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261009182324-svc2r56",
-				"updated": "20261128142554"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "検索方法ごとの操作"
+					"Data": "キーワードとクエリ構文"
 				}
 			],
 			"HeadingLevel": 3
@@ -737,92 +647,58 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261009182324-duyze6a",
-				"updated": "20261128144608"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "キーワード検索とクエリ構文検索では、ブロックタイプ、ノートブック、文書パス、子文書を含めるかどうかの絞り込みと、並べ替え、グループ化、置換を利用できます。本文の順序による並べ替えは、文書ごとにグループ化した場合のみ利用できます。ブロック ID を直接入力した場合も、ノートブック、文書パス、ブロックタイプ、サブタイプ、除外条件が適用されます。キーワード方式の複数語検索では、%、_、バックスラッシュを文字どおりに照合します。文書ごとのグループ化は現在のページの結果を整理するだけで、検索方式のページ分割単位は変わりません。ブロック単位でページ分割する場合、同じ文書の一致ブロックが複数ページに分かれることがあります。"
-				}
-			]
-		},
-		{
-			"ID": "20261114162405-ef75276",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261114162405-ef75276",
-				"updated": "20261128144608"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "文書ごとにまとめる場合は "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "詳細"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "グループ化した結果"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " で "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "既定で展開"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " または "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "既定で折りたたむ"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を選べます。"
+					"Data": "本文の順序による並べ替えは、文書ごとにグループ化した場合のみ利用できます。ブロック ID を直接入力した場合も、ノートブック、文書パス、ブロックタイプ、サブタイプ、除外条件が適用されます。キーワード方式の複数語検索では、%、_、バックスラッシュを文字どおりに照合します。文書ごとのグループ化は現在のページの結果を整理するだけで、検索方式のページ分割単位は変わりません。ブロック単位でページ分割する場合、同じ文書の一致ブロックが複数ページに分かれることがあります。"
 				}
 			]
 		},
 		{
 			"ID": "20261118224805-plhhb2g",
-			"Type": "NodeParagraph",
+			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261118224805-plhhb2g",
-				"updated": "20261128144608"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "検索結果を1行で表示すると最初の強調箇所が見切れる場合、その手前のテキストを一部省略して、一致箇所を表示します。"
+					"Data": "正規表現"
 				}
-			]
+			],
+			"HeadingLevel": 3
 		},
 		{
 			"ID": "20261009182324-n7t8cwa",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261009182324-n7t8cwa",
-				"updated": "20261128144608"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "正規表現検索では、同じ絞り込み、グループ化、置換と、タイプ、作成日時、更新日時による並べ替えを利用できます。関連度による並べ替えは利用できません。本文の順序は文書グループ内の結果にのみ適用されます。"
+					"Data": "正規表現検索では関連度順に並べ替えられません。本文の順に並べるには、文書ごとにグループ化してください。"
 				}
 			]
+		},
+		{
+			"ID": "20261226081200-qmott1q",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-qmott1q",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "SQL"
+				}
+			],
+			"HeadingLevel": 3
 		},
 		{
 			"ID": "20261009182324-k4vtj63",
@@ -889,6 +765,21 @@
 			]
 		},
 		{
+			"ID": "20261226081200-5vri1fh",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-5vri1fh",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "意味検索"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
 			"ID": "20261009182324-5i14ow7",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -903,16 +794,136 @@
 			]
 		},
 		{
-			"ID": "20261009182324-imw0dl2",
-			"Type": "NodeParagraph",
+			"ID": "20261226081200-a015dkn",
+			"Type": "NodeHeading",
 			"Properties": {
-				"id": "20261009182324-imw0dl2",
-				"updated": "20261128144608"
+				"id": "20261226081200-a015dkn",
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "検索条件には並べ替えとグループ化の設定も保存されます。モバイルでは「詳細」メニューから保存やリセットができます。"
+					"Data": "検索条件を保存する"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261009182324-imw0dl2",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261009182324-imw0dl2",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "検索条件には並べ替えとグループ化の設定も保存されます。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-1400nmp",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-1400nmp",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "クエリと絞り込みのリファレンス"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20240530101000-lgs50ee",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"ID": "20240530101000-146ibor",
+				"id": "20240530101000-lgs50ee",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240530101000-vejnh1k",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "クエリ構文"
+				}
+			]
+		},
+		{
+			"ID": "20240530101000-8tt1kq0",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"ID": "20240530101000-chom53o",
+				"id": "20240530101000-8tt1kq0",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240530101000-58z6rjh",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "SQL インデックステーブル"
+				}
+			]
+		},
+		{
+			"ID": "20240530101000-szjzma8",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"ID": "20240530101000-d2ulwp1",
+				"id": "20240530101000-szjzma8",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240530101000-zj4k048",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "種類によるフィルタリング"
+				}
+			]
+		},
+		{
+			"ID": "20240530101000-4rmp52e",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"ID": "20240530101000-wpe4fbk",
+				"id": "20240530101000-4rmp52e",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240530101000-mrlr6e9",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "インデックスから除外"
+				}
+			]
+		},
+		{
+			"ID": "20240530101000-t1szv36",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"ID": "20240530101000-ib5z8wp",
+				"id": "20240530101000-t1szv36",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240530101000-h0cp5vx",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "検索から除外"
 				}
 			]
 		}

@@ -6,24 +6,9 @@
 		"id": "20211226123004-dplpw0o",
 		"title": "範本片段",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261226140651"
 	},
 	"Children": [
-		{
-			"ID": "20211226123024-6aiti1c",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20211226123024-6aiti1c",
-				"updated": "20261024161058"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "概述"
-				}
-			]
-		},
 		{
 			"ID": "20211226123024-sv70lot",
 			"Type": "NodeParagraph",
@@ -61,41 +46,27 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024161058-f1zrm53",
-				"updated": "20261128144607"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "建立範本"
+					"Data": "重複使用會議記錄格式"
 				}
 			],
 			"HeadingLevel": 2
-		},
-		{
-			"ID": "20261128144007-k844p6v",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128144007-k844p6v",
-				"updated": "20261128144007"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "可以先做一個會議紀錄範本。在普通文件裡寫下「議題」「討論」「待辦」三個小標題，下面留出記錄的位置。"
-				}
-			]
 		},
 		{
 			"ID": "20261024161058-jn3vt2e",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024161058-jn3vt2e",
-				"updated": "20261024161058"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "從文件選單選擇 "
+					"Data": "在空白文件裡寫下每次開會都會用到的標題，例如「決議」和「待辦事項」，用文件選單中的 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -113,36 +84,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，為範本命名並選擇儲存位置。以後可以在範本管理中修改和預覽，也可以修改原文件後重新匯出。"
-				}
-			]
-		},
-		{
-			"ID": "20211226123024-3wiifft",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20211226123024-3wiifft",
-				"updated": "20261128144607"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "插入範本"
-				}
-			]
-		},
-		{
-			"ID": "20211226123024-wtjurrr",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20211226123024-wtjurrr",
-				"updated": "20250115153115"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在要插入範本的位置輸入 "
+					"Data": " 儲存為範本。以後寫會議紀錄時，輸入 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -151,50 +93,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，選擇「範本」並搜尋範本名稱。"
-				}
-			]
-		},
-		{
-			"ID": "20261128144007-um92nks",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128144007-um92nks",
-				"updated": "20261128144007"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "若範本包含資料庫，請先閱讀下面的副本模式；連網範本的授權說明在本章參考部分。"
-				}
-			]
-		},
-		{
-			"ID": "20260922175505-mj0agjm",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20260922175505-mj0agjm",
-				"updated": "20261128144607"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "範本管理"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20260922175505-vs8l1r3",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260922175505-vs8l1r3",
-				"updated": "20260922175505"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "點擊範本或資料夾旁的更多按鈕，可以重新命名、移動或刪除該項目。桌面端也可以按右鍵開啟同一選單。行動端編輯頁提供目前範本的更多按鈕。"
+					"Data": " 就能插入這份範本。修改原文件後，需要重新匯出才能更新範本。"
 				}
 			]
 		},
@@ -203,12 +102,41 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260922175505-qt76rpk",
-				"updated": "20261128144007"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "預覽時可以指定一篇文件，看看範本會怎樣使用它的標題、日期等資訊。預覽不會改動文件。"
+					"Data": "在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "主選單"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "範本管理"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中，可以指定一份文件，預覽範本會如何使用它的標題、日期等資訊。預覽不會修改文件，但"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261030003500-hjsgtsl",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "連網範本"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "可能會送出請求。"
 				}
 			]
 		},
@@ -217,26 +145,17 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260922175505-ekb7fu9",
-				"updated": "20260922175505"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "要回到原文件，點預覽按鈕旁或項目選單中的「開啟匯出範本的文件」。範本需保留原文件 ID，且目前工作空間仍能存取這篇文件。修改並重新匯出後，再開啟範本管理即可看到新版本。"
-				}
-			]
-		},
-		{
-			"ID": "20260922175505-lpm1s5w",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260922175505-lpm1s5w",
-				"updated": "20260922175505"
-			},
-			"Children": [
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "開啟匯出範本的文件"
+				},
 				{
 					"Type": "NodeText",
-					"Data": "行動端從編輯頁返回時顯示範本清單，再次返回退出範本管理。離開有未儲存修改的編輯頁時需要確認，取消後保留目前內容。"
+					"Data": " 需要範本保留原文件 ID，且目前工作空間仍能存取原文件。"
 				}
 			]
 		},
@@ -246,12 +165,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260904022100-yzmze6l",
-				"updated": "20261128144607"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "儲存範本中的資料庫"
+					"Data": "範本中的資料庫要獨立還是共用？"
 				}
 			]
 		},
@@ -260,304 +179,78 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260904022100-hk0s7f1",
-				"updated": "20261128144607"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "如果每次開會都要一份獨立的任務表，保留預設的「建立完整副本」即可。新表會移除區塊級情境篩選，之後和原表互不影響。要讓多個專案共用一張任務表，選「建立鏡像副本」，新舊表會共享資料和檢視設定，並保留情境篩選。比如，把「專案」關聯欄位的篩選條件設為「包含任一項 - 目前文件」，每篇專案文件就只顯示自己的任務。這個選擇適用於範本裡的所有資料庫。使用鏡像副本時，目標文件必須能存取來源資料庫，不能跨加密範圍插入。"
-				}
-			]
-		},
-		{
-			"ID": "20260830143000-tpltw01",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260830143000-tpltw01",
-				"updated": "20261128144607"
-			},
-			"Children": [
+					"Data": "每次開會都需要獨立的任務表時，選擇 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "建立完整副本"
+				},
 				{
 					"Type": "NodeText",
-					"Data": "建立子文件樹"
+					"Data": "。新表會移除依賴目前區塊的篩選條件，之後與原表互不影響。"
 				}
 			]
 		},
 		{
-			"ID": "20260830143000-tpltw02",
+			"ID": "20261226081200-6850k5z",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260830143000-tpltw02",
-				"updated": "20261128144607"
+				"id": "20261226081200-6850k5z",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "手動插入含 "
+					"Data": "若要共用一張任務表，請選擇 "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "createDocTree"
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "建立鏡像副本"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 的範本時，思源會先列出要建立的子文件。確認後才會插入內容並新增文件。同名文件也會單獨建立，原文件不會被覆蓋。撤銷一次就能同時移除本次插入的內容和新增的子文件。一次最多建立 128 篇，範本中最多巢狀 16 層。實際深度還受「允許建立深度大於 7 層的子文件」限制。"
+					"Data": "。鏡像共用資料與檢視設定，並保留依上下文篩選的條件。例如，將「專案」關聯欄位的篩選條件設為 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "包含任一項"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "目前文件"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，每份專案文件就只會顯示自己的任務。"
 				}
 			]
 		},
 		{
-			"ID": "20260830143000-tpltw03",
-			"Type": "NodeCodeBlock",
-			"IsFencedCodeBlock": true,
-			"Properties": {
-				"id": "20260830143000-tpltw03",
-				"updated": "20261128144607"
-			},
-			"Children": [
-				{
-					"Type": "NodeCodeBlockFenceOpenMarker",
-					"Data": "```"
-				},
-				{
-					"Type": "NodeCodeBlockFenceInfoMarker",
-					"CodeBlockInfo": "dGVtcGxhdGU="
-				},
-				{
-					"Type": "NodeCodeBlockCode",
-					"Data": ".action{define \"child-review\"}\n## 複盤\n.action{end}\n\n.action{createDocTree (list\n  (dict \"title\" \"資料\" \"template\" \"children/material.md\"\n    \"children\" (list (dict \"title\" \"摘錄\")))\n  (dict \"title\" \"複盤\" \"define\" \"child-review\")\n)}\n\n.action{range $doc := renderDocRef \"children\" .id}\n- ((.action{$doc.RootID} \".action{$doc.HPath}\"))\n.action{end}\n"
-				},
-				{
-					"Type": "NodeCodeBlockFenceCloseMarker",
-					"Data": "```"
-				}
-			]
-		},
-		{
-			"ID": "20261024161058-wcmkzp7",
+			"ID": "20261226081200-p49pqci",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261024161058-wcmkzp7",
-				"updated": "20261128144607"
+				"id": "20261226081200-p49pqci",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "範例會新增「資料」和「複盤」，並在「資料」下建立「摘錄」。試用前，請先在目前範本套件中建立 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "children/material.md"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，或將程式碼中的路徑改為現有的範本路徑。"
+					"Data": "選取的方式適用於範本中的所有資料庫。插入鏡像時，目的文件必須能存取原始資料庫，且不能跨越加密範圍。"
 				}
 			]
-		},
-		{
-			"ID": "20260830143000-tpltw04",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260830143000-tpltw04",
-				"updated": "20261128144607"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "每個子文件內容範本都以該子文件為上下文，可使用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": ".title"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": ".id"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": ".parentID"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": ".rootID"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 和 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": ".hPath"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。"
-				}
-			]
-		},
-		{
-			"ID": "20260830143000-tpltw07",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260830143000-tpltw07",
-				"updated": "20261128144607"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "renderDocRef \"children\" <id>"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 列出預計建立的子文件。要引用其中一篇文件，用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "renderDocRef \"id\" <id>"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 依 ID 產生靜態區塊引用。按路徑查詢時，仍可使用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "renderDocRef \"path\" <hPath>"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。"
-				}
-			]
-		},
-		{
-			"ID": "20260830143000-tpltw05",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260830143000-tpltw05",
-				"updated": "20261128144607"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "每個節點可透過 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "define"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 使用目前範本檔案中的命名範本，或透過 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "template"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 引用相對於目前範本套件的外部範本。任一外部範本缺失或無法解析時，整個操作都會取消，不會插入內容或建立部分子文件。"
-				}
-			]
-		},
-		{
-			"ID": "20260830143000-tpltw06",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260830143000-tpltw06",
-				"updated": "20261128144607"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "新增文件、日記或資料庫項目時自動套用的範本不會執行 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "createDocTree"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。這個函式也不能打包資料庫和資源檔案，或把整棵文件樹匯出為範本。"
-				}
-			]
-		},
-		{
-			"ID": "20211226123024-4ihq4sa",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20211226123024-4ihq4sa",
-				"updated": "20261128144607"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "上架社區集市"
-				}
-			]
-		},
-		{
-			"ID": "20221114173549-5ie5uaj",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20221114173549-5ie5uaj",
-				"updated": "20261128144607"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "請參考"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "a",
-					"TextMarkAHref": "https://github.com/siyuan-note/bazaar",
-					"TextMarkTextContent": "社區集市倉庫"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。"
-				}
-			]
-		},
-		{
-			"ID": "20211226123024-c71b8tn",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20211226123024-c71b8tn",
-				"updated": "20261128144607"
-			}
 		},
 		{
 			"ID": "20211226123024-eyagqur",
@@ -565,12 +258,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226123024-eyagqur",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "參考：變數、函數與連網範本"
+					"Data": "變數與函數"
 				}
 			]
 		},
@@ -621,7 +314,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20211226123024-eurqp4g",
-				"updated": "20241008201617"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -640,7 +333,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "a",
-					"TextMarkAHref": "http://masterminds.github.io/sprig/",
+					"TextMarkAHref": "https://masterminds.github.io/sprig/",
 					"TextMarkTextContent": "Sprig 幫助文件"
 				},
 				{
@@ -2247,23 +1940,266 @@
 			]
 		},
 		{
+			"ID": "20260830143000-tpltw01",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20260830143000-tpltw01",
+				"updated": "20261226122605"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "建立子文件樹"
+				}
+			]
+		},
+		{
+			"ID": "20260830143000-tpltw02",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260830143000-tpltw02",
+				"updated": "20261226122605"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "手動插入範本時，"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "createDocTree"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 會新增子文件，即使已有同名文件也不會覆寫。一次復原會同時移除插入的內容和新增的子文件。一次最多建立 128 篇，範本中最多巢狀 16 層。實際深度還受「允許建立深度大於 7 層的子文件」限制。"
+				}
+			]
+		},
+		{
+			"ID": "20261024161058-wcmkzp7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024161058-wcmkzp7",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "範例會新增「資料」和「複盤」，並在「資料」下建立「摘錄」。試用前，請先在目前範本套件中建立 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "children/material.md"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，或將程式碼中的路徑改為現有的範本路徑。"
+				}
+			]
+		},
+		{
+			"ID": "20260830143000-tpltw03",
+			"Type": "NodeCodeBlock",
+			"IsFencedCodeBlock": true,
+			"Properties": {
+				"id": "20260830143000-tpltw03",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeCodeBlockFenceOpenMarker",
+					"Data": "```"
+				},
+				{
+					"Type": "NodeCodeBlockFenceInfoMarker",
+					"CodeBlockInfo": "dGVtcGxhdGU="
+				},
+				{
+					"Type": "NodeCodeBlockCode",
+					"Data": ".action{define \"child-review\"}\n## 複盤\n.action{end}\n\n.action{createDocTree (list\n  (dict \"title\" \"資料\" \"template\" \"children/material.md\"\n    \"children\" (list (dict \"title\" \"摘錄\")))\n  (dict \"title\" \"複盤\" \"define\" \"child-review\")\n)}\n\n.action{range $doc := renderDocRef \"children\" .id}\n- ((.action{$doc.RootID} \".action{$doc.HPath}\"))\n.action{end}\n"
+				},
+				{
+					"Type": "NodeCodeBlockFenceCloseMarker",
+					"Data": "```"
+				}
+			]
+		},
+		{
+			"ID": "20260830143000-tpltw04",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260830143000-tpltw04",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "每個子文件內容範本都以該子文件為上下文，可使用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".title"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".id"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".parentID"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".rootID"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 和 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".hPath"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
+				}
+			]
+		},
+		{
+			"ID": "20260830143000-tpltw07",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260830143000-tpltw07",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "renderDocRef \"children\" <id>"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 列出預計建立的子文件。要引用其中一篇文件，用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "renderDocRef \"id\" <id>"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 依 ID 產生靜態區塊引用。按路徑查詢時，仍可使用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "renderDocRef \"path\" <hPath>"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
+				}
+			]
+		},
+		{
+			"ID": "20260830143000-tpltw05",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260830143000-tpltw05",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "每個節點可透過 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "define"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 使用目前範本檔案中的命名範本，或透過 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "template"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 引用相對於目前範本套件的外部範本。任一外部範本缺失或無法解析時，整個操作都會取消，不會插入內容或建立部分子文件。"
+				}
+			]
+		},
+		{
+			"ID": "20260830143000-tpltw06",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260830143000-tpltw06",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "新增文件、日記或資料庫項目時自動套用的範本不會執行 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "createDocTree"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。這個函式也不能打包資料庫和資源檔案，或把整棵文件樹匯出為範本。"
+				}
+			]
+		},
+		{
 			"ID": "20261030003500-hjsgtsl",
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261030003500-hjsgtsl",
-				"updated": "20261201155052"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeHeadingC8hMarker",
-					"Data": "### "
+					"Data": "## "
 				},
 				{
 					"Type": "NodeText",
-					"Data": "讀取外部介面資料"
+					"Data": "從外部介面讀取資料"
 				}
 			],
-			"HeadingLevel": 3
+			"HeadingLevel": 2
 		},
 		{
 			"ID": "20261030003500-yu8u5h7",
@@ -2348,6 +2284,21 @@
 			]
 		},
 		{
+			"ID": "20261226081200-chve973",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-chve973",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "連網許可的範圍"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
 			"ID": "20261030003500-ev5og9n",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -2390,32 +2341,71 @@
 			]
 		},
 		{
+			"ID": "20261226081200-zy4drud",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-zy4drud",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "請求與執行限制"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
 			"ID": "20261030003500-vl7i08h",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261030003500-vl7i08h",
-				"updated": "20261103231923"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "同一次執行中，資料範圍和憑據都相同的重複請求會複用結果。普通範本最多發出 32 個請求，資料庫範本最多 1024 個，重新導向也計入次數。每次執行最多呼叫函式 1024 次。單一回應最多 1 MiB，所有回應合計最多 8 MiB，範本輸出也不能超過 8 MiB。連網總時長上限為 30 秒，執行上限為 2 分鐘，等待確認最多 1 分鐘。請避免長時間沒有連網或輸出的迴圈。"
+					"Data": "每次執行最多呼叫 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "httpGet"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 1024 次。在相同資料範圍內，網址、請求標頭與逾時設定都相同的請求會重用結果，仍計入呼叫次數。實際送出的請求最多 32 個，資料庫範本最多 1024 個。每個請求最多跟隨 3 次重新導向，每次重新導向也會計入請求額度。"
 				}
 			]
 		},
 		{
-			"ID": "20261103231923-onck6yv",
+			"ID": "20261226081200-2lc3d99",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261103231923-onck6yv",
-				"updated": "20261201155052"
+				"id": "20261226081200-2lc3d99",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "若拒絕某個資料庫範本欄位連線，本次執行中該欄位的其他列也會略過連線。下次執行仍可重新選擇。"
+					"Data": "單一回應最多 1 MiB，所有回應合計最多 8 MiB，範本輸出最多 8 MiB。每次執行最多 2 分鐘，其中連網總時間不超過 30 秒，等待確認最多 1 分鐘。請避免長時間沒有連網或輸出的迴圈。"
 				}
 			]
+		},
+		{
+			"ID": "20261226081200-k9msvyj",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-k9msvyj",
+				"updated": "20261226122605"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "資料庫欄位何時更新？"
+				}
+			],
+			"HeadingLevel": 3
 		},
 		{
 			"ID": "20261201155052-it9412f",
@@ -2432,16 +2422,16 @@
 			]
 		},
 		{
-			"ID": "20261201155052-eudcz44",
+			"ID": "20261103231923-onck6yv",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261201155052-eudcz44",
+				"id": "20261103231923-onck6yv",
 				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "開啟資料庫時，範本欄位可能先顯示為載入中。若篩選、分組、統計或排序取決於範本，請等計算完成後再核對結果。"
+					"Data": "若拒絕某個資料庫範本欄位連線，本次執行中該欄位的其他列也會略過連線。下次執行仍可重新選擇。"
 				}
 			]
 		},
@@ -2474,6 +2464,45 @@
 				{
 					"Type": "NodeText",
 					"Data": " 檢視原因。超出限額或執行中斷時，不會插入結果。新增的日記仍會保留，但不會自動重試正文範本。資料庫屬性面板沿用同樣的連網許可，開啟欄位編輯器時不會取數，儲存後才會重新計算。單一欄位出錯時，其他欄位仍能正常顯示。取消執行或鎖定筆記本後，結果會被丟棄。"
+				}
+			]
+		},
+		{
+			"ID": "20211226123024-4ihq4sa",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20211226123024-4ihq4sa",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "上架社區集市"
+				}
+			]
+		},
+		{
+			"ID": "20221114173549-5ie5uaj",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20221114173549-5ie5uaj",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "請參考"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "a",
+					"TextMarkAHref": "https://github.com/siyuan-note/bazaar",
+					"TextMarkTextContent": "社區集市倉庫"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
 				}
 			]
 		}

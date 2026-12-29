@@ -126,6 +126,7 @@ export interface AgentSession {
     contextTokenBreakdown?: Record<string, number>;
     contextCachedTokens?: number;
     contextLimit?: number;
+    compactionThreshold?: number;
     messageHistory?: string[];
     createdAt: number;
     updatedAt: number;
@@ -133,9 +134,12 @@ export interface AgentSession {
     expectedRevision?: number;
     commitTurnID?: string;
     lastCommittedTurnID?: string;
+    lastAgentOperationID?: string;
     recoveryTurnID?: string;
     recoveryState?: string;
     recoveryRevision?: number;
+    agentOperationID?: string;
+    lastAgentFailure?: {userEntryID: string; reason: string};
     agentRunning?: boolean;
 }
 
@@ -237,6 +241,19 @@ export const SessionStore = {
         }
         sessionRevisions.delete(id);
         sessionRuntimeRevisions.delete(id);
+    },
+
+    async removeMany(ids: string[]) {
+        await Promise.all(ids.map(waitForPendingSave));
+        const resp = await fetchSyncPost("/api/ai/agent/removeSessions", {ids}, APP_HEADER);
+        if (!resp || resp.code !== 0 || !resp.data) {
+            throw new Error(resp?.msg || "Failed to remove agent sessions");
+        }
+        for (const id of resp.data.deleted) {
+            sessionRevisions.delete(id);
+            sessionRuntimeRevisions.delete(id);
+        }
+        return resp.data;
     },
 
     async rename(id: string, newTitle: string): Promise<void> {

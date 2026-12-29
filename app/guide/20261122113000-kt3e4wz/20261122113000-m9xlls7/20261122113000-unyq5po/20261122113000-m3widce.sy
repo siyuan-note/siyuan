@@ -6,126 +6,57 @@
 		"id": "20261122113000-m3widce",
 		"title": "Поделиться документом в сообществе",
 		"type": "doc",
-		"updated": "20261128160020"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20261122113000-0uo6skv",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-0uo6skv",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Обзор"
-				}
-			]
-		},
 		{
 			"ID": "20261122113000-ilkbxf9",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-ilkbxf9",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Вы можете опубликовать свой документ в сообществе как пост в формате Markdown. Этим способом нельзя публиковать страницы встроенного руководства."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-ak64tia",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-ak64tia",
-				"updated": "20261128160201"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "​"
+					"Data": "После входа в аккаунт SiYuan выберите в документе "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "Примечание"
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Больше"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​"
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Поделиться с сообществом"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", чтобы опубликовать общедоступную запись. За публикацию могут списываться баллы. Документы встроенного руководства нельзя публиковать напрямую."
 				}
 			]
 		},
 		{
-			"ID": "20261122113000-ii9anku",
-			"Type": "NodeList",
-			"ListData": {},
+			"ID": "20261122113000-mrd46mt",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261122113000-ii9anku",
-				"updated": "20261128160201"
+				"id": "20261122113000-mrd46mt",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"ID": "20261122113000-0wg10hv",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-0wg10hv",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-fqzgz1b",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-fqzgz1b",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Для публикации в сообществе могут требоваться баллы; см. правила начисления баллов сообщества"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "Перед публикацией проверьте текст, ссылки и вложения на наличие личных данных."
 				},
 				{
-					"ID": "20261122113000-pibw7i3",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-pibw7i3",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-mrd46mt",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-mrd46mt",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Файлы, загруженные в облачное хранилище изображений, удалить нельзя. Перед публикацией проверьте документ и вложения на наличие личных данных"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": " SiYuan загрузит ресурсы из документа и результатов встроенных запросов. Файлы, отправленные с публикацией, нельзя удалить из SiYuan."
 				}
 			]
 		},
@@ -134,175 +65,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-730aym4",
-				"updated": "20261128160201"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "При публикации SiYuan автоматически загружает ресурсы документа, пропуская файлы больше допустимого размера."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-vqm32jc",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20261122113000-vqm32jc",
-				"updated": "20261128160201"
-			},
-			"Children": [
-				{
-					"ID": "20261122113000-ufh1rvb",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-ufh1rvb",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-5hif87n",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-5hif87n",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Для бесплатных аккаунтов — до 3 МиБ на файл"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-fle3xpe",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-fle3xpe",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-mxeve6h",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-mxeve6h",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Для подписчиков — до 10 МиБ на файл"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-m5fz37b",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-m5fz37b",
-				"updated": "20261128160201"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Способ использования"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-fgst8ir",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20261122113000-fgst8ir",
-				"updated": "20261128160201"
-			},
-			"Children": [
-				{
-					"ID": "20261122113000-dayme3a",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-dayme3a",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-9zxa0zv",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-9zxa0zv",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Требуется регистрация и вход в аккаунт SiYuan"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-w80kj3n",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-w80kj3n",
-						"updated": "20261128160201"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-h9rg3en",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-h9rg3en",
-								"updated": "20261126150544"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "В редакторе выберите "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "︙"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Поделиться с сообществом"
-								}
-							]
-						}
-					]
+					"Data": "Лимит на один файл составляет 3 МиБ для бесплатных аккаунтов и 10 МиБ для подписчиков. Файлы большего размера пропускаются, поэтому проверьте изображения и вложения в публикации."
 				}
 			]
 		},
@@ -311,150 +79,30 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128160020-l44ov7g",
-				"updated": "20261128160020"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "После публикации откройте пост в сообществе и проверьте заголовок, теги, текст и изображения."
+					"Data": "Публикация получает название и теги документа. Текст экспортируется в Markdown, а ссылки на блоки преобразуются в сноски."
 				}
 			]
 		},
 		{
-			"ID": "20261128160020-hr3h3x0",
-			"Type": "NodeHeading",
+			"ID": "20261122113000-dluibb7",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261128160020-hr3h3x0",
-				"updated": "20261128160020"
+				"id": "20261122113000-dluibb7",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Справочник: соответствие поста и документа"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20261122113000-bv77fj8",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20261122113000-bv77fj8",
-				"updated": "20261128160201"
-			},
-			"Children": [
-				{
-					"ID": "20261122113000-ij925gc",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-ij925gc",
-						"updated": "20261128160201"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-i0srb2r",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-i0srb2r",
-								"updated": "20261128160201"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Заголовок документа используется как заголовок поста"
-								}
-							]
-						}
-					]
+					"Data": "SiYuan сохраняет ID публикации в документе. Если исходная публикация ещё существует, повторная отправка документа обновит её"
 				},
 				{
-					"ID": "20261122113000-hxk42pu",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-hxk42pu",
-						"updated": "20261128160201"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-8p99pln",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-8p99pln",
-								"updated": "20261128160201"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Теги документа используются как теги поста"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-z6ljr5o",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-z6ljr5o",
-						"updated": "20261128160201"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-9m8ctsh",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-9m8ctsh",
-								"updated": "20261128160201"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Экспортированный Markdown документа используется как содержимое поста, при этом ссылки преобразуются в сноски"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-ohzvwxu",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-ohzvwxu",
-						"updated": "20261128160201"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-dluibb7",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-dluibb7",
-								"updated": "20261128160201"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "SiYuan сохраняет ID публикации в документе. Если исходная публикация ещё существует, повторная отправка документа обновит её"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		}

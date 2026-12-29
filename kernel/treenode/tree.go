@@ -228,7 +228,7 @@ func UpgradeSpec(tree *parse.Tree) (upgraded bool) {
 	// 旧客户端不能往返预引用的目标字段，仅提升实际使用该标记的文档。
 	if version, err := strconv.Atoi(tree.Root.Spec); err == nil && version < 8 {
 		ast.Walk(tree.Root, func(n *ast.Node, entering bool) ast.WalkStatus {
-			if entering && IsPreBlockRef(n) {
+			if entering && (IsPreBlockRef(n) || (n.IsTextMarkType("tag") && IsBlockRef(n))) {
 				tree.Root.Spec = PreBlockRefSpec
 				return ast.WalkStop
 			}

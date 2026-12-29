@@ -6,53 +6,9 @@
 		"id": "20210613191509-cbkxcbz",
 		"title": "Content block attributes",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261230011235"
 	},
 	"Children": [
-		{
-			"ID": "20210613191548-b394bll",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20210613191548-b394bll",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Overview"
-				}
-			]
-		},
-		{
-			"ID": "20210613191548-o34mmas",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20210613191548-o34mmas",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Give a block a name or aliases, or add a custom attribute to track progress. Each attribute has a name and a value. For example, the value of “progress” could be 30."
-				}
-			]
-		},
-		{
-			"ID": "20261128153026-9x2hrhp",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128153026-9x2hrhp",
-				"updated": "20261128153026"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Add attributes to a block"
-				}
-			],
-			"HeadingLevel": 2
-		},
 		{
 			"ID": "20261128153026-7kz2s1t",
 			"Type": "NodeParagraph",
@@ -86,165 +42,12 @@
 			]
 		},
 		{
-			"ID": "20261201200823-2rbfdlg",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261201200823-2rbfdlg",
-				"updated": "20261201200823"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Global attributes"
-				}
-			]
-		},
-		{
-			"ID": "20261201200823-ph86gtt",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261201200823-ph86gtt",
-				"updated": "20261201200823"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "In the block menu, open "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Attributes"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Global"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Add"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". Choose an existing field or create one, then enter a value on the block. In a database, choose the same field when adding a column. Editing the value in either place updates the bound block. Duplicating a shared column creates an independent database column. To add or rename a shared select option, open Global attributes from the cell menu. When a detached row and its target block contain different values, choose which value to keep for each field. To expose a new field to CSS or plugins, enable its DOM option in the field settings."
-				}
-			]
-		},
-		{
-			"ID": "20261201200823-n43te34",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261201200823-n43te34",
-				"updated": "20261201200823"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "A type groups fields and can inherit from several parent types. Apply the type to a block to see the inherited fields. Removing the type preserves values already entered. Templates and rollups display results in their database context. Encrypted notebooks have their own field and type definitions. When an imported archive contains a copy of a related database, its relation field and dependent types get new IDs so the imported rows point to that copy."
-				}
-			]
-		},
-		{
-			"ID": "20210613191548-65gd8yo",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20210613191548-65gd8yo",
-				"updated": "20261128153037"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Custom attributes"
-				}
-			]
-		},
-		{
-			"ID": "20251201102224-5uvilvm",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20251201102224-5uvilvm",
-				"updated": "20261128153037"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Set custom attributes through "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Block icon menu"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Attribute"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". Names must start with a lowercase English letter and may contain lowercase English letters, digits, and hyphens (-), such as "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "doing"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "day1"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", or "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "project-id"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". Uppercase input is converted to lowercase. SiYuan adds the "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "custom-"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " prefix when saving to distinguish custom attributes from built-in ones."
-				}
-			]
-		},
-		{
 			"ID": "20210613191548-ckua3q3",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210613191548-ckua3q3",
-				"updated": "20261024163828"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -262,7 +65,7 @@
 			],
 			"Properties": {
 				"id": "20210613191548-n6dt4hc",
-				"updated": "20261012014859"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -280,7 +83,7 @@
 									"Children": [
 										{
 											"Type": "NodeText",
-											"Data": "Property name"
+											"Data": "Attribute name"
 										}
 									]
 								},
@@ -399,8 +202,11 @@
 							"Data": "td",
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "Bookmark of content block"
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20200924100635-ms0p9lb",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "Bookmark"
 								}
 							]
 						}
@@ -409,98 +215,184 @@
 			]
 		},
 		{
-			"ID": "20261012014537-d763t09",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261012014537-d763t09",
-				"updated": "20261024163828"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Edit aliases"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
 			"ID": "20261012014537-a0f03gx",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261012014537-a0f03gx",
-				"updated": "20261024163828"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Separate multiple aliases with commas."
-				}
-			]
-		},
-		{
-			"ID": "20261024163828-0gax1k2",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024163828-0gax1k2",
-				"updated": "20261024163828"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "SiYuan trims spaces at both ends and removes duplicate aliases."
-				}
-			]
-		},
-		{
-			"ID": "20261128153026-w4equd1",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128153026-w4equd1",
-				"updated": "20261128153026"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Reference: saving and ordering aliases"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20261024163828-86vg1pz",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024163828-86vg1pz",
-				"updated": "20261024163828"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Drag aliases to reorder them on desktop or mobile. Release to save, or press "
+					"Data": "Separate aliases with commas. SiYuan trims surrounding spaces and removes duplicates. Under "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Esc"
+					"TextMarkTextContent": "Settings"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " while dragging to cancel."
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Search"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", enable the block attributes you want to search to find a block by its name, aliases or memo."
+				}
+			]
+		},
+		{
+			"ID": "20261201200823-2rbfdlg",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20261201200823-2rbfdlg",
+				"updated": "20261201200823"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Global attributes"
+				}
+			]
+		},
+		{
+			"ID": "20261201200823-ph86gtt",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201200823-ph86gtt",
+				"updated": "20261201200823"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "In the block menu, open "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Attributes"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Global"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Add"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Choose an existing field or create one, then enter a value on the block. In a database, choose the same field when adding a column. Editing the value in either place updates the bound block. Duplicating a shared column creates an independent database column. To add or rename a shared select option, open Global attributes from the cell menu. When a detached row and its target block contain different values, choose which value to keep for each field. To expose a new field to CSS or plugins, enable its DOM option in the field settings."
+				}
+			]
+		},
+		{
+			"ID": "20261201200823-n43te34",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201200823-n43te34",
+				"updated": "20261201200823"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "A type groups fields and can inherit from several parent types. Apply the type to a block to see the inherited fields. Removing the type preserves values already entered. Templates and rollups display results in their database context. Encrypted notebooks have their own field and type definitions. When an imported archive contains a copy of a related database, its relation field and dependent types get new IDs so the imported rows point to that copy."
+				}
+			]
+		},
+		{
+			"ID": "20210613191548-65gd8yo",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20210613191548-65gd8yo",
+				"updated": "20261226122605"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Custom attributes"
+				}
+			]
+		},
+		{
+			"ID": "20251201102224-5uvilvm",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20251201102224-5uvilvm",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "For example, use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "progress"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "priority"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to track a task. Start each name with an English letter and use only English letters, digits and hyphens. SiYuan converts letters to lowercase and adds "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "custom-"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " when saving. Use the full name, such as "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "custom-progress"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", in a query."
 				}
 			]
 		},
 		{
 			"ID": "20210613191548-ihlwok9",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210613191548-ihlwok9",
-				"updated": "20261128153026"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Reference: querying attributes"
+					"Data": "Query by attribute"
 				}
 			]
 		},
@@ -509,12 +401,14 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210613191548-h0zl261",
-				"updated": "20210613191548"
+				"updated": "20261226122605",
+				"custom-progress": "30",
+				"custom-priority": "2"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "This SQL query finds blocks with both "
+					"Data": "The SQL query below finds blocks with both "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -532,7 +426,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "."
+					"Data": ", including this one."
 				}
 			]
 		},
@@ -542,7 +436,7 @@
 			"IsFencedCodeBlock": true,
 			"Properties": {
 				"id": "20210613191548-vaj5jsf",
-				"updated": "20210613191548"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -556,7 +450,7 @@
 				{
 					"ID": "20220307092214-mhz28us",
 					"Type": "NodeCodeBlockCode",
-					"Data": "SELECT *\nFROM blocks\nWHERE id IN (\n    SELECT block_id\n    FROM attributes AS a\n    WHERE (a.name ='custom-progress' AND a.value = '30')\n       OR (a.name ='custom-priority' AND a.value = '2')\n    GROUP BY block_id\n    HAVING count(block_id) = 2\n);\n",
+					"Data": "SELECT *\nFROM blocks\nWHERE id IN (\n    SELECT block_id\n    FROM attributes AS a\n    WHERE (a.name = 'custom-progress' AND a.value = '30')\n       OR (a.name = 'custom-priority' AND a.value = '2')\n    GROUP BY block_id\n    HAVING count(block_id) = 2\n);\n",
 					"Properties": {
 						"id": "20220307092214-mhz28us"
 					}

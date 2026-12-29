@@ -31,8 +31,8 @@ const createPanel = (height: number) => {
             return createRect({
                 left: parseFloat(style.left) || 0,
                 top: parseFloat(style.top) || 0,
-                width: parseFloat(style.width) || 0,
-                height: this.height,
+                width: Math.max(parseFloat(style.minWidth), Math.min(parseFloat(style.width), parseFloat(style.maxWidth))),
+                height: Math.max(parseFloat(style.minHeight), Math.min(parseFloat(style.height) || this.height, parseFloat(style.maxHeight))),
             });
         },
     };
@@ -119,7 +119,41 @@ describe("attribute view rich-text editor positioning", () => {
 
         Object.assign(window, {innerWidth: 220});
         positionAVRichTextEditor(panel as unknown as HTMLElement, anchor);
-        assert.equal(panel.style.width, "204px");
+        assert.equal(panel.getBoundingClientRect().width, 204);
         assert.equal(panel.style.left, "8px");
+    });
+
+    it("keeps the dragged size through reflow and temporary viewport constraints", () => {
+        Object.assign(window, {innerWidth: 900, innerHeight: 540});
+        const panel = createPanel(200);
+        const anchor = createAnchor({left: 500, top: 400, width: 180, height: 32});
+        const position = () => positionAVRichTextEditor(panel as unknown as HTMLElement, anchor);
+        position();
+
+        panel.style.width = "520px";
+        panel.height = 100;
+        position();
+        assert.equal(panel.getBoundingClientRect().width, 520);
+        assert.equal(panel.style.left, "372px");
+        assert.equal(panel.style.top, "400px");
+
+        panel.style.height = "510px";
+        position();
+        assert.equal(panel.getBoundingClientRect().height, 510);
+        assert.equal(panel.style.top, "22px");
+
+        Object.assign(window, {innerWidth: 420, innerHeight: 320});
+        position();
+        assert.equal(panel.getBoundingClientRect().width, 404);
+        assert.equal(panel.getBoundingClientRect().height, 304);
+        assert.equal(panel.style.left, "8px");
+        assert.equal(panel.style.top, "8px");
+
+        Object.assign(window, {innerWidth: 1100, innerHeight: 800});
+        position();
+        assert.equal(panel.getBoundingClientRect().width, 520);
+        assert.equal(panel.getBoundingClientRect().height, 510);
+        assert.equal(panel.style.left, "500px");
+        assert.equal(panel.style.top, "282px");
     });
 });

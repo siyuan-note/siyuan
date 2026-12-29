@@ -31,6 +31,7 @@ func prepareAssetDownloadRepoTest(t *testing.T) (*dejavu.Repo, *dejavu.Repo, str
 		util.HistoryDir, util.TempDir, util.ConfDir = originalHistory, originalTemp, originalConfDir
 	})
 	base := t.TempDir()
+	t.Cleanup(backgroundRefreshWaitGroup.Wait)
 	remote, fullDir := filepath.Join(base, "cloud"), filepath.Join(base, "full")
 	key := []byte("0123456789abcdef0123456789abcdef")
 	fullData := filepath.Join(fullDir, "data")

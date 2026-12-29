@@ -62,7 +62,8 @@ const sourceExcerpt = (text: string, anchor: string) => {
 };
 
 const renderSources = (protyle: IProtyle, span: HTMLElement, block: HTMLElement, section: HTMLElement, rows: PreBlockRefSource[], selectable: boolean, close: () => void) =>
-    renderPreRefSources(protyle.app, section, rows, selectable, close, {protyle, span, block});
+    renderPreRefSources(protyle.app, section, rows.filter(row => !!row.tag === span.dataset.type.split(" ").includes("tag")),
+        selectable, close, {protyle, span, block});
 
 export const renderPreRefSources = (app: App, section: HTMLElement, rows: PreBlockRefSource[], selectable: boolean, close: () => void,
                                     editor?: {protyle: IProtyle, span: HTMLElement, block: HTMLElement}) => {
@@ -82,7 +83,8 @@ export const renderPreRefSources = (app: App, section: HTMLElement, rows: PreBlo
         const rootID = protyle.block.rootID;
         // 编辑器尚在合并输入时，本块以当前 DOM 为准。其他来源仍由内核校验。
         const local = Array.from(block.querySelectorAll<HTMLElement>('span[data-type~="pre-block-ref"]')).filter(item =>
-            item.dataset.target === name && item.dataset.notebook === box && item.dataset.kind === kind);
+            item.dataset.target === name && item.dataset.notebook === box && item.dataset.kind === kind &&
+            item.dataset.type.split(" ").includes("tag") === span.dataset.type.split(" ").includes("tag"));
         const localID = block.dataset.nodeId;
         count = rows.length - (sources.get(localID)?.count || 0) + local.length;
         const localText = block.innerText.replace(/\u200b/g, "");
@@ -318,6 +320,7 @@ export const openPreBlockRef = (protyle: IProtyle, span: HTMLElement) => {
     const rootID = protyle.block.rootID;
     const {target: name, notebook: box, kind, subtype} = span.dataset;
     const anchor = span.textContent;
+    const tag = span.dataset.type.split(" ").includes("tag");
     const daily = kind === "dailyNote";
     const target = preRefTarget(box, name || "", daily);
     const lang = window.siyuan.languages;
@@ -386,6 +389,10 @@ export const openPreBlockRef = (protyle: IProtyle, span: HTMLElement) => {
     if (!notebooks.some(n => n.id === box)) {
         select.selectedIndex = -1;
     }
+    if (tag) {
+        text.closest("label").hidden = true;
+        text.value = "";
+    }
     let busy = false;
     const current = () => !closed && dialog.element.dataset.dialogClosing !== "true" && valid();
     const available = (id: string) => preRefNotebooks(notebook).some(n => n.id === id);
@@ -399,7 +406,7 @@ export const openPreBlockRef = (protyle: IProtyle, span: HTMLElement) => {
     const action = (type: string) => panel.querySelector<HTMLButtonElement>(`[data-action="${type}"]`);
     const form = panel.querySelector("form");
     const results = panel.querySelector<HTMLElement>("[data-results]");
-    const original = subtype === "s" ? anchor : "";
+    const original = !tag && subtype === "s" ? anchor : "";
     let editing = false;
     const bind = (id = "", label = "") => change(() => {
         const types = span.dataset.type.split(" ").filter(t => t !== "pre-block-ref");
@@ -470,7 +477,7 @@ export const openPreBlockRef = (protyle: IProtyle, span: HTMLElement) => {
         busy = true;
         panel.inert = true;
         const response = await fetchSyncPost("/api/block/resolvePreBlockRef", {
-            notebook, target, id, ...(destination !== box ? {destination} : {}),
+            notebook, target, id, referenceKind: tag ? "tag" : "block", ...(destination !== box ? {destination} : {}),
             ...(blockIDs ? {blockIDs} : {all: true}),
         }, undefined, false).catch((): undefined => undefined);
         busy = false;
@@ -566,6 +573,12 @@ export const openPreBlockRef = (protyle: IProtyle, span: HTMLElement) => {
         if (candidates.length === 1) {
             const candidate = candidates[0];
             if (candidate.id === rootID) section.append(lang.preRefSelf);
+            else if (tag) {
+                const total = Array.from(sources.values()).reduce((n, row) => n + (row.rootID === candidate.id ? 0 : row.count), 0);
+                const confirm = button(actions(), lang.convertTagPreRefs, () => void resolve(candidate.id, box));
+                confirm.innerHTML = preRefCountLabel(lang.convertTagPreRefs, total);
+                confirm.disabled = !total;
+            }
             else button(actions(), lang.preRefCurrent, () => bind(candidate.id, candidate.title));
             return;
         }
@@ -584,6 +597,20 @@ export const openPreBlockRef = (protyle: IProtyle, span: HTMLElement) => {
             choices.appendChild(label);
         }
         section.insertBefore(choices, heading);
+        if (tag) {
+            const confirm = button(actions(), lang.convertTagPreRefs, () => {
+                const candidate = candidates.find(c => c.id === choices.querySelector<HTMLInputElement>("input:checked")?.value);
+                if (candidate) void resolve(candidate.id, box);
+            });
+            confirm.disabled = true;
+            choices.onchange = () => {
+                const id = choices.querySelector<HTMLInputElement>("input:checked")?.value;
+                const total = Array.from(sources.values()).reduce((n, row) => n + (row.rootID === id ? 0 : row.count), 0);
+                confirm.innerHTML = preRefCountLabel(lang.convertTagPreRefs, total);
+                confirm.disabled = !id || !total;
+            };
+            return;
+        }
         const controls = actions();
         controls.innerHTML = `<label class="pre-ref__actions"><span>${lang.preRefScope}</span>
 <select class="b3-select" disabled>

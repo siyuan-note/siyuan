@@ -110,7 +110,10 @@ export const initUI = (protyle: IProtyle) => {
     });
     /// #endif
 
-    protyle.element.append(protyle.highlight.styleElement);
+    // 数据库单元格等轻量编辑器通常不搜索。按需挂载高亮规则，避免每次开关编辑框都重算整篇文档的样式。
+    if (!protyle.lite) {
+        protyle.element.append(protyle.highlight.styleElement);
+    }
 
     addLoading(protyle);
 
@@ -277,7 +280,10 @@ export const initUI = (protyle: IProtyle) => {
                     getEmbedGutterOperationContext(nodeElement) ? nodeElement : embedElement, event.target);
                 return;
             }
-            renderGutterOnHover(protyle, nodeElement, event.target);
+            // 鼠标停在数据库上滚动时，经过的单元格也会触发悬停。只延后表格内的块标恢复，保留编辑器留白处的即时响应。
+            const scrollingAV = nodeElement.classList.contains("av") &&
+                protyle.contentElement.classList.contains("protyle-content--av-scrolling");
+            renderGutterOnHover(protyle, nodeElement, event.target, scrollingAV);
             return;
         }
 

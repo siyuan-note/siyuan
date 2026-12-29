@@ -55,6 +55,7 @@ for (const [entry, theme] of [["base", "daylight"], ["base", "midnight"], ["mobi
             }}});
             new Function("exports", "require", sources.about)(exports, (id: string) => ({
                 "../../constants": {Constants: {SIYUAN_VERSION: "test"}},
+                "../../protyle/util/compatibility": {isInIOS: () => false},
                 "../../util/hostCapabilities": {getHostCapabilities: () => ({ownsKernel: true})},
             })[id] || {});
             document.head.innerHTML = "<style>" + css + "</style><style id='freeze'>* {transition: none !important}</style>";

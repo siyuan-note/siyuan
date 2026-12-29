@@ -7,7 +7,7 @@
 		"id": "20240530101000-na9sys7",
 		"title": "サードパーティのクラウドストレージへの接続",
 		"type": "doc",
-		"updated": "20261217152720"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -228,31 +228,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614133407-gprbtgk",
-				"updated": "20261128162557"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "注意"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​"
-				}
-			]
-		},
-		{
-			"ID": "20260614133407-99ykt0h",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260614133407-99ykt0h",
-				"updated": "20261128162557"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "同期を始める前に、次の点を確認してください。"
+					"Data": "接続前の準備"
 				}
 			]
 		},
@@ -262,7 +243,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260614133407-glidlra",
-				"updated": "20261128162557"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -288,34 +269,6 @@
 								{
 									"Type": "NodeText",
 									"Data": "マルチデバイスのシステム時刻を一致させ、誤差は1分以内に抑える"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260614133407-uti060f",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614133407-uti060f",
-						"updated": "20260614133407"
-					},
-					"Children": [
-						{
-							"ID": "20260614133407-pnjld1p",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614133407-pnjld1p",
-								"updated": "20260614133407"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "すべての端末から安定して接続できるサービスを選ぶ"
 								}
 							]
 						}
@@ -357,12 +310,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614133407-xkmhxuy",
-				"updated": "20261217152720"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "使用方法"
+					"Data": "ストレージを選ぶ"
 				}
 			]
 		},
@@ -371,7 +324,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614133407-5i7zu66",
-				"updated": "20261024163013"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -408,7 +361,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " でサービスを選び、接続情報を入力します。"
+					"Data": " では以下のサービスを利用できます。"
 				}
 			]
 		},
@@ -583,6 +536,106 @@
 			]
 		},
 		{
+			"ID": "20261226081200-8qt98hm",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-8qt98hm",
+				"updated": "20261226122605"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "接続をテストする"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261226081200-klzeyuy",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-klzeyuy",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "接続テスト"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " では接続先に少量の一時データを書き込み、一覧の取得や読み取りができるか確認してから削除を試みます。テストでは設定は保存されず、同期も開始されません。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-nbqjgag",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-nbqjgag",
+				"updated": "20261226122605"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "S3 のバケット名は "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "Endpoint"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " と "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "Bucket"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " に重複して入力しないでください。既に同期済みのデータがある場合は、空の別ディレクトリに接続しないよう、アドレスを変える前にバックアップして元の保存先を確認してください。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-8b2zzjk",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-8b2zzjk",
+				"updated": "20261226122605"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "別の端末で同じ接続を使う"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261226081200-7ptm3n7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-7ptm3n7",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "データ移行"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で S3、WebDAV の設定を個別に書き出し、別の端末に取り込めます。アーカイブには接続の認証情報が含まれるため、大切に保管してください。取り込んだ後も同期ディレクトリを確認し、元の端末と同じリポジトリの鍵を使います。"
+				}
+			]
+		},
+		{
 			"ID": "20260614133407-7r80pip",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -612,7 +665,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128161308-v2bt0lz",
-				"updated": "20261217152720"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -628,7 +681,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "をご覧ください。初回の同期後、別の端末でドキュメントと添付ファイルを開けることを確認してください。"
+					"Data": "をご覧ください。"
 				}
 			]
 		},

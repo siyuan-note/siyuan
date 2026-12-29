@@ -87,25 +87,29 @@ func (s *SignalState) triggerAbort(rt *goja.Runtime, reason goja.Value) {
 }
 
 // dispatchAbortEvent 构造一个 type 为 "abort" 的事件对象，依次调用通过 addEventListener 登记的
-// 监听器与 onabort；异常只记录日志，不中断后续监听器与依赖信号的通知。
+// 监听器与 onabort；异常只记录日志，不中断后续监听器与依赖信号的通知，脚本无法捕获的错误除外。
 func (s *SignalState) dispatchAbortEvent(rt *goja.Runtime) {
 	event := newAbortEvent(rt, s.self)
 
+	call := func(fn goja.Callable, this goja.Value) {
+		if _, err := fn(this, event); err != nil {
+			if gojaext.IsUncatchable(err) {
+				panic(err)
+			}
+			logging.LogErrorf("AbortSignal abort listener: %s", gojaext.ErrorText(rt, err))
+		}
+	}
 	invoke := func(callback goja.Value) {
 		if callback == nil || goja.IsUndefined(callback) || goja.IsNull(callback) {
 			return
 		}
-		if fn, ok := goja.AssertFunction(callback); ok {
-			if _, err := fn(s.self, event); err != nil {
-				logging.LogErrorf("AbortSignal abort listener: %v", err)
-			}
+		if fn, ok := gojaext.AssertCallback(rt, callback); ok {
+			call(fn, s.self)
 			return
 		}
 		if obj := callback.ToObject(rt); obj != nil {
-			if fn, ok := goja.AssertFunction(obj.Get("handleEvent")); ok {
-				if _, err := fn(obj, event); err != nil {
-					logging.LogErrorf("AbortSignal abort listener: %v", err)
-				}
+			if fn, ok := gojaext.AssertCallback(rt, obj.Get("handleEvent")); ok {
+				call(fn, obj)
 			}
 		}
 	}

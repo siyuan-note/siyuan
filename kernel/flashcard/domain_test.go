@@ -815,3 +815,305 @@ func TestMembershipBeforeCardArrival(t *testing.T) {
 		t.Fatalf("expected dangling membership error, got %v", err)
 	}
 }
+
+func TestUnresolvedSourceDoesNotBlockReview(t *testing.T) {
+	ctx := context.Background()
+	store := newGenerationTestStore(t, ctx)
+	defer store.Close()
+	setupLegacyCompatibilityBuiltins(t, ctx, store, 1)
+	if _, err := store.CreateQuickSources(ctx, QuickSourceRequest{OperationID: "cards",
+		BlockIDs: []string{"ready", "pending"}, CreatedAt: 2}); err != nil {
+		t.Fatal(err)
+	}
+	sourceID := LegacyQuickSourceID("pending")
+	refs, err := store.Projection().CardSourceReferences(ctx, sourceID)
+	if err != nil || len(refs) != 1 {
+		t.Fatalf("missing primary reference: %+v, %v", refs, err)
+	}
+	ref := refs[0]
+	revision, found, err := store.Projection().CurrentEntity(ctx, EntityCardSourceRef, ref.ID)
+	if err != nil || !found {
+		t.Fatal("missing reference revision", err)
+	}
+	if _, err = store.MutateEntities(ctx, "invalid-delete", []EntityMutation{{EntityType: EntityCardSourceRef,
+		EntityID: ref.ID, Deleted: true, UpdatedAt: 3}}); err == nil {
+		t.Fatal("allowed local deletion of a primary reference")
+	}
+
+	moved := ref
+	moved.SourceID = LegacyQuickSourceID("ready")
+	if _, err = store.MutateEntities(ctx, "invalid-transfer", []EntityMutation{{EntityType: EntityCardSourceRef,
+		EntityID: ref.ID, Payload: mustCanonicalJSON(t, moved), UpdatedAt: 3}}); err == nil {
+		t.Fatal("allowed moving a primary reference to a different source")
+	}
+	prior, err := store.StartStudySession(ctx, StudyQueueRequest{OperationID: "prior", SessionID: "prior",
+		CardIDs: []string{LegacyQuickCardID("pending")}, Now: 3, ReviewMode: "reinforcement", ReinforcementLimit: 1})
+	if err != nil || len(prior.SessionCards) != 1 {
+		t.Fatalf("failed to start prior session: %+v, %v", prior.SessionCards, err)
+	}
+
+	// 模拟同步后卡源的主引用暂时缺失，重建投影也不能补齐该引用。
+	missing, err := NewOperationEntityRevision("sync", EntityCardSourceRef, ref.ID, []string{revision.RevisionID}, 3, true, struct{}{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err = store.Apply(ctx, "sync", []Change{{Kind: RecordEntityRevision, Revision: &missing}}); err != nil {
+		t.Fatal(err)
+	}
+	if err = store.RebuildProjection(ctx); err != nil {
+		t.Fatal(err)
+	}
+	queue, err := store.Projection().SessionQueue(ctx, "prior")
+	if err != nil || len(queue) != 1 || queue[0].Card.GenerationStatus != GenerationOrphaned {
+		t.Fatalf("existing session did not isolate incomplete card: %+v, %v", queue, err)
+	}
+	session, err := store.StartStudySession(ctx, StudyQueueRequest{OperationID: "start", SessionID: "session",
+		Now: 1000, NewLimit: 20, ReviewLimit: 20})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(session.SessionCards) != 1 || session.SessionCards[0].CardID != LegacyQuickCardID("ready") {
+		t.Fatalf("expected only the complete card, got %+v", session.SessionCards)
+	}
+	result, err := store.ReviewCard(ctx, ReviewRequest{OperationID: "review", SessionID: "session",
+		CardID: LegacyQuickCardID("ready"), Rating: ReviewGood, ReviewedAt: 2000, ReviewMode: "normal"})
+	if err != nil || result.AfterState == nil || result.AfterState.Reps != 1 {
+		t.Fatalf("review of unrelated card failed: %+v, %v", result, err)
+	}
+	if _, err = store.MutateEntities(ctx, "restore", []EntityMutation{{EntityType: EntityCardSourceRef, EntityID: ref.ID,
+		Payload: mustCanonicalJSON(t, ref), UpdatedAt: 3000}}); err != nil {
+		t.Fatal(err)
+	}
+	cards, err := store.Projection().SearchCards(ctx, nil, CardSearchOptions{Now: 4000, ForStudy: true})
+	if err != nil || len(cards) != 2 {
+		t.Fatalf("restored source did not return to study: %+v, %v", cards, err)
+	}
+}
+
+func TestSourceBeforeSchemaArrival(t *testing.T) {
+	ctx := context.Background()
+	store := newGenerationTestStore(t, ctx)
+	defer store.Close()
+	source := testGenerationSource("pending", "late-schema", "qa", json.RawMessage(`{}`))
+	applyGenerationEntities(t, ctx, store, "sync-source", 100, source)
+	setupLegacyCompatibilityBuiltins(t, ctx, store, 101)
+	projection := store.Projection()
+	if _, deps, err := projection.BlockMetadataInputs(ctx); err != nil || len(deps) != 0 {
+		t.Fatalf("incomplete source included in block reconciliation: %+v, %v", deps, err)
+	}
+	if _, err := store.MutateEntities(ctx, "invalid-edit", []EntityMutation{{EntityType: EntityCardSource,
+		EntityID: source.ID, Payload: mustCanonicalJSON(t, source), UpdatedAt: 102}}); err == nil {
+		t.Fatal("accepted an edit with a missing schema")
+	}
+	applyGenerationEntities(t, ctx, store, "sync-schema", 103, testGenerationSchema(source.SchemaID, nil))
+	if _, deps, err := projection.BlockMetadataInputs(ctx); err != nil || len(deps) != 1 || deps[0].SourceID != source.ID {
+		t.Fatalf("schema arrival did not restore source dependencies: %+v, %v", deps, err)
+	}
+	if _, err := store.MutateEntities(ctx, "delete-schema", []EntityMutation{{EntityType: EntityCardSchema,
+		EntityID: source.SchemaID, Deleted: true, UpdatedAt: 104}}); err == nil {
+		t.Fatal("allowed local deletion of a schema in use")
+	}
+}
+
+func TestUnresolvedGeneratedCardDoesNotBlockReview(t *testing.T) {
+	for _, problem := range []string{"source", "template", "schema"} {
+		t.Run(problem, func(t *testing.T) {
+			ctx := context.Background()
+			store := newGenerationTestStore(t, ctx)
+			defer store.Close()
+			setupLegacyCompatibilityBuiltins(t, ctx, store, 1)
+			if _, err := store.CreateQuickSources(ctx, QuickSourceRequest{OperationID: "cards",
+				BlockIDs: []string{"ready", "pending"}, CreatedAt: 2}); err != nil {
+				t.Fatal(err)
+			}
+			ready, pending := LegacyQuickCardID("ready"), LegacyQuickCardID("pending")
+			prior, err := store.StartStudySession(ctx, StudyQueueRequest{OperationID: "prior", SessionID: "prior",
+				CardIDs: []string{pending}, Now: 3, ReviewMode: "reinforcement", ReinforcementLimit: 1})
+			if err != nil || len(prior.SessionCards) != 1 {
+				t.Fatalf("initial session: %+v, %v", prior.SessionCards, err)
+			}
+			revision, found, err := store.Projection().CurrentEntity(ctx, EntityCard, pending)
+			if err != nil || !found {
+				t.Fatal("missing card", err)
+			}
+			var card Card
+			if err = decodeStrictJSON(revision.Payload, &card); err != nil {
+				t.Fatal(err)
+			}
+			switch problem {
+			case "source":
+				card.SourceID = "missing"
+			case "template":
+				card.TemplateID = "missing"
+			case "schema":
+				applyGenerationEntities(t, ctx, store, "other", 4, testGenerationSchema("other", []string{"wrong"}),
+					testGenerationTemplate("wrong", "other", GenerationStatic, "forward", true))
+				card.TemplateID = "wrong"
+			}
+			broken, err := NewOperationEntityRevision("sync", EntityCard, pending, []string{revision.RevisionID}, 5, false, card)
+			if err != nil {
+				t.Fatal(err)
+			}
+			changes := []Change{{Kind: RecordEntityRevision, Revision: &broken}}
+			if err = store.Projection().ValidateBusinessChanges(ctx, changes); err == nil || !strings.Contains(err.Error(), "generated card source or template") {
+				t.Fatalf("invalid local change: %v", err)
+			}
+			if _, err = store.Apply(ctx, "sync", changes); err != nil {
+				t.Fatal(err)
+			}
+			if err = store.RebuildProjection(ctx); err != nil {
+				t.Fatal(err)
+			}
+			if problem != "source" {
+				// 模拟刷新块元数据时同时发现多个块暂时不可用，再恢复其中的正常卡源。
+				for _, available := range []bool{false, true} {
+					deps, depErr := store.Projection().SourceBlockDependencies(ctx)
+					if depErr != nil {
+						t.Fatal(depErr)
+					}
+					if err = store.ReconcileSourceAvailability(ctx, deps, map[string]bool{LegacyQuickSourceID("ready"): available}); err != nil {
+						t.Fatal(err)
+					}
+				}
+			}
+			queue, err := store.Projection().SessionQueue(ctx, "prior")
+			if err != nil || len(queue) != 1 || queue[0].Card.GenerationStatus != GenerationOrphaned {
+				t.Errorf("incomplete card in existing queue: %+v, %v", queue, err)
+			}
+			session, err := store.StartStudySession(ctx, StudyQueueRequest{OperationID: "start", SessionID: "session",
+				Now: 1000, NewLimit: 20, ReviewLimit: 20})
+			if err != nil || len(session.SessionCards) != 1 || session.SessionCards[0].CardID != ready {
+				t.Fatalf("global review: %+v, %v", session.SessionCards, err)
+			}
+			result, err := store.ReviewCard(ctx, ReviewRequest{OperationID: "review", SessionID: "session",
+				CardID: ready, Rating: ReviewGood, ReviewedAt: 2000, ReviewMode: "normal"})
+			if err != nil || result.AfterState == nil || result.AfterState.Reps != 1 {
+				t.Fatalf("review of unrelated card failed: %+v, %v", result, err)
+			}
+			if _, err = store.MutateEntities(ctx, "restore", []EntityMutation{{EntityType: EntityCard, EntityID: pending,
+				Payload: revision.Payload, UpdatedAt: 3000}}); err != nil {
+				t.Fatal(err)
+			}
+			cards, err := store.Projection().SearchCards(ctx, nil, CardSearchOptions{Now: 4000, ForStudy: true})
+			if err != nil || len(cards) != 2 {
+				t.Fatalf("restored card missing: %+v, %v", cards, err)
+			}
+		})
+	}
+}
+
+func TestMissingReviewStateDoesNotBlockReview(t *testing.T) {
+	ctx := context.Background()
+	store := newGenerationTestStore(t, ctx)
+	defer store.Close()
+	setupLegacyCompatibilityBuiltins(t, ctx, store, 1)
+	if _, err := store.CreateQuickSources(ctx, QuickSourceRequest{OperationID: "cards",
+		BlockIDs: []string{"ready", "pending"}, CreatedAt: 2}); err != nil {
+		t.Fatal(err)
+	}
+	ready, pending := LegacyQuickCardID("ready"), LegacyQuickCardID("pending")
+	setReviewStateForTest(t, ctx, store, "prior-state", pending, 3, 100, 4)
+	previous, err := store.StartStudySession(ctx, StudyQueueRequest{OperationID: "prior", SessionID: "prior",
+		CardIDs: []string{pending}, Now: 4, ReviewMode: "reinforcement", ReinforcementLimit: 1})
+	if err != nil || len(previous.SessionCards) != 1 {
+		t.Fatalf("initial session: %+v %v", previous.SessionCards, err)
+	}
+	state, found, err := store.projection.CurrentEntity(ctx, EntityReviewState, pending)
+	if err != nil || !found {
+		t.Fatal("missing initial state", err)
+	}
+	card, found, err := store.projection.CurrentEntity(ctx, EntityCard, pending)
+	if err != nil || !found {
+		t.Fatal("missing initial card", err)
+	}
+	removed, err := NewOperationEntityRevision("remove-card", EntityCard, pending, []string{card.RevisionID}, 5, true, struct{}{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err = store.projection.ValidateBusinessChanges(ctx, []Change{{Kind: RecordEntityRevision, Revision: &removed}}); err == nil || !strings.Contains(err.Error(), "card review state") {
+		t.Fatalf("local card deletion left an orphaned state: %v", err)
+	}
+	missing, err := NewOperationEntityRevision("sync", EntityReviewState, pending, []string{state.RevisionID}, 5, true, struct{}{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	changes := []Change{{Kind: RecordEntityRevision, Revision: &missing}}
+	if err = store.projection.ValidateBusinessChanges(ctx, changes); err == nil || !strings.Contains(err.Error(), "card missing review state") {
+		t.Fatalf("local state deletion not rejected: %v", err)
+	}
+	if _, err = store.Apply(ctx, "sync", changes); err != nil {
+		t.Fatal(err)
+	}
+	if err = store.RebuildProjection(ctx); err != nil {
+		t.Fatal(err)
+	}
+	if queue, err := store.projection.SessionQueue(ctx, "prior"); err != nil || len(queue) != 0 {
+		t.Errorf("pending card still in existing session: %+v %v", queue, err)
+	}
+	t.Run("save unrelated deck conflict", func(t *testing.T) {
+		set := ReviewSet{ID: "deck", Name: "Keep", DefaultReviewMode: "normal"}
+		keep, err := NewOperationEntityRevision("keep", EntityReviewSet, set.ID, nil, 6, false, set)
+		if err != nil {
+			t.Fatal(err)
+		}
+		drop, err := NewOperationEntityRevision("drop", EntityReviewSet, set.ID, nil, 7, true, struct{}{})
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, branch := range []EntityRevision{keep, drop} {
+			if _, err = store.Apply(ctx, branch.RevisionID, []Change{{Kind: RecordEntityRevision, Revision: &branch}}); err != nil {
+				t.Fatal(err)
+			}
+		}
+		merged, err := store.ResolveEntityConflict(ctx, ConflictResolutionRequest{OperationID: "resolve", EntityType: EntityReviewSet,
+			EntityID: set.ID, SelectedRevision: keep.RevisionID, ResolvedAt: 8})
+		if err != nil || merged.Deleted || string(merged.Payload) != string(keep.Payload) {
+			t.Fatalf("could not keep selected deck: %+v %v", merged, err)
+		}
+		if groups, err := store.projection.ListEntityConflicts(ctx, 10, set.ID); err != nil || len(groups) != 0 {
+			t.Fatalf("deck conflict still present: %+v %v", groups, err)
+		}
+	})
+	// 刷新块可用性不能因一张卡缺少状态而中断，也不能为它重新初始化排期。
+	for _, available := range []bool{false, true} {
+		deps, err := store.projection.SourceBlockDependencies(ctx)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err = store.ReconcileSourceAvailability(ctx, deps, map[string]bool{LegacyQuickSourceID("ready"): available}); err != nil {
+			t.Errorf("refresh availability: %v", err)
+		}
+	}
+	session, err := store.StartStudySession(ctx, StudyQueueRequest{OperationID: "start", SessionID: "session", Now: 1000, NewLimit: 20, ReviewLimit: 20})
+	if err != nil || len(session.SessionCards) != 1 || session.SessionCards[0].CardID != ready {
+		t.Fatalf("global review: %+v %v", session.SessionCards, err)
+	}
+	result, err := store.ReviewCard(ctx, ReviewRequest{OperationID: "review", SessionID: "session",
+		CardID: ready, Rating: ReviewGood, ReviewedAt: 2000, ReviewMode: "normal"})
+	if err != nil || result.AfterState == nil || result.AfterState.Reps != 1 {
+		t.Fatalf("review of unrelated card: %+v %v", result, err)
+	}
+	if rev, ok, err := store.projection.CurrentEntity(ctx, EntityReviewState, pending); err != nil || !ok || !rev.Deleted || rev.RevisionID != missing.RevisionID {
+		t.Fatalf("missing state was overwritten: %+v %v", rev, err)
+	}
+	var restored ReviewState
+	if err = decodeStrictJSON(state.Payload, &restored); err != nil {
+		t.Fatal(err)
+	}
+	restored.StateRevisionID = OperationRevisionID("restore", EntityReviewState, pending)
+	incoming, err := NewOperationEntityRevision("restore", EntityReviewState, pending, []string{missing.RevisionID}, 3000, false, restored)
+	if err != nil {
+		t.Fatal(err)
+	}
+	changes = []Change{{Kind: RecordEntityRevision, Revision: &incoming}}
+	if err = store.projection.ValidateBusinessChanges(ctx, changes); err != nil {
+		t.Fatal(err)
+	}
+	if _, err = store.Apply(ctx, "restore", changes); err != nil {
+		t.Fatal(err)
+	}
+	assertReviewStateForTest(t, ctx, store, pending, 100, 4)
+	if queue, err := store.projection.SessionQueue(ctx, "prior"); err != nil || len(queue) != 1 || queue[0].Card.ID != pending {
+		t.Fatalf("restored state was not reused: %+v %v", queue, err)
+	}
+}

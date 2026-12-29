@@ -6,6 +6,7 @@ package streams
 
 import (
 	"github.com/dop251/goja"
+	"github.com/siyuan-note/siyuan/kernel/plugin/gojaext"
 )
 
 // newReadableControllerPrototype 构造 ReadableStreamDefaultController.prototype：desiredSize 访问器，
@@ -251,7 +252,7 @@ func (h *Host) newReadableStreamConstructor() *goja.Object {
 func (h *Host) readableStreamFrom(iterable goja.Value) *goja.Object {
 	rt := h.rt
 	iterator := iteratorOf(rt, iterable)
-	next, ok := goja.AssertFunction(iterator.Get("next"))
+	next, ok := gojaext.AssertCallback(rt, iterator.Get("next"))
 	if !ok {
 		panic(typeErrorf(rt, "ReadableStream.from: the iterator's next method is not callable"))
 	}
@@ -287,7 +288,7 @@ func (h *Host) readableStreamFrom(iterable goja.Value) *goja.Object {
 		})
 		return rt.ToValue(promise)
 	}, func(reason goja.Value) goja.Value {
-		if returnFn, ok := goja.AssertFunction(iterator.Get("return")); ok {
+		if returnFn, ok := gojaext.AssertCallback(rt, iterator.Get("return")); ok {
 			if _, err := returnFn(iterator, reason); err != nil {
 				panic(err)
 			}
@@ -332,7 +333,7 @@ func wrapUnderlyingMethod(rt *goja.Runtime, source *goja.Object, name string) fu
 	if method == nil || goja.IsUndefined(method) {
 		return nil
 	}
-	fn, ok := goja.AssertFunction(method)
+	fn, ok := gojaext.AssertCallback(rt, method)
 	if !ok {
 		panic(typeErrorf(rt, "%s member of underlying source must be a function", name))
 	}

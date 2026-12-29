@@ -7,62 +7,28 @@
 package model
 
 import (
-	"os"
-	"path/filepath"
 	"time"
 
-	"github.com/88250/gulu"
 	"github.com/fsnotify/fsnotify"
 	"github.com/siyuan-note/logging"
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
 
-var emojisWatcher *fsnotify.Watcher
-
-func WatchEmojis() {
-	if util.IsMobileContainer() {
-		return
-	}
-
-	go watchEmojis()
-}
-
-func watchEmojis() {
-	CloseWatchEmojis()
-	emojisDir := filepath.Join(util.DataDir, "emojis")
-
-	var err error
-	emojisWatcher, err = fsnotify.NewWatcher()
-	if err != nil {
-		logging.LogErrorf("add emojis watcher for folder [%s] failed: %s", emojisDir, err)
-		return
-	}
-
-	if !gulu.File.IsDir(emojisDir) {
-		os.MkdirAll(emojisDir, 0755)
-	}
-
-	if err = emojisWatcher.Add(emojisDir); err != nil {
-		logging.LogErrorf("add emojis watcher for folder [%s] failed: %s", emojisDir, err)
-		CloseWatchEmojis()
-		return
-	}
-
-	go func() {
-		defer logging.Recover()
-
+func watchEmojis(dir string) func() {
+	return watchDataDirectory(dir, func(w *fsnotify.Watcher) {
 		timer := time.NewTimer(100 * time.Millisecond)
-		<-timer.C // timer should be expired at first
+		timer.Stop()
+		defer timer.Stop()
 
 		for {
 			select {
-			case _, ok := <-emojisWatcher.Events:
+			case _, ok := <-w.Events:
 				if !ok {
 					return
 				}
 
 				timer.Reset(time.Millisecond * 100)
-			case err, ok := <-emojisWatcher.Errors:
+			case err, ok := <-w.Errors:
 				if !ok {
 					return
 				}
@@ -71,12 +37,5 @@ func watchEmojis() {
 				util.PushReloadEmojiConf()
 			}
 		}
-	}()
-}
-
-func CloseWatchEmojis() {
-	if nil != emojisWatcher {
-		emojisWatcher.Close()
-		emojisWatcher = nil
-	}
+	})
 }

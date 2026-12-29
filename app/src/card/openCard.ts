@@ -1,3 +1,4 @@
+import {withFlashcardLoading} from "./flashcardLoading";
 import {AdaptiveDialog} from "../dialog/adaptiveDialog";
 import {createMobileSecondaryEditorCloseGuard, registerMobileSecondaryEditor} from "../mobile/util/secondaryEditors";
 import {openInputDialog} from "../dialog/inputDialog";
@@ -10,7 +11,7 @@ import {Constants} from "../constants";
 import {onGet} from "../protyle/util/onGet";
 import {hasClosestByAttribute, hasClosestByClassName} from "../protyle/util/hasClosest";
 import {hideElements} from "../protyle/ui/hideElements";
-import {fullscreen} from "../protyle/breadcrumb/action";
+import {fullscreen, setFullscreen} from "../protyle/breadcrumb/action";
 import {MenuItem} from "../menus/Menu";
 import {escapeHtml} from "../util/escape";
 /// #if !MOBILE
@@ -112,7 +113,7 @@ export const genCardHTML = (options: {
         </div>
     </div>`;
     /// #endif
-    return `<div class="card__main">
+    return `<div data-rating-button-size="${window.siyuan.config.flashcard.ratingButtonSize}" class="card__main">
     ${iconsHTML}
     <div class="card__block fn__flex-1 ${options.cardsData.cards.length === 0 ? "fn__none" : ""}" data-type="render"></div>
     <div class="card__empty card__empty--space${options.cardsData.cards.length === 0 ? "" : " fn__none"}" data-type="empty">
@@ -857,7 +858,7 @@ const openWorkspaceReview = (app: App, mode: Parameters<typeof openFlashcardV2Re
     if (openOnly && hasOpenFlashcardDialog()) {
         return;
     }
-    fetchPost("/api/flashcard/getMigrationStatus", {}, (statusResponse) => {
+    void withFlashcardLoading(fetchPost("/api/flashcard/getMigrationStatus", {}, (statusResponse) => {
         if (statusResponse.data.state === "Legacy") {
             fetchPost("/api/riff/getRiffDueCards", {deckID: ""}, (cardsResponse) => {
                 openCardByData(app, cardsResponse.data, "all", undefined, undefined, openOnly);
@@ -867,7 +868,7 @@ const openWorkspaceReview = (app: App, mode: Parameters<typeof openFlashcardV2Re
         if (!window.siyuan.config.readonly && (!openOnly || !hasOpenFlashcardDialog())) {
             openFlashcardV2ReviewPicker(app, mode);
         }
-    });
+    }));
 };
 
 export const openCard = (app: App, selectReviewSet = false, openOnly = false) =>
@@ -882,7 +883,7 @@ export const openCardByScope = (app: App, cardType: "doc" | "notebook", id: stri
     if (openOnly && hasOpenFlashcardDialog()) {
         return;
     }
-    fetchPost("/api/flashcard/getMigrationStatus", {}, (statusResponse) => {
+    void withFlashcardLoading(fetchPost("/api/flashcard/getMigrationStatus", {}, (statusResponse) => {
         if (statusResponse.data.state === "Legacy") {
             fetchDueCards(cardType, id, undefined, (cardsResponse) => {
                 openCardByData(app, cardsResponse.data, cardType, id, title, openOnly);
@@ -893,7 +894,7 @@ export const openCardByScope = (app: App, cardType: "doc" | "notebook", id: stri
             reviewMode: "normal",
             query: flashcardV2LocationQuery(cardType === "doc" ? "rootID" : "notebookID", id),
         });
-    });
+    }));
 };
 
 export const openCardByData = async (app: App, cardsData: ICardData, cardType: TCardType, id?: string, title?: string,
@@ -928,6 +929,10 @@ export const openCardByData = async (app: App, cardsData: ICardData, cardType: T
         width: isMobile() ? "100vw" : "80vw",
         height: isMobile() ? "100dvh" : "70vh",
         destroyCallback() {
+            /// #if !BROWSER && !MOBILE
+            const surface = dialog.element.querySelector(".card__main.fullscreen");
+            if (surface) setFullscreen(surface, false, surface.querySelector('[data-type="fullscreen"]'));
+            /// #endif
             const editor = state.editor;
             try {
                 editor?.destroy();

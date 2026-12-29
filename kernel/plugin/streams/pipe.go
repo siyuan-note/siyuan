@@ -269,7 +269,7 @@ func readableStreamPipeThrough(h *Host, source *readableState, transformValue, o
 	if isWritableStreamLocked(transform.writable) {
 		panic(typeErrorf(rt, "ReadableStream.prototype.pipeThrough's argument cannot be used on a locked stream"))
 	}
-	readableStreamPipeTo(h, source, transform.writable.self, optionsValue)
+	markHandled(rt, readableStreamPipeTo(h, source, transform.writable.self, optionsValue))
 	return transform.readable.self
 }
 
@@ -285,6 +285,16 @@ func readableStreamTee(h *Host, source *readableState) (branch1, branch2 *goja.O
 	cancelPromise := newDeferred(rt)
 	var branch1Controller, branch2Controller *readableController
 
+	// sourceError 是源出错的原因。读取进行中时等它结束之后才传给两条分支，否则会丢失已经从源中取出的块。
+	var sourceError goja.Value
+	errorBranches := func() {
+		readableControllerError(h, branch1Controller, sourceError)
+		readableControllerError(h, branch2Controller, sourceError)
+		if !canceled1 || !canceled2 {
+			must0(cancelPromise.resolve(goja.Undefined()))
+		}
+	}
+
 	var pullAlgorithm func()
 	pullAlgorithm = func() {
 		if reading {
@@ -295,13 +305,10 @@ func readableStreamTee(h *Host, source *readableState) (branch1, branch2 *goja.O
 		readPromise, resolve, reject := rt.NewPromise()
 		readableStreamDefaultReaderRead(h, reader, readRequest{resolve: resolve, reject: reject})
 		awaitResult(rt, rt.ToValue(readPromise), func(result goja.Value) {
-			reading = false
-			if readAgain {
-				readAgain = false
-				pullAlgorithm()
-			}
+			readAgain = false
 			resultObj := result.ToObject(rt)
 			if done := resultObj.Get("done"); done != nil && done.ToBoolean() {
+				reading = false
 				if !canceled1 {
 					readableControllerClose(h, branch1Controller)
 				}
@@ -313,6 +320,8 @@ func readableStreamTee(h *Host, source *readableState) (branch1, branch2 *goja.O
 				}
 				return
 			}
+			// 入队会触发分支再次拉取，此时 reading 仍为 true，只记为 readAgain；两条分支都收到当前块之后才读取下一块，
+			// 否则同步产生数据的源会使后面的块先入队，或在当前块入队之前就关闭分支。
 			chunk := resultObj.Get("value")
 			if !canceled1 {
 				readableControllerEnqueue(h, branch1Controller, chunk)
@@ -320,16 +329,16 @@ func readableStreamTee(h *Host, source *readableState) (branch1, branch2 *goja.O
 			if !canceled2 {
 				readableControllerEnqueue(h, branch2Controller, chunk)
 			}
-		}, func(reason goja.Value) {
 			reading = false
-			if !canceled1 {
-				readableControllerError(h, branch1Controller, reason)
+			if sourceError != nil {
+				errorBranches()
+			} else if readAgain {
+				pullAlgorithm()
 			}
-			if !canceled2 {
-				readableControllerError(h, branch2Controller, reason)
-			}
-			if !canceled1 || !canceled2 {
-				must0(cancelPromise.resolve(goja.Undefined()))
+		}, func(goja.Value) {
+			reading = false
+			if sourceError != nil {
+				errorBranches()
 			}
 		})
 	}
@@ -358,6 +367,13 @@ func readableStreamTee(h *Host, source *readableState) (branch1, branch2 *goja.O
 	branch2State := h.newReadableStream(nil, func(goja.Value) goja.Value { pullAlgorithm(); return nil },
 		cancel2Algorithm, 1, nil)
 	branch2Controller = branch2State.controller
+
+	awaitResult(rt, reader.closed.value(rt), func(goja.Value) {}, func(reason goja.Value) {
+		sourceError = reason
+		if !reading {
+			errorBranches()
+		}
+	})
 
 	return branch1State.self, branch2State.self
 }

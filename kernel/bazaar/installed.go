@@ -100,11 +100,14 @@ var (
 // readInstalledPackageManifest 打开一次清单文件，同时取得修改时间、大小并解析内容，
 // 避免先 stat 再读取时的第二次打开。
 func readInstalledPackageManifest(manifestPath string) (stamp installedManifestStamp, pkg *Package, err error) {
-	file, err := filelock.OpenFile(manifestPath, os.O_RDONLY, 0)
+	// 卸载可能正在删除清单，打开被拒绝时返回错误，不使用会结束内核进程的 filelock.OpenFile。
+	filelock.Lock(manifestPath)
+	defer filelock.Unlock(manifestPath)
+	file, err := os.Open(manifestPath)
 	if err != nil {
 		return
 	}
-	defer filelock.CloseFile(file)
+	defer file.Close()
 
 	info, err := file.Stat()
 	if err != nil {

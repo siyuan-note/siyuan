@@ -35,6 +35,58 @@ test("resizing a tab strip reveals the current tab without overriding manual scr
     assert.match(output, /Visible/);
 });
 
+test("reordering tabs keeps the move cursor and leaves the strip unhighlighted across gaps", {skip: !canRunBrowser}, async () => {
+    const output = await runBrowserCase(async ({wnd, drag, closest}) => {
+        const exports = {} as typeof import("./Wnd");
+        const dependencies = {
+            Constants: {SIYUAN_DROP_TAB: "application/siyuan-tab", SIYUAN_DROP_FILE: "application/siyuan-file"},
+            genUUID: () => "test", observeDocumentTabs() {}, clearTabHoverSwitch() {}, dragOverScroll() {},
+        };
+        new Function("exports", drag)(dependencies);
+        new Function("exports", closest)(dependencies);
+        new Function("exports", "require", wnd)(exports, () => dependencies);
+        Object.assign(window, {siyuan: {config: {}, languages: {}}});
+        const headers = new exports.Wnd(undefined).headersElement;
+        headers.style.display = "flex";
+        headers.innerHTML = '<li data-type="tab-header" style="width:100px">Tab</li>'.repeat(3);
+        document.body.append(headers.parentElement);
+        const [pinned, source, target] = Array.from(headers.querySelectorAll("li"));
+        pinned.classList.add("item--pin");
+        window.siyuan.dragElement = source;
+        const transfer = new DataTransfer();
+        // Chromium 不允许合成拖拽事件写入原生 dropEffect，单独记录事件处理器选择的操作。
+        Object.defineProperty(transfer, "dropEffect", {writable: true, value: "copy"});
+        transfer.setData(dependencies.Constants.SIYUAN_DROP_TAB, "tab");
+        const highlighted = () => headers.parentElement.classList.contains("layout-tab-bars--drag");
+        const hover = (element: Element, x: number) => {
+            for (const type of ["dragenter", "dragover"]) {
+                transfer.dropEffect = "copy";
+                const event = new DragEvent(type, {bubbles: true, cancelable: true, dataTransfer: transfer, clientX: x});
+                element.dispatchEvent(event);
+                if (!event.defaultPrevented || event.dataTransfer.dropEffect !== "move" || highlighted()) {
+                    throw Error("Unexpected tab feedback on " + type + " over " + element.tagName);
+                }
+            }
+        };
+        hover(headers, target.getBoundingClientRect().left);
+        hover(pinned, pinned.getBoundingClientRect().left);
+        if (headers.firstElementChild !== pinned) throw Error("Moved across the pinned boundary");
+        const observer = new MutationObserver(() => {});
+        observer.observe(headers, {childList: true});
+        hover(target, target.getBoundingClientRect().left + 10);
+        if (observer.takeRecords().length) throw Error("Reinserted a tab already in place");
+        hover(target, target.getBoundingClientRect().right - 10);
+        if (headers.lastElementChild !== source) throw Error("Missing reorder preview");
+        transfer.clearData();
+        transfer.setData(dependencies.Constants.SIYUAN_DROP_FILE, "file");
+        headers.dispatchEvent(new DragEvent("dragover", {bubbles: true, cancelable: true, dataTransfer: transfer}));
+        if (!highlighted()) throw Error("Missing file drop highlight");
+        return "Reordered";
+    }, browserSources({wnd: "src/layout/Wnd.ts", drag: "src/layout/tabDrag.ts", closest: "src/protyle/util/hasClosest.ts"}),
+    "", {show: false});
+    assert.match(output, /Reordered/);
+});
+
 test("long document tabs use spare width and distinguish matching prefixes without changing titles", {skip: !canRunBrowser}, async () => {
     const output = await runBrowserCase(async ({tabs}, css) => {
         const exports = {} as typeof import("./documentTabs");

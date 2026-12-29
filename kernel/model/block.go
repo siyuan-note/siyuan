@@ -688,7 +688,14 @@ func TransferBlockRef(fromID, toID string, refIDs []string) (err error) {
 		for _, textMark := range textMarks {
 			if textMark.IsTextMarkType("block-ref") && textMark.TextMarkBlockRefID == fromID {
 				textMark.TextMarkBlockRefID = toID
-				if "d" == textMark.TextMarkBlockRefSubtype {
+				if textMark.IsTextMarkType("tag") {
+					if toNode.Type == ast.NodeDocument {
+						textMark.TextMarkBlockRefSubtype = "d"
+						textMark.TextMarkTextContent = util.EscapeHTML(treenode.ReadDocumentTitle(toNode).Text)
+					} else {
+						textMark.TextMarkBlockRefSubtype = "s"
+					}
+				} else if "d" == textMark.TextMarkBlockRefSubtype {
 					textMark.TextMarkTextContent = toRefText
 				}
 			}
@@ -1221,20 +1228,24 @@ func GetBlockDOMsInBox(ids []string, boxID string, access *BlockDOMPublishAccess
 			continue
 		}
 
-		ast.Walk(node, func(n *ast.Node, entering bool) ast.WalkStatus {
-			if !entering || !n.IsBlock() {
-				return ast.WalkContinue
-			}
-
-			if parentFoldedHeading := treenode.GetParentFoldedHeading(n); nil != parentFoldedHeading {
-				n.SetIALAttr("parent-heading", parentFoldedHeading.ID)
-			}
-			return ast.WalkContinue
-		})
-
-		ret[id] = renderCleanBlockDOM(node, luteEngine, false, access)
+		ret[id] = renderSourceBlockDOM(node, luteEngine, access)
 	}
 	return
+}
+
+// 制卡和预览需要相同的正文结构，包括折叠标题下的块属性。
+func renderSourceBlockDOM(node *ast.Node, luteEngine *lute.Lute, access *BlockDOMPublishAccess) string {
+	ast.Walk(node, func(n *ast.Node, entering bool) ast.WalkStatus {
+		if !entering || !n.IsBlock() {
+			return ast.WalkContinue
+		}
+
+		if parentFoldedHeading := treenode.GetParentFoldedHeading(n); nil != parentFoldedHeading {
+			n.SetIALAttr("parent-heading", parentFoldedHeading.ID)
+		}
+		return ast.WalkContinue
+	})
+	return renderCleanBlockDOM(node, luteEngine, false, access)
 }
 
 // EmbedBlockAccessChecker 判断嵌入查询结果块是否允许返回。
@@ -1272,19 +1283,7 @@ func GetBlockDOMsWithEmbedInBox(ids []string, boxID string, access *BlockDOMPubl
 
 		resolveEmbedContentInBox(node, luteEngine, boxID, access)
 
-		// 处理折叠标题
-		ast.Walk(node, func(n *ast.Node, entering bool) ast.WalkStatus {
-			if !entering || !n.IsBlock() {
-				return ast.WalkContinue
-			}
-
-			if parentFoldedHeading := treenode.GetParentFoldedHeading(n); nil != parentFoldedHeading {
-				n.SetIALAttr("parent-heading", parentFoldedHeading.ID)
-			}
-			return ast.WalkContinue
-		})
-
-		htmlContent := renderCleanBlockDOM(node, luteEngine, false, access)
+		htmlContent := renderSourceBlockDOM(node, luteEngine, access)
 
 		htmlContent = processEmbedHTML(htmlContent)
 
@@ -1824,7 +1823,7 @@ func getBlock(id string, tree *parse.Tree) (ret *Block, err error) {
 	return
 }
 
-func getEmbeddedBlock(trees map[string]*parse.Tree, sqlBlock *sql.Block, headingMode int, breadcrumb, forPublish bool) (block *Block, blockPaths []*BlockPath) {
+func getEmbeddedBlock(trees map[string]*parse.Tree, sqlBlock *sql.Block, headingMode int, breadcrumb bool, access *BlockDOMPublishAccess) (block *Block, blockPaths []*BlockPath) {
 	tree, _ := trees[sqlBlock.RootID]
 	if nil == tree {
 		if IsEncryptedBox(sqlBlock.Box) {
@@ -1837,7 +1836,7 @@ func getEmbeddedBlock(trees map[string]*parse.Tree, sqlBlock *sql.Block, heading
 		return
 	}
 	def := treenode.GetNodeInTree(tree, sqlBlock.ID)
-	if nil == def {
+	if !access.allowsNode(def) {
 		return
 	}
 
@@ -1866,10 +1865,7 @@ func getEmbeddedBlock(trees map[string]*parse.Tree, sqlBlock *sql.Block, heading
 
 	luteEngine := NewLute()
 	luteEngine.RenderOptions.ProtyleContenteditable = true
-	visibleNodes := cleanRenderNodes(nodes, true)
-	if forPublish {
-		clearPublishDOMMemos(visibleNodes...)
-	}
+	visibleNodes := access.filterRenderNodes(cleanRenderNodes(nodes, true))
 	dom := renderBlockDOMByNodes(visibleNodes, luteEngine)
 	content := renderBlockContentByNodes(visibleNodes)
 	block = newEmbeddedBlock(def, b, dom, content)
@@ -1880,7 +1876,7 @@ func getEmbeddedBlock(trees map[string]*parse.Tree, sqlBlock *sql.Block, heading
 		ialStr = strings.TrimSuffix(ialStr, "}")
 		ial := parse.Tokens2IAL([]byte(ialStr))
 		for _, kv := range ial {
-			if !forPublish || kv[0] != "memo" {
+			if access == nil || kv[0] != "memo" {
 				block.IAL[kv[0]] = kv[1]
 			}
 		}

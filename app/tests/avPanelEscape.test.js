@@ -53,7 +53,10 @@ const runCases = async (compiled, mobile) => {
         return selection.focusBlock(element);
     };
     let submissions = 0;
+    let respond;
     const panel = load(compiled.panel, {
+        "../../../util/fetch": {fetchPost: (_url, _payload, callback) => {respond = callback;}},
+        "./renderData": {isAVRenderData: () => true},
         "./panels/registry": {getAVPanelDescriptor: () => ({
             render: context => {
                 context.html = context.options.type === "date" ? '<input type="checkbox"><input data-date-endpoint>' : "<input>";
@@ -146,6 +149,18 @@ const runCases = async (compiled, mobile) => {
             }
         }
     }
+    const pending = setup();
+    pending.cell.dataset.dtype = "date";
+    panel.openMenuPanel({protyle: pending.protyle, blockElement: pending.block, type: "date", cellElements: [pending.cell]});
+    const settings = document.createElement("div");
+    settings.tabIndex = -1;
+    document.body.append(settings);
+    window.siyuan.dialogs.push({element: settings});
+    settings.focus();
+    respond({code: 0, data: {viewType: "table"}});
+    check.equal(document.querySelector(".av__panel"), null, "A late date response cannot cover settings");
+    check.equal(document.activeElement, settings);
+    window.siyuan.dialogs.pop();
     // 虚拟渲染移除选中标记后，面板仍使用记录的显示实例恢复焦点。
     const refreshed = setup();
     const refreshedPanel = open(refreshed);

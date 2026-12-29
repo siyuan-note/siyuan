@@ -1602,7 +1602,54 @@
   }
 
   &-ai-provider {
+    &__fields {
+      display: grid;
+      grid-template-columns: auto auto repeat(2, minmax(0, 1fr)) 200px auto auto auto;
+      align-items: center;
+      gap: 16px 8px;
+
+      .b3-text-field {
+        min-width: 0;
+        width: 100%;
+      }
+    }
+
+    &__threshold {
+      margin-top: 16px;
+      border-top: 1px solid var(--b3-config-divider, var(--b3-border-color));
+      padding-top: 16px;
+    }
+
+    @container (max-width: 48em) {
+      &__fields {
+        display: flex;
+        flex-wrap: wrap;
+
+        .b3-text-field {
+          flex: 1 1 12em;
+        }
+      }
+    }
+
+    @container (max-width: 30em) {
+      &__threshold {
+        flex-direction: column;
+        gap: 8px;
+
+        .fn__space {
+          display: none;
+        }
+
+        .config-item__main,
+        .b3-text-field {
+          width: 100%;
+        }
+      }
+    }
+
     &__model {
+      container-type: inline-size;
+
       &--dragging {
         opacity: .38;
       }
@@ -1632,6 +1679,7 @@
       flex: 1;
       min-height: 0;
       overflow-y: auto;
+      scrollbar-gutter: stable;
       padding: 0;
     }
 

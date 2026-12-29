@@ -16,6 +16,7 @@ import (
 	"github.com/siyuan-note/dejavu"
 	"github.com/siyuan-note/dejavu/entity"
 	"github.com/siyuan-note/siyuan/kernel/apicontract"
+	"github.com/siyuan-note/siyuan/kernel/bazaar"
 	"github.com/siyuan-note/siyuan/kernel/conf"
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
@@ -185,7 +186,11 @@ func RestorePluginSnapshot(name, id string) (backupID string, err error) {
 	return
 }
 
+// installPluginSnapshot 用 stage 中的目录替换插件的目录，失败时恢复原目录。整个过程持有安装锁，避免插件目录暂时不存在时，读取插件列表
+// 清理该插件的状态，也避免与安装、更新同时替换目录。
 func installPluginSnapshot(stage string, roots []string, rename func(string, string) error) (err error) {
+	bazaar.LockPackageInstall()
+	defer bazaar.UnlockPackageInstall()
 	type installedRoot struct {
 		target, backup         string
 		hadOriginal, installed bool

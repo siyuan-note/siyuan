@@ -5,7 +5,7 @@ import {getFieldsByData} from "./view";
 import {shouldSubmitDateEdit} from "./dateSubmit";
 import {getLunarDayLabel, getLunarMonthLabel, getLunarMonths, lunarFirstYear, lunarLastYear, lunarToSolar, solarToLunar} from "./lunarCalendar";
 import {formatDateDisplay} from "./dateFormat";
-import {bindInlineDatePicker, validateInlineDateInput} from "../../../datePicker/inline";
+import {bindInlineDatePicker, getInlineDateValue, validateInlineDateInput} from "../../../datePicker/inline";
 
 const option = (value: number, label: string, selected?: number) =>
     `<option value="${value}"${value === selected ? " selected" : ""}>${escapeHtml(label)}</option>`;
@@ -59,7 +59,7 @@ export const bindLunarDateEditor = (options: {
     let dirty = false;
     const read = (element: HTMLElement) => {
         const parts = element.querySelectorAll<HTMLSelectElement>("select");
-        const time = element.querySelector<HTMLInputElement>("[data-lunar-time]").value.split(":");
+        const time = getInlineDateValue(element.querySelector<HTMLInputElement>("[data-lunar-time]")).split(":");
         return lunarToSolar({year: Number(parts[0].value), month: Number(parts[1].value), day: Number(parts[2].value)},
             includeTime.checked ? Number(time[0]) : 0, includeTime.checked ? Number(time[1]) : 0);
     };
@@ -93,6 +93,12 @@ export const bindLunarDateEditor = (options: {
         element.addEventListener("input", () => { dirty = true; submitted = false; edited[index] = true; });
     });
     hasEnd.addEventListener("change", () => {
+        const endTime = endpoints[1].querySelector<HTMLInputElement>("[data-lunar-time]");
+        if (!hasEnd.checked && !validateInlineDateInput(endTime)) {
+            hasEnd.checked = true;
+            endTime.reportValidity();
+            return;
+        }
         dirty = true;
         submitted = false;
         endpoints[1].classList.toggle("fn__none", !hasEnd.checked);
@@ -143,6 +149,7 @@ export const bindLunarDateEditor = (options: {
             event.stopPropagation();
         }
         if (event.key === "Enter" && !event.isComposing && event.keyCode !== 229 && control.tagName !== "SELECT") {
+            event.preventDefault();
             dirty = true;
             if (submit()) {
                 options.close();

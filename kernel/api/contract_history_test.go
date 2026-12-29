@@ -42,8 +42,9 @@ func TestAPIContractNotebookHistory(t *testing.T) {
 	if histories := call(); histories == nil || len(histories) != 0 {
 		t.Fatalf("empty history must return an array: %+v", histories)
 	}
+	const boxID = "20260101000000-abcdefg"
 	for _, date := range []string{"2026-01-01-010203", "2026-01-02-030405"} {
-		folder := filepath.Join(util.HistoryDir, date+"-delete", "box", ".siyuan")
+		folder := filepath.Join(util.HistoryDir, date+"-delete", boxID, ".siyuan")
 		if err := os.MkdirAll(folder, 0700); err != nil {
 			t.Fatal(err)
 		}
@@ -52,7 +53,9 @@ func TestAPIContractNotebookHistory(t *testing.T) {
 		}
 	}
 	histories := call()
-	if len(histories) != 2 || histories[0].HCreated != "2026-01-02 03:04:05" || len(histories[0].Items) != 1 || histories[0].Items[0].Title != "archived notebook" || histories[0].Items[0].Path != "/history/2026-01-02-030405-delete/box" {
+	if len(histories) != 2 || histories[0].HCreated != "2026-01-02 03:04:05" || len(histories[0].Items) != 1 ||
+		histories[0].Items[0].Title != "archived notebook" || histories[0].Items[0].Path != "/history/2026-01-02-030405-delete/"+boxID ||
+		histories[0].Items[0].Op != model.HistoryOpDelete {
 		t.Fatalf("notebook history sorting or metadata changed: %+v", histories)
 	}
 }

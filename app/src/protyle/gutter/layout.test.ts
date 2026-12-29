@@ -6,7 +6,8 @@ import {
     getFixedGutterPosition,
     getGutterMarginHeight,
     getGutterPaneRect,
-    getListGutterAnchorLeft
+    getListGutterAnchorLeft,
+    getMobileGutterSize
 } from "./layout";
 
 describe("getGutterMarginHeight", () => {
@@ -93,5 +94,22 @@ describe("getListGutterAnchorLeft", () => {
 
     it("keeps the list action edge for LTR lists", () => {
         assert.equal(getListGutterAnchorLeft(120, 154, false), 120);
+    });
+});
+
+describe("getMobileGutterSize", () => {
+    it("uses the available margin and first row without moving text", () => {
+        assert.deepEqual(getMobileGutterSize(24, 34, 1, false, 34), {width: 24, rowHeight: 34});
+        assert.deepEqual(getMobileGutterSize(54, 36, 2, false, 34), {width: 54, rowHeight: 36});
+        assert.deepEqual(getMobileGutterSize(92, 180, 1, false, 34), {width: 32, rowHeight: 44});
+        assert.equal(getMobileGutterSize(24, 55, 1, false, 55).rowHeight, 55);
+    });
+
+    it("fits stacked buttons inside the parent and keeps deep hierarchies readable", () => {
+        assert.deepEqual(getMobileGutterSize(24, 90, 3, true, 34), {width: 24, rowHeight: 30});
+        assert.deepEqual(getMobileGutterSize(24, 36, 6, true, 34), {width: 24, rowHeight: 18});
+        assert.deepEqual(getMobileGutterSize(24, 34, 3, true, 34), {width: 24, rowHeight: 17});
+        assert.deepEqual(getMobileGutterSize(24, 152, 3, true, 34), {width: 24, rowHeight: 38});
+        assert.deepEqual(getMobileGutterSize(23, 15, 1, true, 34), {width: 23, rowHeight: 15});
     });
 });

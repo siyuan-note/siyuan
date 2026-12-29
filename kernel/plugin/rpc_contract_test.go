@@ -112,7 +112,7 @@ func TestRPCContractHTTPCompatibility(t *testing.T) {
 		parsed := parseRpcRequests([]byte(body))
 		var expected any = parsed.GlobalError
 		if parsed.GlobalError == nil {
-			responses := filterRpcResponses(p.dispatchRpcRequests(context.Background(), parsed.Requests))
+			responses := filterRpcResponses(p.startRpcRequests(context.Background(), parsed.Requests)())
 			expected = nil
 			if len(responses) > 0 {
 				if parsed.Batch {

@@ -48,6 +48,7 @@ test("optimized editor and PDF selectors keep explicit keys and static exports r
         "[data-node-id],[data-table-cell-node]", ".p,.h1,.h2,.h3,.h4,.h5,.h6", "input,textarea", "span,br",
     ]);
     // 仅约束已经优化的热点，不禁止其他具有不同特异性或匹配语义的伪类。
+    const listMarkerWidths = new Set(["34px", "var(--protyle-list-marker-width)", "var(--protyle-list-marker-width, 34px)"]);
     for (const entry of ["base", "mobile", "export"]) {
         const css = sass.compile(path.join(__dirname, "../src/assets/scss", `${entry}.scss`), {
             logger: sass.Logger.silent,
@@ -62,7 +63,7 @@ test("optimized editor and PDF selectors keep explicit keys and static exports r
                         `${entry}: ${rule.selector}`);
                 }
             });
-            if (!rule.nodes.some(node => node.prop === "margin-right" && node.value === "34px")) {
+            if (!rule.nodes.some(node => node.prop === "margin-right" && listMarkerWidths.has(node.value))) {
                 return;
             }
             selectors.walkAttributes(node => {

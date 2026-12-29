@@ -209,6 +209,38 @@
     }
   }
 
+  &--touch {
+    display: flex;
+    min-width: var(--gutter-touch-width);
+    max-width: var(--gutter-touch-width);
+    scroll-snap-type: y mandatory;
+    scrollbar-width: none;
+    overscroll-behavior: contain;
+
+    > button:not(.protyle-gutters__line):not(.protyle-gutters__plus) {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 1 0 auto;
+      box-sizing: border-box;
+      min-width: 0;
+      height: var(--gutter-touch-height);
+      scroll-snap-align: start;
+      // 多出的触控范围向下延展，保证图标与首行文字对齐。
+      padding: 0 0 max(0px, calc(var(--gutter-touch-height) - var(--b3-font-size-editor) * 1.625 - 8px));
+      border-radius: var(--b3-border-radius);
+
+      &:active {
+        background-color: var(--b3-list-icon-hover);
+      }
+
+      svg {
+        max-height: 100%;
+        max-width: 100%;
+      }
+    }
+  }
+
   &[data-scrollable="true"] span {
     touch-action: pan-y;
   }
@@ -401,6 +433,7 @@
     overflow-x: auto;
     overflow-y: hidden;
     scrollbar-width: none;
+    @include mixin.scroll-fade;
 
     &::-webkit-scrollbar {
       display: none;
@@ -438,6 +471,7 @@
 
     &--nowrap {
       flex-wrap: nowrap;
+      @include mixin.scroll-fade;
     }
 
     .b3-tooltips {
@@ -511,14 +545,12 @@
   &__text--ellipsis {
     max-width: 112px;
     white-space: nowrap;
-    text-overflow: ellipsis;
-    overflow: hidden;
+    @include mixin.overflow-fade;
   }
 
   &__text {
     white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    @include mixin.overflow-fade;
 
     &:not(:first-child) {
       margin-left: 4px;
@@ -696,6 +728,17 @@
 }
 
 .sy__backlink {
+  > .block__icons {
+    position: relative;
+  }
+
+  &--only-backlinks {
+    > .backlinkMList__header,
+    > .backlinkMList {
+      display: none;
+    }
+  }
+
   .backlinkList__source {
     appearance: none;
     display: block;
@@ -847,7 +890,6 @@
   > .block__icons {
     border-top: 1px solid var(--b3-border-color);
     flex-shrink: 0;
-    position: relative;
 
     > .block__icon.backlinkList__toggle {
       box-sizing: border-box;
@@ -865,12 +907,6 @@
       + .block__logo {
         margin-left: 2px;
       }
-    }
-
-    > .search__label {
-      top: 7px;
-      max-width: calc(100% - 16px);
-      box-sizing: border-box;
     }
   }
 

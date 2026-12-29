@@ -312,3 +312,30 @@ func TestLoadPetalsMinimumAppVersionPreservesEnabledSetting(t *testing.T) {
 	requireFilteredPetals(t, LoadPetals("desktop", false, nil))
 	requireFilteredPetals(t, LoadKernelPetals())
 }
+
+// 内核插件只需要 kernel.js 与 i18n，不应读取并持有前端代码。
+func TestLoadKernelPetalsSkipsFrontendCode(t *testing.T) {
+	createPlugin := setupPetalFilterTest(t)
+	for _, name := range []string{"alpha", "frontend-only", "incomplete"} {
+		createPlugin(name, true, nil)
+	}
+	for _, path := range []string{"frontend-only/kernel.js", "incomplete/index.js"} {
+		if err := os.Remove(filepath.Join(util.DataDir, "plugins", filepath.FromSlash(path))); err != nil {
+			t.Fatal(err)
+		}
+	}
+	petals := LoadKernelPetals()
+	requireFilteredPetals(t, petals, "alpha")
+	petal := petals[0]
+	if petal.JS != "" || petal.CSS != "" {
+		t.Errorf("loaded frontend code: %q %q", petal.JS, petal.CSS)
+	}
+	if petal.Kernel.JS != "private:alpha" || !petal.Kernel.Existed || petal.I18n["label"] != "alpha" {
+		t.Errorf("kernel petal = %+v", petal)
+	}
+	// 前端仍得到完整的代码。
+	if petals = LoadPetals("desktop", false, []string{"alpha"}); len(petals) != 1 || petals[0].JS != "frontend:alpha" ||
+		petals[0].CSS != "/* alpha */" || petals[0].Kernel.JS != "private:alpha" || petals[0].I18n["label"] != "alpha" {
+		t.Errorf("frontend petals = %+v", petals)
+	}
+}

@@ -24,7 +24,8 @@ export const normalizeIndependentAppearance = (value: unknown): MarkdownIndepend
 };
 const normalize = (value: unknown): MarkdownPreferences => {
     const data = value as Record<string, unknown> | undefined;
-    if (!data || typeof data.mode !== "string" || !["ir", "wysiwyg", "sv"].includes(data.mode)) {
+    if (!data || typeof data.mode !== "string" || !["ir", "wysiwyg", "sv"].includes(data.mode) ||
+        data.fullWidth !== undefined && typeof data.fullWidth !== "boolean") {
         throw new Error("Invalid Markdown preferences");
     }
     const sources = data.sources as MarkdownPreferences["sources"];
@@ -33,7 +34,9 @@ const normalize = (value: unknown): MarkdownPreferences => {
         Object.values(sources).some(value => typeof value !== "string" || value !== "independent" && !/^[a-f0-9]{64}$/.test(value)))) {
         throw new Error("Invalid Markdown appearance sources");
     }
-    return {mode: data.mode as MarkdownPreferences["mode"], ...(sources === undefined ? {} : {sources: {...sources}}),
+    return {mode: data.mode as MarkdownPreferences["mode"],
+        ...(typeof data.fullWidth === "boolean" ? {fullWidth: data.fullWidth} : {}),
+        ...(sources === undefined ? {} : {sources: {...sources}}),
         ...(data.independent === undefined ? {} : {independent: normalizeIndependentAppearance(data.independent)})};
 };
 

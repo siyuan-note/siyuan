@@ -692,6 +692,7 @@
       // 卡片、看板等视图没有表格的横向滚动容器，大字号或长翻译下由工具栏自身滚动。
       > .av__header > .av__views--mobile {
         overflow-x: auto;
+        @include mixin.scroll-fade;
       }
     }
   }
@@ -853,6 +854,7 @@
         flex: 1;
         text-align: left;
         white-space: nowrap;
+        @include mixin.overflow-fade;
       }
     }
 
@@ -1167,6 +1169,7 @@
 
     &:not(.av__richtext-editor--sheet) {
       position: absolute;
+      resize: both;
       box-sizing: border-box;
       border: 1px solid var(--b3-border-color);
       border-radius: var(--b3-border-radius-b);
@@ -2668,9 +2671,14 @@
       position: sticky;
       left: 0;
       clear: both;
-      padding: 16px 0 8px 0;
+      padding: 8px 0;
       display: flex;
       align-items: center;
+
+      &--sticky {
+        z-index: 4;
+        background-color: var(--b3-parent-background);
+      }
 
       .b3-chip {
         padding: 0 6px;

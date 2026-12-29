@@ -13,6 +13,28 @@ const exportSource = transpileModule(readFileSync(join(__dirname, "../util/expor
     compilerOptions: {module: ModuleKind.CommonJS},
 }).outputText;
 
+test("dynamic title pushes keep the label and ordinary anchor separate in a mixed source", () => {
+    const exports = {} as typeof import("./processSystem");
+    const tag = {matches: () => true, innerHTML: "Topic"};
+    const ordinary = {matches: () => false, innerHTML: "alias"};
+    const element = {querySelectorAll: () => [tag, ordinary]};
+    const marked: unknown[] = [];
+    runInNewContext(source, {exports, require: (id: string) => ({
+        "./hostQuit": {createHostQuitGuard: () => ({})},
+        "../layout/getAll": {getAllEditor: () => [{protyle: {wysiwyg: {element}}}]},
+        "../util/hostCapabilities": {sanitizeKernelHTML: (s: string) => s},
+        "../protyle/util/inlineElementMarker": {setSemanticInlineElementMarker: (el: unknown) => marked.push(el)},
+    }[id] ?? {})});
+    const data = {blockID: "source", defBlockID: "target", rootID: "root"};
+    exports.setRefDynamicText({...data, tag: true, refText: "R&amp;D"});
+    assert.deepEqual([tag.innerHTML, ordinary.innerHTML], ["R&amp;D", "alias"]);
+    exports.setRefDynamicText({...data, tag: false, refText: "renamed alias"});
+    assert.deepEqual([tag.innerHTML, ordinary.innerHTML], ["R&amp;D", "renamed alias"]);
+    assert.deepEqual(marked, [tag]);
+    exports.setRefDynamicText({...data, refText: "legacy"});
+    assert.deepEqual([tag.innerHTML, ordinary.innerHTML], ["legacy", "legacy"]);
+});
+
 test("manual notebook lock flushes encrypted editors once and retries after a failed save", async () => {
     const calls: string[] = [];
     const exports = {} as typeof import("./processSystem");

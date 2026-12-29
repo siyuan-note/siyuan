@@ -1971,6 +1971,9 @@ func (tx *Transaction) doInsertWithBatch(operation *Operation, tree *parse.Tree,
 	data := strings.ReplaceAll(operation.Data.(string), editor.FrontEndCaret, "")
 	subTree := tx.luteEngine.BlockDOM2Tree(data)
 	operation.restoreInsertedGlobalAttributes(tree.Root, subTree.Root, tree.Box)
+	if !tx.isReplay && strings.Contains(data, "pre-block-ref") && strings.Contains(data, "tag") && resolveInlineTags(subTree.Root, tree) {
+		operation.Data = tx.renderInsertBlockDOM(subTree)
+	}
 	var insertParent *ast.Node
 	if node != nil {
 		insertParent = node.Parent
@@ -2236,6 +2239,10 @@ func (tx *Transaction) doUpdate(operation *Operation) (ret *TxErr) {
 	if resolveErr != nil {
 		logging.LogErrorf("resolve updated block [%s] failed: %s", id, resolveErr)
 		return &TxErr{code: TxErrCodePushMsg, msg: resolveErr.Error(), id: id}
+	}
+	if !tx.isReplay && tx.tagMutationSources == nil && strings.Contains(data, "pre-block-ref") && strings.Contains(data, "tag") && resolveInlineTags(updatedNode, tree) {
+		data = tx.luteEngine.Tree2BlockDOM(subTree, tx.luteEngine.RenderOptions, tx.luteEngine.ParseOptions)
+		operation.Data = data
 	}
 	if err = tx.validateBlockWriteIDs(updatedNode, tree, oldNode); err != nil {
 		return &TxErr{code: TxErrCodePushMsg, msg: err.Error(), id: id}
@@ -2733,6 +2740,16 @@ func (tx *Transaction) doSetAttrs(operation *Operation) (ret *TxErr) {
 		return loadTreeTxErr(id, err)
 	}
 
+	if names := operation.tagTitle; names[0] != "" {
+		if tree.ID != id || treenode.ReadDocumentTitle(tree.Root).Text != names[0] {
+			return documentTitleConflict(id)
+		}
+		if _, _, err = prepareDocRename(tree, names[1]); err != nil {
+			return &TxErr{code: TxErrCodePushMsg, id: id, msg: err.Error(), cause: err}
+		}
+		tx.writeTree(tree)
+		return nil
+	}
 	node := treenode.GetNodeInTree(tree, id)
 	if nil == node {
 		logging.LogErrorf("get node [%s] in tree [%s] failed", id, tree.Root.ID)
@@ -2861,6 +2878,7 @@ func (tx *Transaction) normalizeListItemFolds() (ret *TxErr) {
 
 type Operation struct {
 	GlobalID                 string `json:"globalID,omitempty"`
+	tagTitle                 [2]string
 	reviewMarkIDs            []string
 	relationDetailConfig     *attributeViewRelationDetailSnapshot
 	relationDetailConfigUndo bool
@@ -3420,6 +3438,10 @@ func (tx *Transaction) commit() (err error) {
 
 		checkUpsertInUserGuide(tree)
 		for _, operation := range tx.DoOperations {
+			if operation.tagTitle[0] != "" && operation.ID == tree.ID {
+				publishDocRename(tree, true, false)
+				break
+			}
 			if operation.Action == "setDocTitle" && operation.ID == tree.ID {
 				publishDocumentTitleProjection(tree, tx.documentTitleWrite.title.Text)
 				break
@@ -3877,6 +3899,7 @@ func flushUpdateRefTextRenameDoc() {
 }
 
 type changedDefNode struct {
+	tag     bool
 	id      string
 	refText string
 	refType string // ref-d/ref-s/embed
@@ -3903,7 +3926,13 @@ func updateRefText(refNode *ast.Node, changedDefNodes map[string]*ast.Node, reso
 
 			if "d" == subtype {
 				var newRefText string
-				if len(resolved) > 0 && resolved[0] != nil {
+				if n.IsTextMarkType("tag") {
+					// 非文档目标由转移引用显式选定，标签继续保留原名。
+					if defNode.Type != ast.NodeDocument {
+						return ast.WalkContinue
+					}
+					newRefText = util.EscapeHTML(treenode.ReadDocumentTitle(defNode).Text)
+				} else if len(resolved) > 0 && resolved[0] != nil {
 					newRefText = resolved[0].refText(refNode, defID)
 				} else {
 					newRefText = strings.TrimSpace(getNodeRefText(defNode))
@@ -3914,10 +3943,14 @@ func updateRefText(refNode *ast.Node, changedDefNodes map[string]*ast.Node, reso
 				if strings.TrimSpace(refText) == newRefText {
 					return ast.WalkContinue
 				}
-				treenode.SetDynamicBlockRefText(n, newRefText)
+				if n.IsTextMarkType("tag") {
+					n.TextMarkTextContent = newRefText
+				} else {
+					treenode.SetDynamicBlockRefText(n, newRefText)
+				}
 				changed = true
 				refText = newRefText
-				defNodes = append(defNodes, &changedDefNode{id: defID, refText: refText, refType: "ref-" + subtype})
+				defNodes = append(defNodes, &changedDefNode{tag: n.IsTextMarkType("tag"), id: defID, refText: refText, refType: "ref-" + subtype})
 			}
 		}
 		return ast.WalkContinue

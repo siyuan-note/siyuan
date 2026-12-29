@@ -51,26 +51,35 @@ export const lookupCapability = (id: string, generation?: number): IAgentCapabil
 };
 
 export const isCapabilityEnabled = (id: string): boolean => {
-    const policy = window.siyuan.config.ai.agent.capabilityPolicy;
+    const agent = window.siyuan.config.ai.agent;
+    if (agent.capabilitiesDisabled) {
+        return false;
+    }
+    const policy = agent.capabilityPolicy;
     if (!policy) {
         return true;
     }
     return (policy.overrides[id] || policy.default) === "allow";
 };
 
-export const listCapabilityManifests = (): IAgentCapabilityManifest[] => Array.from(capabilityRegistry.values()).map((capability) => ({
-    id: capability.id,
-    title: capability.title,
-    description: capability.description,
-    inputSchema: capability.inputSchema,
-    outputSchema: capability.outputSchema,
-    effects: capability.effects,
-    actionEffects: capability.actionEffects,
-    source: capability.source,
-    ownerId: capability.ownerId,
-    ownerName: capability.ownerName,
-    generation: capability.generation,
-}));
+export const listCapabilityManifests = (): IAgentCapabilityManifest[] => {
+    if (window.siyuan.config.ai.agent.capabilitiesDisabled) {
+        return [];
+    }
+    return Array.from(capabilityRegistry.values()).map((capability) => ({
+        id: capability.id,
+        title: capability.title,
+        description: capability.description,
+        inputSchema: capability.inputSchema,
+        outputSchema: capability.outputSchema,
+        effects: capability.effects,
+        actionEffects: capability.actionEffects,
+        source: capability.source,
+        ownerId: capability.ownerId,
+        ownerName: capability.ownerName,
+        generation: capability.generation,
+    }));
+};
 
 export const unregisterCapability = (id: string, generation?: number) => {
     if (generation !== undefined && capabilityRegistry.get(id)?.generation !== generation) {

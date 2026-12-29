@@ -581,6 +581,7 @@
       flex-shrink: 0;
       padding: 4px;
       overflow-x: auto;
+      @include mixin.scroll-fade;
       border-bottom: 1px solid var(--b3-border-color);
     }
 

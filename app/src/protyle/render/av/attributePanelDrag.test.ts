@@ -5,7 +5,7 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
-import {compile, compileString} from "sass";
+import {compile} from "sass";
 import {ScriptTarget, transpileModule} from "../../../testSupport/typescript.mjs";
 
 const browserCases = async (source: string, css: string) => {
@@ -318,7 +318,7 @@ test("database attribute panels render responsive columns with stable drag previ
         .replace(/^import [\s\S]*?;\r?\n/gm, "").replace(/^export /gm, ""),
     {compilerOptions: {target: ScriptTarget.ES2022}}).outputText).join("\n");
     const css = compile("src/assets/scss/util/_function.scss").css +
-        compileString(readFileSync("src/assets/scss/business/_custom.scss", "utf8")).css;
+        compile("src/assets/scss/business/_custom.scss").css;
     const temporary = mkdtempSync(path.join(tmpdir(), "siyuan-panel-drag-test-"));
     const script = path.join(temporary, "run.cjs");
     const code = "const __name = value => value; (" + browserCases.toString() + ")(" + JSON.stringify(source) + "," + JSON.stringify(css) + ")";

@@ -36,6 +36,33 @@ test("card creation offers block cards and preserves the question-answer handler
     }
 });
 
+test("block flashcards put creation, management and removal in one menu without changing their scope", () => {
+    const source = readFileSync("src/card/makeCard.ts", "utf8");
+    const code = transpileModule(source.slice(source.indexOf("const flashcardCreationMenuItems"),
+        source.indexOf("export const openFlashcardCreationMenu")).replaceAll("export const", "const") +
+        "\nflashcardBlockMenu(ids, block);", {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
+    for (const single of [true, false]) {
+        const ids = single ? ["a"] : ["a", "b"];
+        const block = single ? {app: {}, type: "NodeParagraph"} : undefined;
+        const calls: unknown[][] = [];
+        const record = (...args: unknown[]) => { calls.push(args); };
+        const menu: IMenu = runInNewContext(code, {
+            ids, block, window: {siyuan: {languages: {riffCard: "Flashcards", flashcardManageSelectedBlocks: "Selected"}}},
+            openFlashcardV2BlockScope: record, openFlashcardV2ManagementByBlocks: record, confirmFlashcardV2RemovalByBlocks: record,
+        });
+        assert.equal(menu.id, "riffCard");
+        assert.equal(menu.label, "Flashcards");
+        const items = Array.from(menu.submenu).filter(item => !item.ignore);
+        assert.deepEqual(items.map(item => item.id), ["quickMakeCard", ...(single ? [] : ["basic"]), "advanced", "separator_manage",
+            ...(single ? ["flashcardReviewSubtree", "flashcardManageSubtree"] : ["flashcardManageSelectedBlocks"]), "separator_remove", "removeCard"]);
+        for (const item of items.filter(item => item.id.startsWith("flashcard") || item.id === "removeCard")) {
+            item.click(null, null);
+        }
+        assert.deepEqual(calls, single ? [[block.app, "a", block.type, "review"], [block.app, "a", block.type, "manage"], [ids]] :
+            [[ids, "Selected"], [ids]]);
+    }
+});
+
 test("quick creation toggles card sources and reports removal or empty content", () => {
     const source = readFileSync("src/card/makeCard.ts", "utf8");
     const snippet = source.slice(source.indexOf("const createBlockFlashcards"), source.indexOf("const flashcardCreationMenuItems"));
@@ -53,6 +80,7 @@ test("quick creation toggles card sources and reports removal or empty content",
         ];
         runInNewContext(compiled, {
             Constants: {QUICK_DECK_ID: "built-in"}, genUUID: () => "operation",
+            withFlashcardLoading: (request: unknown) => request,
             markFlashcardV2SourceBlock: (id: string, marked: boolean) => {
                 assert.equal(id, "block");
                 badgeStates.push(marked);
@@ -141,6 +169,7 @@ test("source badge uses its own card source for review, management and new advan
     const editedQuick: string[] = [];
     const presetsOpened: Array<[string, string, string]> = [];
     const tagSources: string[] = [];
+    const deckCards: string[] = [];
     const removed: string[] = [];
     const managed: Array<{sources: string[], block?: string}> = [];
     const anchor = {isConnected: true, getBoundingClientRect: () => ({left: 5, bottom: 8})};
@@ -158,6 +187,7 @@ test("source badge uses its own card source for review, management and new advan
         flashcardDirectionReverse: "Reverse", flashcardDirectionBidirectional: "Both", flashcardResumeReview: "Resume",
         flashcardReviewSuspend: "Suspend", flashcardReviewSuspendTip: "Suspend reviewing this card until manually resumed",
         flashcardLoadFailed: "Load failed", flashcardSourcePreset: "Source preset", flashcardSourceTags: "Source tags",
+        flashcardCurrentCardDecks: "Current decks", flashcardAnkiFields: "Template field settings",
         flashcardRemoveSource: "Remove source", flashcardViewInManagement: "View in management",
         flashcardViewAllInManagement: "View all in management"};
     const list = result("list-card", "forward", "active", "list");
@@ -166,15 +196,27 @@ test("source badge uses its own card source for review, management and new advan
     list.card.sourceID = "list-source";
     const listQA = result("list-qa-card", "forward", "active", "list");
     listQA.card.sourceID = "list-qa-source";
+    const fieldCards: string[] = [];
+    const anki = (id: string, templateID: string) => {
+        const data = result(id, id);
+        return {...data, sourceType: "anki", card: {...data.card, templateID}};
+    };
     const getItems = runInNewContext(code, {
         window: {siyuan: {languages: lang, config: {readonly: false}}, matchMedia: () => ({matches: false})},
-        fetchFlashcardV2Data: async (_url: string, {query}: {query: {root: {field: string, value: string}}}) => {
+        openFlashcardAnkiFields: (id: string) => fieldCards.push(id),
+        fetchFlashcardV2Data: async (url: string, {query, cardID}: {query: {root: {field: string, value: string}}, cardID?: string}) => {
+            if (url === "/api/flashcard/getRenderModel") {
+                return {template: {name: cardID === "back" ? "Reverse" : "Forward"}};
+            }
             assert.equal(query.root.field, "blockID");
             const blockID = query.root.value;
             requests.push(blockID);
             if (blockID === "unavailable") {
                 return;
             }
+            if (blockID === "anki") { return {cards: [anki("front", "one")]}; }
+            if (blockID === "templates") { return {cards: [anki("front", "one"), anki("cloze", "one"), anki("back", "two")]}; }
+            if (blockID === "both") { return {cards: [result("f", "forward"), result("r", "reverse")]}; }
             return {cards: blockID === "list" ? [list, listQA] :
                 [result("f", "forward"), result("r", "reverse", "disabledByTemplate")]};
         },
@@ -188,6 +230,7 @@ test("source badge uses its own card source for review, management and new advan
         openFlashcardManagement: (_reviewSet: string, _name: string, _key: string, scope: {context: {value: string[]}},
             _mount: unknown, _layout: unknown, toggle?: {wide: {value: string}}) =>
             managed.push({sources: [...scope.context.value], block: toggle?.wide.value}),
+        openFlashcardV2CardDecks: async (id: string) => { deckCards.push(id); },
         openFlashcardV2SourceTags: (id: string, current: () => boolean) => { if (current()) { tagSources.push(id); } },
         openFlashcardV2AdvancedSourceEditor: (ids: string[]) => created.push(ids),
         openFlashcardV2ExistingQuickSource: (card: typeof list) => editedQuick.push(card.card.sourceID),
@@ -207,10 +250,23 @@ test("source badge uses its own card source for review, management and new advan
             }
         },
     });
+    const fields = async (id: string, writable: boolean) => {
+        const options: IMenu[] = await getItems(new Map([[id, {}]]), writable, isCurrent);
+        return options.find(item => item.label === lang.flashcardAnkiFields);
+    };
+    assert.equal(await fields("anki", false), undefined);
+    const single = await fields("anki", true);
+    assert.equal(single.submenu, undefined);
+    single.click(null, null);
+    const multiple = await fields("templates", true);
+    assert.deepEqual(Array.from(multiple.submenu, item => item.label), ["Forward", "Reverse"]);
+    multiple.submenu[1].click(null, null);
+    assert.deepEqual(fieldCards, ["front", "back"]);
+    requests.length = 0;
     const question = new Map([["origin", {}]]);
     items.push(...await getItems(question, true, isCurrent));
     assert.deepEqual(items.map(item => item.label), ["New", "Preview", "View in management", "Direction", "Resume",
-        "Source preset", "Source tags", "Remove source"]);
+        "Source preset", "Source tags", "Current decks", "Remove source"]);
     items[1].click(null, null);
     items[2].click(null, null);
     assert.deepEqual(managed[0], {sources: ["qa-source"], block: undefined});
@@ -243,9 +299,19 @@ test("source badge uses its own card source for review, management and new advan
     presetsLoaded({data: {entities: [{payload: {id: "late"}}]}});
     assert.equal(presetsOpened.length, 1);
     items[7].click(null, null);
+    assert.deepEqual(deckCards, []);
+    items[8].click(null, null);
     assert.deepEqual(removed, []);
 
     anchor.isConnected = true;
+    items[7].click(null, null);
+    assert.deepEqual(deckCards, ["f"]);
+    const both: IMenu[] = await getItems(new Map([["both", {}]]), true, isCurrent);
+    const decks = both.find(item => item.label === "Current decks");
+    assert.equal(decks.click, undefined);
+    assert.deepEqual(Array.from(decks.submenu, item => item.label), ["Forward", "Reverse"]);
+    decks.submenu[1].click(null, null);
+    assert.deepEqual(deckCards, ["f", "r"]);
     items.length = 0;
     items.push(...await getItems(question, false, isCurrent));
     assert.deepEqual(items.map(item => item.label), ["Preview", "View in management"]);
@@ -253,7 +319,7 @@ test("source badge uses its own card source for review, management and new advan
     items.length = 0;
     const related = await getItems(new Map([["answer", {}], ["origin", {}]]), true, isCurrent);
     assert.deepEqual(Array.from(related, (item: IMenu) => item.label), ["New", "Preview", "View in management", "Direction",
-        "Resume", "Source preset", "Source tags", "Remove source"]);
+        "Resume", "Source preset", "Source tags", "Current decks", "Remove source"]);
     requests.length = 0;
     items.push(...await getItems(new Map([["list", {}], ["origin", {}], ["unavailable", {}]]), true, isCurrent));
     assert.deepEqual(requests, ["list", "origin", "unavailable"]);

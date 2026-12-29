@@ -22,16 +22,8 @@ var businessReferenceChecks = []referenceCheck{
 		WHERE s.default_preset_id <> '' AND p.id IS NULL LIMIT 1`},
 	{name: "card template schema", query: `SELECT t.id FROM card_templates t
 		LEFT JOIN card_schemas s ON s.id = t.schema_id WHERE s.id IS NULL LIMIT 1`},
-	{name: "card source schema or primary reference", query: `SELECT s.id FROM card_sources s
-		LEFT JOIN card_schemas cs ON cs.id = s.schema_id
-		LEFT JOIN card_source_refs r ON r.id = s.primary_ref_id AND r.source_id = s.id
-		WHERE cs.id IS NULL OR r.id IS NULL LIMIT 1`},
 	{name: "card source reference", query: `SELECT r.id FROM card_source_refs r
 		LEFT JOIN card_sources s ON s.id = r.source_id WHERE s.id IS NULL LIMIT 1`},
-	{name: "generated card source or template", query: `SELECT c.id FROM cards c
-		LEFT JOIN card_sources s ON s.id = c.source_id
-		LEFT JOIN card_templates t ON t.id = c.template_id AND t.schema_id = s.schema_id
-		WHERE s.id IS NULL OR t.id IS NULL LIMIT 1`},
 	{name: "card scheduler preset", query: `SELECT c.id FROM cards c
 		LEFT JOIN scheduler_presets p ON p.id = c.preset_override_id
 		WHERE c.preset_override_id <> '' AND p.id IS NULL LIMIT 1`},
@@ -42,11 +34,6 @@ var businessReferenceChecks = []referenceCheck{
 		JOIN entities e ON e.entity_type = 'cardSource' AND e.entity_id = s.id
 		LEFT JOIN scheduler_presets p ON p.id = json_extract(e.payload, '$.presetOverrideID')
 		WHERE NULLIF(json_extract(e.payload, '$.presetOverrideID'), '') IS NOT NULL AND p.id IS NULL LIMIT 1`},
-	{name: "card review state", query: `SELECT rs.card_id FROM review_states rs
-		LEFT JOIN cards c ON c.id = rs.card_id WHERE c.id IS NULL LIMIT 1`},
-	{name: "card missing review state", query: `SELECT c.id FROM cards c
-		LEFT JOIN review_states rs ON rs.card_id = c.id
-		WHERE c.generation_status <> 'deleted' AND rs.card_id IS NULL LIMIT 1`},
 	{name: "flashcard tag parent", query: `SELECT t.id FROM tags t
 		LEFT JOIN tags p ON p.id = t.parent_id WHERE t.parent_id <> '' AND p.id IS NULL LIMIT 1`},
 	{name: "flashcard tag assignment", query: `SELECT a.id FROM tag_assignments a
@@ -63,6 +50,122 @@ var businessReferenceChecks = []referenceCheck{
 		WHERE ss.id IS NULL OR c.id IS NULL LIMIT 1`},
 	{name: "legacy card alias", query: `SELECT a.id FROM legacy_card_aliases a
 		LEFT JOIN cards c ON c.id = a.card_id WHERE c.id IS NULL LIMIT 1`},
+}
+
+// 同步中的卡源可能暂时缺少卡型或主引用。保留原记录，等引用完整后再参与复习。
+const sourceReferencesReadySQL = `EXISTS (SELECT 1 FROM card_source_refs r
+	JOIN card_schemas cs ON cs.id = s.schema_id
+	WHERE r.id = s.primary_ref_id AND r.source_id = s.id)`
+
+// 同步期间卡片可能先于卡源或模板到达，模板还必须属于卡源的卡型。
+const cardTemplateReadySQL = `EXISTS (SELECT 1 FROM card_templates t
+	WHERE t.id = c.template_id AND t.schema_id = s.schema_id)`
+
+const cardReviewStateReadySQL = `EXISTS (SELECT 1 FROM review_states rs WHERE rs.card_id = c.id)`
+
+// 同步时卡片和复习状态可能先后到达。只校验本次写入或删除涉及的配对，保留其他卡片的原始排期。
+func validateReviewStateReferences(ctx context.Context, tx *sql.Tx, changes []Change) error {
+	var cardIDs []string
+	for _, change := range changes {
+		r := change.Revision
+		if r != nil && (r.EntityType == EntityCard || r.EntityType == EntityReviewState) {
+			cardIDs = append(cardIDs, r.EntityID)
+		}
+	}
+	if len(cardIDs) == 0 {
+		return nil
+	}
+	ids, err := CanonicalJSON(cardIDs)
+	if err != nil {
+		return err
+	}
+	var cardID string
+	var missingCard bool
+	err = tx.QueryRowContext(ctx, `SELECT affected.value, c.id IS NULL FROM json_each(?) affected
+		LEFT JOIN cards c ON c.id = affected.value
+		LEFT JOIN review_states rs ON rs.card_id = affected.value
+		WHERE (c.id IS NULL AND rs.card_id IS NOT NULL)
+			OR (c.generation_status <> 'deleted' AND rs.card_id IS NULL) LIMIT 1`, string(ids)).Scan(&cardID, &missingCard)
+	if errors.Is(err, sql.ErrNoRows) {
+		return nil
+	}
+	if err != nil {
+		return fmt.Errorf("validate card review state: %w", err)
+	}
+	if missingCard {
+		return fmt.Errorf("flashcard card review state reference is invalid for entity [%s]", cardID)
+	}
+	return fmt.Errorf("flashcard card missing review state reference is invalid for entity [%s]", cardID)
+}
+
+// 只校验本次写入的卡片和涉及的卡源、模板，避免已有的缺失引用阻塞其他卡片复习。
+func validateGeneratedCardReferences(ctx context.Context, tx *sql.Tx, changes []Change) error {
+	affected := make(map[EntityType][]string)
+	for _, change := range changes {
+		r := change.Revision
+		if r == nil {
+			continue
+		}
+		if (r.EntityType == EntityCard && !r.Deleted) || r.EntityType == EntityCardSource || r.EntityType == EntityCardTemplate {
+			affected[r.EntityType] = append(affected[r.EntityType], r.EntityID)
+		}
+	}
+	if len(affected) == 0 {
+		return nil
+	}
+	ids, err := CanonicalJSON(affected)
+	if err != nil {
+		return err
+	}
+	var cardID string
+	err = tx.QueryRowContext(ctx, `SELECT c.id FROM cards c
+		LEFT JOIN card_sources s ON s.id = c.source_id
+		WHERE (c.id IN (SELECT value FROM json_each(?1, '$.card'))
+			OR c.source_id IN (SELECT value FROM json_each(?1, '$.cardSource'))
+			OR c.template_id IN (SELECT value FROM json_each(?1, '$.cardTemplate')))
+		AND (s.id IS NULL OR NOT `+cardTemplateReadySQL+`) LIMIT 1`, string(ids)).Scan(&cardID)
+	if errors.Is(err, sql.ErrNoRows) {
+		return nil
+	}
+	if err != nil {
+		return fmt.Errorf("validate generated card references: %w", err)
+	}
+	return fmt.Errorf("flashcard generated card source or template reference is invalid for entity [%s]", cardID)
+}
+
+// 只检查本次写入的卡源，以及删除卡型、删除或转移主引用可能影响的卡源。
+func validateSourceReferences(ctx context.Context, tx *sql.Tx, changes []Change) error {
+	affected := make(map[EntityType][]string)
+	for _, change := range changes {
+		r := change.Revision
+		if r == nil {
+			continue
+		}
+		if (r.EntityType == EntityCardSource && !r.Deleted) || r.EntityType == EntityCardSourceRef ||
+			(r.EntityType == EntityCardSchema && r.Deleted) {
+			affected[r.EntityType] = append(affected[r.EntityType], r.EntityID)
+		}
+	}
+	if len(affected) == 0 {
+		return nil
+	}
+	ids, err := CanonicalJSON(affected)
+	if err != nil {
+		return err
+	}
+	var sourceID string
+	err = tx.QueryRowContext(ctx, `SELECT s.id FROM card_sources s
+		WHERE (s.id IN (SELECT value FROM json_each(?1, '$.cardSource'))
+			OR s.primary_ref_id IN (SELECT value FROM json_each(?1, '$.cardSourceRef'))
+			OR s.schema_id IN (SELECT value FROM json_each(?1, '$.cardSchema')))
+		AND NOT `+sourceReferencesReadySQL+` LIMIT 1`, string(ids)).Scan(&sourceID)
+	if errors.Is(err, sql.ErrNoRows) {
+		return nil
+	}
+	if err != nil {
+		return fmt.Errorf("validate card source references: %w", err)
+	}
+	return fmt.Errorf("flashcard source schema or primary reference is invalid for entity [%s]", sourceID)
 }
 
 // 同步时卡包或卡片可能晚于成员关系到达，也可能已在另一端删除。保留这些关系，

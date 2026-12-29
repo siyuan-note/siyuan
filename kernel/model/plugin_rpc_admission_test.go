@@ -14,18 +14,41 @@ import (
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
 
+type pluginAdmissionCase struct {
+	method      string
+	route, path string
+	headers     http.Header
+	idle        bool
+}
+
+func (entry pluginAdmissionCase) request() *http.Request {
+	req := httptest.NewRequest(entry.method, entry.path, nil)
+	if entry.headers != nil {
+		req.Header = entry.headers.Clone()
+	}
+	return req
+}
+
+func pluginAdmissionCases() []pluginAdmissionCase {
+	const service = "/plugin/private/:name/*path"
+	ws := http.Header{"Connection": {"Upgrade"}, "Upgrade": {"websocket"}}
+	sse := http.Header{"Accept": {"text/event-stream"}}
+	return []pluginAdmissionCase{
+		{http.MethodGet, "/ws/plugin/rpc", "/ws/plugin/rpc?name=test", nil, true},
+		{http.MethodGet, "/ws/plugin/rpc/:name", "/ws/plugin/rpc/test", nil, true},
+		{http.MethodPost, "/mcp", "/mcp", nil, true},
+		{http.MethodDelete, "/mcp", "/mcp", nil, true},
+		{http.MethodGet, service, "/plugin/private/test/ws", ws, true},
+		{http.MethodGet, service, "/plugin/private/test/events", sse, true},
+		{http.MethodGet, service, "/plugin/private/test/file", nil, false},
+		{http.MethodPost, service, "/plugin/private/test/write", http.Header{"Accept": {"text/event-stream, application/json"}}, false},
+		{http.MethodPost, "/api/test/write", "/api/test/write", nil, false},
+		{http.MethodGet, "/api/test/events", "/api/test/events", sse, false},
+	}
+}
+
 func TestPluginRPCHandshakeReleasesWriteAdmission(t *testing.T) {
-	for _, entry := range []struct {
-		method      string
-		route, path string
-		idle        bool
-	}{
-		{http.MethodGet, "/ws/plugin/rpc", "/ws/plugin/rpc?name=test", true},
-		{http.MethodGet, "/ws/plugin/rpc/:name", "/ws/plugin/rpc/test", true},
-		{http.MethodPost, "/mcp", "/mcp", true},
-		{http.MethodDelete, "/mcp", "/mcp", true},
-		{http.MethodPost, "/api/test/write", "/api/test/write", false},
-	} {
+	for _, entry := range pluginAdmissionCases() {
 		t.Run(entry.path, func(t *testing.T) {
 			task := prepareSyncCheckoutStateTest(t)
 			entered, release, done := make(chan struct{}), make(chan struct{}), make(chan struct{})
@@ -36,14 +59,18 @@ func TestPluginRPCHandshakeReleasesWriteAdmission(t *testing.T) {
 			})
 			go func() {
 				defer close(done)
-				engine.ServeHTTP(httptest.NewRecorder(), httptest.NewRequest(entry.method, entry.path, nil))
+				engine.ServeHTTP(httptest.NewRecorder(), entry.request())
 			}()
 			defer func() { close(release); <-done }()
-			<-entered
+			select {
+			case <-entered:
+			case <-done:
+				t.Fatal("request rejected before reaching handler")
+			}
 			err := task.prepareApply()
 			if entry.idle {
 				if err != nil || !IsSyncCheckoutApplying() {
-					t.Fatalf("idle RPC connection blocked sync: %v", err)
+					t.Fatalf("idle connection blocked sync: %v", err)
 				}
 				task.completeApply()
 			} else if !errors.Is(err, errSyncCheckoutBusy) {
@@ -55,6 +82,10 @@ func TestPluginRPCHandshakeReleasesWriteAdmission(t *testing.T) {
 
 func TestPluginRPCWriteAdmission(t *testing.T) {
 	testWorkspaceWriteAdmission(t, AcquirePluginRPCWrite)
+}
+
+func TestPluginStorageWriteAdmission(t *testing.T) {
+	testWorkspaceWriteAdmission(t, AcquirePluginStorageWrite)
 }
 
 func TestMCPToolWriteAdmission(t *testing.T) {
@@ -76,7 +107,7 @@ func testWorkspaceWriteAdmission(t *testing.T, acquire func() (func(), error)) {
 	if dataImportAccess.TryLock() {
 		dataImportAccess.Unlock()
 		release()
-		t.Fatal("active RPC did not exclude sync/import")
+		t.Fatal("active write did not exclude sync/import")
 	}
 	release()
 	if err = task.prepareApply(); err != nil {
@@ -84,17 +115,9 @@ func testWorkspaceWriteAdmission(t *testing.T, acquire func() (func(), error)) {
 	}
 	if release, err = acquire(); err == nil {
 		release()
-		t.Fatal("RPC admitted during sync application")
+		t.Fatal("write admitted during sync application")
 	}
-	for _, path := range []string{"/ws/plugin/rpc", "/ws/plugin/rpc/:name"} {
-		engine := gin.New()
-		called := false
-		engine.GET(path, func(c *gin.Context) { c.Set(RoleContextKey, RoleAdministrator) }, CheckReadonly, func(c *gin.Context) { called = true })
-		engine.ServeHTTP(httptest.NewRecorder(), httptest.NewRequest(http.MethodGet, path, nil))
-		if called {
-			t.Fatal("handshake admitted during sync application")
-		}
-	}
+	assertPluginHandshakeDenied(t)
 	task.completeApply()
 	for _, state := range []string{"readonly", "recovery", "import"} {
 		t.Run(state, func(t *testing.T) {
@@ -107,26 +130,31 @@ func testWorkspaceWriteAdmission(t *testing.T, acquire func() (func(), error)) {
 			release, err := acquire()
 			if err == nil {
 				release()
-				t.Fatal("RPC admitted while workspace was unavailable")
+				t.Fatal("write admitted while workspace was unavailable")
 			}
 			if state != "import" {
-				for _, route := range []string{"/ws/plugin/rpc", "/ws/plugin/rpc/:name"} {
-					engine := gin.New()
-					called := false
-					engine.GET(route, func(c *gin.Context) { c.Set(RoleContextKey, RoleAdministrator) }, CheckReadonly,
-						func(c *gin.Context) { called = true })
-					engine.ServeHTTP(httptest.NewRecorder(), httptest.NewRequest(http.MethodGet, route, nil))
-					if called {
-						t.Fatalf("%s handshake was admitted during %s", route, state)
-					}
-				}
+				assertPluginHandshakeDenied(t)
 			}
 		})
 	}
 	util.ReadOnly = false
 	dataImportRecoveryRequired.Store(false)
 	if !dataImportAccess.TryLock() {
-		t.Fatal("rejected RPC leaked a read lease")
+		t.Fatal("rejected write leaked a read lease")
 	}
 	dataImportAccess.Unlock()
+}
+
+func assertPluginHandshakeDenied(t *testing.T) {
+	t.Helper()
+	for _, entry := range pluginAdmissionCases() {
+		if !entry.idle {
+			continue
+		}
+		engine := gin.New()
+		engine.Handle(entry.method, entry.route, func(c *gin.Context) { c.Set(RoleContextKey, RoleAdministrator) }, CheckReadonly, func(*gin.Context) {
+			t.Fatalf("unexpected handshake for %s", entry.path)
+		})
+		engine.ServeHTTP(httptest.NewRecorder(), entry.request())
+	}
 }

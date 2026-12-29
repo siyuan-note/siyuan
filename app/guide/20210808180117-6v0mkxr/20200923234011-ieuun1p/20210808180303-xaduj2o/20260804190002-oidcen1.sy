@@ -6,35 +6,20 @@
 		"id": "20260804190002-oidcen1",
 		"title": "OIDC login",
 		"type": "doc",
-		"updated": "20260926170202"
+		"updated": "20261226122605"
 	},
 	"Children": [
-		{
-			"ID": "20260804160000-en00001",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260804160000-en00001",
-				"updated": "20260804193000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Overview"
-				}
-			]
-		},
 		{
 			"ID": "20260804160001-en00002",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804160001-en00002",
-				"updated": "20260804193000"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "OIDC (OpenID Connect) login lets SiYuan use an existing identity provider for single sign-on alongside the browser lock screen password. Supported providers are Custom, Google, Microsoft, and GitHub."
+					"Data": "OIDC (OpenID Connect) login lets SiYuan use an existing identity provider for single sign-on alongside the browser lock screen password."
 				}
 			]
 		},
@@ -174,7 +159,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804160011-en0000c",
-				"updated": "20260926170202"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -188,12 +173,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804160012-en0000d",
-				"updated": "20260804193000"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Open "
+					"Data": "Configure the identity provider and access rules under "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -216,11 +201,20 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Login and tokens"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
 					"TextMarkTextContent": "OIDC login"
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", complete the configuration, and enable OIDC login."
+					"Data": "."
 				}
 			]
 		},
@@ -789,7 +783,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260804160038-en00013",
-				"updated": "20260804193000"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -803,21 +797,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804160039-en00014",
-				"updated": "20260804193000"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "After enabling OIDC, select "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Verify and save"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". SiYuan opens the system browser and activates the new configuration only after a real login satisfies the claim rules. The previous configuration remains active if verification fails. Changing the OIDC configuration invalidates existing OIDC sessions and requires users to sign in again."
+					"Data": "New settings take effect only after a successful login through the system browser that meets the claim rules. The previous settings stay active if verification fails. Changing the OIDC configuration invalidates existing OIDC sessions."
 				}
 			]
 		},
@@ -827,12 +812,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804160040-en00015",
-				"updated": "20260804193000"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Client sign-in"
+					"Data": "Desktop and mobile callbacks"
 				}
 			]
 		},
@@ -842,39 +827,9 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260804160041-en00016",
-				"updated": "20260804193000"
+				"updated": "20261226122605"
 			},
 			"Children": [
-				{
-					"ID": "20260804160042-en00017",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804160042-en00017",
-						"updated": "20260804193000"
-					},
-					"Children": [
-						{
-							"ID": "20260804160043-en00018",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804160043-en00018",
-								"updated": "20260804193000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Browser: select OIDC sign-in on the login page; after authentication, SiYuan returns to the original address"
-								}
-							]
-						}
-					]
-				},
 				{
 					"ID": "20260804160044-en00019",
 					"Type": "NodeListItem",
@@ -886,7 +841,7 @@
 					},
 					"Properties": {
 						"id": "20260804160044-en00019",
-						"updated": "20260804193000"
+						"updated": "20261226122605"
 					},
 					"Children": [
 						{
@@ -894,12 +849,23 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260804160045-en0001a",
-								"updated": "20260804193000"
+								"updated": "20261226122605"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Desktop: Sign in using the system browser, then click Open SiYuan to return to the window that started the sign-in"
+									"Data": "Local desktop sign-in uses the system browser. Desktop "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20260903150000-s4hctea",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "remote connections"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " support only the lock screen password"
 								}
 							]
 						}
@@ -952,7 +918,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804160048-en0001d",
-				"updated": "20260804193000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -966,12 +932,86 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804160049-en0001e",
-				"updated": "20260804193000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Docker deployments can override workspace OIDC settings with the following environment variables. At minimum, enable OIDC, select a provider, and set the client ID. Configure the remaining variables as required by the provider, callback, and access policy."
+					"Data": "For "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20201227201128-m1wrouw",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Run SiYuan in Docker"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", the following environment variables override the workspace’s OIDC settings. Set "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SIYUAN_OIDC_ENABLED"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "true"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SIYUAN_OIDC_PROVIDER"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "custom"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "google"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "microsoft"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " or "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "github"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Supply the client ID, secret and callback URL as required by your provider."
 				}
 			]
 		},
@@ -1006,6 +1046,56 @@
 					"Type": "NodeCodeBlockFenceCloseMarker",
 					"Data": "```",
 					"CodeBlockFenceLen": 3
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-04xblc3",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-04xblc3",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Separate values in "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SIYUAN_OIDC_SCOPES"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " with spaces or commas. To restrict sign-in, set "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SIYUAN_OIDC_ALLOW_ALL"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "false"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and pass the rules as a JSON array in "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SIYUAN_OIDC_CLAIM_RULES"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", as in the examples above."
 				}
 			]
 		},
@@ -1180,7 +1270,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804160102-en0001r",
-				"updated": "20260804193000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1195,7 +1285,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260804160103-en0001s",
-				"updated": "20260804193000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1297,36 +1387,6 @@
 								{
 									"Type": "NodeText",
 									"Data": "Client secrets are sensitive; do not place them in public documents, logs, or publicly readable deployment files"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260804160110-en0001z",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804160110-en0001z",
-						"updated": "20260804193000"
-					},
-					"Children": [
-						{
-							"ID": "20260804160111-en00020",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804160111-en00020",
-								"updated": "20260804193000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "OIDC provides authentication only. Every authenticated user is an administrator, so it cannot isolate data between users"
 								}
 							]
 						}

@@ -182,6 +182,28 @@ body.mobile-keyboard--open {
     --file-tree-indent: 22px;
     --file-tree-toggle-size: 32px;
     --file-tree-toggle-padding: 8px;
+
+    > .b3-list-item__text {
+      overflow-x: auto;
+      scrollbar-width: none;
+      animation: none;
+
+      &[data-title-fade="right"] {
+        mask-image: linear-gradient(to left, transparent, #000 12px);
+      }
+
+      &[data-title-fade="both"] {
+        mask-image: linear-gradient(to right, transparent, #000 12px, #000 calc(100% - 12px), transparent);
+      }
+
+      &[data-title-fade="left"] {
+        mask-image: linear-gradient(to right, transparent, #000 12px);
+      }
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
   }
 
   @container file-tree (min-width: 0px) {
@@ -379,9 +401,8 @@ body.mobile-keyboard--open {
 
       > .document-title-preview {
         max-height: 30px;
-        overflow: hidden;
+        @include mixin.overflow-fade;
         line-height: inherit;
-        text-overflow: ellipsis;
       }
 
       > .mobile-document-title-editor {
@@ -792,6 +813,13 @@ body.mobile-topbar--merged {
     will-change: transform;
   }
 
+  > .protyle__formatting {
+    top: auto;
+    bottom: calc(var(--mobile-bottom-bar-offset) + 12px);
+    right: calc(env(safe-area-inset-right) + 16px);
+    max-width: calc(100% - env(safe-area-inset-left) - env(safe-area-inset-right) - 32px);
+  }
+
   > .protyle-content {
     // 将正文高亮和吸顶元素限制在独立层叠上下文内，避免滚动时覆盖导航栏。
     isolation: isolate;
@@ -922,8 +950,7 @@ body.mobile-topbar--merged {
   &__item-title {
     flex: 1;
     min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    @include mixin.overflow-fade;
     white-space: nowrap;
     // 行高不小于图标，保证文字基线与图标中心对齐
     line-height: 40px;
@@ -996,6 +1023,10 @@ body.mobile-topbar--merged {
   > .b3-list--mobile {
     padding: 0 env(safe-area-inset-right) 0 env(safe-area-inset-left);
 
+    > [data-type] > .toolbar--dark {
+      position: relative;
+    }
+
     // 留白随列表内容滚动，避免在滚动视口底部形成固定空白。
     > [data-type="sidebar-file"] > .fn__flex-1::after,
     > [data-type="sidebar-file"] > .b3-list > .fn__flex-1::after {
@@ -1025,6 +1056,7 @@ body.mobile-topbar--merged {
     align-items: center;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
+    @include mixin.scroll-fade;
 
     &::-webkit-scrollbar {
       display: none;
@@ -1133,6 +1165,7 @@ body.mobile-topbar--merged {
         .config-bazaar__tabs {
           flex-wrap: nowrap;
           overflow-x: auto;
+          @include mixin.scroll-fade;
           overscroll-behavior-x: contain;
           padding: 8px 0 12px;
           -webkit-overflow-scrolling: touch;
@@ -1527,6 +1560,7 @@ body.mobile-topbar--merged {
   &__dynamic {
     overflow: auto;
     display: flex;
+    @include mixin.scroll-fade;
 
     &::-webkit-scrollbar {
       display: none;
@@ -2213,12 +2247,6 @@ body.mobile-topbar--merged {
   }
 }
 
-.tag-rename__suggestions {
-  min-width: 0;
-  max-height: 30vh;
-  overflow: auto;
-}
-
 .mobile-av-richtext-sheet .av__richtext-editor--sheet {
   position: relative;
   min-height: 0;
@@ -2275,6 +2303,12 @@ body.mobile-topbar--merged {
     > .backlinkList__header {
       padding: 4px 12px 8px;
       gap: 4px;
+
+      > .search__label {
+        top: 4px;
+        right: 12px;
+        width: calc(100% - 24px);
+      }
 
       > .block__logo {
         flex: 0 0 100%;
@@ -2400,13 +2434,6 @@ body.mobile-topbar--merged {
 
     &[disabled] {
       opacity: .38;
-    }
-  }
-
-  &--only-backlinks {
-    > .backlinkMList__header,
-    > .backlinkMList {
-      display: none !important;
     }
   }
 }

@@ -43,6 +43,8 @@ type CardSearchOptions struct {
 	Offset              int      `json:"offset"`
 	// 将内部查询限制在当前会话或管理页的卡片范围内。
 	scopedCardIDsJSON string
+	// 卡包摘要使用复习入口的冲突规则，同时保留待编辑卡的统计。
+	reviewSummary bool
 }
 
 // CardSearchResult 返回卡片、共享复习状态和当前卡源配置。
@@ -113,19 +115,21 @@ const (
 	inheritedPrioritySQL = `COALESCE(NULLIF(s.priority, ''), NULLIF(` + documentPolicyPrioritySQL + `, ''),
 		NULLIF(` + notebookPolicyPrioritySQL + `, ''), 'unset')`
 	effectivePrioritySQL = `COALESCE(NULLIF(c.priority_override, ''), ` + inheritedPrioritySQL + `)`
-	sourceAvailableSQL   = `COALESCE((SELECT availability.available FROM source_availability availability
-		WHERE availability.source_id = c.source_id), 1)`
+	// 重新打开笔记本后，卡源和卡片可能仍保留上次复习时的缺失状态。只有本地已确认原文可用时才恢复显示。
+	sourceAvailableSQL = `(` + cardTemplateReadySQL + ` AND ` + sourceReferencesReadySQL + ` AND COALESCE((SELECT availability.available FROM source_availability availability
+		WHERE availability.source_id = c.source_id), c.generation_status <> 'orphaned' AND s.status <> 'orphaned'))`
 	effectiveGenerationStatusSQL = `CASE WHEN s.status = 'deleted' THEN 'deleted'
-		WHEN c.generation_status = 'active' AND ` + sourceAvailableSQL +
-		` = 0 THEN 'orphaned' ELSE c.generation_status END`
+		WHEN c.generation_status IN ('active', 'orphaned') THEN CASE WHEN ` + sourceAvailableSQL +
+		` THEN 'active' ELSE 'orphaned' END ELSE c.generation_status END`
 	sourceContentSQL = `COALESCE((SELECT group_concat(search_content.content, char(10))
 		FROM card_source_refs content_ref
 		JOIN block_search_content search_content ON search_content.block_id = content_ref.entity_id
 		WHERE content_ref.source_id = c.source_id AND content_ref.entity_type = 'block'), '')`
+	// SQLite 先按业务条件缩小范围，再按实体 ID 取修订，避免从实体类型开始遍历所有卡片和排期。
 	cardSearchFromSQL = `FROM cards c
-		JOIN entities ce ON ce.entity_type = ? AND ce.entity_id = c.id AND ce.deleted = 0
+		CROSS JOIN entities ce ON ce.entity_type = ? AND ce.entity_id = c.id AND ce.deleted = 0
 		JOIN review_states rs ON rs.card_id = c.id
-		JOIN entities se ON se.entity_type = ? AND se.entity_id = rs.card_id AND se.deleted = 0
+		CROSS JOIN entities se ON se.entity_type = ? AND se.entity_id = rs.card_id AND se.deleted = 0
 		JOIN card_sources s ON s.id = c.source_id`
 )
 
@@ -299,7 +303,8 @@ func compileCardSearchFilter(query *QueryAST, options CardSearchOptions) ([]stri
 		args = append(args, string(ids))
 	}
 	if options.ForStudy {
-		where = append(where, "json_extract(ce.payload, '$.editLater') IS NULL")
+		// 复习前会协调卡源修订，未成功恢复的卡片不能仅凭本地显示状态进入队列。
+		where = append(where, "json_extract(ce.payload, '$.editLater') IS NULL", "s.status = 'active'", "c.generation_status = 'active'")
 	}
 	if !options.IncludeInactive {
 		where = append(where, effectiveGenerationStatusSQL+" = ?")
@@ -316,14 +321,18 @@ func compileCardSearchFilter(query *QueryAST, options CardSearchOptions) ([]stri
 		where = append(where, effectivePrioritySQL+" <> 'paused'")
 	}
 	if !options.IncludeConflicts {
-		conflict := unresolvedCardConflict()
+		conflict := unresolvedCardConflict(options.ForStudy || options.reviewSummary)
 		where = append(where, "NOT "+conflict.sql)
 		args = append(args, conflict.args...)
 	}
 	return where, args, nil
 }
 
-func unresolvedCardConflict() compiledQuery {
+func unresolvedCardConflict(forStudy bool) compiledQuery {
+	presetFilter := ""
+	if forStudy {
+		presetFilter = " AND ec.entity_id NOT IN (SELECT entity_id FROM legacy_limit_conflicts WHERE entity_type = 'schedulerPreset')"
+	}
 	return compiledQuery{sql: `EXISTS (SELECT 1 FROM entity_conflicts ec
 			WHERE ec.resolved = 0 AND (
 				(ec.entity_type IN (?, ?) AND ec.entity_id = c.id) OR
@@ -334,7 +343,7 @@ func unresolvedCardConflict() compiledQuery {
 					SELECT ref.id FROM card_source_refs ref WHERE ref.source_id = c.source_id
 				)) OR
 				(ec.entity_type = ? AND ec.entity_id =
-					` + effectivePresetSQL + `) OR
+					` + effectivePresetSQL + presetFilter + `) OR
 				(ec.entity_type = ? AND ec.entity_id IN (
 					SELECT policy.id FROM study_policies policy
 					JOIN card_source_refs primary_ref ON primary_ref.id = s.primary_ref_id
@@ -391,7 +400,7 @@ func (projection *Projection) searchCardsWithFilter(ctx context.Context, where [
 	limit, offset int, includeConflicts bool, orderedCardIDs []string) ([]CardSearchResult, error) {
 	conflict := compiledQuery{sql: "NULL"}
 	if includeConflicts {
-		conflict = unresolvedCardConflict()
+		conflict = unresolvedCardConflict(false)
 	}
 	from := cardSearchFromSQL
 	queryArgs := append(conflict.args, EntityCard, EntityReviewState)
@@ -443,7 +452,14 @@ func (projection *Projection) searchCardsWithFilter(ctx context.Context, where [
 		}
 		if result.SourceStatus == "deleted" {
 			result.Card.GenerationStatus = GenerationDeleted
-		} else if !result.SourceAvailable && result.Card.GenerationStatus == GenerationActive {
+		} else if result.SourceAvailable {
+			if result.SourceStatus == "orphaned" {
+				result.SourceStatus = "active"
+			}
+			if result.Card.GenerationStatus == GenerationOrphaned {
+				result.Card.GenerationStatus = GenerationActive
+			}
+		} else if result.Card.GenerationStatus == GenerationActive {
 			result.Card.GenerationStatus = GenerationOrphaned
 		}
 		if err = decodeStrictJSON(cardTagIDs, &result.CardTagIDs); err != nil {
@@ -547,7 +563,7 @@ func (projection *Projection) fillReviewSetIDs(ctx context.Context, cards []Card
 	return nil
 }
 
-// ReviewSetSummaries 批量计算复习集列表摘要，跳过有未解决冲突的复习集。
+// ReviewSetSummaries 批量计算复习集列表摘要，跳过因冲突无法复习的复习集。
 func (projection *Projection) ReviewSetSummaries(ctx context.Context, reviewSetIDs []string,
 	now int64) (map[string]ReviewSetSummary, error) {
 	if now <= 0 || len(reviewSetIDs) > 1000 {
@@ -563,7 +579,7 @@ func (projection *Projection) ReviewSetSummaries(ctx context.Context, reviewSetI
 		}
 		seen[reviewSetID] = struct{}{}
 	}
-	options := CardSearchOptions{Now: now, IncludeSuspended: true, IncludeBuried: true, IncludePaused: true}
+	options := CardSearchOptions{Now: now, IncludeSuspended: true, IncludeBuried: true, IncludePaused: true, reviewSummary: true}
 	eligibleResults, err := projection.SearchCards(ctx, nil, options)
 	if err != nil {
 		return nil, err
@@ -639,6 +655,14 @@ func (projection *Projection) reviewSetCardPageWithEligible(ctx context.Context,
 		conflicted, conflictErr := projection.entityHasUnresolvedConflict(ctx, EntityReviewSet, reviewSetID)
 		if conflictErr != nil {
 			return ReviewSetCardPage{}, conflictErr
+		}
+		if conflicted && (options.ForStudy || options.reviewSummary) {
+			var limitsOnly bool
+			if err = projection.db.QueryRowContext(ctx, `SELECT EXISTS(SELECT 1 FROM legacy_limit_conflicts
+				WHERE entity_type = ? AND entity_id = ?)`, EntityReviewSet, reviewSetID).Scan(&limitsOnly); err != nil {
+				return ReviewSetCardPage{}, err
+			}
+			conflicted = !limitsOnly
 		}
 		if conflicted {
 			return ReviewSetCardPage{}, errReviewSetConflict
@@ -914,6 +938,17 @@ func compileQueryPredicate(expression *QueryExpression, now int64) (compiledQuer
 	if expression.Field == "cardID" && expression.Comparator == QueryIn {
 		return compiledQuery{sql: "c.id IN (SELECT value FROM json_each(?))", args: []any{string(expression.Value)}}, nil
 	}
+	// 文档管理先按根块定位主引用，避免逐卡查询位置。否定条件保留原有的空位置语义。
+	if expression.Field == "rootID" && (expression.Comparator == QueryEqual || expression.Comparator == QueryIn) {
+		comparison, err := compileColumnComparison("metadata.root_id", expression.Comparator, values)
+		if err != nil {
+			return compiledQuery{}, err
+		}
+		return compiledQuery{sql: `c.source_id IN (SELECT src.id FROM block_metadata metadata
+			CROSS JOIN card_source_refs ref ON ref.entity_type = 'block' AND ref.entity_id = metadata.block_id
+			JOIN card_sources src ON src.primary_ref_id = ref.id
+			WHERE ` + comparison.sql + ")", args: comparison.args}, nil
+	}
 	return compileColumnComparison(column, expression.Comparator, values)
 }
 
@@ -1029,22 +1064,18 @@ func compileBlockPredicate(expression *QueryExpression) (compiledQuery, error) {
 	if err != nil {
 		return compiledQuery{}, err
 	}
+	operator := " IN "
+	if negated {
+		operator = " NOT IN "
+	}
 	if expression.Field == "primaryBlockID" {
-		operator := " IN "
-		if negated {
-			operator = " NOT IN "
-		}
 		return compiledQuery{sql: "c.source_id" + operator + `(SELECT src.id FROM card_source_refs ref
 			JOIN card_sources src ON src.primary_ref_id = ref.id AND src.id = ref.source_id
 			WHERE ref.entity_type = 'block' AND ` + comparison.sql + ")", args: comparison.args}, nil
 	}
-	exists := "EXISTS"
-	if negated {
-		exists = "NOT EXISTS"
-	}
 	return compiledQuery{
-		sql: exists + ` (SELECT 1 FROM card_source_refs ref WHERE ref.source_id = c.source_id
-			AND ref.entity_type = 'block' AND ` + comparison.sql + `)`,
+		sql: "c.source_id" + operator + `(SELECT ref.source_id FROM card_source_refs ref
+			WHERE ref.entity_type = 'block' AND ` + comparison.sql + `)`,
 		args: comparison.args,
 	}, nil
 }

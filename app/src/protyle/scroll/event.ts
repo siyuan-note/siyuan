@@ -27,9 +27,10 @@ export const scrollEvent = (protyle: IProtyle, element: HTMLElement) => {
             const rect = item.getBoundingClientRect();
             const inView = rect.bottom > viewport.top && rect.top < viewport.bottom && rect.height > 0;
             if (inView || item.getElementsByClassName("av__views--fixed").length ||
+                item.getElementsByClassName("av__group-title--sticky").length ||
                 item.getElementsByClassName("av__row--header--fixed").length ||
                 item.getElementsByClassName("av__row--footer--fixed").length) {
-                stickyRow(item, element, "all");
+                stickyRow(item, element, "all", !!avScrollTimeout);
             }
             visible ||= inView;
         });

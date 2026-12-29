@@ -8,9 +8,24 @@
 		"id": "20240530101000-xr22qn8",
 		"title": "外観のカスタマイズ",
 		"type": "doc",
-		"updated": "20261021001451"
+		"updated": "20261226112200"
 	},
 	"Children": [
+		{
+			"ID": "20261226081200-2qml8e6",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-2qml8e6",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "画面と本文の表示を調整する"
+				}
+			],
+			"HeadingLevel": 2
+		},
 		{
 			"ID": "20240530101000-nepwax4",
 			"Type": "NodeParagraph",
@@ -48,12 +63,81 @@
 			]
 		},
 		{
+			"ID": "20261226081200-3nufclk",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-3nufclk",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "スタイル"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "コンテンツ"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " の全体フォントは画面とフォントを個別に指定していない部分に使われます。表示できない文字があれば、該当する一覧に対応するフォントを追加します。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-g7533fh",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-g7533fh",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "デスクトップでは "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "詳細"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "幅に合わせる"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で現在の文書だけ幅の設定を変更できます。"
+				}
+			]
+		},
+		{
 			"ID": "20261013113128-e2px19z",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261013113128-e2px19z",
-				"updated": "20261021001451"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -67,9 +151,13 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261013113128-3hus3mv",
-				"updated": "20261021001451"
+				"updated": "20261226112200"
 			},
 			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "デスクトップとタブレットのデスクトップモードでは、"
+				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -104,7 +192,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を有効にすると、デスクトップ画面のツールバー、タブ、ナビゲーションリスト、メニュー、ダイアログの間隔が狭くなります。タブレットアプリのデスクトップモードでも利用できます。初期設定では無効で、切り替えるとすぐに反映されます。エディターの文字サイズ、文書やデータベースの内容のレイアウト、エクスポート結果、モバイル画面は変わりません。"
+					"Data": " で画面の余白を狭くできます。エディタの文字サイズ、文書やデータベースのレイアウト、エクスポート結果は変わりません。"
 				}
 			]
 		},
@@ -128,26 +216,26 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261105114500-dc5c38a",
-				"updated": "20261105114500"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "フローティングステータスバー"
+					"Data": "ブロックのプレビュー"
 				}
 			]
 		},
 		{
-			"ID": "20261105114500-fba23e8",
+			"ID": "20261226081200-50pgz7c",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261105114500-fba23e8",
-				"updated": "20261105114500"
+				"id": "20261226081200-50pgz7c",
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "デスクトップでステータスバーを隠した後も、"
+					"Data": "意図せずプレビューが開く場合は、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -170,7 +258,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "インターフェース"
+					"TextMarkTextContent": "操作"
 				},
 				{
 					"Type": "NodeText",
@@ -179,11 +267,29 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "ウィンドウ右下隅にマウスを合わせると非表示のステータスバーを表示"
+					"TextMarkTextContent": "フローティングウィンドウのトリガー方法"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を有効にすると一時的に表示できます。"
+					"Data": " で "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Ctrl"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "（macOS では "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "⌘"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）を押しながらのホバーに変更できます。"
 				}
 			]
 		}

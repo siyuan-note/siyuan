@@ -7,7 +7,7 @@ export const flashcardV2ConflictSummary = (payload: unknown, language: Record<st
     const fields = [
         ["name", "name"],
         ["newLimit", "flashcardNewCardLimit"],
-        ["reviewLimit", "flashcardReviewCardLimit"],
+        ["reviewLimit", value.includeNewInReviewLimit === true ? "flashcardDailyTotalLimit" : "flashcardReviewCardLimit"],
         ["requestRetention", "flashcardTargetRetention"],
     ];
     return fields.flatMap(([key, label]) => {
@@ -15,7 +15,9 @@ export const flashcardV2ConflictSummary = (payload: unknown, language: Record<st
         if (!language[label] || !compared.some(version =>
             typeof version[key] === "string" || typeof version[key] === "number")) { return []; }
         const present = Object.prototype.hasOwnProperty.call(value, key);
-        const different = compared.some(version => Object.prototype.hasOwnProperty.call(version, key) !== present ||
+        const different = compared.some(version => (key === "reviewLimit" &&
+            Boolean(version.includeNewInReviewLimit) !== Boolean(value.includeNewInReviewLimit)) ||
+            Object.prototype.hasOwnProperty.call(version, key) !== present ||
             JSON.stringify(version[key]) !== JSON.stringify(field));
         return [{label: language[label], different, value: !present ? language.flashcardConflictMissingValue :
             typeof field === "string" || typeof field === "object" ? JSON.stringify(field) : String(field)}];

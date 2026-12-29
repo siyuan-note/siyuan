@@ -68,6 +68,18 @@ const runCases = ({source, css}) => {
     }
     check.ok(document.getElementById("selectionCompatibilityStyle"));
     check.equal(document.documentElement.children.length, before);
+
+    // 折叠块保留键盘导航位置，块选择期间只显示当前块的内边框。
+    const block = document.createElement("div");
+    block.setAttribute("data-node-id", "folded");
+    block.setAttribute("fold", "1");
+    block.classList.add("protyle-wysiwyg--navigation", "protyle-wysiwyg--select-mode");
+    document.querySelector(".protyle-wysiwyg").appendChild(block);
+    check.equal(getComputedStyle(block).outlineStyle, "none");
+    check.match(getComputedStyle(block, "::after").boxShadow, /0px 0px 0px 1px inset/);
+    block.classList.remove("protyle-wysiwyg--select-mode");
+    check.equal(getComputedStyle(block).outlineStyle, "solid");
+    check.equal(getComputedStyle(block).outlineWidth, "2px");
 };
 
 if (process.versions.electron && process.type === "browser") {

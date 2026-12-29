@@ -14,19 +14,25 @@ test("frozen columns adapt to available width without changing the saved boundar
             groups[hasFrozen ? 0 : 1].disabled = value;
         }},
     }));
+    let scans = 0;
+    const scroll = {get clientWidth() {return viewportWidth;}};
     const block = {
         dataset: {avType: "table"},
-        querySelector: () => ({get clientWidth() {return viewportWidth;}}),
-        querySelectorAll: () => groups,
+        querySelector: () => scroll,
+        querySelectorAll: () => { scans++; return groups; },
     } as unknown as HTMLElement;
     updateFrozenColumns(block);
     assert.equal(groups[0].disabled, true);
     assert.equal(groups[1].disabled, false);
+    updateFrozenColumns(block, true);
+    assert.equal(scans, 1, "vertical scrolling reuses the measured viewport");
     viewportWidth = 703;
-    updateFrozenColumns(block);
+    updateFrozenColumns(block, true);
+    assert.equal(scans, 2, "viewport resize during scrolling remeasures the columns");
     assert.equal(groups[0].disabled, false);
     frozenWidth = 624;
     updateFrozenColumns(block);
+    assert.equal(scans, 3, "column resize at the same viewport width still remeasures");
     assert.equal(groups[0].disabled, true);
     frozenWidth = 200;
     updateFrozenColumns(block);
@@ -34,6 +40,10 @@ test("frozen columns adapt to available width without changing the saved boundar
     viewportWidth = 0;
     updateFrozenColumns(block);
     assert.equal(groups[0].disabled, false);
+    viewportWidth = 703;
+    frozenWidth = 624;
+    updateFrozenColumns(block, true);
+    assert.equal(groups[0].disabled, true, "a hidden viewport must be remeasured when shown");
 });
 
 test("cell navigation reveals previously frozen cells when freezing is suspended", () => {

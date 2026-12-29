@@ -5,10 +5,10 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
-import {createSourceFile, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
+import {createSourceFile, getNameOfDeclaration, isClassDeclaration, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
 const browserCases = async (sources: Record<string, string>, entrySource: string, selectionSource: string,
-                            siblingSource: string) => {
+                            siblingSource: string, escapeSource: string) => {
     const check: typeof assert = require("node:assert/strict");
     const {ipcRenderer} = require("electron");
     const modules: Record<string, {exports: any}> = {};
@@ -85,6 +85,43 @@ const browserCases = async (sources: Record<string, string>, entrySource: string
     const {enter, softEnter} = new Function(...Object.keys(dependencies), entrySource +
         "return {enter, softEnter};")(...Object.values(dependencies));
     Object.assign(window, {siyuan: {config: {editor: {markdown: {}}}}});
+
+    const escapeInline = new Function(...Object.keys(dependencies), escapeSource +
+        "return Editor.prototype.escapeInline;")(...Object.values(dependencies));
+    for (const prefix of ["", "first\n", "first<br>"]) {
+        const editor = document.createElement("div");
+        editor.style.whiteSpace = "pre-wrap";
+        editor.innerHTML = paragraph(prefix + '<span data-type="a" data-href="https://example.org">link</span>');
+        document.body.append(editor);
+        const link = editor.querySelector("span");
+        const content = link.parentElement;
+        content.addEventListener("input", (event: InputEvent) => {
+            escapeInline({toolbar: {getCurrentType: () => ["a"]}}, getSelection().getRangeAt(0), event);
+        });
+        content.focus();
+        getSelection().collapse(link.firstChild, 0);
+        await ipcRenderer.invoke("type-text", "x");
+        await ipcRenderer.invoke("type-text", "y");
+        check.equal(link.textContent, "link", JSON.stringify(prefix));
+        check.equal(content.textContent, prefix.replace("<br>", "") + "xylink");
+        check.equal(link.contains(getSelection().anchorNode), false);
+        check.equal(link.dataset.href, "https://example.org");
+        getSelection().collapse(link.firstChild, 2);
+        await ipcRenderer.invoke("type-text", "z");
+        check.equal(link.textContent, "liznk");
+        editor.remove();
+    }
+    for (const [prefix, type, outside] of [["first\n", "a strong", true], ["first ", "a", false],
+        ["first\n", "strong", false]] as const) {
+        const content = document.createElement("div");
+        content.innerHTML = prefix + '<span data-type="' + type + '">A&amp;Blabel</span>';
+        const span = content.querySelector("span");
+        const range = document.createRange();
+        range.setStart(span.firstChild, 3);
+        escapeInline({toolbar: {getCurrentType: () => type.split(" ")}}, range, {data: "A&B"});
+        check.equal(span.textContent, outside ? "label" : "A&Blabel");
+        check.equal(content.textContent, prefix + "A&Blabel");
+    }
 
     for (const types of [["sup", "sub"], ["sub", "sup"], ["strong sup", "em sub"], ["code", "kbd"], ["tag", "code"]]) {
         const editor = document.createElement("div");
@@ -314,11 +351,14 @@ test("clicks, arrows, input, paste and line breaks preserve semantic inline boun
     };
     const sources = Object.fromEntries(["wysiwyg/compositionInput", "util/longTextWrap", "util/inlineElementBoundary",
         "util/inlineElementMarker"].map(name => [name, compile(read(name))]));
+    const wysiwyg = createSourceFile("index.ts", read("wysiwyg/index"));
+    const escapeInline = wysiwyg.statements.filter(isClassDeclaration).find(item => item.name?.text === "WYSIWYG")
+        .members.find(item => getNameOfDeclaration(item)?.getText(wysiwyg) === "escapeInline").getText(wysiwyg);
     const args = [sources, extract("wysiwyg/enter", ["enter", "softEnter", "listEnter", "removeEmptyNode"]) +
         extract("wysiwyg/list", ["genListItemElement"]),
         (extract("util/selectionOffsets", ["getSelectionOffset"]) +
         extract("util/selection", ["focusByWbr"])),
-        extract("wysiwyg/getBlock", ["hasPreviousSibling", "hasNextSibling"])];
+        extract("wysiwyg/getBlock", ["hasPreviousSibling", "hasNextSibling"]), compile("class Editor {" + escapeInline + "}")];
     const source = `const __name = value => value; (${browserCases.toString()})(${args.map(value => JSON.stringify(value)).join(",")})`;
     const temporary = mkdtempSync(path.join(tmpdir(), "siyuan-inline-boundary-test-"));
     const script = path.join(temporary, "run.cjs");

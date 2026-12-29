@@ -89,7 +89,7 @@ test("typing a date advances to time and choosing a calendar day keeps that time
         assert.equal(afterDay.changes, 0);
         assert.deepEqual(await webContents.executeJavaScript("[dateCase.time.type, dateCase.time.inputMode]"), ["text", "numeric"]);
 
-        for (const [digit, draft] of [["1", "01:mm"], ["0", "10:mm"], ["1", "10:01"], ["2", "10:12"], ["3", "10:23"]]) {
+        for (const [digit, draft] of [["1", "01:mm"], ["0", "10:mm"], ["1", "01:01"], ["2", "10:12"], ["3", "10:23"]]) {
             await webContents.debugger.sendCommand("Input.insertText", {text: digit});
             assert.equal((await read()).time, draft, "Time segment after typing " + digit);
             await webContents.executeJavaScript("dateCase.binding.update()");
@@ -150,8 +150,11 @@ test("time segments support compact confirmation and only roll a minute during c
                 await webContents.debugger.sendCommand("Input.insertText", {text});
             }
         };
-        for (const [digits, expected] of [["123", "01:23"], ["236", "02:36"], ["945", "09:45"], ["1234", "12:34"]]) {
+        for (const [digits, expected] of [["123", "01:23"], ["225", "02:25"], ["236", "02:36"], ["945", "09:45"],
+            ["1234", "12:34"], ["2259", "22:59"], ["0:05", "00:05"], ["1:05", "01:05"], ["2:5", "02:05"]]) {
             await typeTime(digits);
+            assert.equal((await read()).time, expected, "The visible draft already matches confirmation for " + digits);
+            assert.equal((await read()).value, "2026-11-13T" + expected);
             await webContents.debugger.sendCommand("Input.dispatchKeyEvent", {type: "keyDown", key: "Enter", windowsVirtualKeyCode: 13});
             await webContents.debugger.sendCommand("Input.dispatchKeyEvent", {type: "keyUp", key: "Enter", windowsVirtualKeyCode: 13});
             const confirmed = await read();
@@ -159,6 +162,11 @@ test("time segments support compact confirmation and only roll a minute during c
             assert.equal(confirmed.valid, true);
         }
 
+        for (const [digits, expected] of [["060", "00:60"], ["169", "01:69"], ["2400", "24:00"], ["3012", "30:12"]]) {
+            await typeTime(digits);
+            assert.equal((await read()).time, expected);
+            assert.equal((await read()).valid, false, "Out-of-range compact time stays invalid");
+        }
         await typeTime("123");
         await webContents.executeJavaScript("dateCase.time.blur()");
         const blurred = await read();
@@ -173,6 +181,11 @@ test("time segments support compact confirmation and only roll a minute during c
         assert.equal((await read()).value, "2026-11-13T10:03");
         await webContents.debugger.sendCommand("Input.insertText", {text: "4"});
         assert.equal((await read()).value, "2026-11-13T10:34");
+
+        await webContents.executeJavaScript("dateCase.time.setSelectionRange(3, 5); dateCase.time.click()");
+        for (const text of "60") { await webContents.debugger.sendCommand("Input.insertText", {text}); }
+        assert.equal((await read()).time, "10:60");
+        assert.equal((await read()).valid, false, "A second minute digit cannot be silently dropped");
 
         await webContents.executeJavaScript('dateCase.setValue("2026-11-13T12:34:56.123"); dateCase.time.setSelectionRange(3, 5)');
         for (const text of "569") {

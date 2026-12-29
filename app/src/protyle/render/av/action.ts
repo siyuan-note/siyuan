@@ -19,9 +19,8 @@ import {openFileAttr} from "../../../menus/commonMenuItem";
 import {
     addDragFill,
     cellValueIsEmpty,
+    copyAVCell,
     genCellValueByElement,
-    getCellText,
-    getCellValueText,
     getTypeByCellElement,
     openAVCellIcon,
     popTextCell,
@@ -52,9 +51,9 @@ import {previewAttrViewImages, previewImages} from "../../preview/image";
 import {unicode2Emoji} from "../../../emoji";
 import dayjs from "dayjs";
 import {openCalcMenu} from "./calc";
-import {avRender, initUnfoldedGroupTables, setAVGroupFolded as setGroupFolded} from "./render";
+import {avRender, refreshAVGroupLayout, setAVGroupFolded as setGroupFolded} from "./render";
 import {addView, openViewMenu} from "./view";
-import {isOnlyMeta, writeBlockDOMClipboard, writeText} from "../../util/compatibility";
+import {isOnlyMeta, writeText} from "../../util/compatibility";
 import {selectAVItemRange, setAVItemAnchor} from "./rangeSelect";
 import {openSearchAV} from "./relation";
 import {Constants} from "../../../constants";
@@ -88,8 +87,6 @@ import {getAVBlockIconHTML} from "./blockIcon";
 import {formatAVItemLinks, genAVItemLink} from "./itemLink";
 import {openLink} from "../../../editor/openLink";
 import {
-    getAVRichTextBlockDOM,
-    getAVRichTextLute,
     getAVRichTextPreviewHTML,
     getAVRichTextSafeURL,
     getAVTextSource,
@@ -741,7 +738,7 @@ export const avClick = (protyle: IProtyle, event: MouseEvent & { target: HTMLEle
                 Object.keys(undoData).forEach((groupID) => {
                     doData[groupID] = folded;
                 });
-                initUnfoldedGroupTables(blockElement, protyle);
+                refreshAVGroupLayout(blockElement, protyle, !folded);
                 updateGroupFoldedStates(blockElement, doData);
                 if (window.siyuan.isPublish || protyle.disabled) {
                     if (window.siyuan.isPublish) {
@@ -769,7 +766,7 @@ export const avClick = (protyle: IProtyle, event: MouseEvent & { target: HTMLEle
             } else {
                 target.setAttribute("data-processed", "true");
                 setGroupFolded(target, isOpen);
-                initUnfoldedGroupTables(blockElement, protyle);
+                refreshAVGroupLayout(blockElement, protyle, !isOpen);
                 updateGroupFoldedStates(blockElement, {[target.dataset.id]: isOpen});
                 if (window.siyuan.isPublish || protyle.disabled) {
                     if (window.siyuan.isPublish) {
@@ -865,43 +862,8 @@ export const avClick = (protyle: IProtyle, event: MouseEvent & { target: HTMLEle
             event.stopPropagation();
             return true;
         } else if (type === "copy") {
-            if (target.hasAttribute("data-rollup-value")) {
-                const values: IAVCellValue[] = JSON.parse(decodeURIComponent(target.dataset.rollupValue));
-                writeText(values.map(value => {
-                    if (value.type === "block") {
-                        return value.block?.content || window.siyuan.languages.untitled;
-                    }
-                    if (value.type === "checkbox") {
-                        return value.checkbox?.checked ? "true" : "false";
-                    }
-                    if (value.type === "mAsset") {
-                        return (value.mAsset || []).map(asset => asset.content).join(", ");
-                    }
-                    return getCellValueText(value);
-                }).join(", "));
-                showMessage(window.siyuan.languages.copied);
-                event.preventDefault();
-                event.stopPropagation();
-                return true;
-            }
-            const cellElement = hasClosestByClassName(target, "av__cell") as HTMLElement;
-            const source = getAVTextSource(genCellValueByElement("text", cellElement));
-            if (source.kind === "rich") {
-                const blockDOM = getAVRichTextBlockDOM(source.content);
-                if (blockDOM) {
-                    void writeBlockDOMClipboard(getAVRichTextLute(), blockDOM).then((copied) => {
-                        if (copied) {
-                            showMessage(window.siyuan.languages.copied);
-                        }
-                    });
-                } else {
-                    writeText(getCellText(cellElement));
-                    showMessage(window.siyuan.languages.copied);
-                }
-            } else {
-                writeText(getCellText(cellElement));
-                showMessage(window.siyuan.languages.copied);
-            }
+            copyAVCell(target.closest(".av__cell"), target.dataset.rollupValue ?
+                JSON.parse(decodeURIComponent(target.dataset.rollupValue)) : undefined);
             event.preventDefault();
             event.stopPropagation();
             return true;

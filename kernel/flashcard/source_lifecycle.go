@@ -13,23 +13,27 @@ import (
 )
 
 const (
-	SourceActionDelete  = "delete"
-	SourceActionRestore = "restore"
+	SourceActionDelete       = "delete"
+	SourceActionRestore      = "restore"
+	SourceActionPreviewPurge = "previewPurge"
+	SourceActionPurge        = "purge"
 )
 
-// SourceLifecycleRequest 描述卡源软删除或恢复操作。
+// SourceLifecycleRequest 描述卡源移除、恢复和永久删除操作。
 type SourceLifecycleRequest struct {
 	OperationID      string `json:"operationID"`
 	SourceID         string `json:"sourceID"`
 	Action           string `json:"action"`
 	ExpectedRevision string `json:"expectedRevision,omitempty"`
+	PurgeToken       string `json:"purgeToken,omitempty"`
 	ChangedAt        int64  `json:"changedAt"`
 }
 
-// SourceLifecycleResult 返回卡源的新修订；删除不修改排期和复习历史。
+// SourceLifecycleResult 返回卡源修订，永久删除预览不产生批次。
 type SourceLifecycleResult struct {
-	Batch          *OperationBatch `json:"batch,omitempty"`
-	SourceRevision EntityRevision  `json:"sourceRevision"`
+	PurgePreview   *SourcePurgePreview `json:"purgePreview,omitempty"`
+	Batch          *OperationBatch     `json:"batch,omitempty"`
+	SourceRevision EntityRevision      `json:"sourceRevision"`
 }
 
 // ReconcileSourceAvailability 按批次协调块的可用性，卡源和生成的卡片在同一事务中提交。
@@ -80,6 +84,17 @@ func (store *Store) reconcileSourceAvailabilityLocked(ctx context.Context, depen
 			return err
 		}
 		if conflicted {
+			continue
+		}
+		// 块可用性变化会重新生成整组卡片。模板或复习状态尚未同步完整时保留该组原记录，不影响其他卡源恢复。
+		var incomplete bool
+		if err = store.projection.db.QueryRowContext(ctx, `SELECT EXISTS (SELECT 1 FROM cards c
+			JOIN card_sources s ON s.id = c.source_id WHERE c.source_id = ?
+			AND (NOT `+cardTemplateReadySQL+` OR NOT `+cardReviewStateReadySQL+`))`,
+			dependency.SourceID).Scan(&incomplete); err != nil {
+			return fmt.Errorf("check card references before source reconciliation: %w", err)
+		}
+		if incomplete {
 			continue
 		}
 		var source CardSource
@@ -203,6 +218,9 @@ func (store *Store) ManageSourceLifecycle(ctx context.Context,
 	defer store.mu.Unlock()
 	if store.closed {
 		return SourceLifecycleResult{}, errors.New("flashcard store is closed")
+	}
+	if request.Action == SourceActionPreviewPurge || request.Action == SourceActionPurge {
+		return store.purgeSourceLocked(ctx, request)
 	}
 	if strings.TrimSpace(request.OperationID) == "" || strings.TrimSpace(request.SourceID) == "" ||
 		request.ChangedAt <= 0 || (request.Action != SourceActionDelete && request.Action != SourceActionRestore) {

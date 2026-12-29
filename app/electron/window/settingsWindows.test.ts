@@ -11,7 +11,7 @@ type OwnerStub = EventEmitter & Pick<WebContents, "id" | "mainFrame" | "getURL" 
     sent: unknown[][];
 };
 
-const setup = (t: any, platform: NodeJS.Platform = "win32") => {
+const setup = (t: any, platform: NodeJS.Platform = "win32", content?: Electron.Rectangle) => {
     let prepare;
     let close;
     let closeSelf;
@@ -21,13 +21,16 @@ const setup = (t: any, platform: NodeJS.Platform = "win32") => {
     const target: KernelTarget = {origin: "https://example.com", mode: "remote", ownsKernel: false, port: "6806"};
     // 被测策略要求完整的 WebContents；用例只实现被使用的成员，因此在工厂内做一次显式转换。
     const owner = Object.assign(new EventEmitter(), {
-        id: 1, mainFrame: {}, getURL: () => target.origin + "/stage/build/app/", isDestroyed: (): boolean => false,
+        id: 1, mainFrame: {}, getZoomFactor: () => 1, getURL: () => target.origin + "/stage/build/app/", isDestroyed: (): boolean => false,
         sent: [], send(...message: unknown[]) { this.sent.push(message); },
     }) as unknown as OwnerStub & WebContents;
-    // ipcMain 由 electron 替身提供，只登记被测路径使用的三个通道与 prepare 处理器；屏幕几何不参与这些用例。
+    // 仅为提供了内容尺寸的用例模拟原生宿主窗口。
     resetElectronStub();
     mockElectron(t, {
-        screen: {} as unknown as Record<string, unknown>,
+        BrowserWindow: {fromWebContents: () => content && ({
+            isDestroyed: () => false, getContentBounds: () => content,
+        })} as unknown as typeof BrowserWindow,
+        screen: {getDisplayMatching: () => ({workArea: content}), getAllDisplays: () => [{workArea: content}]},
         ipcMain: {handle: (_name, callback) => { prepare = callback; }, on: (name, callback) => {
             if (name === "siyuan-settings-close") close = callback;
             if (name === "siyuan-settings-close-self") closeSelf = callback;
@@ -249,6 +252,31 @@ for (const rendererFirst of [false, true]) {
         assert.equal(contents.sent.filter(message => message[0] === "siyuan-settings-shown").length, 1);
     });
 }
+
+test("built-in settings windows use the owner content size when no geometry is saved", (t) => {
+    const {policy, owner, open} = setup(t, "win32", {x: 0, y: 0, width: 1920, height: 1080});
+    const builtin = open();
+    assert.equal(builtin.create, true);
+    const allowed = policy(owner, builtin);
+    assert.equal(allowed.overrideBrowserWindowOptions.width, 1280);
+    assert.equal(allowed.overrideBrowserWindowOptions.height, 972);
+});
+
+test("built-in settings windows keep the legacy default size without an owner window", (t) => {
+    const {policy, owner, open} = setup(t);
+    const allowed = policy(owner, open());
+    assert.equal(allowed.overrideBrowserWindowOptions.width, 1000);
+    assert.equal(allowed.overrideBrowserWindowOptions.height, 760);
+});
+
+test("saved bounds take precedence and plugin windows keep their own defaults", (t) => {
+    const {policy, owner, open} = setup(t, "win32", {x: 0, y: 0, width: 1920, height: 1080});
+    const geometry = {version: 1, x: 80, y: 50, width: 830, height: 620, maximized: true, fullscreen: false};
+    const saved = policy(owner, open({geometry})).overrideBrowserWindowOptions;
+    assert.deepEqual([saved.x, saved.y, saved.width, saved.height], [80, 50, 830, 620]);
+    const plugin = policy(owner, open({key: "plugin-example", token: "plugin-token"})).overrideBrowserWindowOptions;
+    assert.deepEqual([plugin.width, plugin.height], [1000, 760]);
+});
 
 test("plugin windows are distinct from built-in settings and reject other origins", (t) => {
     const {open, owner} = setup(t);

@@ -4,6 +4,7 @@ import {
     clampBlockDragSelectY,
     getBlockDragSelectBlock,
     getBlockDragSelectContentBounds,
+    getBlockDragSelectFocus,
     getBlockDragSelectProbeX,
     isBlockDragSelectBottomReached,
     isBlockDragSelectTopReached,
@@ -283,5 +284,22 @@ describe("resolveBlockDragSelectStart", () => {
         editor.append(header, child);
 
         assert.equal(resolve(new Map([[0, header]]), 0, 12, child), asElement(child));
+    });
+});
+
+describe("getBlockDragSelectFocus", () => {
+    const first = new TestElement("first", true);
+    const last = new TestElement("last", true);
+    const editor = asElement(new TestElement("editor").append(first, last));
+    const selected = [asElement(first), asElement(last)];
+
+    it("keeps the copy target in the original selection when released over a title or another editor", () => {
+        assert.equal(getBlockDragSelectFocus(editor, asElement(new TestElement("title")), selected, true), selected[0]);
+        assert.equal(getBlockDragSelectFocus(editor, asElement(new TestElement("other", true)), selected, false), selected[1]);
+    });
+
+    it("leaves in-editor clicks and empty selections alone", () => {
+        assert.equal(getBlockDragSelectFocus(editor, selected[0], selected, true), undefined);
+        assert.equal(getBlockDragSelectFocus(editor, asElement(new TestElement("title")), [], true), undefined);
     });
 });

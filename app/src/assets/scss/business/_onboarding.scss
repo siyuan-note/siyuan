@@ -61,15 +61,48 @@
 }
 
 .onboarding__appearance {
-  min-width: 0;
-  margin: 0 0 12px;
-  padding: 0;
-  border: 0;
+  margin: 8px 0;
+  color: var(--b3-theme-on-surface);
 
-  > legend {
-    margin-bottom: 8px;
-    padding: 0;
+  > summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    cursor: pointer;
+    list-style: none;
+    overflow-wrap: anywhere;
   }
+
+  > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  > summary > svg {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+  }
+
+  &[open] > summary > svg {
+    transform: rotate(90deg);
+  }
+
+  > fieldset {
+    min-width: 0;
+    margin: 4px 0 0;
+    padding: 0;
+    border: 0;
+  }
+}
+
+.onboarding__current {
+  margin-inline-start: auto;
+  color: var(--b3-theme-primary);
+}
+
+.onboarding__profile[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px var(--b3-theme-primary);
 }
 
 .onboarding__profiles {
@@ -163,6 +196,10 @@
 }
 
 .onboarding-sheet__content {
+  .onboarding__appearance > summary {
+    min-height: 44px;
+  }
+
   > p {
     margin: 0 0 16px;
   }

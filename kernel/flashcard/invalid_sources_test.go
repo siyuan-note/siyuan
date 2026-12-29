@@ -8,6 +8,7 @@ import (
 	"context"
 	"errors"
 	"reflect"
+	"slices"
 	"testing"
 )
 
@@ -147,5 +148,88 @@ func TestInvalidSourcesRequiredReferencesAndAtomicFailure(t *testing.T) {
 	result, err := store.DeleteInvalidSources(ctx, request, resolve)
 	if err != nil || len(result.Deleted) != 1 {
 		t.Fatalf("duplicate source not deduplicated: %+v %v", result, err)
+	}
+}
+
+func TestInvalidSourcesReferenceIssuesAreReadOnly(t *testing.T) {
+	ctx := context.Background()
+	store := newGenerationTestStore(t, ctx)
+	defer store.Close()
+	applyGenerationEntities(t, ctx, store, "preset", 1, testSchedulerPreset(legacyPresetID, false, false))
+	ids := map[string][]string{}
+	for _, id := range []string{"healthy", "template", "mismatch", "schema", "ref", "orphan", "empty", "deleted", "state"} {
+		created, err := store.CreateBasicSource(ctx, BasicSourceRequest{OperationID: "create-" + id, SourceID: id,
+			BlockIDs: []string{id + "-question", id + "-answer"}, Direction: BasicDirectionBidirectional, CreatedAt: 100})
+		if err != nil || len(created.Cards.Created) != 2 {
+			t.Fatalf("create %s: %+v %v", id, created, err)
+		}
+		ids[id] = created.Cards.Created
+		slices.Sort(ids[id])
+	}
+	resolve := func(_ context.Context, blocks []string) (map[string]BlockPresence, error) {
+		states := map[string]BlockPresence{}
+		for _, block := range blocks {
+			states[block] = BlockMissing
+		}
+		return states, nil
+	}
+	preview, err := store.InspectInvalidSources(ctx, resolve)
+	if err != nil || len(preview.Sources) != len(ids) || len(preview.ReferenceIssues) != 0 {
+		t.Fatalf("preview: %+v %v", preview, err)
+	}
+	// 模拟同步期间引用未到齐，卡源版本和卡片数量均未变化。
+	exec := func(query string) {
+		t.Helper()
+		if _, err := store.projection.db.ExecContext(ctx, query); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if _, err = store.projection.db.ExecContext(ctx, `DELETE FROM review_states WHERE card_id = ?
+		OR card_id IN (SELECT id FROM cards WHERE source_id IN ('empty','deleted'))`, ids["state"][0]); err != nil {
+		t.Fatal(err)
+	}
+	exec(`UPDATE cards SET template_id = 'absent' WHERE source_id IN ('template', 'deleted')`)
+	exec(`UPDATE card_sources SET status = 'deleted' WHERE id = 'deleted'`)
+	exec(`UPDATE cards SET source_id = 'absent' WHERE source_id = 'orphan'`)
+	exec(`UPDATE card_sources SET schema_id = 'absent' WHERE id = 'mismatch'`)
+	exec(`UPDATE card_sources SET primary_ref_id = (SELECT primary_ref_id FROM card_sources WHERE id = 'healthy') WHERE id = 'ref'`)
+	exec(`UPDATE cards SET generation_status = 'deleted', template_id = 'absent' WHERE source_id = 'empty'`)
+	exec(`UPDATE card_sources SET primary_ref_id = 'absent' WHERE id = 'empty'`)
+	exec(`UPDATE card_sources SET schema_id = 'absent' WHERE id = 'schema'`)
+	exec(`UPDATE cards SET template_id = 'absent' WHERE source_id = 'schema'`)
+	before := len(store.journal.Batches())
+	report, err := store.InspectInvalidSources(ctx, resolve)
+	want := []CardReferenceIssue{
+		{SourceID: "absent", Reason: "missingSource", CardIDs: ids["orphan"]},
+		{SourceID: "empty", Reason: "missingPrimaryRef", CardIDs: []string{}},
+		{SourceID: "mismatch", Reason: "missingSchema", CardIDs: ids["mismatch"]},
+		{SourceID: "mismatch", Reason: "schemaMismatch", CardIDs: ids["mismatch"]},
+		{SourceID: "ref", Reason: "missingPrimaryRef", CardIDs: ids["ref"]},
+		{SourceID: "schema", Reason: "missingSchema", CardIDs: ids["schema"]},
+		{SourceID: "schema", Reason: "missingTemplate", CardIDs: ids["schema"]},
+		{SourceID: "state", Reason: "missingReviewState", CardIDs: ids["state"][:1]},
+		{SourceID: "template", Reason: "missingTemplate", CardIDs: ids["template"]},
+	}
+	if err != nil || !reflect.DeepEqual(report.ReferenceIssues, want) || len(report.Sources) != 1 || report.Sources[0].SourceID != "healthy" {
+		t.Fatalf("unexpected diagnostics: %+v %v", report, err)
+	}
+	local, err := store.InspectCardReferences(ctx)
+	if err != nil || !reflect.DeepEqual(local.ReferenceIssues, want) || len(local.Sources) != 0 {
+		t.Fatalf("reference-only inspection: %+v %v", local, err)
+	}
+	request := DeleteInvalidSourcesRequest{OperationID: "delete-stale", ChangedAt: 110}
+	for _, source := range preview.Sources {
+		if source.SourceID == "template" || source.SourceID == "state" {
+			request.Sources = append(request.Sources, source)
+		}
+	}
+	result, err := store.DeleteInvalidSources(ctx, request, resolve)
+	if err != nil || len(result.Deleted) != 0 || !reflect.DeepEqual(result.Skipped, []string{"state", "template"}) || before != len(store.journal.Batches()) {
+		t.Fatalf("stale deletion was not blocked: %+v %v", result, err)
+	}
+	exec(`UPDATE card_sources SET primary_ref_id = (SELECT id FROM card_source_refs WHERE source_id = 'ref' LIMIT 1) WHERE id = 'ref'`)
+	refreshed, err := store.InspectInvalidSources(ctx, resolve)
+	if err != nil || len(refreshed.ReferenceIssues) != len(want)-1 || len(refreshed.Sources) != 2 {
+		t.Fatalf("restored reference: %+v %v", refreshed, err)
 	}
 }

@@ -173,6 +173,7 @@ const rendererModules = () => {
     modules["wysiwyg/selectedNavigationKeydown"] = `import {getEditorRange} from "../util/selection";
         import {focusByRange, setLastNodeRange} from "../util/selectionOffsets";
         import {getAdjacentVerticalBlock, getAdjacentVisibleBlock} from "./verticalTarget";
+        import {scrollBlockSelectionIntoView} from "./caretScroll";
         import {focusVerticalBlockSelection} from "./verticalNavigation";
         import {isDocumentBoundaryLoaded} from "../util/documentRange";
         import {isInEmbedBlock} from "../util/hasClosest";

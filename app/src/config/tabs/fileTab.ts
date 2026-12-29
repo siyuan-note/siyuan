@@ -214,9 +214,11 @@ const registerFileNewDocumentGroup = (tab: SettingTabBuilder) => {
         // 仅移动端内核支持使用闪念速记 https://github.com/siyuan-note/siyuan/issues/14414
         const shorthandTitle = window.siyuan.languages.fileTree26;
         const shorthandDesc = window.siyuan.languages.fileTree27;
+        const {shorthandDailyNote, shorthandDailyNoteTip} = window.siyuan.languages;
+        const dailyId = "fileTree.shorthandDailyNote";
         group.composite({
             key: "shorthandSavePath",
-            keywords: [shorthandTitle, shorthandDesc],
+            keywords: [shorthandTitle, shorthandDesc, shorthandDailyNote, shorthandDailyNoteTip],
             html: () => genNotebookSavePathHtml(
                 shorthandTitle,
                 shorthandDesc,
@@ -226,10 +228,20 @@ const registerFileNewDocumentGroup = (tab: SettingTabBuilder) => {
                     (item) => !item.closed && !item.encrypted),
             ),
             afterMount: (root) => {
-                const el = root.querySelector<HTMLInputElement>(`#${CSS.escape("fileTree.shorthandSavePath")}`);
-                if (el) {
-                    el.value = window.siyuan.config.fileTree.shorthandSavePath;
+                const path = root.querySelector<HTMLInputElement>(`#${CSS.escape("fileTree.shorthandSavePath")}`);
+                if (!path) {
+                    return;
                 }
+                path.value = window.siyuan.config.fileTree.shorthandSavePath;
+                const toggle = root.querySelector<HTMLInputElement>(`#${CSS.escape(dailyId)}`);
+                const tip = path.closest(".config-item").querySelector(".b3-label__text");
+                const updateMode = () => {
+                    const daily = toggle?.checked ?? window.siyuan.config.fileTree.shorthandDailyNote;
+                    path.classList.toggle("fn__none", daily);
+                    tip.classList.toggle("fn__none", daily);
+                };
+                updateMode();
+                toggle?.addEventListener("change", updateMode);
             },
             controls: [
                 {
@@ -239,6 +251,11 @@ const registerFileNewDocumentGroup = (tab: SettingTabBuilder) => {
                     control: controlString("fileTree.shorthandSavePath"),
                 },
             ],
+        });
+        group.switch(dailyId, {
+            title: shorthandDailyNote,
+            desc: shorthandDailyNoteTip,
+            keywords: [shorthandTitle, shorthandDesc],
         });
     }
 };

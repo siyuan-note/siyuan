@@ -109,10 +109,12 @@ module.exports = async () => {
     // 块选择把容器作为整体，上下移动经过相同的顶层块。
     {
         const {protyle, editor} = setup(p("before") +
-            `<div class="list" data-type="NodeList" data-node-id="list"><div class="li" data-type="NodeListItem" data-node-id="li">${p("list-p")}</div></div>` +
-            `<div class="bq" data-type="NodeBlockquote" data-node-id="quote">${p("quote-p")}</div>` +
-            `<div class="callout" data-type="NodeCallout" data-node-id="callout"><div class="callout-title" contenteditable="true">title</div><div class="callout-content">${p("callout-p")}</div></div>` +
-            `<div class="tabs" data-type="NodeTabs" data-node-id="tabs"><div class="tab-item" data-type="NodeTabItem" data-node-id="tab"><div class="tab-item-content">${p("tab-p")}</div></div></div>` +
+            `<div class="list" data-type="NodeList" data-node-id="list">
+                <div class="li" data-type="NodeListItem" data-node-id="li1">${p("list-p1")}</div>
+                <div class="li" data-type="NodeListItem" data-node-id="li2">${p("list-p2")}</div></div>` +
+            `<div class="bq" data-type="NodeBlockquote" data-node-id="quote">${p("quote-p1")}${p("quote-p2")}</div>` +
+            `<div class="callout" data-type="NodeCallout" data-node-id="callout"><div class="callout-title" contenteditable="true">title</div><div class="callout-content">${p("callout-p1")}${p("callout-p2")}</div></div>` +
+            `<div class="tabs" data-type="NodeTabs" data-node-id="tabs"><div class="tab-item" data-type="NodeTabItem" data-node-id="tab"><div class="tab-item-content">${p("tab-p1")}${p("tab-p2")}</div></div></div>` +
             p("after"));
         const blocks = Array.from(editor.children);
         const className = "protyle-wysiwyg--select-mode";
@@ -124,6 +126,10 @@ module.exports = async () => {
                 await ipcRenderer.invoke("vertical-navigation-key", key);
                 await frame();
                 assert.equal(editor.querySelector("." + className), expected, key + "/" + expected.dataset.nodeId);
+                const paragraphs = expected.querySelectorAll('[data-type="NodeParagraph"]');
+                const target = paragraphs[key === "Down" ? 0 : paragraphs.length - 1] || expected;
+                assert.ok(target.contains(getSelection().anchorNode), key + "/" + target.dataset.nodeId);
+                assert.equal(editor.querySelector(".protyle-wysiwyg--navigation"), null, key + "/" + expected.dataset.nodeId);
             }
         }
         cases++;

@@ -216,7 +216,7 @@ var getEmbedBlock = contractHandler(apicontract.GetEmbedBlock, func(c *gin.Conte
 		if !model.CheckBlockIdAccessableByPublishAccess(c, publishAccess, embedBlockID) {
 			return apicontract.Failure[apicontract.EmbedBlocksData](-1, fmt.Sprintf(model.Conf.Language(15), embedBlockID))
 		}
-		blocks = model.GetEmbedBlockForPublish(embedBlockID, includeIDs, headingMode, breadcrumb)
+		blocks = model.GetEmbedBlockForPublish(c, publishAccess, embedBlockID, includeIDs, headingMode, breadcrumb)
 		blocks = model.FilterEmbedBlocksByPublishAccess(c, publishAccess, blocks)
 	} else {
 		if notebook == "" {
@@ -273,7 +273,7 @@ var searchEmbedBlock = contractHandler(apicontract.SearchEmbedBlock, func(c *gin
 
 	var blocks []*model.EmbedBlock
 	if isReadOnlyRole {
-		blocks = model.SearchEmbedBlockForPublish(embedBlockID, stmt, excludeIDs, headingMode, breadcrumb, boxID)
+		blocks = model.SearchEmbedBlockForPublish(c, publishAccess, embedBlockID, stmt, excludeIDs, headingMode, breadcrumb, boxID)
 		blocks = model.FilterEmbedBlocksByPublishAccess(c, publishAccess, blocks)
 	} else {
 		blocks = model.SearchEmbedBlockInBox(embedBlockID, stmt, excludeIDs, headingMode, breadcrumb, boxID)

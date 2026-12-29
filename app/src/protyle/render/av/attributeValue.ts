@@ -35,12 +35,12 @@ export const genAVRelationHTML = (item: IAVCellValue, rowID: string, showIcon = 
         item.block.richBlockDOM ? getAVPrimaryPreviewHTML(item) : escapeHtmlTextAndAttr(item.block.content || window.siyuan.languages.untitled);
     const templateClass = useTemplate ? " av__celltext--template" : item.block.richBlockDOM ? " av__celltext--rich b3-typography document-title-preview" : "";
     const storedValue = escapeAttr(encodeURIComponent(JSON.stringify(cloneAVCellValueSnapshot(item))));
-    const attributes = `data-row-id="${escapeAttr(rowID)}" data-relation-value="${storedValue}" class="av__cell--relation"`;
+    const attributes = `data-row-id="${escapeHtmlTextAndAttr(rowID)}" data-relation-value="${storedValue}" class="av__cell--relation"`;
     if (item.isDetached) {
         return `<div ${attributes}>${renderAVBlockIcon(item, showIcon)}<div class="av__celltext${templateClass}">${content}</div></div>`;
     }
     const tag = useTemplate || item.block.richBlockDOM ? "div" : "span";
-    return `<div ${attributes} data-block-id="${item.block.id}">${renderAVBlockIcon(item, showIcon)}<${tag} data-type="block-ref" data-id="${item.block.id}" data-subtype="${getAVBlockRefSubtype(item)}" class="av__celltext av__celltext--ref${templateClass}">${content}</${tag}></div>`;
+    return `<div ${attributes} data-block-id="${escapeHtmlTextAndAttr(item.block.id)}">${renderAVBlockIcon(item, showIcon)}<${tag} data-type="block-ref" data-id="${escapeHtmlTextAndAttr(item.block.id)}" data-subtype="${getAVBlockRefSubtype(item)}" class="av__celltext av__celltext--ref${templateClass}">${content}</${tag}></div>`;
 };
 
 const AV_TEMPLATE_INTERACTIVE_SELECTOR = [
@@ -90,7 +90,7 @@ const genAVRollupHTML = (value: IAVCellValue) => {
             if (value?.isDetached) {
                 html = `<span>${escapeHtml(value.block?.content || window.siyuan.languages.untitled)}</span>`;
             } else {
-                html = `<span data-type="block-ref" data-id="${value.block.id}" data-subtype="${getAVBlockRefSubtype(value)}" class="av__celltext--ref">${escapeHtml(value.block?.content || window.siyuan.languages.untitled)}</span>`;
+                html = `<span data-type="block-ref" data-id="${escapeHtmlTextAndAttr(value.block.id)}" data-subtype="${getAVBlockRefSubtype(value)}" class="av__celltext--ref">${escapeHtml(value.block?.content || window.siyuan.languages.untitled)}</span>`;
             }
             break;
         case "text":
@@ -132,7 +132,7 @@ const genAVRollupHTML = (value: IAVCellValue) => {
     return html;
 };
 
-export const genAVValueHTML = (value: IAVCellValue, dateFormat: TAVDateFormat = "", renderTemplate?: string, relationLimit = Infinity) => {
+const renderAVValue = (value: IAVCellValue, dateFormat: TAVDateFormat = "", renderTemplate?: string, relationLimit = Infinity) => {
     if (hasAVRenderTemplateResult(value, renderTemplate)) {
         const storedValue = cloneAVCellValueSnapshot(value);
         return `${value.type === "block" ? renderAVBlockIcon(value) : ""}<div class="fn__flex-1 av__celltext--template" data-cell-value="${escapeAttr(encodeURIComponent(JSON.stringify(storedValue)))}" placeholder="${window.siyuan.languages.empty}">${getAVTemplateHTML(value.renderedContent || "")}</div>`;
@@ -235,7 +235,7 @@ ${value.isDetached || !value.block.id ? `<button type="button" data-type="av-bin
         case "rollup":
             value?.rollup?.contents?.forEach((item) => {
                 const rollupText = (usesAVRollupCellRenderer(item.type) || item.type === "checkbox") ?
-                    genAVValueHTML(item) : genAVRollupHTML(item);
+                    renderAVValue(item) : genAVRollupHTML(item);
                 if (rollupText) {
                     html += rollupText.replace("fn__flex-1", "") + ",&nbsp;";
                 }
@@ -246,6 +246,13 @@ ${value.isDetached || !value.block.id ? `<button type="button" data-type="av-bin
             break;
     }
     return html;
+};
+
+export const genAVValueHTML = (value: IAVCellValue, dateFormat: TAVDateFormat = "", renderTemplate?: string,
+                               relationLimit = Infinity, empty = false) => {
+    const html = renderAVValue(value, dateFormat, renderTemplate, relationLimit);
+    // 空值依赖 :empty 显示占位符，汇总中的子项不单独添加按钮。
+    return html ? `${html}<button class="av__cell-action ariaLabel" type="button" data-position="4north" aria-label="${window.siyuan.languages.copy}" data-type="av-attribute-copy"${empty ? " disabled" : ""}><svg><use xlink:href="#iconCopy"></use></svg></button>` : "";
 };
 
 export const genAVAttributeRowHTML = (options: {
@@ -283,6 +290,6 @@ data-options="${options.selectOptions ? escapeAttr(JSON.stringify(options.select
 data-date-format="${escapeAttr(options.dateFormat || "")}"
 ${options.renderTemplate?.trim() ? 'data-render-template="true"' : ""}
 ${hasOwnPlaceholder ? "" : `placeholder="${window.siyuan.languages.empty}"`}
-class="fn__flex-1 fn__flex${textInputType ? "" : " custom-attr__avvalue"}${isAVTimestampType(value.type) ? " custom-attr__avvalue--readonly" : ""}${checkClass}">${genAVValueHTML(value, options.dateFormat, options.renderTemplate, 5)}</div>
+class="fn__flex-1 fn__flex${textInputType ? "" : " custom-attr__avvalue"}${isAVTimestampType(value.type) ? " custom-attr__avvalue--readonly" : ""}${checkClass}">${genAVValueHTML(value, options.dateFormat, options.renderTemplate, 5, options.empty)}</div>
 </div>`;
 };

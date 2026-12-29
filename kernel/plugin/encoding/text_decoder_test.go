@@ -1,6 +1,6 @@
 // 本文件移植自 https://github.com/grafana/sobek-webapi-encoding 的 encoding/text_decoder_test.go（提交 5785852a34），
 // 按 Apache License 2.0 使用，许可证全文见同目录 LICENSE。
-// 修改：以 github.com/dop251/goja 替换 github.com/grafana/sobek，去掉依赖 WPT 夹具的 TestTextDecoder。
+// 修改：以 github.com/dop251/goja 替换 github.com/grafana/sobek，去掉依赖 WPT 夹具的 TestTextDecoder，增加合法 UTF-8、UTF-16 缓冲区与编码器的测试。
 
 package encoding
 
@@ -285,4 +285,110 @@ func TestTextDecoderConstructorSymbolLabelThrowsTypeError(t *testing.T) {
 		}
 	`)
 	mustNoError(t, err)
+}
+
+// 合法的 UTF-8 不经过转换器，结果必须与逐步解码相同。
+func TestTextDecoderValidUTF8(t *testing.T) {
+	t.Parallel()
+
+	const text = "plain 文本 😀\u0000\uFFFD"
+	for name, test := range map[string]struct {
+		input          string
+		stripped, kept string // ignoreBOM 分别为 false 与 true 时的结果
+	}{
+		"empty":       {"", "", ""},
+		"text":        {text, text, text},
+		"BOM":         {"\uFEFF" + text, text, "\uFEFF" + text},
+		"two BOMs":    {"\uFEFF\uFEFFa", "\uFEFFa", "\uFEFF\uFEFFa"},
+		"only BOM":    {"\uFEFF", "", "\uFEFF"},
+		"BOM in text": {"a\uFEFF", "a\uFEFF", "a\uFEFF"},
+		"long":        {strings.Repeat(text, 5000), strings.Repeat(text, 5000), strings.Repeat(text, 5000)},
+	} {
+		for _, ignoreBOM := range []bool{false, true} {
+			want := test.stripped
+			if ignoreBOM {
+				want = test.kept
+			}
+			td, err := NewTextDecoder("utf-8", TextDecoderOptions{Fatal: true, IgnoreBOM: ignoreBOM})
+			mustNoError(t, err)
+			for range 2 { // 每次完整解码之后重新识别 BOM
+				input := []byte(test.input)
+				out, err := td.Decode(input, TextDecodeOptions{})
+				mustNoError(t, err)
+				clear(input)
+				if out != want {
+					t.Errorf("%s: decoded %.40q, want %.40q (ignoreBOM=%t)", name, out, want, ignoreBOM)
+				}
+			}
+			var streamed strings.Builder
+			for _, b := range []byte(test.input) {
+				out, err := td.Decode([]byte{b}, TextDecodeOptions{Stream: true})
+				mustNoError(t, err)
+				streamed.WriteString(out)
+			}
+			out, err := td.Decode(nil, TextDecodeOptions{})
+			mustNoError(t, err)
+			if streamed.WriteString(out); streamed.String() != want {
+				t.Errorf("%s: streamed %.40q, want %.40q (ignoreBOM=%t)", name, streamed.String(), want, ignoreBOM)
+			}
+		}
+	}
+}
+
+func TestTextDecoderUTF16ExpandsIntoBuffer(t *testing.T) {
+	t.Parallel()
+
+	// 每个码元（2 字节）解码为 3 字节 UTF-8，是缓冲区需要容纳的最大比例。
+	want := strings.Repeat("文", 10000) + "a\uFFFD"
+	input, err := unicode.UTF16(unicode.LittleEndian, unicode.IgnoreBOM).NewEncoder().Bytes([]byte(strings.Repeat("文", 10000) + "a"))
+	mustNoError(t, err)
+	td, err := NewTextDecoder("utf-16le", TextDecoderOptions{})
+	mustNoError(t, err)
+	out, err := td.Decode(append(input, 0x00, 0xD8), TextDecodeOptions{}) // 末尾是没有配对的高位代理
+	mustNoError(t, err)
+	if out != want {
+		t.Fatalf("decoded %d bytes, want %d", len(out), len(want))
+	}
+}
+
+func TestTextEncoderReplacesInvalidSequences(t *testing.T) {
+	t.Parallel()
+
+	for input, want := range map[string]string{"": "", "文本 😀\uFEFF": "文本 😀\uFEFF", "a\xffb": "a\uFFFDb"} {
+		out, err := NewTextEncoder().Encode(input)
+		mustNoError(t, err)
+		mustEqual(t, want, string(out))
+	}
+}
+
+// 流式解码之后以非流式调用结束时，不能跳过未完成的字节序列与已处理过的 BOM 位置。
+func TestTextDecoderUTF8EndsStream(t *testing.T) {
+	t.Parallel()
+
+	for _, test := range []struct {
+		name, first, last, want string
+		invalid                 bool // fatal 时应抛出 TypeError
+	}{
+		{"incomplete sequence", "\xF0\x9F", "", "\uFFFD", true},
+		{"BOM after text", "abc", "\uFEFFd", "abc\uFEFFd", false},
+	} {
+		for _, fatal := range []bool{false, true} {
+			td, err := NewTextDecoder("utf-8", TextDecoderOptions{Fatal: fatal})
+			mustNoError(t, err)
+			first, err := td.Decode([]byte(test.first), TextDecodeOptions{Stream: true})
+			mustNoError(t, err)
+			last, err := td.Decode([]byte(test.last), TextDecodeOptions{})
+			if fatal && test.invalid {
+				if err == nil {
+					t.Errorf("%s: decoded %q, want an error", test.name, first+last)
+				}
+			} else if err != nil || first+last != test.want {
+				t.Errorf("%s: decoded %q, %v, want %q (fatal=%t)", test.name, first+last, err, test.want, fatal)
+			}
+			// 结束之后重新识别 BOM。
+			if out, err := td.Decode([]byte("\uFEFFa"), TextDecodeOptions{}); err != nil || out != "a" {
+				t.Errorf("%s: next decode = %q, %v (fatal=%t)", test.name, out, err, fatal)
+			}
+		}
+	}
 }

@@ -11,6 +11,15 @@ const loadReload = () => {
     let finishScroll: () => void;
     const scroll = new Promise<void>(resolve => finishScroll = resolve);
     const noop = () => {};
+    const requests: {url: string, keyword: string}[] = [];
+    const panel = {
+        querySelectorAll: () => [{value: "links"}, {textContent: "database"}, {value: "mentions"}],
+        querySelector: (selector: string) => {
+            if (selector === ":scope > .backlinkList__header > input") return {value: "links"};
+            if (selector === ":scope > .backlinkMList__header > input") return {value: "mentions"};
+            return null;
+        },
+    };
     const defaults = new Proxy({}, {get: () => noop});
     const selection = {rangeCount: 1, getRangeAt: () => ({commonAncestorContainer: {}, startOffset: offset})};
     let offset = 0;
@@ -39,7 +48,7 @@ const loadReload = () => {
             if (name === "../scroll/saveScroll") return {saveScroll: () => ({scrollTop: 0}), getDocByScroll: (options: typeof doc) => doc = options};
             if (name === "./reloadScroll") return {preserveReloadScroll: () => ({cancel: noop, isValid: () => true,
                 beforeAVRender: noop, setScrollTop: (top: number) => restoredTop = top, afterAVRender: () => scroll})};
-            if (name === "./hasClosest") return {hasClosestByClassName: () => ({querySelectorAll: () => [{value: ""}, {value: ""}]}),
+            if (name === "./hasClosest") return {hasClosestByClassName: () => panel,
                 hasClosestBlock: () => block};
             if (name === "../wysiwyg/getBlock") return {getContenteditableElement: (item: typeof block) => item?.editable};
             if (name === "./selectionOffsets") return {
@@ -48,8 +57,9 @@ const loadReload = () => {
                 focusByRange: (range: typeof restored) => restored = range,
             };
             if (name === "../wysiwyg/renderBacklink") return {renderBacklink: () => backlink};
-            if (name === "../../util/fetch") return {fetchPost: (_url: string, _data: unknown, callback: (response: unknown) => void) => {
-                callback({code: 0, data: {revision: "new", backlinks: [], keywords: []}});
+            if (name === "../../util/fetch") return {fetchPost: (url: string, data: {keyword: string}, callback: (response: unknown) => void) => {
+                requests.push({url, keyword: data.keyword});
+                callback({code: 0, data: {revision: "new", backlinks: [], backmentions: [], keywords: []}});
                 return Promise.resolve();
             }};
             return defaults;
@@ -62,7 +72,7 @@ const loadReload = () => {
         contentElement: {scrollTop: 0}, block: {rootID: "root"},
         preview: {element: {classList: {contains: () => true}}},
     } as unknown as IProtyle;
-    return {...exports, protyle, getDoc: () => doc, finishBacklink: () => finishBacklink(), finishScroll: () => finishScroll(),
+    return {...exports, protyle, requests, panel, getDoc: () => doc, finishBacklink: () => finishBacklink(), finishScroll: () => finishScroll(),
         ownerDocument, updated, setOffset: (value: number) => offset = value, restored: () => restored,
         restoredTop: () => restoredTop};
 };
@@ -105,6 +115,21 @@ test("sync reload waits for editable backlink database rendering", async () => {
     assert.equal(done, false);
     reload.finishBacklink();
     await pending;
+});
+
+test("backlink reload ignores database search fields between the two panel headers", () => {
+    const {protyle, requests, panel, reloadProtyle} = loadReload();
+    protyle.options.backlinkData = [];
+    reloadProtyle(protyle, false);
+    protyle.element.getAttribute = name => name === "data-ismention" ? "true" : "";
+    reloadProtyle(protyle, false);
+    panel.querySelector = () => null;
+    reloadProtyle(protyle, false);
+    assert.deepEqual(requests, [
+        {url: "/api/ref/getBacklinkDoc", keyword: "links"},
+        {url: "/api/ref/getBackmentionDoc", keyword: "mentions"},
+        {url: "/api/ref/getBackmentionDoc", keyword: ""},
+    ]);
 });
 
 test("sync reload waits for preview callbacks instead of its scheduled render call", async () => {

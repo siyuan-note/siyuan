@@ -104,6 +104,7 @@ import {TTextBlockSelection} from "../../protyle/toolbar/blockTypeCore";
 import {getMobileToolbarContextPath} from "../../config/entryVisibility/mobileToolbarContext";
 import {createKeyboardSelectionScroll} from "./keyboardSelectionScroll";
 import {getCaretOverflowDirection, getCaretScrollDelta} from "../../protyle/wysiwyg/caretScrollCore";
+import {getVerticalCaretRect} from "../../protyle/wysiwyg/verticalCaret";
 
 const getCurrentEditor = () => getMobileToolbarProtyle()?.getInstance() || getDocumentEditor();
 let toolbarProtyle: IProtyle;
@@ -788,8 +789,9 @@ const renderSlashMenu = (protyle: IProtyle, toolbarElement: Element) => {
     const eligibleItems = hintSlash("", protyle, false, {visibilityRoot: SLASH_MENU_ROOT_PATH});
     const range = protyle.toolbar.range;
     const block = range?.collapsed && hasClosestBlock(range.startContainer);
-    const multiLine = block && block.dataset.type === "NodeParagraph" &&
-        eligibleItems.find(item => item.entryKey === "flashcardMultiLine");
+    const flashcards = block && block.dataset.type === "NodeParagraph" ? eligibleItems.filter(item =>
+        item.entryKey === "flashcardMultiLine" || item.entryKey === "flashcardChoiceSingle" ||
+        item.entryKey === "flashcardChoiceMultiple") : [];
     let pluginHTML = "";
     protyle.app.plugins.forEach((plugin) => {
         plugin.protyleSlash.forEach(slash => {
@@ -822,7 +824,7 @@ const renderSlashMenu = (protyle: IProtyle, toolbarElement: Element) => {
     ${isDisabledFeature("ai") ? "" : getSlashItem("aiWriting", Constants.ZWSP + 5, "iconSparkles", window.siyuan.languages.aiWriting)}
     ${getSlashItem("database", '<div data-type="NodeAttributeView" data-av-type="table"></div>', "iconDatabase", window.siyuan.languages.database, "true")}
     ${getSlashItem("newSubDocRef", Constants.ZWSP + 6, "iconFile", window.siyuan.languages.newSubDocRef)}
-    ${multiLine ? getSlashItem(multiLine.entryKey, multiLine.value, "iconRiffCard", window.siyuan.languages.flashcardMultiLine, "true") : ""}
+    ${flashcards.map(item => getSlashItem(item.entryKey, item.value, "iconRiffCard", window.siyuan.languages[item.entryKey], "true")).join("")}
 </div>
 <div class="keyboard__slash-title"></div>
 <div class="keyboard__slash-block">
@@ -1338,10 +1340,17 @@ const scrollKeyboardSelection = (container: HTMLElement) => {
     const renderGutter = () => {
         restoreGutterBySelection(editor.protyle);
     };
-    const cursorTop = getSelectionPosition(contentElement, range.cloneRange()).top;
-    const viewportBounds = getVisibleViewportBounds();
     const cursorElement = range.startContainer.nodeType === Node.ELEMENT_NODE ?
         range.startContainer as Element : range.startContainer.parentElement;
+    // 块内换行后 WebView 可能不返回光标矩形，按相邻字符定位，避免滚回长段落顶部。
+    const editable = range.collapsed && cursorElement.closest('[contenteditable="true"]');
+    const cursorTop = editable ? getVerticalCaretRect(editable, range)?.top :
+        getSelectionPosition(contentElement, range.cloneRange()).top;
+    if (cursorTop === undefined) {
+        renderGutter();
+        return false;
+    }
+    const viewportBounds = getVisibleViewportBounds();
     // 自动滚动时额外预留一行，避免输入文字被键盘工具栏遮挡。
     const extraLineHeight = parseFloat(getComputedStyle(cursorElement).lineHeight) ||
         window.siyuan.config.editor.fontSize * 1.625;

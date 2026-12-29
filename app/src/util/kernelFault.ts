@@ -9,7 +9,7 @@ export const kernelError = async (isObsolete = () => false) => {
     if (isHostQuitStarted() || document.querySelector("#errorLog") || isObsolete()) {
         return;
     }
-    if (!isBrowser() && !isInMobileApp() && await checkKernelConnection()) {
+    if (!isInMobileApp() && await checkKernelConnection()) {
         return;
     }
     if (isHostQuitStarted() || document.querySelector("#errorLog") || isObsolete()) {

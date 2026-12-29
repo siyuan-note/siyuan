@@ -55,7 +55,9 @@ const launcher = (preferredReviewSetID?: string) => {
         },
         Dialog: class {
             element = {isConnected: true, querySelectorAll: (): never[] => [], querySelector: () => ({}), addEventListener() {}};
-            constructor(options: {destroyCallback: () => void}) {
+            constructor(options: {destroyCallback: () => void; title: string; titleIcon: string}) {
+                assert.equal(options.title, languages.flashcardChooseDeck);
+                assert.equal(options.titleIcon, "iconDeckCheck");
                 dialogs++;
                 close = () => { this.element.isConnected = false; options.destroyCallback(); };
             }
@@ -120,7 +122,9 @@ test("global review uses a valid preferred deck and falls back to all cards with
 test("moving decks preserves preferences and restores the order for revisions and deck options", {
     skip: !canRunBrowser, timeout: 45000,
 }, async () => {
-    const program = source.slice(source.indexOf("const sortFlashcardDecks ="), source.indexOf("const editableReviewSetPredicates:")) +
+    const reorder = readFileSync("src/card/flashcardV2Reorder.ts", "utf8");
+    const program = reorder.slice(reorder.indexOf("const selector =")).replace("export const", "const") +
+        source.slice(source.indexOf("const sortFlashcardDecks ="), source.indexOf("const editableReviewSetPredicates:")) +
         source.slice(source.indexOf("const showFlashcardV2ReviewSets ="), end);
     const result = await runBrowserCase(async data => {
         const storage = {card: {fullscreen: true}};
@@ -155,14 +159,18 @@ test("moving decks preserves preferences and restores the order for revisions an
                 document.querySelectorAll("[data-deck-name]:not(.fn__none)").length,
                 document.querySelector("[data-deck-empty]").classList.contains("fn__none")];
         };
-        const results = [search(" B "), search("new"), search("")];
-        const move = (id: string, type: string) =>
-            document.querySelector<HTMLButtonElement>(`[data-id="${id}"] [data-type="${type}"]`).click();
-        move("a", "deckUp");
-        move("c", "deckDown");
-        move("b", "deckUp");
+        const handle = (id: string) =>
+            document.querySelector<HTMLButtonElement>(`[data-id="${id}"] [data-type="reorder"]`);
+        const move = (id: string, key: string) => handle(id).dispatchEvent(new KeyboardEvent("keydown", {key, bubbles: true}));
+        const results = [search(" B ")];
+        if (!handle("b").disabled) { throw new Error("Filtered decks can be reordered"); }
+        move("b", "Home");
+        results.push(search("new"), search(""));
+        move("a", "ArrowUp");
+        move("c", "ArrowDown");
+        move("b", "Home");
         const focused = (document.activeElement as HTMLElement).dataset.type;
-        move("a", "deckDown");
+        move("a", "End");
         const order = () => [...document.querySelectorAll<HTMLElement>("[data-id]")].map(item => item.dataset.id);
         const moved = order();
         entities[1].payload.name = "Renamed";
@@ -177,8 +185,86 @@ test("moving decks preserves preferences and restores the order for revisions an
     assert.deepEqual(JSON.parse(result), {
         results: [[true, 1, true], [false, 0, false], [true, 3, true]],
         writes: [{fullscreen: true, deckOrder: ["b", "a", "c"]}, {fullscreen: true, deckOrder: ["b", "c", "a"]}],
-        focused: "deckDown", moved: ["b", "c", "a"], reopened: ["b", "c", "a"],
+        focused: "reorder", moved: ["b", "c", "a"], reopened: ["b", "c", "a"],
         options: [{id: "new"}, {id: "b"}, {id: "a"}],
+    });
+});
+
+test("deck deletion confirms only visible selections and retries only unfinished revisions", {
+    skip: !canRunBrowser, timeout: 45000,
+}, async () => {
+    const program = source.slice(source.indexOf("const filterFlashcardDecks ="), source.indexOf("const editableReviewSetPredicates:")) +
+        source.slice(source.indexOf("const showFlashcardV2ReviewSets ="), end);
+    const result = await runBrowserCase(async data => {
+        const entities = ["a", "b", "c"].map(entityID => ({
+            entityID, revisionID: entityID + "1", payload: {name: entityID === "c" ? "Other" : "Import " + entityID},
+        }));
+        const requests: string[] = [];
+        const confirmation = {element: document.createElement("div")};
+        let confirm: (dialog: typeof confirmation) => Promise<boolean>;
+        let resume = true;
+        const handlers = {
+            window: {siyuan: {config: {readonly: false}, languages: JSON.parse(data.lang)}},
+            bindFlashcardReorder: () => () => {}, sortFlashcardDecks: (items: unknown[]) => items,
+            isMobile: () => false, escapeHtml: String, escapeAttr: String, genUUID: () => "operation",
+            isFlashcardReviewSet: () => true, readFlashcardV2Revision: (item: unknown) => item,
+            getFlashcardDeckDisplayName: (deck: {name: string}) => deck.name,
+            availableFlashcardV2ReviewResume: () => resume ? {reviewSetID: "b"} : undefined,
+            abandonFlashcardV2ReviewResume: async () => true,
+            clearFlashcardV2ReviewResume: () => { resume = false; },
+            fetchSyncPost: async () => ({code: 0, data: {entities}}),
+            fetchPost: async (url: string, body: {reviewSetID: string, expectedRevisionID: string}, done: () => void) => {
+                if (url !== "/api/flashcard/deleteReviewSet") { return; }
+                requests.push(body.reviewSetID + ":" + body.expectedRevisionID);
+                if (requests.length !== 2) { done(); }
+            },
+            confirmDialog: (options: {text: string, confirm: typeof confirm}) => {
+                confirmation.element.innerHTML = options.text;
+                confirm = options.confirm;
+            },
+            Dialog: class {
+                element = document.createElement("div");
+                constructor({content}: {content: string}) {
+                    this.element.innerHTML = content;
+                    document.body.replaceChildren(this.element);
+                }
+            },
+        };
+        const show = new Function(...Object.keys(handlers), data.script)(...Object.values(handlers));
+        await show();
+        const all = document.querySelector<HTMLInputElement>('[data-type="selectAllDecks"]');
+        const search = document.querySelector<HTMLInputElement>('input[type="search"]');
+        const remove = document.querySelector<HTMLButtonElement>('[data-type="deleteDecks"]');
+        const filter = (value: string) => {
+            search.value = value;
+            search.dispatchEvent(new Event("input"));
+        };
+        all.click();
+        filter("missing");
+        if (!remove.disabled || !all.disabled) { throw new Error("Empty results allow deletion"); }
+        filter("Import");
+        all.click();
+        filter("");
+        if (!all.indeterminate) { throw new Error("Hidden deck still selected"); }
+        remove.click();
+        const names = () => [...confirmation.element.querySelectorAll("li")].map(item => item.textContent);
+        const before = names();
+        const first = await confirm(confirmation);
+        const pending = names();
+        const second = await confirm(confirmation);
+        const left = [...document.querySelectorAll<HTMLElement>("[data-deck-name]")].map(item => item.dataset.deckName);
+        const disabled = remove.disabled;
+        handlers.window.siyuan.config.readonly = true;
+        await show();
+        return JSON.stringify({before, first, pending, second, requests, left, disabled, resume,
+            readonly: !document.querySelector('[data-type="deckChoice"], [data-type="deleteDecks"]')});
+    }, {
+        lang: readFileSync("appearance/langs/en.json", "utf8"),
+        script: transpileModule(program + "\nreturn showFlashcardV2ReviewSets;", {compilerOptions: {target: ScriptTarget.ES2021}}).outputText,
+    }, "", {show: false});
+    assert.deepEqual(JSON.parse(result), {
+        before: ["Import a", "Import b"], first: false, pending: ["Import b"], second: true,
+        requests: ["a:a1", "b:b1", "b:b1"], left: ["Other"], disabled: true, resume: false, readonly: true,
     });
 });
 
@@ -189,12 +275,13 @@ test("deck management shows healthy counts and refreshes only the deck whose con
     const management = transpileModule(source.slice(renderStart, renderEnd) + source.slice(managementStart, end) +
         "\nshowFlashcardV2ReviewSets;", {compilerOptions: {target: ScriptTarget.ES2022}}).outputText;
     const deck = (entityID: string, name: string) => ({entityID, revisionID: name, payload: {name}});
-    const rows = ["healthy", "conflicted"].map(id => ({dataset: {id}, contains: () => false, outerHTML: ""}));
+    const rows = ["healthy", "conflicted"].map(id => ({dataset: {id}, contains: () => false, querySelector: (): null => null, outerHTML: ""}));
     const summaryRequests: string[][] = [];
     let click: (event: {target: object}) => void;
     let resolve: () => void;
     let resolved = false;
     const show = runInNewContext(management, {
+        bindFlashcardReorder: () => () => {},
         window: {siyuan: {config: {}, languages: JSON.parse(readFileSync("appearance/langs/en.json", "utf8"))}},
         document: {activeElement: null},
         isMobile: () => false,
@@ -205,7 +292,7 @@ test("deck management shows healthy counts and refreshes only the deck whose con
         isFlashcardReviewSet: () => true, sortFlashcardDecks: (items: unknown[]) => items,
         Dialog: class {
             element = {isConnected: true, querySelectorAll: (selector: string) => selector === "[data-deck-name]" ? [] : rows,
-                querySelector: () => ({value: "", addEventListener() {}, classList: {toggle() {}}}),
+                querySelector: () => ({value: "", addEventListener() {}, querySelectorAll: (): HTMLElement[] => [], classList: {toggle() {}}}),
                 addEventListener: (_event: string, listener: typeof click) => { click = listener; }};
         },
         fetchSyncPost: async () => ({code: 0, data: {entities: [deck("healthy", "Healthy"), deck("conflicted", "Conflicted")]}}),

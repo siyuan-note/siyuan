@@ -33,6 +33,7 @@ const readInlineDateValue = (input: HTMLInputElement, normalizeDate?: (value: st
     const type = getInlineDateType(input);
     const draft = getDateInputDraft(input);
     if (type === "date") { return normalizeDate?.(draft) ?? draft; }
+    if (type === "time") { return getTimeInputValue(input); }
     if (type !== "datetime-local") { return draft; }
     const value = getDateTimeDraft(draft, normalizeDate);
     const split = splitInputs.get(input);
@@ -291,7 +292,8 @@ export const bindInlineDatePicker = (host: HTMLElement, source: HTMLInputElement
             const onFocus = () => activate(input);
             const onKey = (event: KeyboardEvent) => {
                 event.stopPropagation();
-                if (event.defaultPrevented || event.key !== "Enter" && event.key !== "Escape" &&
+                if (event.defaultPrevented || event.isComposing || event.keyCode === 229 || composing.has(input) ||
+                    event.key !== "Enter" && event.key !== "Escape" &&
                     !(event.altKey && event.key === "ArrowDown")) { return; }
                 const forwarded = new view.KeyboardEvent("keydown", {key: event.key, code: event.code,
                     altKey: event.altKey, ctrlKey: event.ctrlKey, shiftKey: event.shiftKey,
@@ -381,7 +383,7 @@ export const bindInlineDatePicker = (host: HTMLElement, source: HTMLInputElement
                 return;
             }
             if (event.key === "Enter") {
-                const time = splitInputs.get(input)?.time;
+                const time = getInlineDateType(input) === "time" ? input : splitInputs.get(input)?.time;
                 if (time) { commitTimeInput(time); }
                 validateInput(input);
             }
@@ -393,7 +395,7 @@ export const bindInlineDatePicker = (host: HTMLElement, source: HTMLInputElement
             if (writing || disposed) { return; }
             if (composing.has(input)) { event.stopImmediatePropagation(); return; }
             const valid = validateInput(input);
-            if (valid && options.dateFormat &&
+            if (valid && (options.dateFormat || getInlineDateType(input) === "time") &&
                 (event.type === "change" || (event as InputEvent).inputType === "insertFromPaste")) {
                 setInlineDateValue(input, getInlineDateValue(input));
             }

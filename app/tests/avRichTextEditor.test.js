@@ -220,16 +220,20 @@ const runCases = async (sources, appDirectory) => {
         await settle();
         const compact = panel.getBoundingClientRect();
         const cell = state.anchorElement.getBoundingClientRect();
+        assert.equal(getComputedStyle(panel).resize, "both");
         assert.equal(compact.width, 240, JSON.stringify({viewport: innerWidth, cell, panel: compact, style: panel.style.cssText}));
         assert.ok(compact.height < 90 && compact.height > 20, JSON.stringify(compact));
         assert.ok(compact.top <= cell.top && compact.bottom > cell.top);
         assert.ok(compact.right <= innerWidth - 8);
 
+        panel.style.width = "420px";
         fragment.input.innerHTML = Array.from({length: 40}, (_, index) => `<div>Line ${index + 1}</div>`).join("");
         await settle();
         const expanded = panel.getBoundingClientRect();
         const scroller = panel.querySelector(".protyle-content");
-        assert.ok(expanded.height > compact.height);
+        assert.equal(expanded.width, 420);
+        assert.equal(expanded.right, innerWidth - 8);
+        assert.equal(expanded.height, 480);
         assert.equal(expanded.bottom, innerHeight - 8);
         assert.ok(scroller.scrollHeight > scroller.clientHeight);
         scroller.scrollTop = scroller.scrollHeight;
@@ -238,6 +242,21 @@ const runCases = async (sources, appDirectory) => {
         fragment.input.textContent = "Short again";
         await settle();
         assert.equal(panel.getBoundingClientRect().height, compact.height);
+
+        fragment.input.innerHTML = "<div>Long text</div>".repeat(40);
+        await settle();
+        panel.style.height = "540px";
+        await settle();
+        assert.equal(panel.getBoundingClientRect().height, 540);
+        assert.equal(panel.getBoundingClientRect().bottom, innerHeight - 8);
+        panel.style.height = "160px";
+        fragment.input.textContent = "Short again";
+        await settle();
+        assert.equal(panel.getBoundingClientRect().height, 160);
+        assert.equal(panel.getBoundingClientRect().width, 420);
+        panel.style.height = "1px";
+        await settle();
+        assert.ok(panel.getBoundingClientRect().height >= 40);
         mask().dispatchEvent(new MouseEvent("mousedown", {bubbles: true}));
         await settle();
         assert.equal(state.closed(), 1);
@@ -526,6 +545,7 @@ const checkMobileSafeArea = async (safeTop, width, height) => {
             containerClassName: "mobile-av-richtext-sheet"});
         await new Promise(resolve => setTimeout(resolve, 180));
         const panel = dialog.element.querySelector(".mobile-sheet-panel");
+        assert.equal(getComputedStyle(panel.querySelector(".av__richtext-editor")).resize, "none");
         const grip = panel.querySelector(".b3-menu__title--root");
         assert.equal(panel.getBoundingClientRect().height, height / 2);
         for (const [type, y] of [["touchstart", 100], ["touchmove", 40], ["touchend", 40]]) {

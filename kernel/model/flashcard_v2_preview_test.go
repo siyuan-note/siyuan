@@ -10,6 +10,7 @@ import (
 	"errors"
 	"github.com/88250/lute/ast"
 	"github.com/88250/lute/render"
+	"github.com/siyuan-note/siyuan/kernel/conf"
 	flashcardv2 "github.com/siyuan-note/siyuan/kernel/flashcard"
 	"github.com/siyuan-note/siyuan/kernel/treenode"
 	"github.com/siyuan-note/siyuan/kernel/util"
@@ -19,6 +20,13 @@ import (
 )
 
 func TestFlashcardDraftPreviewRealSourcesStayReadOnly(t *testing.T) {
+	oldConf := Conf
+	Conf = NewAppConf()
+	editor := conf.NewEditor()
+	editor.Spellcheck = true
+	Conf.Editor.Store(editor)
+	Conf.Export.Store(conf.NewExport())
+	defer func() { Conf = oldConf }()
 	oldData, oldDB := util.DataDir, util.BlockTreeDBPath
 	root := t.TempDir()
 	util.DataDir = filepath.Join(root, "data")
@@ -59,6 +67,17 @@ func TestFlashcardDraftPreviewRealSourcesStayReadOnly(t *testing.T) {
 	result, err := PreviewFlashcardV2AdvancedSource(context.Background(), request)
 	if err != nil || len(result.Models) != 1 || result.DOMs[node.ID] == "" {
 		t.Fatalf("real preview: %+v %v", result, err)
+	}
+	inline := flashcardv2.AdvancedSourceRequest{SourceID: "draft", Mode: flashcardv2.AdvancedModeOrderedCards,
+		BlockIDs: []string{node.ID}, InlineOcclusions: []flashcardv2.AdvancedInlineOcclusion{
+			{ID: "first", BlockID: node.ID}, {ID: "second", BlockID: node.ID, DisplayOrder: 1, JoinPrevious: true},
+		}}
+	preview, err := PreviewFlashcardV2AdvancedSource(context.Background(), inline, "first", "second")
+	if err != nil || len(preview.Models) != 1 || preview.DOMs[node.ID] != GetBlockDOM(node.ID) {
+		t.Fatalf("draft must match the editor source before applying pending marks: %+v %v", preview, err)
+	}
+	if err = validateFlashcardV2AdvancedSourceDOM(inline.BlockIDs, inline.InlineOcclusions, inline.Mode, nil, GetBlockDOM); err == nil {
+		t.Fatal("unsaved marks were accepted for writing")
 	}
 	after, err := os.ReadFile(sourcePath)
 	if err != nil || !bytes.Equal(data, after) {
@@ -131,6 +150,25 @@ func TestFlashcardDraftPreviewSnapshotValidation(t *testing.T) {
 	request.InlineOcclusions = []flashcardv2.AdvancedInlineOcclusion{{ID: "new-mark", BlockID: "a"}}
 	if _, err = previewFlashcardV2AdvancedSource(context.Background(), request, read); err == nil {
 		t.Fatal("accepted unsaved inline mark")
+	}
+	request.ClozeGroups = []flashcardv2.AdvancedClozeGroup{{ID: "g", OcclusionIDs: []string{"new-mark"}}}
+	verified = false
+	result, err = previewFlashcardV2AdvancedSource(context.Background(), request, read, "new-mark")
+	if err != nil || !verified || len(result.Models) != 1 || result.DOMs["a"] != "<div>question</div>" {
+		t.Fatalf("preview must keep the verified source snapshot unmodified: %+v %v", result, err)
+	}
+	for _, ids := range [][]string{nil, {"unknown"}, {"new-mark", "new-mark"}, {"new-mark", "unknown"}} {
+		if _, err = previewFlashcardV2AdvancedSource(context.Background(), request, read, ids...); err == nil {
+			t.Fatalf("unexpected pending marks accepted: %v", ids)
+		}
+	}
+	if _, err = previewFlashcardV2AdvancedSource(context.Background(), request, changed, "new-mark"); err == nil {
+		t.Fatal("pending mark bypassed snapshot verification")
+	}
+	request.InlineOcclusions = append(request.InlineOcclusions, flashcardv2.AdvancedInlineOcclusion{ID: "old", BlockID: "a", DisplayOrder: 1})
+	request.ClozeGroups[0].OcclusionIDs = append(request.ClozeGroups[0].OcclusionIDs, "old")
+	if _, err = previewFlashcardV2AdvancedSource(context.Background(), request, read, "new-mark"); err == nil {
+		t.Fatal("pending mark bypassed the check for an existing mark")
 	}
 }
 

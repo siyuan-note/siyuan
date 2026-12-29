@@ -15,6 +15,14 @@ test("conflict summaries show named settings without guessing unknown payload sh
     }
 });
 
+test("equal numeric limits distinguish shared and independent preset allowances", () => {
+    const versions = [{reviewLimit: 40}, {reviewLimit: 40, includeNewInReviewLimit: true}];
+    const language = {flashcardReviewCardLimit: "Old cards", flashcardDailyTotalLimit: "Total"};
+    assert.deepEqual(versions.map(value => flashcardV2ConflictSummary(value, language, versions)[0]), [
+        {label: "Old cards", value: "40", different: true}, {label: "Total", value: "40", different: true},
+    ]);
+});
+
 test("each version shows the same known fields and distinguishes missing, empty and zero", () => {
     const versions = [{name: "", newLimit: 0}, {name: "Deck"}, {name: "Deck", newLimit: null}];
     const language = {name: "Name", flashcardNewCardLimit: "New", flashcardConflictMissingValue: "Absent"};

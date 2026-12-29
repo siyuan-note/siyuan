@@ -1,4 +1,4 @@
-import {isInEmbedBlock} from "../util/hasClosest";
+import {hasClosestBlock, isInEmbedBlock} from "../util/hasClosest";
 import {isDocumentBoundaryLoaded} from "../util/documentRange";
 import {focusBlock} from "../util/selection";
 import {focusByRange} from "../util/selectionOffsets";
@@ -111,7 +111,9 @@ const focusAtomicRegion = (editorElement: HTMLElement, element: HTMLElement, dir
         if (!range) {
             return false;
         }
-        atomic = !getContenteditableElement(element)?.contains(range.startContainer);
+        // 向上选中容器时光标落在末尾的可编辑块，不能用容器的首个编辑区判断。
+        const focusedBlock = hasClosestBlock(range.startContainer) || element;
+        atomic = !getContenteditableElement(focusedBlock, range.startContainer)?.contains(range.startContainer);
     }
     clearAtomicFocus(editorElement);
     if (atomic) {

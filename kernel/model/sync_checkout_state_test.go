@@ -7,6 +7,7 @@ package model
 import (
 	"context"
 	"errors"
+	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"slices"
@@ -61,6 +62,30 @@ func TestSyncCheckoutRepoEventsReplaceCompletedFileProgress(t *testing.T) {
 	}
 }
 
+func TestSyncCheckoutLegacyVerificationProgress(t *testing.T) {
+	task := prepareSyncCheckoutStateTest(t)
+	task.repo = &dejavu.Repo{}
+	util.Langs["en"][509] = "Verifying legacy file records %v/%v"
+	util.Langs["en"][210] = "Verifying cloud data %v/%v"
+	task.message = "Downloading snapshot"
+	ctx := repoProgressContext(task.repo, map[string]any{eventbus.CtxPushMsg: eventbus.CtxPushMsgToNone})
+	for _, count := range []int{0, 8} {
+		eventbus.Publish(dejavu.EvtVerifyLegacySyncFiles, ctx, count, 8)
+		task.push()
+		state := GetSyncCheckout("", "").Task
+		if state.Message != fmt.Sprintf(Conf.Language(509), count, 8) {
+			t.Fatalf("stale sync stage: %+v", state)
+		}
+	}
+	for _, count := range []int{0, 10, 20} {
+		eventbus.Publish(eventbus.EvtCloudBeforeFixObjects, ctx, count, 20)
+		task.push()
+		if state := GetSyncCheckout("", "").Task; state.Message != fmt.Sprintf(Conf.Language(210), count, 20) {
+			t.Fatalf("stale object verification progress: %+v", state)
+		}
+	}
+}
+
 func TestSyncCheckoutIndexProgressSurvivesPeriodicPush(t *testing.T) {
 	task := prepareSyncCheckoutStateTest(t)
 	task.progress = dejavu.CheckoutProgress{Path: "document.sy", Written: 100, Size: 100}
@@ -101,6 +126,44 @@ func TestSyncCheckoutPreparationStartsTimeoutOnlyAfterUIReady(t *testing.T) {
 		state := GetSyncCheckout("boot-sync-test", "loading").Task
 		if state.Phase != "preparing" || state.Token == "" {
 			t.Fatalf("ready window did not receive its own save confirmation: %+v", state)
+		}
+		ConfirmSyncCheckout(task.id, state.Token, true)
+		if err := <-done; err != nil {
+			t.Fatal(err)
+		}
+	})
+}
+
+// 等待内核插件停止期间窗口可能重新加载，之后只等待仍然存在的窗口确认。
+func TestSyncCheckoutPreparationAfterPluginsStopped(t *testing.T) {
+	synctest.Test(t, func(t *testing.T) {
+		task := prepareSyncCheckoutStateTest(t)
+		old := addBootSyncSession(t, "before-reload")
+		old.Set("uiReady", true)
+		release := TryKeepWorkspaceWritable()
+		if release == nil {
+			t.Fatal("the workspace is not writable")
+		}
+		done := make(chan error, 1)
+		go func() { done <- task.prepareApply() }()
+		time.Sleep(time.Second)
+		if state := GetSyncCheckout("boot-sync-test", "before-reload").Task; state.Phase != "background" {
+			t.Fatalf("preparation did not wait for the plugin: %+v", state)
+		}
+		util.RemovePushChan(old)
+		reloaded := addBootSyncSession(t, "after-reload")
+		release()
+		time.Sleep(time.Second)
+		if release = TryKeepWorkspaceWritable(); release == nil {
+			t.Fatal("initialization wait keeps plugins from stopping")
+		}
+		release()
+		reloaded.Set("uiReady", true)
+		time.Sleep(time.Second)
+		synctest.Wait()
+		state := GetSyncCheckout("boot-sync-test", "after-reload").Task
+		if state.Phase != "preparing" || state.Token == "" {
+			t.Fatalf("reloaded window did not receive a save confirmation: %+v", state)
 		}
 		ConfirmSyncCheckout(task.id, state.Token, true)
 		if err := <-done; err != nil {
@@ -201,7 +264,8 @@ func prepareSyncCheckoutStateTest(t *testing.T) *syncCheckoutTask {
 func TestSyncCheckoutSnapshotKeepsMovedDocumentsAsUpserts(t *testing.T) {
 	checkout := prepareSyncCheckoutStateTest(t)
 	const rootID = "20261021090001-moved01"
-	oldPath, newPath := "/box/"+rootID+".sy", "/box/parent/"+rootID+".sy"
+	const box = "/20261021090000-abcdefg"
+	oldPath, newPath := box+"/"+rootID+".sy", box+"/20261021090000-parent1/"+rootID+".sy"
 	checkout.upserts[newPath] = &entity.File{Path: newPath}
 	checkout.removes[oldPath] = &entity.File{Path: oldPath}
 	checkout.refreshedRoots = map[string]bool{rootID: false}
@@ -350,6 +414,61 @@ func TestSyncCheckoutPreparationRejectsUnsavedWindowAndCancellation(t *testing.T
 	}
 }
 
+func TestSyncCheckoutPreparationDrainsFinishingWrite(t *testing.T) {
+	for _, scenario := range []string{"finished", "cancel", "new-window", "still-busy", "recovery"} {
+		t.Run(scenario, func(t *testing.T) {
+			synctest.Test(t, func(t *testing.T) {
+				task := prepareSyncCheckoutStateTest(t)
+				dataImportAccess.RLock()
+				done := make(chan error, 1)
+				go func() { done <- task.prepareApply() }()
+				time.Sleep(35 * time.Millisecond)
+				synctest.Wait()
+				select {
+				case err := <-done:
+					dataImportAccess.RUnlock()
+					t.Fatalf("did not wait for a finishing write: %v", err)
+				default:
+				}
+				switch scenario {
+				case "cancel":
+					CancelSyncCheckout(task.id)
+				case "new-window":
+					addBootSyncSession(t, "new").Set("uiReady", true)
+				case "recovery":
+					util.Langs["en"][424] = "Import recovery required"
+					previous := dataImportRecoveryRequired.Swap(true)
+					defer dataImportRecoveryRequired.Store(previous)
+				case "still-busy":
+					time.Sleep(time.Second)
+				}
+				dataImportAccess.RUnlock()
+				err := <-done
+				if scenario == "finished" {
+					if err != nil || !IsSyncCheckoutApplying() {
+						t.Fatalf("write did not finish before applying: %v", err)
+					}
+					task.completeApply()
+				} else if scenario == "cancel" {
+					if !errors.Is(err, context.Canceled) {
+						t.Fatalf("canceled wait returned %v", err)
+					}
+				} else if scenario == "recovery" {
+					if err == nil || err.Error() != Conf.Language(424) {
+						t.Fatalf("ignored import recovery: %v", err)
+					}
+				} else if !isSyncCheckoutBusy(err) || (err == errSyncWorkspaceBusy) != (scenario == "still-busy") {
+					t.Fatalf("unexpected admission result: %v", err)
+				}
+				if !dataImportAccess.TryLock() {
+					t.Fatal("workspace guard leaked")
+				}
+				dataImportAccess.Unlock()
+			})
+		})
+	}
+}
+
 func TestSyncCheckoutPreparationRetriesWithAdmittedWrite(t *testing.T) {
 	task := prepareSyncCheckoutStateTest(t)
 	util.Langs["en"][239] = "Write requests are still running; retry later"
@@ -361,6 +480,13 @@ func TestSyncCheckoutPreparationRetriesWithAdmittedWrite(t *testing.T) {
 	}
 	if !strings.Contains(formatRepoErrorMsg(err), "Write requests are still running; retry later") {
 		t.Fatalf("write contention was reported as an editor save failure: %v", err)
+	}
+	if got := SyncSourceErrorMessage(err); got != Conf.Language(239) {
+		t.Fatalf("unlocalized write contention: %q", got)
+	}
+	mixed := errors.Join(err, errors.New("backup failed"))
+	if got := SyncSourceErrorMessage(mixed); got != mixed.Error() {
+		t.Fatalf("backup failure masked: %q", got)
 	}
 }
 

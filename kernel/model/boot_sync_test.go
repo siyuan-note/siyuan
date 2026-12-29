@@ -186,10 +186,12 @@ func TestBootSyncStartupLifecycle(t *testing.T) {
 	const childEnv = "SIYUAN_TEST_BOOT_SYNC_STARTUP"
 	mode := os.Getenv(childEnv)
 	if mode == "" {
-		for _, mode := range []string{"desktop", "android", "ios", "harmony", "headless", "disabled", "source-changed", "reopen-failed",
+		for _, mode := range []string{"desktop", "android", "ios", "harmony", "headless", "headless-cached", "headless-missing-index",
+			"disabled", "source-changed", "reopen-failed",
 			"busy", "busy-manual", "busy-disabled", "busy-source", "busy-exhausted"} {
 			t.Run(mode, func(t *testing.T) {
-				cmd := exec.Command(os.Args[0], "-test.run=^TestBootSyncStartupLifecycle$", "-test.timeout=30s")
+				// 子进程还要创建并同步测试仓库，给准备阶段预留时间。同步本身仍受下方的等待期限约束。
+				cmd := exec.Command(os.Args[0], "-test.run=^TestBootSyncStartupLifecycle$", "-test.timeout=1m")
 				cmd.Env = append(os.Environ(), childEnv+"="+mode)
 				if output, err := cmd.CombinedOutput(); err != nil {
 					t.Fatalf("boot sync subprocess failed: %v\n%s", err, output)
@@ -198,7 +200,7 @@ func TestBootSyncStartupLifecycle(t *testing.T) {
 		}
 		return
 	}
-	full, _, fullData := prepareAssetDownloadRepoTest(t)
+	full, partial, fullData := prepareAssetDownloadRepoTest(t)
 	Conf.NotebookCrypto = conf.NewNotebookCrypto()
 	Conf.Sync.Load().Perception = false
 	lastAutoPurgeRepo = time.Now()
@@ -211,11 +213,33 @@ func TestBootSyncStartupLifecycle(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
+	if mode == "headless-cached" {
+		if err := os.Remove(filepath.Join(fullData, "seed.txt")); err != nil {
+			t.Fatal(err)
+		}
+	}
 	if _, err := full.Index("remote startup changes", true, nil); err != nil {
 		t.Fatal(err)
 	}
 	if _, _, err := full.Sync(nil); err != nil {
 		t.Fatal(err)
+	}
+	if mode == "headless-cached" || mode == "headless-missing-index" {
+		head, err := full.GetCloudLatest(nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if mode == "headless-missing-index" {
+			// 保留最新引用，模拟其对应的云端索引缺失。
+			if err = os.Remove(filepath.Join(Conf.Sync.Load().Local.Endpoint, "main", "indexes", head.ID)); err != nil {
+				t.Fatal(err)
+			}
+		} else {
+			// 模拟上次启动已预取文件记录，尚未应用更新和删除就退出。
+			if _, err = partial.GetSyncCloudFiles(head, nil); err != nil {
+				t.Fatal(err)
+			}
+		}
 	}
 	busy := strings.HasPrefix(mode, "busy")
 	util.AttachUI = mode == "desktop" || busy
@@ -228,6 +252,15 @@ func TestBootSyncStartupLifecycle(t *testing.T) {
 		loading = addBootSyncSession(t, "loading")
 	}
 	BootSyncData()
+	if mode == "headless-missing-index" {
+		if BootSyncSucc.Load() != 1 || Conf.Sync.Load().LastResult != 2 {
+			t.Fatal("missing index was treated as an empty cloud")
+		}
+		if data, err := os.ReadFile(filepath.Join(util.DataDir, "seed.txt")); err != nil || string(data) != "seed" {
+			t.Fatalf("missing cloud index changed local data: %q %v", data, err)
+		}
+		return
+	}
 	if native {
 		BootSyncData()
 		if !bootSyncScheduled.Load() || checkSync(false, false, false) {
@@ -339,26 +372,46 @@ func TestBootSyncStartupLifecycle(t *testing.T) {
 		if err != nil || string(data) != `{"synced":true}` {
 			t.Fatalf("ready startup failed to apply cloud changes: %q %v", data, err)
 		}
+		if mode == "headless-cached" {
+			if _, err := os.Stat(filepath.Join(util.DataDir, "seed.txt")); !os.IsNotExist(err) {
+				t.Fatalf("cached startup missed a remote deletion: %v", err)
+			}
+		}
 	}
 }
 
 func TestIOSBootSyncPerception(t *testing.T) {
+	testBootSyncPerception(t, false)
+}
+
+func TestHeadlessBootSyncPerception(t *testing.T) {
+	testBootSyncPerception(t, true)
+}
+
+func testBootSyncPerception(t *testing.T, headless bool) {
 	// 启动状态和同步后的后台任务属于进程状态，使用子进程隔离其他测试。
-	const childEnv = "SIYUAN_TEST_IOS_BOOT_SYNC"
+	const childEnv = "SIYUAN_TEST_BOOT_SYNC_PERCEPTION"
 	if os.Getenv(childEnv) == "" {
-		cmd := exec.Command(os.Args[0], "-test.run=^TestIOSBootSyncPerception$", "-test.timeout=60s")
+		cmd := exec.Command(os.Args[0], "-test.run=^"+t.Name()+"$", "-test.timeout=90s")
 		cmd.Env = append(os.Environ(), childEnv+"=1")
 		if output, err := cmd.CombinedOutput(); err != nil {
-			t.Fatalf("iOS boot sync subprocess failed: %v\n%s", err, output)
+			t.Fatalf("boot sync subprocess failed: %v\n%s", err, output)
 		}
 		return
 	}
 
 	full, _, _ := prepareAssetDownloadRepoTest(t)
-	util.Container = util.ContainerIOS
-	util.SetBooted()
-	util.IsUILoaded.Store(true)
-	acknowledgeBootSyncClient(t, "ios-ready")
+	if headless {
+		Conf.NotebookCrypto = conf.NewNotebookCrypto()
+		util.AttachUI = false
+		Conf.Sync.Load().Enabled = true
+		Conf.Sync.Load().Mode = 1
+	} else {
+		util.Container = util.ContainerIOS
+		util.SetBooted()
+		util.IsUILoaded.Store(true)
+		acknowledgeBootSyncClient(t, "ios-ready")
+	}
 	lastAutoPurgeRepo = time.Now()
 	Conf.Sync.Load().Perception = true
 	getPetals()
@@ -446,6 +499,23 @@ func TestIOSBootSyncPerception(t *testing.T) {
 		if err != nil || string(data) != name {
 			t.Fatalf("local edit was not published: %q %v", data, err)
 		}
+	}
+
+	if headless {
+		writeLocal("headless-upload.txt")
+		BootSyncData()
+		assertResult(-1)
+		util.SetBooted()
+		deadline := time.Now().Add(45 * time.Second)
+		for BootSyncSucc.Load() == -1 && time.Now().Before(deadline) {
+			time.Sleep(20 * time.Millisecond)
+		}
+		lockSync()
+		unlockSync()
+		assertResult(0)
+		assertPublished("headless-upload.txt")
+		assertNotifications(1)
+		return
 	}
 
 	writeLocal("ios-local-edit.txt")

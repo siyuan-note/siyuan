@@ -31,6 +31,7 @@ type FlashcardV2AdvancedClozeGroup struct {
 }
 
 type FlashcardV2AdvancedInlineOcclusion struct {
+	JoinPrevious bool   `json:"joinPrevious,omitempty" api:"optional"`
 	ID           string `json:"id" api:"optional,nullable"`
 	BlockID      string `json:"blockID" api:"optional,nullable"`
 	DisplayOrder int    `json:"displayOrder" api:"optional,nullable"`
@@ -518,8 +519,19 @@ type FlashcardV2InvalidSource struct {
 	Reason     FlashcardV2BlockPresence `json:"reason" api:"optional,nullable,enum=closed|missing|unknown"`
 }
 
+type FlashcardV2InspectInvalidSourcesRequest struct {
+	ReferencesOnly bool `json:"referencesOnly" api:"optional,nullable"`
+}
+
+type FlashcardV2ReferenceIssue struct {
+	SourceID string   `json:"sourceID"`
+	Reason   string   `json:"reason" api:"enum=missingSource|missingTemplate|schemaMismatch|missingSchema|missingPrimaryRef|missingReviewState"`
+	CardIDs  []string `json:"cardIDs"`
+}
+
 type FlashcardV2InvalidSourcesReport struct {
-	Sources []FlashcardV2InvalidSource `json:"sources" api:"optional,nullable"`
+	ReferenceIssues []FlashcardV2ReferenceIssue `json:"referenceIssues,omitempty" api:"optional"`
+	Sources         []FlashcardV2InvalidSource  `json:"sources" api:"optional,nullable"`
 }
 
 type FlashcardV2LegacyActivationResult struct {
@@ -836,7 +848,12 @@ type FlashcardV2SourceHistoryConfig struct {
 	Modes []string `json:"modes" api:"optional,nullable"`
 }
 
+// FlashcardV2SourceLifecycleRequest 保留 delete 和 restore 的可恢复行为。
+// previewPurge 仅需 sourceID，返回已移除卡源的确认范围，不写入批次。purge 要求传入预览返回的
+// expectedRevision（sourceRevision.revisionID）、purgeToken、唯一 operationID 和正数 changedAt。
+// 确认后永久删除同源卡片、排期及复习历史，保留笔记、同步日志和备份。版本变化或冲突时重新预览。
 type FlashcardV2SourceLifecycleRequest struct {
+	PurgeToken       string `json:"purgeToken,omitempty" api:"optional,nullable"`
 	OperationID      string `json:"operationID" api:"optional,nullable"`
 	SourceID         string `json:"sourceID" api:"optional,nullable"`
 	Action           string `json:"action" api:"optional,nullable"`
@@ -844,9 +861,18 @@ type FlashcardV2SourceLifecycleRequest struct {
 	ChangedAt        int64  `json:"changedAt" api:"optional,nullable"`
 }
 
+// FlashcardV2SourcePurgePreview 统计整个卡源的卡片和复习事件，不受列表筛选或分页影响。
+type FlashcardV2SourcePurgePreview struct {
+	CardCount   int    `json:"cardCount"`
+	ReviewCount int    `json:"reviewCount"`
+	Token       string `json:"token"`
+}
+
+// FlashcardV2SourceLifecycleResult 仅预览操作返回 purgePreview，永久删除成功后 sourceRevision 是删除修订。
 type FlashcardV2SourceLifecycleResult struct {
-	Batch          *FlashcardV2OperationBatch `json:"batch,omitempty" api:"optional,nullable"`
-	SourceRevision FlashcardV2EntityRevision  `json:"sourceRevision" api:"optional,nullable"`
+	PurgePreview   *FlashcardV2SourcePurgePreview `json:"purgePreview,omitempty" api:"optional,nullable"`
+	Batch          *FlashcardV2OperationBatch     `json:"batch,omitempty" api:"optional,nullable"`
+	SourceRevision FlashcardV2EntityRevision      `json:"sourceRevision" api:"optional,nullable"`
 }
 
 type FlashcardV2StatisticsBucket string
@@ -1017,7 +1043,9 @@ type FlashcardV2StudyQueueResult struct {
 	Session      FlashcardV2StudySession   `json:"session" api:"optional,nullable"`
 	SessionCards []FlashcardV2SessionCard  `json:"sessionCards" api:"optional,nullable"`
 	// 首次创建正常复习时，每日额度减少了本轮可纳入的卡片。
-	PresetDailyLimited bool `json:"presetDailyLimited,omitempty" api:"optional,nullable"`
+	PresetDailyLimited     bool `json:"presetDailyLimited,omitempty" api:"optional,nullable"`
+	ConflictBlocked        bool `json:"conflictBlocked,omitempty" api:"optional,nullable"`
+	MigrationLimitConflict bool `json:"migrationLimitConflict,omitempty" api:"optional,nullable"`
 }
 
 type FlashcardV2StudySession struct {
@@ -1124,7 +1152,7 @@ type FlashcardV2SummarizeFlashcardReviewSetsRequest struct {
 	Now          int64    `json:"now" api:"optional,nullable"`
 }
 
-// FlashcardV2SourceHistoryData 返回配置修订列表或指定修订的详情，正文由文档历史管理。
+// FlashcardV2SourceHistoryData 返回未被永久删除的配置修订列表或指定修订的详情，正文由文档历史管理。
 type FlashcardV2SourceHistoryData struct {
 	Versions []FlashcardV2EntityRevision      `json:"Versions" api:"optional,nullable"`
 	Version  *FlashcardV2SourceHistoryVersion `json:"Version" api:"optional,nullable"`

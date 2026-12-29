@@ -5,9 +5,9 @@ import {resolve} from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
 import {compile} from "sass";
-import {transpileModule, ModuleKind, ScriptTarget} from "../../testSupport/typescript.mjs";
+import {browserSources} from "../../datePicker/test/browser";
 
-const checkLayout = (markup: string, mobile: boolean, source: string) => {
+const checkLayout = async (markup: string, mobile: boolean, sources: Record<string, string>) => {
     const check = require("node:assert/strict");
     document.body.innerHTML = markup;
     const panel = document.querySelector<HTMLElement>(".file-tree, [data-type='sidebar-file']");
@@ -34,7 +34,7 @@ const checkLayout = (markup: string, mobile: boolean, source: string) => {
     const runtime = {siyuan: {config: {fileTree}, isPublish: true, storage: {pins: {version: 2, expanded: new Array<string>(), collapsed: false}},
         languages: {pinnedDocs: "Pinned", fixPinnedDocs: "Fix", unfixPinnedDocs: "Unfix"}}};
     const moduleExports = {};
-    const PinnedDocs = new Function("require", "exports", "window", source + "\nreturn exports.PinnedDocs;");
+    const PinnedDocs = new Function("require", "exports", "window", sources.pinned + "\nreturn exports.PinnedDocs;");
     const Panel = PinnedDocs(() => dependencies, moduleExports, runtime);
     const instance = new Panel({}, files, () => {}, mobile);
     const pins = panel.querySelector<HTMLElement>(".file-tree__pins");
@@ -154,15 +154,124 @@ const checkLayout = (markup: string, mobile: boolean, source: string) => {
     }
     row.style.setProperty("--file-tree-depth", "30");
     check.ok(title.clientWidth > 0 && row.scrollWidth <= row.clientWidth + 1, "deep rows do not push actions outside the panel");
+
+    const settle = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    const pinTitle = pinned.querySelector<HTMLElement>(".b3-list-item__text");
+    const controller = new AbortController();
+    const data = {} as typeof import("./docTree/rowData");
+    new Function("exports", sources.data)(data);
+    const register = (element: HTMLElement, id: string, parentKey?: string, notebookId = "book") => {
+        const occurrenceKey = parentKey ? parentKey + "/" + id : "pin:" + id;
+        element.dataset.treeKey = occurrenceKey;
+        data.setDocTreeRowItem(element, {
+            id, notebookId, occurrenceKey, parentKey, path: "/parent/" + id + ".sy", kind: "document", name: id,
+            parentID: "parent", depth: 4, subFileCount: 0, childrenSortMode: null, effectiveSortMode: 0, index: 0, setSize: 3,
+        });
+    };
+    const parent = "notebook:book/parent";
+    if (mobile) {
+        const titles = {} as typeof import("../../mobile/dock/treeTitleScroll");
+        new Function("exports", "require", sources.titles)(titles, () => data);
+        register(row, "doc", parent);
+        register(pinTitle.closest("li"), "doc");
+        titles.bindTreeTitleScroll(panel, controller.signal);
+    }
+    await settle();
+    for (const label of [title, pinTitle]) {
+        check.ok(label.scrollWidth > label.clientWidth);
+        check.equal(getComputedStyle(label).textOverflow, "clip");
+        check.equal(getComputedStyle(label).overflowX, mobile ? "auto" : "hidden");
+        check.notEqual(getComputedStyle(label).maskImage, "none", "long titles fade");
+    }
+    const height = row.offsetHeight;
+    if (mobile) {
+        const append = (list: HTMLElement, id: string, parentKey?: string, notebookId?: string) => {
+            const copy = row.cloneNode(true) as HTMLElement;
+            register(copy, id, parentKey, notebookId);
+            list.querySelector("ul").append(copy);
+            return copy.querySelector<HTMLElement>(".b3-list-item__text");
+        };
+        const short = append(files, "short", parent);
+        short.textContent = "地图";
+        const peer = append(files, "peer", parent);
+        peer.textContent += " with a different ending";
+        const other = append(files, "other", "notebook:book/other");
+        const pinPeer = append(pinned, "peer");
+        const otherBook = append(pinned, "unrelated", undefined, "second");
+        const pinChild = append(pinned, "child", "pin:doc");
+        const pinSibling = append(pinned, "sibling", "pin:doc");
+        const range = (label: HTMLElement) => label.scrollWidth - label.clientWidth;
+        await settle();
+        const action = row.querySelector(".b3-list-item__action");
+        const left = action.getBoundingClientRect().left;
+        const startMask = getComputedStyle(title).maskImage;
+        check.equal(title.dataset.titleFade, "right");
+        title.scrollLeft = range(title) / 2;
+        await settle();
+        check.notEqual(getComputedStyle(title).maskImage, startMask);
+        check.equal(title.dataset.titleFade, "both");
+        check.equal(peer.dataset.titleFade, "both");
+        check.ok(Math.abs(peer.scrollLeft / range(peer) - title.scrollLeft / range(title)) < 0.01);
+        const mounted = append(files, "new", parent);
+        await settle();
+        check.equal(mounted.scrollLeft, title.scrollLeft, "newly mounted siblings inherit the scroll position");
+        peer.scrollLeft = peer.scrollWidth;
+        await settle();
+        check.equal(title.scrollLeft, range(title));
+        check.equal(title.dataset.titleFade, "left");
+        check.notEqual(getComputedStyle(title).maskImage, "none");
+        check.notEqual(getComputedStyle(title).maskImage, startMask);
+        check.equal(short.scrollLeft, 0);
+        check.equal(getComputedStyle(short).maskImage, "none");
+        check.equal(other.scrollLeft, 0);
+        check.equal(pinTitle.scrollLeft, 0);
+        check.equal(action.getBoundingClientRect().left, left);
+        files.style.width = "330px";
+        mounted.innerHTML = "<strong>Long rich title</strong> " + title.textContent;
+        await settle();
+        check.equal(mounted.scrollLeft, range(mounted));
+        check.equal(title.scrollLeft, range(title));
+        mounted.removeAttribute("data-title-fade");
+        files.querySelector("ul").append(mounted.closest("li"));
+        await settle();
+        check.equal(mounted.dataset.titleFade, "left", "redrawing a retained rich title restores its fade");
+        title.scrollLeft = 0;
+        pinTitle.scrollLeft = pinTitle.scrollWidth;
+        await settle();
+        check.equal(peer.scrollLeft, 0);
+        check.equal(peer.dataset.titleFade, "right");
+        check.equal(pinPeer.scrollLeft, range(pinPeer));
+        check.equal(otherBook.scrollLeft, 0);
+        check.equal(pinChild.scrollLeft, 0);
+        pinChild.scrollLeft = 30;
+        await settle();
+        check.equal(pinSibling.scrollLeft, 30);
+        check.equal(pinTitle.scrollLeft, range(pinTitle));
+        pinChild.closest("li").remove();
+        pinSibling.closest("li").remove();
+        await settle();
+        const reopened = append(pinned, "child", "pin:doc");
+        await settle();
+        check.equal(reopened.scrollLeft, 0, "collapsing the whole branch clears its progress");
+    }
+    title.textContent = "短标题";
+    pinned.style.width = "740px";
+    await settle();
+    check.equal(getComputedStyle(title).maskImage, "none", "renaming restores the entire short title");
+    check.equal(getComputedStyle(pinTitle).maskImage, "none", "widening restores the entire pinned title");
+    check.equal(row.offsetHeight, height);
+    controller.abort();
 };
 
 test("desktop and mobile document panels support fixed and scrolling pinned sections", {
     skip: process.platform === "linux" && !process.env.DISPLAY && !process.env.WAYLAND_DISPLAY && !process.env.SIYUAN_ELECTRON_HEADLESS,
     timeout: 30000,
 }, async () => {
-    const pinned = transpileModule(readFileSync(resolve(__dirname, "PinnedDocs.ts"), "utf8"), {
-        compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
-    }).outputText;
+    const sources = browserSources({
+        pinned: "src/layout/dock/PinnedDocs.ts",
+        data: "src/layout/dock/docTree/rowData.ts",
+        titles: "src/mobile/dock/treeTitleScroll.ts",
+    });
     const layouts = [false, true].map(mobile => {
         const source = readFileSync(resolve(__dirname, mobile ? "../../mobile/dock/MobileFiles.ts" : "Files.ts"), "utf8");
         const sections = source.match(/<div class="fn__flex-1" data-file-tree-scroll>[\s\S]*?<\/ul>\r?\n<\/ul>/)[0]
@@ -187,8 +296,8 @@ app.whenReady().then(async () => {
         await win.loadURL("data:text/html,<html><body></body></html>");
         for (const {markup, css, mobile} of ${JSON.stringify(layouts)}) {
             const failure = await win.webContents.executeJavaScript("document.head.innerHTML = '<style>' + " + JSON.stringify(css) + " + '</style>';" +
-                "(() => { const __name = value => value; try { (" + ${JSON.stringify(checkLayout.toString())} + ")(" +
-                JSON.stringify(markup) + "," + mobile + "," + JSON.stringify(${JSON.stringify(pinned)}) + "); } catch (error) { return error.stack; } })()");
+                "(async () => { const __name = value => value; try { await (" + ${JSON.stringify(checkLayout.toString())} + ")(" +
+                JSON.stringify(markup) + "," + mobile + "," + JSON.stringify(${JSON.stringify(sources)}) + "); } catch (error) { return error.stack; } })()");
             if (failure) throw new Error((mobile ? "Mobile: " : "Desktop: ") + failure);
         }
         win.destroy(); app.exit(0);

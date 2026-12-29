@@ -22,6 +22,11 @@ func AcquireMCPToolWrite() (release func(), err error) {
 	return acquireWorkspaceWrite()
 }
 
+// AcquirePluginStorageWrite 保护插件异步存储写入，直到文件操作结束。
+func AcquirePluginStorageWrite() (func(), error) {
+	return acquireWorkspaceWrite()
+}
+
 func acquireWorkspaceWrite() (release func(), err error) {
 	if util.ReadOnly {
 		return nil, errors.New(Conf.Language(34))

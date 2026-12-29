@@ -5,6 +5,7 @@ import {withFetchTimeout} from "../util/fetchTimeout";
 import {Wnd} from "./Wnd";
 import {fitAndroidTabletToolbar} from "./androidTabletInsets";
 import {Tab} from "./Tab";
+import {scheduleDocumentTitlePreview} from "../protyle/header/documentTitlePreview";
 import type {Model} from "./Model";
 import {Graph} from "./dock/Graph";
 import {Editor} from "../editor";
@@ -547,15 +548,22 @@ export const JSONToCenter = (
         }
         (layout as Wnd).addTab(child, false, false, json.activeTime);
     } else if (json.instance === "Editor" && json.blockId) {
+        const header = (layout as Tab).headElement;
         if (isSensitiveLayoutData(json)) {
-            (layout as Tab).headElement.removeAttribute("data-init-active");
+            header.removeAttribute("data-init-active");
             removedTabs.push(layout as Tab);
             return;
         }
         if (window.siyuan.config.fileTree.openFilesUseCurrentTab) {
-            (layout as Tab).headElement.classList.add("item--unupdate");
+            header.classList.add("item--unupdate");
         }
-        (layout as Tab).headElement.setAttribute("data-initdata", JSON.stringify(json));
+        const initData = JSON.stringify(json);
+        header.dataset.initdata = initData;
+        // 布局恢复后仅为尚未激活的页签补读标题，激活后由编辑器接管。
+        if (json.rootId && json.notebookId) {
+            scheduleDocumentTitlePreview(header.querySelector(".item__text"), json.rootId, json.notebookId,
+                () => header.dataset.initdata === initData);
+        }
     } else if (json.instance === "Asset") {
         (layout as Tab).addModel(new Asset({
             app,
@@ -763,6 +771,15 @@ export const JSONToLayout = (app: App, isStart: boolean) => {
     }
 };
 
+// 标签反链没有所属笔记本，沿用页签过滤规则。只移除完全由这些临时页签组成的分栏，保留用户的空分栏。
+const isTransientTagPane = (pane: Layout | Wnd): boolean => {
+    if (!pane.children?.length) return false;
+    if (pane instanceof Layout) {
+        return pane.type === "normal" && pane.children.every(isTransientTagPane);
+    }
+    return pane.children.every(tab => tab.model instanceof Backlink && tab.model.blockId?.startsWith("tag:") && isSensitiveTab(tab));
+};
+
 export const layoutToJSON = (layout: Layout | Wnd | Tab | Model, json: any, breakObj?: IObject, includeScroll = false) => {
     if (layout instanceof Layout) {
         json.direction = layout.direction;
@@ -907,16 +924,27 @@ export const layoutToJSON = (layout: Layout | Wnd | Tab | Model, json: any, brea
             }
         } else {
             json.children = [];
-            layout.children.forEach((item: Layout | Wnd | Tab) => {
-                if (item instanceof Tab) {
-                    if (isSensitiveTab(item)) {
-                        return;
-                    }
-                }
+            const panes = layout instanceof Layout && layout.children.length > 1 &&
+                (layout.type === "center" || layout.type === "normal") ?
+                layout.children.filter(pane => !isTransientTagPane(pane)) : layout.children;
+            // 即使所有分栏都只显示标签反链，也要留一个窗口供下次打开文档。
+            const children = panes.length ? panes : layout.children.slice(0, 1);
+            children.forEach((item: Layout | Wnd | Tab) => {
+                if (item instanceof Tab && isSensitiveTab(item)) return;
                 const itemJSON = {};
                 json.children.push(itemJSON);
                 layoutToJSON(item, itemJSON, breakObj, includeScroll);
             });
+            if (layout instanceof Layout && children.length < layout.children.length) {
+                delete json.children[0].resize;
+                // 与 fixWndFlex1 一致，由倒数第二个分栏填补剩余空间。
+                const flexible = json.children[Math.max(0, children.length - 2)];
+                if (flexible.instance === "Layout") {
+                    flexible.size = "auto";
+                } else {
+                    delete flexible[layout.direction === "lr" ? "width" : "height"];
+                }
+            }
         }
     } else if (layout instanceof Tab) {
         if (layout.model) {

@@ -1092,3 +1092,129 @@ func TestApplyRuntimeDistinguishesPendingAndExecutingTools(t *testing.T) {
 		t.Fatalf("runtime attachment descriptor was not preserved: %#v", calls[0])
 	}
 }
+
+func TestBackgroundAppendRequiresLastUser(t *testing.T) {
+	useTestDataDir(t)
+	base := map[string]any{"id": testSessionID, "entries": []any{
+		map[string]any{"id": "first", "type": "user", "content": "first"},
+		map[string]any{"type": "assistant", "content": "first answer"},
+		map[string]any{"id": "second", "type": "user", "content": "second"},
+		map[string]any{"type": "assistant", "content": "keep"},
+	}}
+	if _, _, err := SaveSessionState(marshalSession(t, base)); err != nil {
+		t.Fatal(err)
+	}
+	turn := &agentRuntimeTurn{TurnID: "turn", OperationID: "op", Mode: "append", BaseRevision: 1, State: "running"}
+	for _, id := range []string{"first", "second", "missing"} {
+		turn.UserEntryID = id
+		if err := beginRuntimeTurn(testSessionID, turn); !errors.Is(err, ErrSessionConflict) {
+			t.Fatal(id, err)
+		}
+	}
+	turn.UserEntryID = "first"
+	if err := applyRuntimeTurnToSessionLocked(base, turn); !errors.Is(err, ErrSessionConflict) {
+		t.Fatal("stale checkpoint truncated existing history", err)
+	}
+	turn.Mode = "regenerate"
+	if err := beginRuntimeTurn(testSessionID, turn); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestBackgroundRecoveryProtectsNewerSession(t *testing.T) {
+	useTestDataDir(t)
+	id := testSessionID
+	base := map[string]any{"id": id, "entries": []any{map[string]any{"id": "user", "type": "user", "content": "question"}}}
+	if _, _, err := SaveSessionState(marshalSession(t, base)); err != nil {
+		t.Fatal(err)
+	}
+	turn := &agentRuntimeTurn{TurnID: "turn", OperationID: "op", Mode: "append", UserEntryID: "user", BaseRevision: 1, State: "running"}
+	if err := beginRuntimeTurn(id, turn); err != nil {
+		t.Fatal(err)
+	}
+	turn.State = "finished"
+	turn.Delta = []AgentMessage{{Role: "assistant", Content: "background answer"}}
+	if err := saveRuntimeTurn(id, turn); err != nil {
+		t.Fatal(err)
+	}
+	base["entries"] = append(base["entries"].([]any), map[string]any{"id": "next", "type": "user", "content": "new question"})
+	base["revision"] = 2
+	if err := os.WriteFile(filepath.Join(sessionsDir(), id, "session.json"), marshalSession(t, base), 0644); err != nil {
+		t.Fatal(err)
+	}
+	if err := CommitBackgroundTurn(id, "op", "turn", ""); !errors.Is(err, ErrSessionConflict) {
+		t.Fatal(err)
+	}
+	view, err := GetSessionState(id, true)
+	if err != nil || view["recoveryTurnID"] != nil || !reflect.DeepEqual(view["entries"], base["entries"]) {
+		t.Fatal(view, err)
+	}
+	view["expectedRevision"] = 2
+	view["commitTurnID"] = "turn"
+	if _, _, err := SaveSessionState(marshalSession(t, view)); !errors.Is(err, ErrSessionConflict) {
+		t.Fatal(err)
+	}
+	if err := FinalizeOrphanedTurn(id); err != nil {
+		t.Fatal(err)
+	}
+	state, err := loadRuntimeState(id)
+	if err != nil || state.ActiveTurn != nil || len(state.ConflictingTurns) != 1 || state.ConflictingTurns[0].Delta[0].Content != "background answer" {
+		t.Fatal(state, err)
+	}
+	if _, _, err := SaveSessionState(marshalSession(t, view)); !errors.Is(err, ErrSessionConflict) {
+		t.Fatal(err)
+	}
+	stored, err := GetSessionState(id, false)
+	if err != nil || !reflect.DeepEqual(stored["entries"], base["entries"]) {
+		t.Fatal(stored, err)
+	}
+	if err := beginRuntimeTurn(id, &agentRuntimeTurn{TurnID: "new", OperationID: "op2", Mode: "append", UserEntryID: "next", BaseRevision: 2, State: "running"}); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestBackgroundInteractionOrderAndRecovery(t *testing.T) {
+	useTestDataDir(t)
+	id := testSessionID
+	base := map[string]any{"id": id, "entries": []any{map[string]any{"id": "user", "type": "user", "content": "question"}}}
+	if _, _, err := SaveSessionState(marshalSession(t, base)); err != nil {
+		t.Fatal(err)
+	}
+	turn := &agentRuntimeTurn{TurnID: "turn", OperationID: "op", Mode: "append", UserEntryID: "user", BaseRevision: 1, State: "running"}
+	if err := beginRuntimeTurn(id, turn); err != nil {
+		t.Fatal(err)
+	}
+	turn.State = "finished"
+	turn.Delta = []AgentMessage{{Role: "assistant", Content: "read", RoundID: "r1"}, {Role: "assistant", Content: "write", RoundID: "r2"}}
+	turn.Interactions = []SessionEntry{{Type: "confirm", RoundID: "r2"}, {Type: "snapshot", RoundID: "r2", SnapshotID: "snap"}}
+	if err := saveRuntimeTurn(id, turn); err != nil {
+		t.Fatal(err)
+	}
+	view, err := GetSessionState(id, true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	view["entries"] = nil
+	view["commitTurnID"] = "turn"
+	if _, _, err := SaveSessionState(marshalSession(t, view)); err != nil {
+		t.Fatal(err)
+	}
+	stored, err := GetSessionState(id, false)
+	if err != nil || stored["lastAgentOperationID"] != "op" {
+		t.Fatal(stored, err)
+	}
+	entries := stored["entries"].([]any)
+	if len(entries) != 5 {
+		t.Fatal(entries)
+	}
+	for i, typ := range []string{"user", "assistant", "confirm", "snapshot", "assistant"} {
+		entry := entries[i].(map[string]any)
+		if entry["type"] != typ || (i >= 2 && entry["roundID"] != "r2") {
+			t.Fatal(entries)
+		}
+	}
+	stored["lastAgentOperationID"] = "forged"
+	if _, snapshot, err := SaveSessionState(marshalSession(t, stored)); err != nil || snapshot["lastAgentOperationID"] != "op" {
+		t.Fatal(snapshot, err)
+	}
+}

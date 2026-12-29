@@ -173,13 +173,7 @@ func prepareDuplicateDocTree(boxID, rootPath string) (*duplicateDocTreePlan, err
 		originalPath := tree.Path
 		ast.Walk(tree.Root, func(n *ast.Node, entering bool) ast.WalkStatus {
 			if entering && n.IsBlock() {
-				n.ID = plan.ids[n.ID]
-				n.SetIALAttr("id", n.ID)
-				n.SetIALAttr("updated", util.TimeFromID(n.ID))
-				n.RemoveIALAttr(av.NodeAttrNameAvs)
-				n.RemoveIALAttr(av.NodeAttrViewNames)
-				n.RemoveIALAttrsByPrefix(av.NodeAttrViewStaticText)
-				n.RemoveIALAttr(NodeAttrRiffDecks)
+				setCopiedBlockID(n, plan.ids[n.ID])
 			}
 			if entering && n.Type == ast.NodeAttributeView {
 				plan.avNodes = append(plan.avNodes, n)
@@ -218,9 +212,20 @@ func prepareDuplicateDocTree(boxID, rootPath string) (*duplicateDocTreePlan, err
 	return plan, nil
 }
 
+// 数据库绑定和闪卡记录仍属于原块，不能让副本接管。
+func setCopiedBlockID(n *ast.Node, id string) {
+	n.ID = id
+	n.SetIALAttr("id", id)
+	n.SetIALAttr("updated", util.TimeFromID(id))
+	n.RemoveIALAttr(av.NodeAttrNameAvs)
+	n.RemoveIALAttr(av.NodeAttrViewNames)
+	n.RemoveIALAttrsByPrefix(av.NodeAttrViewStaticText)
+	n.RemoveIALAttr(NodeAttrRiffDecks)
+}
+
 var duplicateDocTreeBlockID = regexp.MustCompile(`\b[0-9]{14}-[a-z0-9]{7}\b`)
 
-func remapDuplicateDocTreeReferences(root *ast.Node, ids map[string]string) {
+func remapDuplicateDocTreeReferences(root *ast.Node, ids map[string]string) (changed bool) {
 	treenode.RemapTabsActiveIDs(root, ids)
 	remapLink := func(link string) string {
 		const prefix = "siyuan://blocks/"
@@ -233,6 +238,7 @@ func remapDuplicateDocTreeReferences(root *ast.Node, ids map[string]string) {
 			end = len(id)
 		}
 		if mapped := ids[id[:end]]; mapped != "" {
+			changed = true
 			return prefix + mapped + id[end:]
 		}
 		return link
@@ -243,10 +249,12 @@ func remapDuplicateDocTreeReferences(root *ast.Node, ids map[string]string) {
 		}
 		if n.Type == ast.NodeTextMark && n.IsTextMarkType("block-ref") {
 			if mapped := ids[n.TextMarkBlockRefID]; mapped != "" {
+				changed = true
 				n.TextMarkBlockRefID = mapped
 			}
 		} else if n.Type == ast.NodeBlockRefID {
 			if mapped := ids[n.TokensStr()]; mapped != "" {
+				changed = true
 				n.Tokens = []byte(mapped)
 			}
 		}
@@ -257,6 +265,7 @@ func remapDuplicateDocTreeReferences(root *ast.Node, ids map[string]string) {
 		} else if n.Type == ast.NodeBlockQueryEmbedScript {
 			n.Tokens = duplicateDocTreeBlockID.ReplaceAllFunc(n.Tokens, func(match []byte) []byte {
 				if mapped := ids[string(match)]; mapped != "" {
+					changed = true
 					return []byte(mapped)
 				}
 				return match
@@ -264,6 +273,7 @@ func remapDuplicateDocTreeReferences(root *ast.Node, ids map[string]string) {
 		}
 		return ast.WalkContinue
 	})
+	return
 }
 
 func (plan *duplicateDocTreePlan) validateSources() error {

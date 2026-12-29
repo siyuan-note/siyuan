@@ -733,7 +733,7 @@ const createMarkdownWindows = ({app, BrowserWindow, ipcMain, dialog, shell, root
             }
             case "preferences": {
                 const patch = payload as Partial<MarkdownPreferences> | undefined;
-                if (!patch || Object.keys(patch).some(key => key !== "mode")) throw new Error("Invalid Markdown preferences");
+                if (!patch || Object.keys(patch).some(key => key !== "mode" && key !== "fullWidth")) throw new Error("Invalid Markdown preferences");
                 return preferences.update(patch);
             }
             case "system-fonts": {

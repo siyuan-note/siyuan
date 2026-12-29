@@ -38,27 +38,38 @@ func TestAssetWatcherEventBatch(t *testing.T) {
 	}
 }
 
+// 虚拟时间推进后，监听协程仍可能继续发送下一批。只由测试协程维护断言用的切片。
+func collectAssetWatchBatches(events <-chan fsnotify.Event) func() []assetWatchBatch {
+	ready := make(chan assetWatchBatch, 64)
+	go processAssetWatchEvents(events, nil, func(batch assetWatchBatch) { ready <- batch })
+	var batches []assetWatchBatch
+	return func() []assetWatchBatch {
+		synctest.Wait()
+		for len(ready) > 0 {
+			batches = append(batches, <-ready)
+		}
+		return batches
+	}
+}
+
 func TestAssetWatcherFlushesContinuousEvents(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
 		events := make(chan fsnotify.Event)
-		errors := make(chan error)
-		var batches []assetWatchBatch
-		go processAssetWatchEvents(events, errors, func(batch assetWatchBatch) { batches = append(batches, batch) })
+		collected := collectAssetWatchBatches(events)
 		events <- fsnotify.Event{Name: "saved.pdf", Op: fsnotify.Write}
 		for i := 0; i < 61; i++ {
 			time.Sleep(50 * time.Millisecond)
 			events <- fsnotify.Event{Name: ".continuous.tmp", Op: fsnotify.Write}
-			synctest.Wait()
+			batches := collected()
 			if i == 20 && (len(batches) == 0 || !batches[0]["saved.pdf"]) {
 				t.Fatal("continuous temporary events postponed a saved asset beyond one second")
 			}
 		}
-		if len(batches) < 3 {
+		if batches := collected(); len(batches) < 3 {
 			t.Fatalf("continuous events did not flush periodically: %d", len(batches))
 		}
 		time.Sleep(101 * time.Millisecond)
-		synctest.Wait()
-		if len(batches) != 4 {
+		if batches := collected(); len(batches) != 4 {
 			t.Fatalf("final idle batch was not flushed: %d", len(batches))
 		}
 		close(events)
@@ -69,19 +80,16 @@ func TestAssetWatcherFlushesContinuousEvents(t *testing.T) {
 func TestAssetWatcherDebouncesShortBurst(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
 		events := make(chan fsnotify.Event)
-		var batches []assetWatchBatch
-		go processAssetWatchEvents(events, nil, func(batch assetWatchBatch) { batches = append(batches, batch) })
+		collected := collectAssetWatchBatches(events)
 		events <- fsnotify.Event{Name: "first", Op: fsnotify.Write}
 		time.Sleep(70 * time.Millisecond)
 		events <- fsnotify.Event{Name: "second", Op: fsnotify.Create}
 		time.Sleep(70 * time.Millisecond)
-		synctest.Wait()
-		if len(batches) != 0 {
+		if batches := collected(); len(batches) != 0 {
 			t.Fatal("short burst was flushed before it became idle")
 		}
 		time.Sleep(31 * time.Millisecond)
-		synctest.Wait()
-		if len(batches) != 1 || !batches[0]["first"] || !batches[0]["second"] {
+		if batches := collected(); len(batches) != 1 || !batches[0]["first"] || !batches[0]["second"] {
 			t.Fatalf("short burst was not coalesced: %v", batches)
 		}
 		close(events)

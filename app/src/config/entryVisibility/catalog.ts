@@ -149,10 +149,24 @@ const importChildren = () => [
     node("importMarkdownFolder", () => `Markdown ${window.siyuan.languages.folder}`),
 ];
 
-const flashcardCreationEntry = (simple = true) => node("addToDeck", lang("configGroupCardCreation"), simple, [
+const flashcardCreationItems = (simple: boolean) => [
     node("quickMakeCard", lang("flashcardBlockCard"), simple),
     node("basic", lang("flashcardQA"), simple),
     node("advanced", lang("configGroupAdvanced"), simple),
+];
+
+const flashcardCreationEntry = (simple = true) =>
+    node("addToDeck", lang("configGroupCardCreation"), simple, flashcardCreationItems(simple));
+
+const flashcardBlockEntry = (multi: boolean) => node("riffCard", lang("riffCard"), false, [
+    ...flashcardCreationItems(false),
+    separator("separator_manage"),
+    ...(multi ? [node("flashcardManageSelectedBlocks", lang("flashcardManageSelectedBlocks"), false)] : [
+        node("flashcardReviewSubtree", lang("flashcardReviewCards"), false),
+        node("flashcardManageSubtree", lang("flashcardManageCards"), false),
+    ]),
+    separator("separator_remove"),
+    node("removeCard", lang("removeCard"), false),
 ]);
 
 const flashcardDocumentScopeEntries = () => [
@@ -386,9 +400,7 @@ const gutterMultiple = () => [
     gutterWidth(),
     gutterHeight(),
     separator("separator_quickMakeCard"),
-    node("flashcardManageSelectedBlocks", lang("flashcardManageSelectedBlocks"), false),
-    flashcardCreationEntry(false),
-    node("removeCard", lang("removeCard"), false),
+    flashcardBlockEntry(true),
 ];
 
 const gutterSingle = () => [
@@ -411,6 +423,7 @@ const gutterSingle = () => [
     node("tabs", lang("tabs"), true, [
         node("tabsPositionTop", lang("tabsPositionTop")),
         node("tabsPositionLeft", lang("tabsPositionLeft")),
+        node("tabsPositionWrap", lang("tabsPositionWrap")),
         separator("separator_tabsTask"),
         node("tabsTask", lang("task")),
     ]),
@@ -525,10 +538,7 @@ const gutterSingle = () => [
     gutterHeight(),
     separator("separator_4"),
     node("wechatReminder", lang("wechatReminder"), false),
-    flashcardCreationEntry(false),
-    node("flashcardReviewSubtree", lang("flashcardReviewSubtree"), false),
-    node("flashcardManageSubtree", lang("flashcardManageSubtree"), false),
-    node("removeCard", lang("removeCard"), false),
+    flashcardBlockEntry(false),
     separator("separator_5"),
     node("updateAndCreatedAt", () => `${window.siyuan.languages.modifiedAt} / ${window.siyuan.languages.createdAt}`, false),
 ];
@@ -796,8 +806,10 @@ export const entryCatalog: IEntryCatalogSection[] = [
             node("spaceRepetition", lang("flashcardReviewPreferredDeck")),
             node("flashcardReviewAll", lang("flashcardReviewAll")),
             node("resumeReview", lang("flashcardResumePreviousReview")),
+            node("chooseDeck", lang("flashcardChooseDeck")),
             node("manage", lang("flashcardManageCards")),
             node("reviewSets", lang("flashcardManageDecks")),
+            node("manageTags", lang("flashcardManageTags")),
             node("presets", lang("flashcardPreset")),
             node("statistics", lang("flashcardStatistics")),
             node("anki", lang("flashcardImportAnki")),
@@ -1205,9 +1217,13 @@ export const entryCatalog: IEntryCatalogSection[] = [
         children: [
             node("tag", lang("tag")),
             separator("separator_1"),
-            node("search", lang("search")),
+            node("search", lang("globalSearch")),
+            node("backlinks", lang("backlinks")),
+            node("ref", lang("ref")),
+            node("preBlockRef", lang("preBlockRef")),
             node("rename", lang("rename")),
             separator("separator_2"),
+            node("convertToRegularTag", lang("convertToRegularTag")),
             node("turnIntoText", lang("text")),
             node("copy", lang("copy")),
             node("cut", lang("cut")),

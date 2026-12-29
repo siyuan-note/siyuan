@@ -18,6 +18,7 @@
 | Performance measurement | [PERFORMANCE.md](PERFORMANCE.md) | [PERFORMANCE.zh-CN.md](PERFORMANCE.zh-CN.md) |
 | Tab blocks | [TAB-BLOCK.md](TAB-BLOCK.md) | [TAB-BLOCK.zh-CN.md](TAB-BLOCK.zh-CN.md) |
 | Template manager | [TEMPLATE-MANAGER.md](TEMPLATE-MANAGER.md) | [TEMPLATE-MANAGER.zh-CN.md](TEMPLATE-MANAGER.zh-CN.md) |
+| Writing the user guide | [USER-GUIDE-WRITING.md](USER-GUIDE-WRITING.md) | [USER-GUIDE-WRITING.zh-CN.md](USER-GUIDE-WRITING.zh-CN.md) |
 | `.sy` file structure | [SY-FORMAT.md](SY-FORMAT.md) | [SY-FORMAT.zh-CN.md](SY-FORMAT.zh-CN.md) |
 | Workspace file layout | [WORKSPACE.md](WORKSPACE.md) | [WORKSPACE.zh-CN.md](WORKSPACE.zh-CN.md) |
 

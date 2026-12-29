@@ -132,19 +132,20 @@ type SettingDecisionProfile struct {
 
 type SettingAgent struct {
 	// 默认关闭，保存在 conf.json；升级不读取前端旧键，重置普通设置时随 AI 配置保留。
-	StreamingMarkdown   bool                     `json:"streamingMarkdown" api:"optional,nullable"`
-	ModelID             string                   `json:"modelId" api:"optional,nullable"`
-	BuiltinDefault      *SettingBuiltinAIDefault `json:"builtinDefault" api:"optional,nullable"`
-	SessionTimeout      int                      `json:"sessionTimeout" api:"optional,nullable"`
-	StreamIdleTimeout   int                      `json:"streamIdleTimeout" api:"optional,nullable"`
-	ConfirmTimeout      int                      `json:"confirmTimeout" api:"optional,nullable"`
-	MaxRetries          int                      `json:"maxRetries" api:"optional,nullable"`
-	Temperature         float64                  `json:"temperature" api:"optional,nullable"`
-	MaxCompletionTokens int                      `json:"maxCompletionTokens" api:"optional,nullable"`
-	MaxToolCallRounds   int                      `json:"maxToolCallRounds" api:"optional,nullable"`
-	CapabilityPolicy    *SettingCapabilityPolicy `json:"capabilityPolicy" api:"optional,nullable"`
-	ApprovalPolicy      *SettingApprovalPolicy   `json:"approvalPolicy" api:"optional,nullable"`
-	Skills              *SettingAgentSkills      `json:"skills" api:"optional,nullable"`
+	StreamingMarkdown    bool                     `json:"streamingMarkdown" api:"optional,nullable"`
+	ModelID              string                   `json:"modelId" api:"optional,nullable"`
+	BuiltinDefault       *SettingBuiltinAIDefault `json:"builtinDefault" api:"optional,nullable"`
+	SessionTimeout       int                      `json:"sessionTimeout" api:"optional,nullable"`
+	StreamIdleTimeout    int                      `json:"streamIdleTimeout" api:"optional,nullable"`
+	ConfirmTimeout       int                      `json:"confirmTimeout" api:"optional,nullable"`
+	MaxRetries           int                      `json:"maxRetries" api:"optional,nullable"`
+	Temperature          float64                  `json:"temperature" api:"optional,nullable"`
+	MaxCompletionTokens  int                      `json:"maxCompletionTokens" api:"optional,nullable"`
+	MaxToolCallRounds    int                      `json:"maxToolCallRounds" api:"optional,nullable"`
+	CapabilitiesDisabled bool                     `json:"capabilitiesDisabled" api:"optional,nullable"`
+	CapabilityPolicy     *SettingCapabilityPolicy `json:"capabilityPolicy" api:"optional,nullable"`
+	ApprovalPolicy       *SettingApprovalPolicy   `json:"approvalPolicy" api:"optional,nullable"`
+	Skills               *SettingAgentSkills      `json:"skills" api:"optional,nullable"`
 }
 
 type SettingApprovalPolicy struct {
@@ -211,11 +212,12 @@ type SettingProvider struct {
 }
 
 type SettingModel struct {
-	ID            string `json:"id" api:"optional,nullable"`
-	DisplayName   string `json:"displayName,omitempty" api:"optional,nullable"`
-	Enabled       bool   `json:"enabled" api:"optional,nullable"`
-	Name          string `json:"name" api:"optional,nullable"`
-	ContextLength int    `json:"contextLength,omitempty" api:"optional,nullable"`
+	ID                  string `json:"id" api:"optional,nullable"`
+	DisplayName         string `json:"displayName,omitempty" api:"optional,nullable"`
+	Enabled             bool   `json:"enabled" api:"optional,nullable"`
+	Name                string `json:"name" api:"optional,nullable"`
+	ContextLength       int    `json:"contextLength,omitempty" api:"optional,nullable"`
+	CompactionThreshold int    `json:"compactionThreshold,omitempty" api:"optional,nullable"`
 }
 
 type SettingSecrets struct {
@@ -249,7 +251,11 @@ type SettingFlashcard struct {
 	DocumentReviewMode         string  `json:"documentReviewMode" api:"optional,nullable"`
 	DocumentNormalOrder        string  `json:"documentNormalOrder" api:"optional,nullable"`
 	DocumentReinforcementOrder string  `json:"documentReinforcementOrder" api:"optional,nullable"`
+	ManagementOpenMode         int     `json:"managementOpenMode" api:"optional,nullable"`
 	OpenMode                   int     `json:"openMode" api:"optional,nullable"`
+	AutoRead                   bool    `json:"autoRead" api:"optional,nullable"`
+	SpeechRate                 int     `json:"speechRate" api:"optional,nullable"`
+	RatingButtonSize           int     `json:"ratingButtonSize" api:"optional,nullable"`
 	NewCardLimit               int     `json:"newCardLimit" api:"optional,nullable"`
 	ReviewCardLimit            int     `json:"reviewCardLimit" api:"optional,nullable"`
 	Mark                       bool    `json:"mark" api:"optional,nullable"`
@@ -337,8 +343,11 @@ type SettingEditor struct {
 	AutoDirection       bool     `json:"autoDirection" api:"optional,nullable"`
 	Spellcheck          bool     `json:"spellcheck" api:"optional,nullable"`
 	SpellcheckLanguages []string `json:"spellcheckLanguages" api:"optional,nullable"`
-	HashTagSearch       *bool    `json:"hashTagSearch" api:"optional,nullable"`
-	OnlySearchForDoc    bool     `json:"onlySearchForDoc" api:"optional,nullable"`
+	// TagAsRef 只作用于新输入的行级标签。TagClickMode 为 0 时优先搜索，为 1 时优先打开反链。
+	TagAsRef         bool  `json:"tagAsRef" api:"optional,nullable"`
+	TagClickMode     int   `json:"tagClickMode" api:"optional,nullable"`
+	HashTagSearch    *bool `json:"hashTagSearch" api:"optional,nullable"`
+	OnlySearchForDoc bool  `json:"onlySearchForDoc" api:"optional,nullable"`
 	// RefCloseAction 仅适用于手动完成自动闭合的双括号。0（默认）沿用同名文档、日记或新建文档；1 在目标笔记本内按标题匹配，未找到时插入预引用，重名时手选。其他值和 null 恢复默认。
 	RefCloseAction int `json:"refCloseAction" api:"optional,nullable"`
 	// AutoCloseRefBrackets 默认关闭；启用后自动补全 ]] 或 】】，手动键入闭合符时按 RefCloseAction 完成引用。
@@ -459,7 +468,9 @@ type SettingFileTree struct {
 	DocCreateTemplatePath   string `json:"docCreateTemplatePath" api:"optional,nullable"`
 	ShorthandSaveBox        string `json:"shorthandSaveBox" api:"optional,nullable"`
 	ShorthandSavePath       string `json:"shorthandSavePath" api:"optional,nullable"`
-	MaxListCount            int    `json:"maxListCount" api:"optional,nullable"`
+	// 按记录日期追加到所选笔记本的日记，保留自定义路径。默认 false，省略保留现值，null 恢复默认。
+	ShorthandDailyNote bool `json:"shorthandDailyNote" api:"optional,nullable"`
+	MaxListCount       int  `json:"maxListCount" api:"optional,nullable"`
 	// 文档树单次加载数量，默认 512，范围 1..10240；省略保留现值，null 恢复默认。
 	DocTreeBatchSize         *int  `json:"docTreeBatchSize" api:"optional,nullable"`
 	MaxOpenTabCount          int   `json:"maxOpenTabCount" api:"optional,nullable"`

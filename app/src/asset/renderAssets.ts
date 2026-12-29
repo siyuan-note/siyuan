@@ -67,6 +67,15 @@ export const pdfResize = () => {
 export const getUploadImgMaxWidth = (percent: number) =>
     percent > 0 && percent <= 100 ? `calc(${percent}% - 8px)` : "";
 
+// 单元格保存时会过滤音视频块，使用普通附件链接保留资源。
+export const getAssetInsertType = (type: string, protyle: IProtyle, block: HTMLElement | false) => {
+    if (!Constants.SIYUAN_ASSETS_AUDIO.includes(type) && !Constants.SIYUAN_ASSETS_VIDEO.includes(type)) {
+        return type;
+    }
+    const cellEditor = protyle.lite && protyle.element.matches(".table__cell-editor, .av__richtext-host");
+    return cellEditor || (block && block.classList.contains("table")) ? "" : type;
+};
+
 export const genAssetHTML = (type: string, pathString: string, imgName: string, linkName: string, htmlAsIframe = false,
                              uploadImgMaxWidthPercent = 0) => {
     let html = "";

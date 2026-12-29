@@ -4,9 +4,9 @@
 	"Type": "NodeDocument",
 	"Properties": {
 		"id": "20240119212048-0huuevw",
-		"title": "Ignore search",
+		"title": "Exclude content from search",
 		"type": "doc",
-		"updated": "20261201183337"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20240119212104-j7ffhxi",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -39,31 +39,53 @@
 			]
 		},
 		{
+			"ID": "20261226081200-vu01zsa",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-vu01zsa",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "These rules filter search results. To keep documents out of the index, see "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240119211017-1vbbt95",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Exclude documents from the index"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". To protect access to notes, see "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260907120000-cryen01",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Encrypted notebooks"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
+				}
+			]
+		},
+		{
 			"ID": "20240119212104-9fehl3c",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20240119212104-9fehl3c",
-				"updated": "20261201183337"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "How to use"
-				}
-			]
-		},
-		{
-			"ID": "20240119212104-dx5x8bt",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20240119212104-dx5x8bt",
-				"updated": "20240119212108"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Open or create the file for the search results you want to filter."
+					"Data": "Set search filters"
 				}
 			]
 		},
@@ -149,12 +171,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240119212104-w5aqumm",
-				"updated": "20261201183337"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Choose the rule for the scope you want to hide. Replace the example path or ID with your own and paste that line into the appropriate file. Each line is a complete SQL filter condition. If you add several lines, SiYuan combines them with "
+					"Data": "Write one complete SQL filter condition per line in the configuration file. SiYuan combines the conditions with "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -163,7 +185,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " and applies all of them."
+					"Data": "."
 				}
 			]
 		},
@@ -363,12 +385,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240202105459-q4d3ttn",
-				"updated": "20261201183337"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Changes take effect about 30 seconds after saving. To show the results again, remove the rule and save."
+					"Data": "Changes take effect about 30 seconds after saving."
 				}
 			]
 		}

@@ -367,6 +367,46 @@ def verify_signature(path, thumbprint):
     powershell(script, {"SIYUAN_SIGNED_FILE": str(path), "SIYUAN_SIGNING_SHA1": thumbprint})
 
 
+SSH_SECRET = "SIYUAN_WSL_SSH_PASSPHRASE"
+# 仅接受 OpenSSH 的私钥解锁提示。临时助手只含变量名，不含口令。
+SSH_FETCH = r"""set -eu
+helper=$(mktemp)
+trap 'rm -f -- "$helper"' EXIT
+cat > "$helper" <<'ASKPASS'
+#!/bin/sh
+case "$1" in
+    "Enter passphrase for key "*) printf '%s\n' "$SIYUAN_WSL_SSH_PASSPHRASE" ;;
+    *) exit 1 ;;
+esac
+ASKPASS
+chmod 700 "$helper"
+export SSH_ASKPASS="$helper" SSH_ASKPASS_REQUIRE=force LC_ALL=C
+export GIT_SSH_COMMAND="ssh -o StrictHostKeyChecking=yes -o PreferredAuthentications=publickey -o NumberOfPasswordPrompts=1"
+"$@"
+"""
+
+
+def user_variable(name):
+    # 已打开的终端可能尚未继承新配置的用户环境变量。
+    if os.name == "nt":
+        import winreg
+        try:
+            with winreg.OpenKey(winreg.HKEY_CURRENT_USER, "Environment") as key:
+                value, kind = winreg.QueryValueEx(key, name)
+                if kind in (winreg.REG_SZ, winreg.REG_EXPAND_SZ):
+                    return value
+        except FileNotFoundError:
+            pass
+    return None
+
+
+def take_signing_pin():
+    # 两个变量都要移除，防止未选中的凭据传给构建工具。
+    value = os.environ.pop("CODE_SIGN_KEY", None)
+    legacy = os.environ.pop("SIYUAN_SIGNING_PIN", None)
+    return legacy if value is None else value
+
+
 def read_signing_pin(value=None):
     if value is None:
         try:
@@ -375,7 +415,7 @@ def read_signing_pin(value=None):
                 warnings.simplefilter("error", getpass.GetPassWarning)
                 value = getpass.getpass("Windows 签名 PIN（不回显）：")
         except (EOFError, getpass.GetPassWarning):
-            raise BuildError("无法隐藏输入签名 PIN，请从终端运行或通过 SIYUAN_SIGNING_PIN 提供") from None
+            raise BuildError("无法隐藏输入签名 PIN，请从终端运行或通过 CODE_SIGN_KEY 提供") from None
     if not value or any(character in value for character in ("\0", "\r", "\n")):
         raise BuildError("签名 PIN 不能为空或包含换行、空字符")
     return value
@@ -384,7 +424,7 @@ def read_signing_pin(value=None):
 def check_signing_pin(pin, thumbprint, files=()):
     # 认证请求仅通过标准输入传递，不经命令行、配置文件或发布日志。
     env = dict(os.environ)
-    for key in ("SIYUAN_SIGNING_PIN", "SIYUAN_RELEASE_SIGN_PIN", "PSModulePath"):
+    for key in ("CODE_SIGN_KEY", "SIYUAN_SIGNING_PIN", "SIYUAN_RELEASE_SIGN_PIN", "PSModulePath"):
         env.pop(key, None)
     command = ["powershell.exe", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File",
                str(ROOT / "scripts/release-sign-windows.ps1")]
@@ -504,6 +544,7 @@ class Builder:
         self.thumbprint = None
         self.wsl_root = None
         self.signing_pin = None
+        self.ssh_passphrase = None
 
     def wsl(self, command, directory=None, capture=False):
         prefix = ["wsl.exe"]
@@ -514,6 +555,10 @@ class Builder:
         # WSL 诊断输出统一为 UTF-8，与日志解码一致。
         env = dict(os.environ, WSL_UTF8="1")
         if command[:2] == ["git", "fetch"]:
+            if self.ssh_passphrase:
+                env[SSH_SECRET] = self.ssh_passphrase
+                env["WSLENV"] = ":".join(filter(None, (env.get("WSLENV"), SSH_SECRET + "/u")))
+                prefix[-2:] = ["-c", SSH_FETCH, "release-fetch", *command]
             return run(prefix, ROOT, env=env, capture=capture, interactive=True)
         return run(prefix, ROOT, env=env, capture=capture)
 
@@ -930,7 +975,8 @@ def main():
             stream.reconfigure(encoding="utf-8")
     args = parser().parse_args()
     # 读取后立即移出父进程环境，避免后续无关构建命令继承输入 PIN。
-    signing_pin = os.environ.pop("SIYUAN_SIGNING_PIN", None)
+    signing_pin = take_signing_pin()
+    ssh_passphrase = os.environ.pop(SSH_SECRET, None)
     args.platforms = list(dict.fromkeys(args.platforms.split(",")))
     if not args.platforms or set(args.platforms) - set(PLATFORMS):
         raise BuildError(f"平台只能是：{', '.join(PLATFORMS)}")
@@ -962,22 +1008,30 @@ def main():
         return 0
     if os.name != "nt":
         raise BuildError("此编排脚本需要在 Windows 上执行，Linux 和鸿蒙内核通过 WSL 构建")
-    signing_pin = read_signing_pin(signing_pin) if "windows" in args.platforms and not args.signing_ui else None
+    if "windows" in args.platforms and not args.signing_ui:
+        if signing_pin is None:
+            signing_pin = user_variable("CODE_SIGN_KEY")
+        signing_pin = read_signing_pin(signing_pin)
+    else:
+        signing_pin = None
+    if {"linux", "harmony"} & set(args.platforms) and ssh_passphrase is None:
+        ssh_passphrase = user_variable(SSH_SECRET)
     record = create_record(args, version)
     try:
         with record.session():
             print(f"版本：{version}；平台：{', '.join(args.platforms)}；收集目录：{args.output}")
-            execute_build(args, version, record, signing_pin)
+            execute_build(args, version, record, signing_pin, ssh_passphrase)
     finally:
         signing_pin = None
     return 0
 
 
-def execute_build(args, version, record, signing_pin=None):
+def execute_build(args, version, record, signing_pin=None, ssh_passphrase=None):
     with record.stage("preflight"):
         with tempfile.TemporaryDirectory(prefix="siyuan-release-preflight-") as temporary:
             probe = Builder(args, version, Path(temporary), record)
             probe.signing_pin = signing_pin
+            probe.ssh_passphrase = ssh_passphrase
             probe.preflight()
     work = Path(tempfile.mkdtemp(prefix=f"siyuan-release-{version}-{datetime.now():%Y%m%d}-"))
     record.data["work_directory"] = str(work)

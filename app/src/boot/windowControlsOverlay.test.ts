@@ -170,6 +170,20 @@ const browserCases = async (sources: string[], css: string, nativeEnabled = true
         button.click();
         check.ok(!panel.classList.contains("fullscreen"));
         check.equal(left.style.zIndex, "");
+        if (platform === "linux") {
+            for (const review of ["card__main", "card__v2-session"]) {
+                panel.className = review;
+                const header = panel.firstElementChild;
+                header.className = review === "card__main" ? "block__icons" : "card__v2-session-header";
+                button.click();
+                check.equal(getComputedStyle(container).display, "none");
+                check.equal(getComputedStyle(left).display, "none");
+                check.equal(getComputedStyle(header).paddingRight, "8px");
+                button.click();
+                check.notEqual(getComputedStyle(container).display, "none");
+                check.notEqual(getComputedStyle(left).display, "none");
+            }
+        }
         left.remove();
         check.ok(Math.abs(gap.getBoundingClientRect().width - 24) < 0.1,
             `${platform} restores the drag region after panel fullscreen`);
@@ -221,6 +235,44 @@ const browserCases = async (sources: string[], css: string, nativeEnabled = true
     }
     check.ok(container.getBoundingClientRect().width > 0, "late native geometry reserves the caption space");
     check.equal(container.children.length, 0);
+    // 旧版复习会在打开时恢复面板全屏，此时系统全屏可能因没有用户手势而被拒绝。
+    const root = document.documentElement;
+    let requests = 0;
+    Object.defineProperty(document, "hidden", {configurable: true, value: false});
+    Object.defineProperty(root, "requestFullscreen", {
+        configurable: true, value: () => {
+            requests++;
+            return Promise.reject(new TypeError("no user activation"));
+        },
+    });
+    try {
+        for (const legacy of [true, false]) {
+            const panel = document.createElement("section");
+            panel.className = legacy ? "card__main" : "card__v2-session";
+            panel.innerHTML = `<div class="${legacy ? "block__icons" : "card__v2-session-header"}"><button><svg><use/></svg></button></div>`;
+            document.body.append(panel);
+            const button = panel.querySelector("button");
+            panelFullscreen.setFullscreen(panel, true, button);
+            check.ok(!document.body.classList.contains("body--card-fullscreen"));
+            await waitForPaint();
+            check.ok(!document.body.classList.contains("body--card-fullscreen"));
+            check.ok(container.getBoundingClientRect().width > 0);
+            check.ok(parseFloat(getComputedStyle(panel.firstElementChild).paddingRight) >= container.getBoundingClientRect().width);
+            panelFullscreen.setFullscreen(panel, false, button);
+            panel.remove();
+        }
+        check.equal(requests, 2);
+        Object.defineProperty(document, "hidden", {configurable: true, value: true});
+        const hidden = document.createElement("section");
+        hidden.className = "card__main";
+        hidden.innerHTML = "<button><svg><use/></svg></button>";
+        panelFullscreen.setFullscreen(hidden, true, hidden.querySelector("button"));
+        check.equal(requests, 2);
+        panelFullscreen.setFullscreen(hidden, false, hidden.querySelector("button"));
+    } finally {
+        Reflect.deleteProperty(document, "hidden");
+        Reflect.deleteProperty(root, "requestFullscreen");
+    }
     const colors = [
         {css: "oklch(70% .15 150)", rgba: [76, 184, 106, 1]},
         {css: "oklab(0.6 0 0)", rgba: [128, 128, 128, 1]},

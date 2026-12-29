@@ -20,6 +20,24 @@ const getLineHeight = (element: Element) => {
     return Number.isFinite(fontSize) && fontSize > 0 ? fontSize * 1.625 : window.siyuan.config.editor.fontSize * 1.625;
 };
 
+export const scrollBlockSelectionIntoView = (protyle: IProtyle, block: Element, direction: TCaretVerticalDirection) => {
+    const viewport = protyle.contentElement.getBoundingClientRect();
+    const rect = block.getBoundingClientRect();
+    const surroundingLines = window.siyuan.config.editor.cursorSurroundingLines;
+    const delta = surroundingLines > 0 ? getCaretScrollDelta({
+        caretTop: rect.top,
+        caretHeight: rect.height,
+        viewportTop: viewport.top,
+        viewportHeight: viewport.height,
+        lineHeight: getLineHeight(block),
+        surroundingLines,
+    }, direction) : direction === "up" ? Math.min(0, rect.top - viewport.top) : Math.max(0, rect.bottom - viewport.bottom);
+    if (delta !== 0) {
+        protyle.contentElement.scrollTop += delta;
+        protyle.scroll.lastScrollTop = protyle.contentElement.scrollTop - Math.sign(delta);
+    }
+};
+
 const getCaretScrollGeometry = (protyle: IProtyle): ICaretScrollGeometry | undefined => {
     const owner = getTableCellRichContext(protyle)?.owner || protyle;
     if (protyle.disabled || owner.disabled || !protyle.element.isConnected || !owner.element.isConnected) {

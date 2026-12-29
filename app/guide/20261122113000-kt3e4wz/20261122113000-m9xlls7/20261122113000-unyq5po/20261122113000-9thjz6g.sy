@@ -6,30 +6,27 @@
 		"id": "20261122113000-9thjz6g",
 		"title": "Параметры ядра",
 		"type": "doc",
-		"updated": "20261219111244"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
 			"ID": "20261122113000-m8tsbpu",
 			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-m8tsbpu",
-				"updated": "20261126150544"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeHeadingC8hMarker",
-					"Data": "### ",
+					"Data": "## ",
 					"Properties": {
 						"id": ""
 					}
 				},
 				{
 					"Type": "NodeTextMark",
-					"Properties": {
-						"id": ""
-					},
 					"TextMarkType": "code",
 					"TextMarkTextContent": "--workspace"
 				}
@@ -120,26 +117,46 @@
 			]
 		},
 		{
+			"ID": "20261226081200-paqp02c",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-paqp02c",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Заранее создайте каталог. Если путь не существует или указывает на файл, "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "serve"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " откроет каталог по умолчанию. Если после запуска вы не видите своих заметок, проверьте, какое рабочее пространство открылось."
+				}
+			]
+		},
+		{
 			"ID": "20261122113000-hqtg35j",
 			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-hqtg35j",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeHeadingC8hMarker",
-					"Data": "### ",
+					"Data": "## ",
 					"Properties": {
 						"id": ""
 					}
 				},
 				{
 					"Type": "NodeTextMark",
-					"Properties": {
-						"id": ""
-					},
 					"TextMarkType": "code",
 					"TextMarkTextContent": "--wd"
 				}
@@ -189,24 +206,21 @@
 		{
 			"ID": "20261122113000-ty0hm61",
 			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-ty0hm61",
-				"updated": "20261126150544"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeHeadingC8hMarker",
-					"Data": "### ",
+					"Data": "## ",
 					"Properties": {
 						"id": ""
 					}
 				},
 				{
 					"Type": "NodeTextMark",
-					"Properties": {
-						"id": ""
-					},
 					"TextMarkType": "code",
 					"TextMarkTextContent": "--readonly"
 				}
@@ -241,24 +255,21 @@
 		{
 			"ID": "20261122113000-mb7ij6j",
 			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-mb7ij6j",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeHeadingC8hMarker",
-					"Data": "### ",
+					"Data": "## ",
 					"Properties": {
 						"id": ""
 					}
 				},
 				{
 					"Type": "NodeTextMark",
-					"Properties": {
-						"id": ""
-					},
 					"TextMarkType": "code",
 					"TextMarkTextContent": "--accessAuthCode"
 				}
@@ -331,24 +342,21 @@
 		{
 			"ID": "20261122113000-acm6imh",
 			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-acm6imh",
-				"updated": "20261126150544"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeHeadingC8hMarker",
-					"Data": "### ",
+					"Data": "## ",
 					"Properties": {
 						"id": ""
 					}
 				},
 				{
 					"Type": "NodeTextMark",
-					"Properties": {
-						"id": ""
-					},
 					"TextMarkType": "code",
 					"TextMarkTextContent": "--ssl"
 				}
@@ -383,24 +391,21 @@
 		{
 			"ID": "20261122113000-ubwnb4q",
 			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-ubwnb4q",
-				"updated": "20261126150544"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeHeadingC8hMarker",
-					"Data": "### ",
+					"Data": "## ",
 					"Properties": {
 						"id": ""
 					}
 				},
 				{
 					"Type": "NodeTextMark",
-					"Properties": {
-						"id": ""
-					},
 					"TextMarkType": "code",
 					"TextMarkTextContent": "--lang"
 				}
@@ -411,7 +416,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-k1epz7f",
-				"updated": "20261219111244"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -425,17 +430,27 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ инициализирует язык интерфейса значением «упрощённый китайский». Если не указан, используется сохранённый язык; при первой инициализации подбирается язык системы, а при отсутствии совпадения выполняется откат к "
+					"Data": " сохраняет упрощённый китайский как язык интерфейса. Если параметр не задан, SiYuan проверяет "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": "en"
+					"TextMarkTextContent": "SIYUAN_LANG"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​. Доступные на данный момент значения: "
-				},
+					"Data": ". Если оба значения пусты, используется настройка рабочего пространства. При первом запуске SiYuan выбирает язык системы или, если он недоступен, английский. Поддерживаются следующие коды."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-8ulmdja",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-8ulmdja",
+				"updated": "20261226081200"
+			},
+			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
@@ -443,7 +458,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -452,7 +467,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -461,7 +476,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -470,7 +485,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -479,7 +494,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -488,7 +503,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -497,7 +512,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -506,7 +521,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -515,7 +530,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -524,7 +539,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -533,7 +548,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -542,7 +557,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -551,7 +566,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -560,7 +575,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -569,7 +584,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -578,7 +593,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -587,7 +602,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -596,7 +611,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -605,7 +620,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -614,7 +629,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -623,7 +638,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -632,26 +647,22 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ и "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
 					"TextMarkTextContent": "zh-TW"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​."
 				}
 			]
 		},
 		{
 			"ID": "20261122113000-8mozgne",
 			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-8mozgne",
-				"updated": "20261126150544"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -666,21 +677,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-qi5plsc",
-				"updated": "20261126150544"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Для разработки укажите "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "--mode=dev"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", для обычной работы — "
+					"Data": "Для доступа по сети оставьте режим по умолчанию "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -689,16 +691,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". По умолчанию используется "
+					"Data": ". Режим "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": "prod"
+					"TextMarkTextContent": "--mode=dev"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "."
+					"Data": " предназначен только для локальной разработки."
 				}
 			]
 		},
@@ -755,24 +757,16 @@
 		{
 			"ID": "20261122113000-a5b8w85",
 			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-a5b8w85",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "​"
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
 					"TextMarkTextContent": "--port"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​​"
 				}
 			]
 		},
@@ -781,88 +775,148 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-ros7jm3",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Используется для указания порта прослушивания; если не указан:"
+					"Data": "По умолчанию настольное приложение выбирает случайный порт. При отдельном запуске ядра порт основного сервера можно задать командой "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "serve --port=8080"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". В мобильном приложении и внутри контейнера Docker всегда используется "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "6806"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Как изменить порт на хосте, см. в разделе "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-57z646l",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Сервер Docker"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},
 		{
-			"ID": "20261122113000-fxe2ms0",
-			"Type": "NodeList",
-			"ListData": {},
+			"ID": "20261226081200-jnguq57",
+			"Type": "NodeHeading",
 			"Properties": {
-				"id": "20261122113000-fxe2ms0",
-				"updated": "20261122113000"
+				"id": "20261226081200-jnguq57",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"ID": "20261122113000-lbftl42",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-lbftl42",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-wrc2zn5",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-wrc2zn5",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "настольная версия использует случайный порт"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--fixed-port"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261226081200-d5irpd5",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-d5irpd5",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Если основной сервер использует другой порт, а "
 				},
 				{
-					"ID": "20261122113000-w451yln",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-w451yln",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-icb2qd2",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-icb2qd2",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Docker и мобильная версия используют "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "6806"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "6806"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " свободен, ядро запускает на "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "6806"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " прокси для расширений браузера. При "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--fixed-port=false"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " укажите в расширениях порт основного сервера. Порты основного сервера и службы публикации при этом не меняются."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-t9nj3bh",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-t9nj3bh",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--safe-mode"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261226081200-ec9fphq",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-ec9fphq",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Параметр "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--safe-mode"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " помогает найти причину неполадок интерфейса. Он отключает плагины и фрагменты кода, возвращает стандартную тему и значки. Изменения сохраняются после обычного перезапуска. См. раздел о "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261226081200-vlhrlpj",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "безопасном режиме"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		}

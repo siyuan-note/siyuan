@@ -6,64 +6,20 @@
 		"id": "20260614104322-shrqj15",
 		"title": "網路代理",
 		"type": "doc",
-		"updated": "20261211132203"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20260614104332-dq69z7p",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260614104332-dq69z7p",
-				"updated": "20261211132203"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "概述"
-				}
-			]
-		},
-		{
-			"ID": "20260614104332-7gg85hg",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260614104332-7gg85hg",
-				"updated": "20261211132203"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "如果所在網路需要透過代理伺服器存取外部服務，可以在思源填入代理位址。"
-				}
-			]
-		},
-		{
-			"ID": "20260614104332-ojj5e46",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260614104332-ojj5e46",
-				"updated": "20261128160200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "設定方式"
-				}
-			]
-		},
 		{
 			"ID": "20260614104332-ai09rt7",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614104332-ai09rt7",
-				"updated": "20261016112115"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "到 "
+					"Data": "在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -99,159 +55,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 選擇連線方式。"
-				}
-			]
-		},
-		{
-			"ID": "20260614104332-3skahri",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260614104332-3skahri",
-				"updated": "20261128160200"
-			},
-			"Children": [
-				{
-					"ID": "20260614104332-9ixe357",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614104332-9ixe357",
-						"updated": "20261016112115"
-					},
-					"Children": [
-						{
-							"ID": "20260614104332-l69p8fd",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614104332-l69p8fd",
-								"updated": "20261016112115"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "如果選「直接連接」或「使用系統代理」，無需填寫主機和埠。手動設定時可選 HTTP、HTTPS 或 SOCKS5"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260614104332-diqg6fh",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614104332-diqg6fh",
-						"updated": "20260614104332"
-					},
-					"Children": [
-						{
-							"ID": "20260614104332-bwnmuvh",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614104332-bwnmuvh",
-								"updated": "20260614104332"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "主機"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 填代理伺服器的 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "IP"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "。需要認證時，按 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "使用者名稱:密碼@IP"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 的格式填寫"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260614104332-yh5ktoz",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614104332-yh5ktoz",
-						"updated": "20260614104332"
-					},
-					"Children": [
-						{
-							"ID": "20260614104332-n16c23g",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614104332-n16c23g",
-								"updated": "20260614104332"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "連接埠"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 填代理伺服器提供的連接埠號"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20260614104332-wt5rf88",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260614104332-wt5rf88",
-				"updated": "20261128160020"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在思源裡更改設定後，確認即可生效。如果改的是 macOS 的系統代理，需要重新啟動核心，或在思源裡切換到其他代理模式，再切回系統代理。"
-				}
-			]
-		},
-		{
-			"ID": "20260614104332-uhwyd7m",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260614104332-uhwyd7m",
-				"updated": "20261016112115"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "作用範圍"
+					"Data": " 可為思源單獨指定代理伺服器。匯出設定時不會包含代理資訊，匯入設定也會保留目前的代理設定。"
 				}
 			]
 		},
@@ -260,135 +64,21 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614104332-ownl7lh",
-				"updated": "20260614104332"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "以下功能會使用思源的代理設定。"
-				}
-			]
-		},
-		{
-			"ID": "20260614104332-jcedjvg",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260614104332-jcedjvg",
-				"updated": "20261016112115"
-			},
-			"Children": [
-				{
-					"ID": "20260614104332-qqwelly",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614104332-qqwelly",
-						"updated": "20260614104332"
-					},
-					"Children": [
-						{
-							"ID": "20260614104332-mrexg7w",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614104332-mrexg7w",
-								"updated": "20260614104332"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "雲端同步和資料備份"
-								}
-							]
-						}
-					]
+					"Data": "雲端同步、資料備份、更新檢查和 AI 請求等會使用思源的代理設定。外部瀏覽器、外掛程式和透過 "
 				},
 				{
-					"ID": "20260614104332-47oabr9",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614104332-47oabr9",
-						"updated": "20260614104332"
-					},
-					"Children": [
-						{
-							"ID": "20260614104332-irtel28",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614104332-irtel28",
-								"updated": "20260614104332"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "版本更新檢查"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "stdio"
 				},
 				{
-					"ID": "20260614104332-h46lyt3",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614104332-h46lyt3",
-						"updated": "20260614104332"
-					},
-					"Children": [
-						{
-							"ID": "20260614104332-959iune",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614104332-959iune",
-								"updated": "20260614104332"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "AI 功能請求"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260614104332-pg3xiur",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614104332-pg3xiur",
-						"updated": "20261016112115"
-					},
-					"Children": [
-						{
-							"ID": "20260614104332-ewwgxf4",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614104332-ewwgxf4",
-								"updated": "20261016112115"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "其他由思源代為傳送的網路請求。外部瀏覽器、外掛程式和透過 stdio 啟動的程式可能使用各自的代理設定"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": " 啟動的程式可能使用各自的代理設定。"
 				}
 			]
 		},
@@ -397,7 +87,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128160020-nbqjlkg",
-				"updated": "20261128160020"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -408,105 +98,89 @@
 			"HeadingLevel": 2
 		},
 		{
-			"ID": "20261128160020-5xgq4fr",
-			"Type": "NodeList",
-			"ListData": {},
+			"ID": "20261016112115-6yyf4an",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261128160020-5xgq4fr",
-				"updated": "20261128160020"
+				"id": "20261016112115-6yyf4an",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"ID": "20261016112115-rt8undd",
-					"Type": "NodeListItem",
-					"Properties": {
-						"id": "20261016112115-rt8undd",
-						"updated": "20261128160200"
-					},
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Children": [
-						{
-							"ID": "20261016112115-6yyf4an",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261016112115-6yyf4an",
-								"updated": "20261128160200"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "系統代理模式可讀取 Windows、macOS 和 Linux（GNOME、KDE）的手動代理設定。Linux 和 macOS 優先使用核心啟動時的代理環境變數。其他平臺只使用啟動時的環境變數。不支援 PAC 自動配置，也不支援 Windows 和 macOS 的自動檢測"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "選擇 "
 				},
 				{
-					"ID": "20261022120655-wdl5gm4",
-					"Type": "NodeListItem",
-					"Properties": {
-						"id": "20261022120655-wdl5gm4",
-						"updated": "20261128160200"
-					},
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Children": [
-						{
-							"ID": "20261022120655-sjevvj7",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261022120655-sjevvj7",
-								"updated": "20261128160200"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "macOS 支援手動設定 HTTP、HTTPS 和 SOCKS5。例外清單可填 IP 位址、CIDR 網段（如 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "169.254/16"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "）、網域、以 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "*."
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 開頭的網域或 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "10.*"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 這樣的 IPv4 字首。不支援「排除簡單主機名」和其他通配方式，請逐項填寫。思源會把清單轉換為 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "NO_PROXY"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 規則。讀取或轉換失敗時仍使用核心啟動時的代理環境"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "使用系統代理"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 時，思源可讀取 Windows、macOS 和 Linux（GNOME、KDE）的手動代理設定。Linux 和 macOS 優先使用核心啟動時的代理環境變數，其他未列出的平台只使用啟動時的環境變數。不支援 PAC 自動設定和 Windows、macOS 的自動偵測。"
+				}
+			]
+		},
+		{
+			"ID": "20261022120655-sjevvj7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261022120655-sjevvj7",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "macOS 支援手動設定 HTTP、HTTPS 和 SOCKS5。例外清單支援 IP、CIDR 網段（如 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "169.254/16"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）、網域、以 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "*."
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 開頭的網域和 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "10.*"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 這類 IPv4 前綴。不支援「排除簡單主機名稱」及其他萬用字元，請逐項填寫。若讀取設定或轉換 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "NO_PROXY"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 規則失敗，思源會沿用核心啟動時的代理環境。"
+				}
+			]
+		},
+		{
+			"ID": "20260614104332-wt5rf88",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260614104332-wt5rf88",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "變更 macOS 系統代理後，請重新啟動核心，或在思源中切換到其他代理模式後再切回系統代理。"
 				}
 			]
 		}

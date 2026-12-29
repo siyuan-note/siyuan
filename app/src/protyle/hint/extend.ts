@@ -30,7 +30,7 @@ import {getOrderedListStart, updateListOrder} from "../wysiwyg/list";
 import {escapeHtml, escapeSearchHighlight, stripSearchMark} from "../../util/escape";
 import {zoomOut} from "../../menus/protyle";
 import {hideElements} from "../ui/hideElements";
-import {genAssetHTML} from "../../asset/renderAssets";
+import {genAssetHTML, getAssetInsertType} from "../../asset/renderAssets";
 import {unicode2Emoji} from "../../emoji";
 import {getAVBindingCandidateSubtype} from "../render/av/cellValue";
 import {addWidgetCacheVersion} from "../util/widgetCache";
@@ -49,7 +49,7 @@ import {
     isBuiltinInlineStyleVisible,
     TBuiltinInlineStyleID,
 } from "../toolbar/inlineStyle";
-import {buildSemanticInlineHTML} from "../util/inlineElementMarker";
+import {newTagHTML, tagHintText} from "../util/tagReference";
 import {getHostCapabilities} from "../../util/hostCapabilities";
 import {areProtylePluginExtensionsEnabled} from "../runtimeCapabilities";
 import {
@@ -173,8 +173,6 @@ export const getBuiltinSlashMenuItems = (protyle: IProtyle): IHintData[] => {
         !isEncryptedBox(protyle.notebookId) ?
         FLASHCARD_SLASH_TYPES.map(({id, label, mode}) => ({
             id, filter: [window.siyuan.languages[label], window.siyuan.languages.riffCard, "flashcard"],
-            description: mode === "qa" ? window.siyuan.languages.flashcardQASlash :
-                mode === "multiLineSteps" ? window.siyuan.languages.flashcardMultiLineSlash : undefined,
             value: "flashcard:" + mode,
             icon: "iconRiffCard",
         })) : []), {
@@ -657,9 +655,9 @@ export const hintTag = (key: string, protyle: IProtyle): IHintData[] => {
         const dataList: IHintData[] = [];
         let hasKey = false;
         response.data.tags.forEach((item: string) => {
-            const value = item.replace(/<mark>/g, "").replace(/<\/mark>/g, "");
+            const value = tagHintText(item);
             dataList.push({
-                value: buildSemanticInlineHTML("tag", value),
+                value: newTagHTML(protyle, value),
                 html: `<div class="b3-list-item__text">${item}</div>`,
             });
             if (value === response.data.k) {
@@ -668,7 +666,7 @@ export const hintTag = (key: string, protyle: IProtyle): IHintData[] => {
         });
         if (response.data.k && !hasKey) {
             dataList.splice(0, 0, {
-                value: buildSemanticInlineHTML("tag", response.data.k),
+                value: newTagHTML(protyle, response.data.k),
                 html: `<div class="b3-list-item__text">${window.siyuan.languages.newTag} <mark>${escapeHtml(response.data.k)}</mark></div>`,
             });
             if (dataList.length > 1) {
@@ -1013,9 +1011,10 @@ export const hintRenderWidget = (value: string, protyle: IProtyle) => {
 
 export const hintRenderAssets = (value: string, protyle: IProtyle) => {
     focusByRange(protyle.toolbar.range);
-    const type = getAssetExtension(value).toLowerCase();
+    const extension = getAssetExtension(value);
+    const type = getAssetInsertType(extension.toLowerCase(), protyle, hasClosestBlock(protyle.toolbar.range.startContainer));
     const filename = value.startsWith("assets/") ? getAssetName(value) : value;
-    insertHTML(genAssetHTML(type, value, filename, value.startsWith("assets/") ? filename + type : value), protyle);
+    insertHTML(genAssetHTML(type, value, filename, value.startsWith("assets/") ? filename + extension : value), protyle);
     hideElements(["util"], protyle);
 };
 

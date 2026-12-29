@@ -415,10 +415,17 @@ const prepareAgentTurnPresentation = (entries: AgentHistoryEntry[]): AgentHistor
                 });
                 pending = [];
             };
+            // 只有工具调用而没有正文时也要保留交互边界，避免把写入和快照合并到前一轮的思考卡片。
+            const interactionRounds = new Set(prepared.filter(entry => entry.roundID &&
+                (entry.type === "confirm" || entry.type === "question" || entry.type === "snapshot"))
+                .map(entry => entry.roundID));
             for (const item of synthetic) {
+                const interactive = interactionRounds.has(item.entry.roundID);
+                if (interactive) {
+                    flushPending();
+                }
                 pending.push(item);
-                // 实时界面会在模型输出正文后结束当前思考卡片，恢复时沿用同一边界保持思考与正文配套。
-                if (item.entry.content?.trim()) {
+                if (interactive || item.entry.content?.trim()) {
                     flushPending();
                 }
             }

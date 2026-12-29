@@ -25,7 +25,7 @@ func newRPCCancellationTestPlugin(t *testing.T) *KernelPlugin {
 	ctx, cancel := context.WithCancel(context.Background())
 	p := &KernelPlugin{
 		Petal: &model.Petal{Name: "rpc-cancellation"}, context: ctx, cancel: cancel,
-		runtime: eventloop.NewEventLoop(), sockets: map[*gws.Conn]bool{},
+		runtime: eventloop.NewEventLoop(), sockets: map[*gws.Conn]*rpcSocket{},
 	}
 	p.worker.Start(p.runtime)
 	p.runtime.Start()
@@ -37,6 +37,11 @@ func newRPCCancellationTestPlugin(t *testing.T) *KernelPlugin {
 		GetManager().plugins.Delete(p.Name)
 	})
 	return p
+}
+
+// callRpcMethod 调用 RPC 方法并等待结果。
+func (p *KernelPlugin) callRpcMethod(ctx context.Context, method string, params any) (any, *JsonRpcError) {
+	return p.startRpcMethod(ctx, method, params, false)()
 }
 
 func rpcCancellationTestRun(t *testing.T, p *KernelPlugin, executor TaskExecutor) {

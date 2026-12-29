@@ -156,8 +156,15 @@ export class AgentRunController<TState> {
     }
 
     async handleEvent(run: ManagedAgentRun<TState>, event: ISSEResult) {
+        if (event.type === "browser_capability_call" && (run.stopping || run.watching || run.controller.signal.aborted)) {
+            return;
+        }
         if (event.type === "turn") {
             run.turnID = event.turnID;
+        }
+        if (event.type === "interaction_closed") {
+            this.removeInteraction(run.sessionID, "confirm", event.id);
+            this.removeInteraction(run.sessionID, "question", event.id);
         }
         if (event.type === "tool_result") {
             run.pendingInteractions = run.pendingInteractions.filter(pending => pending.type === "confirm" ?
@@ -198,7 +205,7 @@ export class AgentRunController<TState> {
         }
         this.view.completed(run);
         this.view.changed();
-        if (detached) {
+        if (detached && !run.disconnected) {
             this.view.finishedDetached(run, attached);
         }
     }

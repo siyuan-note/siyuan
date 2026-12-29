@@ -6,7 +6,7 @@
 		"id": "20201227194925-7ipoiv6",
 		"title": "内核 API",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -14,12 +14,23 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024161816-bx2hbeo",
-				"updated": "20261024161816"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "脚本和外部工具可以通过 HTTP 接口读写思源的文档、内容块和资源文件。调用前请启动思源，并按接口要求提供 API Token。"
+					"Data": "脚本和外部工具可以通过 HTTP 接口读写文档、内容块和资源文件。请先启动思源，按"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20201004184819-nj8ibyg",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "在浏览器上使用"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "中的说明获取访问地址。"
 				}
 			]
 		},
@@ -28,12 +39,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201155052-fpj2pwz",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "要检查连接，可以在浏览器里打开思源的访问地址，在主机名和端口号后加上 "
+					"Data": "在访问地址后加上 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -42,7 +53,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。返回结果中的 "
+					"Data": "，返回结果中的 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -51,7 +62,75 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 就是当前内核版本。更多接口和参数见下方文档。"
+					"Data": " 就是内核版本。这个接口无需令牌，只能用来检查连接。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-ounx5oh",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-ounx5oh",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "需要鉴权时，从 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "设置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "鉴权"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "登录与令牌"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "API token"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 获取令牌，在请求头中填写 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "Authorization: Token &lt;令牌&gt;"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，将 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "&lt;令牌&gt;"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 替换为实际值。令牌具有管理员权限，请勿写入公开脚本、链接或日志。"
 				}
 			]
 		},

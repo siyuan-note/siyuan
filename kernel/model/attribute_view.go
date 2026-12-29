@@ -7108,49 +7108,30 @@ func removeAttributeViewBlock(srcIDs []string, avID, blockID string, tx *Transac
 		logging.LogErrorf("get history dir failed: %s", err)
 		return
 	}
-	blockIDs := treenode.GetMirrorAttrViewBlockIDs(avID)
-	carrierBoxID, exact, _ := resolveAttributeViewCarrierBoxID(blockID)
-	if boxID, scoped := attrView.StorageContext(); scoped {
-		carrierBoxID, exact = boxID, true
-	}
-	for _, mirrorBlockID := range blockIDs {
-		if exact {
-			mirrorBoxID, mirrorExact, resolveErr := resolveAttributeViewCarrierBoxID(mirrorBlockID)
-			if nil != resolveErr || !mirrorExact || mirrorBoxID != carrierBoxID {
-				continue
-			}
-		}
-		tree := trees[mirrorBlockID]
-		if nil == tree {
-			tree, _ = LoadTreeByBlockID(mirrorBlockID)
-		}
-		if nil == tree {
-			continue
-		}
-
+	// 文档历史按同一时间戳渲染其中的所有数据库。没有镜像块时也保留被修改数据库自身的历史。
+	_, avBoxID := attrView.StoragePath()
+	avIDs := map[string]bool{avID: true}
+	for _, tree := range attributeViewRefCarrierTrees(avID, avBoxID) {
 		historyPath := filepath.Join(historyDir, tree.Box, tree.Path)
 		absPath := filepath.Join(util.DataDir, tree.Box, tree.Path)
 		if err = filelock.Copy(absPath, historyPath); err != nil {
 			logging.LogErrorf("backup [path=%s] to history [%s] failed: %s", absPath, historyPath, err)
 			return
 		}
+		for _, node := range tree.Root.ChildrenByType(ast.NodeAttributeView) {
+			avIDs[node.AttributeViewID] = true
+		}
 	}
 
-	var srcAvPath string
-	if exact {
-		srcAvPath, _ = av.FindAttributeViewPathInBox(avID, carrierBoxID)
-	} else {
-		srcAvPath, _ = av.FindAttributeViewPath(avID)
-	}
-	if srcAvPath == "" {
-		return
-	}
-	destAvPath := filepath.Join(historyDir, "storage", "av", avID+".json")
-	if exact && "" != carrierBoxID {
-		destAvPath = filepath.Join(historyDir, carrierBoxID, "storage", "av", avID+".json")
-	}
-	if copyErr := filelock.Copy(srcAvPath, destAvPath); nil != copyErr {
-		logging.LogErrorf("copy av [%s] failed: %s", srcAvPath, copyErr)
+	for id := range avIDs {
+		srcAvPath, _ := av.FindAttributeViewPathInBox(id, avBoxID)
+		if srcAvPath == "" {
+			continue
+		}
+		destAvPath := boundAttributeViewHistoryPath(historyDir, avBoxID, id)
+		if copyErr := filelock.Copy(srcAvPath, destAvPath); nil != copyErr {
+			logging.LogErrorf("copy av [%s] failed: %s", srcAvPath, copyErr)
+		}
 	}
 
 	indexHistoryDir(filepath.Base(historyDir), util.NewLute())

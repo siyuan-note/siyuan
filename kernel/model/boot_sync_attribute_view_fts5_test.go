@@ -36,6 +36,7 @@ func TestBootSyncAttributeViewIndex(t *testing.T) {
 		return
 	}
 	fixture, _, _, _ := prepareAssetDownloadDocumentTest(t)
+	openSyncTestBox(t, fixture.box)
 	setupAttributeViewRefI18n(t)
 	util.QueueDir = filepath.Join(util.TempDir, "queue")
 	util.DBPath = filepath.Join(util.TempDir, util.DBName)

@@ -17,7 +17,7 @@ var previewAdvancedFlashcardSource = contractHandler(apicontract.PreviewAdvanced
 		if err != nil {
 			return apicontract.Failure[apicontract.FlashcardV2AdvancedPreviewData](-1, err.Error())
 		}
-		result, err := model.PreviewFlashcardV2AdvancedSource(c.Request.Context(), request)
+		result, err := model.PreviewFlashcardV2AdvancedSource(c.Request.Context(), request, input.PendingInlineOcclusionIDs...)
 		if err != nil {
 			return apicontract.Failure[apicontract.FlashcardV2AdvancedPreviewData](-1, err.Error())
 		}

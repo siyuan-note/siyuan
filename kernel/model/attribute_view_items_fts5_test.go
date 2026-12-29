@@ -242,6 +242,53 @@ func testAttributeViewItemsMissingSourceUndoRedo(t *testing.T, mode string) {
 	}
 }
 
+func TestAttributeViewItemRemovalArchivesAllDocumentDatabases(t *testing.T) {
+	fixture, changed, op, _ := setupAttributeViewItemsTest(t, false)
+	other := av.NewAttributeView(ast.NewNodeID())
+	other.Name = "Before"
+	if err := av.SaveAttributeView(other); err != nil {
+		t.Fatal(err)
+	}
+	op.BlockID = ast.NewNodeID()
+	tree := newAttributeViewRefCarrierTestTree(fixture.box.ID, ast.NewNodeID(), changed.ID, op.BlockID, ast.NewNodeID())
+	node := &ast.Node{Type: ast.NodeAttributeView, ID: ast.NewNodeID(), AttributeViewID: other.ID, AttributeViewType: "table"}
+	node.SetIALAttr("id", node.ID)
+	tree.Root.AppendChild(node)
+	if _, err := filesys.WriteTree(tree); err != nil {
+		t.Fatal(err)
+	}
+	treenode.UpsertBlockTree(tree)
+	av.BatchUpsertBlockRel(tree.Root.ChildrenByType(ast.NodeAttributeView))
+
+	if err := PerformTxSync(&Transaction{DoOperations: []*Operation{op}}); err != nil {
+		t.Fatal(err)
+	}
+	sql.FlushHistoryQueue()
+	created, _, _ := FullTextSearchHistory(tree.ID, tree.Box, HistoryOpUpdate, HistoryTypeDocID, 1)
+	if len(created) != 1 {
+		t.Fatalf("expected one document history after removing rows, got %v", created)
+	}
+	other.Name = "After"
+	if err := av.SaveAttributeView(other); err != nil {
+		t.Fatal(err)
+	}
+	render := func(id string) *av.AttributeView {
+		t.Helper()
+		_, archived, err := RenderHistoryAttributeView(id, "", "", "", 1, -1, nil, created[0])
+		if err != nil {
+			t.Fatalf("render database %s in document history: %v", id, err)
+		}
+		return archived
+	}
+	wantRows := len(changed.GetBlockKeyValues().Values) - len(op.SrcIDs)
+	if got := render(changed.ID); got.GetBlockValue(op.SrcIDs[0]) != nil || len(got.GetBlockKeyValues().Values) != wantRows {
+		t.Fatal("history did not capture the remaining rows")
+	}
+	if got := render(other.ID); got.Name != "Before" {
+		t.Fatalf("history used the current database name %q", got.Name)
+	}
+}
+
 func TestAttributeViewItemsUndoRedo(t *testing.T) {
 	for _, bound := range []bool{false, true} {
 		name := "detached"
@@ -581,6 +628,13 @@ func TestAttributeViewItemsEncryptedReplay(t *testing.T) {
 	if err := PerformTxSync(tx); err != nil {
 		t.Fatal(err)
 	}
+	history, err := filepath.Glob(boundAttributeViewHistoryPath(filepath.Join(util.HistoryDir, "*-update"), boxID, original.ID))
+	if err != nil || len(history) != 1 {
+		t.Fatalf("missing encrypted database history without a carrier: %v, %v", history, err)
+	}
+	if data, err := os.ReadFile(history[0]); err != nil || !util.IsCiphertext(data) {
+		t.Fatalf("database history was not stored as ciphertext: %v", err)
+	}
 	replay := &Transaction{DoOperations: cloneOperations(tx.UndoOperations), isReplay: true}
 	if err := PerformTxSync(replay); err != nil {
 		t.Fatal(err)
@@ -632,6 +686,8 @@ func setupAttributeViewItemsTest(t *testing.T, bound bool) (*fileOperationTestFi
 	t.Helper()
 	fixture := setupStructureTransactionTest(t)
 	setupFoldTransactionDatabase(t, fixture)
+	// 收集标签和恢复绑定行都会排队刷新数据库来源。等下方的事务清理结束后，再取消定时器并切换工作空间。
+	resetMemoryEventQueues(t)
 	oldLang, oldAVLangs, oldUndoLog := util.Lang, util.AttrViewLangs, GlobalUndoLog
 	util.Lang = "en"
 	util.AttrViewLangs = map[string]map[string]any{"en": {"key": "Key", "select": "Select", "table": "Table"}}

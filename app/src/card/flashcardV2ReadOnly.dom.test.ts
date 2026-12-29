@@ -34,7 +34,8 @@ const browserCase = async (source: string, luteSource: string, reviewCSS: string
         return exports;
     };
     const {makeFlashcardV2ContentReadOnly: protect, prepareFlashcardV2Reveal, flashcardV2ReferenceHTML,
-        selectFlashcardV2References, renderFlashcardV2AnkiTemplate, prepareFlashcardV2AnkiLayout, createFlashcardV2TemplateStyle} =
+        selectFlashcardV2References, renderFlashcardV2AnkiTemplate, prepareFlashcardV2AnkiLayout, createFlashcardV2TemplateStyle,
+        prepareFlashcardV2TypedAnswers} =
         load(source, {"../util/escape": {escapeAttr: String}, "./flashcardV2Contract": load(tabsModules.contract)}) as typeof import("./flashcardV2Render");
     for (const label of ["front", "back", "context", "explanation"]) {
         const surface = mount();
@@ -122,6 +123,17 @@ const browserCase = async (source: string, luteSource: string, reviewCSS: string
     const mode = {} as typeof import("./flashcardMode");
     new Function("exports", modeSource)(mode);
     new Function("exports", "module", purifySource)(undefined, undefined);
+    const typed = document.createElement("div");
+    typed.innerHTML = '<input data-flashcard-type-answer value="111">';
+    const [typedResult] = prepareFlashcardV2TypedAnswers(typed, {
+        card: {id: "card", variantKey: "typed"},
+        source: {sourceType: "typed-answer", generationConfig: {}},
+        references: [{entityID: "answer", entityType: "block", role: "answer:1", sort: 0}],
+        template: {answerMode: "typed"},
+    }, {answer: "<span>111&#8203;</span>"}).check();
+    check.equal(typedResult.correct, true);
+    check.equal(typed.querySelector(".card__v2-answer-result--correct .card__v2-answer-diff").textContent, "111");
+
     const anki = {
         card: {id: "card", variantKey: "anki-card:1"},
         source: {sourceType: "anki"},
@@ -132,6 +144,14 @@ const browserCase = async (source: string, luteSource: string, reviewCSS: string
             backSpec: {type: "anki", markup: '{{FrontSide}}<audio controls="controls" src="https://example.org/audio.mp3"></audio>'},
         },
     };
+    typed.innerHTML = '<input data-anki-type-answer="sound" value="👩‍💻a\u200cb">';
+    const [ankiResult] = prepareFlashcardV2TypedAnswers(typed, anki, {clip: "👩‍💻a\u200db"}).check();
+    check.equal(ankiResult.correct, false);
+    check.equal(ankiResult.diff.find(part => part.type === "missing").value, "\u200d");
+    check.equal(typed.querySelector(".card__v2-answer-diff--extra").textContent, "[U+200C]");
+    check.equal(typed.querySelector(".card__v2-answer-diff--missing").textContent, "[U+200D]");
+    check.equal(typed.querySelector(".card__v2-answer-result--incorrect .card__v2-answer-diff").textContent, "👩‍💻a[U+200C][U+200D]b");
+
     const fields = {clip: '<audio controls="controls" src="assets/anki-test.mp3" onplay="alert(1)"></audio>'};
     const questionHTML = renderFlashcardV2AnkiTemplate(anki, "front", fields);
     const answerHTML = renderFlashcardV2AnkiTemplate(anki, "back", fields, questionHTML);
@@ -308,6 +328,22 @@ const browserCase = async (source: string, luteSource: string, reviewCSS: string
     check.deepEqual(spans.map(span => span.inert), [false, false, true, false, false]);
     check.equal(ordered.revealNext(), true);
     check.ok(spans.every(span => !span.inert && !span.className));
+
+    const legacy = '<span data-type="strong" data-occlusion-id="a">visible</span>';
+    cloze.innerHTML = legacy + mark("a", "answer", "white") + legacy + mark("b", "长期", "red") + mark("c", "的", "white");
+    const progressive = prepareFlashcardV2Reveal(cloze, {
+        ...model, card: {...model.card, variantData: {mode: "progressive", stepID: "first"}},
+        source: {sourceType: "ordered", generationConfig: {steps: [
+            {id: "first", displayOrder: 0, occlusionIDs: ["a"]},
+            {id: "second", displayOrder: 1, occlusionIDs: ["b", "c"]},
+        ]}},
+    });
+    const parts = [...cloze.querySelectorAll("span")];
+    check.deepEqual(parts.map(part => part.inert), [false, true, false, true, true]);
+    check.ok(parts[3].classList.contains("card__v2-occlusion--join-end"));
+    check.ok(parts[4].classList.contains("card__v2-occlusion--join-start"));
+    check.equal(progressive.revealNext(), true);
+    check.deepEqual(parts.map(part => part.inert), [false, false, false, true, true]);
 
     const context = document.createElement("div");
     layout.append(context);

@@ -7,7 +7,7 @@ import {openLink} from "../../editor/openLink";
 import {sendAppSetting} from "./appRuntime";
 import {getHostCapabilities} from "../../util/hostCapabilities";
 import {openChangelog} from "../../boot/openChangelog";
-import {writeClipboardData} from "../../protyle/util/compatibility";
+import {isInIOS, writeClipboardData} from "../../protyle/util/compatibility";
 import {showMessage} from "../../dialog/message";
 /// #if !BROWSER
 import {ipcRenderer} from "electron";
@@ -236,6 +236,7 @@ const mountAboutVersionSlot = (root: HTMLElement) => {
 const registerAboutInfoGroup = (tab: SettingTabBuilder) => {
     const group = tab.group("info", "");
     const motto = "会泽百家 至公天下";
+    const showSponsor = !isInIOS();
 
     group.slot({
         key: "aboutLogo",
@@ -244,7 +245,7 @@ const registerAboutInfoGroup = (tab: SettingTabBuilder) => {
             window.siyuan.languages.slogan,
             window.siyuan.languages.about1,
             window.siyuan.languages.feedback,
-            window.siyuan.languages.sponsor,
+            ...(showSponsor ? [window.siyuan.languages.sponsor] : []),
             motto,
         ],
         html: () => `<div class="fn__flex b3-label config-item">
@@ -261,13 +262,13 @@ const registerAboutInfoGroup = (tab: SettingTabBuilder) => {
         <div class='fn__hr'></div>
         ${window.siyuan.languages.about1}${window.siyuan.config.system.container === "harmony" ? ` • ${window.siyuan.languages.feedback} 845765@qq.com` : ""}
     </div>
-    <div class="fn__space"></div>
+    ${showSponsor ? `<div class="fn__space"></div>
     <div class="fn__flex-center fn__size200">
         <button id="sponsorBtn" class="b3-button b3-button--pink fn__block">
             ${Constants.SIYUAN_IMAGE_SPONSOR}
             ${window.siyuan.languages.sponsor}
         </button>
-    </div>
+    </div>` : ""}
 </div>`,
         afterMount: (root) => {
             root.querySelector("#sponsorBtn")?.addEventListener("click", () => {

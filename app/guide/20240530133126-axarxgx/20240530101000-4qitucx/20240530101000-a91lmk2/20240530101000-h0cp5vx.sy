@@ -7,7 +7,7 @@
 		"id": "20240530101000-h0cp5vx",
 		"title": "検索から除外",
 		"type": "doc",
-		"updated": "20261201183337"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -17,7 +17,7 @@
 			"Properties": {
 				"ID": "20240530101000-eud1jvp",
 				"id": "20240530101000-r8fnyhr",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -42,33 +42,54 @@
 			]
 		},
 		{
+			"ID": "20261226081200-l43opyo",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-l43opyo",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "ここでのルールは検索結果にだけ適用されます。索引から外す場合は "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240530101000-mrlr6e9",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "インデックスから除外"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "、ノートへのアクセスを制限する場合は "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260907120000-cryja01",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "暗号化ノートブック"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を参照してください。"
+				}
+			]
+		},
+		{
 			"ID": "20240530101000-62fpa7t",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"ID": "20240530101000-r7bkwtd",
 				"id": "20240530101000-62fpa7t",
-				"updated": "20261201183337"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "使い方"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-r72s0bl",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-5aaijh2",
-				"id": "20240530101000-r72s0bl",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "絞り込みたい検索に応じて、次のファイルを開くか新規作成します。"
+					"Data": "検索の除外条件を設定する"
 				}
 			]
 		},
@@ -178,12 +199,12 @@
 			"Properties": {
 				"ID": "20240530101000-efd7z58",
 				"id": "20240530101000-ga5amb3",
-				"updated": "20261201183337"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "隠したい範囲に合う例を1つ選び、パスまたは ID を自分のものに置き換えて、該当する設定ファイルにその1行を貼り付けます。各行は独立した SQL の絞り込み条件です。複数行を書くと "
+					"Data": "設定ファイルの各行に完結した SQL の絞り込み条件を一つずつ書きます。複数の条件は "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -192,7 +213,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " で結合され、すべての条件が適用されます。"
+					"Data": " で結合されます。"
 				}
 			]
 		},
@@ -392,12 +413,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240530101000-lmzi6qj",
-				"updated": "20261201183337"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "保存してから約 30 秒で反映されます。再表示するには該当するルールを削除して保存します。"
+					"Data": "保存してから約 30 秒で反映されます。"
 				}
 			]
 		},

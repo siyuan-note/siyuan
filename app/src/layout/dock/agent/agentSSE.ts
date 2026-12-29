@@ -1,3 +1,4 @@
+import type {AgentSessionRun} from "./AgentSessionRuns";
 import type {AIReference} from "../../../types/api";
 import {fetchWithAppId} from "../../../util/fetchWithAppId";
 import {buildAgentConfirmEvent, IToolEffects} from "./agentConfirmEvent";
@@ -21,6 +22,10 @@ export interface BuiltinAgentTitleScope {
 export type {IToolEffects} from "./agentConfirmEvent";
 
 export type ISSEResult = {
+    type: "interaction_closed";
+    id: string;
+    status: string;
+} | {
     type: "turn";
     turnID: string;
 } | {
@@ -67,6 +72,7 @@ export type ISSEResult = {
     tokenBreakdown: Record<string, number>;
     cachedTokens: number;
     contextLimit: number;
+    compactionThreshold?: number;
 } | {
     type: "retry";
     attempt: number;
@@ -116,6 +122,17 @@ export class AgentHttpError extends Error {
     }
 }
 
+export async function watchAgentRun(run: AgentSessionRun, onEvent: (event: ISSEResult) => void | Promise<void>,
+                                    onError: (err: Error) => void | Promise<void>) {
+    if (!run.operationID) {
+        return;
+    }
+    return streamAgentEvents(onEvent, onError, run.controller.signal, run, {
+        sessionID: run.sessionID,
+        operationID: run.operationID,
+    });
+}
+
 export async function fetchAgentSSE(
     message: string,
     language: string,
@@ -144,8 +161,36 @@ export async function fetchAgentSSE(
     userEntryID?: string,
     contentRevision?: number,
     blockHTML?: string,
+    run?: AgentSessionRun,
+): Promise<BuiltinAgentTitleScope | void> {
+    // 已有操作只重订阅。绝不因断流重发用户消息、模型请求或浏览器工具。
+    if (run?.operationID) {
+        return watchAgentRun(run, onEvent, onError);
+    }
+    const body: Record<string, unknown> = {message: message, language: language, references: references};
+    if (sessionID) { body.sessionID = sessionID; }
+    if (model) { body.model = model; }
+    if (reasoningEffort) { body.reasoningEffort = reasoningEffort; }
+    if (regenerate) { body.regenerate = regenerate; }
+    if (editorContext) { body.editorContext = editorContext; }
+    if (frontendCapabilities && frontendCapabilities.length > 0) { body.frontendCapabilities = frontendCapabilities; }
+    if (userEntryID) { body.userEntryID = userEntryID; }
+    if (typeof contentRevision === "number") { body.contentRevision = contentRevision; }
+    if (blockHTML !== undefined) { body.blockHTML = blockHTML; }
+    return streamAgentEvents(onEvent, onError, signal, run, body, {message, model});
+}
+
+async function streamAgentEvents(
+    onEvent: (event: ISSEResult) => void | Promise<void>,
+    onError: (err: Error) => void | Promise<void>,
+    signal: AbortSignal | undefined,
+    run: AgentSessionRun | undefined,
+    body: Record<string, unknown>,
+    chat?: {message: string; model?: string},
 ): Promise<BuiltinAgentTitleScope | void> {
     let errorReported = false;
+    const resume = !chat;
+    const model = chat?.model;
     let paidKey: string;
     let paidSession: string;
     let paidSnapshot: string;
@@ -163,7 +208,10 @@ export async function fetchAgentSSE(
         }
     };
     const abortOnAccountChange = () => {
-        if (paidSession !== getBuiltinAISession()) paidNetwork.abort();
+        if (paidSession !== getBuiltinAISession()) {
+            if (run?.operationID) run.disconnected = true;
+            paidNetwork.abort();
+        }
     };
     const reportError = async (err: Error) => {
         if (errorReported || (paidKey && !canDispatch())) {
@@ -177,17 +225,11 @@ export async function fetchAgentSSE(
         }
     };
     try {
-        const body: Record<string, unknown> = {message: message, language: language, references: references};
-        if (sessionID) { body.sessionID = sessionID; }
-        if (model) { body.model = model; }
-        if (reasoningEffort) { body.reasoningEffort = reasoningEffort; }
-        if (regenerate) { body.regenerate = regenerate; }
-        if (editorContext) { body.editorContext = editorContext; }
-        if (frontendCapabilities && frontendCapabilities.length > 0) { body.frontendCapabilities = frontendCapabilities; }
-        if (userEntryID) { body.userEntryID = userEntryID; }
-        if (typeof contentRevision === "number") { body.contentRevision = contentRevision; }
-        if (blockHTML !== undefined) { body.blockHTML = blockHTML; }
-        if (isBuiltinAIModelID(model)) {
+        if (run && !resume) {
+            run.operationID = genUUID();
+            body.operationID = run.operationID;
+        }
+        if (!resume && isBuiltinAIModelID(model)) {
             paidSession = getBuiltinAISession();
             if (!paidSession || signal?.aborted) throw new BuiltinAISendCancelled();
             paidKey = genUUID();
@@ -197,7 +239,7 @@ export async function fetchAgentSSE(
             body.builtinRequestKey = paidKey;
         }
 
-        const response = await fetchWithAppId("/api/ai/agent/chat", {
+        const response = await fetchWithAppId(resume ? "/api/ai/agent/watchRun" : "/api/ai/agent/chat", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
@@ -208,6 +250,15 @@ export async function fetchAgentSSE(
             signal: paidNetwork?.signal || signal,
         });
 
+        // 代理错误无法证明内核未受理请求。订阅暂时不可用时同样只刷新会话，不重发消息。
+        if (run && (response.status >= 500 || response.status === 408 || (resume && [409, 429].includes(response.status)))) {
+            run.disconnected = true;
+            return;
+        }
+        if (run && !resume && !response.headers.get("X-SiYuan-Agent-Operation")) {
+            // 旧内核忽略 operationID，保留原来的停止和恢复行为。
+            run.operationID = undefined;
+        }
         if (!response.ok) {
             if (paidKey) {
                 const failure = await response.json().catch((): null => null);
@@ -287,13 +338,41 @@ export async function fetchAgentSSE(
                 return;
             }
             if (!result) return;
+            if (result.type === "browser_capability_call" && run?.operationID) {
+                // 发起端可能挂起很久，收到缓存事件时另一端可能已经停止了任务。
+                if (resume || run.stopping) return;
+                try {
+                    const claim = await fetchWithAppId("/api/ai/agent/claimBrowserCapability", {
+                        method: "POST",
+                        headers: {"Content-Type": "application/json"},
+                        body: JSON.stringify({sessionID: run.sessionID, operationID: run.operationID, callID: result.callID}),
+                        signal: AbortSignal.timeout(10000),
+                    });
+                    if (!claim.ok || (await claim.json()).code !== 0 || run.stopping || !canDispatch()) return;
+                } catch {
+                    // 无法确认领取结果时保留订阅，等待内核的超时或终止通知。
+                    return;
+                }
+            }
             await onEvent(result);
             done ||= result.type === "done";
             terminalReceived ||= result.type === "done" || result.type === "error" || result.type === "interrupted";
         };
 
+        const readFrame = async () => {
+            if (!run?.operationID) {
+                return reader.read();
+            }
+            // 移动设备唤醒后旧连接可能没有 EOF。连续错过三次心跳后仅关闭本次订阅。
+            const timer = window.setTimeout(() => { void reader.cancel().catch((): void => {}); }, 45000);
+            try {
+                return await reader.read();
+            } finally {
+                window.clearTimeout(timer);
+            }
+        };
         while (true) {
-            const readResult = await reader.read();
+            const readResult = await readFrame();
             if (readResult.done) {
                 break;
             }
@@ -326,13 +405,17 @@ export async function fetchAgentSSE(
                 }
             }
         }
+        if (!terminalReceived && canDispatch() && run?.operationID) {
+            run.disconnected = true;
+            return;
+        }
         if (!terminalReceived && canDispatch()) {
             await reportError(new Error(window.siyuan.languages._kernel[28]));
         }
         if (done && paidKey && paidSnapshot && canDispatch()) {
             const state = await lookupBuiltinAIRequest(paidKey).catch((): undefined => undefined);
             if (state?.terminal && state.billingState === "SETTLED" && canDispatch()) {
-                return {session: paidSession, snapshotId: paidSnapshot, builtinRequestKey: paidKey + ":title", model, message};
+                return {session: paidSession, snapshotId: paidSnapshot, builtinRequestKey: paidKey + ":title", model, message: chat.message};
             }
         }
     } catch (err) {
@@ -341,6 +424,10 @@ export async function fetchAgentSSE(
             return;
         }
         if (signal?.aborted || paidNetwork?.signal.aborted) return;
+        if (run?.operationID) {
+            run.disconnected = true;
+            return;
+        }
         const e = err as Error;
         if (e.name !== "AbortError") {
             const msg = e.message.toLowerCase();
@@ -365,6 +452,11 @@ export async function fetchAgentSSE(
 
 function buildSSEResult(event: string, data: Record<string, unknown>): ISSEResult | null {
     switch (event) {
+        case "interaction_closed":
+            if (typeof data.id === "string" && typeof data.status === "string") {
+                return {type: "interaction_closed", id: data.id, status: data.status};
+            }
+            return null;
         case "turn":
             return {type: "turn", turnID: data.turnID as string};
         case "content":
@@ -413,6 +505,7 @@ function buildSSEResult(event: string, data: Record<string, unknown>): ISSEResul
                 tokenBreakdown: (data.tokenBreakdown as Record<string, number>) || {},
                 cachedTokens: (data.cachedTokens as number) || 0,
                 contextLimit: (data.contextLimit as number) || 0,
+                compactionThreshold: (data.compactionThreshold as number) || 0,
             };
         case "retry":
             return {

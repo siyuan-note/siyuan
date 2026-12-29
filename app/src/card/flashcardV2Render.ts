@@ -107,6 +107,7 @@ interface ITypedAnswerGenerationConfig extends IFlashcardV2AnswerCheckConfig {
 }
 
 export interface IFlashcardV2RenderModel {
+    hiddenAnkiFields?: ReadonlySet<string>;
     ratingIntervals?: Record<string, string>;
     card: {
         id: string;
@@ -191,9 +192,15 @@ const isFlashcardV2ContextPolicy = (value: unknown): value is IFlashcardV2Render
 const isFlashcardV2PluginData = (value: unknown): value is IFlashcardV2RenderModel["source"]["pluginData"] =>
     isFlashcardV2Object(value) && optionalField(value.textFallback, "string");
 
+export const getHiddenAnkiFields = (hiddenByTemplate: unknown, templateID: string) => {
+    const ids = isFlashcardV2Object(hiddenByTemplate) ? hiddenByTemplate[templateID] : undefined;
+    return new Set(isFlashcardV2Strings(ids) ? ids : []);
+};
+
 // 接口的扩展 JSON 保留原值，内置渲染字段在使用前检查形状。
-export const readFlashcardV2RenderModel = (model: FlashcardV2CardRenderModel): IFlashcardV2RenderModel => ({
+export const readFlashcardV2RenderModel = (model: FlashcardV2CardRenderModel, hiddenByTemplate?: unknown): IFlashcardV2RenderModel => ({
     ...model,
+    hiddenAnkiFields: model.source.sourceType === "anki" ? getHiddenAnkiFields(hiddenByTemplate, model.template.id) : undefined,
     card: {...model.card, variantData: model.card.variantData == null ? undefined :
         readFlashcardV2Payload(model.card.variantData, isFlashcardV2Object)},
     source: {
@@ -216,7 +223,7 @@ export const readFlashcardV2RenderModel = (model: FlashcardV2CardRenderModel): I
 
 export interface IFlashcardV2OcclusionPlan {
     steps: string[][];
-    persistent: string[];
+    persistent: string[][];
 }
 
 export interface IFlashcardV2RevealController {
@@ -402,7 +409,8 @@ const maximumAnswerLength = 2048;
 const maximumDiffLength = 512;
 
 const normalizeFlashcardV2Answer = (value: string, config: IFlashcardV2AnswerCheckConfig) => {
-    let normalized = value.normalize("NFKC");
+    // 在规范化前移除编辑器的零宽空格占位符，保留可能改变文字或表情含义的连接符。
+    let normalized = value.replace(/\u200b/g, "").normalize("NFKC");
     if (config.trimWhitespace !== false) {
         normalized = normalized.trim();
     }
@@ -717,8 +725,10 @@ export const renderFlashcardV2AnkiTemplate = (model: IFlashcardV2RenderModel, si
         ALLOWED_URI_REGEXP: flashcardV2TemplateURI,
     });
     const fields = new Map((model.schema?.fields || []).map((field) => [field.name, field.id]));
-    const references = new Map(model.references.filter((reference) => reference.fieldID)
-        .map((reference) => [reference.fieldID, reference]));
+    // 未显示和已删除的字段都按空值处理，条件区段、输入题和普通占位符使用同一规则。
+    const references = new Map(model.references.filter(reference => reference.fieldID &&
+        !model.hiddenAnkiFields?.has(reference.fieldID) && doms[reference.entityID])
+        .map(reference => [reference.fieldID, reference]));
     const renderNodes = (nodes: IAnkiTemplateNode[]): string => nodes.map((node) => {
         if (node.type === "text") {
             return node.value;
@@ -770,7 +780,9 @@ const renderFlashcardV2AnswerResult = (input: HTMLInputElement, result: IFlashca
     result.diff.forEach((part) => {
         const element = document.createElement("span");
         element.className = `card__v2-answer-diff--${part.type}`;
-        element.textContent = part.value;
+        element.textContent = part.type === "equal" ? part.value :
+            part.value.replace(/[\p{Default_Ignorable_Code_Point}\p{Cf}\p{Cc}]/gu, (char) =>
+                `[U+${char.codePointAt(0).toString(16).toUpperCase().padStart(4, "0")}]`);
         diffElement.appendChild(element);
     });
     resultElement.appendChild(diffElement);
@@ -1039,14 +1051,17 @@ export const buildFlashcardV2OcclusionPlan = (model: IFlashcardV2RenderModel): I
             return;
         }
         const current = unique(steps[currentIndex].occlusionIDs);
-        const persistent = unique(steps.slice(currentIndex + 1).flatMap((step) => step.occlusionIDs))
-            .filter((occlusionID) => !current.includes(occlusionID));
+        const persistent = steps.slice(currentIndex + 1).map(step =>
+            step.occlusionIDs.filter(id => !current.includes(id)));
         return {steps: [current], persistent};
     }
 };
 
+// 历史数据可能在取消高亮后仍保留挖空 ID。整块遮挡由引用决定，行内遮挡还必须有标记。
+const inlineOcclusionSelector = 'span[data-type~="mark"][data-occlusion-id]';
+
 const findOcclusionElements = (element: Element, occlusionID: string) => {
-    return [...element.querySelectorAll("[data-flashcard-occlusion-id],[data-occlusion-id]")]
+    return [...element.querySelectorAll(`[data-flashcard-occlusion-id],${inlineOcclusionSelector}`)]
         .filter((item) => (item.getAttribute("data-flashcard-occlusion-id") ||
             item.getAttribute("data-occlusion-id")) === occlusionID);
 };
@@ -1071,7 +1086,7 @@ const joinAdjacentTextOcclusions = (element: Element, steps: string[][]) => {
     // 有序多空会同时遮住后续答案，只连接在同一步揭晓的相邻行内标记。
     const stepByID = new Map<string, string[]>();
     steps.forEach(step => step.forEach(id => stepByID.set(id, step)));
-    const marks = element.querySelectorAll("span[data-occlusion-id]");
+    const marks = element.querySelectorAll(inlineOcclusionSelector);
     marks.forEach((mark, index) => {
         const previous = marks[index - 1];
         if (!previous || mark.previousSibling !== previous) { return; }
@@ -1084,7 +1099,7 @@ const joinAdjacentTextOcclusions = (element: Element, steps: string[][]) => {
 };
 
 const prepareTextOcclusions = (element: Element, plan: IFlashcardV2OcclusionPlan) => {
-    const hidden = unique(plan.steps.flat().concat(plan.persistent))
+    const hidden = unique(plan.steps.concat(plan.persistent).flat())
         .filter((occlusionID) => hideTextOcclusion(element, occlusionID));
     if (hidden.length === 0) {
         return;
@@ -1092,7 +1107,7 @@ const prepareTextOcclusions = (element: Element, plan: IFlashcardV2OcclusionPlan
     const pending = new Set(hidden);
     const steps = plan.steps.map((step) => step.filter((occlusionID) => pending.delete(occlusionID)))
         .filter((step) => step.length > 0);
-    joinAdjacentTextOcclusions(element, steps);
+    joinAdjacentTextOcclusions(element, steps.concat(plan.persistent));
     let index = 0;
     return {
         revealNext: () => {

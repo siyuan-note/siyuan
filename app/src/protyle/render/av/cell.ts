@@ -8,7 +8,7 @@ import {hasClosestByClassName} from "../../util/hasClosest";
 import {canEditAVHost, getAVHost, getAVHostBlockID, getAVHostIdentity, getAVRelationHost} from "./host";
 import {openMenuPanel} from "./openMenuPanel";
 import {updateAttrViewCellAnimation} from "./action";
-import {isNotCtrl} from "../../util/compatibility";
+import {isNotCtrl, writeBlockDOMClipboard, writeText} from "../../util/compatibility";
 import {isDynamicRef, objEquals} from "../../../util/functions";
 import {fetchPost, fetchSyncPost} from "../../../util/fetch";
 import {focusBlock} from "../../util/selection";
@@ -58,6 +58,8 @@ import {
 } from "./batchValue";
 import {createAVDragFillOperation, genAVDragFillValue, rebindAVCellValue} from "./dragFillValue";
 import {
+    getAVRichTextBlockDOM,
+    getAVRichTextLute,
     getAVRichTextPreviewHTML,
     getAVTextCopyContent,
     getAVTextSource,
@@ -561,10 +563,15 @@ export const cellScrollIntoView = (blockElement: HTMLElement, cellElement: Eleme
                 keyboardToolbarTop = window.siyuan.mobile.size.portrait.height2 - 48;
             }
         }
+        const body = cellElement.closest(".av__body");
+        const groupTitle = body?.previousElementSibling;
+        const top = groupTitle?.classList.contains("av__group-title--sticky") ?
+            Math.max(110, groupTitle.getBoundingClientRect().bottom,
+                body.querySelector(".av__row--header--fixed")?.getBoundingClientRect().bottom || 0) : 110;
         if (cellRect.bottom > keyboardToolbarTop) {
             contentElement.scrollTop = contentElement.scrollTop + (cellRect.bottom - keyboardToolbarTop);
-        } else if (cellRect.top < 110) {
-            contentElement.scrollTop -= 110 - cellRect.top;
+        } else if (cellRect.top < top) {
+            contentElement.scrollTop -= top - cellRect.top;
         }
     }
     /// #else
@@ -577,7 +584,7 @@ export const cellScrollIntoView = (blockElement: HTMLElement, cellElement: Eleme
         return;
     }
     const isList = blockElement.getAttribute("data-av-type") === "list";
-    const avHeaderRect = (isList ? blockElement.querySelector(".av__views") :
+    const avHeaderRect = (isList ? blockElement.querySelector(".av__group-title--sticky") || blockElement.querySelector(".av__views") :
         bodyElement.querySelector(".av__row--header")).getBoundingClientRect();
     if (avHeaderRect.bottom > cellRect.top) {
         const contentElement = hasClosestByClassName(blockElement, "protyle-content", true);
@@ -1640,7 +1647,8 @@ export const updateAttrViewCellInOtherElements = (protyle: IProtyle, avID: strin
             renderCellAttr(cellElement, value);
         }
         if (!preserveTemplateDisplay) {
-            cellElement.parentElement.dataset.empty = cellValueIsEmpty(value, true, renderTemplate).toString();
+            const empty = cellValueIsEmpty(value, true, renderTemplate);
+            cellElement.parentElement.dataset.empty = empty.toString();
             // 输入框失焦保存时保留打开按钮，使随后的点击仍能到达该按钮。
             const sourceURLLink = cellElement === sourceElement && value.type === "url" &&
                 cellElement.querySelector<HTMLAnchorElement>("a.block__icon");
@@ -1652,7 +1660,7 @@ export const updateAttrViewCellInOtherElements = (protyle: IProtyle, avID: strin
                 }
             } else {
                 cellElement.innerHTML = genAVValueHTML(value, cellElement.dataset.dateFormat as TAVDateFormat,
-                    renderTemplate, cellElement.dataset.relationExpanded === "true" ? Infinity : 5);
+                    renderTemplate, cellElement.dataset.relationExpanded === "true" ? Infinity : 5, empty);
                 renderAVRichTextElements(cellElement);
             }
         }
@@ -1767,7 +1775,7 @@ export const renderCell = (cellValue: IAVCellValue, rowIndex = 0, showIcon = tru
             text = `${renderAVBlockIcon(cellValue, showIcon)}<div class="av__celltext${primaryClass}"${primaryAttributes}>${primaryContent}</div>`;
         } else {
             const tag = cellValue.block.richBlockDOM ? "div" : "span";
-            text = `${renderAVBlockIcon(cellValue, showIcon)}<${tag} data-type="block-ref" data-id="${cellValue.block.id}" data-subtype="${getAVBlockRefSubtype(cellValue)}" class="av__celltext av__celltext--ref${primaryClass}"${primaryAttributes}>${primaryContent}</${tag}>`;
+            text = `${renderAVBlockIcon(cellValue, showIcon)}<${tag} data-type="block-ref" data-id="${escapeHtmlTextAndAttr(cellValue.block.id)}" data-subtype="${getAVBlockRefSubtype(cellValue)}" class="av__celltext av__celltext--ref${primaryClass}"${primaryAttributes}>${primaryContent}</${tag}>`;
         }
         text = `<div class="av__cellprimary">${text}</div>`;
     } else if (cellValue.type === "number") {
@@ -1880,6 +1888,54 @@ export const getCellValueText = (value: IAVCellValue, column?: IAVColumn, rowInd
     return getCellText(cellElement);
 };
 
+const getAVCopyText = (value: IAVCellValue, fallback = () => getCellValueText(value)): string => {
+    switch (value.type) {
+        case "block":
+            return value.block?.content || window.siyuan.languages.untitled;
+        case "checkbox":
+            return value.checkbox?.checked ? "true" : "false";
+        case "mAsset":
+            return (value.mAsset || []).map(asset => asset.content).join(", ");
+        case "relation":
+            return (value.relation?.contents || []).filter(item => item?.block).map(item => getAVCopyText(item)).join(", ");
+        case "rollup":
+            return (value.rollup?.contents || []).map(item => getAVCopyText(item)).join(", ");
+        default:
+            return fallback();
+    }
+};
+
+export const copyAVCell = (cellElement: HTMLElement, rollup?: IAVCellValue[]) => {
+    if (rollup) {
+        writeText(rollup.map(item => getAVCopyText(item)).join(", "));
+        showMessage(window.siyuan.languages.copied);
+        return;
+    }
+    const template = cellElement.querySelector<HTMLElement>(":scope > .av__celltext--template");
+    const value = genCellValueByElement("text", cellElement);
+    const source = getAVTextSource(value);
+    const blockDOM = !template && source.kind === "rich" ? getAVRichTextBlockDOM(source.content) : "";
+    if (blockDOM) {
+        void writeBlockDOMClipboard(getAVRichTextLute(), blockDOM, getAVTextCopyContent(value)).then(copied => {
+            if (copied) {
+                showMessage(window.siyuan.languages.copied);
+            }
+        });
+        return;
+    }
+    const input = cellElement.querySelector<HTMLInputElement>(":scope > input.b3-text-field--text");
+    if (input) {
+        writeText(input.value);
+    } else if (template) {
+        writeText(template.textContent);
+    } else if (cellElement.classList.contains("custom-attr__avvalue")) {
+        writeText(getAVCopyText(value, () => getCellText(cellElement)));
+    } else {
+        writeText(getCellText(cellElement));
+    }
+    showMessage(window.siyuan.languages.copied);
+};
+
 export const getAVCellData = (selectedCells: IAVSelectedCell[]) => {
     const json: IAVCellValue[][] = [];
     let text = "";
@@ -1920,7 +1976,7 @@ const renderRollup = (cellValue: IAVCellValue, showIcon: boolean) => {
         if (cellValue?.isDetached) {
             text = `${renderAVBlockIcon(cellValue, showIcon)}<span class="av__celltext">${escapeHtmlTextAndAttr(cellValue.block?.content || window.siyuan.languages.untitled)}</span>`;
         } else {
-            text = `${renderAVBlockIcon(cellValue, showIcon)}<span data-type="block-ref" data-id="${cellValue.block?.id}" data-subtype="${getAVBlockRefSubtype(cellValue)}" class="av__celltext av__celltext--ref">${escapeHtmlTextAndAttr(cellValue.block?.content || window.siyuan.languages.untitled)}</span>`;
+            text = `${renderAVBlockIcon(cellValue, showIcon)}<span data-type="block-ref" data-id="${escapeHtmlTextAndAttr(cellValue.block?.id)}" data-subtype="${getAVBlockRefSubtype(cellValue)}" class="av__celltext av__celltext--ref">${escapeHtmlTextAndAttr(cellValue.block?.content || window.siyuan.languages.untitled)}</span>`;
         }
     } else if (cellValue.type === "number") {
         text = escapeHtmlTextAndAttr(cellValue.number.formattedContent || cellValue.number.content);

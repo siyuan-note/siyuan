@@ -17,7 +17,7 @@ export const buildBlockDOMClipboardRichData = (lute: IBlockDOMClipboardHTMLLute,
     };
 };
 
-export const buildBlockDOMClipboardData = (lute: IBlockDOMClipboardLute, blockDOM: string) => ({
-    textPlain: lute.BlockDOM2StdMd(cleanListMindmapHTML(blockDOM)).trimEnd(),
+export const buildBlockDOMClipboardData = (lute: IBlockDOMClipboardLute, blockDOM: string, plainText?: string) => ({
+    textPlain: plainText ?? lute.BlockDOM2StdMd(cleanListMindmapHTML(blockDOM)).trimEnd(),
     ...buildBlockDOMClipboardRichData(lute, blockDOM),
 });

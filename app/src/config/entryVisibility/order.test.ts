@@ -176,13 +176,14 @@ test("definition conversion submenus preserve custom order and plugin slots", ()
     }
 });
 
-test("missing table and image actions merge into saved orders while preserving plugin slots", () => {
+test("missing menu actions merge into saved orders while preserving plugin slots", () => {
     [
         {path: "gutter.single.table", added: ["insertTableHeaderRow"]},
         {path: "inline.text", added: ["insertTableHeaderRow"]},
         {path: "gutter.single.table", added: ["cancelMerged", "transposeTable", "pinTableHeaderColumn", "unpinTableHeaderColumn"]},
         {path: "inline.text.more", added: ["cancelMerged", "pinTableHeaderColumn", "unpinTableHeaderColumn"]},
         {path: "inline.image", added: ["openBy"]},
+        {path: "inline.tag", added: ["ref", "preBlockRef", "convertToRegularTag"]},
         {path: "gutter.single.copy", added: ["copyMirror"]},
         {path: "gutter.single.blockEmbed", added: ["refPopover", "embedHeadingLevel", "embedBlockBreadcrumbParentPath"]},
         {path: "gutter.single.blockEmbed", added: ["separator_conversion", "convertToBlocks", "convertToReferences"]},
@@ -278,8 +279,8 @@ test("tab task action merges into saved layout menus while preserving plugin slo
     const saved = ["tabsPositionLeft", "plugin:example:item", "tabsPositionTop"];
     const separators = new Set(["separator_tabsTask"]);
     const merged = mergeEntryOrderPreservingUnknown(defaults, saved, undefined, separators);
-    assert.deepEqual(merged.filter(key => key !== "tabsTask" && key !== "separator_tabsTask"), saved);
-    assert.deepEqual(merged, ["tabsPositionLeft", "plugin:example:item", "separator_tabsTask", "tabsTask", "tabsPositionTop"]);
+    assert.deepEqual(merged.filter(key => key !== "tabsTask" && key !== "separator_tabsTask" && key !== "tabsPositionWrap"), saved);
+    assert.deepEqual(merged, ["tabsPositionLeft", "plugin:example:item", "tabsPositionWrap", "separator_tabsTask", "tabsTask", "tabsPositionTop"]);
     assert.deepEqual(resolveEntryOrder(merged, merged, separators), merged);
 });
 
@@ -288,7 +289,7 @@ test("tab task separator merges into existing task menus with valid placement", 
     const separators = new Set(["separator_tabsTask"]);
     const merged = mergeEntryOrderPreservingUnknown(defaults,
         ["tabsPositionTop", "plugin:example:item", "tabsPositionLeft", "tabsTask"], undefined, separators);
-    assert.deepEqual(merged.filter(key => key !== "separator_tabsTask"),
+    assert.deepEqual(merged.filter(key => key !== "separator_tabsTask" && key !== "tabsPositionWrap"),
         ["tabsPositionTop", "plugin:example:item", "tabsPositionLeft", "tabsTask"]);
     assert.notEqual(merged[0], "separator_tabsTask");
     assert.notEqual(merged[merged.length - 1], "separator_tabsTask");

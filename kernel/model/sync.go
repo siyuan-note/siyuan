@@ -11,6 +11,7 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -216,8 +217,8 @@ func bootSyncData() {
 		cloudPublished, err = syncRepoWithDNSRetry(false, false)
 	} else {
 		var scheduled bool
-		scheduled, err = bootSyncRepoWithDNSRetry(func(err error) {
-			finishBootSync(revision, false, err)
+		scheduled, err = bootSyncRepoWithDNSRetry(func(published bool, err error) {
+			finishBootSync(revision, published, err)
 		})
 		if scheduled {
 			return
@@ -522,24 +523,39 @@ func syncAdmission(boot, exit, byHand bool) (bool, string) {
 }
 
 // incReindex 增量重建索引。
-func incReindex(upserts, removes []string) (upsertRootIDs, removeRootIDs []string) {
+func incReindex(upserts, removes []string, closedBoxes map[string]bool) (upsertRootIDs, removeRootIDs []string) {
 	upsertRootIDs = []string{}
 	removeRootIDs = []string{}
 
 	util.IncBootProgress(3, util.BootStageSyncReindexing)
-	removeRootIDs = removeIndexes(removes) // 先执行 remove，否则移动文档时 upsert 会被忽略，导致未被索引
+	nonDocument := func(name string) bool { return checkoutDocumentID(name) == "" }
+	upserts = slices.DeleteFunc(upserts, nonDocument)
+	removes = slices.DeleteFunc(removes, nonDocument)
+	// 移入已关闭笔记本的文档仍是有效的标签引用目标。先按完整的移动记录判断删除，再过滤待建索引的文档。
+	if len(removes) > 0 {
+		queueSyncedTagDeletes(removes, upserts)
+	}
+	if len(closedBoxes) > 0 {
+		upserts = slices.DeleteFunc(upserts, func(name string) bool {
+			boxID, _, _ := strings.Cut(strings.TrimPrefix(name, "/"), "/")
+			return closedBoxes[boxID]
+		})
+	}
+	removeRootIDs = removeIndexes(removes, true) // 移动时先清理旧位置的索引。
 	upsertRootIDs = upsertIndexes(upserts)
 
-	if 1 > len(removeRootIDs) {
-		removeRootIDs = []string{}
-	}
-	if 1 > len(upsertRootIDs) {
-		upsertRootIDs = []string{}
+	// 编辑器和移动端标签页按根 ID 识别文档。移动成功后只通知刷新，不再通知关闭。
+	if len(removeRootIDs) > 0 && len(upsertRootIDs) > 0 {
+		live := make(map[string]bool, len(upsertRootIDs))
+		for _, id := range upsertRootIDs {
+			live[id] = true
+		}
+		removeRootIDs = slices.DeleteFunc(removeRootIDs, func(id string) bool { return live[id] })
 	}
 	return
 }
 
-func removeIndexes(removeFilePaths []string) (removeRootIDs []string) {
+func removeIndexes(removeFilePaths []string, synced bool) (removeRootIDs []string) {
 	finishDocTreeChange := cache.BeginDocTreeMutation("")
 	defer finishDocTreeChange()
 	bootProgressPart := int32(10 / float64(len(removeFilePaths)))
@@ -549,6 +565,19 @@ func removeIndexes(removeFilePaths []string) (removeRootIDs []string) {
 		}
 
 		rootID := util.GetTreeID(removeFile)
+		var block *treenode.BlockTree
+		boxID := ""
+		if synced {
+			// 同步恢复可能重放旧位置的删除，不能清掉已经移动的文档或其他笔记本的同 ID 文档。
+			var rel string
+			boxID, rel, _ = strings.Cut(strings.TrimPrefix(removeFile, "/"), "/")
+			block = treenode.GetBlockTreeInBox(rootID, boxID)
+			if block != nil && (block.BoxID != boxID || block.Path != "/"+rel) {
+				continue
+			}
+		} else {
+			block = treenode.GetBlockTree(rootID)
+		}
 		removeRootIDs = append(removeRootIDs, rootID)
 
 		msg := fmt.Sprintf(Conf.Language(39), rootID)
@@ -557,8 +586,6 @@ func removeIndexes(removeFilePaths []string) (removeRootIDs []string) {
 		pushSyncStatusBar(msg)
 
 		cache.RemoveTreeData(rootID)
-		block := treenode.GetBlockTree(rootID)
-		boxID := ""
 		if nil != block {
 			boxID = block.BoxID
 			cache.RemoveDocIAL(block.Path)
@@ -725,14 +752,26 @@ func SetSyncMode(mode int) {
 	UpdateSyncConf(func(s *conf.Sync) { s.Mode = mode })
 }
 
-func SetSyncProvider(provider int, completeAssets bool) (err error) {
-	release := lockAssetSourceChange()
-	defer release()
+func SetSyncProvider(provider int, completeAssets bool) error {
+	return withSyncSourceRetry(func() error {
+		return setSyncProviderLocked(provider, completeAssets)
+	})
+}
+
+// 补齐资源结束后立即关闭对应进度，再让备份任务接管各窗口的写保护和进度展示。
+func completeSyncProviderAssets() error {
+	push := func(code int, message string) {
+		util.BroadcastByType("main", "progress", code, message, map[string]any{"scope": "sync-provider", "current": 1, "total": 1})
+	}
+	push(util.PushProgressCodeEndless, Conf.Language(398))
+	defer push(util.PushProgressCodeEnd, "")
+	return ensureCompleteSyncAssets(func() { push(util.PushProgressCodeEndless, Conf.Language(399)) })
+}
+
+func setSyncProviderLocked(provider int, completeAssets bool) (err error) {
 	if provider != Conf.Sync.Load().Provider {
 		if completeAssets {
-			util.PushEndlessProgress(Conf.Language(398))
-			defer util.ClearPushProgress(100)
-			err = ensureCompleteSyncAssets(func() { util.PushEndlessProgress(Conf.Language(399)) })
+			err = completeSyncProviderAssets()
 			if err != nil {
 				logging.LogWarnf("complete data before switching sync provider [%d -> %d] failed: %s", Conf.Sync.Load().Provider, provider, err)
 				err = fmt.Errorf(Conf.Language(400), err)
@@ -1051,6 +1090,7 @@ func formatRepoErrorMsg(err error) string {
 	if errors.Is(err, treenode.ErrSpecTooNew) {
 		return Conf.Language(275) + ": " + msg
 	}
+	provider := Conf.Sync.Load().Provider
 	if errors.Is(err, cloud.ErrCloudAuthFailed) {
 		msg = Conf.Language(31)
 	} else if errors.Is(err, cloud.ErrCloudObjectNotFound) {
@@ -1067,7 +1107,7 @@ func formatRepoErrorMsg(err error) string {
 	} else if errors.Is(err, dejavu.ErrCloudSyncChanged) {
 		msg = Conf.Language(478)
 	} else if errors.Is(err, dejavu.ErrRepoFatal) {
-		key, _ := repoFailureReason(err, Conf.Sync.Load().Provider)
+		key, _ := repoFailureReason(err, provider)
 		msg = Conf.Language(key)
 	} else if errors.Is(err, errSyncCheckoutBusy) {
 		msg = Conf.Language(239)
@@ -1083,7 +1123,11 @@ func formatRepoErrorMsg(err error) string {
 	} else if errors.Is(err, cloud.ErrDeprecatedVersion) {
 		msg = Conf.Language(212)
 	} else if errors.Is(err, cloud.ErrCloudCheckFailed) {
-		msg = Conf.Language(213)
+		if provider == conf.ProviderSiYuan {
+			msg = Conf.Language(213)
+		} else {
+			msg = Conf.Language(510)
+		}
 	} else if errors.Is(err, cloud.ErrCloudServiceUnavailable) {
 		msg = Conf.language(219)
 	} else if errors.Is(err, cloud.ErrCloudForbidden) {
@@ -1092,7 +1136,7 @@ func formatRepoErrorMsg(err error) string {
 		msg = Conf.language(250)
 	} else if errors.Is(err, cloud.ErrDecryptFailed) {
 		msg = Conf.Language(135)
-	} else if detail := webDAVErrorDetail(err, Conf.Language); detail != "" {
+	} else if detail := cloudHTTPErrorDetail(err, Conf.Language); detail != "" {
 		msg = detail
 	} else {
 		logging.LogErrorf("unclassified repository error: %s", msg)
@@ -1116,7 +1160,7 @@ func formatRepoErrorMsg(err error) string {
 			msg = Conf.Language(28)
 		}
 	}
-	msg += " (Provider: " + conf.ProviderToStr(Conf.Sync.Load().Provider) + ")"
+	msg += " (Provider: " + conf.ProviderToStr(provider) + ")"
 	return msg
 }
 
@@ -1198,7 +1242,7 @@ func syncRepoUploadWithDNSRetry(decisions ...SyncSourceDecision) (err error) {
 	return
 }
 
-func bootSyncRepoWithDNSRetry(complete func(error)) (scheduled bool, err error) {
+func bootSyncRepoWithDNSRetry(complete func(bool, error)) (scheduled bool, err error) {
 	scheduled, err = bootSyncRepo(complete)
 	if nil != err && flushAndRetryOnDNSError(err) {
 		scheduled, err = bootSyncRepo(complete)
@@ -1206,7 +1250,7 @@ func bootSyncRepoWithDNSRetry(complete func(error)) (scheduled bool, err error) 
 	return
 }
 
-func loadSyncIgnoreLines() (ret []string, err error) {
+func loadSyncIgnoreLines() (ret []string, data []byte, err error) {
 	// 忽略旧版同步配置，读取用户规则失败时仍需保留此规则。
 	defer func() {
 		ret = append(ret, "/.siyuan/conf.json")
@@ -1220,14 +1264,20 @@ func loadSyncIgnoreLines() (ret []string, err error) {
 	if err != nil {
 		return
 	}
-	data, err := os.ReadFile(ignore)
+	data, err = os.ReadFile(ignore)
 	if os.IsNotExist(err) {
-		var file *os.File
-		file, err = os.OpenFile(ignore, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0644)
-		if err == nil {
-			err = file.Close()
-		} else if os.IsExist(err) {
-			data, err = os.ReadFile(ignore)
+		// 已同步的工作区可能刚收到 3.9.0 排除规则文件自身的快照。自动补建并回传空规则
+		// 会与旧设备仍在使用的本机规则冲突。初次建库仍保留空工作区的默认文件。
+		if hasLegacySyncReference() {
+			err = nil
+		} else {
+			var file *os.File
+			file, err = os.OpenFile(ignore, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0644)
+			if err == nil {
+				err = file.Close()
+			} else if os.IsExist(err) {
+				data, err = os.ReadFile(ignore)
+			}
 		}
 	}
 	if err != nil {
@@ -1245,7 +1295,7 @@ func loadSyncIgnoreLines() (ret []string, err error) {
 	// 忽略用户指南的数据库 JSON 文件
 	avNames, err := getAllUserGuideAVJSONFiles()
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 	for _, avName := range avNames {
 		ret = append(ret, "/storage/av/"+avName)

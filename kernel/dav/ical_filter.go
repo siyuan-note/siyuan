@@ -281,7 +281,7 @@ func (c *icalContext) matchPropFilter(f *PropFilter, comp *ical.Component, sibli
 	effective := (ical.CompEvent == comp.Name && ical.PropDateTimeEnd == f.Name) || (ical.CompToDo == comp.Name && ical.PropDue == f.Name)
 	if nil != f.TimeRange && effective && 0 == len(props) && 0 == len(f.Params) {
 		return c.eachInstance(comp, siblings, f.TimeRange.End, func(t componentTimes) bool {
-			return t.hasStart && t.hasDuration && f.TimeRange.containsInstant(t.start.Add(t.duration))
+			return t.hasStart && t.hasDuration && f.TimeRange.containsInstant(t.durationEnd())
 		})
 	}
 	return false

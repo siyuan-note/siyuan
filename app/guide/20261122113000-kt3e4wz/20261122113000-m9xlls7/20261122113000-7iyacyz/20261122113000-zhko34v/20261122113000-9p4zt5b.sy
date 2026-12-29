@@ -6,7 +6,7 @@
 		"id": "20261122113000-9p4zt5b",
 		"title": "Резервное копирование данных",
 		"type": "doc",
-		"updated": "20261217152720"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-lmd80hk",
-				"updated": "20261211132203"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -29,7 +29,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-xz251wv",
-				"updated": "20261211132203"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -45,7 +45,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " в облако. Когда он понадобится, скачайте его на устройство."
+					"Data": " в облако."
 				}
 			]
 		},
@@ -55,7 +55,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-u71zttg",
-				"updated": "20261201173238"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -72,7 +72,7 @@
 			},
 			"Properties": {
 				"id": "20261122113000-jozitev",
-				"updated": "20261201173238"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -123,7 +123,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-smaqpm7",
-						"updated": "20261122113000"
+						"updated": "20261226112200"
 					},
 					"Children": [
 						{
@@ -131,12 +131,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-m0sbv4u",
-								"updated": "20261122113000"
+								"updated": "20261226112200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Откройте "
+									"Data": "В разделе "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -154,16 +154,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": ", найдите нужный снимок на вкладке локальных снимков, нажмите "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Пометить снимок"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " и введите метку"
+									"Data": " пометьте локальный снимок, который нужно сохранить в облаке"
 								}
 							]
 						}
@@ -180,7 +171,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-ae7ht3q",
-						"updated": "20261126150544"
+						"updated": "20261226112200"
 					},
 					"Children": [
 						{
@@ -188,12 +179,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-u9oyx3c",
-								"updated": "20261126150544"
+								"updated": "20261226112200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Переключитесь на верхнюю вкладку "
+									"Data": "В разделе "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -202,56 +193,16 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": ", найдите помеченный снимок на локальной вкладке и нажмите "
+									"Data": " воспользуйтесь командой "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "Закачать"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-x5in3os",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "NC4=",
-						"Num": 4
-					},
-					"Properties": {
-						"id": "20261122113000-x5in3os",
-						"updated": "20261126172446"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-txtlceg",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-txtlceg",
-								"updated": "20261126172446"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "После загрузки просмотрите резервный помеченный снимок на облачной вкладке; в узких окнах и на мобильных устройствах переключайтесь между списками через "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Локальный снимок"
 								},
 								{
 									"Type": "NodeText",
-									"Data": ", "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Облачный снимок"
+									"Data": " для отмеченного локального снимка"
 								}
 							]
 						}
@@ -290,7 +241,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20261122113000-12pyiow",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -302,7 +253,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-nokd4m8",
-						"updated": "20261122113000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -310,15 +261,30 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-t73vg0x",
-								"updated": "20261122113000"
+								"updated": "20261226081200"
 							},
 							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Снимки не включают файлы, исключённые по "
+								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20261122113000-0bkxtqb",
 									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "игнорируемые файлы"
+									"TextMarkTextContent": "правилам"
+								},
+								{
+									"Type": "NodeText",
+									"Data": ". При загрузке по запросу также проверьте "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261122113000-beiukhh",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "состояние загрузки ресурсов"
 								}
 							]
 						}
@@ -333,7 +299,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-bggyibp",
-						"updated": "20261122113000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -341,12 +307,19 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-8ph8ije",
-								"updated": "20261122113000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "В облаке поддерживается хранение до 12 снимков данных"
+									"Data": "В облаке SiYuan можно хранить до 12 загруженных вручную резервных снимков. См. также "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261122113000-8pl0wuu",
+									"TextMarkBlockRefSubtype": "d",
+									"TextMarkTextContent": "Ограничения"
 								}
 							]
 						}
@@ -359,7 +332,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261122113000-48l5kun",
-				"updated": "20261217152720"
+				"updated": "20261226122605"
 			},
 			"HeadingLevel": 2,
 			"Children": [
@@ -374,12 +347,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201173238-fqjg1cv",
-				"updated": "20261201173238"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Откройте "
+					"Data": "Облачные снимки, скачанные из раздела "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -397,7 +370,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " и переключитесь на "
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -406,16 +379,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Найдите нужную метку в облачном списке и нажмите "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Скачать"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " в её строке. После скачивания откройте снимок в локальном списке и проверьте содержимое."
+					"Data": ", можно просмотреть в списке локальных снимков."
 				}
 			]
 		},

@@ -8,7 +8,7 @@ import {bindBottomSheetDialog} from "./bindBottomSheetDialog";
 let currentDialog: MobileEditorDialog;
 let openVersion = 0;
 
-export const openMobileBacklinks = async (protyle: IProtyle, blockId: string, targetNotebook?: string) => {
+export const openMobileBacklinks = async (protyle: IProtyle, blockId: string, targetNotebook?: string, app = protyle?.app) => {
     const version = ++openVersion;
     activeBlur(true);
     window.siyuan.menus.menu.remove();
@@ -18,7 +18,7 @@ export const openMobileBacklinks = async (protyle: IProtyle, blockId: string, ta
         console.error(error);
         return;
     }
-    if (version !== openVersion || !protyle.element.isConnected) {
+    if (version !== openVersion || !app || (!blockId.startsWith("tag:") && !protyle?.element.isConnected)) {
         return;
     }
     const MobileEditorDialog = getMobileEditorDialog();
@@ -41,11 +41,11 @@ export const openMobileBacklinks = async (protyle: IProtyle, blockId: string, ta
     currentDialog = dialog;
     dialog.element.classList.add("mobile-backlinks-dialog");
     const panel = new BacklinkContent({
-        app: protyle.app,
+        app,
         element: dialog.element.querySelector(".mobile-backlinks-content"),
         blockId,
-        rootId: targetNotebook ? blockId : protyle.block.rootID,
-        notebookId: targetNotebook || protyle.notebookId,
+        rootId: targetNotebook || blockId.startsWith("tag:") ? blockId : protyle.block.rootID,
+        notebookId: blockId.startsWith("tag:") ? "" : targetNotebook || protyle.notebookId,
         type: "local",
         surface: "mobile-sheet",
         onlyBacklinks: true,

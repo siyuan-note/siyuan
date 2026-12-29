@@ -90,6 +90,74 @@ func TestFlashcardBlockMetadataInputsTrackCommittedSourceChanges(t *testing.T) {
 	}
 }
 
+func TestReviewBlockMetadataScopesAndInvalidation(t *testing.T) {
+	ctx := context.Background()
+	store := newGenerationTestStore(t, ctx)
+	defer store.Close()
+	applyGenerationEntities(t, ctx, store, "setup-preset", 1, testSchedulerPreset(legacyPresetID, false, false))
+	var metadata []BlockMetadata
+	var cards []string
+	availability := map[string]bool{}
+	for _, source := range []string{"first", "second", "unrelated"} {
+		ids := []string{source + "-front", source + "-back"}
+		_, err := store.CreateBasicSource(ctx, BasicSourceRequest{OperationID: "create-" + source, SourceID: source, BlockIDs: ids,
+			Direction: BasicDirectionBidirectional, CreatedAt: 100})
+		if err != nil {
+			t.Fatal(err)
+		}
+		availability[source] = true
+		for _, id := range ids {
+			metadata = append(metadata, BlockMetadata{BlockID: id, NotebookID: "book", RootID: "doc", Path: "/doc.sy", HPath: "/Title", Content: id})
+		}
+		if source != "unrelated" {
+			cards = append(cards, basicCardIDs(source)...)
+		}
+	}
+	projection := store.Projection()
+	replace := func(values []BlockMetadata) {
+		t.Helper()
+		if err := projection.ReplaceBlockMetadataAndSourceAvailability(ctx, values, availability); err != nil {
+			t.Fatal(err)
+		}
+	}
+	replace(metadata)
+	session, err := store.StartStudySession(ctx, StudyQueueRequest{OperationID: "start", SessionID: "session", CardIDs: cards,
+		ReviewMode: "normal", Now: 1000, NewLimit: 10, ReviewLimit: 10})
+	if err != nil || len(session.SessionCards) != 4 {
+		t.Fatalf("start session: %d cards, %v", len(session.SessionCards), err)
+	}
+	check := func(cardID, sessionID string, want []BlockMetadata) {
+		t.Helper()
+		got, err := projection.ReviewBlockMetadata(ctx, cardID, sessionID)
+		if err != nil || len(got) != len(want) {
+			t.Fatalf("review metadata: %+v, want %+v, err %v", got, want, err)
+		}
+		for _, block := range want {
+			if !slices.Contains(got, block) {
+				t.Fatalf("missing block %+v in %+v", block, got)
+			}
+		}
+	}
+	check(cards[0], "", metadata[:2])
+	check("", "session", metadata[:4])
+	availability["second"] = false
+	replace(metadata)
+	check(cards[0], "", metadata[:2])
+	check("", "session", nil)
+	availability["second"] = true
+	replace(metadata[1:])
+	check(cards[0], "", nil)
+	check("", "session", nil)
+	metadata[0].Content = "edited"
+	replace(metadata)
+	check("", "session", metadata[:4])
+	// 兼容卡源已恢复、同源卡片仍需从孤立状态恢复的旧数据。
+	if _, err := projection.db.ExecContext(ctx, "UPDATE cards SET generation_status = ? WHERE id = ?", GenerationOrphaned, cards[1]); err != nil {
+		t.Fatal(err)
+	}
+	check(cards[0], "", nil)
+}
+
 func TestReplaceFlashcardBlockMetadataUpdatesChangedInputs(t *testing.T) {
 	projection, err := OpenProjection(filepath.Join(t.TempDir(), "projection.db"))
 	if err != nil {

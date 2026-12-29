@@ -172,6 +172,9 @@ export const afterRenderCards = (options: IAVCardRenderOptions) => {
     updateAVSelectionStatus(options.blockElement);
     if (!options.renderAll) {
         finishAVLocate(options.blockElement, options.protyle, options.data);
+        if (options.data.viewType === "gallery" && view.groups?.length) {
+            stickyRow(options.blockElement, options.protyle.contentElement, "top");
+        }
         return;
     }
     setTimeout(() => {

@@ -8,9 +8,12 @@ import (
 	"context"
 	"crypto/sha256"
 	"errors"
+	"fmt"
 	"os"
 	"path/filepath"
 	"reflect"
+	"runtime"
+	"strings"
 	"testing"
 	"time"
 
@@ -253,6 +256,64 @@ func TestPluginSourceWatchStateIgnoresStaleRegistration(t *testing.T) {
 	expectNoPluginReload(t, reloaded)
 }
 
+// 目录中不断有变更时反复启动与停止插件，监听器不能出错；停止之后不再重新加载。
+func TestPluginSourceWatcherIsClosedOnStop(t *testing.T) {
+	const name = "watched"
+	readLog := setRuntimeTestWorkspace(t)
+	reloaded := make(chan string, 1)
+	m := newLifecycleTestManager(t)
+	m.sourceWatchMode = pluginSourceWatchEvents
+	m.sourceWatch = newPluginSourceWatchState(func(name string) { reloaded <- name })
+	m.sourceWatch.delay = 20 * time.Millisecond
+	dir := filepath.Join(m.pluginsDir, name)
+	write := func(file, content string) error { return os.WriteFile(filepath.Join(dir, file), []byte(content), 0644) }
+	if err := errors.Join(os.MkdirAll(dir, 0755), write("kernel.js", "")); err != nil {
+		t.Fatal(err)
+	}
+
+	before := runtime.NumGoroutine()
+	quit, finished := make(chan struct{}), make(chan struct{})
+	go func() {
+		defer close(finished)
+		for i := 0; ; i++ {
+			select {
+			case <-quit:
+				return
+			default:
+				_ = write(fmt.Sprintf("%d.txt", i%5), "x")
+			}
+		}
+	}()
+	runtimeTestWithin(t, 20*time.Second, "start and stop", func() {
+		for range 100 {
+			m.addPluginSourceWatch(name, "")
+			m.removePluginSourceWatch(name)
+		}
+	})
+	close(quit)
+	<-finished
+	if log := readLog(); strings.Contains(log, "watcher") {
+		t.Errorf("the watcher failed:\n%s", log)
+	}
+	waitRuntimeTest(t, "watchers to end", func() bool { return runtime.NumGoroutine() <= before })
+
+	petal := lifecycleTestPetal(name, "")
+	if !m.StartPlugin(petal) {
+		t.Fatal("start failed")
+	}
+	if err := write("kernel.js", "// changed"); err != nil {
+		t.Fatal(err)
+	}
+	waitForPluginReload(t, reloaded, name)
+	if !m.StopPlugin(petal) {
+		t.Fatal("stop failed")
+	}
+	if err := write("kernel.js", "// changed again"); err != nil {
+		t.Fatal(err)
+	}
+	expectNoPluginReload(t, reloaded)
+}
+
 func TestSelectPluginSourceWatchMode(t *testing.T) {
 	tests := []struct {
 		name   string
@@ -319,6 +380,107 @@ func TestStorageWatcherIsCreatedLazilyAndClosedIdempotently(t *testing.T) {
 	}
 	if err := plugin.addStorageWatch(storageDir); err == nil {
 		t.Fatal("adding a path after plugin cancellation must fail")
+	}
+}
+
+func TestStorageWatcherRemoveStopsNotifications(t *testing.T) {
+	setRuntimeTestWorkspace(t)
+	p := startRuntimeTestPlugin(t, `
+		globalThis.changed = new Set();
+		siyuan.event.handler = (event) => {
+			if (event.type === "fs-notify") { changed.add(event.detail.path.replaceAll("\\", "/")); }
+		};
+		siyuan.rpc.bind("run", async (code) => { try { return await eval(code); } catch (error) { return String(error); } });
+	`)
+	run := func(code string) string {
+		t.Helper()
+		result, rpcError := p.callRpcMethod(context.Background(), "run", []any{code})
+		if rpcError != nil {
+			t.Fatalf("%s: %+v", code, rpcError)
+		}
+		return fmt.Sprint(result)
+	}
+	put := func(path string) { run(fmt.Sprintf(`siyuan.storage.put(%q, "x")`, path)) }
+	changed := func(path string) bool {
+		return evalRuntimeTest(t, p, fmt.Sprintf(`String(changed.has(%q))`, path)) == "true"
+	}
+	waitChanged := func(path string) {
+		t.Helper()
+		waitRuntimeTest(t, "notification of "+path, func() bool { return changed(path) })
+	}
+
+	put("a/0")
+	put("b/0")
+	run(`Promise.all([siyuan.storage.watcher.add("a"), siyuan.storage.watcher.add("b")])`)
+	put("a/1")
+	put("b/1")
+	waitChanged("a/1")
+	waitChanged("b/1")
+
+	if result := run(`siyuan.storage.watcher.remove("a")`); strings.Contains(result, "Error") {
+		t.Fatal(result)
+	}
+	put("a/2")
+	put("b/2")
+	waitChanged("b/2")
+	if changed("a/2") {
+		t.Fatal("notified about a path that is no longer watched")
+	}
+	if result := run(`siyuan.storage.watcher.remove("a")`); !strings.Contains(result, fsnotify.ErrNonExistentWatch.Error()) {
+		t.Fatalf("second remove = %s", result)
+	}
+	if result := run(`siyuan.storage.watcher.add("missing")`); !strings.Contains(result, "Error") {
+		t.Fatalf("add of a missing path = %s", result)
+	}
+	if result := run(`siyuan.storage.watcher.add("a\0b")`); !strings.Contains(result, "Error") {
+		t.Fatalf("add of a path with NUL = %s", result)
+	}
+
+	run(`siyuan.storage.watcher.add("a")`)
+	put("a/3")
+	waitChanged("a/3")
+}
+
+// 开始与取消监听在调用时生效：之后在同一任务中写入的文件，按是否正在监听产生或不产生事件，与任务随后还要执行多久无关。
+func TestStorageWatcherAppliesInCallOrder(t *testing.T) {
+	setRuntimeTestWorkspace(t)
+	p := startRuntimeTestPlugin(t, `
+		globalThis.changed = [];
+		siyuan.event.handler = (event) => {
+			if (event.type === "fs-notify") { changed.push(event.detail.path.replaceAll("\\", "/")); }
+		};
+		globalThis.save = async (dir, watch) => {
+			const pending = [siyuan.storage.watcher[watch](dir), siyuan.storage.put(dir + "/" + watch, "x")];
+			for (const end = Date.now() + 30; Date.now() < end;) {} // 写入在此期间完成
+			await Promise.all(pending);
+		};
+	`)
+	if got := evalRuntimeTestAsync(t, p, `(async () => {
+		for (const dir of ["a", "b"]) { await siyuan.storage.put(dir + "/0", "x"); }
+		await siyuan.storage.watcher.add("b");
+		await save("b", "remove");
+		await save("a", "add");
+	})()`); got != "undefined" {
+		t.Fatal(got)
+	}
+	waitRuntimeTest(t, "notification", func() bool { return evalRuntimeTest(t, p, `String(changed.includes("a/add"))`) == "true" })
+	if got := evalRuntimeTest(t, p, `changed.filter((path) => path.startsWith("b/")).join()`); got != "" {
+		t.Errorf("notified about %s after the watch was removed", got)
+	}
+}
+
+// 有尚未处理的变更时取消监听，不能使插件无法停止。
+func TestStopAfterStorageWatcherRemove(t *testing.T) {
+	setRuntimeTestWorkspace(t)
+	for range 100 {
+		p := startRuntimeTestPlugin(t, `
+			siyuan.plugin.lifecycle.onload = () => siyuan.storage.watcher.add("/");
+			siyuan.plugin.lifecycle.onunload = async () => {
+				await siyuan.storage.put("state.json", "x");
+				await siyuan.storage.watcher.remove("/");
+			};
+		`)
+		runtimeTestWithin(t, 5*time.Second, "plugin stop", func() { p.stop() })
 	}
 }
 

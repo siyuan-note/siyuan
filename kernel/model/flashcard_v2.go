@@ -12,6 +12,7 @@ import (
 	"html"
 	"os"
 	"path/filepath"
+	"slices"
 	"strconv"
 	"strings"
 	"sync"
@@ -47,6 +48,18 @@ func FlashcardSourceBlockIDs(ctx context.Context, blockIDs []string) []string {
 
 // ResolveFlashcardSourceBlockIDs 等待闪卡加载完成，补齐普通文档中的卡源标记。
 func ResolveFlashcardSourceBlockIDs(ctx context.Context, blockIDs []string) ([]string, error) {
+	ordinaryIDs, err := ordinaryFlashcardMarkerIDs(ctx, blockIDs)
+	if err != nil {
+		return nil, err
+	}
+	ids, err := flashcardSourceBlockIDs(ctx, ordinaryIDs)
+	if ids == nil && err == nil {
+		ids = []string{}
+	}
+	return ids, err
+}
+
+func ordinaryFlashcardMarkerIDs(ctx context.Context, blockIDs []string) ([]string, error) {
 	if err := waitForFlashcardStartup(ctx); err != nil {
 		return nil, err
 	}
@@ -56,14 +69,30 @@ func ResolveFlashcardSourceBlockIDs(ctx context.Context, blockIDs []string) ([]s
 			ordinaryIDs = append(ordinaryIDs, id)
 		}
 	}
-	ids, err := flashcardSourceBlockIDs(ctx, ordinaryIDs)
-	if ids == nil && err == nil {
-		ids = []string{}
+	return ordinaryIDs, nil
+}
+
+func ResolveFlashcardSourceBlockMarkers(ctx context.Context, blockIDs []string) (map[string]string, error) {
+	ordinaryIDs, err := ordinaryFlashcardMarkerIDs(ctx, blockIDs)
+	if err != nil {
+		return nil, err
 	}
-	return ids, err
+	projection, err := flashcardMarkerProjection(ctx)
+	if err != nil || projection == nil {
+		return map[string]string{}, err
+	}
+	return projection.ActiveSourceBlockMarkers(ctx, ordinaryIDs)
 }
 
 func flashcardSourceBlockIDs(ctx context.Context, blockIDs []string) ([]string, error) {
+	projection, err := flashcardMarkerProjection(ctx)
+	if err != nil || projection == nil {
+		return nil, err
+	}
+	return projection.ActiveSourceBlockIDs(ctx, blockIDs)
+}
+
+func flashcardMarkerProjection(ctx context.Context) (*flashcardv2.Projection, error) {
 	flashcardV2StoreMu.Lock()
 	store := flashcardV2Store
 	flashcardV2StoreMu.Unlock()
@@ -74,7 +103,7 @@ func flashcardSourceBlockIDs(ctx context.Context, blockIDs []string) ([]string, 
 	if err != nil || status.State != flashcardv2.MigrationStateActive {
 		return nil, err
 	}
-	return store.Projection().ActiveSourceBlockIDs(ctx, blockIDs)
+	return store.Projection(), nil
 }
 
 func flashcardSourceMarker(active, legacy bool) string {
@@ -193,6 +222,28 @@ func refreshFlashcardV2BlockMetadata(ctx context.Context, store *flashcardv2.Sto
 			allBlockIDs = append(allBlockIDs, blockID)
 		}
 	}
+	metadata, blockTrees := readFlashcardV2BlockMetadata(blockIDs, allBlockIDs)
+	availability := make(map[string]bool, len(dependencies))
+	for _, dependency := range dependencies {
+		available := true
+		for _, blockID := range dependency.BlockIDs {
+			if blockTrees[blockID] == nil {
+				available = false
+				break
+			}
+		}
+		availability[dependency.SourceID] = available
+	}
+	if err = store.Projection().ReplaceBlockMetadataAndSourceAvailability(ctx, metadata, availability); err != nil {
+		return err
+	}
+	if !reconcile {
+		return nil
+	}
+	return store.ReconcileSourceAvailability(ctx, dependencies, availability)
+}
+
+func readFlashcardV2BlockMetadata(blockIDs, allBlockIDs []string) ([]flashcardv2.BlockMetadata, map[string]*treenode.BlockTree) {
 	const chunkSize = 500
 	blockTrees := make(map[string]*treenode.BlockTree, len(allBlockIDs))
 	for offset := 0; offset < len(allBlockIDs); offset += chunkSize {
@@ -222,24 +273,26 @@ func refreshFlashcardV2BlockMetadata(ctx context.Context, store *flashcardv2.Sto
 				Content: blockContents[blockID]})
 		}
 	}
-	availability := make(map[string]bool, len(dependencies))
-	for _, dependency := range dependencies {
-		available := true
-		for _, blockID := range dependency.BlockIDs {
-			if blockTrees[blockID] == nil {
-				available = false
-				break
-			}
-		}
-		availability[dependency.SourceID] = available
-	}
-	if err = store.Projection().ReplaceBlockMetadataAndSourceAvailability(ctx, metadata, availability); err != nil {
+	return metadata, blockTrees
+}
+
+// 评分只依赖当前卡源，队列只依赖本轮成员。位置、内容或可用性变化时仍执行完整刷新，保留原有的卡源恢复和隔离检查。
+func refreshFlashcardV2ReviewMetadata(ctx context.Context, store *flashcardv2.Store, cardID, sessionID string) error {
+	previous, err := store.Projection().ReviewBlockMetadata(ctx, cardID, sessionID)
+	if err != nil {
 		return err
 	}
-	if !reconcile {
-		return nil
+	if len(previous) > 0 {
+		ids := make([]string, len(previous))
+		for i, block := range previous {
+			ids[i] = block.BlockID
+		}
+		current, _ := readFlashcardV2BlockMetadata(ids, ids)
+		if slices.Equal(current, previous) {
+			return nil
+		}
 	}
-	return store.ReconcileSourceAvailability(ctx, dependencies, availability)
+	return refreshFlashcardV2BlockMetadata(ctx, store, cardID != "")
 }
 
 func closeFlashcardV2Store() {
@@ -452,7 +505,11 @@ func MutateFlashcardV2Entities(ctx context.Context, operationID string,
 	if err != nil {
 		return flashcardv2.EntityMutationResult{}, err
 	}
-	return store.MutateEntities(ctx, operationID, mutations)
+	result, err := store.MutateEntities(ctx, operationID, mutations)
+	if err == nil {
+		err = store.Projection().PresentPresetLimits(ctx, result.Revisions)
+	}
+	return result, err
 }
 
 func validateFlashcardV2Mutations(mutations []flashcardv2.EntityMutation) error {
@@ -640,6 +697,7 @@ func ListFlashcardV2Entities(ctx context.Context, entityType flashcardv2.EntityT
 	}
 	page, err := store.Projection().ListEntities(ctx, entityType, options)
 	if err == nil && entityType == flashcardv2.EntitySchedulerPreset {
+		err = store.Projection().PresentPresetLimits(ctx, page.Entities)
 		page.DefaultPresetID = flashcardv2.LegacyPresetID()
 		page.DefaultPresetWeights = flashcardV2Weights(conf.DefaultFSRSWeights())
 	}
@@ -675,11 +733,10 @@ func CountFlashcardV2Cards(ctx context.Context, query *flashcardv2.QueryAST, opt
 	if err != nil {
 		return 0, err
 	}
-	blockIDs, err := store.Projection().SourceValidationBlockIDs(ctx, sources)
-	if err != nil {
+	if _, err = validateFlashcardV2Sources(ctx, store, sources); err != nil {
 		return 0, err
 	}
-	return total, ValidateFlashcardBlockIDs(blockIDs)
+	return total, nil
 }
 
 func decorateFlashcardV2SearchResults(ctx context.Context, store *flashcardv2.Store,
@@ -856,7 +913,7 @@ func CreateFlashcardV2QuickSources(ctx context.Context,
 	return store.CreateQuickSources(ctx, request)
 }
 
-// ManageFlashcardV2SourceLifecycle 软删除或恢复卡源，并保留卡片排期和历史。
+// ManageFlashcardV2SourceLifecycle 管理卡源，只有确认永久删除才清除排期和历史。
 func ManageFlashcardV2SourceLifecycle(ctx context.Context,
 	request flashcardv2.SourceLifecycleRequest) (flashcardv2.SourceLifecycleResult, error) {
 	store, err := requireFlashcardV2Store(ctx, true)
@@ -877,7 +934,13 @@ func ListFlashcardV2Conflicts(ctx context.Context, limit int, reviewSetID string
 	if err != nil {
 		return nil, err
 	}
-	return store.Projection().ListEntityConflicts(ctx, limit, reviewSetID)
+	groups, err := store.Projection().ListEntityConflicts(ctx, limit, reviewSetID)
+	for i := range groups {
+		if err == nil && groups[i].EntityType == flashcardv2.EntitySchedulerPreset {
+			err = store.Projection().PresentPresetLimits(ctx, groups[i].Revisions)
+		}
+	}
+	return groups, err
 }
 
 // ResolveFlashcardV2Conflict 以用户选择的分支生成覆盖全部并发父修订的合并修订。
@@ -893,7 +956,7 @@ func ResolveFlashcardV2Conflict(ctx context.Context,
 
 func validateFlashcardV2ConflictSelection(revision flashcardv2.EntityRevision, preservesSourceRef bool) error {
 	err := validateFlashcardV2EntityBoundary(revision.EntityType, revision.Deleted, revision.Payload)
-	var missing flashcardBlockMissingError
+	var missing flashcardv2.BlockMissingError
 	if preservesSourceRef && errors.As(err, &missing) {
 		return nil
 	}
@@ -981,38 +1044,28 @@ func UpdateFlashcardV2BasicDirection(ctx context.Context,
 }
 
 func validateFlashcardV2Source(ctx context.Context, store *flashcardv2.Store, sourceID string) error {
-	revision, found, err := store.Projection().CurrentEntity(ctx, flashcardv2.EntityCardSource, sourceID)
-	if err != nil || !found || revision.Deleted {
-		if err != nil {
-			return err
-		}
-		return flashcardv2.ErrEntityNotFound
-	}
-	var source flashcardv2.CardSource
-	if err = json.Unmarshal(revision.Payload, &source); err != nil {
-		return err
-	}
-	references, err := store.Projection().CardSourceReferences(ctx, source.ID)
+	_, err := validateFlashcardV2Sources(ctx, store, []string{sourceID})
+	return err
+}
+
+func validateFlashcardV2Sources(ctx context.Context, store *flashcardv2.Store, sourceIDs []string) (missingFields map[string]bool, err error) {
+	blocks, err := store.Projection().SourceValidationBlocks(ctx, sourceIDs)
 	if err != nil {
-		return err
+		return nil, err
 	}
-	primaryFound := false
-	blockIDs := make([]string, 0, len(references))
-	for _, reference := range references {
-		if reference.ID == source.PrimaryRefID {
-			primaryFound = true
+	for _, block := range blocks {
+		if err = ValidateFlashcardBlockIDs([]string{block.ID}); err != nil {
+			var missing flashcardv2.BlockMissingError
+			if !block.OptionalAnkiField || !errors.As(err, &missing) {
+				return nil, err
+			}
+			if missingFields == nil {
+				missingFields = make(map[string]bool)
+			}
+			missingFields[block.ID] = true
 		}
-		if reference.EntityType == "block" {
-			blockIDs = append(blockIDs, reference.EntityID)
-		}
 	}
-	if !primaryFound {
-		return errors.New("flashcard source primary reference was not found")
-	}
-	if source.Status == "orphaned" {
-		return nil
-	}
-	return ValidateFlashcardBlockIDs(blockIDs)
+	return missingFields, nil
 }
 
 // StartFlashcardV2Session 启动复习集或临时查询会话。
@@ -1059,7 +1112,7 @@ func GetFlashcardV2SessionQueue(ctx context.Context, sessionID string,
 	if err != nil {
 		return nil, err
 	}
-	if err = refreshFlashcardV2BlockMetadata(ctx, store, false); err != nil {
+	if err = refreshFlashcardV2ReviewMetadata(ctx, store, "", sessionID); err != nil {
 		return nil, err
 	}
 	options := flashcardv2.StudyDayOptions{}
@@ -1082,11 +1135,7 @@ func GetFlashcardV2SessionQueue(ctx context.Context, sessionID string,
 			sourceIDs = append(sourceIDs, card.SourceID)
 		}
 	}
-	blockIDs, err := store.Projection().SourceValidationBlockIDs(ctx, sourceIDs)
-	if err != nil {
-		return nil, err
-	}
-	if err = ValidateFlashcardBlockIDs(blockIDs); err != nil {
+	if _, err = validateFlashcardV2Sources(ctx, store, sourceIDs); err != nil {
 		return nil, err
 	}
 	return queue, nil
@@ -1099,7 +1148,7 @@ func ReviewFlashcardV2Card(ctx context.Context,
 	if err != nil {
 		return flashcardv2.ReviewResult{}, err
 	}
-	if err = refreshFlashcardV2BlockMetadata(ctx, store, true); err != nil {
+	if err = refreshFlashcardV2ReviewMetadata(ctx, store, request.CardID, ""); err != nil {
 		return flashcardv2.ReviewResult{}, err
 	}
 	if err = validateFlashcardV2Card(ctx, store, request.CardID); err != nil {
@@ -1247,49 +1296,16 @@ func SaveFlashcardV2StudyPolicy(ctx context.Context,
 }
 
 func validateFlashcardV2Card(ctx context.Context, store *flashcardv2.Store, cardID string) error {
-	cardRevision, found, err := store.Projection().CurrentEntity(ctx, flashcardv2.EntityCard, cardID)
-	if err != nil || !found || cardRevision.Deleted {
-		if err != nil {
-			return err
-		}
-		return flashcardv2.ErrEntityNotFound
-	}
-	var card flashcardv2.Card
-	if err = json.Unmarshal(cardRevision.Payload, &card); err != nil {
-		return err
-	}
-	if card.GenerationStatus != flashcardv2.GenerationActive {
-		return nil
-	}
-	return validateFlashcardV2Source(ctx, store, card.SourceID)
+	return validateFlashcardV2CardIDs(ctx, store, []string{cardID})
 }
 
 func validateFlashcardV2CardIDs(ctx context.Context, store *flashcardv2.Store, cardIDs []string) error {
-	validatedSources := map[string]struct{}{}
-	for _, cardID := range cardIDs {
-		cardRevision, found, err := store.Projection().CurrentEntity(ctx, flashcardv2.EntityCard, cardID)
-		if err != nil || !found || cardRevision.Deleted {
-			if err != nil {
-				return err
-			}
-			return flashcardv2.ErrEntityNotFound
-		}
-		var card flashcardv2.Card
-		if err = json.Unmarshal(cardRevision.Payload, &card); err != nil {
-			return err
-		}
-		if card.GenerationStatus != flashcardv2.GenerationActive {
-			continue
-		}
-		if _, validated := validatedSources[card.SourceID]; validated {
-			continue
-		}
-		if err = validateFlashcardV2Source(ctx, store, card.SourceID); err != nil {
-			return err
-		}
-		validatedSources[card.SourceID] = struct{}{}
+	sourceIDs, err := store.Projection().CardValidationSourceIDs(ctx, cardIDs)
+	if err != nil {
+		return err
 	}
-	return nil
+	_, err = validateFlashcardV2Sources(ctx, store, sourceIDs)
+	return err
 }
 
 func validateFlashcardV2SearchResults(ctx context.Context, store *flashcardv2.Store,
@@ -1539,12 +1555,24 @@ func GetFlashcardV2RenderModel(ctx context.Context, cardID string, includeRating
 	if err != nil {
 		return flashcardv2.CardRenderModel{}, err
 	}
-	if err = validateFlashcardV2Card(ctx, store, cardID); err != nil {
+	renderModel, err := store.Projection().CardRenderModel(ctx, cardID)
+	if err != nil {
 		return flashcardv2.CardRenderModel{}, err
 	}
-	renderModel, err := store.Projection().CardRenderModel(ctx, cardID)
-	if err != nil || !includeRatingIntervals {
-		return renderModel, err
+	if renderModel.Card.GenerationStatus == flashcardv2.GenerationActive {
+		missing, err := validateFlashcardV2Sources(ctx, store, []string{renderModel.Card.SourceID})
+		if err != nil {
+			return flashcardv2.CardRenderModel{}, err
+		}
+		// 批量读取块 DOM 要求所有块都存在，仅从本次渲染中移除已删除的可选字段，恢复原块后即可再次显示。
+		if len(missing) > 0 {
+			renderModel.References = slices.DeleteFunc(renderModel.References, func(ref flashcardv2.CardSourceRef) bool {
+				return ref.EntityType == "block" && missing[ref.EntityID]
+			})
+		}
+	}
+	if !includeRatingIntervals {
+		return renderModel, nil
 	}
 	now := time.Now()
 	dues, err := store.PreviewReviewDues(ctx, cardID, now.UnixMilli())

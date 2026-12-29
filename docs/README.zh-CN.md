@@ -18,6 +18,7 @@
 | 性能测量 | [PERFORMANCE.md](PERFORMANCE.md) | [PERFORMANCE.zh-CN.md](PERFORMANCE.zh-CN.md) |
 | 页签块 | [TAB-BLOCK.md](TAB-BLOCK.md) | [TAB-BLOCK.zh-CN.md](TAB-BLOCK.zh-CN.md) |
 | 模板管理 | [TEMPLATE-MANAGER.md](TEMPLATE-MANAGER.md) | [TEMPLATE-MANAGER.zh-CN.md](TEMPLATE-MANAGER.zh-CN.md) |
+| 用户指南编写规范 | [USER-GUIDE-WRITING.md](USER-GUIDE-WRITING.md) | [USER-GUIDE-WRITING.zh-CN.md](USER-GUIDE-WRITING.zh-CN.md) |
 | `.sy` 文件结构 | [SY-FORMAT.md](SY-FORMAT.md) | [SY-FORMAT.zh-CN.md](SY-FORMAT.zh-CN.md) |
 | 工作区文件布局 | [WORKSPACE.md](WORKSPACE.md) | [WORKSPACE.zh-CN.md](WORKSPACE.zh-CN.md) |
 

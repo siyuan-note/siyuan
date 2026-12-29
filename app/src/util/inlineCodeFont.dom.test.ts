@@ -4,7 +4,7 @@ import {test} from "node:test";
 import {compile} from "sass";
 import {browserSources, runBrowserCase} from "../datePicker/test/browser";
 
-test("inline code keeps its configured font and weight while combined bold marks take precedence", async () => {
+test("title previews inherit UI fonts while editor and code fonts respect bold marks", async () => {
     const sources = browserSources({assets: "src/util/assets.ts"});
     for (const theme of ["daylight", "midnight"]) {
         sources[theme] = readFileSync(`appearance/themes/${theme}/theme.css`, "utf8");
@@ -20,7 +20,8 @@ test("inline code keeps its configured font and weight while combined bold marks
             document.head.append(style);
             const api = {} as typeof import("./assets");
             Object.assign(window, {siyuan: {config: {
-                appearance: {}, editor: {fontSize: 32, codeFontFamilies: [{family: "monospace", weight: 500}]},
+                appearance: {}, editor: {fontSize: 32, fontFamilies: [{family: "Georgia", weight: 600}],
+                    codeFontFamilies: [{family: "monospace", weight: 500}]},
             }}});
             const fallback = new Proxy({}, {get: () => () => ""});
             new Function("exports", "require", sources.assets)(api, (id: string) => {
@@ -38,6 +39,13 @@ test("inline code keeps its configured font and weight while combined bold marks
             document.head.append(themeStyle);
             for (const theme of ["daylight", "midnight"]) {
                 themeStyle.textContent = sources[theme];
+                document.body.innerHTML = '<div style="font: 14px Arial"><span class="b3-typography document-title-preview">' +
+                    'Title <span data-type="strong">Bold</span></span></div>';
+                const title = document.querySelector(".document-title-preview");
+                check(getComputedStyle(title).fontFamily === getComputedStyle(title.parentElement).fontFamily,
+                    "rich title previews use the surrounding UI font");
+                check(getComputedStyle(title).fontWeight === "400", "title previews ignore editor weight");
+                check(getComputedStyle(title.firstElementChild).fontWeight === "700", "title previews retain bold marks");
                 for (const container of ["protyle-wysiwyg", "b3-typography"]) {
                     const content = container === "protyle-wysiwyg" ?
                         '<span data-case data-type="code">code</span><span data-case data-type="code strong">bold code</span>' +
@@ -45,6 +53,8 @@ test("inline code keeps its configured font and weight while combined bold marks
                         '<code data-case>code</code><code><span data-case data-type="strong">bold code</span></code>' +
                         "<strong><code data-case>exported bold code</code></strong>";
                     document.body.innerHTML = `<div class="${container}">${content}</div>`;
+                    check(getComputedStyle(document.body.firstElementChild).fontFamily.includes("Georgia"),
+                        "editor content keeps its configured font");
                     const [code, ...bold] = document.querySelectorAll("[data-case]");
                     check(getComputedStyle(code).fontWeight === "500", "ordinary inline code keeps its configured weight");
                     for (const element of bold) {

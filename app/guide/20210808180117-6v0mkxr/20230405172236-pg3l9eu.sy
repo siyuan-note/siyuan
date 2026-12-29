@@ -5,54 +5,11 @@
 	"Properties": {
 		"icon": "1f680",
 		"id": "20230405172236-pg3l9eu",
-		"title": "Performance Optimization",
+		"title": "Performance tips",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261226142817"
 	},
 	"Children": [
-		{
-			"ID": "20230405172238-x56gmi0",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20230405172238-x56gmi0",
-				"updated": "20261128160511"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Overview"
-				}
-			]
-		},
-		{
-			"ID": "20230405172238-38se2u5",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20230405172238-38se2u5",
-				"updated": "20261024161440"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Check whether the whole app feels slow or only a particular task, such as searching, editing one note, or connecting remotely."
-				}
-			]
-		},
-		{
-			"ID": "20261128160510-py564kn",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128160510-py564kn",
-				"updated": "20261128160510"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Change one setting at a time and repeat the same action in the same document. Undo the change if it does not help."
-				}
-			]
-		},
 		{
 			"ID": "20230405172238-lknsx9c",
 			"Type": "NodeHeading",
@@ -122,12 +79,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230405172238-ppcwhih",
-								"updated": "20230405172439"
+								"updated": "20261226142817"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "If search is slow, reduce "
+									"Data": "If it takes a long time to find a block when inserting a reference, try lowering "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -159,12 +116,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230405172238-0dl0a2a",
-								"updated": "20230405172238"
+								"updated": "20261226142817"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "After a search takes more than 15 seconds, SiYuan suggests displaying fewer results. The "
+									"Data": "If a global search takes more than 15 seconds, SiYuan suggests filtering by block type or adding keywords to narrow the search. The "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -215,7 +172,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230405172238-v4hbjbe",
-				"updated": "20261201155052"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -230,7 +187,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20230405172238-udux4az",
-				"updated": "20261201155052"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -242,7 +199,7 @@
 					},
 					"Properties": {
 						"id": "20230405172238-tknvcie",
-						"updated": "20261201155052"
+						"updated": "20261226122605"
 					},
 					"Children": [
 						{
@@ -250,12 +207,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230405172238-1ahwph8",
-								"updated": "20261201155052"
+								"updated": "20261226122605"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "If typing in a long paragraph feels slow, press Enter at a natural break to start a new paragraph. Shift+Enter adds a line break within the same block"
+									"Data": "If typing in a long paragraph feels slow, use Enter to split it into blocks. Shift+Enter only adds a line break within the same block"
 								}
 							]
 						}
@@ -358,7 +315,7 @@
 					},
 					"Properties": {
 						"id": "20260916172814-we94rkx",
-						"updated": "20260916172814"
+						"updated": "20261226112200"
 					},
 					"Children": [
 						{
@@ -366,12 +323,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260916172814-pdghb8i",
-								"updated": "20260916172814"
+								"updated": "20261226112200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "On desktop, "
+									"Data": "If you use a screen reader on desktop, turn on "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -407,7 +364,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " is off by default. Turn it on if you use a screen reader. It affects all workspaces on this device. Quit SiYuan completely and restart after changing it. On some devices, enabling it slows down editing or pasting long text"
+									"Data": ". It affects all workspaces on this device. Quit SiYuan completely and restart after changing it. On some devices, enabling it slows down editing or pasting long text"
 								}
 							]
 						}
@@ -421,12 +378,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20250825114750-j9t49j2",
-				"updated": "20261024161440"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Optimizing the Index"
+					"Data": "Optimize or rebuild the index?"
 				}
 			]
 		},
@@ -435,13 +392,9 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20250825114750-qtm8i82",
-				"updated": "20261016191102"
+				"updated": "20261226122605"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "You can periodically run "
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -476,7 +429,52 @@
 				},
 				{
 					"Type": "NodeText",
+					"Data": " checks and compacts the existing index. For missing results, check the search scope, block types and exclusion rules first. If a document still exists but cannot be found, try "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Rebuild Index"
+				},
+				{
+					"Type": "NodeText",
 					"Data": "."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-dif5vor",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-dif5vor",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Attachment text and file history have separate indexes. If only those results are missing, follow "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20230805232134-3d6mx2k",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Search inside attachments"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " or "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20210615213222-vs5tzbd",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Data history"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to rebuild the affected index."
 				}
 			]
 		},
@@ -485,7 +483,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128160510-hygl8qe",
-				"updated": "20261128160510"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -591,7 +589,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128160510-9vjo3df",
-				"updated": "20261128160510"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -607,7 +605,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20230405172238-ba6rydi",
-				"updated": "20261128160511"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -647,7 +645,7 @@
 					},
 					"Properties": {
 						"id": "20230405172238-2jjuvev",
-						"updated": "20231014100732"
+						"updated": "20261226122605"
 					},
 					"Children": [
 						{
@@ -655,12 +653,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230405172238-qnz5kn9",
-								"updated": "20231014100732"
+								"updated": "20261226122605"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "If the document has many images, formulas, or charts, fold sections you are not using and check whether editing feels faster"
+									"Data": "If the document has many images, formulas, or charts, fold sections you are not using"
 								}
 							]
 						}

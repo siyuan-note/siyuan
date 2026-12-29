@@ -1583,6 +1583,7 @@ func exportHTMLWithTitle(id, savePath string, pdf, keepFold, merge, addTitle boo
 			AVHiddenCol:       true,
 			CustomTitle:       customTitle,
 			ExcludeTitleImage: excludeTitleImage,
+			MarkQueryEmbeds:   pdf,
 			AddDocAnchorSpan:  true,
 			References:        nil,
 			AVPublishFilter:   nil,
@@ -3782,7 +3783,7 @@ func exportTree(tree *parse.Tree, exportOpts treeExportOptions) (ret *parse.Tree
 
 	// 解析查询嵌入节点
 	depth := 0
-	resolveEmbedWithPublishAccess(ret.Root, exportOpts.Config.BlockEmbedMode, luteEngine, &[]string{}, &depth, exportOpts.BlockAccess, exportOpts.AccessCheckers...)
+	resolveEmbedWithPublishAccess(ret.Root, exportOpts.Config.BlockEmbedMode, luteEngine, &[]string{}, &depth, exportOpts.BlockAccess, exportOpts.MarkQueryEmbeds, exportOpts.AccessCheckers...)
 	if exportOpts.RichTableCells {
 		if err = treenode.MaterializeTableCellRichExport(ret.Root); nil != err {
 			return nil, err

@@ -81,9 +81,10 @@ export const searchKeydown = (app: App, event: KeyboardEvent) => {
         (event.key === "Enter" || event.key.startsWith("Arrow"))) {
         return false;
     }
+    const closeSearch = () => dialog?.destroy({focus: "false"});
     if (searchType === "doc" && matchHotKey(window.siyuan.config.keymap.general.newFile, event)) {
         if (config.method === 0) {
-            newFile(app, searchInputElement.value);
+            newFile(app, searchInputElement.value, closeSearch);
         }
         return true;
     }
@@ -114,7 +115,7 @@ export const searchKeydown = (app: App, event: KeyboardEvent) => {
     }
     if (currentList.getAttribute("data-type") === "search-new") {
         if (event.key === "Enter" && config.method === 0) {
-            newFile(app, searchInputElement.value);
+            newFile(app, searchInputElement.value, closeSearch);
             return true;
         }
         return false;
@@ -125,11 +126,7 @@ export const searchKeydown = (app: App, event: KeyboardEvent) => {
                 protyle: edit.protyle,
                 rootId: currentList.getAttribute("data-root-id"),
                 id: currentList.getAttribute("data-node-id"),
-                cb: () => {
-                    if (dialog) {
-                        dialog.destroy({focus: "false"});
-                    }
-                },
+                cb: closeSearch,
                 openPosition: "right",
                 nodeType: currentList.dataset.nodeType,
                 method: config.method,
@@ -251,11 +248,7 @@ export const searchKeydown = (app: App, event: KeyboardEvent) => {
                     rootId: currentList.getAttribute("data-root-id"),
                     protyle: edit.protyle,
                     id: currentList.getAttribute("data-node-id"),
-                    cb: () => {
-                        if (dialog) {
-                            dialog.destroy({focus: "false"});
-                        }
-                    },
+                    cb: closeSearch,
                     nodeType: currentList.dataset.nodeType,
                     method: config.method,
                     keywords: getKeysByLiElement(currentList),

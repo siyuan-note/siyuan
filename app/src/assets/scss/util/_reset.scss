@@ -126,16 +126,24 @@ body {
         & > .card__v2-session-header {
           padding-right: calc(var(--b3-fullscreen-controls-width) + 8px);
         }
-
-        & > .block__icons > .search__label {
-          right: 108px;
-        }
       }
     }
   }
 
-  &.body--window {
+  &.body--card-fullscreen {
+    #windowControls,
+    #windowControlsLeft,
+    .toolbar__window {
+      display: none;
+    }
+
     .fullscreen {
+      --b3-fullscreen-controls-width: 0px;
+    }
+  }
+
+  &.body--window {
+    &:not(.body--card-fullscreen) .fullscreen {
       & > .protyle-breadcrumb,
       & > .block__icons,
       & > .card__v2-session-header {
@@ -143,7 +151,7 @@ body {
       }
     }
 
-    &:not(.body--mac) .fullscreen {
+    &:not(.body--mac):not(.body--card-fullscreen) .fullscreen {
       & > .protyle-breadcrumb,
       & > .block__icons,
       & > .card__v2-session-header {

@@ -20,6 +20,16 @@ type systemNetworkProxyConfig struct {
 
 var loadSystemNetworkProxy = readSystemNetworkProxy
 
+// explicitProxyEnvironment 判断启动环境是否已显式配置 HTTP(S) 代理。
+func explicitProxyEnvironment(getenv func(string) string) bool {
+	for _, name := range []string{"HTTP_PROXY", "http_proxy", "HTTPS_PROXY", "https_proxy"} {
+		if getenv(name) != "" {
+			return true
+		}
+	}
+	return false
+}
+
 func parseSystemNetworkProxy(proxyServer, proxyOverride string) (*systemNetworkProxyConfig, error) {
 	proxyServer = strings.TrimSpace(proxyServer)
 	if "" == proxyServer {

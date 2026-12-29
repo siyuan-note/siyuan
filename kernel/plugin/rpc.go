@@ -57,6 +57,8 @@ type JsonRpcRequest struct {
 	Method  string             `json:"method"`
 	Params  util.Optional[any] `json:"params"`
 	ID      util.Optional[any] `json:"id"`
+
+	rawParams json.RawMessage // 请求中的参数，保留对象中键的顺序；不为空时代替 Params 交给脚本
 }
 
 func (r JsonRpcRequest) MarshalJSON() ([]byte, error) {
@@ -208,8 +210,9 @@ func (p *KernelPlugin) serveRPCWebSocket(writer http.ResponseWriter, request *ht
 	}
 
 	h := &WsEventHandler{p: p}
+	rpcConn := &rpcSocket{name: name}
 
-	h.onMessage = func(socket *gws.Conn, message *gws.Message) {
+	h.onMessage = func(_ *gws.Conn, message *gws.Message) {
 		defer message.Close()
 
 		request, err := apicontract.DecodePluginRPC(bytes.NewReader(message.Bytes()))
@@ -218,24 +221,28 @@ func (p *KernelPlugin) serveRPCWebSocket(writer http.ResponseWriter, request *ht
 			return
 		}
 		// WebSocket 调用随插件停止退出，不使用 HTTP 握手请求的上下文。
-		response, err := p.dispatchRPCContract(p.context, request)
+		wait, err := p.startRPCContract(p.context, request)
 		if err != nil {
-			logging.LogErrorf("[plugin:%s] RPC response marshal failed: %s", name, err)
+			logging.LogErrorf("[plugin:%s] RPC request conversion failed: %s", name, err)
 			return
 		}
-		if response == nil {
-			return
-		}
-		responseBytes, err := json.Marshal(apicontract.RPCResponseMessage(*response))
-		if err != nil {
-			logging.LogErrorf("[plugin:%s] RPC response marshal failed: %s", name, err)
-			return
-		}
-		socket.WriteAsync(gws.OpcodeText, responseBytes, func(err error) {
+		// 在读取消息的 goroutine 上启动调用以保持顺序，等待结果时继续读取后面的消息，因此回复的顺序可能与调用不同。
+		go func() {
+			response, err := wait()
 			if err != nil {
-				logging.LogWarnf("[plugin:%s] RPC WebSocket response write failed: %s", name, err)
+				logging.LogErrorf("[plugin:%s] RPC response marshal failed: %s", name, err)
+				return
 			}
-		})
+			if response == nil {
+				return
+			}
+			responseBytes, err := json.Marshal(apicontract.RPCResponseMessage(*response))
+			if err != nil {
+				logging.LogErrorf("[plugin:%s] RPC response marshal failed: %s", name, err)
+				return
+			}
+			rpcConn.send(responseBytes, nil)
+		}()
 	}
 
 	upgrader := gws.NewUpgrader(h, &gws.ServerOption{
@@ -250,6 +257,8 @@ func (p *KernelPlugin) serveRPCWebSocket(writer http.ResponseWriter, request *ht
 		return
 	}
 
+	rpcConn.conn = socket // 握手完成后才开始读取消息，此前不会调用 onMessage
+
 	ctx, cancel := context.WithCancel(p.context)
 
 	var openOnce sync.Once
@@ -257,7 +266,7 @@ func (p *KernelPlugin) serveRPCWebSocket(writer http.ResponseWriter, request *ht
 
 	doOpen := func() {
 		go openOnce.Do(func() {
-			p.TrackRpcSocket(socket)
+			p.TrackRpcSocket(rpcConn)
 			socket.ReadLoop()
 			cancel()
 		})

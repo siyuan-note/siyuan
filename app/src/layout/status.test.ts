@@ -76,7 +76,7 @@ test("only document counters list occurrences and jump to their source blocks", 
             addEventListener: (_type: string, listener: () => void) => click = listener,
         }],
     };
-    const menu = {element: {lastElementChild: {append: () => {}}}, popup: () => {}};
+    const menu = {element: {dataset: {name: ""}, lastElementChild: {append: () => {}}}, popup: () => {}};
     const siyuan = {languages: {refCount: "Refs", imgCount: "Images"}, isPublish: false};
     runInNewContext(compiled, {
         exports, window: {siyuan},
@@ -115,6 +115,7 @@ test("only document counters list occurrences and jump to their source blocks", 
     assert.match(counter.innerHTML, /data-stat="ref"/);
     click();
     await pending;
+    assert.equal(menu.element.dataset.name, "status-locations");
     assert.deepEqual(items.map(item => item.label), ["&lt;test>", "&lt;test>"]);
     items[1].click();
     assert.equal(jumps[0].id, "source3");

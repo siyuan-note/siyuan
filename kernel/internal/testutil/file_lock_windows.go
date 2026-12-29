@@ -55,3 +55,36 @@ func LockUserFile(t testing.TB, path string) func() {
 	}
 	return release
 }
+
+// DenyFileRead 优先用独占句柄制造共享冲突；不强制共享限制的文件系统上用真实的字节范围锁阻止读取。
+func DenyFileRead(t testing.TB, path string) (func(), error) {
+	t.Helper()
+	name, err := windows.UTF16PtrFromString(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	handle, err := windows.CreateFile(name, windows.GENERIC_READ, 0, nil, windows.OPEN_EXISTING, windows.FILE_ATTRIBUTE_NORMAL, 0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	release := func() {
+		t.Helper()
+		if handle == windows.InvalidHandle {
+			return
+		}
+		closeErr := windows.CloseHandle(handle)
+		handle = windows.InvalidHandle
+		if closeErr != nil {
+			t.Fatalf("release file handle: %v", closeErr)
+		}
+	}
+	t.Cleanup(release)
+	if _, err = os.ReadFile(path); errors.Is(err, windows.ERROR_SHARING_VIOLATION) {
+		return release, windows.ERROR_SHARING_VIOLATION
+	} else if err != nil {
+		t.Fatalf("expected sharing violation, got %v", err)
+	}
+	release()
+	t.Log("exclusive file handle did not block reads; using byte-range read lock")
+	return LockUserFile(t, path), windows.ERROR_LOCK_VIOLATION
+}

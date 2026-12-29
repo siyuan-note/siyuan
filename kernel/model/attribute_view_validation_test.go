@@ -46,6 +46,7 @@ func setupAttributeViewValidationTest(t *testing.T) {
 		Conf, util.Langs = oldConf, oldKernelLangs
 		util.Lang, util.AttrViewLangs = oldLang, oldAttrViewLangs
 	})
+	resetMemoryEventQueues(t)
 }
 
 func TestAddAttributeViewBlockRejectsMissingBlockKey(t *testing.T) {

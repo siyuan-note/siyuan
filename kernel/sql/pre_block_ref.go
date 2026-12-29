@@ -11,12 +11,20 @@ import (
 	"github.com/88250/lute/ast"
 	"github.com/88250/lute/parse"
 	"github.com/siyuan-note/siyuan/kernel/treenode"
+	"github.com/siyuan-note/siyuan/kernel/util"
 )
 
 // 根块删除和移动包括按路径删除、关闭笔记本及整批移动，均在同一事务中清理来源。
 func ensurePreRefs(database *sql.DB) error {
 	for _, stmt := range []string{
-		`CREATE TABLE IF NOT EXISTS pre_refs (id TEXT PRIMARY KEY, box TEXT, root_id TEXT, block_id TEXT, target_box TEXT, kind TEXT, target TEXT, content TEXT, subtype TEXT)`,
+		`CREATE TABLE IF NOT EXISTS tag_refs (root_id TEXT, block_id TEXT, label TEXT, target_box TEXT, def_id TEXT, mixed INTEGER)`,
+		`CREATE INDEX IF NOT EXISTS idx_tag_refs_root ON tag_refs(root_id)`,
+		`CREATE INDEX IF NOT EXISTS idx_tag_refs_label ON tag_refs(label)`,
+		`CREATE INDEX IF NOT EXISTS idx_tag_refs_source ON tag_refs(block_id,def_id)`,
+		`CREATE INDEX IF NOT EXISTS idx_tag_refs_def ON tag_refs(def_id)`,
+		`CREATE TRIGGER IF NOT EXISTS delete_tag_refs AFTER DELETE ON blocks WHEN OLD.type='d' BEGIN
+ DELETE FROM tag_refs WHERE root_id=OLD.id; END`,
+		`CREATE TABLE IF NOT EXISTS pre_refs (id TEXT PRIMARY KEY, box TEXT, root_id TEXT, block_id TEXT, target_box TEXT, kind TEXT, target TEXT, content TEXT, subtype TEXT, is_tag INTEGER NOT NULL DEFAULT 0)`,
 		`CREATE INDEX IF NOT EXISTS idx_pre_refs_group ON pre_refs(target_box,kind,target)`,
 		`CREATE INDEX IF NOT EXISTS idx_pre_refs_root ON pre_refs(root_id)`,
 		`CREATE TRIGGER IF NOT EXISTS delete_pre_refs AFTER DELETE ON blocks WHEN OLD.type='d' BEGIN
@@ -28,10 +36,32 @@ func ensurePreRefs(database *sql.DB) error {
 			return err
 		}
 	}
+	// 已存在的预引用索引没有来源类型。按块和同名标记数回填，避免影响同一块中的普通预引用。
+	var hasTag int
+	if err := database.QueryRow("SELECT count(*) FROM pragma_table_info('pre_refs') WHERE name='is_tag'").Scan(&hasTag); err != nil {
+		return err
+	}
+	if hasTag == 0 {
+		tx, err := database.Begin()
+		if err != nil {
+			return err
+		}
+		defer tx.Rollback()
+		if _, err = tx.Exec("ALTER TABLE pre_refs ADD COLUMN is_tag INTEGER NOT NULL DEFAULT 0"); err != nil {
+			return err
+		}
+		if _, err = tx.Exec(`UPDATE pre_refs AS p SET is_tag=1 WHERE kind='document' AND
+            (SELECT count(*) FROM tag_refs t WHERE t.block_id=p.block_id AND t.target_box=p.target_box AND t.label=p.target) >
+            (SELECT count(*) FROM pre_refs q WHERE q.root_id=p.root_id AND q.block_id=p.block_id AND q.target_box=p.target_box AND q.kind=p.kind AND q.target=p.target AND q.rowid<p.rowid)`); err != nil {
+			return err
+		}
+		return tx.Commit()
+	}
 	return nil
 }
 
 type PreRefSource struct {
+	Tag                                             bool
 	Box, RootID, BlockID, Content, Subtype, Context string
 }
 
@@ -50,10 +80,33 @@ func replacePreRefs(tx *sql.Tx, tree *parse.Tree) (err error) {
 	if IsEncryptedBoxFn != nil && !IsEncryptedBoxFn(tree.Box) {
 		preRefDockChanged.Store(true)
 	}
+	if _, err = tx.Exec("DELETE FROM tag_refs WHERE root_id=?", tree.ID); err != nil {
+		return err
+	}
 	if _, err = tx.Exec("DELETE FROM pre_refs WHERE root_id=?", tree.ID); err != nil {
 		return err
 	}
-	ast.Walk(tree.Root, func(n *ast.Node, entering bool) ast.WalkStatus {
+	// refs 已按来源和目标去重。单独记录同一块中是否还存在指向同一目标的普通引用。
+	ordinary := map[[2]string]bool{}
+	var tags []TagReference
+	allowTags := IsEncryptedBoxFn == nil || !IsEncryptedBoxFn(tree.Box)
+	treenode.WalkWithInlineTitles(tree.Root, func(n *ast.Node, entering bool) ast.WalkStatus {
+		if entering && allowTags && treenode.IsBlockRef(n) && !n.IsTextMarkType("tag") {
+			if parent := treenode.ParentBlock(n); parent != nil {
+				ordinary[[2]string{parent.ID, n.TextMarkBlockRefID}] = true
+			}
+		}
+		if entering && allowTags && n.IsTextMarkType("tag") {
+			target, def := "", ""
+			if key, valid := treenode.PreRefKeyOf(n); valid && key.Kind == "document" {
+				target = key.Box
+			} else if treenode.IsBlockRef(n) && ast.IsNodeIDPattern(n.TextMarkBlockRefID) {
+				def = n.TextMarkBlockRefID
+			}
+			if parent := treenode.ParentBlock(n); parent != nil && (def != "" || target != "") && (target == "" || IsEncryptedBoxFn == nil || !IsEncryptedBoxFn(target)) {
+				tags = append(tags, TagReference{RootID: tree.ID, BlockID: parent.ID, Label: util.UnescapeHTML(n.TextMarkTextContent), TargetBox: target, DefID: def})
+			}
+		}
 		if !entering || !treenode.IsPreBlockRef(n) {
 			return ast.WalkContinue
 		}
@@ -65,12 +118,20 @@ func replacePreRefs(tx *sql.Tx, tree *parse.Tree) (err error) {
 		if IsEncryptedBoxFn != nil && tree.Box != key.Box && (IsEncryptedBoxFn(tree.Box) || IsEncryptedBoxFn(key.Box)) {
 			return ast.WalkContinue
 		}
-		_, err = tx.Exec(`INSERT INTO pre_refs (id,box,root_id,block_id,target_box,kind,target,content,subtype) VALUES (?,?,?,?,?,?,?,?,?)`, ast.NewNodeID(), tree.Box, tree.ID, parent.ID, key.Box, key.Kind, key.Target, n.TextMarkTextContent, n.TextMarkBlockRefSubtype)
+		_, err = tx.Exec(`INSERT INTO pre_refs (id,box,root_id,block_id,target_box,kind,target,content,subtype,is_tag) VALUES (?,?,?,?,?,?,?,?,?,?)`, ast.NewNodeID(), tree.Box, tree.ID, parent.ID, key.Box, key.Kind, key.Target, n.TextMarkTextContent, n.TextMarkBlockRefSubtype, n.IsTextMarkType("tag"))
 		if err != nil {
 			return ast.WalkStop
 		}
 		return ast.WalkContinue
 	})
+	if err != nil {
+		return err
+	}
+	for _, tag := range tags {
+		if _, err = tx.Exec("INSERT INTO tag_refs VALUES (?,?,?,?,?,?)", tree.ID, tag.BlockID, tag.Label, tag.TargetBox, tag.DefID, ordinary[[2]string{tag.BlockID, tag.DefID}]); err != nil {
+			return err
+		}
+	}
 	return
 }
 
@@ -165,7 +226,7 @@ func preRefSources(key treenode.PreRefKey, context bool) (sources []PreRefSource
 	if context {
 		column = `coalesce((SELECT content FROM blocks b WHERE b.id=p.block_id AND b.box=p.box AND b.root_id=p.root_id),'')`
 	}
-	rows, err := queryForBox(key.Box, `SELECT box,root_id,block_id,content,subtype,`+column+` FROM pre_refs p
+	rows, err := queryForBox(key.Box, `SELECT box,root_id,block_id,content,subtype,is_tag,`+column+` FROM pre_refs p
  WHERE target_box=? AND kind=? AND target=? ORDER BY box,root_id,rowid`, key.Box, key.Kind, key.Target)
 	if err != nil {
 		return nil, err
@@ -173,7 +234,7 @@ func preRefSources(key treenode.PreRefKey, context bool) (sources []PreRefSource
 	defer rows.Close()
 	for rows.Next() {
 		var s PreRefSource
-		if err = rows.Scan(&s.Box, &s.RootID, &s.BlockID, &s.Content, &s.Subtype, &s.Context); err != nil {
+		if err = rows.Scan(&s.Box, &s.RootID, &s.BlockID, &s.Content, &s.Subtype, &s.Tag, &s.Context); err != nil {
 			return nil, err
 		}
 		sources = append(sources, s)

@@ -6,24 +6,9 @@
 		"id": "20230808120347-pzvmkik",
 		"title": "存储空间",
 		"type": "doc",
-		"updated": "20261128154110"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20230808120347-41i7jey",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20230808120347-41i7jey",
-				"updated": "20261024163013"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "概述"
-				}
-			]
-		},
 		{
 			"ID": "20230808120347-eakhwni",
 			"Type": "NodeParagraph",
@@ -85,7 +70,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230808120347-lael5oq",
-				"updated": "20261128154408"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -109,27 +94,12 @@
 			]
 		},
 		{
-			"ID": "20230912090838-kd3crnn",
+			"ID": "20230912090903-9k4vqlo",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20230912090838-kd3crnn",
-				"updated": "20230912090844"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "常见问题"
-				}
-			]
-		},
-		{
-			"ID": "20230912090903-9k4vqlo",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
 				"id": "20230912090903-9k4vqlo",
-				"updated": "20230912091255"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -143,22 +113,33 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230912090938-1faz3iu",
-				"updated": "20230912091042"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "不能。如果丢失了数据仓库密钥，开发者也无法帮你恢复云端数据。"
+					"Data": "不能。丢失数据仓库密钥后，开发者也无法恢复你的云端数据。请按"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20220615113758-i2279ot",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "数据仓库密钥"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "中的说明另存密钥。"
 				}
 			]
 		},
 		{
 			"ID": "20230912091042-ro1c953",
 			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230912091042-ro1c953",
-				"updated": "20230912091239"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{

@@ -54,6 +54,7 @@ func TestAPIContractAgentSSEDelivery(t *testing.T) {
 	}
 	for _, event := range []agent.AgentEvent{
 		{Type: "thinking", Reasoning: "compacting context", RoundID: "same-round"},
+		{Type: "interaction_closed", CallID: "choice", Result: "submitted"},
 		{Type: "interrupted", Error: "consumer stalled"},
 		{Type: "error", Error: "snapshot failure", SnapshotFailed: true},
 		{Type: "error", Error: "other failure"},
@@ -73,6 +74,10 @@ func TestAPIContractAgentSSEDelivery(t *testing.T) {
 			t.Fatalf("invalid frame: %s", writer.Body.String())
 		}
 		if err = bundle.ValidateSSEEvent("POST", "/api/ai/agent/chat", event.Type,
+			[]byte(strings.TrimPrefix(lines[1], "data:"))); err != nil {
+			t.Fatal(err)
+		}
+		if err = bundle.ValidateSSEEvent("POST", "/api/ai/agent/watchRun", event.Type,
 			[]byte(strings.TrimPrefix(lines[1], "data:"))); err != nil {
 			t.Fatal(err)
 		}

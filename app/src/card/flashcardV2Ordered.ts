@@ -5,6 +5,7 @@ import {genUUID} from "../util/genID";
 import {isMobile} from "../util/functions";
 import {isFlashcardV2Object} from "./flashcardV2Contract";
 import {createFlashcardV2DisclosureTitle} from "./flashcardV2Form";
+import {bindFlashcardReorder} from "./flashcardV2Reorder";
 import {FlashcardV2OrderedState} from "./flashcardV2OrderedState";
 import {readOrderedSummaryBlock, resolveOrderedSummaries, type OrderedSummaryStep} from "./flashcardV2OrderedSummary";
 import type {FlashcardV2OrderedSourceDetails} from "../types/api";
@@ -59,15 +60,17 @@ export const openFlashcardV2Ordered = (sourceID: string, reload: () => void, par
     root.querySelector('[data-role="tip"]').textContent = language.flashcardReorderStepsTip;
     save.textContent = language.save; refresh.textContent = language.refresh; cancel.textContent = language.cancel;
     const connected = () => !state.closed && root.isConnected;
-    const render = (focusID?: string, direction?: "up" | "down") => {
+    const refreshHandles = bindFlashcardReorder(list, (from, to) => {
+        if (readable && state.move(state.steps[from].id, to - from)) { render(); }
+    });
+    const render = () => {
         if (!connected()) { return; }
         const scroll = root.querySelector<HTMLElement>(".b3-dialog__content").scrollTop;
         root.setAttribute("aria-busy", String(state.busy));
         const expanded = new Set(Array.from(list.querySelectorAll<HTMLLIElement>("li")).filter(item =>
             item.querySelector<HTMLDetailsElement>("details")?.open).map(item => item.dataset.stepId));
         list.replaceChildren();
-        const steps = state.steps;
-        steps.forEach((step, index) => {
+        state.steps.forEach(step => {
             const item = document.createElement("li"); item.className = "b3-label"; item.dataset.stepId = step.id;
             const details = document.createElement("details");
             details.className = "card__v2-disclosure";
@@ -77,28 +80,13 @@ export const openFlashcardV2Ordered = (sourceID: string, reload: () => void, par
             summary.id = genUUID(); item.setAttribute("role", "group"); item.setAttribute("aria-labelledby", summary.id);
             const full = document.createElement("p"); full.className = "ft__breakword"; full.textContent = step.text;
             details.append(summary, full); item.append(details);
-            const controls = document.createElement("div"); controls.className = "fn__flex"; item.append(controls);
-            (["up", "down"] as const).forEach(action => {
-                const button = document.createElement("button"); button.type = "button";
-                button.className = "b3-button b3-button--outline"; button.textContent = language[action]; button.dataset.action = action; button.setAttribute("aria-describedby", summary.id);
-                button.disabled = !readable || state.busy || (action === "up" ? index === 0 : index === steps.length - 1);
-                button.addEventListener("click", () => {
-                    if (readable && state.move(step.id, action === "up" ? -1 : 1)) { render(step.id, action); }
-                });
-                if (action === "down") { const space = document.createElement("div"); space.className = "fn__space"; controls.append(space); }
-                controls.append(button);
-            });
             list.append(item);
         });
+        refreshHandles(!readable || state.busy);
         save.disabled = !readable || state.busy || !state.dirty;
         refresh.disabled = state.busy;
         cancel.disabled = saving;
         root.querySelector<HTMLElement>(".b3-dialog__content").scrollTop = scroll;
-        if (focusID) {
-            const row = Array.from(list.children).find(item => (item as HTMLElement).dataset.stepId === focusID);
-            const preferred = row?.querySelector<HTMLButtonElement>(`[data-action="${direction}"]`);
-            (preferred && !preferred.disabled ? preferred : row?.querySelector<HTMLButtonElement>("button:not(:disabled)"))?.focus({preventScroll: true});
-        }
     };
     const load = async () => {
         const token = state.beginLoad();

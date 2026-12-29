@@ -4,9 +4,9 @@
 	"Type": "NodeDocument",
 	"Properties": {
 		"id": "20230805232018-hgrq0ju",
-		"title": "Connect with third-party cloud storage",
+		"title": "Connect to third-party cloud storage",
 		"type": "doc",
-		"updated": "20261128161308"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -227,31 +227,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614133312-xub7fhv",
-				"updated": "20261128162557"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "Note"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​"
-				}
-			]
-		},
-		{
-			"ID": "20260614133312-lmoq2rm",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260614133312-lmoq2rm",
-				"updated": "20261128162557"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Check the following before syncing."
+					"Data": "Before connecting"
 				}
 			]
 		},
@@ -261,7 +242,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260614133312-3en7m5c",
-				"updated": "20261128162557"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -287,34 +268,6 @@
 								{
 									"Type": "NodeText",
 									"Data": "Multi-device system time is consistent, with an error within one minute"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260614133312-5wos8bo",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614133312-5wos8bo",
-						"updated": "20260614133312"
-					},
-					"Children": [
-						{
-							"ID": "20260614133312-crzjx3r",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614133312-crzjx3r",
-								"updated": "20260614133312"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Choose a service that all your devices can reach reliably"
 								}
 							]
 						}
@@ -356,12 +309,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614133312-7558xic",
-				"updated": "20261128162557"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Usage"
+					"Data": "Choose a storage provider"
 				}
 			]
 		},
@@ -370,12 +323,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614133312-64q99zl",
-				"updated": "20261024163013"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Choose a service under "
+					"Data": "The following services are supported under "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -411,7 +364,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " and enter the connection details."
+					"Data": "."
 				}
 			]
 		},
@@ -586,6 +539,110 @@
 			]
 		},
 		{
+			"ID": "20261226081200-2aibxui",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-2aibxui",
+				"updated": "20261226122605"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Test the connection"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261226081200-g0b78uw",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-g0b78uw",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Test connection"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " writes a small amount of temporary data to the destination, checks whether it can list or read it back, then tries to delete it. The test neither saves the configuration nor enables sync."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-omql81b",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-omql81b",
+				"updated": "20261226122605"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "For S3, avoid including the bucket name in both "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "Endpoint"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "Bucket"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". If the bucket already contains synced data, back up and verify its original path before changing the address. A different path may lead to an empty directory."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-klclwrz",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-klclwrz",
+				"updated": "20261226122605"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Reuse a connection on another device"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261226081200-2ttzre5",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-2ttzre5",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Data migration"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to export or import S3 and WebDAV settings separately. Keep the archive private because it contains connection credentials. After importing, verify the cloud directory and use the same repository key as the original device."
+				}
+			]
+		},
+		{
 			"ID": "20260614133312-icftstc",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -615,7 +672,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128161308-n5uwv8z",
-				"updated": "20261128161308"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -631,7 +688,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". After the first sync, check that you can open your documents and attachments on another device."
+					"Data": "."
 				}
 			]
 		}

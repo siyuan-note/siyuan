@@ -74,6 +74,8 @@ func TestWatchThemesCurrentThemeOnly(t *testing.T) {
 
 func assertThemesWatchList(t *testing.T, expected ...string) {
 	t.Helper()
+	themesWatcherMu.Lock()
+	defer themesWatcherMu.Unlock()
 	if nil == themesWatcher {
 		t.Fatal("themes watcher is not initialized")
 	}

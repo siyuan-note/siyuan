@@ -85,7 +85,7 @@ func (store *Store) ReviewCard(ctx context.Context, request ReviewRequest) (Revi
 	if !found || cardRevision.Deleted {
 		return ReviewResult{}, errors.New("flashcard was not found")
 	}
-	conflicted, err := store.projection.CardHasUnresolvedConflict(ctx, request.CardID)
+	conflicted, err := store.projection.cardHasConflict(ctx, request.CardID, true)
 	if err != nil {
 		return ReviewResult{}, err
 	}
@@ -160,7 +160,7 @@ func (store *Store) ReviewCard(ctx context.Context, request ReviewRequest) (Revi
 			Operator: QueryPredicate, Field: "cardID", Comparator: QueryEqual, Value: queryValue,
 		}}
 		eligible, queryErr := store.projection.SearchCards(ctx, &query, CardSearchOptions{
-			Now: request.ReviewedAt, Limit: 1,
+			Now: request.ReviewedAt, Limit: 1, ForStudy: true,
 		})
 		if queryErr != nil {
 			return ReviewResult{}, queryErr

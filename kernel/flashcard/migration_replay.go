@@ -154,6 +154,25 @@ type legacyMigrationCollision struct {
 	full, incremental []int
 }
 
+// 旧全量迁移包含内置模板和预设，旧增量迁移至少有一个带父修订的实体。
+func legacyPreparationShape(batch *OperationBatch) (incremental, valid bool) {
+	var hasParents, hasTemplate, hasPreset bool
+	for _, change := range batch.Changes[:len(batch.Changes)-1] {
+		if revision := change.Revision; revision != nil {
+			if revision.Deleted || len(revision.ParentRevisionIDs) > 1 ||
+				revision.RevisionID != OperationRevisionID(batch.OperationID, revision.EntityType, revision.EntityID) {
+				return false, false
+			}
+			hasParents = hasParents || len(revision.ParentRevisionIDs) == 1
+			hasTemplate = hasTemplate || revision.EntityType == EntityCardTemplate && revision.EntityID == legacyQuickTemplateID
+			hasPreset = hasPreset || revision.EntityType == EntitySchedulerPreset && revision.EntityID == legacyPresetID
+		} else if change.Event == nil || change.Event.EventType != EventReview {
+			return false, false
+		}
+	}
+	return hasParents, hasParents || hasTemplate && hasPreset
+}
+
 func findLegacyMigrationCollision(batches []OperationBatch, indexes []int) (legacyMigrationCollision, error) {
 	var pair legacyMigrationCollision
 	var inputs []LegacyFileFingerprint
@@ -168,25 +187,13 @@ func findLegacyMigrationCollision(batches []OperationBatch, indexes []int) (lega
 		} else if !sameLegacyFingerprints(inputs, payload.InputFiles) {
 			return legacyMigrationCollision{}, nil
 		}
-		var hasParents, hasTemplate, hasPreset bool
-		for _, change := range batch.Changes[:len(batch.Changes)-1] {
-			if revision := change.Revision; revision != nil {
-				if revision.Deleted || len(revision.ParentRevisionIDs) > 1 ||
-					revision.RevisionID != OperationRevisionID(batch.OperationID, revision.EntityType, revision.EntityID) {
-					return legacyMigrationCollision{}, nil
-				}
-				hasParents = hasParents || len(revision.ParentRevisionIDs) == 1
-				hasTemplate = hasTemplate || revision.EntityType == EntityCardTemplate && revision.EntityID == legacyQuickTemplateID
-				hasPreset = hasPreset || revision.EntityType == EntitySchedulerPreset && revision.EntityID == legacyPresetID
-			} else if change.Event == nil || change.Event.EventType != EventReview {
-				return legacyMigrationCollision{}, nil
-			}
+		incremental, valid := legacyPreparationShape(batch)
+		if !valid {
+			return legacyMigrationCollision{}, nil
 		}
 		group := &pair.full
-		if hasParents {
+		if incremental {
 			group = &pair.incremental
-		} else if !hasTemplate || !hasPreset {
-			return legacyMigrationCollision{}, nil
 		}
 		if len(*group) > 0 && batches[(*group)[0]].OperationDigest != batch.OperationDigest {
 			return legacyMigrationCollision{}, nil

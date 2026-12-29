@@ -757,6 +757,34 @@ describe("AgentHistory", () => {
         assert.deepEqual(getAgentThinkingToolGroups(display[1].steps || []), [["block", "block"], ["block"]]);
     });
 
+    it("keeps hosted approvals and snapshots with the write round after an earlier read", () => {
+        const display = buildAgentPresentationEntries([
+            {type: "user", content: "read and write"},
+            {type: "assistant", roundID: "r1", reasoningContent: "read", content: "read complete", toolCalls: [{name: "read"}]},
+            {type: "confirm", roundID: "r2", status: "approved"},
+            {type: "snapshot", roundID: "r2", snapshotID: "before-write"},
+            {type: "assistant", roundID: "r2", reasoningContent: "write", content: "done", toolCalls: [{name: "write"}]},
+        ]);
+        assert.deepEqual(display.map(entry => entry.type), [
+            "user", "thinking", "assistant", "confirm", "thinking", "snapshot", "assistant",
+        ]);
+        assert.equal(display[4].steps[0].roundID, display[5].roundID);
+    });
+
+    it("preserves interaction boundaries between tool rounds without assistant text", () => {
+        const display = buildAgentPresentationEntries([
+            {type: "user", content: "read and write"},
+            {type: "assistant", roundID: "read", toolCalls: [{name: "read"}]},
+            {type: "confirm", roundID: "write", status: "approved"},
+            {type: "snapshot", roundID: "write", snapshotID: "before-write"},
+            {type: "assistant", roundID: "write", toolCalls: [{name: "write"}]},
+            {type: "assistant", roundID: "check", toolCalls: [{name: "check"}]},
+        ]);
+        assert.deepEqual(display.map(entry => entry.steps?.[0]?.roundID || entry.type), [
+            "user", "read", "assistant", "confirm", "write", "snapshot", "assistant", "check", "assistant",
+        ]);
+    });
+
     it("places a round snapshot after the last matching thinking card", () => {
         const display = buildAgentPresentationEntries([
             {id: "user-1", type: "user", content: "write"},

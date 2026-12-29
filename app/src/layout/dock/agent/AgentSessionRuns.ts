@@ -4,6 +4,10 @@ export interface AgentSessionRun<TInteraction = unknown, TEvent = unknown, TView
     sessionID: string;
     controller: AbortController;
     turnID: string;
+    operationID?: string;
+    watching?: boolean;
+    disconnected?: boolean;
+    stopping?: boolean;
     detached: boolean;
     replaying: boolean;
     processingPromise?: Promise<void>;
@@ -97,6 +101,12 @@ export class AgentSessionRuns<TInteraction = unknown, TEvent = unknown, TViewSta
             return "unread";
         }
         return undefined;
+    }
+
+    disconnect() {
+        for (const run of this.runs.values()) {
+            run.controller.abort();
+        }
     }
 
     hasRunning(): boolean {

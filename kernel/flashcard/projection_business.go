@@ -13,6 +13,11 @@ import (
 )
 
 var businessProjectionSchema = []string{
+	`CREATE TABLE IF NOT EXISTS purged_history (
+        record_type TEXT NOT NULL,
+        record_id TEXT NOT NULL,
+        PRIMARY KEY(record_type, record_id)
+    )`,
 	`CREATE TABLE IF NOT EXISTS card_schemas (
 		id TEXT PRIMARY KEY,
 		name TEXT NOT NULL,
@@ -202,6 +207,7 @@ var businessProjectionSchema = []string{
 		h_path TEXT NOT NULL
 	)`,
 	`CREATE INDEX IF NOT EXISTS idx_block_metadata_location ON block_metadata(notebook_id, path, block_id)`,
+	`CREATE INDEX IF NOT EXISTS idx_block_metadata_root ON block_metadata(root_id, block_id)`,
 	`CREATE TABLE IF NOT EXISTS block_search_content (
 		block_id TEXT PRIMARY KEY,
 		content TEXT NOT NULL
@@ -261,12 +267,15 @@ type projectionObject struct {
 }
 
 var requiredProjectionObjects = []projectionObject{
+	{typ: "table", name: "purged_history"},
 	{typ: "table", name: "applied_changes"},
 	{typ: "table", name: "operation_batches"},
 	{typ: "table", name: "entity_revisions"},
 	{typ: "table", name: "revision_parents"},
 	{typ: "table", name: "entities"},
 	{typ: "table", name: "entity_conflicts"},
+	{typ: "table", name: "legacy_migration_batches"},
+	{typ: "view", name: "legacy_limit_conflicts"},
 	{typ: "table", name: "events"},
 	{typ: "table", name: "writer_sequences"},
 	{typ: "table", name: "writer_high_watermarks"},
@@ -299,6 +308,7 @@ var requiredProjectionObjects = []projectionObject{
 	{typ: "index", name: "idx_review_events_session"},
 	{typ: "index", name: "idx_review_set_memberships_set"},
 	{typ: "index", name: "idx_block_metadata_location"},
+	{typ: "index", name: "idx_block_metadata_root"},
 }
 
 func allProjectionSchema() []string {

@@ -509,15 +509,31 @@ const editKeydown = (app: App, event: KeyboardEvent) => {
                     selectElement.push(block);
                 }
             });
+            let rect: DOMRect;
             if (selectElement.length === 0) {
                 const nodeElement = hasClosestBlock(range.startContainer, true);
                 if (nodeElement) {
                     selectElement.push(nodeElement);
+                    rect = range.getBoundingClientRect();
+                    if (!rect.width && !rect.height) {
+                        rect = nodeElement.getBoundingClientRect();
+                    }
                 }
+            } else {
+                // 块选区的文本 Range 可能为空或仍停留在之前的光标处。
+                const viewport = (protyle.contentElement || protyle.element).getBoundingClientRect();
+                for (const block of selectElement) {
+                    const bounds = block.getBoundingClientRect();
+                    if (bounds.height && bounds.bottom > viewport.top && bounds.top < viewport.bottom) {
+                        rect = bounds;
+                        break;
+                    }
+                }
+                rect ??= selectElement[0].getBoundingClientRect();
             }
             const blockIDs = selectElement.filter(item => item.getAttribute("data-type") !== "NodeThematicBreak")
                 .map(item => item.getAttribute("data-node-id")).filter(Boolean);
-            openFlashcardCreationMenu(blockIDs, range.getBoundingClientRect());
+            openFlashcardCreationMenu(blockIDs, rect);
         }
         event.preventDefault();
         return true;

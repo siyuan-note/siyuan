@@ -189,17 +189,6 @@ func isGNOMEProxySession(getenv func(string) string) bool {
 	return linuxDesktopProxyKind(getenv) == linuxDesktopProxyGNOME
 }
 
-// explicitProxyEnvironment 判断启动环境是否已显式配置 HTTP(S) 代理。
-// 显式环境变量整组优先于桌面设置，避免将两个来源的 HTTP 和 HTTPS 配置混合。
-func explicitProxyEnvironment(getenv func(string) string) bool {
-	for _, name := range []string{"HTTP_PROXY", "http_proxy", "HTTPS_PROXY", "https_proxy"} {
-		if getenv(name) != "" {
-			return true
-		}
-	}
-	return false
-}
-
 // applyGNOMEProxyFallback 补齐 GNOME 未单独配置的协议：HTTPS 先复用 HTTP，HTTP 和 HTTPS 再回退 SOCKS。
 func applyGNOMEProxyFallback(config *systemNetworkProxyConfig, socksProxy string) {
 	if config.HTTPSProxy == "" {

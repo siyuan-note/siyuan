@@ -23,19 +23,16 @@ func checkRepositoryPasswordMigration() error {
 	return errMasterPasswordMigrationPending
 }
 
-func preparePasswordRecoveryDownload(repo *dejavu.Repo) (bool, error) {
+func passwordRecoveryDownloadRules() ([]string, error) {
 	if err := checkRepositoryPasswordMigration(); err != nil && !errors.Is(err, errMasterPasswordMigrationPending) {
-		return false, err
+		return nil, err
 	}
 	migration, err := readMasterPasswordMigration()
 	if err != nil || migration == nil {
-		return false, err
+		return nil, err
 	}
-	// Keep the local manifest outside this download's comparison index so a
-	// complete remote snapshot without it cannot delete the recovery instructions.
-	// The existing local safety checkpoint before download remains available.
-	repo.IgnoreLines = append(append([]string(nil), repo.IgnoreLines...), "/.siyuan/master-password-migration.json")
-	return true, nil
+	// 本轮下载每次重读规则时都要排除本机迁移清单，避免没有该文件的远端快照删除恢复所需的记录。
+	return []string{"/.siyuan/master-password-migration.json"}, nil
 }
 
 func checkPasswordMigrationCheckout(plan *dejavu.CheckoutPlan) error {

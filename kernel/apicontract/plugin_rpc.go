@@ -168,11 +168,23 @@ func (o *rpcOptional[T]) UnmarshalJSON(data []byte) error {
 	return json.Unmarshal(data, &o.Value)
 }
 
+// rpcParams 与 JSONValue 接受相同的内容，但保留请求中的原文：JSONValue 会按键名重新排列对象的键。
+type rpcParams struct{ JSONValue }
+
+func (p *rpcParams) UnmarshalJSON(data []byte) error {
+	var value any
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	p.raw = bytes.Clone(data)
+	return nil
+}
+
 func parsePluginRPCCall(data []byte) PluginRPCParsedCall {
 	type JsonRpcRequestObject struct {
 		JsonRpc rpcOptional[string]    `json:"jsonrpc"`
 		Method  rpcOptional[string]    `json:"method"`
-		Params  rpcOptional[JSONValue] `json:"params"`
+		Params  rpcOptional[rpcParams] `json:"params"`
 		ID      rpcOptional[JSONValue] `json:"id"`
 	}
 	var fields JsonRpcRequestObject
@@ -198,7 +210,7 @@ func parsePluginRPCCall(data []byte) PluginRPCParsedCall {
 		failure := RPCErrorResponse(-32600, "Invalid Request", "RPC request is not a valid JSON-RPC object: "+message)
 		return PluginRPCParsedCall{Error: &failure}
 	}
-	return PluginRPCParsedCall{Request: &PluginRPCCall{Method: fields.Method.Value, Params: fields.Params.Value, ParamsPresent: fields.Params.Exists, ParamsNull: fields.Params.IsNull, ID: id, IDPresent: fields.ID.Exists}}
+	return PluginRPCParsedCall{Request: &PluginRPCCall{Method: fields.Method.Value, Params: fields.Params.Value.JSONValue, ParamsPresent: fields.Params.Exists, ParamsNull: fields.Params.IsNull, ID: id, IDPresent: fields.ID.Exists}}
 }
 
 // RPC 请求保留批量中的单项结构错误，参数形状错误仍交给调用分发处理通知语义。

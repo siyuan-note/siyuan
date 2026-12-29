@@ -13,14 +13,18 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"net/url"
+	"runtime"
 	"slices"
+	"strconv"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"testing"
 	"time"
 
 	"github.com/dop251/goja"
 	"github.com/dop251/goja_nodejs/eventloop"
+	"github.com/gorilla/websocket"
 	"github.com/imroc/req/v3"
 	"github.com/siyuan-note/siyuan/kernel/model"
 	"github.com/siyuan-note/siyuan/kernel/plugin/abort"
@@ -642,4 +646,478 @@ func TestClientFetchSharedClientHasNoTimeout(t *testing.T) {
 	if timeout := httpClient.GetClient().Timeout; timeout != 0 {
 		t.Fatalf("shared client timeout = %v, want 0", timeout)
 	}
+}
+
+func TestClientFetchReleasesConnectionWhenBodyIsNotRead(t *testing.T) {
+	const count = 10
+	var handled, released atomic.Int64
+	p := startClientFetchTest(t, func(w http.ResponseWriter, r *http.Request) {
+		handled.Add(1)
+		w.WriteHeader(http.StatusOK)
+		w.(http.Flusher).Flush()
+		<-r.Context().Done() // 响应体一直没有结束，只有客户端放弃连接才会返回
+		released.Add(1)
+	})
+	settled := runClientFetchScript(t, p, fmt.Sprintf(`
+		(async () => {
+			for (let i = 0; i < %d; i++) {
+				const response = await siyuan.client.fetch("/", {});
+				if (!response.ok) { throw new Error("status " + response.status); }
+			}
+			// 仍被引用的响应不能提前释放。
+			globalThis.kept = await siyuan.client.fetch("/", {});
+		})().then(() => settle(""), (e) => settle(String(e)));
+	`, count))
+	if reason := waitClientFetchSettled(t, settled); reason != "" {
+		t.Fatal(reason)
+	}
+	for deadline := time.Now().Add(5 * time.Second); released.Load() < count; time.Sleep(5 * time.Millisecond) {
+		if time.Now().After(deadline) {
+			t.Fatalf("%d of %d unread responses released", released.Load(), count)
+		}
+		runtime.GC()
+	}
+	for range 5 {
+		runtime.GC()
+		time.Sleep(5 * time.Millisecond)
+	}
+	if got := released.Load(); got != count || handled.Load() != count+1 {
+		t.Fatalf("%d responses released, want only the %d unreachable ones", got, count)
+	}
+}
+
+// 并发请求结束后保留的空闲连接应足以供下一批同样数量的请求复用；本机请求不协商压缩。
+func TestClientFetchReusesConnections(t *testing.T) {
+	const parallel, rounds = 20, 5
+	var connections, encodings sync.Map
+	var batch sync.WaitGroup
+	p := startClientFetchTest(t, func(w http.ResponseWriter, r *http.Request) {
+		connections.Store(r.RemoteAddr, true)
+		encodings.Store(r.Header.Get("Accept-Encoding"), true)
+		// 等待同一批请求全部到达，使它们同时占用各自的连接。测试已经失败时不再等待，否则服务器无法关闭。
+		arrived := make(chan struct{})
+		go func() { batch.Done(); batch.Wait(); close(arrived) }()
+		select {
+		case <-arrived:
+			io.WriteString(w, "done")
+		case <-r.Context().Done():
+		}
+	})
+	for range rounds {
+		batch.Add(parallel)
+		settled := runClientFetchScript(t, p, fmt.Sprintf(`
+			Promise.all(Array.from({length: %d}, async () => (await siyuan.client.fetch("/", {})).text()))
+				.then(() => settle(""), (e) => settle(String(e)));
+		`, parallel))
+		if reason := waitClientFetchSettled(t, settled); reason != "" {
+			t.Fatal(reason)
+		}
+		time.Sleep(20 * time.Millisecond) // 读完响应体之后，连接稍后才放回空闲池
+	}
+	count := func(m *sync.Map) (n int) {
+		m.Range(func(any, any) bool { n++; return true })
+		return
+	}
+	if got := count(&connections); got < parallel || got >= 2*parallel {
+		t.Fatalf("%d batches of %d requests used %d connections", rounds, parallel, got)
+	}
+	if _, identity := encodings.Load(""); !identity || count(&encodings) != 1 {
+		t.Fatal("loopback requests must not negotiate compression")
+	}
+}
+
+func TestClientFetchReturnsPlainData(t *testing.T) {
+	p := startClientFetchTest(t, func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("X-B", "b")
+		w.Header().Set("X-A", "a")
+		io.WriteString(w, `{"b":{"d":1,"c":2},"a":[1]}`)
+	})
+	settled := runClientFetchScript(t, p, plainDataTestScript+`
+		siyuan.client.fetch("/").then(async (response) => {
+			const data = await response.json();
+			const names = Object.keys(response.headers);
+			settle(JSON.stringify([names.join() === names.toSorted().join(), names.filter((name) => name.toLowerCase().startsWith("x-")),
+				data, plainDataProblems(response.headers), plainDataProblems(data)]));
+		}).catch((e) => settle(String(e)));
+	`)
+	got := strings.ToLower(waitClientFetchSettled(t, settled))
+	if want := `[true,["x-a","x-b"],{"b":{"d":1,"c":2},"a":[1]},"",""]`; got != want {
+		t.Fatalf("response = %s, want %s", got, want)
+	}
+}
+
+// receivedBody 是内核替身收到的请求体与 Content-Type。
+type receivedBody struct {
+	contentType string
+	hasType     bool
+	body        string
+}
+
+// startClientBodyTest 启动记录请求体的内核替身，返回按正式流程启动的插件与执行请求的函数：init 是传给 fetch 的第二个参数，请求被拒绝时
+// 返回错误文本。
+func startClientBodyTest(t *testing.T, script string) func(init string) (receivedBody, string) {
+	t.Helper()
+
+	received := make(chan receivedBody, 1)
+	startClientFetchTest(t, func(_ http.ResponseWriter, r *http.Request) {
+		body, _ := io.ReadAll(r.Body)
+		_, hasType := r.Header["Content-Type"]
+		received <- receivedBody{contentType: r.Header.Get("Content-Type"), hasType: hasType, body: string(body)}
+	})
+	setRuntimeTestWorkspace(t)
+	p := startRuntimeTestPlugin(t, script)
+	if _, err := p.worker.RunSync(func(rt *goja.Runtime) (any, error) {
+		return nil, rt.Set("detach", func(buffer goja.ArrayBuffer) { buffer.Detach() })
+	}); err != nil {
+		t.Fatal(err)
+	}
+	return func(init string) (request receivedBody, rejection string) {
+		t.Helper()
+		evalRuntimeTest(t, p, fmt.Sprintf(`globalThis.outcome = "";
+			siyuan.client.fetch("/echo", %s).then(() => { outcome = "sent"; }, (e) => { outcome = String(e); }); ""`, init))
+		waitRuntimeTest(t, "fetch", func() bool { return evalRuntimeTest(t, p, `outcome`) != "" })
+		if rejection = evalRuntimeTest(t, p, `outcome`); rejection != "sent" {
+			return
+		}
+		return <-received, ""
+	}
+}
+
+func TestClientFetchBodyTypes(t *testing.T) {
+	fetch := startClientBodyTest(t, `
+		const bytes = new Uint8Array([0, 1, 127, 128, 200, 254, 255, 9]);
+		const send = (body, headers) => ({method: "POST", body, headers});
+		const detached = new Uint8Array([1, 2]);
+	`)
+	const form = "application/x-www-form-urlencoded;charset=UTF-8"
+	for _, test := range []struct {
+		name, init, body string
+		contentType      string // 空字符串表示不检查：未声明类型时由 HTTP 客户端按内容推断
+	}{
+		{"Uint8Array", `send(bytes)`, "\x00\x01\x7f\x80\xc8\xfe\xff\x09", ""},
+		{"subarray", `send(bytes.subarray(3, 6))`, "\x80\xc8\xfe", ""},
+		{"Uint16Array with offset", `send(new Uint16Array(bytes.buffer, 2, 2))`, "\x7f\x80\xc8\xfe", ""},
+		{"DataView with offset", `send(new DataView(bytes.buffer, 4, 3))`, "\xc8\xfe\xff", ""},
+		{"Buffer", `send(Buffer.from([255, 0, 128]))`, "\xff\x00\x80", ""},
+		{"ArrayBuffer", `send(bytes.buffer)`, "\x00\x01\x7f\x80\xc8\xfe\xff\x09", ""},
+		{"detached buffer", `(detach(detached.buffer), send(detached))`, "", ""},
+		{"empty Uint8Array", `send(new Uint8Array(0))`, "", ""},
+		{"Blob", `send(new Blob([bytes.subarray(4, 6), "é"], {type: "Image/PNG"}))`, "\xc8\xfeé", "image/png"},
+		{"Blob without type", `send(new Blob(["x"]))`, "x", ""},
+		{"File", `send(new File(["f"], "a.csv", {type: "text/csv"}))`, "f", "text/csv"},
+		{"Blob with explicit type", `send(new Blob(["x"], {type: "image/png"}), {"content-type": "a/b"})`, "x", "a/b"},
+		{"URLSearchParams", `send(new URLSearchParams([["a", "1 2"], ["b", "é&="]]))`, "a=1+2&b=%C3%A9%26%3D", form},
+		{"URLSearchParams with explicit type", `send(new URLSearchParams("a=1"), {"Content-Type": "a/b"})`, "a=1", "a/b"},
+		{"string", `send("é")`, "é", "text/plain; charset=utf-8"},
+		{"empty string", `send("")`, "", ""},
+		{"zero", `send(0)`, "0", ""},
+		{"false", `send(false)`, "false", ""},
+		{"BigInt", `send(12n)`, "12", ""},
+		{"array", `send([1, 2])`, "1,2", ""},
+		{"object", `send({a: 1})`, "[object Object]", ""},
+		{"object with toString", `send({toString: () => "custom"})`, "custom", ""},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			request, rejection := fetch(test.init)
+			if rejection != "" {
+				t.Fatalf("fetch rejected: %s", rejection)
+			}
+			if request.body != test.body {
+				t.Errorf("body = %q, want %q", request.body, test.body)
+			}
+			if test.contentType != "" && request.contentType != test.contentType {
+				t.Errorf("Content-Type = %q, want %q", request.contentType, test.contentType)
+			}
+		})
+	}
+
+	for _, body := range []string{"null", "undefined"} {
+		if request, rejection := fetch(`send(` + body + `)`); rejection != "" || request.body != "" || request.hasType {
+			t.Errorf("body: %s sent %+v, rejection %q, want no body and no Content-Type", body, request, rejection)
+		}
+	}
+}
+
+func TestClientFetchRejectsUnusableBody(t *testing.T) {
+	fetch := startClientBodyTest(t, `const send = (body) => ({method: "POST", body});`)
+	for _, test := range []struct{ name, init, want string }{
+		{"ReadableStream", `send(new ReadableStream())`, "TypeError: a ReadableStream cannot be used as the request body"},
+		{"Symbol", `send(Symbol("s"))`, "TypeError: Cannot convert a Symbol value to a string"},
+		{"throwing toString", `send({toString() { throw new RangeError("no"); }})`, "RangeError: no"},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			if _, rejection := fetch(test.init); !strings.HasPrefix(rejection, test.want) {
+				t.Fatalf("rejection = %q, want prefix %q", rejection, test.want)
+			}
+		})
+	}
+}
+
+func TestClientFetchReadsViewAtCallTime(t *testing.T) {
+	fetch := startClientBodyTest(t, `
+		const view = new Uint8Array([1, 2, 3]);
+		// signal 在请求体之后读取，此时的修改不应影响已经取得的请求体。
+		const init = {method: "POST", body: view, get signal() { view.fill(0); return undefined; }};
+	`)
+	if request, rejection := fetch(`init`); rejection != "" || request.body != "\x01\x02\x03" {
+		t.Fatalf("body = %q, rejection %q, want the content at call time", request.body, rejection)
+	}
+}
+
+// redirectHop 是重定向测试中一台服务器收到的请求。
+type redirectHop struct {
+	server, method, token, authorization, cookie, proxyAuthorization, referer, custom, body string
+}
+
+// credentials 返回请求携带的全部凭据。
+func (h redirectHop) credentials() string {
+	return h.token + h.authorization + h.cookie + h.proxyAuthorization
+}
+
+// startRedirectTest 启动内核替身与另一来源的服务器。请求路径形如 /307/other/302/kernel/end：依次以给定状态码重定向到 other、kernel，
+// 最后由 end 处理。hops 返回并清空已收到的请求。
+func startRedirectTest(t *testing.T, end http.HandlerFunc) (hops func() []redirectHop) {
+	t.Helper()
+
+	var mutex sync.Mutex
+	var received []redirectHop
+	bases := map[string]string{"kernel": ""}
+	handler := func(server string) http.HandlerFunc {
+		return func(w http.ResponseWriter, r *http.Request) {
+			body, _ := io.ReadAll(r.Body)
+			mutex.Lock()
+			received = append(received, redirectHop{server: server, method: r.Method, token: r.Header.Get(model.XAuthTokenKey),
+				authorization: r.Header.Get("Authorization"), cookie: r.Header.Get("Cookie"),
+				proxyAuthorization: r.Header.Get("Proxy-Authorization"), referer: r.Header.Get("Referer"),
+				custom: r.Header.Get("X-Custom"), body: string(body)})
+			mutex.Unlock()
+
+			parts := strings.SplitN(strings.TrimPrefix(r.URL.Path, "/"), "/", 3)
+			if len(parts) < 3 {
+				end(w, r)
+				return
+			}
+			status, err := strconv.Atoi(parts[0])
+			if err != nil {
+				t.Errorf("unexpected path %s", r.URL.Path)
+				return
+			}
+			w.Header().Set("Set-Cookie", "session=stored")
+			http.Redirect(w, r, bases[parts[1]]+"/"+parts[2], status)
+		}
+	}
+	other := httptest.NewServer(handler("other"))
+	t.Cleanup(other.Close)
+	bases["other"] = other.URL
+	startClientFetchTest(t, handler("kernel"))
+	bases["kernel"] = "http://127.0.0.1:" + util.ServerPort
+
+	originalClient := httpClient
+	httpClient = newLoopbackHTTPClient()
+	t.Cleanup(func() {
+		httpClient.GetTransport().CloseIdleConnections()
+		httpClient = originalClient
+	})
+	return func() []redirectHop {
+		mutex.Lock()
+		defer mutex.Unlock()
+		result := received
+		received = nil
+		return result
+	}
+}
+
+func TestClientFetchRedirectsWithoutCredentialsToOtherOrigins(t *testing.T) {
+	hops := startRedirectTest(t, func(w http.ResponseWriter, _ *http.Request) { io.WriteString(w, "end") })
+	setRuntimeTestWorkspace(t)
+	p := startRuntimeTestPlugin(t, ``)
+	for _, test := range []struct {
+		path, servers string
+		method, body  string // 最后一个请求的方法与请求体
+		trusted       int    // 携带凭据的请求数量，这些请求都在最前面
+	}{
+		{"/301/other/end", "kernel,other", "GET", "", 1},
+		{"/302/other/end", "kernel,other", "GET", "", 1},
+		{"/303/other/end", "kernel,other", "GET", "", 1},
+		{"/307/other/end", "kernel,other", "POST", "data", 1},
+		{"/308/other/end", "kernel,other", "POST", "data", 1},
+		{"/307/kernel/307/other/end", "kernel,kernel,other", "POST", "data", 2},
+		{"/307/other/308/other/end", "kernel,other,other", "POST", "data", 1},
+		{"/307/other/302/kernel/end", "kernel,other,kernel", "GET", "", 1},
+		{"/307/other/307/kernel/307/kernel/end", "kernel,other,kernel,kernel", "POST", "data", 1},
+		{"/302/kernel/end", "kernel,kernel", "GET", "", 2},
+		{"/308/kernel/end", "kernel,kernel", "POST", "data", 2},
+	} {
+		t.Run(test.path, func(t *testing.T) {
+			got := evalRuntimeTestAsync(t, p, fmt.Sprintf(`siyuan.client.fetch(%q, {method: "POST", body: "data", headers: {
+				Authorization: "Basic YTpi", Cookie: "own=1", "Proxy-Authorization": "Basic Yzpk", "X-Custom": "kept",
+			}}).then((r) => r.text())`, test.path+"?query=private"))
+			if got != "end" {
+				t.Fatalf("fetch = %q, want the final response", got)
+			}
+
+			var servers []string
+			requests := hops()
+			for i, hop := range requests {
+				servers = append(servers, hop.server)
+				if hop.custom != "kept" {
+					t.Errorf("request %d lost the custom header", i)
+				}
+				if i < test.trusted {
+					if hop.token != p.token || hop.authorization == "" || !strings.Contains(hop.cookie, "own=1") {
+						t.Errorf("request %d to the kernel lost its credentials: %+v", i, hop)
+					}
+				} else if hop.credentials() != "" || hop.referer != "" {
+					t.Errorf("request %d carries credentials: %+v", i, hop)
+				}
+			}
+			if strings.Join(servers, ",") != test.servers {
+				t.Fatalf("requests went to %v, want %s", servers, test.servers)
+			}
+			if last := requests[len(requests)-1]; last.method != test.method || last.body != test.body {
+				t.Errorf("last request = %s %q, want %s %q", last.method, last.body, test.method, test.body)
+			}
+		})
+	}
+}
+
+func TestClientEventAndSocketKeepTokenWithinOrigin(t *testing.T) {
+	hops := startRedirectTest(t, func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "text/event-stream")
+		io.WriteString(w, "data: hello\n\n")
+	})
+	setRuntimeTestWorkspace(t)
+	p := startRuntimeTestPlugin(t, ``)
+	for _, path := range []string{"/302/other/end", "/307/other/307/kernel/end"} {
+		got := evalRuntimeTestAsync(t, p, fmt.Sprintf(`siyuan.client.event(%q).then((es) => new Promise((resolve) => {
+			es.onmessage = (e) => { es.close(); resolve(String(e.data)); };
+		}))`, path))
+		if got != "hello" {
+			t.Fatalf("event = %q", got)
+		}
+		requests := hops()
+		if len(requests) < 2 || requests[0].token != p.token {
+			t.Fatalf("event requests to %s = %+v", path, requests)
+		}
+		for i, hop := range requests[1 : strings.Count(path, "30")+1] {
+			if hop.credentials() != "" || hop.referer != "" {
+				t.Errorf("event request %d for %s carries credentials: %+v", i+1, path, hop)
+			}
+		}
+	}
+
+	// WebSocket 握手不跟随重定向，凭据只发给内核。
+	got := evalRuntimeTestAsync(t, p, `siyuan.client.socket("/307/other/end").then((ws) => ws.open()).then(() => "opened", () => "rejected")`)
+	if requests := hops(); got != "rejected" || len(requests) != 1 || requests[0].server != "kernel" {
+		t.Fatalf("socket = %s, requests %+v", got, requests)
+	}
+}
+
+func TestURLOrigin(t *testing.T) {
+	for _, test := range []struct {
+		a, b string
+		same bool
+	}{
+		{"http://127.0.0.1/a", "http://127.0.0.1:80/b", true},
+		{"https://Example.com/a", "https://example.com:443/", true},
+		{"http://[::1]:6806/", "http://[::1]:6806/x", true},
+		{"http://127.0.0.1:6806/", "http://127.0.0.1:6807/", false},
+		{"http://127.0.0.1:6806/", "https://127.0.0.1:6806/", false},
+		{"http://127.0.0.1:6806/", "http://localhost:6806/", false},
+	} {
+		a, errA := url.Parse(test.a)
+		b, errB := url.Parse(test.b)
+		if errA != nil || errB != nil {
+			t.Fatal(errA, errB)
+		}
+		if got := urlOrigin(a) == urlOrigin(b); got != test.same {
+			t.Errorf("%s and %s: same origin = %v, want %v", test.a, test.b, got, test.same)
+		}
+	}
+}
+
+func TestClientSocketSendTypes(t *testing.T) {
+	received := make(chan string, 64)
+	upgrader := websocket.Upgrader{}
+	startClientFetchTest(t, func(w http.ResponseWriter, r *http.Request) {
+		conn, err := upgrader.Upgrade(w, r, nil)
+		if err != nil {
+			t.Error(err)
+			return
+		}
+		defer conn.Close()
+		for {
+			kind, data, readErr := conn.ReadMessage()
+			if readErr != nil {
+				received <- readErr.Error()
+				return
+			}
+			received <- fmt.Sprintf("%d %q", kind, data)
+		}
+	})
+	setRuntimeTestWorkspace(t)
+	p := startRuntimeTestPlugin(t, ``)
+	got := evalRuntimeTestAsync(t, p, `siyuan.client.socket("/ws").then(async (ws) => {
+		await ws.open();
+		return (`+webSocketSendScript+`)(ws);
+	})`)
+	checkWebSocketSends(t, got, received)
+}
+
+// webSocketSendScript 是用 port 或 socket 的 send() 依次发送各类数据的函数，返回被拒绝的调用的错误。
+const webSocketSendScript = `async (target) => {
+	const bytes = new Uint8Array([0, 1, 127, 128, 200, 255]);
+	const reused = new Uint8Array([1, 2]);
+	const pending = [
+		target.send("a"), target.send("é"), target.send(""),
+		target.send(bytes), target.send(bytes.subarray(3, 5)), target.send(new Uint16Array(bytes.buffer, 2, 1)),
+		target.send(new DataView(bytes.buffer, 4, 2)), target.send(Buffer.from([255, 0])), target.send(bytes.buffer),
+		target.send(new Blob([bytes.subarray(3)])), target.send(new File(["f"], "f")), target.send(new Uint8Array(0)),
+		target.send(reused), target.send(reused.buffer),
+	];
+	reused.fill(0);
+	pending.push(target.send(null), target.send(undefined), target.send(1), target.send(false), target.send([1, 2]),
+		target.send({a: 1}), target.send({toString: () => "custom"}));
+	const failures = [target.send(), target.send(Symbol("s")), target.send({toString() { throw new RangeError("no"); }})]
+		.map((p) => p.then(() => "sent", String));
+	await Promise.all(pending);
+	const errors = await Promise.all(failures);
+	await target.close(3001, "bye");
+	return errors.join("\n");
+}`
+
+// checkWebSocketSends 核对 webSocketSendScript 的错误与对端收到的消息。
+func checkWebSocketSends(t *testing.T, errors string, received <-chan string) {
+	t.Helper()
+	if want := "TypeError: send() requires the data to be sent\nTypeError: Cannot convert a Symbol value to a string\nRangeError: no"; errors != want {
+		t.Errorf("send errors = %q, want %q", errors, want)
+	}
+	for i, want := range []string{
+		`1 "a"`, `1 "é"`, `1 ""`,
+		`2 "\x00\x01\x7f\x80\xc8\xff"`, `2 "\x80\xc8"`, `2 "\x7f\x80"`,
+		`2 "\xc8\xff"`, `2 "\xff\x00"`, `2 "\x00\x01\x7f\x80\xc8\xff"`,
+		`2 "\x80\xc8\xff"`, `2 "f"`, `2 ""`,
+		`2 "\x01\x02"`, `2 "\x01\x02"`,
+		`1 "null"`, `1 "undefined"`, `1 "1"`, `1 "false"`, `1 "1,2"`,
+		`1 "[object Object]"`, `1 "custom"`,
+		"websocket: close 3001: bye",
+	} {
+		select {
+		case got := <-received:
+			if got != want {
+				t.Fatalf("message %d = %s, want %s", i, got, want)
+			}
+		case <-time.After(5 * time.Second):
+			t.Fatalf("timed out waiting for message %d", i)
+		}
+	}
+}
+
+// evalRuntimeTestAsync 在事件循环上执行结果为 Promise 的脚本，返回其完成值或拒绝原因的字符串形式。
+func evalRuntimeTestAsync(t *testing.T, p *KernelPlugin, script string) string {
+	t.Helper()
+	evalRuntimeTest(t, p, `globalThis.settledValue = undefined; (`+script+`).then(
+		(value) => { settledValue = [String(value)]; }, (reason) => { settledValue = [String(reason)]; }); ""`)
+	waitRuntimeTest(t, "promise", func() bool { return evalRuntimeTest(t, p, `String(settledValue !== undefined)`) == "true" })
+	return evalRuntimeTest(t, p, `settledValue[0]`)
 }

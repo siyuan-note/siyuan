@@ -85,6 +85,7 @@ func (m *PluginManager) setModelHooks() {
 	model.OnKernelPluginStart = func(petal *model.Petal) { m.StartPlugin(petal) }
 	model.OnKernelPluginStop = func(petal *model.Petal) { m.StopPlugin(petal) }
 	model.OnKernelPluginReload = m.ReloadPlugin
+	model.PrepareKernelPluginReload = m.prepareStorageReload
 
 	model.OnKernelPluginsStart = m.Start
 	model.OnKernelPluginsStop = m.Stop
@@ -383,6 +384,11 @@ func (m *PluginManager) ReloadPlugin(name string) {
 		return
 	}
 
+	if p != nil {
+		p.storageChangesMu.Lock()
+		p.storageReload.stopping = true
+		p.storageChangesMu.Unlock()
+	}
 	watched := m.sourceWatch.registered(name)
 	stopped := m.stopLocked(name)
 	release() // onload 没有时限，不能使仓库操作一直无法写入

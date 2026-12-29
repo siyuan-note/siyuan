@@ -145,9 +145,11 @@ func newSyncTestManager(t *testing.T) *PluginManager {
 	m.sourceWatchMode = pluginSourceWatchEvents // 与平台无关，轮询需要另外启动
 	m.sourceWatch.delay = 50 * time.Millisecond
 	stopTestPluginsOnCleanup(t, m)
+	prepare := model.PrepareKernelPluginReload
 	start, stop, reload := model.OnKernelPluginStart, model.OnKernelPluginStop, model.OnKernelPluginReload
 	startAll, stopAll := model.OnKernelPluginsStart, model.OnKernelPluginsStop
 	t.Cleanup(func() {
+		model.PrepareKernelPluginReload = prepare
 		model.OnKernelPluginStart, model.OnKernelPluginStop, model.OnKernelPluginReload = start, stop, reload
 		model.OnKernelPluginsStart, model.OnKernelPluginsStop = startAll, stopAll
 	})
@@ -975,4 +977,121 @@ func TestReloadPluginWhileLocked(t *testing.T) {
 		runtimeTestWithin(t, 10*time.Second, "reload", func() { <-stuck; <-reloaded })
 		running(t, m, "new")
 	})
+}
+
+// 同步一并停用插件并更新存储时，旧实例仍可保存其他文件，但不能用内存中的旧数据覆盖本次下载。
+func TestSyncDisablePreservesIncomingStorage(t *testing.T) {
+	setRuntimeTestWorkspace(t)
+	device := newSyncTestDevice(t)
+	m := newSyncTestManager(t)
+	device.install("1.0.0", true)
+	device.write(map[string]string{
+		"storage/petal/example/data.json":    `{"n":1}`,
+		"storage/petal/example/removed.json": "old",
+		"plugins/example/kernel.js": `
+			siyuan.plugin.lifecycle.onload = async () => {
+				const cached = await (await siyuan.storage.get("data.json")).text();
+				siyuan.rpc.bind("version", () => cached);
+				siyuan.plugin.lifecycle.onunload = async () => {
+					const disk = await (await siyuan.storage.get("data.json")).text();
+					let rejected = 0;
+					for (const change of [
+						() => siyuan.storage.put("./data.json", cached),
+						() => siyuan.storage.put("removed.json", cached),
+						() => siyuan.storage.remove("inbox/new.json"),
+						() => siyuan.storage.remove("inbox"),
+					]) {
+						try {
+							await change();
+						} catch (err) {
+							if (String(err).includes("during unload")) rejected++;
+						}
+					}
+					await siyuan.storage.put("inbox/local.json", disk + ":" + rejected);
+				};
+			};`,
+	})
+	device.upload()
+	if err := model.SyncDataDownload(); err != nil {
+		t.Fatal(err)
+	}
+	<-m.startAll()
+	waitRuntimeTest(t, "initial state", func() bool { return runningVersion(m) == `{"n":1}` })
+	old := m.GetPlugin("example")
+	device.setEnabled(false)
+	device.write(map[string]string{
+		"storage/petal/example/data.json":      `{"n":222}`,
+		"storage/petal/example/inbox/new.json": "new",
+	})
+	if err := os.Remove(filepath.Join(device.data, "storage", "petal", "example", "removed.json")); err != nil {
+		t.Fatal(err)
+	}
+	device.upload()
+	if err := model.SyncDataDownload(); err != nil {
+		t.Fatal(err)
+	}
+	waitRuntimeTest(t, "plugin stopped", func() bool { return old.State() == PluginStateStopped })
+	for path, want := range map[string]string{"data.json": `{"n":222}`, "inbox/new.json": "new", "inbox/local.json": `{"n":222}:4`} {
+		data, err := os.ReadFile(filepath.Join(old.storageDir, path))
+		if err != nil || string(data) != want {
+			t.Errorf("%s after unload = %q, %v, want %q", path, data, err, want)
+		}
+	}
+	if _, err := os.Stat(filepath.Join(old.storageDir, "removed.json")); !os.IsNotExist(err) {
+		t.Errorf("removed file was recreated: %v", err)
+	}
+}
+
+func TestStorageReloadOnlyProtectsOldInstance(t *testing.T) {
+	m, write, _ := reloadTestWorkspace(t)
+	write("old", `siyuan.plugin.lifecycle.onunload = async () => {
+		await siyuan.storage.put("state.json", "stale").catch(() => {});
+		await siyuan.storage.remove("dir").catch(() => {});
+	};`)
+	<-m.startAll()
+	old := m.GetPlugin("target")
+	if old == nil || old.State() != PluginStateRunning {
+		t.Fatal("plugin not running")
+	}
+	path := filepath.Join(old.storageDir, "state.json")
+	nested := filepath.Join(old.storageDir, "dir", "file")
+	for _, file := range []string{path, nested} {
+		if err := writeStorageFile(file, []byte("incoming")); err != nil {
+			t.Fatal(err)
+		}
+	}
+	check := func(file, want string) {
+		t.Helper()
+		data, err := os.ReadFile(file)
+		if err != nil || string(data) != want {
+			t.Fatalf("%s = %q, %v, want %q", file, data, err, want)
+		}
+	}
+	first := m.prepareStorageReload("target", []string{"state.json"}, true)
+	second := m.prepareStorageReload("target", nil, true)
+	first()
+	if m.prepareStorageReload("target", []string{"dir/file"}, false) != nil {
+		t.Fatal("storage-only change scheduled another reload")
+	}
+	write("new", `siyuan.plugin.lifecycle.onload = async () => {
+		const state = await (await siyuan.storage.get("state.json")).text();
+		await siyuan.storage.put("state.json", state + "-new");
+	};
+	siyuan.plugin.lifecycle.onunload = () => siyuan.storage.put("state.json", "manual");`)
+	m.reloadChangedSource("target")
+	second()
+	check(path, "incoming-new")
+	check(nested, "incoming")
+	current := m.GetPlugin("target")
+	if current == nil || current == old {
+		t.Fatal("plugin not replaced")
+	}
+	// 同一内容不重载，之后的手动停用仍可正常保存。
+	finish := m.prepareStorageReload("target", []string{"state.json"}, true)
+	m.ReloadPlugin("target")
+	finish()
+	if !m.StopPlugin(current.Petal) {
+		t.Fatal("manual stop failed")
+	}
+	check(path, "manual")
 }

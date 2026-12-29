@@ -136,6 +136,7 @@ type KernelPlugin struct {
 	storageChangeSlots storageSlots
 
 	storageChangesMu sync.Mutex
+	storageReload    storageReload             // 由 storageChangesMu 保护，仅属于当前实例
 	storageChanges   map[string]*storageChange // 存储路径（小写） -> 该路径上最后登记的修改，见 changeStorage
 
 	state atomic.Int64 //  PluginState

@@ -50,11 +50,13 @@ type KernelPetal struct {
 }
 
 var (
-	OnKernelPluginStart  func(petal *Petal) // Called when a plugin is enabled (after loading and starting the plugin)
-	OnKernelPluginStop   func(petal *Petal) // Called when a plugin is disabled (before stopping and unloading the plugin)
-	OnKernelPluginReload func(name string)  // Called in the background when a plugin may have changed on disk
-	OnKernelPluginsStart func()             // Called to start all valid plugins
-	OnKernelPluginsStop  func()             // Called to stopping all valid plugins
+	OnKernelPluginStart func(petal *Petal) // Called when a plugin is enabled (after loading and starting the plugin)
+	OnKernelPluginStop  func(petal *Petal) // Called when a plugin is disabled (before stopping and unloading the plugin)
+	// 同步登记旧实例卸载时应保留的文件，返回的函数在后台重载结束后调用。
+	PrepareKernelPluginReload func(name string, paths []string, reload bool) func()
+	OnKernelPluginReload      func(name string) // Called in the background when a plugin may have changed on disk
+	OnKernelPluginsStart      func()            // Called to start all valid plugins
+	OnKernelPluginsStop       func()            // Called to stopping all valid plugins
 )
 
 func SetPetalEnabled(name string, enabled bool) (ret *Petal, err error) {
@@ -264,22 +266,50 @@ func reloadKernelPlugins(changes *dejavu.MergeResult) {
 	if reload == nil {
 		return
 	}
-	names := map[string]struct{}{}
+	type pluginChange struct {
+		reload bool
+		paths  []string
+	}
+	affected := map[string]*pluginChange{}
+	plugin := func(name string) *pluginChange {
+		if affected[name] == nil {
+			affected[name] = &pluginChange{}
+		}
+		return affected[name]
+	}
 	for _, files := range [][]*entity.File{changes.Upserts, changes.Removes} {
 		for _, file := range files {
-			if parts := strings.Split(file.Path, "/"); 3 < len(parts) && parts[1] == "plugins" {
-				names[parts[2]] = struct{}{}
+			if path, ok := strings.CutPrefix(file.Path, "/storage/petal/"); ok {
+				if name, relative, found := strings.Cut(path, "/"); found && relative != "" {
+					change := plugin(name)
+					change.paths = append(change.paths, relative)
+				}
+			} else if path, ok := strings.CutPrefix(file.Path, "/plugins/"); ok {
+				if name, _, found := strings.Cut(path, "/"); found {
+					plugin(name).reload = true
+				}
 			}
 		}
 	}
 	for _, petals := range [][]string{changes.UpsertPetals, changes.RemovePetals} {
 		for _, name := range petals {
-			names[name] = struct{}{}
+			plugin(name).reload = true
 		}
 	}
-	for name := range names {
+	for name, change := range affected {
+		// 在工作空间解除写保护前登记，源码监听也可能先于后台任务触发同一插件的重载。
+		var finish func()
+		if PrepareKernelPluginReload != nil {
+			finish = PrepareKernelPluginReload(name, change.paths, change.reload)
+		}
+		if !change.reload {
+			continue
+		}
 		go func() {
 			defer logging.Recover()
+			if finish != nil {
+				defer finish()
+			}
 			reload(name)
 		}()
 	}

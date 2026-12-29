@@ -8,12 +8,81 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"sync"
 	"time"
 
 	"github.com/siyuan-note/filelock"
 )
+
+// storageReload 记录同步或快照恢复已写入或删除的文件。只限制自动停止的旧实例，正常运行和手动停用不受影响。
+type storageReload struct {
+	pending  int
+	paths    map[string]struct{}
+	stopping bool
+}
+
+func storageReloadPath(path string) string {
+	if runtime.GOOS == "windows" || runtime.GOOS == "darwin" || runtime.GOOS == "ios" {
+		return strings.ToLower(path)
+	}
+	return path
+}
+
+// prepareStorageReload 不等待插件锁，避免与正在等待工作空间写保护结束的重载互相等待。
+// 多批写入可能先后到达同一个实例，所有重载都完成后再清理未触发停止的记录。
+func (m *PluginManager) prepareStorageReload(name string, paths []string, schedule bool) func() {
+	p := m.GetPlugin(name)
+	if p == nil {
+		return nil
+	}
+	p.storageChangesMu.Lock()
+	defer p.storageChangesMu.Unlock()
+	reload := &p.storageReload
+	// 仅变更存储不触发重载。但若上一次重载尚在等待，也要保护刚收到的文件。
+	if !schedule && reload.pending == 0 {
+		return nil
+	}
+	if len(paths) > 0 && reload.paths == nil {
+		reload.paths = make(map[string]struct{}, len(paths))
+	}
+	for _, path := range paths {
+		reload.paths[storageReloadPath(filepath.Join(p.storageDir, filepath.FromSlash(path)))] = struct{}{}
+	}
+	if !schedule {
+		return nil
+	}
+	reload.pending++
+	return func() {
+		p.storageChangesMu.Lock()
+		defer p.storageChangesMu.Unlock()
+		reload.pending--
+		if reload.pending == 0 && !reload.stopping {
+			reload.paths = nil
+		}
+	}
+}
+
+func (r *storageReload) conflicts(abs string, tree bool) bool {
+	if !r.stopping || len(r.paths) == 0 {
+		return false
+	}
+	path := storageReloadPath(abs)
+	if _, ok := r.paths[path]; ok {
+		return true
+	}
+	if tree {
+		// 递归删除上级目录也会删除刚收到的文件，保留完整路径分隔符以免误判同名前缀。
+		prefix := path + string(filepath.Separator)
+		for changed := range r.paths {
+			if strings.HasPrefix(changed, prefix) {
+				return true
+			}
+		}
+	}
+	return false
+}
 
 // storageChange 是一次已登记且尚未结束的存储修改，见 changeStorage。
 type storageChange struct {
@@ -91,6 +160,10 @@ func (p *KernelPlugin) changeStorage(abs string, tree bool, change func() error,
 	key := strings.ToLower(abs)
 	p.storageChangesMu.Lock()
 	defer p.storageChangesMu.Unlock()
+	if p.storageReload.conflicts(abs, tree) {
+		finishWrite()
+		return fmt.Errorf("siyuan.storage: cannot change [%s] during unload because sync or snapshot restore changed it", filepath.Base(abs))
+	}
 	if latest := p.storageChanges[key]; !tree && latest != nil && latest.replaceable && latest.abs == abs {
 		latest.change = change
 		latest.settles = append(latest.settles, settle)

@@ -10,6 +10,7 @@ import (
 	"maps"
 	"os"
 	"path/filepath"
+	"slices"
 	"sync"
 	"sync/atomic"
 	"testing"
@@ -425,4 +426,39 @@ func TestWaitWorkspaceWritable(t *testing.T) {
 		t.Fatal("the workspace lock is still held")
 	}
 	dataImportAccess.Unlock()
+}
+
+// 快照恢复在启动后台重载前登记旧实例应保留的存储文件，同时覆盖快照中存在的文件和本机多出的文件。
+func TestCheckoutRepoSnapshotProtectsPluginStorage(t *testing.T) {
+	_, repo, _ := preparePetalCheckoutTest(t, false)
+	t.Cleanup(func() { petalsCheckoutInterrupted = false })
+	writeCheckoutPlugin(t, util.DataDir)
+	id, _, err := CreateRepoSnapshotWithFullCheck("original", true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	writeCheckoutPetals(t, util.DataDir)
+	for _, name := range []string{"data.json", "local.json"} {
+		if err := os.WriteFile(filepath.Join(util.DataDir, "storage", "petal", "example", name), []byte("local"), 0644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	previous := PrepareKernelPluginReload
+	t.Cleanup(func() { PrepareKernelPluginReload = previous })
+	var paths []string
+	PrepareKernelPluginReload = func(name string, changed []string, reload bool) func() {
+		if name != "example" || !reload {
+			t.Errorf("unexpected plugin %q, reload = %v", name, reload)
+		}
+		paths = changed
+		return nil
+	}
+	reloads := recordKernelReloads(t)
+	if err := checkoutRepoSnapshot(repo, id, func(error) {}); err != nil {
+		t.Fatal(err)
+	}
+	if len(paths) != 2 || !slices.Contains(paths, "data.json") || !slices.Contains(paths, "local.json") {
+		t.Errorf("protected paths = %v", paths)
+	}
+	reloads.require(t, "after restoring plugin storage", map[string]string{"example": "kernel"})
 }

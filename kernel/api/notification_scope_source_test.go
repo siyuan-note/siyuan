@@ -95,12 +95,16 @@ func TestRemoveUnusedAssetsNotificationScope(t *testing.T) {
 			return true
 		}
 		if pkg, ok := sel.X.(*ast.Ident); ok && pkg.Name == "model" && sel.Sel.Name == "RemoveUnusedAssetsWithApp" {
-			calledWithApp = true
+			resolver, ok := call.Args[0].(*ast.CallExpr)
+			if ok {
+				name, ok := resolver.Fun.(*ast.Ident)
+				calledWithApp = ok && name.Name == "resolveRequestAppID"
+			}
 		}
 		return true
 	})
 	if !calledWithApp {
-		t.Fatal("removeUnusedAssets must call model.RemoveUnusedAssetsWithApp")
+		t.Fatal("removeUnusedAssets must forward the request app ID to model.RemoveUnusedAssetsWithApp")
 	}
 
 	modelParsed, err := parser.ParseFile(token.NewFileSet(), "../model/assets.go", nil, 0)
@@ -117,7 +121,7 @@ func TestRemoveUnusedAssetsNotificationScope(t *testing.T) {
 	if fn == nil {
 		t.Fatal("RemoveUnusedAssetsWithApp was not found")
 	}
-	scoped := false
+	var starts, updates int
 	ast.Inspect(fn, func(node ast.Node) bool {
 		call, ok := node.(*ast.CallExpr)
 		if !ok {
@@ -135,11 +139,18 @@ func TestRemoveUnusedAssetsNotificationScope(t *testing.T) {
 		case "PushMsg", "PushErrMsg", "PushUpdateMsg", "PushClearMsg":
 			t.Errorf("RemoveUnusedAssetsWithApp uses global %s", sel.Sel.Name)
 		case "PushMsgWithApp", "PushUpdateMsgWithApp":
-			scoped = true
+			if app, ok := call.Args[0].(*ast.Ident); !ok || app.Name != "app" {
+				t.Errorf("%s must use the initiating app", sel.Sel.Name)
+			}
+			if sel.Sel.Name == "PushMsgWithApp" {
+				starts++
+			} else {
+				updates++
+			}
 		}
 		return true
 	})
-	if !scoped {
-		t.Fatal("RemoveUnusedAssetsWithApp must use scoped notification")
+	if starts != 1 || updates != 2 {
+		t.Errorf("expected one start and both success and error updates, got %d starts and %d updates", starts, updates)
 	}
 }

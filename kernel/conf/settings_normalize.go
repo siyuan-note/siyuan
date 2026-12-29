@@ -282,6 +282,9 @@ func NormalizeFlashcard(flashcard *Flashcard) (*Flashcard, string) {
 	if flashcard == nil {
 		flashcard = defaults
 	}
+	if flashcard.ManagementOpenMode != 1 {
+		flashcard.ManagementOpenMode = defaults.ManagementOpenMode
+	}
 	if flashcard.OpenMode < 0 || flashcard.OpenMode > 3 {
 		flashcard.OpenMode = defaults.OpenMode
 	}

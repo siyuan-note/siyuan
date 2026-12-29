@@ -1695,6 +1695,7 @@ var SetVariables = define[SetVariablesRequest, *SettingVariables]("setVariables"
 // ratingButtonSize 是本地复习评分按钮大小，0 为大（默认），1 为中，2 为紧凑。省略保留当前值，null 或越界值恢复默认。
 // showOtherImageMasks 仅为新建图片遮挡卡提供默认值，省略时保留当前偏好，null 恢复为 false。
 // reviewMode 仅接受 0、1、2，越界值回退 0。
+// managementOpenMode 控制桌面端管理闪卡的打开方式，0 为弹窗，1 为新页签。省略保留原值，null 或越界值恢复 0，不影响复习的 openMode。
 // SetFlashcard 更新闪卡设置，preferredReviewSetID 为顶栏左键复习的卡包 ID，空字符串或 null 清除该设置。
 // documentReviewMode 记忆文档树自定义复习上次确认的模式 normal（默认）或 reinforcement，省略保留原值，null 或未知值恢复 normal。
 // 文档树自定义复习分别使用 documentNormalOrder 和 documentReinforcementOrder 记忆间隔复习和强化练习的排序。

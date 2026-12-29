@@ -143,6 +143,23 @@ func TestAPIContractSettingNormalization(t *testing.T) {
 			t.Fatalf("flashcard order patch %s: %s/%s (%s)", entry.body, value.DocumentNormalOrder, value.DocumentReinforcementOrder, message)
 		}
 	}
+	for _, entry := range []struct {
+		body string
+		want int
+	}{
+		{`{"managementOpenMode":1,"openMode":2}`, 1},
+		{`{}`, 1},
+		{`{"managementOpenMode":null}`, 0},
+		{`{"managementOpenMode":1}`, 1},
+		{`{"managementOpenMode":2}`, 0},
+	} {
+		code, message, data = settingContractRequest(t, "setFlashcard", setFlashcard, entry.body)
+		var result conf.Flashcard
+		if err := json.Unmarshal(data, &result); err != nil || code != 0 || result.ManagementOpenMode != entry.want ||
+			model.Conf.Flashcard.Load().ManagementOpenMode != entry.want || result.OpenMode != 2 {
+			t.Fatalf("flashcard management mode %s: %s %s (%v)", entry.body, message, data, err)
+		}
+	}
 	code, message, data = settingContractRequest(t, "setFlashcard", setFlashcard, `{"documentReinforcementOrder":"lapses"}`)
 	var flashcard conf.Flashcard
 	if err := json.Unmarshal(data, &flashcard); err != nil || code != 0 || flashcard.DocumentNormalOrder != "due" ||

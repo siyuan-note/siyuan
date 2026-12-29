@@ -721,7 +721,8 @@ test("management restores filters per entry and clearing them keeps the fixed sc
         filterCount + helpers + "\n[openFlashcardManagement, saveFlashcardManagementFilters];", {
             compilerOptions: {target: ScriptTarget.ES2021},
         }).outputText, {
-        window: {siyuan: {storage}},
+        window: {siyuan: {storage, config: {flashcard: {managementOpenMode: 0}}}},
+        isMobile: () => false,
         Constants: {LOCAL_FLASHCARD: "flashcards"},
         normalizeFlashcardManagementSort,
         FlashcardV2ManagementView,
@@ -745,6 +746,53 @@ test("management restores filters per entry and clearing them keeps the fixed sc
     assert.deepEqual((owner as {sort?: unknown}).sort, {sortBy: "createdAt", sortDescending: true});
     assert.equal(filters.content, undefined);
     assert.equal(filters.notebookID, "fixed");
+});
+
+test("management opens directly in the chosen container and only queries cards after mounting", async () => {
+    const source = readFileSync("src/card/flashcardV2.ts", "utf8");
+    const helpers = source.slice(source.indexOf("const openFlashcardManagement ="), source.indexOf("const openFlashcardManagementTab ="))
+        .replace("export const", "const");
+    const flashcard = {managementOpenMode: 1, openMode: 0};
+    let mobile = false;
+    let available = true;
+    const tabs: unknown[] = [];
+    const views: unknown[][] = [];
+    const [open, mount] = runInNewContext(transpileModule(helpers + "\n[openFlashcardManagement, mountFlashcardManagement];", {
+        compilerOptions: {target: ScriptTarget.ES2021},
+    }).outputText, {
+        window: {siyuan: {config: {flashcard}, languages: {flashcardManageDocumentTitle: "Manage ${name}"}, storage: {}}},
+        Constants: {LOCAL_FLASHCARD: "flashcards"}, isMobile: () => mobile, flashcardManagementTitle,
+        ensureFlashcardV2: (callback: () => void) => callback(), FlashcardV2ManagementView, normalizeFlashcardManagementSort,
+        openFlashcardManagementTab: async (data: unknown) => { tabs.push(data); return available; },
+        openFlashcardV2ReviewSetCards: (...args: unknown[]) => views.push(args),
+    });
+    const scope = {context: {value: "doc"}};
+    const scopeSwitch = {documentID: "doc"};
+    await open("", "Notes", "roots:doc", scope, undefined, undefined, scopeSwitch);
+    assert.equal(tabs.length, 1);
+    assert.equal(views.length, 0);
+    const host = {signal: new AbortController().signal};
+    mount(tabs[0], host);
+    assert.equal(tabs.length, 1);
+    assert.equal(views.length, 1);
+    assert.equal((views[0][3] as typeof scope).context, scope.context);
+    const owner = views[0][6] as {mount: unknown; filterKey: string; scopeSwitch: unknown};
+    assert.equal(owner.mount, host);
+    assert.equal(owner.filterKey, "roots:doc");
+    assert.equal(owner.scopeSwitch, scopeSwitch);
+
+    available = false;
+    await open("", "Manage", "global");
+    assert.equal(tabs.length, 2);
+    assert.equal(views.length, 2);
+    mobile = true;
+    await open("", "Manage", "global");
+    mobile = false;
+    flashcard.managementOpenMode = 0;
+    flashcard.openMode = 1;
+    await open("", "Manage", "global");
+    assert.equal(tabs.length, 2);
+    assert.equal(views.length, 4);
 });
 
 test("the source preview ignores a superseded request and a response after the management page closes", async () => {

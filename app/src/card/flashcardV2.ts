@@ -2901,10 +2901,18 @@ export const openFlashcardReviewManagement = (context: IFlashcardReviewManagemen
     }, false);
 };
 
-const openFlashcardManagement = (reviewSetID: string, name: string, filterKey: string,
+const openFlashcardManagement = async (reviewSetID: string, name: string, filterKey: string,
     scope: IFlashcardManagementFilters = {}, mount?: IFlashcardManagementMount, layout?: "table" | "gallery",
     scopeSwitch?: IFlashcardManagementScopeSwitch, allCardsTitle?: string) => {
     if (mount?.signal.aborted) { return; }
+    if (!mount && !isMobile() && window.siyuan.config.flashcard.managementOpenMode === 1) {
+        // 在查询卡片前确定容器。页签挂载时再读取筛选和布局，打开失败则沿用弹窗。
+        const title = flashcardManagementTitle(name, reviewSetID ? "deck" : scopeSwitch?.documentID ? "document" : undefined,
+            window.siyuan.languages);
+        const tab = await openFlashcardManagementTab({reviewSetID, name, filterKey, scope, layout, scopeSwitch, allCardsTitle}, title)
+            .catch(error => console.error(error));
+        if (tab) { return tab; }
+    }
     const settings = window.siyuan.storage[Constants.LOCAL_FLASHCARD];
     const filters = {...settings?.managementFilters?.[filterKey]};
     // 从指定卡包重新打开管理界面时，入口优先于上次临时切换的卡包范围。
@@ -5441,7 +5449,10 @@ ${window.siyuan.config.readonly ? "" : `<div class="card__v2-panel-toolbar card_
                             dialog.destroy();
                             return;
                         }
-                        openFlashcardManagement(item.dataset.id, item.querySelector(".b3-list-item__text").textContent, `pack:${item.dataset.id}`);
+                        void openFlashcardManagement(item.dataset.id, item.querySelector(".b3-list-item__text").textContent, `pack:${item.dataset.id}`)
+                            .then(tab => {
+                                if (tab && dialog.element.isConnected) { dialog.destroy(); }
+                            });
                         return;
                     }
                     target = target.parentElement;

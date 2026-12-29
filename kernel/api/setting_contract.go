@@ -368,6 +368,7 @@ func settingFlashcardPayload(value *conf.Flashcard) *apicontract.SettingFlashcar
 	result.DocumentNormalOrder = value.DocumentNormalOrder
 	result.DocumentReinforcementOrder = value.DocumentReinforcementOrder
 	result.OpenMode = value.OpenMode
+	result.ManagementOpenMode = value.ManagementOpenMode
 	result.RatingButtonSize = value.RatingButtonSize
 	result.AutoRead = value.AutoRead
 	result.SpeechRate = value.SpeechRate

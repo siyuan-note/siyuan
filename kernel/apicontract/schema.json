@@ -56549,6 +56549,16 @@
             }
           ]
         },
+        "managementOpenMode": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "mark": {
           "anyOf": [
             {
@@ -62819,6 +62829,9 @@
         "list": {
           "type": "boolean"
         },
+        "managementOpenMode": {
+          "type": "integer"
+        },
         "mark": {
           "type": "boolean"
         },
@@ -62872,6 +62885,7 @@
         "documentReviewMode",
         "heading",
         "list",
+        "managementOpenMode",
         "mark",
         "maximumInterval",
         "newCardLimit",
@@ -63005,6 +63019,16 @@
           "anyOf": [
             {
               "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "managementOpenMode": {
+          "anyOf": [
+            {
+              "type": "integer"
             },
             {
               "type": "null"

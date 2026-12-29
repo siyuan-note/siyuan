@@ -20,7 +20,8 @@ type Flashcard struct {
 	DocumentReviewMode         string `json:"documentReviewMode"`         // 文档树自定义复习上次确认的模式
 	DocumentNormalOrder        string `json:"documentNormalOrder"`        // 文档树自定义复习的间隔复习排序
 	DocumentReinforcementOrder string `json:"documentReinforcementOrder"` // 文档树自定义复习的强化练习排序
-	OpenMode                   int    `json:"openMode"`                   // 默认打开方式，0：弹窗，1：页签，2：右侧分屏，3：新窗口
+	OpenMode                   int    `json:"openMode"`                   // 复习打开方式，0：弹窗，1：页签，2：右侧分屏，3：新窗口
+	ManagementOpenMode         int    `json:"managementOpenMode"`         // 管理闪卡打开方式，0：弹窗，1：新页签
 	RatingButtonSize           int    `json:"ratingButtonSize"`           // 复习评分按钮大小，0：大，1：中，2：紧凑
 	AutoRead                   bool   `json:"autoRead"`                   // 复习时自动朗读卡片正面
 	SpeechRate                 int    `json:"speechRate"`                 // 朗读速度百分比，0 表示使用卡片模板的速度

@@ -121,5 +121,14 @@ const registerAnkiConnectGroup = (tab: SettingTabBuilder) => {
 export const registerFlashcardTab = (tab: SettingTabBuilder) => {
     registerFlashcardCreationGroup(tab);
     registerFlashcardReviewGroup(tab);
+    if (!isMobile()) {
+        tab.group("management", window.siyuan.languages.flashcardManageCards).select("flashcard.managementOpenMode", {
+            title: window.siyuan.languages.flashcardOpenMode,
+            options: [
+                {value: 0, label: window.siyuan.languages.flashcardOpenDialog},
+                {value: 1, label: window.siyuan.languages.openInNewTab},
+            ],
+        });
+    }
     registerAnkiConnectGroup(tab);
 };

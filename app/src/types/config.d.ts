@@ -1204,8 +1204,10 @@ declare namespace Config {
         documentNormalOrder?: string;
         /** 文档树强化练习排序，可选值同 documentNormalOrder，分别记忆上次确认的选择。 */
         documentReinforcementOrder?: string;
-        /** 默认打开方式，0：弹窗，1：页签，2：右侧分屏，3：新窗口 */
+        /** 复习打开方式，0：弹窗，1：页签，2：右侧分屏，3：新窗口 */
         openMode: number;
+        /** 桌面端管理闪卡打开方式，0：弹窗（默认），1：新页签。省略保留原值，null 或越界值恢复默认。 */
+        managementOpenMode: number;
         /** 本地复习评分按钮大小，0：大（默认），1：中，2：紧凑 */
         ratingButtonSize: number;
         /** Automatically read the front during review. Defaults to false. Templates may enable autoplay or disable speech. */

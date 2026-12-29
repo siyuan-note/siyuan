@@ -364,6 +364,9 @@ func (projection *Projection) ValidateBusinessChanges(ctx context.Context, chang
 	if err = validateSourceReferences(ctx, tx, normalizedChanges); err != nil {
 		return err
 	}
+	if err = validateGeneratedCardReferences(ctx, tx, normalizedChanges); err != nil {
+		return err
+	}
 	return validateBusinessReferences(ctx, tx)
 }
 

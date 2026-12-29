@@ -914,3 +914,90 @@ func TestSourceBeforeSchemaArrival(t *testing.T) {
 		t.Fatal("allowed local deletion of a schema in use")
 	}
 }
+
+func TestUnresolvedGeneratedCardDoesNotBlockReview(t *testing.T) {
+	for _, problem := range []string{"source", "template", "schema"} {
+		t.Run(problem, func(t *testing.T) {
+			ctx := context.Background()
+			store := newGenerationTestStore(t, ctx)
+			defer store.Close()
+			setupLegacyCompatibilityBuiltins(t, ctx, store, 1)
+			if _, err := store.CreateQuickSources(ctx, QuickSourceRequest{OperationID: "cards",
+				BlockIDs: []string{"ready", "pending"}, CreatedAt: 2}); err != nil {
+				t.Fatal(err)
+			}
+			ready, pending := LegacyQuickCardID("ready"), LegacyQuickCardID("pending")
+			prior, err := store.StartStudySession(ctx, StudyQueueRequest{OperationID: "prior", SessionID: "prior",
+				CardIDs: []string{pending}, Now: 3, ReviewMode: "reinforcement", ReinforcementLimit: 1})
+			if err != nil || len(prior.SessionCards) != 1 {
+				t.Fatalf("initial session: %+v, %v", prior.SessionCards, err)
+			}
+			revision, found, err := store.Projection().CurrentEntity(ctx, EntityCard, pending)
+			if err != nil || !found {
+				t.Fatal("missing card", err)
+			}
+			var card Card
+			if err = decodeStrictJSON(revision.Payload, &card); err != nil {
+				t.Fatal(err)
+			}
+			switch problem {
+			case "source":
+				card.SourceID = "missing"
+			case "template":
+				card.TemplateID = "missing"
+			case "schema":
+				applyGenerationEntities(t, ctx, store, "other", 4, testGenerationSchema("other", []string{"wrong"}),
+					testGenerationTemplate("wrong", "other", GenerationStatic, "forward", true))
+				card.TemplateID = "wrong"
+			}
+			broken, err := NewOperationEntityRevision("sync", EntityCard, pending, []string{revision.RevisionID}, 5, false, card)
+			if err != nil {
+				t.Fatal(err)
+			}
+			changes := []Change{{Kind: RecordEntityRevision, Revision: &broken}}
+			if err = store.Projection().ValidateBusinessChanges(ctx, changes); err == nil || !strings.Contains(err.Error(), "generated card source or template") {
+				t.Fatalf("invalid local change: %v", err)
+			}
+			if _, err = store.Apply(ctx, "sync", changes); err != nil {
+				t.Fatal(err)
+			}
+			if err = store.RebuildProjection(ctx); err != nil {
+				t.Fatal(err)
+			}
+			if problem != "source" {
+				// 模拟刷新块元数据时同时发现多个块暂时不可用，再恢复其中的正常卡源。
+				for _, available := range []bool{false, true} {
+					deps, depErr := store.Projection().SourceBlockDependencies(ctx)
+					if depErr != nil {
+						t.Fatal(depErr)
+					}
+					if err = store.ReconcileSourceAvailability(ctx, deps, map[string]bool{LegacyQuickSourceID("ready"): available}); err != nil {
+						t.Fatal(err)
+					}
+				}
+			}
+			queue, err := store.Projection().SessionQueue(ctx, "prior")
+			if err != nil || len(queue) != 1 || queue[0].Card.GenerationStatus != GenerationOrphaned {
+				t.Errorf("incomplete card in existing queue: %+v, %v", queue, err)
+			}
+			session, err := store.StartStudySession(ctx, StudyQueueRequest{OperationID: "start", SessionID: "session",
+				Now: 1000, NewLimit: 20, ReviewLimit: 20})
+			if err != nil || len(session.SessionCards) != 1 || session.SessionCards[0].CardID != ready {
+				t.Fatalf("global review: %+v, %v", session.SessionCards, err)
+			}
+			result, err := store.ReviewCard(ctx, ReviewRequest{OperationID: "review", SessionID: "session",
+				CardID: ready, Rating: ReviewGood, ReviewedAt: 2000, ReviewMode: "normal"})
+			if err != nil || result.AfterState == nil || result.AfterState.Reps != 1 {
+				t.Fatalf("review of unrelated card failed: %+v, %v", result, err)
+			}
+			if _, err = store.MutateEntities(ctx, "restore", []EntityMutation{{EntityType: EntityCard, EntityID: pending,
+				Payload: revision.Payload, UpdatedAt: 3000}}); err != nil {
+				t.Fatal(err)
+			}
+			cards, err := store.Projection().SearchCards(ctx, nil, CardSearchOptions{Now: 4000, ForStudy: true})
+			if err != nil || len(cards) != 2 {
+				t.Fatalf("restored card missing: %+v, %v", cards, err)
+			}
+		})
+	}
+}

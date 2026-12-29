@@ -24,10 +24,6 @@ var businessReferenceChecks = []referenceCheck{
 		LEFT JOIN card_schemas s ON s.id = t.schema_id WHERE s.id IS NULL LIMIT 1`},
 	{name: "card source reference", query: `SELECT r.id FROM card_source_refs r
 		LEFT JOIN card_sources s ON s.id = r.source_id WHERE s.id IS NULL LIMIT 1`},
-	{name: "generated card source or template", query: `SELECT c.id FROM cards c
-		LEFT JOIN card_sources s ON s.id = c.source_id
-		LEFT JOIN card_templates t ON t.id = c.template_id AND t.schema_id = s.schema_id
-		WHERE s.id IS NULL OR t.id IS NULL LIMIT 1`},
 	{name: "card scheduler preset", query: `SELECT c.id FROM cards c
 		LEFT JOIN scheduler_presets p ON p.id = c.preset_override_id
 		WHERE c.preset_override_id <> '' AND p.id IS NULL LIMIT 1`},
@@ -65,6 +61,45 @@ var businessReferenceChecks = []referenceCheck{
 const sourceReferencesReadySQL = `EXISTS (SELECT 1 FROM card_source_refs r
 	JOIN card_schemas cs ON cs.id = s.schema_id
 	WHERE r.id = s.primary_ref_id AND r.source_id = s.id)`
+
+// 同步期间卡片可能先于卡源或模板到达，模板还必须属于卡源的卡型。
+const cardTemplateReadySQL = `EXISTS (SELECT 1 FROM card_templates t
+	WHERE t.id = c.template_id AND t.schema_id = s.schema_id)`
+
+// 只校验本次写入的卡片和涉及的卡源、模板，避免已有的缺失引用阻塞其他卡片复习。
+func validateGeneratedCardReferences(ctx context.Context, tx *sql.Tx, changes []Change) error {
+	affected := make(map[EntityType][]string)
+	for _, change := range changes {
+		r := change.Revision
+		if r == nil {
+			continue
+		}
+		if (r.EntityType == EntityCard && !r.Deleted) || r.EntityType == EntityCardSource || r.EntityType == EntityCardTemplate {
+			affected[r.EntityType] = append(affected[r.EntityType], r.EntityID)
+		}
+	}
+	if len(affected) == 0 {
+		return nil
+	}
+	ids, err := CanonicalJSON(affected)
+	if err != nil {
+		return err
+	}
+	var cardID string
+	err = tx.QueryRowContext(ctx, `SELECT c.id FROM cards c
+		LEFT JOIN card_sources s ON s.id = c.source_id
+		WHERE (c.id IN (SELECT value FROM json_each(?1, '$.card'))
+			OR c.source_id IN (SELECT value FROM json_each(?1, '$.cardSource'))
+			OR c.template_id IN (SELECT value FROM json_each(?1, '$.cardTemplate')))
+		AND (s.id IS NULL OR NOT `+cardTemplateReadySQL+`) LIMIT 1`, string(ids)).Scan(&cardID)
+	if errors.Is(err, sql.ErrNoRows) {
+		return nil
+	}
+	if err != nil {
+		return fmt.Errorf("validate generated card references: %w", err)
+	}
+	return fmt.Errorf("flashcard generated card source or template reference is invalid for entity [%s]", cardID)
+}
 
 // 只检查本次写入的卡源，以及删除卡型、删除或转移主引用可能影响的卡源。
 func validateSourceReferences(ctx context.Context, tx *sql.Tx, changes []Change) error {

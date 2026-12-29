@@ -82,6 +82,16 @@ func (store *Store) reconcileSourceAvailabilityLocked(ctx context.Context, depen
 		if conflicted {
 			continue
 		}
+		// 块可用性变化会重新生成整组卡片。模板尚未同步完整时保留该组原记录，不影响其他卡源恢复。
+		var incomplete bool
+		if err = store.projection.db.QueryRowContext(ctx, `SELECT EXISTS (SELECT 1 FROM cards c
+			JOIN card_sources s ON s.id = c.source_id WHERE c.source_id = ? AND NOT `+cardTemplateReadySQL+`)`,
+			dependency.SourceID).Scan(&incomplete); err != nil {
+			return fmt.Errorf("check card templates before source reconciliation: %w", err)
+		}
+		if incomplete {
+			continue
+		}
 		var source CardSource
 		if err = decodeStrictJSON(current.Payload, &source); err != nil {
 			return err

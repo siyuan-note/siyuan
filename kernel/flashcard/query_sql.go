@@ -115,7 +115,7 @@ const (
 	inheritedPrioritySQL = `COALESCE(NULLIF(s.priority, ''), NULLIF(` + documentPolicyPrioritySQL + `, ''),
 		NULLIF(` + notebookPolicyPrioritySQL + `, ''), 'unset')`
 	effectivePrioritySQL = `COALESCE(NULLIF(c.priority_override, ''), ` + inheritedPrioritySQL + `)`
-	sourceAvailableSQL   = `(` + sourceReferencesReadySQL + ` AND COALESCE((SELECT availability.available FROM source_availability availability
+	sourceAvailableSQL   = `(` + cardTemplateReadySQL + ` AND ` + sourceReferencesReadySQL + ` AND COALESCE((SELECT availability.available FROM source_availability availability
 		WHERE availability.source_id = c.source_id), 1))`
 	effectiveGenerationStatusSQL = `CASE WHEN s.status = 'deleted' THEN 'deleted'
 		WHEN c.generation_status = 'active' AND ` + sourceAvailableSQL +

@@ -818,6 +818,27 @@ ${getIconScript(servePath)}
             image.addEventListener("error", finish, {once: true});
         });
     }));
+    // Chromium 打印时可能丢失脑图画布和上层文字。仅替换两层连线画布，保留可搜索的节点文字。
+    const prepareMindmapPrint = async () => {
+        const layers = previewElement.querySelectorAll(".mindmap-view canvas.mindmap-view__canvas, .mindmap-view canvas.mindmap-view__relation-canvas");
+        await Promise.all(Array.from(layers, async canvas => {
+            if (!canvas.width || !canvas.height) return;
+            try {
+                const blob = await new Promise(resolve => canvas.toBlob(resolve));
+                if (!blob) return;
+                const image = new Image();
+                image.alt = "";
+                image.className = canvas.className;
+                image.style.cssText = canvas.style.cssText;
+                image.src = URL.createObjectURL(blob);
+                await image.decode();
+                canvas.replaceWith(image);
+            } catch (error) {
+                // 无法读取画布或解码图片时保留原图层，继续导出其他内容。
+                console.warn(error);
+            }
+        }));
+    };
     let previewReady = Promise.resolve();
     let previewRevision = 0;
     const renderPreview = async (data) => {
@@ -1147,6 +1168,7 @@ ${getIconScript(servePath)}
             await waitForImages();
             // 用打印宽度同步重排脑图，长页测量和打印使用同一布局。
             Protyle.mindmapRender(previewElement, "${servePath}stage/protyle");
+            await prepareMindmapPrint();
             let exportConfig;
             if (!isPaged) {
                 const dimensions = getPageSizeDimensions();

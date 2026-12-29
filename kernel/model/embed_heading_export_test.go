@@ -14,6 +14,8 @@ import (
 
 	"github.com/88250/lute"
 	"github.com/88250/lute/ast"
+	"github.com/88250/lute/parse"
+	"github.com/88250/lute/render"
 	"github.com/siyuan-note/siyuan/kernel/conf"
 	"github.com/siyuan-note/siyuan/kernel/sql"
 	"github.com/siyuan-note/siyuan/kernel/treenode"
@@ -108,6 +110,27 @@ func TestExportExplicitEmbedHeadingLevels(t *testing.T) {
 			})
 		}
 	}
+	t.Run("query result markers", func(t *testing.T) {
+		engine := NewLute()
+		source := parse.Parse("", []byte("> Ordinary\n\n{{select * from blocks where id='"+headingID+"'}}"), engine.ParseOptions)
+		for _, mode := range []int{0, 1} {
+			for _, mark := range []bool{true, false} {
+				exported, err := exportTree(source, treeExportOptions{
+					Config: conf.Export{BlockEmbedMode: mode}, WYSIWYG: true, MarkQueryEmbeds: mark,
+				})
+				if err != nil {
+					t.Fatal(err)
+				}
+				dom := string(render.NewProtyleExportRenderer(exported, engine.RenderOptions, engine.ParseOptions).Render())
+				ordinary, results, found := strings.Cut(dom, "Ordinary")
+				const marker = `data-export-query-embed="true"`
+				if !found || strings.Contains(ordinary, marker) || strings.Contains(results, marker) != mark ||
+					!strings.Contains(results, ">A<") || strings.Contains(dom, "select * from blocks") {
+					t.Fatalf("mode %d, mark %t: %s", mode, mark, dom)
+				}
+			}
+		}
+	})
 	loaded, err := LoadTreeByBlockID(headingID)
 	if err != nil || treenode.GetNodeInTree(loaded, headingID).HeadingLevel != 2 {
 		t.Fatalf("source heading changed: %v", err)

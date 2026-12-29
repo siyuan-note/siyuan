@@ -6,7 +6,7 @@ import * as path from "node:path";
 import {promisify} from "node:util";
 import test from "node:test";
 
-const cases = async (source: string, css: string) => {
+const cases = async (source: string, css: string, mindmap: string) => {
     const check = require("node:assert/strict");
     const style = document.createElement("style");
     style.textContent = "table{width:max-content;border-spacing:0} th,td{font:16px monospace;padding:4px 8px}" + css;
@@ -56,10 +56,27 @@ const cases = async (source: string, css: string) => {
     fit();
     check.ok(header.offsetHeight < 40);
     check.equal(table.style.zoom, "");
+
+    const prepare = new Function("previewElement", mindmap + "; return prepareMindmapPrint;")(preview);
+    preview.innerHTML = `<div class="mindmap-view"><canvas class="mindmap-view__canvas"></canvas>
+<div><span>Searchable</span><canvas class="mindmap-view__relation-canvas" style="transform:scale(0.5)"></canvas></div>
+<canvas class="mindmap-view__canvas" width="0"></canvas><canvas class="chart"></canvas></div>`;
+    const label = preview.querySelector("span");
+    const canvas = preview.querySelector("canvas");
+    canvas.getContext("2d").fillRect(0, 0, 8, 8);
+    await prepare();
+    check.equal(preview.querySelectorAll("img").length, 2);
+    check.equal(preview.querySelector("span"), label);
+    check.equal(preview.querySelector("img.mindmap-view__relation-canvas").getAttribute("style").includes("scale(0.5)"), true);
+    check.ok(preview.querySelector("canvas.chart"));
+    check.ok(preview.querySelector("canvas[width='0']"));
+    const context = document.createElement("canvas").getContext("2d");
+    context.drawImage(preview.querySelector("img"), 0, 0);
+    check.equal(context.getImageData(2, 2, 1, 1).data[3], 255);
     return "PDF layout passed";
 };
 
-test("PDF tables reflow before scaling and recover after page changes", {
+test("PDF layout reflows tables and preserves mind map text and canvas layers", {
     skip: process.platform === "linux" && !process.env.DISPLAY && !process.env.WAYLAND_DISPLAY,
     timeout: 30000,
 }, async () => {
@@ -68,6 +85,8 @@ test("PDF tables reflow before scaling and recover after page changes", {
         .replace("${Constants.CUSTOM_SY_TABLE_FIT_WIDTH}", "custom-sy-table-fit-width")
         .replace("${Constants.CUSTOM_SY_TABLE_HEADER_ROW}", "custom-sy-table-header-row");
     const css = template.slice(template.indexOf("#preview table[data-export-table-fit]"), template.indexOf("#preview .mindmap-view__toolbar"));
+    const mindmap = template.slice(template.indexOf("const prepareMindmapPrint"), template.indexOf("let previewReady"));
+    assert.ok(template.includes("await prepareMindmapPrint();"));
     const temporary = mkdtempSync(path.join(tmpdir(), "siyuan-export-pdf-"));
     const script = path.join(temporary, "run.cjs");
     writeFileSync(script, `const {app, BrowserWindow} = require("electron");
@@ -78,7 +97,7 @@ app.whenReady().then(async () => {
     try {
         await win.loadURL("data:text/html,<html><body></body></html>");
         console.log(await win.webContents.executeJavaScript(${JSON.stringify(
-        `const __name = value => value; (${cases.toString()})(${JSON.stringify(source)}, ${JSON.stringify(css)})`)}));
+        `const __name = value => value; (${cases.toString()})(${JSON.stringify(source)}, ${JSON.stringify(css)}, ${JSON.stringify(mindmap)})`)}));
         win.destroy();
         app.exit(0);
     } catch (error) {

@@ -424,6 +424,14 @@ func TestRollupEmptyFiltersWithQuantifiers(t *testing.T) {
 					if actual != filter.expected {
 						t.Fatalf("expected %t, got %t", filter.expected, actual)
 					}
+					if 0 == len(test.items) {
+						// 从未编辑过的关联字段没有保存值，筛选结果应与清空关联后一致。
+						attrView.KeyValues[0].Values = nil
+						actual = value.Filter(viewFilter, attrView, "row", nil, map[string]*AttributeView{target.ID: target})
+						if actual != filter.expected {
+							t.Fatalf("missing relation: expected %t, got %t", filter.expected, actual)
+						}
+					}
 				})
 			}
 		}

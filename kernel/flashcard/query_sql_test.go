@@ -54,6 +54,12 @@ func TestPrimaryBlockQueryFiltersBeforePagination(t *testing.T) {
 	if _, err = store.Apply(ctx, op, []Change{{Kind: RecordEntityRevision, Revision: &revision}}); err != nil {
 		t.Fatal(err)
 	}
+	if err := store.Projection().ReplaceBlockMetadata(ctx, []BlockMetadata{
+		{BlockID: "block-query-1", NotebookID: "book", RootID: "doc-1", Path: "/doc-1.sy", HPath: "/One"},
+		{BlockID: "block-query-2", NotebookID: "book", RootID: "doc-2", Path: "/doc-2.sy", HPath: "/Two"},
+	}); err != nil {
+		t.Fatal(err)
+	}
 	for _, tc := range []struct {
 		field      string
 		comparator QueryComparator
@@ -61,6 +67,10 @@ func TestPrimaryBlockQueryFiltersBeforePagination(t *testing.T) {
 		first      string
 	}{
 		{"blockID", QueryEqual, `"block-query-2"`, "card-query-1"},
+		{"blockID", QueryNotIn, `["block-query-1"]`, "card-query-3"},
+		{"rootID", QueryEqual, `"doc-2"`, "card-query-3"},
+		{"rootID", QueryIn, `["doc-2"]`, "card-query-3"},
+		{"rootID", QueryNotEqual, `"doc-2"`, "card-query-1"},
 		{"primaryBlockID", QueryEqual, `"block-query-2"`, "card-query-3"},
 		{"primaryBlockID", QueryIn, `["block-query-2"]`, "card-query-3"},
 		{"primaryBlockID", QueryNotEqual, `"block-query-2"`, "card-query-1"},

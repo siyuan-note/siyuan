@@ -146,6 +146,17 @@ func TestActiveSourceBlockMarkersKeepCardBoundaries(t *testing.T) {
 	delete(want, "prompt")
 	delete(want, "answer")
 	check()
+
+	dependencies, err := store.Projection().SourceBlockDependencies(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err = store.ReconcileSourceAvailability(ctx, dependencies, map[string]bool{}); err != nil {
+		t.Fatal(err)
+	}
+	// 单块卡源可以从可见主块恢复，多块选择题仍需确认其他必需块。
+	want = map[string]string{"block": ""}
+	check()
 }
 
 func TestDeletedBasicSourceCannotChangeDirection(t *testing.T) {

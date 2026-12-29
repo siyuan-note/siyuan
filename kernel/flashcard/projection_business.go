@@ -202,6 +202,7 @@ var businessProjectionSchema = []string{
 		h_path TEXT NOT NULL
 	)`,
 	`CREATE INDEX IF NOT EXISTS idx_block_metadata_location ON block_metadata(notebook_id, path, block_id)`,
+	`CREATE INDEX IF NOT EXISTS idx_block_metadata_root ON block_metadata(root_id, block_id)`,
 	`CREATE TABLE IF NOT EXISTS block_search_content (
 		block_id TEXT PRIMARY KEY,
 		content TEXT NOT NULL
@@ -301,6 +302,7 @@ var requiredProjectionObjects = []projectionObject{
 	{typ: "index", name: "idx_review_events_session"},
 	{typ: "index", name: "idx_review_set_memberships_set"},
 	{typ: "index", name: "idx_block_metadata_location"},
+	{typ: "index", name: "idx_block_metadata_root"},
 }
 
 func allProjectionSchema() []string {

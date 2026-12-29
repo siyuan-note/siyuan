@@ -76,6 +76,74 @@ func TestFlashcardV2ReviewRefreshesChangedBlocks(t *testing.T) {
 	}
 }
 
+func TestFlashcardV2DocumentReappearsBeforeNextReview(t *testing.T) {
+	box, _ := setupAnkiWorkspaceTest(t)
+	if box == nil {
+		return
+	}
+	ctx := context.Background()
+	tree := treenode.NewTree(box.ID, "/"+ast.NewNodeID()+".sy", "/Document", "Document")
+	id := tree.Root.ID
+	treenode.UpsertBlockTree(tree)
+	preview, err := PreviewLegacyFlashcardMigration(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err = ActivateLegacyFlashcardMigration(ctx, preview.MigrationID, preview.RecordDigest); err != nil {
+		t.Fatal(err)
+	}
+	store, err := requireFlashcardV2Store(ctx, true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	now := time.Now().UnixMilli()
+	quick, err := store.CreateQuickSources(ctx, flashcardv2.QuickSourceRequest{OperationID: "document",
+		BlockIDs: []string{id}, CreatedAt: now})
+	if err != nil {
+		t.Fatal(err)
+	}
+	treenode.RemoveBlockTree(box.ID, id)
+	session, err := StartFlashcardV2Session(ctx, flashcardv2.StudyQueueRequest{OperationID: "start", SessionID: "closed", Now: now + 1})
+	if err != nil || len(session.SessionCards) != 0 {
+		t.Fatalf("review included a missing document: %+v, %v", session.SessionCards, err)
+	}
+	sourceRevision := func() string {
+		t.Helper()
+		revision, found, err := store.Projection().CurrentEntity(ctx, flashcardv2.EntityCardSource, quick.SourceIDs[0])
+		if err != nil || !found {
+			t.Fatalf("source not found: %v", err)
+		}
+		return revision.RevisionID
+	}
+	before := sourceRevision()
+	treenode.UpsertBlockTree(tree)
+	if ids := FlashcardSourceBlockIDs(ctx, []string{id}); len(ids) != 1 || ids[0] != id {
+		t.Errorf("missing document marker: %v", ids)
+	}
+	markers, err := ResolveFlashcardSourceBlockMarkers(ctx, []string{id})
+	if _, found := markers[id]; err != nil || !found {
+		t.Errorf("missing deferred document marker: %v, %v", markers, err)
+	}
+	value, _ := json.Marshal(id)
+	query := &flashcardv2.QueryAST{Version: flashcardv2.QueryVersion, Root: flashcardv2.QueryExpression{
+		Operator: flashcardv2.QueryPredicate, Field: "rootID", Comparator: flashcardv2.QueryEqual, Value: value}}
+	cards, err := QueryFlashcardV2Cards(ctx, query, flashcardv2.CardSearchOptions{IncludeInactive: true, Now: now + 2})
+	if err != nil || len(cards) != 1 || cards[0].Card.GenerationStatus != flashcardv2.GenerationActive ||
+		cards[0].SourceStatus != "active" || cards[0].Card.ID != quick.CardIDs[0] {
+		t.Fatalf("document still missing in management: %+v, %v", cards, err)
+	}
+	if total, err := CountFlashcardV2Cards(ctx, query, flashcardv2.CardSearchOptions{Now: now + 2}); err != nil || total != 1 {
+		t.Fatalf("document not counted: %d, %v", total, err)
+	}
+	if sourceRevision() != before {
+		t.Fatal("viewing the document rewrote its source")
+	}
+	session, err = StartFlashcardV2Session(ctx, flashcardv2.StudyQueueRequest{OperationID: "resume", SessionID: "opened", Now: now + 3})
+	if err != nil || len(session.SessionCards) != 1 || session.SessionCards[0].CardID != quick.CardIDs[0] {
+		t.Fatalf("document not restored for review: %+v, %v", session.SessionCards, err)
+	}
+}
+
 func TestFlashcardV2SessionSkipsDeletedSourceWithMissingBlock(t *testing.T) {
 	box, _ := setupAnkiWorkspaceTest(t)
 	if box == nil {

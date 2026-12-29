@@ -98,7 +98,9 @@ func (projection *Projection) SourceValidationBlocks(ctx context.Context, source
 		LEFT JOIN card_sources source ON source.id = ids.value
 		LEFT JOIN card_source_refs primary_ref ON primary_ref.id = source.primary_ref_id AND primary_ref.source_id = source.id
 		LEFT JOIN card_source_refs ref INDEXED BY idx_card_source_refs_source
-			ON ref.source_id = source.id AND ref.entity_type = 'block' AND source.status <> 'orphaned'`,
+			ON ref.source_id = source.id AND ref.entity_type = 'block'
+			AND (source.status <> 'orphaned' OR EXISTS (SELECT 1 FROM source_availability a
+				WHERE a.source_id = source.id AND a.available = 1))`,
 		string(ids))
 	if err != nil {
 		return nil, fmt.Errorf("query flashcard source references for validation: %w", err)

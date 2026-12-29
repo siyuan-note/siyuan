@@ -1083,7 +1083,7 @@
 
   &__v2-choice-option {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     gap: 8px;
     padding: 8px;
     border: 1px solid var(--b3-border-color);
@@ -1091,7 +1091,6 @@
     cursor: pointer;
 
     > input {
-      margin-top: 5px;
       flex: 0 0 auto;
     }
 

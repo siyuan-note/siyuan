@@ -261,6 +261,40 @@ const cases = async compiled => {
             check.equal(handleMenu.defaultPrevented, true);
             check.equal(menus.at(-1).copy(), "为什");
             check.equal(prepared.length, 2);
+
+            // 锁定文档后正文仍有 spellcheck 标记，Android 长按和拖动选区都由系统接管。
+            protyle.disabled = true;
+            root.dataset.readonly = "true";
+            root.contentEditable = "false";
+            editable.contentEditable = "false";
+            editable.spellcheck = false;
+            menus.length = 0;
+            pointerdown(editable, "touch");
+            for (const end of [8, 10]) {
+                selection.setBaseAndExtent(texts[1], 7, texts[1], end);
+                protyle.toolbar.subElement.classList.remove("fn__none");
+                const press = new PointerEvent("contextmenu", {pointerType: "touch", button: -1, cancelable: true});
+                Object.defineProperty(press, "target", {value: editable});
+                await callbacks.contextmenu(press);
+                check.equal(press.defaultPrevented, false, "read-only selections keep the system menu");
+                check.equal(menus.length, 0);
+                check.ok(protyle.toolbar.subElement.classList.contains("fn__none"));
+                check.equal(selection.toString(), texts[1].data.slice(7, end));
+            }
+            const useNative = Function(...Object.keys(dependencies), compiled[1] + "\nreturn shouldUseNativeTextMenu;")(
+                ...Object.values(dependencies));
+            const inline = document.createElement("span");
+            editable.append(inline);
+            check.ok(useNative(inline, root));
+            for (const type of ["block-ref", "a", "tag", "inline-math"]) {
+                inline.dataset.type = type;
+                check.equal(useNative(inline, root), false, type);
+            }
+            delete inline.dataset.type;
+            inline.contentEditable = "false";
+            check.equal(useNative(inline, root), false, "nested non-text content");
+            platform = "body--ios";
+            check.equal(useNative(editable, root), false, "iOS read-only menu is unchanged");
         }
         window.removeEventListener("error", recordEventError);
     }

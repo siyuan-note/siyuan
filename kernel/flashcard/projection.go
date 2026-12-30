@@ -608,7 +608,15 @@ func resolveEntityConflicts(ctx context.Context, tx *sql.Tx, revision *EntityRev
 	if len(conflictRevisionIDs) == 0 {
 		return nil
 	}
+	// 批量合并已将各冲突分支列为直接父修订，避免对每个分支重复读取整份父修订列表。
+	directParents := make(map[string]struct{}, len(revision.ParentRevisionIDs))
+	for _, parentID := range revision.ParentRevisionIDs {
+		directParents[parentID] = struct{}{}
+	}
 	for _, conflictRevisionID := range conflictRevisionIDs {
+		if _, direct := directParents[conflictRevisionID]; direct {
+			continue
+		}
 		resolved, resolveErr := isAncestorRevision(ctx, tx, conflictRevisionID, revision.RevisionID)
 		if resolveErr != nil {
 			return resolveErr

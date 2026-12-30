@@ -242,6 +242,63 @@ func TestEntityConflictCanBeListedAndResolvedBySelectedBranch(t *testing.T) {
 	}
 }
 
+func TestResolveConflictAfterSourceBranchAdvances(t *testing.T) {
+	for _, choice := range []string{"current", "other"} {
+		t.Run(choice, func(t *testing.T) {
+			ctx := t.Context()
+			store := newGenerationTestStore(t, ctx)
+			defer store.Close()
+			const sourceID = "advanced-source"
+			source := testGenerationSource(sourceID, "schema", "qa", json.RawMessage(`{}`))
+			applyGenerationEntities(t, ctx, store, "setup", 100, testGenerationSchema("schema", []string{"template"}),
+				testGenerationTemplate("template", "schema", GenerationStatic, "forward", true), source)
+			root, found, err := store.Projection().CurrentEntity(ctx, EntityCardSource, sourceID)
+			if err != nil || !found {
+				t.Fatalf("missing source: %v", err)
+			}
+			apply := func(op, parent, priority string, at int64) string {
+				t.Helper()
+				source.Priority = priority
+				rev, err := NewOperationEntityRevision(op, EntityCardSource, sourceID, []string{parent}, at, false, source)
+				if err != nil {
+					t.Fatal(err)
+				}
+				if _, err = store.Apply(ctx, op, []Change{{Kind: RecordEntityRevision, Revision: &rev}}); err != nil {
+					t.Fatal(err)
+				}
+				return rev.RevisionID
+			}
+			other := apply("other", root.RevisionID, "exam", 200)
+			previous := apply("previous", root.RevisionID, "exam", 201)
+			current := apply("current", previous, "learning", 202)
+			groups, err := store.Projection().ListEntityConflicts(ctx, 10, "")
+			if err != nil || len(groups) != 1 || groups[0].SelectedRevisionID != current || len(groups[0].Revisions) != 2 {
+				t.Fatalf("expected the current branch and its alternative: %+v, %v", groups, err)
+			}
+			request := ConflictResolutionRequest{OperationID: "merge", EntityType: EntityCardSource,
+				EntityID: sourceID, SelectedRevision: previous, ResolvedAt: 300}
+			if _, err = store.ResolveEntityConflict(ctx, request); err == nil {
+				t.Fatal("accepted an obsolete selection after the source advanced")
+			}
+			request.SelectedRevision = OperationRevisionID(choice, EntityCardSource, sourceID)
+			merged, err := store.ResolveEntityConflict(ctx, request)
+			if err != nil || !slices.Contains(merged.ParentRevisionIDs, current) || !slices.Contains(merged.ParentRevisionIDs, other) {
+				t.Fatalf("merge missed a branch: %+v, %v", merged, err)
+			}
+			if err = store.RebuildProjection(ctx); err != nil {
+				t.Fatal(err)
+			}
+			if groups, err = store.Projection().ListEntityConflicts(ctx, 10, ""); err != nil || len(groups) != 0 {
+				t.Fatalf("conflict returned after replay: %+v, %v", groups, err)
+			}
+			retry, err := store.ResolveEntityConflict(ctx, request)
+			if err != nil || retry.RevisionID != merged.RevisionID {
+				t.Fatalf("retry after replay did not return the same merge: %+v, %v", retry, err)
+			}
+		})
+	}
+}
+
 func TestListEntityConflictsPrioritizesReviewSetsBeforeLimit(t *testing.T) {
 	ctx := t.Context()
 	store := newGenerationTestStore(t, ctx)

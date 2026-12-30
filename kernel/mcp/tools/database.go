@@ -35,7 +35,7 @@ type databaseToolOutput struct {
 
 var DatabaseTool = &Tool{
 	Name:        "database",
-	Description: "Attribute view (database) operations. Every successful call returns {action, data}. Actions: create(parentID, name?, primaryKeyName?, layout=table, keys?, previousID?, nextID?), search(keyword), get(id), render(id, viewID?, query?, page=1, pageSize=50), keys(id), key_add(id, name, type, icon?, prev?), key_update(id, keyID, config), key_set_template(id, keyID, template), key_remove(id, keyID, removeRelationDest?), item_add(id, blockID?, content?, viewID?, groupID?, previousID?, detached?, ignoreDefaultFill?), item_remove(id, itemIDs), item_update(id, keyID, itemID, value), view_get(id, blockID, viewID), view_add(id, blockID, layout?, name?), view_duplicate(id, blockID, viewID, name?), view_remove(id, blockID, viewID), view_update(id, blockID, viewID, name?, icon?, desc?), view_move(id, blockID, viewID, previousID), view_field_move(id, blockID, viewID, keyID, previousID), view_visibility_set(id, blockID, viewIDs), view_filters_set(id, blockID, viewID, revision, filters), view_sorts_set(id, blockID, viewID, revision, sorts), view_group_set(id, blockID, viewID, revision, group), view_layout_set(id, blockID, viewID, revision, layout), unused(), clean(id?, dryRun?). view_field_move moves a field after previousID (empty string means first), preserving types, values, width and visibility; it changes only the specified view, shared by its mirrors. Read fieldIDs from view_get first and verify the returned fieldIDs. Across databases, match fields by name/type rather than reusing source IDs. view_get returns ordered fieldIDs (including hidden fields), metadata, ordered views and the carrier block's visibleViewIDs. view_update preserves omitted fields; empty icon or desc clears it. View metadata and order affect all mirrors; visibility affects only blockID and requires at least one visible view. Read view_get before replacing filters, sorts or visibleViewIDs, preserving unmodified entries. Pass its revision for filter, sort, group and layout changes. An empty filters or sorts array clears that setting. Supported layouts: table, list, gallery, kanban, calendar, chart. The layout string is validated by the kernel. clean only removes unused databases returned by unused(); referenced databases are rejected.",
+	Description: "Attribute view (database) operations. Every successful call returns {action, data}. Actions: create(parentID, name?, primaryKeyName?, layout=table, keys?, previousID?, nextID?), search(keyword), get(id), render(id, viewID?, query?, page=1, pageSize=50, keyIDs?, includeColumns=true), keys(id), key_add(id, name, type, icon?, prev?), key_update(id, keyID, config), key_set_template(id, keyID, template), key_remove(id, keyID, removeRelationDest?), item_add(id, blockID?, content?, viewID?, groupID?, previousID?, detached?, ignoreDefaultFill?), item_remove(id, itemIDs), item_update(id, keyID, itemID, value), view_get(id, blockID, viewID), view_add(id, blockID, layout?, name?), view_duplicate(id, blockID, viewID, name?), view_remove(id, blockID, viewID), view_update(id, blockID, viewID, name?, icon?, desc?), view_move(id, blockID, viewID, previousID), view_field_move(id, blockID, viewID, keyID, previousID), view_visibility_set(id, blockID, viewIDs), view_filters_set(id, blockID, viewID, revision, filters), view_sorts_set(id, blockID, viewID, revision, sorts), view_group_set(id, blockID, viewID, revision, group), view_layout_set(id, blockID, viewID, revision, layout), unused(), clean(id?, dryRun?). view_field_move moves a field after previousID (empty string means first), preserving types, values, width and visibility; it changes only the specified view, shared by its mirrors. Read fieldIDs from view_get first and verify the returned fieldIDs. Across databases, match fields by name/type rather than reusing source IDs. view_get returns ordered fieldIDs (including hidden fields), metadata, ordered views and the carrier block's visibleViewIDs. view_update preserves omitted fields; empty icon or desc clears it. View metadata and order affect all mirrors; visibility affects only blockID and requires at least one visible view. Read view_get before replacing filters, sorts or visibleViewIDs, preserving unmodified entries. Pass its revision for filter, sort, group and layout changes. An empty filters or sorts array clears that setting. Supported layouts: table, list, gallery, kanban, calendar, chart. The layout string is validated by the kernel. clean only removes unused databases returned by unused(); referenced databases are rejected.",
 	EffectScope: EffectScopeLocal,
 	ActionEffects: map[string]ToolEffects{
 		"create":                {LocalWrite: true},
@@ -83,6 +83,8 @@ var DatabaseTool = &Tool{
 			"viewID":         {Type: "string", Description: "Exact view ID (required for view_get, view_duplicate, view_remove, view_update, view_move, view_field_move and view setting changes)"},
 			"viewIDs":        {Type: "array", Description: "Complete visible view ID list for view_visibility_set on blockID; preserve other visible views from view_get and keep at least one", Items: &Property{Type: "string"}},
 			"query":          {Type: "string", Description: "Filter query (for render)"},
+			"keyIDs":         {Type: "array", Items: &Property{Type: "string"}, Description: "For render, select unique field IDs from keys(id) in a non-empty array. Returns compact view.rows[].cells in view order after filtering, sorting and paging. Each cell has value.keyID. The primary cell's value.block.id identifies the bound block. Detached cells have value.isDetached=true."},
+			"includeColumns": {Type: "boolean", Description: "For render, false omits column definitions and display settings. Compact results use rows and rowCount for all layouts, including grouped cards. Omit both options for the original layout."},
 			"page":           {Type: "integer", Description: "Page number (default 1)"},
 			"pageSize":       {Type: "integer", Description: "Results per page (default 50)"},
 			"name":           {Type: "string", Description: "Database name (create), key name (key_add), or view name (view_add, view_duplicate and view_update)"},
@@ -320,6 +322,10 @@ func databaseRender(args map[string]any) (CallToolResult, error) {
 		pageSize = 50
 	}
 
+	projection, err := parseDatabaseProjection(args)
+	if err != nil {
+		return blockToolError(err.Error())
+	}
 	options := model.AttributeViewRenderOptions{}
 	if raw, exists := args["nested"]; exists {
 		nested, err := parseDatabaseNestedRequest(raw)
@@ -332,7 +338,17 @@ func databaseRender(args map[string]any) (CallToolResult, error) {
 	if err != nil {
 		return CallToolResult{Content: []ContentItem{{Type: "text", Text: "render failed: " + err.Error()}}, IsError: true}, nil
 	}
-	return databaseSuccess("render", model.NewAttributeViewRenderData(attrView, viewable, query, page, pageSize))
+	if projection == nil {
+		return databaseSuccess("render", model.NewAttributeViewRenderData(attrView, viewable, query, page, pageSize))
+	}
+	view, err := projection.project(viewable)
+	if err != nil {
+		return blockToolError(err.Error())
+	}
+	return databaseSuccess("render", map[string]any{
+		"id": attrView.ID, "viewID": viewable.GetID(), "viewType": viewable.GetType(),
+		"page": page, "pageSize": pageSize, "view": view,
+	})
 }
 
 func databaseKeys(args map[string]any) (CallToolResult, error) {

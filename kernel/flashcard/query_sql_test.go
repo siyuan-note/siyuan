@@ -558,6 +558,27 @@ func TestReviewSetSummariesSkipConflictedSetsUntilResolved(t *testing.T) {
 		ReviewSetID: set.ID, Now: now}); !errors.Is(err, errReviewSetConflict) {
 		t.Fatalf("expected conflicted study to be blocked: %v", err)
 	}
+	// 多选时冲突卡包的独有卡片不能混进来，也不能妨碍正常卡包复习。
+	request := StudyQueueRequest{OperationID: "mixed", SessionID: "mixed", ReviewSetIDs: ids, Now: now,
+		ReviewMode: "reinforcement", ReinforcementLimit: 10, IncludeBuried: true}
+	mixed, err := store.StartStudySession(ctx, request)
+	if err != nil || len(mixed.SessionCards) != 2 || !slices.Equal(mixed.Session.ReviewSetIDs, ids) {
+		t.Fatalf("mixed review: %+v, %v", mixed.SessionCards, err)
+	}
+	for _, card := range mixed.SessionCards {
+		if card.CardID != "card-query-3" && card.CardID != "card-query-4" {
+			t.Fatalf("card available only through conflicted set: %s", card.CardID)
+		}
+	}
+	request.OperationID, request.SessionID = "only-conflict", "only-conflict"
+	request.ReviewSetIDs = ids[:1]
+	if _, err = store.StartStudySession(ctx, request); !errors.Is(err, errReviewSetConflict) {
+		t.Fatalf("selection with no healthy set: %v", err)
+	}
+	request.ReviewSetIDs = append(ids, "missing-set")
+	if _, err = store.StartStudySession(ctx, request); !errors.Is(err, ErrReviewSetNotFound) {
+		t.Fatalf("missing set silently accepted: %v", err)
+	}
 	groups, err := projection.ListEntityConflicts(ctx, 1, set.ID)
 	if err != nil || len(groups) != 1 || groups[0].EntityID != set.ID || len(groups[0].Revisions) != 2 {
 		t.Fatalf("expected both branches of the requested set: groups=%+v err=%v", groups, err)

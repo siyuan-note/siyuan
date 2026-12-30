@@ -14,6 +14,9 @@ import (
 type referenceCheck struct {
 	name  string
 	query string
+	// 指定实体类型时，只校验本批次写入或删除的 ID。
+	scope    EntityType
+	onDelete bool
 }
 
 var businessReferenceChecks = []referenceCheck{
@@ -42,12 +45,23 @@ var businessReferenceChecks = []referenceCheck{
 		LEFT JOIN card_sources s ON a.target_type = 'source' AND s.id = a.target_id
 		WHERE t.id IS NULL OR (a.target_type = 'card' AND c.id IS NULL) OR
 		(a.target_type = 'source' AND s.id IS NULL) LIMIT 1`},
-	{name: "study session review set", query: `SELECT ss.id FROM study_sessions ss
+	// 同步时会话、队列项和引用的实体可能分批到达。只检查新写入的引用和本次删除可能破坏的引用。
+	{name: "study session review set", scope: EntityStudySession, query: `SELECT ss.id FROM study_sessions ss
 		LEFT JOIN review_sets rs ON rs.id = ss.review_set_id
-		WHERE ss.status = 'active' AND ss.review_set_id <> '' AND rs.id IS NULL LIMIT 1`},
-	{name: "study session card", query: `SELECT sc.id FROM session_cards sc
+		WHERE ss.id IN (SELECT value FROM json_each(?)) AND ss.status = 'active' AND ss.review_set_id <> ''
+		AND rs.id IS NULL LIMIT 1`},
+	{name: "study session review set", scope: EntityReviewSet, onDelete: true, query: `SELECT ss.id FROM study_sessions ss
+		LEFT JOIN review_sets rs ON rs.id = ss.review_set_id
+		WHERE ss.review_set_id IN (SELECT value FROM json_each(?)) AND ss.status = 'active' AND rs.id IS NULL LIMIT 1`},
+	{name: "study session card", scope: EntitySessionCard, query: `SELECT sc.id FROM session_cards sc
 		LEFT JOIN study_sessions ss ON ss.id = sc.session_id LEFT JOIN cards c ON c.id = sc.card_id
-		WHERE ss.id IS NULL OR c.id IS NULL LIMIT 1`},
+		WHERE sc.id IN (SELECT value FROM json_each(?)) AND (ss.id IS NULL OR c.id IS NULL) LIMIT 1`},
+	{name: "study session card", scope: EntityStudySession, onDelete: true, query: `SELECT sc.id FROM session_cards sc
+		LEFT JOIN study_sessions ss ON ss.id = sc.session_id
+		WHERE sc.session_id IN (SELECT value FROM json_each(?)) AND ss.id IS NULL LIMIT 1`},
+	{name: "study session card", scope: EntityCard, onDelete: true, query: `SELECT sc.id FROM session_cards sc
+		LEFT JOIN cards c ON c.id = sc.card_id
+		WHERE sc.card_id IN (SELECT value FROM json_each(?)) AND c.id IS NULL LIMIT 1`},
 	{name: "legacy card alias", query: `SELECT a.id FROM legacy_card_aliases a
 		LEFT JOIN cards c ON c.id = a.card_id WHERE c.id IS NULL LIMIT 1`},
 }
@@ -209,10 +223,27 @@ func validateMembershipReferences(ctx context.Context, tx *sql.Tx, changes []Cha
 	return fmt.Errorf("flashcard review set membership reference is invalid for entity [%s]", membershipID)
 }
 
-func validateBusinessReferences(ctx context.Context, tx *sql.Tx) error {
+func validateBusinessReferences(ctx context.Context, tx *sql.Tx, changes []Change) error {
 	for _, check := range businessReferenceChecks {
+		var args []any
+		if check.scope != "" {
+			var ids []string
+			for _, change := range changes {
+				if r := change.Revision; r != nil && r.EntityType == check.scope && r.Deleted == check.onDelete {
+					ids = append(ids, r.EntityID)
+				}
+			}
+			if len(ids) == 0 {
+				continue
+			}
+			encoded, err := CanonicalJSON(ids)
+			if err != nil {
+				return err
+			}
+			args = append(args, string(encoded))
+		}
 		var entityID string
-		err := tx.QueryRowContext(ctx, check.query).Scan(&entityID)
+		err := tx.QueryRowContext(ctx, check.query, args...).Scan(&entityID)
 		if errors.Is(err, sql.ErrNoRows) {
 			continue
 		}

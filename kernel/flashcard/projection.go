@@ -370,7 +370,7 @@ func (projection *Projection) ValidateBusinessChanges(ctx context.Context, chang
 	if err = validateReviewStateReferences(ctx, tx, normalizedChanges); err != nil {
 		return err
 	}
-	return validateBusinessReferences(ctx, tx)
+	return validateBusinessReferences(ctx, tx, normalizedChanges)
 }
 
 func validateExistingBatch(ctx context.Context, queryRow func(context.Context, string, ...any) *sql.Row,

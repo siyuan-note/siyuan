@@ -340,14 +340,23 @@ func (projection *Projection) studyCandidates(ctx context.Context, query *QueryA
 		return nil, err
 	}
 	members := map[string]bool{}
+	conflicted := 0
 	for _, id := range setIDs {
 		ids, setErr := projection.ReviewSetCardIDs(ctx, id, options)
+		if errors.Is(setErr, errReviewSetConflict) {
+			conflicted++
+			continue
+		}
 		if setErr != nil {
 			return nil, setErr
 		}
 		for _, cardID := range ids {
 			members[cardID] = true
 		}
+	}
+	// 多选时只合并无冲突卡包的成员。所选卡包全部冲突时保留原有报错，不能扩大到全局复习。
+	if conflicted > 0 && conflicted == len(setIDs) {
+		return nil, errReviewSetConflict
 	}
 	filtered := results[:0]
 	for _, result := range results {

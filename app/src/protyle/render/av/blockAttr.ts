@@ -1,3 +1,4 @@
+import {getAVImageOriginal} from "./imageLoading";
 import {confirmDialog} from "../../../dialog/confirmDialog";
 import {guardTemplateHTTPRequest} from "../../../template/http";
 import {clearAVAttributeDropTarget, getAVAttributeDropTarget, getAVAttributePreviousID, getAVAttributeSort, IAVAttributeDropTarget} from "./attributePanelDrag";
@@ -19,7 +20,6 @@ import {webUtils} from "electron";
 /// #endif
 import {isBrowser} from "../../../util/functions";
 import {Constants} from "../../../constants";
-import {removeCompressURL} from "../../../util/image";
 import {openDatabaseRowByData} from "./openDatabaseRow";
 import {openAVBindBlock} from "./bindBlock";
 import {preserveAVBindingRange} from "./binding";
@@ -758,7 +758,7 @@ const openEdit = (protyle: IProtyle, element: HTMLElement, event: MouseEvent) =>
         const assetElement = target.closest<HTMLElement>(".av__celltext--url, .av__cellassetimg");
         if (event.type === "click" && assetElement) {
             if (assetElement.tagName === "IMG") {
-                previewImages([removeCompressURL(assetElement.getAttribute("src"))]);
+                previewImages([getAVImageOriginal(assetElement)]);
             } else if (assetElement.dataset.url) {
                 openLink(protyle.app, assetElement.dataset.url, event, event.ctrlKey || event.metaKey);
             }
@@ -792,7 +792,7 @@ const openEdit = (protyle: IProtyle, element: HTMLElement, event: MouseEvent) =>
                     protyle,
                     cellElements: [target.parentElement],
                     blockElement: hasClosestBlock(target) as HTMLElement,
-                    content: target.tagName === "IMG" ? target.getAttribute("src") : target.getAttribute("data-url"),
+                    content: target.tagName === "IMG" ? getAVImageOriginal(target) : target.getAttribute("data-url"),
                     type: target.tagName === "IMG" ? "image" : "file",
                     name: target.tagName === "IMG" ? "" : target.getAttribute("data-name"),
                     index,
@@ -800,7 +800,7 @@ const openEdit = (protyle: IProtyle, element: HTMLElement, event: MouseEvent) =>
                 });
             } else {
                 if (target.tagName === "IMG") {
-                    previewImages([removeCompressURL(target.getAttribute("src"))]);
+                    previewImages([getAVImageOriginal(target)]);
                 } else {
                     openLink(protyle.app, target.dataset.url, event, event.ctrlKey || event.metaKey);
                 }

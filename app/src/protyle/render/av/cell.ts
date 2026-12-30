@@ -1,3 +1,4 @@
+import {getAVImageAttributes} from "./imageLoading";
 import {getAVCellShowIcon} from "./entryIcon";
 import {hasAVScalarContent, isAVDateType, isAVReadonlyType, isAVRichTextType, isAVSelectType, isAVTextType, isAVTimestampType, usesAVRollupCellRenderer} from "./capabilities";
 import {isTableLikeView} from "./viewType";
@@ -1820,7 +1821,7 @@ export const renderCell = (cellValue: IAVCellValue, rowIndex = 0, showIcon = tru
         cellValue?.mAsset?.forEach((item) => {
             const assetAttributes = `data-name="${escapeHtmlTextAndAttr(item.name ?? "")}" data-url="${escapeHtmlTextAndAttr(item.content)}"`;
             if (item.type === "image" && isBrowserRenderableImagePath(item.content)) {
-                text += `<img loading="lazy" class="av__cellassetimg ariaLabel" aria-label="${escapeAriaLabel(item.content)}" ${assetAttributes} src="${escapeAttr(getCompressURL(item.content))}">`;
+                text += `<img class="av__cellassetimg ariaLabel" aria-label="${escapeAriaLabel(item.content)}" ${assetAttributes} ${getAVImageAttributes(getCompressURL(item.content))}>`;
             } else {
                 text += `<span class="b3-chip av__celltext--url ariaLabel" aria-label="${escapeAriaLabel(item.content)}" data-asset-type="${item.type === "image" ? "image" : "file"}" ${assetAttributes}>${escapeHtml(item.name || item.content)}</span>`;
             }

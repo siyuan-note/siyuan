@@ -41,6 +41,12 @@ func TestAssetImageDimensionsReadsPNGMetadataOnly(t *testing.T) {
 	}
 }
 
+func TestAssetThumbnailRejectsOversizedInputBeforeReading(t *testing.T) {
+	if _, err := AssetThumbnail(nil, MaxThumbnailInputBytes+1, "large.png"); err == nil {
+		t.Fatal("oversized thumbnail input accepted")
+	}
+}
+
 func TestGenerateAssetsThumbnailFitsGIFWithinBothDimensions(t *testing.T) {
 	directory := t.TempDir()
 	source := filepath.Join(directory, "sample.gif")
@@ -53,7 +59,7 @@ func TestGenerateAssetsThumbnailFitsGIFWithinBothDimensions(t *testing.T) {
 		t.Fatal(err)
 	}
 	destination := filepath.Join(directory, "thumbnail.gif")
-	if err := GenerateAssetsThumbnail(source, destination); err != nil {
+	if _, err := GenerateAssetsThumbnail(source, destination); err != nil {
 		t.Fatal(err)
 	}
 	file, err := os.Open(destination)

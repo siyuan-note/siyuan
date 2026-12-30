@@ -108,31 +108,6 @@ func tiffSource(t *testing.T) []byte {
 	return buffer.Bytes()
 }
 
-func tiffTestEngine(t *testing.T) *gin.Engine {
-	t.Helper()
-	originalData, originalTemp, originalHistory, originalConf := util.DataDir, util.TempDir, util.HistoryDir, model.Conf
-	originalWorkspace := util.WorkspaceDir
-	originalRepo, originalConfDir := util.RepoDir, util.ConfDir
-	root := filepath.Join(t.TempDir(), "notes#1")
-	util.WorkspaceDir = root
-	util.DataDir, util.TempDir, util.HistoryDir = filepath.Join(root, "data"), filepath.Join(root, "temp"), filepath.Join(root, "history")
-	util.RepoDir, util.ConfDir = filepath.Join(root, "repo"), filepath.Join(root, "conf")
-	model.Conf = model.NewAppConf()
-	t.Cleanup(func() {
-		util.DataDir, util.TempDir, util.HistoryDir, model.Conf = originalData, originalTemp, originalHistory, originalConf
-		util.WorkspaceDir = originalWorkspace
-		util.RepoDir, util.ConfDir = originalRepo, originalConfDir
-	})
-	engine := gin.New()
-	engine.Use(func(c *gin.Context) {
-		c.Set(model.RoleContextKey, model.RoleAdministrator)
-		c.Next()
-	})
-	serveAssets(engine)
-	serveRepoDiff(engine)
-	return engine
-}
-
 // openTIFFSnapshots 从真实仓库文件元数据走快照预览生产链路，不预先构造临时预览文件。
 func openTIFFSnapshots(t *testing.T, paths ...string) map[string]string {
 	t.Helper()
@@ -188,11 +163,11 @@ func openTIFFSnapshots(t *testing.T, paths ...string) map[string]string {
 }
 
 func TestServeTIFFRealRepoSnapshots(t *testing.T) {
-	engine := tiffTestEngine(t)
+	engine := assetTestEngine(t)
 	source := tiffSource(t)
 	paths := []string{"assets/image.tif", "assets/image.TIFF"}
 	for _, path := range paths {
-		writeTIFFTestFile(t, filepath.Join(util.DataDir, filepath.FromSlash(path)), source)
+		writeAssetTestFile(t, filepath.Join(util.DataDir, filepath.FromSlash(path)), source)
 	}
 	previews := openTIFFSnapshots(t, paths...)
 	for _, path := range paths {
@@ -207,7 +182,7 @@ func TestServeTIFFRealRepoSnapshots(t *testing.T) {
 }
 
 func TestServeTIFFWorkspaceWithHash(t *testing.T) {
-	engine := tiffTestEngine(t)
+	engine := assetTestEngine(t)
 	if !strings.Contains(util.WorkspaceDir, "#") {
 		t.Fatal("test workspace must contain a hash")
 	}
@@ -217,7 +192,7 @@ func TestServeTIFFWorkspaceWithHash(t *testing.T) {
 		{"/history/2026-10-21-120000-update/assets/image.tif", filepath.Join(util.HistoryDir, "2026-10-21-120000-update", "assets", "image.tif")},
 		{"/repo/diff/assets/image.tif", filepath.Join(util.TempDir, "repo", "diff", "assets", "image.tif")},
 	} {
-		writeTIFFTestFile(t, test.path, source)
+		writeAssetTestFile(t, test.path, source)
 		recorder := httptest.NewRecorder()
 		engine.ServeHTTP(recorder, httptest.NewRequest(http.MethodGet, test.url+"?style=thumb", nil))
 		assertTIFFPreview(t, recorder)
@@ -233,16 +208,6 @@ func TestServeTIFFWorkspaceWithHash(t *testing.T) {
 				t.Fatalf("conditional preview returned %d, %v", conditional.Code, conditional.Header())
 			}
 		}
-	}
-}
-
-func writeTIFFTestFile(t *testing.T, path string, data []byte) {
-	t.Helper()
-	if err := os.MkdirAll(filepath.Dir(path), 0700); err != nil {
-		t.Fatal(err)
-	}
-	if err := os.WriteFile(path, data, 0600); err != nil {
-		t.Fatal(err)
 	}
 }
 
@@ -264,7 +229,7 @@ func assertTIFFPreview(t *testing.T, recorder *httptest.ResponseRecorder) {
 }
 
 func TestServeTIFFRoutesPreviewAndOriginalDownload(t *testing.T) {
-	engine := tiffTestEngine(t)
+	engine := assetTestEngine(t)
 	// 超过通用缩略图阈值，验证 download 与 style=thumb 同时出现时仍下载原件。
 	source := append(tiffSource(t), make([]byte, 1024*1024)...)
 	for _, test := range []struct{ url, path string }{
@@ -273,7 +238,7 @@ func TestServeTIFFRoutesPreviewAndOriginalDownload(t *testing.T) {
 		{"/repo/diff/assets/image.tif", filepath.Join(util.TempDir, "repo", "diff", "assets", "image.tif")},
 	} {
 		t.Run(test.url, func(t *testing.T) {
-			writeTIFFTestFile(t, test.path, source)
+			writeAssetTestFile(t, test.path, source)
 			var etag string
 			for _, query := range []string{"", "?style=thumb"} {
 				recorder := httptest.NewRecorder()
@@ -312,9 +277,9 @@ func TestServeTIFFRoutesPreviewAndOriginalDownload(t *testing.T) {
 }
 
 func TestServeTIFFRejectsCorruptAndOversizedSources(t *testing.T) {
-	engine := tiffTestEngine(t)
+	engine := assetTestEngine(t)
 	path := filepath.Join(util.DataDir, "assets", "bad.tif")
-	writeTIFFTestFile(t, path, []byte("corrupt TIFF"))
+	writeAssetTestFile(t, path, []byte("corrupt TIFF"))
 	recorder := httptest.NewRecorder()
 	engine.ServeHTTP(recorder, httptest.NewRequest(http.MethodGet, "/assets/bad.tif", nil))
 	if recorder.Code != http.StatusUnprocessableEntity {
@@ -337,12 +302,12 @@ func TestServeTIFFRejectsCorruptAndOversizedSources(t *testing.T) {
 }
 
 func TestServeTIFFLockedNotebook(t *testing.T) {
-	engine := tiffTestEngine(t)
+	engine := assetTestEngine(t)
 	const boxID = "20261021000000-tifflck"
-	writeTIFFTestFile(t, filepath.Join(util.DataDir, boxID, ".siyuan", "conf.json"), []byte(`{"encrypted":true}`))
-	writeTIFFTestFile(t, filepath.Join(util.DataDir, boxID, "assets", "image.tif"), []byte("SYAE"))
-	writeTIFFTestFile(t, filepath.Join(util.HistoryDir, "2026-10-21-120000-update", boxID, "assets", "image.tif"), []byte("SYAE"))
-	writeTIFFTestFile(t, filepath.Join(util.TempDir, "repo", "diff", boxID, "assets", "image.tif"), []byte("SYAE"))
+	writeAssetTestFile(t, filepath.Join(util.DataDir, boxID, ".siyuan", "conf.json"), []byte(`{"encrypted":true}`))
+	writeAssetTestFile(t, filepath.Join(util.DataDir, boxID, "assets", "image.tif"), []byte("SYAE"))
+	writeAssetTestFile(t, filepath.Join(util.HistoryDir, "2026-10-21-120000-update", boxID, "assets", "image.tif"), []byte("SYAE"))
+	writeAssetTestFile(t, filepath.Join(util.TempDir, "repo", "diff", boxID, "assets", "image.tif"), []byte("SYAE"))
 	for _, url := range []string{
 		"/assets/image.tif?box=" + boxID,
 		"/history/2026-10-21-120000-update/" + boxID + "/assets/image.tif",

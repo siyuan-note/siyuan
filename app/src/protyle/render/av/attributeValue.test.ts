@@ -1,3 +1,4 @@
+import * as imageLoading from "./imageLoading";
 import * as assert from "node:assert/strict";
 import {describe, it} from "node:test";
 import * as escape from "../../../util/escape";
@@ -11,6 +12,8 @@ const attributeValue = loadModule<typeof import("./attributeValue")>(
     "src/protyle/render/av/attributeValue.ts", {
         require: (id: string) => {
             switch (id) {
+                case "./imageLoading":
+                    return imageLoading;
                 case "../../../util/escape":
                     return escape;
                 case "../../../util/image":
@@ -67,7 +70,7 @@ describe("attribute panel asset rendering", () => {
         assert.match(attributeValue.genAVValueHTML(assetCell("assets/poc.png")),
             /src="assets\/poc\.png\?style=thumb"/);
         assert.match(attributeValue.genAVValueHTML(assetCell("assets/poc.png?box=1")),
-            /src="assets\/poc\.png\?box=1&style=thumb"/);
+            /src="assets\/poc\.png\?box=1&amp;style=thumb"/);
         assert.match(attributeValue.genAVValueHTML(assetCell("assets/%E6%B5%8B%E8%AF%95.png")),
             /src="assets\/%E6%B5%8B%E8%AF%95\.png\?style=thumb"/);
         assert.match(attributeValue.genAVValueHTML(assetCell("https://example.com/a%20b.png")),

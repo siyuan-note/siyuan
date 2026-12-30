@@ -1,3 +1,4 @@
+import {getAVImageOriginal} from "./imageLoading";
 import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {join} from "node:path";
@@ -26,7 +27,7 @@ test("read-only database assets allow copying and media export without editing a
         },
         Constants: {SIYUAN_ASSETS_VIDEO: [".mp4"]},
         isMobile: () => mobile,
-        removeCompressURL: (src: string) => src?.replace("?type=thumbnail", ""),
+        getAVImageOriginal,
         writeText: (src: string) => copied.push(src),
         getAssetExtension: (src: string) => src.slice(src.lastIndexOf(".")),
         getMediaAssetExportItems: () => [{id: "export"}, {id: "shareAsset"}, {id: "saveToGallery"}],
@@ -37,7 +38,8 @@ test("read-only database assets allow copying and media export without editing a
     runInNewContext(source, {exports, require: () => dependencies, window: {siyuan: {languages: {}}}});
     const position = {x: 10, y: 20};
     for (const [tagName, attribute, src, extra] of [
-        ["IMG", "src", "assets/a.png?type=thumbnail", ["copyAsPNG", "cardPreview", "export", "shareAsset", "saveToGallery", "copyFile"]],
+        ["IMG", "data-av-src", "assets/queued.png?style=thumb", ["copyAsPNG", "cardPreview", "export", "shareAsset", "saveToGallery", "copyFile"]],
+        ["IMG", "src", "assets/a.png?style=thumb", ["copyAsPNG", "cardPreview", "export", "shareAsset", "saveToGallery", "copyFile"]],
         ["SPAN", "data-url", "assets/a.MP4", ["export", "shareAsset", "saveToGallery", "copyFile"]],
         ["SPAN", "data-url", "assets/a.pdf", ["export", "shareAsset", "copyFile"]],
         ["SPAN", "data-url", "https://example.com/a.mp4", []],
@@ -47,7 +49,7 @@ test("read-only database assets allow copying and media export without editing a
         exports.showReadonlyAVAssetMenu(asset, null, null, position);
         assert.deepEqual(items.map(item => item.id), ["copy", ...extra]);
         (items[0].click as () => void)();
-        assert.equal(copied.at(-1), src.split("?type=thumbnail")[0]);
+        assert.equal(copied.at(-1), src.split("?style=thumb")[0]);
         assert.equal(opened.at(-1), mobile ? "fullscreen" : position);
         mobile = !mobile;
     }

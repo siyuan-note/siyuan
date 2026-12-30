@@ -7,7 +7,9 @@
 package server
 
 import (
+	"bytes"
 	"context"
+	"image/png"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -117,4 +119,56 @@ func testServeExportEncryptedPreview(t *testing.T, boxID string) {
 	if resp := get(preview); resp.Code != http.StatusNotFound {
 		t.Fatalf("revoked preview returned %d", resp.Code)
 	}
+}
+
+func TestServeEncryptedAssetThumbnail(t *testing.T) {
+	runWithEncryptedBox(t, func(t *testing.T, boxID string) {
+		engine := gin.New()
+		engine.Use(func(c *gin.Context) { c.Set(model.RoleContextKey, model.RoleAdministrator); c.Next() })
+		serveAssets(engine)
+		dek, err := model.GetDEK(boxID)
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer clear(dek)
+		for _, width := range []int{1600, 4096} {
+			name := "compact.png"
+			if width == 4096 {
+				name = "oversized.png"
+			}
+			source := thumbnailPNG(t, width, width*3/4)
+			ciphertext, err := model.EncryptAsset(boxID, name, name, dek, source)
+			if err != nil {
+				t.Fatal(err)
+			}
+			writeAssetTestFile(t, filepath.Join(util.DataDir, boxID, "assets", name), ciphertext)
+			for _, q := range []string{"&style=thumb", "", "&style=thumb&download=true"} {
+				rec := httptest.NewRecorder()
+				engine.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/assets/"+name+"?box="+boxID+q, nil))
+				if rec.Code != http.StatusOK || rec.Header().Get("Cache-Control") != "private, no-store" {
+					t.Fatalf("encrypted response %d %v", rec.Code, rec.Header())
+				}
+				if q != "&style=thumb" {
+					if !bytes.Equal(source, rec.Body.Bytes()) {
+						t.Fatal("encrypted original changed")
+					}
+				} else if width == 4096 {
+					if rec.Header().Get("Content-Type") != "image/svg+xml" {
+						t.Fatal("oversize original returned")
+					}
+				} else if cfg, err := png.DecodeConfig(rec.Body); err != nil || cfg.Width != 520 || cfg.Height != 390 {
+					t.Fatalf("encrypted preview %+v: %v", cfg, err)
+				}
+			}
+			if _, err := os.Stat(filepath.Join(util.TempDir, "thumbnails", "assets", name)); !os.IsNotExist(err) {
+				t.Fatal("encrypted preview cached on disk")
+			}
+		}
+		model.LockBox(boxID)
+		rec := httptest.NewRecorder()
+		engine.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/assets/compact.png?box="+boxID+"&style=thumb", nil))
+		if rec.Code != http.StatusForbidden || rec.Body.Len() != 0 {
+			t.Fatalf("locked thumbnail returned %d", rec.Code)
+		}
+	})
 }

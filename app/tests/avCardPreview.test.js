@@ -11,9 +11,6 @@ const runCases = (sources, mobile) => {
     const dependencies = {
         "./columnWindow": {prepareAVColumnWindow() {}},
         "./conditionalColor": {getConditionalItemStyle: () => ""},
-        "../../../util/escape": {escapeAttr: value => value},
-        "../../../util/image": {getCompressURL: value => value},
-        "../../../util/imageURL": {isBrowserRenderableImagePath: () => true},
         "./attributeValue": {getAVTemplateInteractiveElement: () => undefined},
         "../../util/compatibility": {isOnlyMeta: event => event.metaKey || event.ctrlKey},
         "./coverPosition": {isCardCoverPositioning: () => false},
@@ -56,6 +53,12 @@ const runCases = (sources, mobile) => {
                 assert.equal(type, "kanban");
                 assert.deepEqual(cover, {});
                 continue;
+            }
+            if (cover.coverURL) {
+                const image = coverElement.querySelector("img");
+                assert.equal(image.dataset.avSrc, "assets/cover.png?style=thumb");
+                assert.equal(image.hasAttribute("src"), false);
+                assert.equal(load("./imageLoading").getAVImageOriginal(image), cover.coverURL);
             }
             if (preview) {
                 // 模拟主题将摘要提升到遮罩之上，验证事件和焦点仍由外层卡片承接。
@@ -107,6 +110,8 @@ const runElectron = async () => {
         const {parse} = require("ifdef-loader/preprocessor");
         for (const mobile of [false, true]) {
             const files = {"./row": "render/av/row", "./action": "render/av/action",
+                "./imageLoading": "render/av/imageLoading", "../../../util/escape": "../util/escape",
+                "../../../util/image": "../util/imageURL", "../../../util/imageURL": "../util/imageURL",
                 "./cover": "render/av/cover", "./host": "render/av/host", "./gallery/cardLayout": "render/av/gallery/cardLayout",
                 "../../util/hasClosest": "util/hasClosest"};
             const sources = Object.fromEntries(Object.entries(files).map(([name, file]) => [name,

@@ -1555,6 +1555,15 @@ func serveEncryptedAsset(context *gin.Context, absPath string) bool {
 		return false // 非加密 box，走原路径
 	}
 	setEncryptedAssetCacheHeaders(context)
+	thumbnail := isThumbnailRequest(context) && util.IsCompressibleAssetImage(strings.TrimPrefix(context.Request.URL.Path, "/"))
+	var releaseThumbnail func()
+	if thumbnail {
+		if !acquireImagePreviewSlot(context) {
+			return true
+		}
+		releaseThumbnail = sync.OnceFunc(releaseImagePreviewSlot)
+		defer releaseThumbnail()
+	}
 	if err := model.AcquireEncryptedBoxOperation(boxID); err != nil {
 		context.Status(http.StatusForbidden)
 		return true
@@ -1573,7 +1582,13 @@ func serveEncryptedAsset(context *gin.Context, absPath string) bool {
 	var ciphertext []byte
 	var readErr error
 	heifRequest := heif.IsPath(absPath) && !strings.EqualFold(context.Query("download"), "true")
-	if heifRequest {
+	if thumbnail {
+		ciphertext, readErr = heif.ReadFileLimited(absPath, model.MaxThumbnailInputBytes+2*1024*1024)
+		if errors.Is(readErr, heif.ErrInputTooLarge) {
+			serveThumbnailPlaceholder(context)
+			return true
+		}
+	} else if heifRequest {
 		ciphertext, readErr = heif.ReadFileLimited(absPath, int64(heif.MaxInputBytes)+2*1024*1024)
 	} else {
 		ciphertext, readErr = os.ReadFile(absPath)
@@ -1597,6 +1612,18 @@ func serveEncryptedAsset(context *gin.Context, absPath string) bool {
 	if heifRequest && len(plain) > heif.MaxInputBytes {
 		context.Status(http.StatusRequestEntityTooLarge)
 		return true
+	}
+	if thumbnail {
+		data, err := model.AssetThumbnail(bytes.NewReader(plain), int64(len(plain)), absPath)
+		releaseThumbnail()
+		if err != nil {
+			serveThumbnailPlaceholder(context)
+			return true
+		}
+		if data != nil {
+			defer clear(data)
+			plain = data
+		}
 	}
 	// 下载时用原始文件名（查加密映射），查不到则退回磁盘名
 	dispositionName := absPath
@@ -1743,27 +1770,56 @@ func extractHistoryRelPath(absPath, boxID string) string {
 	return parts[2]
 }
 
-func serveThumbnail(context *gin.Context, assetAbsPath, requestPath string) bool {
-	// 加密笔记本的资源是密文，imaging.Open 无法解析，跳过缩略图生成（由 serveEncryptedAsset 解密输出原图）
-	if model.IsEncryptedAssetPath(assetAbsPath) {
+func isThumbnailRequest(c *gin.Context) bool {
+	return c.Query("style") == "thumb" && !strings.EqualFold(c.Query("download"), "true")
+}
+
+// 显式请求预览时，生成失败也不能让渲染进程自动解码原图。占位图不缓存，重试或打开原件不受影响。
+func serveThumbnailPlaceholder(c *gin.Context) {
+	c.Header("Cache-Control", "private, no-store")
+	c.Header("X-Content-Type-Options", "nosniff")
+	c.Data(http.StatusOK, "image/svg+xml", []byte(`<svg xmlns="http://www.w3.org/2000/svg" width="120" height="90" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="1.5" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m4 18 5-4 3 2 5-6 4 5"/></svg>`))
+}
+
+func serveThumbnail(c *gin.Context, assetAbsPath, requestPath string) bool {
+	if !isThumbnailRequest(c) || model.IsEncryptedAssetPath(assetAbsPath) {
 		return false
 	}
-	if style := context.Query("style"); style == "thumb" && model.NeedGenerateAssetsThumbnail(assetAbsPath) { // 请求缩略图
-		thumbnailPath := filepath.Join(util.TempDir, "thumbnails", "assets", requestPath)
-		if !gulu.File.IsExist(thumbnailPath) {
-			// 如果缩略图不存在，则生成缩略图
-			err := model.GenerateAssetsThumbnail(assetAbsPath, thumbnailPath)
-			if err != nil {
-				logging.LogErrorf("generate thumbnail failed: %s", err)
-				return false
-			}
+	if !util.IsCompressibleAssetImage(strings.TrimPrefix(c.Request.URL.Path, "/")) {
+		// 兼容显式请求 GIF、BMP 缩略图的旧调用，保留原有的文件大小阈值。
+		ext := strings.ToLower(filepath.Ext(assetAbsPath))
+		if ext != ".gif" && ext != ".bmp" {
+			return false
 		}
-
-		secureAssetContentHeaders(context, assetAbsPath, assetAbsPath)
-		http.ServeFile(context.Writer, context.Request, thumbnailPath)
-		return true
+		if info, err := os.Stat(assetAbsPath); err != nil || info.Size() <= 1024*1024 {
+			return false
+		}
 	}
-	return false
+	thumbnailPath := filepath.Join(util.TempDir, "thumbnails", "assets", requestPath)
+	if !gulu.File.IsExist(thumbnailPath) {
+		if !acquireImagePreviewSlot(c) {
+			return true
+		}
+		// 等待期间同一图片可能已生成。只在生成时占用解码名额，缓存命中和网络输出不排队。
+		generated, err := func() (bool, error) {
+			defer releaseImagePreviewSlot()
+			if gulu.File.IsExist(thumbnailPath) {
+				return true, nil
+			}
+			return model.GenerateAssetsThumbnail(assetAbsPath, thumbnailPath)
+		}()
+		if err != nil {
+			logging.LogErrorf("generate thumbnail failed: %s", err)
+			serveThumbnailPlaceholder(c)
+			return true
+		}
+		if !generated {
+			return false
+		}
+	}
+	secureAssetContentHeaders(c, assetAbsPath, assetAbsPath)
+	http.ServeFile(c.Writer, c.Request, thumbnailPath)
+	return true
 }
 
 func serveRepoDiff(ginServer *gin.Engine) {

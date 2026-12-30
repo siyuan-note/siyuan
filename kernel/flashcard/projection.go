@@ -191,6 +191,11 @@ func (projection *Projection) initialize() error {
 			return fmt.Errorf("initialize flashcard projection schema: %w", err)
 		}
 	}
+	if version != 0 {
+		if err = repairConvergedConflicts(context.Background(), tx); err != nil {
+			return fmt.Errorf("repair flashcard projection conflicts: %w", err)
+		}
+	}
 	schemaDigest, err := projectionSchemaDigest()
 	if err != nil {
 		return fmt.Errorf("digest flashcard projection schema: %w", err)
@@ -528,9 +533,9 @@ func selectCurrentRevision(ctx context.Context, tx *sql.Tx, revision *EntityRevi
 	if currentID == revision.RevisionID {
 		return nil
 	}
-	// 多台设备迁移出的根修订可能等价。后续修改可以引用其中任意一个，重放顺序也可能先子后父。
+	// 同步和重建投影时可能先收到子修订，补齐父链后重新判断各分支是否已经汇合。
 	if len(revision.ParentRevisionIDs) != 1 || revision.ParentRevisionIDs[0] != currentID {
-		if handled, selectErr := selectLegacyMigrationBranches(ctx, tx, revision, currentID); handled || selectErr != nil {
+		if handled, selectErr := reconcileRevisionBranches(ctx, tx, revision, currentID); handled || selectErr != nil {
 			return selectErr
 		}
 	}
@@ -549,11 +554,6 @@ func selectCurrentRevision(ctx context.Context, tx *sql.Tx, revision *EntityRevi
 		return err
 	}
 	if incomingIsAncestor {
-		// 同步可能先收到删除修订或旧版编辑的预设。父链补齐后只消解已证实是祖先的分支。
-		if (currentDeleted || revision.EntityType == EntitySchedulerPreset) && len(revision.ParentRevisionIDs) != 0 {
-			return resolveEntityConflicts(ctx, tx, &EntityRevision{EntityType: revision.EntityType,
-				EntityID: revision.EntityID, RevisionID: currentID})
-		}
 		return nil
 	}
 	selectedID := currentID
@@ -565,6 +565,36 @@ func selectCurrentRevision(ctx context.Context, tx *sql.Tx, revision *EntityRevi
 		}
 	}
 	return recordEntityConflicts(ctx, tx, revision, selectedID, []string{currentID, revision.RevisionID})
+}
+
+// 旧投影可能在补齐父链后仍保留冲突。只复查已有后继的待选修订，不改写权威日志。
+func repairConvergedConflicts(ctx context.Context, tx *sql.Tx) error {
+	rows, err := tx.QueryContext(ctx, `SELECT DISTINCT e.entity_type, e.entity_id, e.revision_id
+		FROM entity_conflicts c JOIN entities e ON e.entity_type = c.entity_type AND e.entity_id = c.entity_id
+		WHERE c.resolved = 0 AND EXISTS (
+			SELECT 1 FROM revision_parents p WHERE p.parent_revision_id = c.revision_id)`)
+	if err != nil {
+		return err
+	}
+	defer rows.Close()
+	var pending []EntityRevision
+	for rows.Next() {
+		var current EntityRevision
+		if err = rows.Scan(&current.EntityType, &current.EntityID, &current.RevisionID); err != nil {
+			return err
+		}
+		pending = append(pending, current)
+	}
+	if err = rows.Err(); err != nil {
+		return err
+	}
+	for i := range pending {
+		current := &pending[i]
+		if _, err = reconcileRevisionBranches(ctx, tx, current, current.RevisionID); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 func recordEntityConflicts(ctx context.Context, tx *sql.Tx, revision *EntityRevision, selectedID string, ids []string) error {
@@ -622,8 +652,8 @@ func resolveEntityConflicts(ctx context.Context, tx *sql.Tx, revision *EntityRev
 			return resolveErr
 		}
 		if !resolved {
-			// 同步可能继续推进冲突中的一条分支。等价迁移根的冲突列表应只提供各分支的最新版本。
-			_, err = selectLegacyMigrationBranches(ctx, tx, revision, revision.RevisionID)
+			// 新修订也可能是已收到的某条分支上缺失的中间版本。
+			_, err = reconcileRevisionBranches(ctx, tx, revision, revision.RevisionID)
 			return err
 		}
 	}

@@ -432,3 +432,131 @@ func TestReviewStateConflictResolutionRewritesStateRevisionID(t *testing.T) {
 		t.Fatalf("review state conflict retry accepted another branch: %v", err)
 	}
 }
+
+func TestSourceConflictClearsWhenMissingParentArrives(t *testing.T) {
+	for _, tc := range []struct {
+		name   string
+		rootAt int64
+	}{
+		{"current tip", 100},
+		{"older tip timestamp", 400},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			ctx := t.Context()
+			store := newGenerationTestStore(t, ctx)
+			defer store.Close()
+			const id = "one-device"
+			source := testGenerationSource(id, "schema", "qa", json.RawMessage(`{}`))
+			apply := func(op, parent, priority string, at int64) {
+				t.Helper()
+				var parents []string
+				if parent != "" {
+					parents = []string{OperationRevisionID(parent, EntityCardSource, id)}
+				}
+				source.Priority = priority
+				rev, err := NewOperationEntityRevision(op, EntityCardSource, id, parents, at, false, source)
+				if err != nil {
+					t.Fatal(err)
+				}
+				if _, err = store.Apply(ctx, op, []Change{{Kind: RecordEntityRevision, Revision: &rev}}); err != nil {
+					t.Fatal(err)
+				}
+			}
+			apply("root", "", "exam", tc.rootAt)
+			apply("tip", "middle", "learning", 300)
+			if n, err := store.Projection().ConflictCount(ctx); err != nil || n != 2 {
+				t.Fatalf("missing parent must keep the conflict pending: %d, %v", n, err)
+			}
+			apply("middle", "root", "exam", 200)
+			check := func() {
+				t.Helper()
+				if n, err := store.Projection().ConflictCount(ctx); err != nil || n != 0 {
+					t.Fatalf("linear source history reported a conflict: %d, %v", n, err)
+				}
+				current, found, err := store.Projection().CurrentEntity(ctx, EntityCardSource, id)
+				if err != nil || !found || current.RevisionID != OperationRevisionID("tip", EntityCardSource, id) {
+					t.Fatalf("expected the tip regardless of timestamps: %s, %v", current.RevisionID, err)
+				}
+				var priority string
+				if err = store.Projection().db.QueryRow("SELECT priority FROM card_sources WHERE id = ?", id).Scan(&priority); err != nil || priority != "learning" {
+					t.Fatalf("wrong projected source priority: %s, %v", priority, err)
+				}
+			}
+			check()
+			if err := store.RebuildProjection(ctx); err != nil {
+				t.Fatal(err)
+			}
+			check()
+		})
+	}
+}
+
+func TestOpenProjectionRepairsOnlyConvergedConflicts(t *testing.T) {
+	ctx := t.Context()
+	store := newGenerationTestStore(t, ctx)
+	defer store.Close()
+	apply := func(id, op string, parents ...string) EntityRevision {
+		t.Helper()
+		rev, err := NewOperationEntityRevision(op, EntityReviewSet, id, parents, 100, false,
+			ReviewSet{ID: id, Name: id, DefaultReviewMode: "normal"})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if _, err = store.Apply(ctx, op, []Change{{Kind: RecordEntityRevision, Revision: &rev}}); err != nil {
+			t.Fatal(err)
+		}
+		return rev
+	}
+	root := apply("linear", "root")
+	middle := apply("linear", "middle", root.RevisionID)
+	tip := apply("linear", "tip", middle.RevisionID)
+	base := apply("fork", "base")
+	left := apply("fork", "left", base.RevisionID)
+	right := apply("fork", "right", base.RevisionID)
+	// 推进当前分支，使真正的冲突也包含已有后继的修订，触发打开投影时的复查。
+	if left.RevisionID < right.RevisionID {
+		left, right = right, left
+	}
+	left = apply("fork", "advanced", left.RevisionID)
+	// 模拟旧投影中已补齐父链但仍保留冲突标记和过时选中版本的情况。
+	tx, err := store.Projection().db.BeginTx(ctx, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer tx.Rollback()
+	if err = upsertCurrentRevision(ctx, tx, &root); err != nil {
+		t.Fatal(err)
+	}
+	if err = recordEntityConflicts(ctx, tx, &root, root.RevisionID, []string{root.RevisionID, tip.RevisionID}); err != nil {
+		t.Fatal(err)
+	}
+	if err = tx.Commit(); err != nil {
+		t.Fatal(err)
+	}
+	path := store.projectionPath
+	if err = store.Close(); err != nil {
+		t.Fatal(err)
+	}
+	for _, stage := range []string{"repair", "reopen"} {
+		t.Run(stage, func(t *testing.T) {
+			projection, openErr := OpenProjection(path)
+			if openErr != nil {
+				t.Fatal(openErr)
+			}
+			defer projection.Close()
+			current, found, err := projection.CurrentEntity(ctx, EntityReviewSet, root.EntityID)
+			if err != nil || !found || current.RevisionID != tip.RevisionID {
+				t.Fatalf("stale current revision after reopening: %s, %v", current.RevisionID, err)
+			}
+			groups, err := projection.ListEntityConflicts(ctx, 10, "")
+			if err != nil || len(groups) != 1 || groups[0].EntityID != base.EntityID || len(groups[0].Revisions) != 2 {
+				t.Fatalf("only the real fork should remain: %+v, %v", groups, err)
+			}
+			for _, rev := range groups[0].Revisions {
+				if rev.RevisionID != left.RevisionID && rev.RevisionID != right.RevisionID {
+					t.Fatalf("unexpected branch %s", rev.RevisionID)
+				}
+			}
+		})
+	}
+}

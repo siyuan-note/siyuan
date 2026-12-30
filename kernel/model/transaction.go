@@ -1620,7 +1620,7 @@ func syncDelete2AvBlock(node *ast.Node, nodeTree *parse.Tree, delChildrenWhenDel
 
 	avIDs, err := tx.syncDelete2Block(node, nodeTree)
 	if err != nil {
-		tx.sourceErr = err
+		tx.setSourceError(err)
 	}
 	for _, avID := range avIDs {
 		ReloadAttrView(avID)
@@ -3063,7 +3063,7 @@ type Transaction struct {
 	sourceLeases                  map[string]bool
 	sourceErr                     error
 	sourceRollbackErr             error
-	sourceWatchers                []func()
+	sourceWrites                  av.SourceWriteScope
 	sourceDatabaseBefore          map[string]*documentSourceFile
 	sourceRelationBoundaries      map[string]bool
 	sourceMirrors                 []av.BlockRelRecovery
@@ -3730,7 +3730,7 @@ func (tx *Transaction) writeTree(tree *parse.Tree) {
 
 func (tx *Transaction) writeTreeWithIndexChanges(tree *parse.Tree) {
 	if err := tx.rememberDocumentSource(tree); err != nil {
-		tx.sourceErr = err
+		tx.setSourceError(err)
 		return
 	}
 	tx.trees[tree.ID] = tree
@@ -3738,7 +3738,7 @@ func (tx *Transaction) writeTreeWithIndexChanges(tree *parse.Tree) {
 		tx.collectionState().err = err
 	}
 	if err := treenode.UpsertBlockTreePendingWithError(tree); err != nil {
-		tx.sourceErr = err
+		tx.setSourceError(err)
 	}
 }
 

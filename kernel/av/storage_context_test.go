@@ -181,7 +181,8 @@ func TestAttributeViewStorageContextRecorderIsolation(t *testing.T) {
 	calls := map[string]int{}
 	for _, boxID := range []string{fixture.boxA, fixture.boxB, ""} {
 		SetAVBoxID(fixture.id, fixture.boxB)
-		release := RecordSourceWrites(views[boxID], func() bool { return true }, func(recordedBox string, before, after []byte) error {
+		var scope SourceWriteScope
+		scope.RecordSourceWrites(views[boxID], func() bool { return true }, func(recordedBox string, before, after []byte) error {
 			if recordedBox != boxID || len(before) == 0 || len(after) == 0 {
 				t.Fatalf("recorder crossed storage boundary: got %q want %q", recordedBox, boxID)
 			}
@@ -209,7 +210,7 @@ func TestAttributeViewStorageContextRecorderIsolation(t *testing.T) {
 			calls[boxID]++
 			return nil
 		})
-		t.Cleanup(release)
+		t.Cleanup(scope.Close)
 	}
 	for _, boxID := range []string{fixture.boxA, fixture.boxB, ""} {
 		SetAVBoxID(fixture.id, fixture.boxB)
@@ -478,18 +479,19 @@ func TestAttributeViewStorageContextRelationIndexWrites(t *testing.T) {
 	before := snapshot()
 	injected := errors.New("injected exact relation recorder failure")
 	called := false
-	release := RecordRelationWrites(fixture.boxA, func(boxID string, old, next []byte) error {
+	var scope SourceWriteScope
+	scope.RecordRelationWrites(fixture.boxA, func(boxID string, old, next []byte) error {
 		called = true
 		if boxID != fixture.boxA || !bytes.Equal(before[fixture.boxA], old) || len(next) == 0 {
 			t.Fatal("exact relation recorder received another boundary's bytes")
 		}
 		return injected
 	})
-	t.Cleanup(release)
+	t.Cleanup(scope.Close)
 	if err := RemoveAvRelInBoxWithErr(source, fixture.id, fixture.boxA); !errors.Is(err, injected) || !called {
 		t.Fatalf("exact relation removal ignored its recorder error: %v", err)
 	}
-	release()
+	scope.Close()
 	for scope, after := range snapshot() {
 		if !bytes.Equal(before[scope], after) {
 			t.Fatal("rejected exact relation removal changed an index")

@@ -38,7 +38,16 @@ func (tx *Transaction) usesDocumentSourceJournal() bool {
 	return true
 }
 
+// sourceErr 由事务执行方设置，数据库保存回调也会检查它。
+func (tx *Transaction) setSourceError(err error) {
+	tx.sourceWrites.Lock()
+	defer tx.sourceWrites.Unlock()
+	tx.sourceErr = err
+}
+
 func (tx *Transaction) documentSource(tree *parse.Tree) *documentSourceFile {
+	tx.sourceWrites.Lock()
+	defer tx.sourceWrites.Unlock()
 	if tx.sourceJournal != nil {
 		for _, file := range tx.sourceJournal.Files {
 			if file.Kind == "" && file.Box == tree.Box && file.Path == tree.Path {
@@ -50,6 +59,12 @@ func (tx *Transaction) documentSource(tree *parse.Tree) *documentSourceFile {
 }
 
 func (tx *Transaction) sourceDatabase(id, box string) *documentSourceFile {
+	tx.sourceWrites.Lock()
+	defer tx.sourceWrites.Unlock()
+	return tx.sourceDatabaseLocked(id, box)
+}
+
+func (tx *Transaction) sourceDatabaseLocked(id, box string) *documentSourceFile {
 	if tx.sourceJournal != nil {
 		for _, file := range tx.sourceJournal.Files {
 			if file.Kind == "database" && file.Box == box && file.Path == "/storage/av/"+id+".json" {
@@ -77,11 +92,11 @@ func (tx *Transaction) watchSourceDatabase(view *av.AttributeView) {
 		original, err = nil, nil
 	}
 	if err != nil {
-		tx.sourceErr = err
+		tx.setSourceError(err)
 	}
 	entry := &documentSourceFile{Kind: "database", Box: boundary, Path: "/storage/av/" + view.ID + ".json", Before: original, After: original}
 	tx.sourceDatabaseBefore[key] = entry
-	release := av.RecordSourceWrites(view, func() bool { return tx.sourceJournal != nil || tx.sourceErr != nil }, func(box string, before, after []byte) error {
+	tx.sourceWrites.RecordSourceWrites(view, func() bool { return tx.sourceJournal != nil || tx.sourceErr != nil }, func(box string, before, after []byte) error {
 		if tx.sourceErr != nil {
 			return tx.sourceErr
 		}
@@ -89,7 +104,7 @@ func (tx *Transaction) watchSourceDatabase(view *av.AttributeView) {
 			entry.After = after
 			return nil
 		}
-		file := tx.sourceDatabase(view.ID, box)
+		file := tx.sourceDatabaseLocked(view.ID, box)
 		if file == nil {
 			if !bytes.Equal(before, entry.After) {
 				return util.ErrFileChanged
@@ -103,7 +118,6 @@ func (tx *Transaction) watchSourceDatabase(view *av.AttributeView) {
 		tx.sourceJournal.Forward = false
 		return tx.sourceJournal.save()
 	})
-	tx.sourceWatchers = append(tx.sourceWatchers, release)
 }
 
 // Relation configuration can save several databases without touching a document.
@@ -140,6 +154,8 @@ func (tx *Transaction) prepareRelationSourceJournal(op *Operation, contexts ...*
 			return err
 		}
 	}
+	tx.sourceWrites.Lock()
+	defer tx.sourceWrites.Unlock()
 	if tx.sourceErr != nil {
 		return tx.sourceErr
 	}
@@ -163,7 +179,7 @@ func (tx *Transaction) prepareRelationSourceJournal(op *Operation, contexts ...*
 	}
 	if !tx.sourceRelationBoundaries[boundary] {
 		tx.sourceRelationBoundaries[boundary] = true
-		tx.sourceWatchers = append(tx.sourceWatchers, av.RecordRelationWrites(boundary, func(box string, before, after []byte) error {
+		tx.sourceWrites.RecordRelationWrites(boundary, func(box string, before, after []byte) error {
 			var file *documentSourceFile
 			for _, candidate := range tx.sourceJournal.Files {
 				if candidate.Kind == "relations" && candidate.Box == box {
@@ -180,7 +196,7 @@ func (tx *Transaction) prepareRelationSourceJournal(op *Operation, contexts ...*
 			}
 			file.After = after
 			return tx.sourceJournal.save()
-		}))
+		})
 	}
 	return nil
 }
@@ -226,6 +242,8 @@ func (tx *Transaction) rememberDocumentSourceBytes(tree *parse.Tree, original []
 		}
 		tx.sourceLeases[tree.Box] = true
 	}
+	tx.sourceWrites.Lock()
+	defer tx.sourceWrites.Unlock()
 	if tx.sourceJournal == nil {
 		tx.sourceJournal = &documentSourceJournal{Version: 1, ID: ast.NewNodeID(), State: "pending", Forward: true}
 		for _, entry := range tx.sourceDatabaseBefore {
@@ -259,6 +277,8 @@ func (tx *Transaction) recordDocumentWrite(tree *parse.Tree, write func() error)
 	}
 	journal := tx.sourceJournal
 	return filesys.RecordTreeWrites(tree, file.Before, func(data []byte) error {
+		tx.sourceWrites.Lock()
+		defer tx.sourceWrites.Unlock()
 		file.After = data
 		// 单文档恢复记录已持久化文档身份，写入结果仅供进程内回滚。
 		if journal.Forward && len(journal.Files) == 1 {
@@ -270,6 +290,7 @@ func (tx *Transaction) recordDocumentWrite(tree *parse.Tree, write func() error)
 }
 
 func (tx *Transaction) commitDocumentSources() error {
+	tx.sourceWrites.Close()
 	journal := tx.sourceJournal
 	if journal == nil {
 		return nil
@@ -315,6 +336,7 @@ func (tx *Transaction) publishSourceBlockAttrs() {
 }
 
 func (tx *Transaction) rollbackDocumentSources() {
+	tx.sourceWrites.Close()
 	if tx.sourceJournal == nil {
 		return
 	}
@@ -387,10 +409,7 @@ func (tx *Transaction) rollbackDocumentSources() {
 }
 
 func (tx *Transaction) releaseDocumentSources(committed bool) {
-	for _, release := range tx.sourceWatchers {
-		release()
-	}
-	tx.sourceWatchers = nil
+	tx.sourceWrites.Close()
 	tx.sourceDatabaseBefore = nil
 	tx.sourceRelationBoundaries = nil
 	tx.sourceMirrors, tx.sourceBlockAttrs = nil, nil

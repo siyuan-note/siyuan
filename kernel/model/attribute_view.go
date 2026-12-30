@@ -4053,7 +4053,7 @@ func GetAttributeViewItemKeys(avID, itemID, valueID string, executions ...*templ
 	}
 	keyValues := getAttributeViewItemKeyValues(attrView, collection, itemID, false)
 
-	refreshAttrViewKeyIDs(attrView, true)
+	refreshAttrViewKeyIDs(attrView)
 	sorts := map[string]int{}
 	for i, keyID := range attrView.KeyIDs {
 		sorts[keyID] = i
@@ -4123,7 +4123,7 @@ func GetBlockAttributeViewKeys(nodeID string, executions ...*templatehttp.Execut
 		keyValues := getAttributeViewItemKeyValues(attrView, collection, itemID, true)
 
 		// 字段排序
-		refreshAttrViewKeyIDs(attrView, true)
+		refreshAttrViewKeyIDs(attrView)
 		sorts := map[string]int{}
 		for i, k := range attrView.KeyIDs {
 			sorts[k] = i
@@ -5790,7 +5790,7 @@ func (tx *Transaction) getAttrViewBoundNodes(attrView *av.AttributeView) (trees 
 				var err error
 				tree, err = tx.loadTree(blockID)
 				if err != nil && !errors.Is(err, ErrBlockNotFound) && !os.IsNotExist(err) {
-					tx.sourceErr = err
+					tx.setSourceError(err)
 					return
 				}
 			}
@@ -7868,7 +7868,7 @@ func SortAttributeViewKey(avID, keyID, previousKeyID string) (err error) {
 		return
 	}
 
-	refreshAttrViewKeyIDs(attrView, false)
+	refreshAttrViewKeyIDs(attrView)
 
 	var currentKeyID string
 	var idx, previousIndex int
@@ -7897,31 +7897,26 @@ func SortAttributeViewKey(avID, keyID, previousKeyID string) (err error) {
 	return
 }
 
-func refreshAttrViewKeyIDs(attrView *av.AttributeView, needSave bool) {
-	// 订正 keyIDs 数据
-
-	existKeyIDs := map[string]bool{}
-	for _, keyValues := range attrView.KeyValues {
-		existKeyIDs[keyValues.Key.ID] = true
+// 查询只在内存中补齐顺序，缺失字段按定义顺序追加，显式排序时再保存。
+func refreshAttrViewKeyIDs(attrView *av.AttributeView) {
+	remaining := make(map[string]bool, len(attrView.KeyValues))
+	for _, kv := range attrView.KeyValues {
+		remaining[kv.Key.ID] = true
 	}
-
-	for k := range existKeyIDs {
-		if !gulu.Str.Contains(k, attrView.KeyIDs) {
-			attrView.KeyIDs = append(attrView.KeyIDs, k)
+	var ids []string
+	for _, id := range attrView.KeyIDs {
+		if remaining[id] {
+			ids = append(ids, id)
+			delete(remaining, id)
 		}
 	}
-
-	var tmp []string
-	for _, k := range attrView.KeyIDs {
-		if ok := existKeyIDs[k]; ok {
-			tmp = append(tmp, k)
+	for _, kv := range attrView.KeyValues {
+		if remaining[kv.Key.ID] {
+			ids = append(ids, kv.Key.ID)
+			delete(remaining, kv.Key.ID)
 		}
 	}
-	attrView.KeyIDs = tmp
-
-	if needSave {
-		av.SaveAttributeView(attrView)
-	}
+	attrView.KeyIDs = ids
 }
 
 func (tx *Transaction) doAddAttrViewColumn(operation *Operation) (ret *TxErr) {
@@ -9024,12 +9019,12 @@ func refreshRelatedSrcAvsInBlock(destAvID, blockID string, tx *Transaction) {
 			var err error
 			relatedAvIDs, err = av.GetSrcAvIDsForRefreshInBox([]string{destAvID}, boxID)
 			if err != nil {
-				tx.sourceErr = err
+				tx.setSourceError(err)
 				return
 			}
 			for _, id := range relatedAvIDs {
 				if previous, exists := tx.attributeViewStorageContexts[id]; exists && previous != boxID {
-					tx.sourceErr = errors.New("ambiguous database dependency storage context")
+					tx.setSourceError(errors.New("ambiguous database dependency storage context"))
 					return
 				}
 				tx.attributeViewStorageContexts[id] = boxID

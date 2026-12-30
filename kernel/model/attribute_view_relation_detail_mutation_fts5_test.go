@@ -199,12 +199,13 @@ func TestRelationDetailSaveFailureAndInterruptedRecovery(t *testing.T) {
 				before[path], _ = os.ReadFile(path)
 			}
 			previousSaved := av.AttributeViewSaved
-			var release func()
+			var scope av.SourceWriteScope
+			failed := false
 			if mode == "source-save" {
 				av.AttributeViewSaved = func(id, box string) {
 					if id == f.target.ID {
-						release = av.RecordSourceWrites(f.source, func() bool { return true }, func(string, []byte, []byte) error {
-							release()
+						scope.RecordSourceWrites(f.source, func() bool { return !failed }, func(string, []byte, []byte) error {
+							failed = true
 							return errors.New("injected source save failure")
 						})
 					}
@@ -212,9 +213,7 @@ func TestRelationDetailSaveFailureAndInterruptedRecovery(t *testing.T) {
 			}
 			t.Cleanup(func() {
 				av.AttributeViewSaved = previousSaved
-				if release != nil {
-					release()
-				}
+				scope.Close()
 			})
 			tx := &Transaction{DoOperations: []*Operation{detailChange(f, context, ids[:1], nil)}, fromAPI: true, m: &sync.Mutex{}}
 			if mode == "source-save" {

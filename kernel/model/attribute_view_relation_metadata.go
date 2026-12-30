@@ -245,7 +245,7 @@ func GetAttributeViewItemKeysWithContext(avID, itemID, valueID, blockID string, 
 		return nil, av.ErrViewNotFound
 	}
 	values := getAttributeViewItemKeyValues(target, collection, itemID, false)
-	refreshAttrViewKeyIDs(target, false)
+	refreshAttrViewKeyIDs(target)
 	order := map[string]int{}
 	for i, id := range target.KeyIDs {
 		order[id] = i

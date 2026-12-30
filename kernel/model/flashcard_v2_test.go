@@ -5,9 +5,12 @@
 package model
 
 import (
+	"archive/zip"
 	"context"
 	"encoding/json"
+	"io/fs"
 	"path/filepath"
+	"strings"
 	"testing"
 	"time"
 
@@ -84,7 +87,7 @@ func TestFlashcardV2DocumentReappearsBeforeNextReview(t *testing.T) {
 	ctx := context.Background()
 	tree := treenode.NewTree(box.ID, "/"+ast.NewNodeID()+".sy", "/Document", "Document")
 	id := tree.Root.ID
-	treenode.UpsertBlockTree(tree)
+	writeExportRelatedTestTree(t, tree)
 	preview, err := PreviewLegacyFlashcardMigration(ctx)
 	if err != nil {
 		t.Fatal(err)
@@ -123,6 +126,15 @@ func TestFlashcardV2DocumentReappearsBeforeNextReview(t *testing.T) {
 	markers, err := ResolveFlashcardSourceBlockMarkers(ctx, []string{id})
 	if _, found := markers[id]; err != nil || !found {
 		t.Errorf("missing deferred document marker: %v, %v", markers, err)
+	}
+	zipURI := ExportSYs([]string{id})
+	archive, err := zip.OpenReader(filepath.Join(util.TempDir, filepath.FromSlash(strings.TrimPrefix(zipURI, "/"))))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer archive.Close()
+	if _, err = fs.Stat(&archive.Reader, "Document/storage/riff/"+builtinDeckID+".cards"); err != nil {
+		t.Errorf("missing restored document card in export: %v", err)
 	}
 	value, _ := json.Marshal(id)
 	query := &flashcardv2.QueryAST{Version: flashcardv2.QueryVersion, Root: flashcardv2.QueryExpression{

@@ -10,16 +10,20 @@ import (
 )
 
 // 标记查询早于管理列表刷新。当前正在显示的主块即可证明单块卡源已恢复，不能据此推断其他必需块也已恢复。
-const activeSourceBlocksSQL = ` FROM card_source_refs ref
+const sourceBlocksSQL = ` FROM card_source_refs ref
 		JOIN card_sources s ON s.id = ref.source_id
 		WHERE ref.entity_type = 'block' AND ref.entity_id IN (SELECT value FROM json_each(?))
-		AND s.status IN ('active', 'orphaned') AND EXISTS (
-			SELECT 1 FROM cards c WHERE c.source_id = s.id AND (
+		AND s.status IN ('active', 'orphaned')`
+
+const activeSourceCardSQL = `c.source_id = s.id AND (
 				(s.status = 'active' AND c.generation_status = 'active') OR
 				(c.generation_status IN ('active', 'orphaned') AND ref.id = s.primary_ref_id
 					AND ` + cardTemplateReadySQL + ` AND ` + sourceReferencesReadySQL + ` AND ` + cardReviewStateReadySQL + `
 					AND NOT EXISTS (SELECT 1 FROM card_source_refs other WHERE other.source_id = s.id
-						AND other.entity_type = 'block' AND other.required = 1 AND other.entity_id <> ref.entity_id)))
+						AND other.entity_type = 'block' AND other.required = 1 AND other.entity_id <> ref.entity_id)))`
+
+const activeSourceBlocksSQL = sourceBlocksSQL + ` AND EXISTS (
+			SELECT 1 FROM cards c WHERE ` + activeSourceCardSQL + `
 		)`
 
 // ActiveSourceBlockMarkers 只为唯一归属的问答和选择题返回卡源 ID，避免共用段落把不同卡片的标记连在一起。
@@ -74,7 +78,7 @@ func (projection *Projection) ActiveSourceBlockIDs(ctx context.Context, blockIDs
 	return ret, rows.Err()
 }
 
-// ExportableQuickCardBlockIDs returns active single-block cards among the exported blocks.
+// ExportableQuickCardBlockIDs 按文档标记的恢复规则导出块闪卡，无需先启动复习来更新卡源状态。
 func (projection *Projection) ExportableQuickCardBlockIDs(ctx context.Context, blockIDs []string) ([]string, error) {
 	ret := make([]string, 0)
 	if len(blockIDs) == 0 {
@@ -85,12 +89,10 @@ func (projection *Projection) ExportableQuickCardBlockIDs(ctx context.Context, b
 		return nil, err
 	}
 	rows, err := projection.db.QueryContext(ctx, `
-		SELECT DISTINCT ref.entity_id FROM card_source_refs ref
-		JOIN card_sources source ON source.id = ref.source_id AND source.primary_ref_id = ref.id
-		WHERE ref.entity_type = 'block' AND ref.entity_id IN (SELECT value FROM json_each(?))
-		AND source.schema_id = ? AND source.status = 'active' AND EXISTS (
-			SELECT 1 FROM cards card WHERE card.source_id = source.id AND card.template_id = ? AND card.generation_status = ?
-		) ORDER BY ref.entity_id`, string(ids), legacyQuickSchemaID, legacyQuickTemplateID, GenerationActive)
+		SELECT DISTINCT ref.entity_id`+sourceBlocksSQL+`
+		AND s.primary_ref_id = ref.id AND s.schema_id = ? AND EXISTS (
+			SELECT 1 FROM cards c WHERE c.template_id = ? AND `+activeSourceCardSQL+`
+		) ORDER BY ref.entity_id`, string(ids), legacyQuickSchemaID, legacyQuickTemplateID)
 	if err != nil {
 		return nil, err
 	}

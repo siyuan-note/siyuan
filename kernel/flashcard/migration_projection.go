@@ -120,7 +120,7 @@ func selectLegacyMigrationBranches(ctx context.Context, tx *sql.Tx, revision *En
 	return true, nil
 }
 
-func (projection *Projection) usesConflictingMigrationLimit(ctx context.Context, cards []CardSearchResult, setIDs []string) (bool, error) {
+func (projection *Projection) usesConflictingMigrationLimit(ctx context.Context, cards []studyCandidate, setIDs []string) (bool, error) {
 	if len(cards) == 0 {
 		return false, nil
 	}
@@ -136,7 +136,7 @@ func (projection *Projection) usesConflictingMigrationLimit(ctx context.Context,
 			return false, err
 		}
 		if kind == EntityReviewSet && slices.Contains(setIDs, id) || kind == EntitySchedulerPreset &&
-			slices.ContainsFunc(cards, func(card CardSearchResult) bool { return card.EffectivePresetID == id }) {
+			slices.ContainsFunc(cards, func(card studyCandidate) bool { return card.presetID == id }) {
 			return true, nil
 		}
 	}

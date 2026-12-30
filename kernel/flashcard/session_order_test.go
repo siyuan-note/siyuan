@@ -240,12 +240,12 @@ func TestNormalStudyOrderFiltersBeforeSortingAndLimits(t *testing.T) {
 
 func TestTemporaryStudyOrderKeepsTies(t *testing.T) {
 	for _, entry := range []struct{ order, want string }{{"difficulty", "bca"}, {"lapses", "acb"}} {
-		cards := []CardSearchResult{{Card: Card{ID: "a"}}, {Card: Card{ID: "b"}}, {Card: Card{ID: "c"}}}
-		cards[0].ReviewState.Difficulty, cards[0].ReviewState.Lapses = 3, 2
-		cards[1].ReviewState.Difficulty, cards[1].ReviewState.Lapses = 9, 1
-		cards[2].ReviewState.Difficulty, cards[2].ReviewState.Lapses = 9, 2
+		cards := []studyCandidate{{cardID: "a"}, {cardID: "b"}, {cardID: "c"}}
+		cards[0].difficulty, cards[0].lapses = 3, 2
+		cards[1].difficulty, cards[1].lapses = 9, 1
+		cards[2].difficulty, cards[2].lapses = 9, 2
 		sortTemporaryStudyQueue(cards, entry.order, "seed")
-		if got := cards[0].Card.ID + cards[1].Card.ID + cards[2].Card.ID; got != entry.want {
+		if got := cards[0].cardID + cards[1].cardID + cards[2].cardID; got != entry.want {
 			t.Fatalf("%s: got %s, want %s", entry.order, got, entry.want)
 		}
 	}

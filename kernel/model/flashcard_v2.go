@@ -282,17 +282,19 @@ func refreshFlashcardV2ReviewMetadata(ctx context.Context, store *flashcardv2.St
 	if err != nil {
 		return err
 	}
-	if len(previous) > 0 {
-		ids := make([]string, len(previous))
-		for i, block := range previous {
-			ids[i] = block.BlockID
-		}
-		current, _ := readFlashcardV2BlockMetadata(ids, ids)
-		if slices.Equal(current, previous) {
-			return nil
-		}
+	if len(previous) > 0 && flashcardV2BlockMetadataUnchanged(previous) {
+		return nil
 	}
 	return refreshFlashcardV2BlockMetadata(ctx, store, cardID != "")
+}
+
+func flashcardV2BlockMetadataUnchanged(previous []flashcardv2.BlockMetadata) bool {
+	ids := make([]string, len(previous))
+	for i, block := range previous {
+		ids[i] = block.BlockID
+	}
+	current, _ := readFlashcardV2BlockMetadata(ids, ids)
+	return slices.Equal(current, previous)
 }
 
 func closeFlashcardV2Store() {
@@ -1068,6 +1070,21 @@ func validateFlashcardV2Sources(ctx context.Context, store *flashcardv2.Store, s
 	return missingFields, nil
 }
 
+// 全局普通复习只需核对可能入队的到期卡。引用变化或不完整时仍需协调卡源，不能用局部结果覆盖完整索引。
+func refreshFlashcardV2SessionMetadata(ctx context.Context, store *flashcardv2.Store, request flashcardv2.StudyQueueRequest) error {
+	if request.Query == nil && request.CardIDs == nil && request.ReviewSetID == "" && len(request.ReviewSetIDs) == 0 &&
+		(request.ReviewMode == "" || request.ReviewMode == "normal") {
+		previous, err := store.Projection().DueReviewBlockMetadata(ctx, request.Now)
+		if err != nil {
+			return err
+		}
+		if previous != nil && (len(previous) == 0 || flashcardV2BlockMetadataUnchanged(previous)) {
+			return nil
+		}
+	}
+	return refreshFlashcardV2BlockMetadata(ctx, store, true)
+}
+
 // StartFlashcardV2Session 启动复习集或临时查询会话。
 func StartFlashcardV2Session(ctx context.Context,
 	request flashcardv2.StudyQueueRequest) (flashcardv2.StudyQueueResult, error) {
@@ -1080,7 +1097,7 @@ func StartFlashcardV2Session(ctx context.Context,
 	if err != nil {
 		return flashcardv2.StudyQueueResult{}, err
 	}
-	if err = refreshFlashcardV2BlockMetadata(ctx, store, true); err != nil {
+	if err = refreshFlashcardV2SessionMetadata(ctx, store, request); err != nil {
 		return flashcardv2.StudyQueueResult{}, err
 	}
 	request.ValidateCardIDs = func(validationContext context.Context, cardIDs []string) error {

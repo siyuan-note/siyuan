@@ -79,6 +79,69 @@ func TestFlashcardV2ReviewRefreshesChangedBlocks(t *testing.T) {
 	}
 }
 
+func TestFlashcardV2GlobalReviewRefreshesDueSources(t *testing.T) {
+	box, _ := setupAnkiWorkspaceTest(t)
+	if box == nil {
+		return
+	}
+	ctx := context.Background()
+	due := treenode.NewTree(box.ID, "/"+ast.NewNodeID()+".sy", "/Due", "Due")
+	future := treenode.NewTree(box.ID, "/"+ast.NewNodeID()+".sy", "/Future", "Future")
+	treenode.UpsertBlockTree(due)
+	treenode.UpsertBlockTree(future)
+	preview, err := PreviewLegacyFlashcardMigration(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err = ActivateLegacyFlashcardMigration(ctx, preview.MigrationID, preview.RecordDigest); err != nil {
+		t.Fatal(err)
+	}
+	store, err := requireFlashcardV2Store(ctx, true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	now := time.Now().UnixMilli()
+	create := func(block string, createdAt int64) string {
+		t.Helper()
+		result, err := store.CreateQuickSources(ctx, flashcardv2.QuickSourceRequest{OperationID: "create-" + block, BlockIDs: []string{block}, CreatedAt: createdAt})
+		if err != nil {
+			t.Fatal(err)
+		}
+		return result.CardIDs[0]
+	}
+	first := create(due.Root.ID, now)
+	second := create(future.Root.ID, now+10000)
+	if err = refreshFlashcardV2BlockMetadata(ctx, store, true); err != nil {
+		t.Fatal(err)
+	}
+	future.HPath = "/Renamed"
+	treenode.UpsertBlockTree(future)
+	start := func(id string, at int64) []flashcardv2.SessionCard {
+		t.Helper()
+		result, err := StartFlashcardV2Session(ctx, flashcardv2.StudyQueueRequest{OperationID: id, SessionID: id, Now: at, ReviewMode: "normal", NewLimit: 100, ReviewLimit: 100})
+		if err != nil {
+			t.Fatal(err)
+		}
+		return result.SessionCards
+	}
+	checkPath := func(want string) {
+		t.Helper()
+		got, err := store.Projection().ReviewBlockMetadata(ctx, second, "")
+		if err != nil || len(got) != 1 || got[0].HPath != want {
+			t.Fatalf("expected %s, got %+v, err %v", want, got, err)
+		}
+	}
+	if cards := start("first", now); len(cards) != 1 || cards[0].CardID != first {
+		t.Fatalf("unexpected due cards: %+v", cards)
+	}
+	// 未到期的卡源不应在此次启动时重新读取，进入复习范围后必须检测位置变化。
+	checkPath("/Future")
+	if cards := start("both", now+10000); len(cards) != 2 || cards[1].CardID != second {
+		t.Fatalf("unexpected cards: %+v", cards)
+	}
+	checkPath("/Renamed")
+}
+
 func TestFlashcardV2DocumentReappearsBeforeNextReview(t *testing.T) {
 	box, _ := setupAnkiWorkspaceTest(t)
 	if box == nil {

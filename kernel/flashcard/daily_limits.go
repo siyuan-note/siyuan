@@ -167,20 +167,20 @@ func (budget *presetDailyBudget) selectCards(ctx context.Context, projection *Pr
 	return selected, nil
 }
 
-func (projection *Projection) limitStudyQueueByPreset(ctx context.Context, results []CardSearchResult,
-	start, end int64, reviewLimit int) ([]CardSearchResult, error) {
+func (projection *Projection) limitStudyQueueByPreset(ctx context.Context, results []studyCandidate,
+	start, end int64, reviewLimit int) ([]studyCandidate, error) {
 	budget, err := projection.dailyPresetBudget(ctx, start, end)
 	if err != nil {
 		return nil, err
 	}
 	allowed, err := budget.selectCards(ctx, projection, len(results), reviewLimit, func(i int) (string, string, string) {
 		item := &results[i]
-		return item.Card.ID, item.EffectivePresetID, item.ReviewState.State
+		return item.cardID, item.presetID, item.state
 	})
 	if err != nil {
 		return nil, err
 	}
-	selected := make([]CardSearchResult, 0, len(results))
+	selected := make([]studyCandidate, 0, len(results))
 	for i, ok := range allowed {
 		if ok {
 			selected = append(selected, results[i])

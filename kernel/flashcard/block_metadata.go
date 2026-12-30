@@ -151,12 +151,51 @@ func validateBlockMetadata(values []BlockMetadata) error {
 
 // ReviewBlockMetadata 只取当前评分卡或会话成员引用的块。卡源不可用或缺少投影时返回空结果，交由完整刷新处理。
 func (projection *Projection) ReviewBlockMetadata(ctx context.Context, cardID, sessionID string) ([]BlockMetadata, error) {
-	scope := "c.id = ?"
-	id := cardID
 	if sessionID != "" {
-		scope = "c.id IN (SELECT card_id FROM session_cards WHERE session_id = ?)"
-		id = sessionID
+		return projection.reviewBlockMetadata(ctx, "c.id IN (SELECT card_id FROM session_cards WHERE session_id = ?)", sessionID)
 	}
+	return projection.reviewBlockMetadata(ctx, "c.id = ?", cardID)
+}
+
+// DueReviewBlockMetadata 返回全局普通复习可能用到的块。空切片表示没有到期卡，nil 表示需要完整刷新。
+// 选择题的动态干扰项可能来自未到期卡。候选范围超过一批时也直接走完整刷新，避免重复读取大量块。
+func (projection *Projection) DueReviewBlockMetadata(ctx context.Context, now int64) ([]BlockMetadata, error) {
+	const maxCandidates = 500
+	rows, err := projection.db.QueryContext(ctx, `SELECT rs.card_id, s.source_type FROM review_states rs
+		JOIN cards c ON c.id = rs.card_id
+		JOIN card_sources s ON s.id = c.source_id
+		WHERE rs.suspended = 0 AND rs.due <= ? AND COALESCE(rs.buried_until, 0) <= ?
+		  AND c.generation_status IN ('active', 'orphaned') AND s.status IN ('active', 'orphaned')
+		LIMIT ?`, now, now, maxCandidates+1)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var ids []string
+	for rows.Next() {
+		var cardID, sourceType string
+		if err = rows.Scan(&cardID, &sourceType); err != nil {
+			return nil, err
+		}
+		if sourceType == "choice" || len(ids) >= maxCandidates {
+			return nil, nil
+		}
+		ids = append(ids, cardID)
+	}
+	if err = rows.Err(); err != nil {
+		return nil, err
+	}
+	if len(ids) == 0 {
+		return []BlockMetadata{}, nil
+	}
+	data, err := json.Marshal(ids)
+	if err != nil {
+		return nil, err
+	}
+	return projection.reviewBlockMetadata(ctx, "c.id IN (SELECT value FROM json_each(?))", string(data))
+}
+
+func (projection *Projection) reviewBlockMetadata(ctx context.Context, scope, id string) ([]BlockMetadata, error) {
 	rows, err := projection.db.QueryContext(ctx, `SELECT ref.entity_id, COALESCE(m.notebook_id, ''), COALESCE(m.root_id, ''),
 		COALESCE(m.path, ''), COALESCE(m.h_path, ''), COALESCE(content.content, ''),
 		s.status = 'active' AND c.generation_status = 'active' AND COALESCE(a.available, 0) = 1

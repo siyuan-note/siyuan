@@ -322,7 +322,12 @@ func compileCardSearchFilter(query *QueryAST, options CardSearchOptions) ([]stri
 	}
 	if !options.IncludeConflicts {
 		conflict := unresolvedCardConflict(options.ForStudy || options.reviewSummary)
-		where = append(where, "NOT "+conflict.sql)
+		eligible := "NOT " + conflict.sql
+		if options.ForStudy {
+			// 卡包冲突由卡包成员查询处理。只有此类冲突时，避免每张候选卡都遍历全部冲突记录。
+			eligible = "(NOT EXISTS (SELECT 1 FROM entity_conflicts WHERE resolved = 0 AND entity_type <> 'reviewSet') OR " + eligible + ")"
+		}
+		where = append(where, eligible)
 		args = append(args, conflict.args...)
 	}
 	return where, args, nil

@@ -586,8 +586,12 @@ func ExportSystemLog() (zipPath string) {
 	if err := writeSystemGoroutineLog(exportFolder); err != nil {
 		logging.LogErrorf("export goroutine log failed: %s", err)
 	}
-	copyOptionalSystemLog(filepath.Join(util.TempDir, util.OperationStallLogName),
-		filepath.Join(exportFolder, util.OperationStallLogName), 0)
+	for _, name := range []string{util.OperationStallLogName, util.KernelCrashLogName} {
+		source := filepath.Join(util.TempDir, name)
+		if info, err := os.Lstat(source); err == nil && info.Mode().IsRegular() {
+			copyOptionalSystemLog(source, filepath.Join(exportFolder, name), 0)
+		}
+	}
 
 	appLog := filepath.Join(util.HomeDir, ".config", "siyuan", "app.log")
 	if gulu.File.IsExist(appLog) {

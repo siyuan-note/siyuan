@@ -5,6 +5,7 @@
 package util
 
 import (
+	"bytes"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -103,5 +104,72 @@ func TestUnlockWorkspacePreservesLockIdentity(t *testing.T) {
 	}
 	if ok, err := third.TryLock(); err != nil || !ok {
 		t.Fatalf("lock cannot be reused after handoff: %v, %v", ok, err)
+	}
+}
+
+func TestBootWorkspaceKernelCrashLog(t *testing.T) {
+	base := t.TempDir()
+	workspace := filepath.Join(base, "workspace")
+	if err := os.Mkdir(workspace, 0700); err != nil {
+		t.Fatal(err)
+	}
+	boot := func(crash bool) {
+		t.Helper()
+		command := exec.Command(os.Args[0], "-test.run=^TestBootHomeDirProcess$", "--",
+			"--home-dir="+filepath.Join(base, "home"), "--workspace="+workspace, "--wd="+base)
+		command.Env = append(os.Environ(), "SIYUAN_TEST_BOOT_HOME="+filepath.Join(base, "system-home"), "GOTRACEBACK=single")
+		if crash {
+			command.Env = append(command.Env, "SIYUAN_TEST_KERNEL_CRASH=1")
+		}
+		// 与 Electron 一样丢弃子进程的标准错误。
+		err := command.Run()
+		if crash {
+			if exit, ok := err.(*exec.ExitError); !ok || exit.ExitCode() != 2 {
+				t.Fatalf("expected kernel panic, got %v", err)
+			}
+		} else if err != nil {
+			t.Fatal(err)
+		}
+	}
+	log := filepath.Join(workspace, "temp", KernelCrashLogName)
+	boot(false)
+	if _, err := os.Stat(log); !os.IsNotExist(err) {
+		t.Fatalf("unexpected crash snapshot after clean boot: %v", err)
+	}
+	boot(true)
+	boot(false)
+	data, err := os.ReadFile(log)
+	if err != nil || !bytes.Contains(data, []byte("panic: test kernel crash")) ||
+		!bytes.Contains(data, []byte("TestBootHomeDirProcess.func")) {
+		t.Fatalf("missing crash reason or stack: %v, %q", err, data)
+	}
+	boot(false)
+	if next, err := os.ReadFile(log); err != nil || !bytes.Equal(next, data) {
+		t.Fatalf("clean boot discarded crash snapshot: %v", err)
+	}
+}
+
+func TestKernelCrashLogKeepsFailureHeader(t *testing.T) {
+	dir := t.TempDir()
+	if err := os.Mkdir(filepath.Join(dir, "os"), 0700); err != nil {
+		t.Fatal(err)
+	}
+	pending := filepath.Join(dir, kernelCrashPending)
+	if err := os.WriteFile(pending, []byte("fatal error: test"), 0600); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Truncate(pending, kernelCrashLimit+4096); err != nil {
+		t.Fatal(err)
+	}
+	info, err := os.Stat(pending)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err = saveKernelCrashLog(dir, pending, info); err != nil {
+		t.Fatal(err)
+	}
+	data, err := os.ReadFile(filepath.Join(dir, KernelCrashLogName))
+	if err != nil || !bytes.Contains(data, []byte("truncated: true\n\nfatal error: test")) || len(data) > kernelCrashLimit+128 {
+		t.Fatalf("unexpected crash snapshot: %v, size=%d", err, len(data))
 	}
 }

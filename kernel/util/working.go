@@ -154,6 +154,9 @@ func BootWithFlags(workspacePath, wdPath, port, readOnly, accessAuthCode, lang, 
 	// 工作空间仅允许被一个内核进程伺服
 	tryLockWorkspace()
 	clearWorkspaceStartupTemp()
+	if err := startKernelCrashLog(TempDir); err != nil {
+		logging.LogWarnf("enable kernel crash log failed: %s", err)
+	}
 
 	bootBanner := figure.NewColorFigure("SiYuan", "isometric3", "green", true)
 	logging.LogInfo("\n" + bootBanner.String())
@@ -717,6 +720,7 @@ func UnlockWorkspace() {
 		return
 	}
 
+	stopKernelCrashLog()
 	if err := WorkspaceLock.Unlock(); err != nil {
 		logging.LogErrorf("unlock workspace [%s] failed: %s", WorkspaceDir, err)
 		return

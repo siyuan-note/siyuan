@@ -44,6 +44,8 @@ func TestIsForbiddenAbsPath(t *testing.T) {
 		{"notebook conf", filepath.Join("data", "20210808180117-6v0mkxr", ".siyuan", "conf.json")},
 		{"notebook sort", filepath.Join("data", "20210808180117-6v0mkxr", ".siyuan", "sort.json")},
 		{"log", filepath.Join("temp", "siyuan.log")},
+		{"kernel crash", filepath.Join("temp", KernelCrashLogName)},
+		{"pending kernel crash", filepath.Join("temp", kernelCrashPending)},
 	}
 	for _, c := range cases {
 		abs := filepath.Join(tmpWorkspace, c.rel)

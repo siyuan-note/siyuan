@@ -117,6 +117,9 @@ func (store *Store) applyLocked(ctx context.Context, operationID string, changes
 	if err = store.projection.ValidateChanges(ctx, normalizedChanges); err != nil {
 		return OperationBatch{}, fmt.Errorf("validate flashcard changes: %w", err)
 	}
+	if err = ctx.Err(); err != nil {
+		return OperationBatch{}, err
+	}
 	batch, persisted, err := store.journal.Append(operationID, normalizedChanges)
 	if err != nil {
 		if persisted {
@@ -124,7 +127,8 @@ func (store *Store) applyLocked(ctx context.Context, operationID string, changes
 		}
 		return OperationBatch{}, err
 	}
-	if err = store.projection.ApplyBatch(ctx, batch); err != nil {
+	// 权威日志已落盘，必须完成投影更新。请求超时不应使其他读写正在使用的存储失效。
+	if err = store.projection.ApplyBatch(context.WithoutCancel(ctx), batch); err != nil {
 		return batch, store.invalidateLocked(fmt.Errorf("apply flashcard projection: %w", err))
 	}
 	return batch, nil
@@ -141,11 +145,14 @@ func (store *Store) findAppliedOperation(ctx context.Context, operationID string
 }
 
 func (store *Store) findAppliedOperationLocked(ctx context.Context, operationID string) (OperationBatch, bool, error) {
+	if err := ctx.Err(); err != nil {
+		return OperationBatch{}, false, err
+	}
 	existing, found := store.journal.FindOperation(operationID)
 	if !found {
 		return OperationBatch{}, false, nil
 	}
-	if err := store.projection.ApplyBatch(ctx, existing); err != nil {
+	if err := store.projection.ApplyBatch(context.WithoutCancel(ctx), existing); err != nil {
 		return OperationBatch{}, false, store.invalidateLocked(
 			fmt.Errorf("apply existing flashcard projection: %w", err))
 	}

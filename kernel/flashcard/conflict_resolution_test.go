@@ -11,7 +11,52 @@ import (
 	"errors"
 	"slices"
 	"testing"
+	"time"
 )
+
+func TestResolveConflictKeepsProjectionOpenOnRequestCancellation(t *testing.T) {
+	ctx := t.Context()
+	store := newGenerationTestStore(t, ctx)
+	defer store.Close()
+	setupQueryFixtures(t, ctx, store, 1786431600000)
+	const id = "set-cancel"
+	for i, operation := range []string{"left", "right"} {
+		revision, err := NewOperationEntityRevision(operation, EntityReviewSet, id, nil, int64(i+1), false,
+			ReviewSet{ID: id, Name: operation, DefaultReviewMode: "normal"})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if _, err = store.Apply(ctx, operation, []Change{{Kind: RecordEntityRevision, Revision: &revision}}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	request := ConflictResolutionRequest{OperationID: "resolve", EntityType: EntityReviewSet, EntityID: id,
+		SelectedRevision: OperationRevisionID("left", EntityReviewSet, id), ResolvedAt: 3}
+	projection := store.Projection()
+	// 在预检结束、日志写入期间取消请求，模拟前端超时，此时其他请求仍持有原投影。
+	save, cancel := context.WithCancel(ctx)
+	defer cancel()
+	store.journal.now = func() time.Time {
+		cancel()
+		return time.Now()
+	}
+	merged, err := store.ResolveEntityConflict(save, request)
+	if _, queryErr := projection.SourceValidationBlocks(ctx, []string{"source-query-2"}); queryErr != nil {
+		t.Fatalf("source validation failed after cancellation: %v (merge error: %v)", queryErr, err)
+	}
+	if err != nil || save.Err() == nil {
+		t.Fatalf("merge did not finish after cancellation: %v", err)
+	}
+	if conflicts, err := projection.ListEntityConflicts(ctx, 1, id); err != nil || len(conflicts) != 0 {
+		t.Fatalf("conflict still listed: %v, %v", conflicts, err)
+	}
+	if _, err = store.ResolveEntityConflict(save, request); !errors.Is(err, context.Canceled) {
+		t.Fatalf("canceled retry returned %v", err)
+	}
+	if retry, err := store.ResolveEntityConflict(ctx, request); err != nil || retry.RevisionID != merged.RevisionID {
+		t.Fatalf("retry did not return the persisted merge: %v, %v", retry, err)
+	}
+}
 
 func TestResolveCardSourceReferenceConflictPreservesIdenticalBranches(t *testing.T) {
 	for _, tc := range []struct {

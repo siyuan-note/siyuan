@@ -4496,6 +4496,7 @@
 		"509": "Önceki sürümlerin dosya kayıtları doğrulanıyor %v/%v",
 		"510": "Senkronizasyon verileri doğrulanamadı",
 		"511": "Çok fazla istek gönderildi. Daha sonra tekrar deneyin veya eşzamanlı istek sayısını azaltın",
-		"512": "Bilgi kartları kontrol edilirken not defteri dosyaları değişti. Lütfen tekrar deneyin"
+		"512": "Bilgi kartları kontrol edilirken not defteri dosyaları değişti. Lütfen tekrar deneyin",
+		"513": "Bulutta eksik veriler olduğundan bazı eski sürümler yerel geçmişe kaydedilemedi"
 	}
 }

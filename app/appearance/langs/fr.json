@@ -4496,6 +4496,7 @@
 		"509": "Vérification des enregistrements de fichiers des versions précédentes %v/%v",
 		"510": "Échec de la vérification des données de synchronisation",
 		"511": "Trop de requêtes. Réessayez plus tard ou réduisez le nombre de requêtes simultanées",
-		"512": "Des fichiers du carnet ont changé pendant la vérification des cartes mémoire. Veuillez réessayer"
+		"512": "Des fichiers du carnet ont changé pendant la vérification des cartes mémoire. Veuillez réessayer",
+		"513": "Certaines versions antérieures n’ont pas pu être enregistrées dans l’historique local, car des données manquent dans le cloud"
 	}
 }

@@ -2485,9 +2485,15 @@ func syncIndexedRepo(repo *dejavu.Repo, exit, byHand bool, start time.Time, inde
 	}
 
 	resetAutoSyncErrors()
-	msg := fmt.Sprintf(Conf.Language(150), trafficStat.UploadFileCount, trafficStat.DownloadFileCount, trafficStat.UploadChunkCount, trafficStat.DownloadChunkCount, humanize.BytesCustomCeil(uint64(trafficStat.UploadBytes), 2), humanize.BytesCustomCeil(uint64(trafficStat.DownloadBytes+trafficStat.PeerDownloadBytes), 2))
-	msg = appendLANSyncTrafficStat(msg, trafficStat)
+	msg, historyNotice := syncMergeStat(trafficStat, mergeResult)
 	UpdateSyncConf(func(s *conf.Sync) { s.Stat = msg })
+	// 仅修复云端快照时工作区可能没有变化，仍需告知用户有旧版本未能归档。
+	if !exit && historyNotice != "" {
+		go func() {
+			util.WaitForUILoaded()
+			util.PushMsg(historyNotice, 10000)
+		}()
+	}
 
 	calcPetalDiff(beforeSyncPetals, mergeResult)
 	postProcessStart := time.Now()
@@ -3147,6 +3153,16 @@ func archiveSyncedBoxResidual(boxDirPath, historyPath string) error {
 		return nil
 	}
 	return os.Rename(boxDirPath, historyPath)
+}
+
+func syncMergeStat(traffic *dejavu.TrafficStat, merge *dejavu.MergeResult) (message, historyNotice string) {
+	message = fmt.Sprintf(Conf.Language(150), traffic.UploadFileCount, traffic.DownloadFileCount, traffic.UploadChunkCount, traffic.DownloadChunkCount,
+		humanize.BytesCustomCeil(uint64(traffic.UploadBytes), 2), humanize.BytesCustomCeil(uint64(traffic.DownloadBytes+traffic.PeerDownloadBytes), 2))
+	if merge.IncompleteHistory {
+		historyNotice = Conf.Language(513)
+		message += "<br>&emsp;" + historyNotice
+	}
+	return appendLANSyncTrafficStat(message, traffic), historyNotice
 }
 
 func appendLANSyncTrafficStat(message string, trafficStat *dejavu.TrafficStat) string {

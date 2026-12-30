@@ -4496,6 +4496,7 @@
 		"509": "Verificando registros de archivos de versiones anteriores %v/%v",
 		"510": "No se pudieron verificar los datos de sincronización",
 		"511": "Demasiadas solicitudes. Inténtalo más tarde o reduce el número de solicitudes simultáneas",
-		"512": "Los archivos del cuaderno cambiaron durante la comprobación de las tarjetas. Vuelve a intentarlo"
+		"512": "Los archivos del cuaderno cambiaron durante la comprobación de las tarjetas. Vuelve a intentarlo",
+		"513": "No se pudieron guardar algunas versiones anteriores en el historial local porque faltan datos en la nube"
 	}
 }

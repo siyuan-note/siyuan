@@ -4496,6 +4496,7 @@
 		"509": "Provera zapisa o datotekama iz ranijih verzija %v/%v",
 		"510": "Provera podataka za sinhronizaciju nije uspela",
 		"511": "Previše zahteva. Pokušajte ponovo kasnije ili smanjite broj istovremenih zahteva",
-		"512": "Датотеке свеске су промењене током провере картица. Покушајте поново"
+		"512": "Датотеке свеске су промењене током провере картица. Покушајте поново",
+		"513": "Неке старије верзије нису могле да се сачувају у локалној историји јер недостају подаци у облаку"
 	}
 }

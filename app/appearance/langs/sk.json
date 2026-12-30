@@ -4496,6 +4496,7 @@
 		"509": "Overujú sa záznamy súborov zo starších verzií %v/%v",
 		"510": "Overenie údajov synchronizácie zlyhalo",
 		"511": "Príliš veľa požiadaviek. Skúste to znova neskôr alebo znížte počet súbežných požiadaviek",
-		"512": "Počas kontroly kartičiek sa zmenili súbory zápisníka. Skúste to znova"
+		"512": "Počas kontroly kartičiek sa zmenili súbory zápisníka. Skúste to znova",
+		"513": "Niektoré staršie verzie sa nepodarilo uložiť do miestnej histórie, pretože v cloude chýbajú údaje"
 	}
 }

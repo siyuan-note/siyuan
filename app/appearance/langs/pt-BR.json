@@ -4496,6 +4496,7 @@
 		"509": "Verificando registros de arquivos de versões anteriores %v/%v",
 		"510": "Falha na verificação dos dados de sincronização",
 		"511": "Muitas solicitações. Tente novamente mais tarde ou reduza o número de solicitações simultâneas",
-		"512": "Os arquivos do caderno foram alterados durante a verificação dos cartões. Tente novamente"
+		"512": "Os arquivos do caderno foram alterados durante a verificação dos cartões. Tente novamente",
+		"513": "Não foi possível salvar algumas versões anteriores no histórico local porque faltam dados na nuvem"
 	}
 }

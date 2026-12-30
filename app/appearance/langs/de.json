@@ -4496,6 +4496,7 @@
 		"509": "Alte Dateieinträge werden geprüft %v/%v",
 		"510": "Überprüfung der Synchronisierungsdaten fehlgeschlagen",
 		"511": "Zu viele Anfragen. Versuchen Sie es später erneut oder reduzieren Sie die Anzahl gleichzeitiger Anfragen",
-		"512": "Während der Karteikartenprüfung wurden Notizbuchdateien geändert. Bitte versuche es erneut"
+		"512": "Während der Karteikartenprüfung wurden Notizbuchdateien geändert. Bitte versuche es erneut",
+		"513": "Einige ältere Versionen konnten wegen fehlender Daten in der Cloud nicht im lokalen Verlauf gespeichert werden"
 	}
 }

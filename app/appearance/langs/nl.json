@@ -4496,6 +4496,7 @@
 		"509": "Bestandsgegevens van eerdere versies controleren %v/%v",
 		"510": "Verificatie van synchronisatiegegevens mislukt",
 		"511": "Te veel verzoeken. Probeer het later opnieuw of verlaag het aantal gelijktijdige verzoeken",
-		"512": "Tijdens de controle van de leerkaarten zijn bestanden in het notitieboek gewijzigd. Probeer het opnieuw"
+		"512": "Tijdens de controle van de leerkaarten zijn bestanden in het notitieboek gewijzigd. Probeer het opnieuw",
+		"513": "Sommige oudere versies konden niet in de lokale geschiedenis worden opgeslagen omdat er gegevens in de cloud ontbreken"
 	}
 }

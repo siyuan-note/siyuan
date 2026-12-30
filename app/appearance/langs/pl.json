@@ -4496,6 +4496,7 @@
 		"509": "Weryfikowanie wpisów plików z poprzednich wersji %v/%v",
 		"510": "Nie udało się zweryfikować danych synchronizacji",
 		"511": "Zbyt wiele żądań. Spróbuj ponownie później lub zmniejsz liczbę jednoczesnych żądań",
-		"512": "Podczas sprawdzania fiszek zmieniły się pliki notatnika. Spróbuj ponownie"
+		"512": "Podczas sprawdzania fiszek zmieniły się pliki notatnika. Spróbuj ponownie",
+		"513": "Nie udało się zapisać niektórych starszych wersji w historii lokalnej z powodu brakujących danych w chmurze"
 	}
 }

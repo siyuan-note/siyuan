@@ -4496,6 +4496,7 @@
 		"509": "Verifierar filposter från tidigare versioner %v/%v",
 		"510": "Det gick inte att verifiera synkroniseringsdata",
 		"511": "För många förfrågningar. Försök igen senare eller minska antalet samtidiga förfrågningar",
-		"512": "Filer i anteckningsboken ändrades medan minneskorten kontrollerades. Försök igen"
+		"512": "Filer i anteckningsboken ändrades medan minneskorten kontrollerades. Försök igen",
+		"513": "Vissa äldre versioner kunde inte sparas i den lokala historiken eftersom det saknas data i molnet"
 	}
 }

@@ -4496,6 +4496,7 @@
 		"509": "Đang xác minh bản ghi tệp từ các phiên bản trước %v/%v",
 		"510": "Không thể xác minh dữ liệu đồng bộ",
 		"511": "Quá nhiều yêu cầu. Hãy thử lại sau hoặc giảm số yêu cầu đồng thời",
-		"512": "Các tệp sổ tay đã thay đổi trong khi kiểm tra thẻ ghi nhớ. Vui lòng thử lại"
+		"512": "Các tệp sổ tay đã thay đổi trong khi kiểm tra thẻ ghi nhớ. Vui lòng thử lại",
+		"513": "Không thể lưu một số phiên bản cũ vào lịch sử cục bộ vì thiếu dữ liệu trên đám mây"
 	}
 }

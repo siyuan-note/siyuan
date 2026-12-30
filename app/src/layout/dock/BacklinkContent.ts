@@ -914,6 +914,15 @@ export class BacklinkContent extends Model {
         }).element);
         if (type === "sort") {
             window.siyuan.menus.menu.append(new MenuItem({type: "separator"}).element);
+            for (const [mode, label] of [["7", window.siyuan.languages.refCountASC], ["8", window.siyuan.languages.refCountDESC]]) {
+                window.siyuan.menus.menu.append(new MenuItem({
+                    label,
+                    iconHTML: "",
+                    checked: !globalSort && sort === mode,
+                    click: () => clickEvent(mode),
+                }).element);
+            }
+            window.siyuan.menus.menu.append(new MenuItem({type: "separator"}).element);
             window.siyuan.menus.menu.append(new MenuItem({
                 type: "readonly",
                 iconHTML: "",

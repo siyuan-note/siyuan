@@ -849,6 +849,8 @@ var GetBacklinkDoc = define[BacklinkDocumentRequest, BacklinkContextData]("getBa
 
 // 提及数量提示使用可选请求头 X-SiYuan-App-ID 定向；无标识时广播，发布读者不发送提示。
 // 可选 sourceFilter.database 按单个数据库的字段筛选反链及数量，不影响提及或数据库原视图。
+// sort 默认按更新时间降序。"7" 和 "8" 分别按筛选后每篇文档的反链条目数升序和降序排列，同数按名称升序。
+// 全部来源沿用反链去重和父块合并规则。引用数排序不适用于提及的 mSort，也不改变文档内的引用顺序。
 // 发布读者无法访问目标块时返回空列表、空笔记本 ID 和零计数。
 // GetBacklink2 的发布读者筛选只匹配读者可见的内容。
 var GetBacklink2 = define[BacklinkListRequest, BacklinkListData]("getBacklink2", "/api/ref/getBacklink2", AuthenticatedAccess, JSONBody, ResponseOptions{AdditionalCodes: []int{1}, DataOnError: true}, "POST")

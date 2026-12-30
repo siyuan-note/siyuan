@@ -172,6 +172,75 @@ func TestTagReferenceMixedBlock(t *testing.T) {
 	}
 }
 
+func TestBacklinkDocumentRefCountSort(t *testing.T) {
+	f := setupPreRef(t)
+	Conf.Search.Store(conf.NewSearch())
+	target := addFileOperationTestDoc(t, f, ast.NewNodeID(), "Topic", false)
+	if err := writeTreeUpsertQueue(target); err != nil {
+		t.Fatal(err)
+	}
+	key, _ := treenode.NewPreRefKey(f.box.ID, "document", "Topic")
+	for _, doc := range []struct {
+		name string
+		refs []string
+	}{
+		{"Alpha", []string{"block", "tag"}},
+		{"Beta", []string{"block", "block", "tag"}},
+		{"Gamma", []string{"both", "tag", "tag"}},
+	} {
+		tree := addFileOperationTestDoc(t, f, ast.NewNodeID(), doc.name, false)
+		for _, kind := range doc.refs {
+			p := treenode.NewParagraph(ast.NewNodeID())
+			p.AppendChild(&ast.Node{Type: ast.NodeText, Tokens: []byte("See ")})
+			if kind != "tag" {
+				mark := preRefMark(key, "")
+				replacePreRef(mark, target.ID, "Topic")
+				p.AppendChild(mark)
+			}
+			if kind != "block" {
+				mark := preRefMark(key, "")
+				mark.TextMarkType = "tag pre-block-ref"
+				replacePreRef(mark, target.ID, "Topic")
+				p.AppendChild(mark)
+			}
+			tree.Root.AppendChild(p)
+		}
+		if err := writeTreeUpsertQueue(tree); err != nil {
+			t.Fatal(err)
+		}
+		treenode.UpsertBlockTree(tree)
+	}
+	sql.FlushQueue()
+
+	// Gamma 的首段同时包含两种引用，在全部来源下仍只计一个条目。
+	for _, id := range []string{target.ID, "tag:Topic"} {
+		for _, tc := range []struct {
+			kind   string
+			mode   int
+			names  string
+			counts [3]int
+		}{
+			{"", util.SortModeRefCountASC, "Alpha,Beta,Gamma", [3]int{2, 3, 3}},
+			{"", util.SortModeRefCountDESC, "Beta,Gamma,Alpha", [3]int{3, 3, 2}},
+			{"block", util.SortModeRefCountASC, "Alpha,Gamma,Beta", [3]int{1, 1, 2}},
+			{"block", util.SortModeRefCountDESC, "Beta,Alpha,Gamma", [3]int{2, 1, 1}},
+			{"tag", util.SortModeRefCountASC, "Alpha,Beta,Gamma", [3]int{1, 1, 3}},
+			{"tag", util.SortModeRefCountDESC, "Gamma,Alpha,Beta", [3]int{3, 1, 1}},
+		} {
+			filter := &BacklinkSourceFilter{ReferenceKind: tc.kind}
+			_, paths, _, _, _ := GetBacklink2InBoxWithOptions(id, "", "", tc.mode, 0, false, "", filter, false, true)
+			if len(paths) != 3 {
+				t.Fatalf("%s %q sort %d: got %d documents", id, tc.kind, tc.mode, len(paths))
+			}
+			names := strings.Join([]string{paths[0].Name, paths[1].Name, paths[2].Name}, ",")
+			counts := [3]int{paths[0].Count, paths[1].Count, paths[2].Count}
+			if names != tc.names || counts != tc.counts {
+				t.Fatalf("%s %q sort %d: got %s %v, want %s %v", id, tc.kind, tc.mode, names, counts, tc.names, tc.counts)
+			}
+		}
+	}
+}
+
 func TestTagReferenceGraph(t *testing.T) {
 	var nodes []*GraphNode
 	var links []*GraphLink

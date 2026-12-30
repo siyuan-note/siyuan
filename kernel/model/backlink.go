@@ -704,6 +704,21 @@ func getBacklink2InBox(id, keyword, mentionKeyword string, sortMode, mentionSort
 			return util.NaturalCompare(backlinks[j].Name, backlinks[i].Name)
 		case util.SortModeAlphanumASC:
 			return util.NaturalCompare(backlinks[i].Name, backlinks[j].Name)
+		case util.SortModeRefCountASC, util.SortModeRefCountDESC:
+			left, right := backlinks[i], backlinks[j]
+			if left.Count != right.Count {
+				if sortMode == util.SortModeRefCountASC {
+					return left.Count < right.Count
+				}
+				return left.Count > right.Count
+			}
+			// 名称等价时 PinYinCompare 双向均返回 true，沿用下方的文档 ID 顺序。
+			if !util.PinYinCompare(left.Name, right.Name) {
+				return false
+			}
+			if !util.PinYinCompare(right.Name, left.Name) {
+				return true
+			}
 		}
 		return backlinks[i].ID > backlinks[j].ID
 	})

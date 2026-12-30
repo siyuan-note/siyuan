@@ -26,7 +26,7 @@ var RefTool = &Tool{
 			"action":  {Type: "string", Description: "Operation", Enum: []string{"backlinks", "mentions", "refresh"}},
 			"id":      {Type: "string", Description: "Block ID"},
 			"keyword": {Type: "string", Description: "Filter by keyword"},
-			"sort":    {Type: "number", Description: "Sort mode for backlinks and mentions: 0=updated-desc 1=updated-asc 2=created-desc 3=created-asc 4=name-desc 5=name-asc 6=alphanum-desc 7=alphanum-asc (default 0)"},
+			"sort":    {Type: "number", Description: "Document sort for backlinks and mentions: 0=name-asc (default) 1=name-desc 2=updated-asc 3=updated-desc 4=alphanum-asc 5=alphanum-desc 9=created-asc 10=created-desc. Backlinks only: 7=ref-count-asc 8=ref-count-desc."},
 		},
 		Required: []string{"action", "id"},
 	},

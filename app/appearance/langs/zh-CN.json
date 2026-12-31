@@ -1,4 +1,5 @@
 {
+	"tagReference": "标签引用",
 	"skipExitSyncTip": "跳过后，未同步的更改只保留在本机",
 	"flashcardBatchRemoveSources": "批量移除卡源",
 	"flashcardBatchPurgeSources": "批量永久删除卡源",

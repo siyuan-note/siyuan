@@ -1,4 +1,5 @@
 {
+	"tagReference": "مرجع وسم",
 	"skipExitSyncTip": "إذا تخطيت المزامنة، فستبقى التغييرات غير المتزامنة على هذا الجهاز فقط",
 	"flashcardBatchRemoveSources": "إزالة المصادر",
 	"flashcardBatchPurgeSources": "حذف المصادر نهائيًا",

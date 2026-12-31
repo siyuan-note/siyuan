@@ -1,4 +1,5 @@
 {
+	"tagReference": "Referencia de etiqueta",
 	"skipExitSyncTip": "Si omites la sincronización, los cambios sin sincronizar se conservarán solo en este dispositivo",
 	"flashcardBatchRemoveSources": "Retirar fuentes",
 	"flashcardBatchPurgeSources": "Eliminar fuentes definitivamente",

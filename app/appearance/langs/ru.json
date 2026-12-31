@@ -1,4 +1,5 @@
 {
+	"tagReference": "Ссылка через тег",
 	"skipExitSyncTip": "Если пропустить синхронизацию, несинхронизированные изменения останутся только на этом устройстве",
 	"flashcardBatchRemoveSources": "Убрать источники",
 	"flashcardBatchPurgeSources": "Удалить источники навсегда",

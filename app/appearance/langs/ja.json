@@ -1,4 +1,5 @@
 {
+	"tagReference": "タグ参照",
 	"skipExitSyncTip": "同期をスキップすると、未同期の変更はこの端末にのみ残ります",
 	"flashcardBatchRemoveSources": "カードソースを一括削除",
 	"flashcardBatchPurgeSources": "カードソースを一括で完全に削除",

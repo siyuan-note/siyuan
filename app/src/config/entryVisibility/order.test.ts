@@ -184,6 +184,7 @@ test("missing menu actions merge into saved orders while preserving plugin slots
         {path: "inline.text.more", added: ["cancelMerged", "pinTableHeaderColumn", "unpinTableHeaderColumn"]},
         {path: "inline.image", added: ["openBy"]},
         {path: "inline.tag", added: ["ref", "preBlockRef", "convertToRegularTag"]},
+        {path: "inline.ref.turnInto", added: ["tagReference"]},
         {path: "gutter.single.copy", added: ["copyMirror"]},
         {path: "gutter.single.blockEmbed", added: ["refPopover", "embedHeadingLevel", "embedBlockBreadcrumbParentPath"]},
         {path: "gutter.single.blockEmbed", added: ["separator_conversion", "convertToBlocks", "convertToReferences"]},

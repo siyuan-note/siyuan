@@ -262,10 +262,10 @@ const slashMenuBuiltinOrder = [
     "clearFontStyle",
 ];
 
-test("inline tag actions share the same configurable menu for references and pre-references", t => {
+test("inline tag and reference menus register the tag conversion actions", t => {
     const descriptor = Object.getOwnPropertyDescriptor(globalThis, "window");
     const languages = {ref: "Reference", preBlockRef: "Pre-reference", convertToRegularTag: "Convert to regular tag"};
-    Object.defineProperty(globalThis, "window", {configurable: true, value: {siyuan: {languages}}});
+    Object.defineProperty(globalThis, "window", {configurable: true, value: {siyuan: {languages: {...languages, tagReference: "Tag reference"}}}});
     t.after(() => {
         if (descriptor) {
             Object.defineProperty(globalThis, "window", descriptor);
@@ -273,6 +273,13 @@ test("inline tag actions share the same configurable menu for references and pre
             Reflect.deleteProperty(globalThis, "window");
         }
     });
+    const conversion = "inline.ref.turnInto";
+    const entry = getEntryCatalogNode(`${conversion}.tagReference`);
+    assert.equal(getEntryCatalogChildren(conversion).at(-1), entry);
+    assert.equal(getEntryParentPath(`${conversion}.tagReference`), conversion);
+    assert.equal(entry.type, "entry");
+    assert.equal(entry.simple, true);
+    assert.equal(entry.label(), "Tag reference");
     const path = "inline.tag";
     assert.deepEqual(getEntryCatalogChildren(path).map(item => item.key), [
         "tag", "separator_1", "search", "backlinks", "ref", "preBlockRef", "rename", "separator_2",

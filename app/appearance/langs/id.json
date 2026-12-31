@@ -1,4 +1,5 @@
 {
+	"tagReference": "Referensi tag",
 	"skipExitSyncTip": "Jika Anda melewati sinkronisasi, perubahan yang belum disinkronkan hanya akan tersimpan di perangkat ini",
 	"flashcardBatchRemoveSources": "Hapus sumber",
 	"flashcardBatchPurgeSources": "Hapus sumber secara permanen",

@@ -1,4 +1,5 @@
 {
+	"tagReference": "Référence par étiquette",
 	"skipExitSyncTip": "Si vous ignorez la synchronisation, les modifications non synchronisées resteront uniquement sur cet appareil",
 	"flashcardBatchRemoveSources": "Retirer les sources",
 	"flashcardBatchPurgeSources": "Supprimer définitivement les sources",

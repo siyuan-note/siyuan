@@ -1,4 +1,5 @@
 {
+	"tagReference": "Референца преко ознаке",
 	"skipExitSyncTip": "Ако прескочите синхронизацију, несинхронизоване измене ће остати само на овом уређају",
 	"flashcardBatchRemoveSources": "Уклони изворе",
 	"flashcardBatchPurgeSources": "Трајно избриши изворе",

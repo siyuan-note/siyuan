@@ -444,8 +444,11 @@ export const refMenu = (protyle: IProtyle, element: HTMLElement) => {
                         // 不能使用 textContent，否则 < 会变为 &lt;
                         element.innerHTML = escapeHtmlTextAndAttr(inputElement.value).trim() || refBlockId;
                     } else {
+                        const type = element.dataset.type;
                         fetchPost("/api/block/getRefText", {id: refBlockId}, (response) => {
-                            element.innerHTML = sanitizeKernelHTML(response.data);
+                            if (element.dataset.type === type && element.dataset.id === refBlockId && !inputElement.value) {
+                                element.innerHTML = sanitizeKernelHTML(response.data);
+                            }
                         });
                     }
                     element.setAttribute("data-subtype", inputElement.value ? "s" : "d");
@@ -709,11 +712,43 @@ export const refMenu = (protyle: IProtyle, element: HTMLElement) => {
                 }))
             });
         }
+        const canConvertToTag = () => !protyle.disabled && !protyle.lite && protyle.notebookId &&
+            !isEncryptedBox(protyle.notebookId) && refBlockId && element.dataset.id === refBlockId &&
+            element.matches('span[data-type~="block-ref"]:not([data-type~="tag"])') &&
+            protyle.wysiwyg.element.contains(nodeElement) && nodeElement.contains(element);
         window.siyuan.menus.menu.append(new MenuItem({
             id: "turnInto",
             label: window.siyuan.languages.turnInto,
             icon: "iconTurnInto",
-            submenu
+            submenu,
+            loadSubmenu: canConvertToTag() ? async () => {
+                const response = await fetchSyncPost("/api/block/getBlockInfo", {id: refBlockId}, undefined, false).catch((): undefined => undefined);
+                if (response?.code !== 0 || !response.data) {
+                    return submenu;
+                }
+                const {box, rootID, rootTitle, rootTitleEmpty} = response.data;
+                if (!box || isEncryptedBox(box) || rootID !== refBlockId || rootTitleEmpty || !rootTitle?.trim() || !canConvertToTag()) {
+                    return submenu;
+                }
+                return submenu.concat({
+                    id: "tagReference",
+                    iconHTML: "",
+                    label: window.siyuan.languages.tagReference,
+                    click() {
+                        if (!canConvertToTag()) {
+                            return;
+                        }
+                        // 沿用已选文档 ID 和完整标题，避免按同名标签重新匹配。关闭菜单时与锚文本编辑一起提交。
+                        element.dataset.type = element.dataset.type.replace("block-ref", "tag block-ref");
+                        element.dataset.subtype = "d";
+                        element.textContent = rootTitle;
+                        normalizeSemanticInlineElement(element);
+                        protyle.toolbar.range.selectNodeContents(element);
+                        protyle.toolbar.range.collapse(false);
+                        focusByRange(protyle.toolbar.range);
+                    }
+                });
+            } : undefined,
         }).element);
     }
     window.siyuan.menus.menu.append(new MenuItem({

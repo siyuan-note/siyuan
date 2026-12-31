@@ -7,7 +7,7 @@
 		"id": "20240530101000-xc13cm6",
 		"title": "ブックマークとタグ",
 		"type": "doc",
-		"updated": "20261229180145"
+		"updated": "20261231210251"
 	},
 	"Children": [
 		{
@@ -609,6 +609,47 @@
 				{
 					"Type": "NodeText",
 					"Data": "同名の文書が複数ある場合は事前参照パネルで参照先を選びます。同じグループのそのタグの事前参照がすべて対象です。通常の事前参照は別に処理されます。"
+				}
+			]
+		},
+		{
+			"ID": "20261231210251-hx4nnaj",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261231210251-hx4nnaj",
+				"updated": "20261231210251"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "1 か所だけタグの参照先を指定するには、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "[["
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を入力して文書を検索し、参照を挿入します。その参照のメニューで "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "変換"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "タグ参照"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選びます。この参照だけがタグになり、参照先は変わりません。独自のアンカーテキストは文書のタイトル全文に置き換わります。"
 				}
 			]
 		},

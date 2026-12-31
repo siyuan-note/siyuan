@@ -820,7 +820,7 @@ func netAssets2LocalAssets0(tree *parse.Tree, onlyImg bool, originalURL string, 
 					displayU = util.TruncateUTF8Bytes(displayU, 64) + "..."
 				}
 
-				util.PushUpdateMsg(msgId, fmt.Sprintf(Conf.Language(119), displayU), 15000)
+				util.PushUpdateMsg(msgId, fmt.Sprintf(Conf.Language(119), html.EscapeHTMLStr(displayU)), 15000)
 				request := browserClient.R()
 				request.SetRetryCount(1).SetRetryFixedInterval(3 * time.Second)
 				if "" != originalURL {

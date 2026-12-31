@@ -19,7 +19,6 @@ const cases = async (source: string, styles: string[], themes: string[], notific
         sessionStorage: {setItem: session.set.bind(session), getItem: session.get.bind(session), removeItem: session.delete.bind(session)},
         genUUID: () => "test-message", Constants: {SIYUAN_VERSION: "test"}, progressLoading: () => {},
         getHostCapabilities: () => ({remoteKernel: !ownsKernel, ownsKernel, importExport: ownsKernel}),
-        sanitizeKernelHTML: (value: string) => value,
         fetchPost: (url: string, data: {version: string}, callback: () => void) => {
             check.equal(url, "/api/system/downloadUpdate");
             check.deepEqual(data, {version: "99.0.0-alpha.1"});
@@ -49,12 +48,13 @@ const cases = async (source: string, styles: string[], themes: string[], notific
         ...Object.values(dependencies), (name: string) => {check.equal(name, "./repoNotice"); return repo;});
     window.siyuan = {zIndex: 0, languages: {...repoLang, rollbackCompleted: "Rollback completed", close: "Close"},
         ws: {}, config: {lang: "zh-CN", system: {workspaceDir: "/notes"}}} as unknown as typeof window.siyuan;
+    window.DOMPurify = {sanitize: (value: string) => value.replace("<discard>", "")} as typeof window.DOMPurify;
     const message = document.createElement("div");
     message.id = "message";
     document.body.append(message);
     const startup = 'Startup <button class="caller-notice-action b3-button">Continue</button> then finish';
     const startupError = "Startup error <button>Retry</button> or reopen";
-    api.showMessage(startup, -1, "info", "startup");
+    api.showMessage("<discard>" + startup, -1, "info", "startup");
     api.showMessage(startupError, 0, "error", "startup-error");
     api.showMessage(notifications[0], -1, "info", "startup-actions");
     api.showMessage("Short status", 0, "error", "repo", "80;490;all;SiYuan");

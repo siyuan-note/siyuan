@@ -1,6 +1,7 @@
 import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
+import {escapeAttr, escapeHtml, escapeHtmlTextAndAttr} from "../util/escape";
 import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 import type {Node} from "../testSupport/typescript.mjs";
 
@@ -73,7 +74,7 @@ test("notebook recovery renders a native button in a visible history row", () =>
     const element = {innerHTML: "", setAttribute() {}};
     const dependencies = {
         window: {siyuan: {languages: {rollback: "Rollback"}}},
-        escapeHtml: (text: string) => text,
+        escapeHtml, escapeHtmlTextAndAttr,
         fetchPost: (_url: string, _request: unknown, callback: (response: unknown) => void) =>
             callback({data: {histories: [{hCreated: "now", items: [{path: "history/notebook", title: "Notebook"}]}]}}),
     };
@@ -164,4 +165,12 @@ test("mobile snapshot memo only reports success after the API accepts the save",
     created = true;
     assert.equal(await options.onConfirm("memo", dialog), true);
     assert.equal(refreshed, 1);
+});
+
+test("asset history keeps the complete path in one attribute", () => {
+    const deps = {window: {siyuan: {languages: {}}}, escapeAttr, escapeHtml, escapeHtmlTextAndAttr};
+    const render = new Function(...Object.keys(deps), extract("renderHistoryItems") + "\nreturn renderHistoryItems;")(...Object.values(deps));
+    const path = '/assets/a"&b.png';
+    const html = render([{op: "clean", title: "image", path}], "1", {type: 2, op: "all"});
+    assert.ok(html.includes('data-path="/assets/a&quot;&amp;b.png"'));
 });

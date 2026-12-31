@@ -1,6 +1,6 @@
 import {genUUID} from "../util/genID";
 import {Constants} from "../constants";
-import {getHostCapabilities, sanitizeKernelHTML} from "../util/hostCapabilities";
+import {getHostCapabilities} from "../util/hostCapabilities";
 import {progressLoading} from "./progress";
 import {fetchPost} from "../util/fetch";
 
@@ -91,7 +91,7 @@ export const showMessage = (message: string, timeout = 6000, type = "info", mess
         timeout = Number.isFinite(timeout) ? Math.max(-1, Math.min(Math.trunc(timeout), 2147483647)) : 6000;
         type = type === "error" ? "error" : "info";
     }
-    let safeMessage = sanitizeKernelHTML(message);
+    let safeMessage = window.DOMPurify.sanitize(String(message));
     if (messageId === "update-notify" && !getHostCapabilities().ownsKernel) {
         const template = document.createElement("template");
         template.innerHTML = safeMessage;

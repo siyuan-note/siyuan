@@ -91,8 +91,11 @@ func globalBacklinkSnapshotGet(query GlobalBacklinkQuery, token string, accessib
 	}
 	checked := map[string]bool{}
 	for _, item := range snapshot.items {
+		if accessible != nil && !accessible(item.ID) {
+			return nil
+		}
 		if !checked[item.RootID] {
-			if !accessible(item.RootID) || treenode.GetBlockTreeInBox(item.RootID, query.Notebook) == nil {
+			if (accessible != nil && !accessible(item.RootID)) || treenode.GetBlockTreeInBox(item.RootID, query.Notebook) == nil {
 				return nil
 			}
 			checked[item.RootID] = true
@@ -167,6 +170,9 @@ func collectGlobalBacklinks(query GlobalBacklinkQuery, accessible func(string) b
 		return []*GlobalBacklinkItem{}, nil
 	}
 	refs := backlinkReferences(query.ID, query.ContainChildren, query.Notebook, query.ForPublish, query.SourceFilter)
+	if query.ForPublish {
+		refs = accessibleBacklinkRefs(refs, accessible)
+	}
 	targets := map[string]map[string]bool{}
 	var ids []string
 	for _, ref := range refs {
@@ -180,7 +186,7 @@ func collectGlobalBacklinks(query GlobalBacklinkQuery, accessible func(string) b
 	contents := map[string]string{}
 	for start := 0; start < len(ids); start += 512 {
 		for _, block := range sql.GetBlocksInBox(ids[start:min(start+512, len(ids))], query.Notebook) {
-			if block != nil && accessible(block.RootID) {
+			if block != nil && (accessible == nil || accessible(block.RootID)) {
 				value := fromSQLBlock(block, "", 0)
 				if matchBacklinkKeyword(value, strings.Fields(query.Keyword), !query.ForPublish) {
 					blocks = append(blocks, value)
@@ -337,7 +343,7 @@ func GetGlobalBacklinkContexts(query GlobalBacklinkQuery, token string, ids []st
 		renderID := id
 		originalRefBlockIDs := map[string]string{}
 		if node.Type == ast.NodeParagraph {
-			for _, mapping := range buildBacklinkParentMappingsWithDocumentGrouping([]*Block{fromSQLBlock(block, "", 0)}, query.Notebook, true) {
+			for _, mapping := range buildBacklinkParentMappingsWithAccess([]*Block{fromSQLBlock(block, "", 0)}, query.Notebook, true, accessible) {
 				if mapping.refBlock.ID == id {
 					renderID = mapping.parent.ID
 					originalRefBlockIDs[renderID] = id
@@ -355,18 +361,23 @@ func GetGlobalBacklinkContexts(query GlobalBacklinkQuery, token string, ids []st
 			if avTargets, cached = avTargetsByRoot[location.RootID]; !cached {
 				if !avRefsLoaded {
 					avRefs = backlinkReferences(query.ID, query.ContainChildren, query.Notebook, query.ForPublish, query.SourceFilter)
+					avRefs = accessibleBacklinkRefs(avRefs, accessible)
 					avRefsLoaded = true
 				}
 				avTargets = backlinkAttributeViewTargets(tree, avRefs, accessible)
 				avTargetsByRoot[location.RootID] = avTargets
 			}
 		}
-		item := buildBacklink(renderID, tree, originalRefBlockIDs, nil, false, luteEngine, avTargets, query.ForPublish)
+		var reader func(string) bool
+		if query.ForPublish {
+			reader = accessible
+		}
+		item := buildBacklink(renderID, tree, originalRefBlockIDs, nil, false, luteEngine, avTargets, reader)
 		if item == nil {
 			return items, true, nil
 		}
 		item.ID = id
-		item.BlockPaths = buildBlockBreadcrumb(renderNode, nil, false)
+		item.BlockPaths = backlinkBreadcrumb(renderNode, reader)
 		items = append(items, item)
 	}
 	return

@@ -6,7 +6,7 @@
 		"id": "20260903150000-s4hctea",
 		"title": "Connect to a remote kernel",
 		"type": "doc",
-		"updated": "20261226140651"
+		"updated": "20261231091153"
 	},
 	"Children": [
 		{
@@ -331,6 +331,34 @@
 			]
 		},
 		{
+			"ID": "20261231091153-xacbbbl",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261231091153-xacbbbl",
+				"updated": "20261231091153"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Allowed iframe sites"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " lists the external HTTPS origins that existing iframe blocks may load. Separate origins with commas and reconnect. Opening a note may share your IP address with these sites. Clear the field and reconnect to block them all. Sites can still refuse embedding. Command-line example "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--allowed-iframe-origins=https://www.youtube.com,https://player.vimeo.com"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
+				}
+			]
+		},
+		{
 			"ID": "20260929104853-9rh86m3",
 			"Type": "NodeHeading",
 			"Properties": {
@@ -503,7 +531,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Scripts in HTML blocks, SVG blocks and database templates do not run. iframe blocks are unavailable. SiYuan filters unsafe content from rendered charts, diagrams and formulas"
+									"Data": "Scripts in HTML blocks, SVG blocks and database templates do not run. SiYuan filters unsafe content from rendered charts, diagrams and formulas"
 								}
 							]
 						}

@@ -203,6 +203,11 @@
   max-height: 90dvh;
 }
 
+.remote-connection-dialog summary {
+  width: fit-content;
+  cursor: pointer;
+}
+
 @media screen and (max-width: 750px) {
   .config-sync-field {
     > label {

@@ -1,6 +1,7 @@
 import * as fs from "node:fs";
 import * as path from "node:path";
 import * as crypto from "node:crypto";
+import {iframeOriginsFromArgs, normalizeIframeOrigins} from "./iframeOrigins";
 import {normalizeRemoteKernelOrigin, getUnsafeRemoteChromiumSwitchName} from "./remoteKernel";
 import {isDroppedOnConnectionSwitch} from "../shared/builtinArgs";
 import {writeJsonAtomically} from "../shared/atomicJsonFile";
@@ -13,6 +14,7 @@ type ConnectionHistory = {
     trustedOrigins: string[];
     trustedJSEmbedOrigins: string[];
     trustedAppLinkOrigins: string[];
+    trustedIframeOrigins?: Record<string, string[]>;
     [key: string]: unknown;
 };
 
@@ -34,7 +36,13 @@ const readConnections = (file: string): ConnectionHistory => {
             normalizeRemoteKernelOrigin(origin)))];
         const trusted = (values: string[] = []) => [...new Set(values.map(normalizeRemoteKernelOrigin))]
             .filter(origin => origins.includes(origin));
-        return {...data, origins,
+        const saved = data.trustedIframeOrigins;
+        if (saved !== undefined && (!saved || typeof saved !== "object" || Array.isArray(saved))) {
+            throw new Error("Invalid iframe origin settings");
+        }
+        const trustedIframeOrigins = Object.fromEntries(origins.filter(origin => saved?.[origin] !== undefined)
+            .map(origin => [origin, normalizeIframeOrigins(saved[origin], origin)]));
+        return {...data, origins, trustedIframeOrigins,
             migrated: (data.migrated || []).map((origin: string) => normalizeRemoteKernelOrigin(origin)),
             trustedOrigins: trusted(data.trustedOrigins),
             trustedJSEmbedOrigins: trusted(data.trustedJSEmbedOrigins),
@@ -47,7 +55,12 @@ const readConnections = (file: string): ConnectionHistory => {
     }
 };
 
-const writeConnections = (file: string, data: ConnectionHistory): void => writeJsonAtomically(file, data, 2);
+const writeConnections = (file: string, data: ConnectionHistory): void => {
+    // 删除或淘汰历史连接时一并撤销授权，避免重新添加地址时恢复旧授权。
+    const saved = Object.entries(data.trustedIframeOrigins || {}).filter(([origin, values]) =>
+        data.origins.includes(origin) && values.length);
+    writeJsonAtomically(file, {...data, trustedIframeOrigins: saved.length ? Object.fromEntries(saved) : undefined}, 2);
+};
 
 // 切换时移除内置参数与目标无关的参数，避免把本地安全开关或远程扩展信任带到另一个连接。
 // 语言由目标连接重新给出，因此不在丢弃范围内。
@@ -59,6 +72,7 @@ const connectionArgs = (args: string[], target: {
     trustRemoteExtensions?: boolean;
     trustRemoteJSEmbeds?: boolean;
     trustRemoteAppLinks?: boolean;
+    allowedIframeOrigins?: string[];
     lang?: string;
 }, currentOrigin: string): string[] => {
     const result = args.filter(arg => !isDroppedOnConnectionSwitch(arg) &&
@@ -80,6 +94,11 @@ const connectionArgs = (args: string[], target: {
         if (target.trustRemoteAppLinks === true || (target.trustRemoteAppLinks === undefined &&
             origin === currentOrigin && args.includes("--trust-remote-app-links"))) {
             result.push("--trust-remote-app-links");
+        }
+        const allowed = target.allowedIframeOrigins === undefined && origin === currentOrigin
+            ? iframeOriginsFromArgs(args, origin) : normalizeIframeOrigins(target.allowedIframeOrigins ?? [], origin);
+        if (allowed.length) {
+            result.push("--allowed-iframe-origins=" + allowed.join(","));
         }
     } else if (target.mode === "local") {
         if (target.path) {

@@ -1,4 +1,6 @@
 {
+	"remoteIframeOrigins": "Witryny dozwolone w iframe",
+	"remoteIframeOriginsTip": "Wpisz zewnętrzne adresy HTTPS bez ścieżek, oddzielone przecinkami. Po otwarciu notatki witryny mogą otrzymać Twój adres IP. Pozostaw puste, aby zablokować wszystkie",
 	"flashcardPurgeSource": "Usuń źródło na stałe",
 	"flashcardPurgeSourceTip": "Źródło, wszystkie jego karty (${cards}), harmonogramy i wpisy historii powtórek (${reviews}) zostaną trwale usunięte. Notatka, dzienniki synchronizacji i kopie zapasowe zostaną zachowane. Tej operacji nie można cofnąć",
 	"flashcardCleanupNoReviewState": "Brak stanu powtórki",

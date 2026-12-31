@@ -329,7 +329,13 @@ test("remote mode only opens web URLs through the operating system", () => {
     assert.equal(isAllowedRemoteExternalURL("not a URL"), false);
 });
 
-test("remote mode blocks every nested frame navigation and load", () => {
+test("remote mode blocks nested frames by default and checks subsequent navigations against the same grant", () => {
+    const origins = ["https://video.example"];
+    const url = "https://video.example/player";
+    assert.equal(shouldBlockRemoteFrameNavigation({isMainFrame: false, url, origins}), false);
+    assert.equal(shouldBlockRemoteFrameNavigation({resourceType: "subFrame", url, origins}), false);
+    assert.equal(shouldBlockRemoteFrameNavigation({resourceType: "object", url, origins}), true);
+    assert.equal(shouldBlockRemoteFrameNavigation({isMainFrame: false, url: "https://other.example", origins}), true);
     assert.equal(shouldBlockRemoteFrameNavigation({isMainFrame: true}), false);
     assert.equal(shouldBlockRemoteFrameNavigation({isMainFrame: false}), true);
     assert.equal(shouldBlockRemoteFrameNavigation({resourceType: "subFrame"}), true);

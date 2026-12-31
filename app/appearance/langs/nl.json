@@ -1,4 +1,6 @@
 {
+	"remoteIframeOrigins": "Toegestane iframe-sites",
+	"remoteIframeOriginsTip": "Voer externe HTTPS-adressen zonder pad in, gescheiden door komma’s. Deze sites kunnen je IP-adres ontvangen bij het openen van een notitie. Laat leeg om alles te blokkeren",
 	"flashcardPurgeSource": "Bron definitief verwijderen",
 	"flashcardPurgeSourceTip": "De bron, alle bijbehorende kaarten (${cards}), hun planning en de herhalingsgeschiedenis (${reviews} vermeldingen) worden definitief verwijderd. De notitie, synchronisatielogboeken en back-ups blijven behouden. Dit kan niet ongedaan worden gemaakt",
 	"flashcardCleanupNoReviewState": "Herhalingsstatus ontbreekt",

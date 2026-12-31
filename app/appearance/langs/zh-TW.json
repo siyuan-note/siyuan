@@ -1,4 +1,6 @@
 {
+	"remoteIframeOrigins": "允許嵌入的網站（iframe）",
+	"remoteIframeOriginsTip": "填寫不含路徑的外部 HTTPS 網址，以半形逗號分隔。開啟筆記時，這些網站可能取得你的 IP 位址。留空禁止所有外部嵌入",
 	"flashcardPurgeSource": "永久刪除卡源",
 	"flashcardPurgeSourceTip": "將永久刪除此卡源、全部 ${cards} 張同源卡片、排程和 ${reviews} 筆複習紀錄，無法復原。筆記原文、同步日誌和備份會保留",
 	"flashcardCleanupNoReviewState": "卡片缺少複習狀態",

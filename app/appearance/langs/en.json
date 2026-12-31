@@ -1,4 +1,6 @@
 {
+	"remoteIframeOrigins": "Allowed iframe sites",
+	"remoteIframeOriginsTip": "Enter external HTTPS origins without paths, separated by commas. These sites may receive your IP address when you open a note. Leave blank to block all",
 	"flashcardPurgeSource": "Permanently delete source",
 	"flashcardPurgeSourceTip": "This will permanently delete the source, all its cards (${cards}), their schedules and review records (${reviews}). The note, sync logs and backups will be kept. This cannot be undone",
 	"flashcardCleanupNoReviewState": "Missing review state",

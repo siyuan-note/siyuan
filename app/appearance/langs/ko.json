@@ -1,4 +1,6 @@
 {
+	"remoteIframeOrigins": "iframe 허용 사이트",
+	"remoteIframeOriginsTip": "경로가 없는 외부 HTTPS 주소를 쉼표로 구분하여 입력하세요. 노트를 열면 해당 사이트에 IP 주소가 전송될 수 있습니다. 모두 차단하려면 비워 두세요",
 	"flashcardPurgeSource": "카드 원본 영구 삭제",
 	"flashcardPurgeSourceTip": "이 카드 원본과 모든 관련 카드(${cards}개), 복습 일정 및 복습 기록(${reviews}건)이 영구 삭제됩니다. 원본 노트, 동기화 로그 및 백업은 유지됩니다. 이 작업은 취소할 수 없습니다",
 	"flashcardCleanupNoReviewState": "복습 상태가 없음",

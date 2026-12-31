@@ -1,4 +1,6 @@
 {
+	"remoteIframeOrigins": "Situs iframe yang diizinkan",
+	"remoteIframeOriginsTip": "Masukkan alamat HTTPS eksternal tanpa jalur, dipisahkan dengan koma. Situs ini dapat menerima alamat IP Anda saat catatan dibuka. Kosongkan untuk memblokir semua",
 	"flashcardPurgeSource": "Hapus sumber secara permanen",
 	"flashcardPurgeSourceTip": "Sumber ini, semua kartunya (${cards}), jadwalnya, dan riwayat ulasan (${reviews}) akan dihapus secara permanen. Catatan, log sinkronisasi, dan cadangan tetap disimpan. Tindakan ini tidak dapat diurungkan",
 	"flashcardCleanupNoReviewState": "Status ulasan tidak ditemukan",

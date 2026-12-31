@@ -1,4 +1,6 @@
 {
+	"remoteIframeOrigins": "Zugelassene iframe-Websites",
+	"remoteIframeOriginsTip": "Externe HTTPS-Adressen ohne Pfad durch Kommas trennen. Die Websites können beim Öffnen einer Notiz deine IP-Adresse erhalten. Leer lassen, um alle zu blockieren",
 	"flashcardPurgeSource": "Quelle endgültig löschen",
 	"flashcardPurgeSourceTip": "Die Quelle, alle zugehörigen Karten (${cards}), deren Zeitpläne und die Wiederholungen (${reviews}) werden endgültig gelöscht. Notiztext, Synchronisierungsprotokolle und Sicherungen bleiben erhalten. Dies lässt sich nicht rückgängig machen",
 	"flashcardCleanupNoReviewState": "Wiederholungsstatus fehlt",

@@ -1,4 +1,6 @@
 {
+	"remoteIframeOrigins": "Sitios permitidos en iframes",
+	"remoteIframeOriginsTip": "Introduce direcciones HTTPS externas sin rutas, separadas por comas. Estos sitios pueden recibir tu dirección IP al abrir una nota. Deja el campo vacío para bloquearlos todos",
 	"flashcardPurgeSource": "Eliminar fuente definitivamente",
 	"flashcardPurgeSourceTip": "Se eliminarán definitivamente la fuente, todas sus tarjetas (${cards}), sus programaciones y los registros de repaso (${reviews}). Se conservarán la nota, los registros de sincronización y las copias de seguridad. Esta acción no se puede deshacer",
 	"flashcardCleanupNoReviewState": "Falta el estado de repaso",

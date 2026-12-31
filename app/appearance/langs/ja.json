@@ -1,4 +1,6 @@
 {
+	"remoteIframeOrigins": "埋め込みを許可するサイト（iframe）",
+	"remoteIframeOriginsTip": "パスを含まない外部 HTTPS アドレスを半角カンマで区切って入力してください。ノートを開くとサイトに IP アドレスが送信される場合があります。空欄ですべて拒否します",
 	"flashcardPurgeSource": "カードソースを完全に削除",
 	"flashcardPurgeSourceTip": "このカードソース、そこから生成されたすべてのカード（${cards} 枚）、スケジュール、復習履歴（${reviews} 件）を完全に削除します。元のノート、同期ログ、バックアップは保持されます。この操作は取り消せません",
 	"flashcardCleanupNoReviewState": "復習状態が見つかりません",

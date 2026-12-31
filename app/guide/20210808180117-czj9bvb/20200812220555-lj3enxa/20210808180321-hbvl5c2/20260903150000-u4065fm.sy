@@ -6,7 +6,7 @@
 		"id": "20260903150000-u4065fm",
 		"title": "连接远程内核",
 		"type": "doc",
-		"updated": "20261226140651"
+		"updated": "20261231091153"
 	},
 	"Children": [
 		{
@@ -303,6 +303,34 @@
 			]
 		},
 		{
+			"ID": "20261231091153-sp7ff96",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261231091153-sp7ff96",
+				"updated": "20261231091153"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "允许嵌入的网站（iframe）"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 只允许已有的 iframe 块加载指定的外部 HTTPS 来源。用英文逗号分隔多个来源，重新连接后生效。打开笔记时，这些网站可能获取你的 IP 地址。清空列表并重新连接可全部禁止。网站自身仍可拒绝嵌入。命令行示例 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--allowed-iframe-origins=https://www.youtube.com,https://player.vimeo.com"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
+				}
+			]
+		},
+		{
 			"ID": "20260929104942-ctap3kj",
 			"Type": "NodeHeading",
 			"Properties": {
@@ -479,7 +507,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "HTML 块、SVG 块和数据库模板中的脚本不会执行，iframe 块不可用。思源会过滤图表、图形和公式渲染结果中的不安全内容"
+									"Data": "HTML 块、SVG 块和数据库模板中的脚本不会执行。思源会过滤图表、图形和公式渲染结果中的不安全内容"
 								}
 							]
 						}

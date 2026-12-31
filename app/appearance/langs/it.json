@@ -1,4 +1,6 @@
 {
+	"remoteIframeOrigins": "Siti consentiti negli iframe",
+	"remoteIframeOriginsTip": "Inserisci indirizzi HTTPS esterni senza percorso, separati da virgole. Questi siti possono ricevere il tuo indirizzo IP quando apri una nota. Lascia vuoto per bloccarli tutti",
 	"flashcardPurgeSource": "Elimina definitivamente la fonte",
 	"flashcardPurgeSourceTip": "La fonte, tutte le sue schede (${cards}), le relative pianificazioni e le registrazioni dei ripassi (${reviews}) verranno eliminate definitivamente. La nota, i registri di sincronizzazione e i backup verranno conservati. L’operazione è irreversibile",
 	"flashcardCleanupNoReviewState": "Stato di ripasso mancante",

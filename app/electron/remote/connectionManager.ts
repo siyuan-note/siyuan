@@ -9,6 +9,7 @@ import * as path from "node:path";
 import {pathToFileURL} from "node:url";
 import {normalizeRemoteKernelOrigin, getRemoteKernelVersionStatus, getUnsafeRemoteChromiumSwitchName} from "./remoteKernel";
 import {probeRemoteKernelAuthentication} from "./remoteKernelAuth";
+import {normalizeIframeOrigins} from "./iframeOrigins";
 import {readConnections, writeConnections, remotePartition} from "./connectionStore";
 import type {
     BrowserWindow as ElectronBrowserWindow,
@@ -59,6 +60,7 @@ type RestartTarget = {
     trustRemoteExtensions: boolean;
     trustRemoteJSEmbeds: boolean;
     trustRemoteAppLinks: boolean;
+    allowedIframeOrigins: string[];
     sessionHandoff?: string;
 };
 
@@ -213,7 +215,8 @@ const createConnectionManager = ({confDir, languageDir, assetsDir = runtime.path
         return history.origins.map((origin: string) => ({mode: "remote", origin,
             trustRemoteExtensions: history.trustedOrigins.includes(origin),
             trustRemoteJSEmbeds: history.trustedJSEmbedOrigins.includes(origin),
-            trustRemoteAppLinks: history.trustedAppLinkOrigins.includes(origin)}));
+            trustRemoteAppLinks: history.trustedAppLinkOrigins.includes(origin),
+            allowedIframeOrigins: history.trustedIframeOrigins?.[origin] || []}));
     };
     const setTrust = (history: ConnectionHistory, origin: string, key: typeof trustKeys[keyof typeof trustKeys],
                       trusted: boolean): void => {
@@ -345,18 +348,25 @@ const createConnectionManager = ({confDir, languageDir, assetsDir = runtime.path
                 if (checkedOrigin !== origin || authenticatedOrigin !== origin) {
                     throw new Error(languages().remoteKernelConnectionFailed);
                 }
+                let allowedIframeOrigins: string[];
+                try {
+                    allowedIframeOrigins = normalizeIframeOrigins(data.allowedIframeOrigins === undefined ? [] : data.allowedIframeOrigins, origin);
+                } catch (error) {
+                    throw new Error(languages().remoteIframeOriginsTip, {cause: error});
+                }
                 await getRemoteSession({origin}).cookies.flushStore();
                 const trustRemoteExtensions = data.trustRemoteExtensions === true;
                 const trustRemoteJSEmbeds = data.trustRemoteJSEmbeds === true;
                 const trustRemoteAppLinks = data.trustRemoteAppLinks === true;
                 updateHistory(history => {
                     history.origins = [origin, ...history.origins.filter(item => item !== origin)].slice(0, MAX_HISTORY_ORIGINS);
+                    history.trustedIframeOrigins = {...history.trustedIframeOrigins, [origin]: allowedIframeOrigins};
                     setTrust(history, origin, "trustedOrigins", trustRemoteExtensions);
                     setTrust(history, origin, "trustedJSEmbedOrigins", trustRemoteJSEmbeds);
                     setTrust(history, origin, "trustedAppLinkOrigins", trustRemoteAppLinks);
                 });
                 await restart({mode: "remote", origin, lang: language, trustRemoteExtensions, trustRemoteJSEmbeds, trustRemoteAppLinks,
-                    sessionHandoff: await stageSession(origin)});
+                    allowedIframeOrigins, sessionHandoff: await stageSession(origin)});
                 return {};
             }
 

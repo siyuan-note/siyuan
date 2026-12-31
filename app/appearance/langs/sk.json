@@ -1,4 +1,6 @@
 {
+	"remoteIframeOrigins": "Povolené stránky pre iframe",
+	"remoteIframeOriginsTip": "Zadajte externé adresy HTTPS bez cesty oddelené čiarkami. Pri otvorení poznámky môžu tieto stránky získať vašu IP adresu. Ak chcete všetky blokovať, nechajte pole prázdne",
 	"flashcardPurgeSource": "Natrvalo odstrániť zdroj",
 	"flashcardPurgeSourceTip": "Zdroj, všetky jeho karty (${cards}), ich rozvrhy a záznamy o opakovaní (${reviews}) sa natrvalo odstránia. Poznámka, záznamy o synchronizácii a zálohy sa zachovajú. Túto akciu nemožno vrátiť späť",
 	"flashcardCleanupNoReviewState": "Chýba stav opakovania",

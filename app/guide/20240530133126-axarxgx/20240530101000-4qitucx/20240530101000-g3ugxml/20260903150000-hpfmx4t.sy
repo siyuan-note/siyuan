@@ -6,7 +6,7 @@
 		"id": "20260903150000-hpfmx4t",
 		"title": "リモートカーネルへの接続",
 		"type": "doc",
-		"updated": "20261226140651"
+		"updated": "20261231091153"
 	},
 	"Children": [
 		{
@@ -331,6 +331,34 @@
 			]
 		},
 		{
+			"ID": "20261231091153-hacg8o8",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261231091153-hacg8o8",
+				"updated": "20261231091153"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "埋め込みを許可するサイト（iframe）"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " に既存の iframe ブロックで許可する外部 HTTPS オリジンを半角カンマで区切って入力し、再接続します。ノートを開くとサイトに IP アドレスが送信される場合があります。すべて拒否するには欄を空にして再接続します。サイト側で埋め込みが禁止されている場合もあります。コマンドラインの例 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--allowed-iframe-origins=https://www.youtube.com,https://player.vimeo.com"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
+				}
+			]
+		},
+		{
 			"ID": "20260929104942-2f8mr79",
 			"Type": "NodeHeading",
 			"Properties": {
@@ -503,7 +531,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "HTML ブロック、SVG ブロック、データベーステンプレートのスクリプトは実行されません。iframe ブロックは利用できません。グラフ、図、数式の描画結果から安全でない内容が取り除かれます"
+									"Data": "HTML ブロック、SVG ブロック、データベーステンプレートのスクリプトは実行されません。グラフ、図、数式の描画結果から安全でない内容が取り除かれます"
 								}
 							]
 						}

@@ -1,4 +1,5 @@
 import * as crypto from "node:crypto";
+import {allowsIframeURL, iframeOriginsFromArgs} from "./iframeOrigins";
 import {APP_PAGE, CHECK_AUTH_PAGE, SETTINGS_PAGE, WINDOW_PAGE} from "../shared/pagePaths";
 import type {KernelTarget} from "../shared/types";
 
@@ -57,6 +58,7 @@ const createRemoteKernelTarget = (value: string, args: string[]): RemoteKernelTa
         mode: "remote",
         origin,
         ownsKernel: false,
+        allowedIframeOrigins: iframeOriginsFromArgs(args, origin),
         port: "",
         trustRemoteExtensions,
         trustRemoteJSEmbeds: args.includes("--trust-remote-js-embeds"),
@@ -303,8 +305,10 @@ const shouldForwardRemoteDeepLink = ({currentOrigin, requestedOrigin, remoteArgu
     Boolean(currentOrigin) && !localTargetRequested &&
     (!remoteArgumentPresent || requestedOrigin === currentOrigin);
 
-const shouldBlockRemoteFrameNavigation = ({isMainFrame, resourceType}: {isMainFrame?: boolean; resourceType?: string}): boolean => isMainFrame === false ||
-    ["object", "subFrame"].includes(resourceType || "");
+const shouldBlockRemoteFrameNavigation = ({isMainFrame, resourceType, url, origins}: {
+    isMainFrame?: boolean; resourceType?: string; url?: string; origins?: string[];
+}): boolean => resourceType === "object" ||
+    ((isMainFrame === false || resourceType === "subFrame") && !allowsIframeURL(url, origins));
 
 const shouldTrustLocalKernelCertificate = (kernelMode: string, hostname: string): boolean => kernelMode === "local" &&
     ["127.0.0.1", "localhost"].includes(String(hostname).toLowerCase());

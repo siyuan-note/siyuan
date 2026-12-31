@@ -10,6 +10,7 @@ import (
 	"maps"
 
 	"github.com/siyuan-note/siyuan/kernel/av"
+	"github.com/siyuan-note/siyuan/kernel/sql"
 )
 
 type databaseProjection struct {
@@ -73,7 +74,7 @@ type databaseProjectedCell struct {
 	Value *av.Value `json:"value"`
 }
 
-// 仅投影已经完成查询、排序和分页的视图。分组也使用各自的渲染结果，不修改原视图或从数据库补读值。
+// 仅投影已经完成行选择的视图。分组也使用各自的渲染结果，不修改原视图或从数据库补读值。
 func (p *databaseProjection) project(view av.Viewable) (*databaseProjectedView, error) {
 	result := &databaseProjectedView{ID: view.GetID()}
 	var collection av.Collection
@@ -124,4 +125,59 @@ func (p *databaseProjection) project(view av.Viewable) (*databaseProjectedView, 
 		result.Groups = append(result.Groups, projected)
 	}
 	return result, nil
+}
+
+func databaseRows(args map[string]any, db *av.AttributeView, bindings []databaseBinding) (CallToolResult, error) {
+	projection, err := parseDatabaseProjection(args)
+	if err != nil {
+		return blockToolError(err.Error())
+	}
+	if projection == nil {
+		projection = &databaseProjection{includeColumns: true}
+	}
+	viewID, _ := args["viewID"].(string)
+	view := db.GetView(viewID)
+	if viewID == "" {
+		view, _ = db.GetFirstView()
+	}
+	if view == nil {
+		return blockToolError("view not found")
+	}
+
+	// 只给渲染器传入可读行。即使全部未解析，也要传非 nil 空切片，避免退回整库渲染。
+	selected := make([]string, 0, len(bindings))
+	for _, binding := range bindings {
+		if binding.ItemID != "" {
+			selected = append(selected, binding.ItemID)
+		}
+	}
+	scoped := *view
+	scoped.Filters, scoped.Sorts, scoped.Group, scoped.Groups = nil, nil, nil, nil
+	scoped.GroupItemIDs, scoped.ItemIDs = selected, selected
+	context := sql.NewAttributeViewRenderContext()
+	context.ReadOnly = true
+	defer context.PushTemplateErrors()
+	rendered := sql.RenderViewWithContext(db, &scoped, "", false, context)
+	projected, err := projection.project(rendered)
+	if err != nil {
+		return blockToolError(err.Error())
+	}
+
+	byID := make(map[string]databaseProjectedRow, len(projected.Rows))
+	for _, row := range projected.Rows {
+		byID[row.ID] = row
+	}
+	projected.Rows = make([]databaseProjectedRow, 0, len(selected))
+	unresolved := []string{}
+	for _, binding := range bindings {
+		if row, ok := byID[binding.ItemID]; ok {
+			projected.Rows = append(projected.Rows, row)
+		} else {
+			unresolved = append(unresolved, binding.InputID)
+		}
+	}
+	projected.RowCount = len(projected.Rows)
+	return databaseSuccess("rows", map[string]any{
+		"id": db.ID, "viewID": view.ID, "viewType": rendered.GetType(), "view": projected, "unresolvedItemIDs": unresolved,
+	})
 }

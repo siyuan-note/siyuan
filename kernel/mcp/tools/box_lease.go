@@ -20,7 +20,6 @@ var encryptedBoxScopedToolNames = map[string]struct{}{
 	"attr":      {},
 	"block":     {},
 	"dailynote": {},
-	"database":  {},
 	"document":  {},
 	"export":    {},
 	"history":   {},
@@ -28,7 +27,6 @@ var encryptedBoxScopedToolNames = map[string]struct{}{
 	"import":    {},
 	"outline":   {},
 	"pdf":       {},
-	"ref":       {},
 	"repo":      {},
 	"search":    {},
 	"sql":       {},
@@ -45,6 +43,21 @@ func attachEncryptedBoxLeaseResolver(tool *Tool) {
 	}
 	if tool.Name == "repo" {
 		tool.BoxLeaseResolver = resolveRepoToolBoxLeases
+		return
+	}
+	if tool.Name == "database" || tool.Name == "ref" {
+		tool.BoxLeaseResolver = func(args map[string]any) []string {
+			action, _ := args["action"].(string)
+			// 精确批量读取只访问显式指定的索引，不根据输入 ID 探测其他笔记本或申请无关租约。
+			if (tool.Name == "database" && (action == "bindings" || action == "rows")) || (tool.Name == "ref" && action == "batch_query") {
+				notebook, _ := args["notebook"].(string)
+				if notebook = strings.TrimSpace(notebook); notebook != "" && model.IsEncryptedBox(notebook) {
+					return []string{notebook}
+				}
+				return nil
+			}
+			return resolveEncryptedBoxLeases(args)
+		}
 		return
 	}
 	if _, ok := encryptedBoxScopedToolNames[tool.Name]; ok {

@@ -6,9 +6,12 @@ package tools
 
 import (
 	"encoding/json"
+	"os"
+	"slices"
 	"strings"
 	"testing"
 
+	"github.com/88250/lute/ast"
 	"github.com/siyuan-note/siyuan/kernel/av"
 )
 
@@ -144,5 +147,97 @@ func TestDatabaseProjectionPreservesNestedPage(t *testing.T) {
 	view, err := projection.project(&av.List{Table: table})
 	if err != nil || view.Nested != table.Nested || len(view.Rows) != 1 || view.Rows[0].Hierarchy != table.Rows[0].Hierarchy {
 		t.Fatalf("missing nested row context: %+v, %v", view, err)
+	}
+}
+
+func TestDatabaseRowsByItemID(t *testing.T) {
+	db := databaseItemsTestView(t)
+	view := db.Views[0]
+	for _, kv := range db.KeyValues {
+		view.Table.Columns = append(view.Table.Columns, &av.ViewTableColumn{BaseField: &av.BaseField{ID: kv.Key.ID}})
+	}
+	primary := db.GetBlockKeyValues()
+	a, b, missing := ast.NewNodeID(), ast.NewNodeID(), ast.NewNodeID()
+	for id, status := range map[string]string{a: "excluded", b: "done"} {
+		primary.Values = append(primary.Values, &av.Value{ID: ast.NewNodeID(), KeyID: primary.Key.ID, BlockID: id, Type: av.KeyTypeBlock, IsDetached: true, Block: &av.ValueBlock{Content: "same title"}})
+		db.KeyValues[2].Values = append(db.KeyValues[2].Values, &av.Value{ID: ast.NewNodeID(), KeyID: "text", BlockID: id, Type: av.KeyTypeText, Text: &av.ValueText{Content: status}})
+	}
+	view.ItemIDs = []string{a, b}
+	view.Filters = []*av.ViewFilter{{Column: "text", Operator: av.FilterOperatorIsEmpty}}
+	view.PageSize = 1
+	if err := av.SaveAttributeView(db); err != nil {
+		t.Fatal(err)
+	}
+	path := av.GetAttributeViewDataPath(db.ID)
+	before, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	validator, err := CompileToolValidator(DatabaseTool)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if effect, ok := DatabaseTool.EffectsFor("rows"); !ok || effect != (ToolEffects{LocalRead: true}) {
+		t.Fatal(effect)
+	}
+	type output struct {
+		Data struct {
+			ViewID string
+			View   struct {
+				Rows     []databaseProjectedRow
+				RowCount int
+				Columns  []struct{ ID string }
+			}
+			UnresolvedItemIDs []string
+		}
+	}
+	read := func(args map[string]any) (output, string) {
+		t.Helper()
+		args["action"], args["id"] = "rows", db.ID
+		if err := validator.ValidateInput(args); err != nil {
+			t.Fatal(err)
+		}
+		result, err := databaseHandler(args)
+		if err != nil || result.IsError {
+			t.Fatalf("%+v %v", result, err)
+		}
+		if err := validator.ValidateOutput(result); err != nil {
+			t.Fatal(err)
+		}
+		raw, err := json.Marshal(result.StructuredContent)
+		var out output
+		if err != nil || string(raw) != result.Content[0].Text || json.Unmarshal(raw, &out) != nil || out.Data.ViewID != view.ID || out.Data.View.Rows == nil || len(out.Data.View.Rows) != out.Data.View.RowCount || out.Data.UnresolvedItemIDs == nil {
+			t.Fatalf("rows: %s", raw)
+		}
+		return out, string(raw)
+	}
+	selected, raw := read(map[string]any{"viewID": view.ID, "itemIDs": []any{missing, b}, "keyIDs": []any{"text"}, "includeColumns": false})
+	if !slices.Equal(selected.Data.UnresolvedItemIDs, []string{missing}) || selected.Data.View.RowCount != 1 || strings.Contains(raw, "same title") || strings.Contains(raw, "excluded") || strings.Contains(raw, a) || strings.Contains(raw, "columns") {
+		t.Fatal(raw)
+	}
+	row := selected.Data.View.Rows[0]
+	if row.ID != b || len(row.Cells) != 1 || row.Cells[0].Value.KeyID != "text" || row.Cells[0].Value.Type != av.KeyTypeText || row.Cells[0].Value.Text.Content != "done" {
+		t.Fatal(raw)
+	}
+	all, raw := read(map[string]any{"itemIDs": []any{b, a, b}})
+	rows := all.Data.View.Rows
+	if len(rows) != 3 || rows[0].ID != b || rows[1].ID != a || rows[2].ID != b || len(rows[0].Cells) != 4 || len(all.Data.View.Columns) != 4 || len(all.Data.UnresolvedItemIDs) != 0 {
+		t.Fatal(raw)
+	}
+	empty, raw := read(map[string]any{"itemIDs": []any{missing}, "keyIDs": []any{"text"}})
+	if empty.Data.View.RowCount != 0 || len(empty.Data.View.Columns) != 1 || !slices.Equal(empty.Data.UnresolvedItemIDs, []string{missing}) {
+		t.Fatal(raw)
+	}
+	for _, args := range []map[string]any{
+		{}, {"itemIDs": []any{}}, {"blockIDs": []any{a}}, {"itemIDs": []any{a}, "viewID": missing}, {"itemIDs": []any{b}, "keyIDs": []any{"unknown"}}, {"itemIDs": []any{a}, "includeColumns": "false"},
+	} {
+		args["action"], args["id"] = "rows", db.ID
+		if result, err := databaseHandler(args); err != nil || !result.IsError {
+			t.Fatalf("accepted %+v", args)
+		}
+	}
+	after, err := os.ReadFile(path)
+	if err != nil || string(before) != string(after) {
+		t.Fatal("rows changed database storage", err)
 	}
 }

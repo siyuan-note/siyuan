@@ -16,9 +16,12 @@ type databaseBinding struct {
 	BlockID string `json:"blockID,omitempty"`
 }
 
-func databaseBindings(args map[string]any) (CallToolResult, error) {
+func databaseReadItems(action string, args map[string]any) (CallToolResult, error) {
 	_, byBlock := args["blockIDs"]
 	_, byItem := args["itemIDs"]
+	if action == "rows" && (!byItem || byBlock) {
+		return blockToolError("rows requires itemIDs and does not accept blockIDs")
+	}
 	if byBlock == byItem {
 		return blockToolError("supply exactly one of blockIDs and itemIDs")
 	}
@@ -41,6 +44,9 @@ func databaseBindings(args map[string]any) (CallToolResult, error) {
 		return blockToolError("database unavailable")
 	}
 	bindings := resolveDatabaseBindings(db, ids, byBlock)
+	if action == "rows" {
+		return databaseRows(args, db, bindings)
+	}
 	return databaseSuccess("bindings", map[string]any{"id": id, "bindings": bindings})
 }
 

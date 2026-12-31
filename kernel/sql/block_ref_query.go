@@ -21,6 +21,46 @@ import (
 	"github.com/siyuan-note/siyuan/kernel/search"
 )
 
+type BlockRefEdge struct {
+	SourceBlockID string `json:"sourceBlockID"`
+	SourceRootID  string `json:"sourceRootID"`
+	TargetBlockID string `json:"targetBlockID"`
+	Type          string `json:"type"`
+}
+
+// 先在同一索引里检查两端，再进行去重和分页，避免已关闭笔记本的残留引用影响 hasMore。
+func QueryBlockRefEdges(boxID string, ids []string, outgoing bool, offset, limit int) ([]BlockRefEdge, error) {
+	column := "r.def_block_id"
+	if outgoing {
+		column = "r.block_id"
+	}
+	args := make([]any, 0, len(ids)+2)
+	for _, id := range ids {
+		args = append(args, id)
+	}
+	args = append(args, limit, offset)
+	placeholders := strings.TrimSuffix(strings.Repeat("?,", len(ids)), ",")
+	rows, err := queryForBox(boxID, `SELECT DISTINCT r.block_id, r.root_id, r.def_block_id, r.type
+ FROM refs r
+ JOIN blocks src ON src.id = r.block_id AND src.root_id = r.root_id
+ JOIN blocks dst ON dst.id = r.def_block_id
+ WHERE `+column+` IN (`+placeholders+`)
+ ORDER BY r.block_id, r.def_block_id, r.type, r.root_id LIMIT ? OFFSET ?`, args...)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	edges := []BlockRefEdge{}
+	for rows.Next() {
+		var edge BlockRefEdge
+		if err = rows.Scan(&edge.SourceBlockID, &edge.SourceRootID, &edge.TargetBlockID, &edge.Type); err != nil {
+			return nil, err
+		}
+		edges = append(edges, edge)
+	}
+	return edges, rows.Err()
+}
+
 func GetRefDuplicatedDefRootIDs() (ret []string) {
 	rows, err := query("SELECT DISTINCT def_block_root_id FROM `refs` GROUP BY def_block_id, def_block_root_id, block_id HAVING COUNT(*) > 1")
 	if err != nil {

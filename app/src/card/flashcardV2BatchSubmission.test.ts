@@ -6,7 +6,7 @@ import {ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 import {escapeHtml} from "../util/escape";
 import {getFlashcardV2TagSelection} from "./flashcardV2State";
 
-const harness = (reviewSetID = "", mobile = false, targets = ["a", "b"], conflicts = new Set<string>()) => {
+const harness = (reviewSetID = "", mobile = false, targets = ["a", "b"], conflicts = new Set<string>(), deleted = new Set<string>()) => {
     const source = readFileSync("src/card/flashcardV2.ts", "utf8");
     const start = source.indexOf("const applyBatchAction =");
     const end = source.indexOf('management.addEventListener("contextmenu"', start);
@@ -21,7 +21,7 @@ const harness = (reviewSetID = "", mobile = false, targets = ["a", "b"], conflic
     const requests: Array<{payload: Record<string, unknown>, complete: (saved: boolean, msg?: string) => void}> = [];
     const messages: string[] = [];
     const confirms: Array<{accept: () => void, cancel: () => void; title?: string; text?: string; isDelete?: boolean}> = [];
-    const owner: {batchPending?: symbol, membershipSubmission?: {pending: boolean}, refreshBatch?: () => void} = {};
+    const owner: {batchPending?: symbol, batchProgress?: string, membershipSubmission?: {pending: boolean}, refreshBatch?: () => void} = {};
     const element = {isConnected: true, dataset: {dialogClosing: "false"}};
     const signal = {aborted: false};
     const selectedCardIDs = new Set(targets);
@@ -59,7 +59,7 @@ const harness = (reviewSetID = "", mobile = false, targets = ["a", "b"], conflic
         },
         owner, dialog: {element}, listenerOptions: {signal}, selectedCardIDs,
         selectedManagementCards: () => targets.filter(id => selectedCardIDs.has(id)).map(id => ({
-            card: {id}, hasUnresolvedConflict: conflicts.has(id),
+            card: {id, generationStatus: deleted.has(id) ? "deleted" : "active"}, hasUnresolvedConflict: conflicts.has(id),
         })),
         flashcardV2ManagementBatchSize: 200,
         lang,
@@ -460,7 +460,7 @@ test("single-card removal respects deletion, conflicts, read-only mode and stale
 test("batch removal counts only cards without conflicts", () => {
     const h = harness("", false, ["a", "b", "c"], new Set(["b"]));
     h.apply(h.lang.removeCard);
-    assert.equal(h.confirms[0].text, "Remove 2 flashcards?");
+    assert.equal(h.confirms[0].text, `Remove 2 flashcards?<br>${h.lang.flashcardReviewRemoveTip}`);
 });
 
 test("removing cards asks for confirmation and only submits the checked card IDs", async () => {
@@ -469,7 +469,7 @@ test("removing cards asks for confirmation and only submits the checked card IDs
     h.apply(h.lang.removeCard);
     assert.equal(h.requests.length, 0);
     assert.equal(h.confirms[0].title, "Remove flashcard");
-    assert.equal(h.confirms[0].text, "Remove 1 flashcard?");
+    assert.equal(h.confirms[0].text, `Remove 1 flashcard?<br>${h.lang.flashcardReviewRemoveTip}`);
     assert.equal(h.confirms[0].isDelete, true);
     h.confirms[0].cancel();
     assert.equal(h.requests.length, 0);
@@ -480,4 +480,34 @@ test("removing cards asks for confirmation and only submits the checked card IDs
     h.requests[0].complete(true);
     await tick();
     assert.equal(h.refreshed(), 1);
+});
+
+test("already deleted cards have no batch removal action on desktop and mobile", () => {
+    const ids = Array.from({length: 1138}, (_, index) => "deleted-" + index);
+    for (const mobile of [false, true]) {
+        const h = harness("", mobile, ids, new Set(), new Set(ids));
+        assert.equal(h.items.has(h.lang.removeCard), false);
+        assert.equal(h.items.has(h.lang.flashcardPurgeSource), false);
+    }
+});
+
+test("batch removal skips deleted cards before counting and reports progress for each request", async () => {
+    const deleted = Array.from({length: 1000}, (_, index) => "deleted-" + index);
+    const active = Array.from({length: 201}, (_, index) => "active-" + index);
+    const h = harness("", false, [...deleted, ...active], new Set(), new Set(deleted));
+    h.apply(h.lang.removeCard);
+    assert.equal(h.confirms[0].text, `Remove 201 flashcards?<br>${h.lang.flashcardReviewRemoveTip}` +
+        `<br>${h.lang.flashcardDeletedCards} · ${h.lang.flashcardSessionSkipped} 1000`);
+    h.confirms[0].accept();
+    assert.equal(h.owner.batchProgress, `${h.lang.loading} 0/201`);
+    assert.deepEqual(Array.from(h.requests[0].payload.cardIDs as string[]), active.slice(0, 200));
+    h.requests[0].complete(true);
+    await tick();
+    assert.equal(h.owner.batchProgress, `${h.lang.loading} 200/201`);
+    assert.deepEqual(Array.from(h.requests[1].payload.cardIDs as string[]), active.slice(200));
+    h.requests[1].complete(false);
+    await tick();
+    assert.equal(h.owner.batchProgress, undefined);
+    assert.equal(h.owner.batchPending, undefined);
+    assert.match(h.messages[0], /200\/201/);
 });

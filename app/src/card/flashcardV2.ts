@@ -2833,6 +2833,7 @@ interface IFlashcardManagementDialog {
     loadedPages?: number;
     membershipSubmission?: ReturnType<typeof createFlashcardV2MembershipSubmission>;
     batchPending?: symbol;
+    batchProgress?: string;
     batchOperation?: ReturnType<typeof createFlashcardV2Operation>;
     crossPageCards?: Map<string, IFlashcardSearchResult>;
     refreshBatch?: () => void;
@@ -3688,7 +3689,7 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                     row.toggleAttribute("data-selected", selected);
                     row.querySelector<HTMLInputElement>('[data-type="selectCard"]').checked = selected;
                 });
-                batchMenu.textContent = `${lang.manage} (${batchCount})`;
+                batchMenu.textContent = owner.batchProgress || `${lang.manage} (${batchCount})`;
                 batchMenu.classList.toggle("fn__none", batchCount === 0 && !pending);
                 batchMenu.disabled = pending || batchCount === 0;
                 batchMenu.setAttribute("aria-busy", String(pending));
@@ -3755,7 +3756,9 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                     !dialog.element.isConnected || dialog.element.dataset.dialogClosing === "true") { return; }
                 const [action, value] = batchAction.split(":");
                 if (action === "remove" && window.siyuan.config.readonly) { return; }
-                const matching = singleCard ? [singleCard] : selectedManagementCards();
+                const targets = singleCard ? [singleCard] : selectedManagementCards();
+                // 移除只让卡片退出复习。已删除的卡片不能再次移除，也不能由批量操作永久删除卡源。
+                const matching = action === "remove" ? targets.filter(card => card.card.generationStatus !== "deleted") : targets;
                 const selectedCards = matching.filter(card => !card.hasUnresolvedConflict);
                 const selected = selectedCards.map((card) => card.card.id);
                 if (matching.length > selected.length) {
@@ -3808,6 +3811,7 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                 const release = () => {
                     if (owner.batchPending !== token) { return; }
                     owner.batchPending = undefined;
+                    owner.batchProgress = undefined;
                     owner.refreshBatch?.();
                 };
                 const execute = async () => {
@@ -3823,6 +3827,10 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                     let failureMessage = window.siyuan.languages.flashcardSaveFailed;
                     try {
                         for (let start = 0; start < selected.length; start += flashcardV2ManagementBatchSize) {
+                            if (action === "remove") {
+                                owner.batchProgress = `${lang.loading} ${completed}/${selected.length}`;
+                                owner.refreshBatch?.();
+                            }
                             const cardIDs = selected.slice(start, start + flashcardV2ManagementBatchSize);
                             const payload = {cardIDs, action, ...request};
                             owner.batchOperation ||= createFlashcardV2Operation();
@@ -3865,9 +3873,12 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                     });
                 } else if (action === "remove") {
                     const label = singleCard ? lang.flashcardReviewRemoveCard : lang.removeCard;
+                    const skipped = targets.length - matching.length;
+                    const tip = escapeHtml(lang.flashcardReviewRemoveTip);
                     confirmDialog({
                         title: label,
-                        text: singleCard ? escapeHtml(lang.flashcardReviewRemoveTip) : flashcardRemovalText(selected.length),
+                        text: singleCard ? tip : `${flashcardRemovalText(selected.length)}<br>${tip}` +
+                            (skipped ? `<br>${escapeHtml(lang.flashcardDeletedCards)} · ${escapeHtml(lang.flashcardSessionSkipped)} ${skipped}` : ""),
                         confirmLabel: label,
                         isDelete: true,
                         confirm: () => { void execute(); },
@@ -3903,8 +3914,8 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                         ...managementOptions.presets.map(preset => option("setPreset:" + preset.id, preset.name))]});
                     menu.addItem({label: lang.flashcardPriority, icon: "iconUp", submenu: ["", "exam", "learning", "retaining", "paused"]
                         .map(priority => option("setPriority:" + priority, priority ? priorityLabel(priority) : lang.default))});
-                    if (!window.siyuan.config.readonly) {
-                        menu.addItem(option("remove", lang.removeCard, "iconTrashcan"));
+                    if (!window.siyuan.config.readonly && selectedManagementCards().some(card => card.card.generationStatus !== "deleted")) {
+                        menu.addItem(option("remove", lang.removeCard, "iconTrashcan", lang.flashcardReviewRemoveTip));
                     }
                     menu.addSeparator();
                     menu.addItem({label: lang.cancel, icon: "iconClose", click: () => {

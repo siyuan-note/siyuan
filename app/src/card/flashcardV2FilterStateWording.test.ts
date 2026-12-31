@@ -68,3 +68,15 @@ test("management hides deleted cards by default while statistics retain their or
         assert.equal(root.value, generationStatus);
     }
 });
+
+test("management searches complete card IDs exactly and keeps filters and ordinary text queries", () => {
+    const id = "12345678-1234-5678-90ab-123456789abc";
+    const {children} = query({content: id.toUpperCase()}, true).root;
+    assert.deepEqual({...children[0]}, {operator: "predicate", field: "cardID", comparator: "equal", value: id});
+    assert.equal(children[1].field, "generationStatus");
+    assert.equal(children[1].comparator, "notEqual");
+    assert.equal(query({content: id, generationStatus: "deleted"}, true).root.children[1].comparator, "equal");
+    for (const content of ["question", id.slice(0, -1), "prefix " + id]) {
+        assert.deepEqual({...query({content}).root}, {operator: "predicate", field: "content", comparator: "contains", value: content});
+    }
+});

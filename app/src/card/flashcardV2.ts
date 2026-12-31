@@ -62,7 +62,7 @@ import {setStorageVal} from "../protyle/util/compatibility";
 import {escapeAttr, escapeHtml} from "../util/escape";
 import {genUUID} from "../util/genID";
 import {openFlashcardV2DocumentHistory, openFlashcardV2SourceHistory} from "./flashcardV2SourceHistory";
-import {openFlashcardV2Cleanup} from "./flashcardV2Cleanup";
+import {flashcardReferenceRows, openFlashcardV2Cleanup} from "./flashcardV2Cleanup";
 import {abandonFlashcardV2ReviewResume, openFlashcardV2Preview, openFlashcardV2ReviewSession, openFlashcardV2SourceEditor} from "./flashcardV2Session";
 import {
     createFlashcardV2Operation,
@@ -718,7 +718,11 @@ const flashcardManagementQuery = (filters: IFlashcardManagementFilters, list = f
         add("leech", "equal", true);
     }
     if (filters.content) {
-        add("content", "contains", filters.content);
+        if (/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(filters.content)) {
+            add("cardID", "equal", filters.content.toLowerCase());
+        } else {
+            add("content", "contains", filters.content);
+        }
     }
     if (filters.notebookID) {
         add("notebookID", "equal", filters.notebookID);
@@ -3143,7 +3147,7 @@ const openFlashcardV2ReviewSetCards = (reviewSetID: string, name: string, offset
             pageOffset + count : undefined};
     };
 
-    const renderCards = (cards: IFlashcardSearchResult[], nextOffset: number | undefined, total: number | undefined) => {
+    const renderCards = (cards: IFlashcardSearchResult[], nextOffset: number | undefined, total: number | undefined, referenceRows = "") => {
             if (!isCurrent()) { return; }
             if (owner.dialog) {
                 owner.view.capture(owner.dialog.element, preserve);
@@ -3278,7 +3282,7 @@ ${section("tags", lang.flashcardTag, managementOptions.tags.length ? renderFlash
 <div class="card__v2-management-content">
 <div class="card__manage-results">
 <ul class="b3-list b3-list--background fn__flex-1 card__v2-management-list${cards.length ? " b3-list--with-header" : ""}" tabindex="-1">
-${cards.length ? `<li class="card__manage-select-compact"><label class="card__v2-checkbox"><input data-type="selectPage" type="checkbox"><span>${escapeHtml(lang.selectAll)}</span></label></li>` : ""}${cards.length === 0 ? `<li class="b3-list-item card__empty">${filters.editLater === "true" ? window.siyuan.languages.flashcardEditLaterEmpty : window.siyuan.languages.emptyContent}${filterCount ? `<button type="button" data-type="managementClearFilters" class="b3-button b3-button--text">${escapeHtml(lang.removeFilters)}</button>` : ""}</li>` : managedCardHeader(grouped, sort, columns) + renderManagedCards(cards, grouped, reviewSetID, selectedCardIDs, flagDefinitions, tagNames, openPendingSource)}
+${cards.length ? `<li class="card__manage-select-compact"><label class="card__v2-checkbox"><input data-type="selectPage" type="checkbox"><span>${escapeHtml(lang.selectAll)}</span></label></li>` : ""}${cards.length === 0 ? referenceRows || `<li class="b3-list-item card__empty">${filters.editLater === "true" ? window.siyuan.languages.flashcardEditLaterEmpty : window.siyuan.languages.emptyContent}${filterCount ? `<button type="button" data-type="managementClearFilters" class="b3-button b3-button--text">${escapeHtml(lang.removeFilters)}</button>` : ""}</li>` : managedCardHeader(grouped, sort, columns) + renderManagedCards(cards, grouped, reviewSetID, selectedCardIDs, flagDefinitions, tagNames, openPendingSource)}
 <li class="card__manage-page-end"${nextOffset === undefined ? " hidden" : ""}><button type="button" data-type="managementLoadMore" class="b3-button b3-button--text">
 ${escapeHtml(lang.more)}</button></li></ul>
 <span class="ft__on-surface card__manage-count" data-management-count>${escapeHtml(shown())}</span></div>
@@ -4849,8 +4853,18 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                 cards.unshift(response.data.cards[0] as IFlashcardSearchResult);
             }
         }
+        // 缺少卡源或复习状态时，常规查询无法返回卡片。仅在全库按单个 ID 查询时显示只读诊断，避免越过其他筛选条件。
+        let referenceRows = "";
+        if (!cards.length && !reviewSetID && !orderedCardIDs && filters.content && managementQuery?.root.field === "cardID" &&
+            managementQuery.root.value === filters.content.toLowerCase()) {
+            const report = await fetchSyncPost("/api/flashcard/inspectInvalidSources", {referencesOnly: true});
+            if (!isCurrent()) { return; }
+            if (report.code === 0) {
+                referenceRows = flashcardReferenceRows(report.data.referenceIssues, managementQuery.root.value);
+            }
+        }
         owner.loadedPages = pages;
-        renderCards(cards, nextOffset, total);
+        renderCards(cards, nextOffset, total, referenceRows);
     })().catch(error => {
         if (isCurrent()) {
             console.error("Flashcard management query failed", error);

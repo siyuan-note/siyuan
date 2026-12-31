@@ -13,6 +13,38 @@ interface IInvalidSource {
     reason: "missing" | "closed" | "unknown";
 }
 
+const cleanupRow = (reason: string, ids: string, cardCount: number, selection = "") => `<li class="b3-list-item card__v2-cleanup-row">
+${selection}
+<details class="card__v2-disclosure card__v2-cleanup-details">
+<summary aria-label="${escapeAttr(`${window.siyuan.languages.flashcardCardSource} - ${reason}`)}">${flashcardV2DisclosureIcon}<span>${reason}</span></summary>
+<div class="card__v2-cleanup-ids ft__breakword">${ids}</div>
+</details>
+<span class="b3-list-item__meta">${window.siyuan.languages.riffCard} ${cardCount}</span></li>`;
+
+export const flashcardReferenceRows = (issues?: FlashcardV2ReferenceIssue[] | null, cardID?: string) => {
+    const lang = window.siyuan.languages;
+    if (cardID) {
+        issues = issues?.filter(issue => issue.cardIDs?.includes(cardID))
+            .map(issue => ({...issue, cardIDs: [cardID]}));
+    }
+    if (!issues?.length) { return ""; }
+    const reasons: Record<FlashcardV2ReferenceIssue["reason"], string> = {
+        missingSource: lang.flashcardCleanupNoSource,
+        missingTemplate: lang.flashcardCleanupNoTemplate,
+        schemaMismatch: lang.flashcardCleanupSchemaMismatch,
+        missingSchema: lang.flashcardCleanupNoSchema,
+        missingPrimaryRef: lang.flashcardCleanupNoPrimaryRef,
+        missingReviewState: lang.flashcardCleanupNoReviewState,
+    };
+    return `<li class="b3-list-item b3-list-item--header"><strong>${lang.flashcardCleanupReferences}</strong></li>` +
+        issues.map((issue) => {
+            const cards = issue.cardIDs || [];
+            const ids = [`${lang.flashcardCardSource} <bdi>${escapeHtml(issue.sourceID)}</bdi>`,
+                ...cards.map(id => `${lang.riffCard} <bdi>${escapeHtml(id)}</bdi>`)];
+            return cleanupRow(reasons[issue.reason] || lang.flashcardCleanupUnknown, ids.join("<br>"), cards.length);
+        }).join("");
+};
+
 export const openFlashcardV2Cleanup = (onChanged: () => void, mount?: {element: HTMLElement; signal: AbortSignal}) => {
     if (mount?.signal.aborted) { return; }
     const lang = window.siyuan.languages;
@@ -74,31 +106,6 @@ export const openFlashcardV2Cleanup = (onChanged: () => void, mount?: {element: 
             .replace("${sources}", selection.length.toString())
             .replace("${cards}", selection.reduce((sum, source) => sum + source.cardCount, 0).toString());
     };
-    const row = (reason: string, ids: string, cardCount: number, selection = "") => `<li class="b3-list-item card__v2-cleanup-row">
-${selection}
-<details class="card__v2-disclosure card__v2-cleanup-details">
-<summary aria-label="${escapeAttr(`${lang.flashcardCardSource} - ${reason}`)}">${flashcardV2DisclosureIcon}<span>${reason}</span></summary>
-<div class="card__v2-cleanup-ids ft__breakword">${ids}</div>
-</details>
-<span class="b3-list-item__meta">${lang.riffCard} ${cardCount}</span></li>`;
-    const referenceRows = (issues?: FlashcardV2ReferenceIssue[] | null) => {
-        if (!issues?.length) { return ""; }
-        const reasons: Record<FlashcardV2ReferenceIssue["reason"], string> = {
-            missingSource: lang.flashcardCleanupNoSource,
-            missingTemplate: lang.flashcardCleanupNoTemplate,
-            schemaMismatch: lang.flashcardCleanupSchemaMismatch,
-            missingSchema: lang.flashcardCleanupNoSchema,
-            missingPrimaryRef: lang.flashcardCleanupNoPrimaryRef,
-            missingReviewState: lang.flashcardCleanupNoReviewState,
-        };
-        return `<li class="b3-list-item b3-list-item--header"><strong>${lang.flashcardCleanupReferences}</strong></li>` +
-            issues.map((issue) => {
-                const cards = issue.cardIDs || [];
-                const ids = [`${lang.flashcardCardSource} <bdi>${escapeHtml(issue.sourceID)}</bdi>`,
-                    ...cards.map(id => `${lang.riffCard} <bdi>${escapeHtml(id)}</bdi>`)];
-                return row(reasons[issue.reason] || lang.flashcardCleanupUnknown, ids.join("<br>"), cards.length);
-            }).join("");
-    };
     const scan = async () => {
         if (closed || busy) { return; }
         busy = true;
@@ -115,10 +122,10 @@ ${selection}
                     const checkboxLabel = source.blockIDs[0] ? `${reason} - ${source.blockIDs[0]}` : reason;
                     const checkbox = source.reason === "missing" ?
                         `<input type="checkbox" data-id="${escapeAttr(source.sourceID)}" aria-label="${escapeAttr(checkboxLabel)}">` : "";
-                    return row(reason, source.blockIDs.map(id => escapeHtml(id)).join("<br>"), source.cardCount,
+                    return cleanupRow(reason, source.blockIDs.map(id => escapeHtml(id)).join("<br>"), source.cardCount,
                         `<span class="card__v2-cleanup-selection">${checkbox}</span>`);
                 }).join("");
-                list.innerHTML = blockRows + referenceRows(response.data.referenceIssues) || `<li class="b3-list-item">${lang.emptyContent}</li>`;
+                list.innerHTML = blockRows + flashcardReferenceRows(response.data.referenceIssues) || `<li class="b3-list-item">${lang.emptyContent}</li>`;
                 succeeded = true;
             }, undefined, undefined, undefined, 30000);
         } catch (error) {
@@ -131,7 +138,7 @@ ${selection}
                 await fetchPost("/api/flashcard/inspectInvalidSources", {referencesOnly: true}, (response) => {
                     if (closed) { return; }
                     sources = [];
-                    list.innerHTML = referenceRows(response.data.referenceIssues) || `<li class="b3-list-item">${lang.emptyContent}</li>`;
+                    list.innerHTML = flashcardReferenceRows(response.data.referenceIssues) || `<li class="b3-list-item">${lang.emptyContent}</li>`;
                     result.textContent = lang.flashcardCleanupReferencesOnly;
                 }, undefined, undefined, undefined, 30000);
             } catch (error) {

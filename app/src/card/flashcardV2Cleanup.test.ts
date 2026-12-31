@@ -42,7 +42,7 @@ const harness = (tab = false) => {
     const controller = new AbortController();
     const element = {innerHTML: "", querySelector: (selector: string) => selector === "[data-sources]" ? list :
         controls.get(selector.slice(6, -1))};
-    const exports: {openFlashcardV2Cleanup?: (changed: () => void, mount?: unknown) => void} = {};
+    const exports: {flashcardReferenceRows?: (issues: unknown[], id: string) => string; openFlashcardV2Cleanup?: (changed: () => void, mount?: unknown) => void} = {};
     runInNewContext(compile("src/card/flashcardV2Cleanup.ts"), {
         exports, console: {warn() {}},
         window: {siyuan: {languages: new Proxy({flashcardCleanupSummary: "${sources}/${cards}"},
@@ -70,7 +70,7 @@ const harness = (tab = false) => {
         },
     });
     exports.openFlashcardV2Cleanup(() => { changes++; }, tab ? {element, signal: controller.signal} : undefined);
-    return {requests, controls, html: () => html, inputs: () => inputs, changes: () => changes,
+    return {requests, controls, referenceRows: exports.flashcardReferenceRows, html: () => html, inputs: () => inputs, changes: () => changes,
         content: () => tab ? element.innerHTML : options.content, confirmText: () => confirmText,
         close: () => tab ? controller.abort() : options.beforeClose(), destroy: () => options.destroyCallback(), confirm: () => confirm()};
 };
@@ -299,4 +299,20 @@ test("cleanup tabs refresh management immediately and ignore scans after the tab
     await ui.requests[2].finish({sources: [source()]});
     assert.equal(ui.inputs().length, 0);
     assert.equal(ui.changes(), 1);
+});
+
+test("ID search only discloses reference issues for the exact card, without management actions", () => {
+    const {referenceRows} = harness();
+    const issues = [
+        {reason: "missingReviewState", sourceID: "<source", cardIDs: ["one", "other"]},
+        {reason: "missingSchema", sourceID: "<source", cardIDs: ["one", "other"]},
+        {reason: "missingSource", sourceID: "different", cardIDs: ["two"]},
+    ];
+    const rows = referenceRows(issues, "one");
+    assert.match(rows, /flashcardCleanupNoReviewState/);
+    assert.match(rows, /flashcardCleanupNoSchema/);
+    assert.match(rows, /&lt;source/);
+    assert.doesNotMatch(rows, /different|other|<input|<button/);
+    assert.equal(referenceRows(issues, "missing"), "");
+    assert.equal(issues[0].cardIDs.length, 2);
 });

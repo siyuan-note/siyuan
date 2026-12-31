@@ -418,12 +418,7 @@ var getRecentUpdatedBlocks = contractHandler(apicontract.GetRecentUpdatedBlocks,
 	} else {
 		blocks = model.RecentUpdatedBlocks(nil, nil)
 	}
-	var contracts []*apicontract.SearchBlock
-	if isReadOnlyRole {
-		contracts = searchReaderBlockContracts(blocks)
-	} else {
-		contracts = searchBlockContracts(blocks)
-	}
+	contracts := searchBlockContractsWithReader(blocks, searchReaderContext(c))
 	return apicontract.Success(contracts)
 })
 
@@ -645,7 +640,7 @@ var getDocBlocksOrders = contractHandler(apicontract.GetDocBlocksOrders, func(c 
 	if err != nil {
 		return apicontract.Failure[[]string](-1, err.Error())
 	}
-	return apicontract.Success(orders)
+	return apicontract.Success(filterBlockIDsByPublishAccess(c, orders, ""))
 })
 
 var getBlockInfo = contractHandler(apicontract.GetBlockInfo, func(c *gin.Context, request apicontract.BlockInfoRequest) apicontract.Response[apicontract.BlockInfoData] {

@@ -34,12 +34,7 @@ var listInvalidBlockRefs = contractHandler(apicontract.ListInvalidBlockRefs, fun
 	} else {
 		blocks, matchedBlockCount, matchedRootCount, pageCount = model.ListInvalidBlockRefs(page, pageSize, nil, nil)
 	}
-	var contracts []*apicontract.SearchBlock
-	if isReadOnlyRole {
-		contracts = searchReaderBlockContracts(blocks)
-	} else {
-		contracts = searchBlockContracts(blocks)
-	}
+	contracts := searchBlockContractsWithReader(blocks, searchReaderContext(c))
 	return apicontract.Success(apicontract.SearchBlocksData{Blocks: contracts, MatchedBlockCount: matchedBlockCount, MatchedRootCount: matchedRootCount, PageCount: pageCount})
 })
 var getAssetContent = contractHandler(apicontract.GetAssetContent, func(c *gin.Context, request apicontract.AssetContentRequest) apicontract.Response[apicontract.AssetContentData] {
@@ -75,6 +70,10 @@ var fullTextSearchAssetContent = contractHandler(apicontract.FullTextSearchAsset
 	query, types, method, orderBy := request.Query, request.Types, int(request.Method), int(request.OrderBy)
 	if method == 2 && !model.IsAdminRoleContext(c) {
 		return apicontract.Failure[apicontract.SearchAssetContentData](-1, "SQL search requires administrator privileges")
+	}
+
+	if method == 2 && util.ReadOnly {
+		return apicontract.FailureWithTimeout[apicontract.SearchAssetContentData](-1, model.Conf.Language(34), 5000)
 	}
 
 	isReadOnlyRole := model.IsReadOnlyRoleContext(c)
@@ -225,7 +224,7 @@ var getEmbedBlock = contractHandler(apicontract.GetEmbedBlock, func(c *gin.Conte
 			blocks = model.GetEmbedBlockInBox(embedBlockID, includeIDs, headingMode, breadcrumb, notebook)
 		}
 	}
-	return apicontract.Success(apicontract.EmbedBlocksData{Blocks: embedBlockContracts(blocks, isReadOnlyRole)})
+	return apicontract.Success(apicontract.EmbedBlocksData{Blocks: embedBlockContracts(blocks, searchReaderContext(c))})
 })
 
 var updateEmbedBlock = contractHandler(apicontract.UpdateEmbedBlock, func(c *gin.Context, request apicontract.UpdateEmbedBlockRequest) apicontract.Response[apicontract.Null] {
@@ -278,7 +277,7 @@ var searchEmbedBlock = contractHandler(apicontract.SearchEmbedBlock, func(c *gin
 	} else {
 		blocks = model.SearchEmbedBlockInBox(embedBlockID, stmt, excludeIDs, headingMode, breadcrumb, boxID)
 	}
-	return apicontract.Success(apicontract.EmbedBlocksData{Blocks: embedBlockContracts(blocks, isReadOnlyRole)})
+	return apicontract.Success(apicontract.EmbedBlocksData{Blocks: embedBlockContracts(blocks, searchReaderContext(c))})
 })
 
 var searchRefBlock = contractHandler(apicontract.SearchRefBlock, func(c *gin.Context, request apicontract.SearchRefBlockRequest) apicontract.Response[apicontract.SearchRefData] {
@@ -335,12 +334,7 @@ var searchRefBlock = contractHandler(apicontract.SearchRefBlock, func(c *gin.Con
 			newDoc = true
 		}
 	}
-	var contracts []*apicontract.SearchBlock
-	if isReadOnlyRole {
-		contracts = searchReaderBlockContracts(blocks)
-	} else {
-		contracts = searchBlockContracts(blocks)
-	}
+	contracts := searchBlockContractsWithReader(blocks, searchReaderContext(c))
 	return apicontract.Success(apicontract.SearchRefBlocks(apicontract.SearchRefResult{SearchRefCorrelation: apicontract.SearchRefCorrelation{ReqID: request.ReqID}, Blocks: contracts, NewDoc: newDoc, K: util.EscapeHTML(keyword)}))
 })
 
@@ -408,12 +402,7 @@ var fullTextSearchBlock = contractHandler(apicontract.FullTextSearchBlock, func(
 		publishAccess := model.GetPublishAccess()
 		blocks = model.FilterBlocksByPublishAccess(c, publishAccess, blocks)
 	}
-	var contracts []*apicontract.SearchBlock
-	if isReadOnlyRole {
-		contracts = searchReaderBlockContracts(blocks)
-	} else {
-		contracts = searchBlockContracts(blocks)
-	}
+	contracts := searchBlockContractsWithReader(blocks, searchReaderContext(c))
 	var databaseMirrors map[string][]apicontract.SearchDatabaseMirror
 	for _, block := range blocks {
 		if len(block.DatabaseMirrors) == 0 {
@@ -480,23 +469,18 @@ var semanticSearchBlock = contractHandler(apicontract.SemanticSearchBlock, func(
 	} else {
 		blocks, matchedBlockCount, matchedRootCount, pageCount = model.SemanticSearchBlock(query, boxes, paths, types, subTypes, page, pageSize, nil, nil)
 	}
-	var contracts []*apicontract.SearchBlock
-	if isReadOnlyRole {
-		contracts = searchReaderBlockContracts(blocks)
-	} else {
-		contracts = searchBlockContracts(blocks)
-	}
+	contracts := searchBlockContractsWithReader(blocks, searchReaderContext(c))
 	return apicontract.Success(apicontract.SearchBlocksData{Blocks: contracts, MatchedBlockCount: matchedBlockCount, MatchedRootCount: matchedRootCount, PageCount: pageCount})
 })
 
-func embedBlockContracts(values []*model.EmbedBlock, forReader bool) []*apicontract.EmbedBlock {
+func embedBlockContracts(values []*model.EmbedBlock, reader *searchReader) []*apicontract.EmbedBlock {
 	if values == nil {
 		return nil
 	}
 	result := make([]*apicontract.EmbedBlock, len(values))
 	for i, value := range values {
 		if value != nil {
-			result[i] = &apicontract.EmbedBlock{Block: searchBlockContractsWithReader([]*model.Block{value.Block}, forReader)[0], BlockPaths: blockPathContracts(value.BlockPaths), AllowChildOperation: value.AllowChildOperation}
+			result[i] = &apicontract.EmbedBlock{Block: searchBlockContractsWithReader([]*model.Block{value.Block}, reader)[0], BlockPaths: blockPathContracts(value.BlockPaths), AllowChildOperation: value.AllowChildOperation}
 		}
 	}
 	return result

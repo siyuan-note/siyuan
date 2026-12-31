@@ -17,7 +17,7 @@ func TestAPIContractBookmarkModelConversion(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		after, err := json.Marshal(bookmarkContracts(values, false))
+		after, err := json.Marshal(bookmarkContracts(values, nil))
 		if err != nil || string(before) != string(after) {
 			t.Fatalf("bookmark conversion mismatch: %s != %s, %v", before, after, err)
 		}
@@ -29,11 +29,11 @@ func TestReaderBookmarkContractsRedactMemo(t *testing.T) {
 	const canary = "BOOKMARK_MEMO_CANARY_5e8b"
 	values := &model.Bookmarks{{Name: "bookmark", Type: "bookmark", Depth: 1, Count: 1,
 		Blocks: []*model.Block{{ID: "block", Memo: canary, IAL: map[string]string{"memo": canary}}}}}
-	reader := bookmarkContracts(values, true)
+	reader := bookmarkContracts(values, &searchReader{})
 	if 1 != len(reader) || 1 != len(reader[0].Blocks) || "" != reader[0].Blocks[0].Memo || "" != reader[0].Blocks[0].IAL["memo"] {
 		t.Fatalf("reader received the bookmark block memo: %#v", reader)
 	}
-	admin := bookmarkContracts(values, false)
+	admin := bookmarkContracts(values, nil)
 	if canary != admin[0].Blocks[0].Memo || canary != admin[0].Blocks[0].IAL["memo"] {
 		t.Fatalf("administrator lost the bookmark block memo: %#v", admin)
 	}

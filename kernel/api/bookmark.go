@@ -26,7 +26,7 @@ var getBookmark = contractHandler(apicontract.GetBookmark, func(c *gin.Context, 
 		}
 		bookmarks = tempBookmarks
 	}
-	return apicontract.Success(bookmarkContracts(bookmarks, isReadOnlyRole))
+	return apicontract.Success(bookmarkContracts(bookmarks, searchReaderContext(c)))
 })
 
 var removeBookmark = contractHandler(apicontract.RemoveBookmark, func(c *gin.Context, request apicontract.RemoveBookmarkRequest) apicontract.Response[apicontract.Null] {

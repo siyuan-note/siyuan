@@ -47,12 +47,7 @@ var getDocOutline = contractHandler(apicontract.GetDocOutline, func(c *gin.Conte
 	if err != nil {
 		return apicontract.Failure[[]*apicontract.SearchPath](1, err.Error())
 	}
-	var paths []*apicontract.SearchPath
-	if isReadOnlyRole {
-		paths = searchReaderPathContracts(headings)
-	} else {
-		paths = searchPathContracts(headings)
-	}
+	paths := searchPathContractsWithReader(headings, searchReaderContext(c))
 	return apicontract.Success(paths)
 })
 

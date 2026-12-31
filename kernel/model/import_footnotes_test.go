@@ -24,7 +24,7 @@ func TestMarkdownFootnotesPreserveLabelPunctuation(t *testing.T) {
 				engine := util.NewLute()
 				tree, _, _, _ := parseStdMd([]byte(markdown), true)
 				if api {
-					tree = engine.BlockDOM2Tree(markdownWithFootnotes2BlockDOM(engine, markdown))
+					tree = engine.BlockDOM2Tree(documentMarkdown2BlockDOM(engine, markdown, false))
 				}
 				refs := markdownFootnoteRefs(t, tree)
 				if len(refs) != 1 || !refs[0].IsTextMarkType("em") {
@@ -66,7 +66,7 @@ func TestMarkdownFootnotesStartingWithList(t *testing.T) {
 			engine := util.NewLute()
 			tree, _, _, _ := parseStdMd([]byte(markdown), true)
 			if api {
-				tree = engine.BlockDOM2Tree(markdownWithFootnotes2BlockDOM(engine, markdown))
+				tree = engine.BlockDOM2Tree(documentMarkdown2BlockDOM(engine, markdown, false))
 			} else {
 				reassignIDUpdated(tree, ast.NewNodeID(), "")
 			}
@@ -103,7 +103,7 @@ func TestMarkdownFootnotes(t *testing.T) {
 				var tree *parse.Tree
 				if api {
 					engine := util.NewLute()
-					tree = engine.BlockDOM2Tree(markdownWithFootnotes2BlockDOM(engine, markdown))
+					tree = engine.BlockDOM2Tree(documentMarkdown2BlockDOM(engine, markdown, false))
 				} else {
 					tree, _, _, _ = parseStdMd([]byte(markdown), true)
 					reassignIDUpdated(tree, ast.NewNodeID(), "20260901000000")
@@ -152,7 +152,7 @@ func TestMarkdownFootnotesPreserveLiteralAndUnreferencedContent(t *testing.T) {
 		engine := util.NewLute()
 		tree, _, _, _ := parseStdMd([]byte(markdown), true)
 		if api {
-			tree = engine.BlockDOM2Tree(markdownWithFootnotes2BlockDOM(engine, markdown))
+			tree = engine.BlockDOM2Tree(documentMarkdown2BlockDOM(engine, markdown, false))
 		}
 		refs := markdownFootnoteRefs(t, tree)
 		if len(refs) != 1 {
@@ -195,5 +195,27 @@ func TestMarkdownFootnotesLargeDocument(t *testing.T) {
 			t.Fatalf("merged or misdirected definition %d", i+1)
 		}
 		seen[id] = true
+	}
+}
+
+func TestClippedMarkdownQueries(t *testing.T) {
+	for _, suffix := range []string{"", "\n\nNotes[^1]\n\n[^1]: footnote"} {
+		engine := util.NewLute()
+		md := "{{//!js Notes}}\n\n{{select 1}}" + suffix
+		for _, clipped := range []bool{false, true} {
+			dom := documentMarkdown2BlockDOM(engine, md, clipped)
+			want := 2
+			if clipped {
+				want = 1
+			}
+			if strings.Count(dom, `data-type="NodeBlockQueryEmbed"`) != want || !strings.Contains(dom, "select 1") || !strings.Contains(dom, "Notes") || strings.Contains(dom, `data-type="NodeCodeBlock"`) != clipped {
+				t.Fatalf("clipped=%v: %s", clipped, dom)
+			}
+		}
+	}
+	cell := &ast.Node{Type: ast.NodeTableCell, KramdownIAL: [][]string{{"data-type", "reserved"}, {"DATA-CONTENT", "reserved"}, {"custom-note", "kept"}}}
+	sanitizeImportedNode(cell)
+	if len(cell.KramdownIAL) != 1 || cell.IALAttr("custom-note") != "kept" {
+		t.Fatalf("cell attributes: %v", cell.KramdownIAL)
 	}
 }

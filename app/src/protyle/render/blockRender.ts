@@ -34,6 +34,10 @@ export const blockRender = (protyle: IProtyle, element: Element, top?: number, o
         if (item.closest(".mindmap-view__preview-block") || isFoldedRenderContent(item)) {
             return;
         }
+        // 只处理编辑器块，忽略行内标记和表格单元格上的同名属性。
+        if (!item.matches("div.render-node[data-node-id][data-content]") || !item.getAttribute("data-node-id")) {
+            return;
+        }
         const content = Lute.UnEscapeHTMLStr(item.getAttribute("data-content"));
         if (!content.trim()) {
             genEmbedRenderFrame(item);

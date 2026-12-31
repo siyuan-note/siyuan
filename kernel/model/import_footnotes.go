@@ -69,17 +69,29 @@ func convertMarkdownFootnotes(tree *parse.Tree) {
 	}
 }
 
-// markdownWithFootnotes2BlockDOM 保留建文档时的编辑器语法选项，并转换标准脚注。
-func markdownWithFootnotes2BlockDOM(engine *lute.Lute, markdown string) string {
-	if !strings.Contains(markdown, "[^") {
+// 建文档时保留编辑器语法并转换标准脚注，剪藏的脚本查询仅作为代码展示。
+func documentMarkdown2BlockDOM(engine *lute.Lute, markdown string, clipped bool) string {
+	hasFootnotes := strings.Contains(markdown, "[^")
+	if !clipped && !hasFootnotes {
 		return engine.Md2BlockDOM(markdown, false)
 	}
-	footnotes := engine.ParseOptions.Footnotes
-	engine.SetFootnotes(true)
-	defer engine.SetFootnotes(footnotes)
-	tree := parse.Parse("", []byte(markdown), engine.ParseOptions)
-	convertMarkdownFootnotes(tree)
+	options := *engine.ParseOptions
+	if hasFootnotes {
+		options.Footnotes = true
+	} else {
+		options.KeepEscaped = true
+		options.PreserveTableCellSource = true
+	}
+	tree := parse.Parse("", []byte(markdown), &options)
+	if hasFootnotes {
+		convertMarkdownFootnotes(tree)
+	} else {
+		lute.NormalizeMarkdownTableCells(tree)
+	}
 	parse.TextMarks2Inlines(tree)
 	parse.NestedInlines2FlattedSpansHybrid(tree, false)
-	return string(render.NewProtyleRenderer(tree, engine.RenderOptions, engine.ParseOptions).Render())
+	if clipped {
+		sanitizeImportedTree(tree)
+	}
+	return string(render.NewProtyleRenderer(tree, engine.RenderOptions, &options).Render())
 }

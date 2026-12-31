@@ -1,4 +1,5 @@
 {
+	"skipExitSyncTip": "Ak preskočíte synchronizáciu, nesynchronizované zmeny zostanú iba v tomto zariadení",
 	"flashcardBatchRemoveSources": "Odstrániť zdroje",
 	"flashcardBatchPurgeSources": "Natrvalo odstrániť zdroje",
 	"flashcardBatchRemoveSourcesTip": "Po odstránení zdrojov (${sources}) sa z opakovania vyradia všetky ich karty (${cards}) vrátane nevybraných. Pri obnovení sa zachovajú plány a záznamy opakovaní (${reviews})",
@@ -796,7 +797,6 @@
 	"docTreeBatchSize": "Počet dokumentov načítaných naraz",
 	"docTreeBatchSizeTip": "Počet dokumentov načítaných naraz; ďalším posúvaním zobrazíte všetky dokumenty",
 	"skipExitSync": "Preskočiť synchronizáciu a skončiť",
-	"skipExitSyncConfirm": "Synchronizácia sa ešte neskončila. Preskočiť ju a skončiť? Nesynchronizované zmeny zostanú uložené v tomto zariadení",
 	"automationCollectionReference": "Cieľ odkazu",
 	"automationCollectionReferenceTip": "Vložte ID bloku alebo odkaz na blok; odkazy v texte sa zoskupujú podľa pravidiel spätných odkazov; dokument zahŕňa svoje bloky obsahu, nie však podriadené dokumenty",
 	"newItemTemplateOpenAfterCreate": "Otvoriť položku po vytvorení",

@@ -1,4 +1,5 @@
 {
+	"skipExitSyncTip": "略過後，未同步的變更只會保留在本機",
 	"flashcardBatchRemoveSources": "批次移除卡源",
 	"flashcardBatchPurgeSources": "批次永久刪除卡源",
 	"flashcardBatchRemoveSourcesTip": "移除 ${sources} 個卡源後，全部 ${cards} 張同源卡片（含未選取的卡片）都將退出複習。還原卡源後可沿用原排程和 ${reviews} 筆複習紀錄",
@@ -796,7 +797,6 @@
 	"docTreeBatchSize": "文件樹單次載入數量",
 	"docTreeBatchSizeTip": "文件樹每次按需載入的數量，繼續捲動可瀏覽全部文件",
 	"skipExitSync": "略過同步並結束",
-	"skipExitSyncConfirm": "同步尚未完成，是否略過本次同步並結束？未同步的變更會保留在本機",
 	"automationCollectionReference": "引用目標",
 	"automationCollectionReferenceTip": "貼上區塊 ID 或區塊連結；僅收集正文區塊引用，依反鏈規則合併；文件目標包含內部內容區塊，不含子文件",
 	"newItemTemplateOpenAfterCreate": "建立後開啟條目",

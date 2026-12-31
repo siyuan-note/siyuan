@@ -249,10 +249,13 @@
 
   &__loading-actions {
     display: flex;
-    justify-content: flex-end;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
     margin-top: 16px;
 
     .b3-button {
+      margin-inline-start: auto;
       max-width: 100%;
     }
   }

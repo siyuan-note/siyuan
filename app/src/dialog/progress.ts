@@ -26,7 +26,7 @@ const progressID = (scope?: string) => {
 };
 
 export const progressLoading = (data: IWebSocketData, id = progressID(data.data?.scope),
-                                action?: {label: string, callback: () => void},
+                                action?: {label: string, description?: string, dismissOnClick?: boolean, callback: () => void},
                                 scrim: "frosted" | "standard" = "frosted") => {
     let progressElement = document.getElementById(id);
     // 关闭时只移除对应任务的遮罩。
@@ -65,7 +65,20 @@ export const progressLoading = (data: IWebSocketData, id = progressID(data.data?
         const button = document.createElement("button");
         button.className = "b3-button b3-button--text b3-button--wrap";
         button.textContent = action.label;
-        button.addEventListener("click", action.callback);
+        if (action.description) {
+            const description = document.createElement("div");
+            description.id = id + "-description";
+            description.className = "ft__breakword";
+            description.textContent = action.description;
+            button.setAttribute("aria-describedby", description.id);
+            footer.appendChild(description);
+        }
+        button.addEventListener("click", () => {
+            if (action.dismissOnClick) {
+                footer.remove();
+            }
+            action.callback();
+        });
         footer.appendChild(button);
         progressElement.lastElementChild.appendChild(footer);
         button.focus({preventScroll: true});

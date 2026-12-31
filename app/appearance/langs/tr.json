@@ -1,4 +1,5 @@
 {
+	"skipExitSyncTip": "Eşitlemeyi atlarsanız eşitlenmemiş değişiklikler yalnızca bu cihazda kalır",
 	"flashcardBatchRemoveSources": "Kaynakları kaldır",
 	"flashcardBatchPurgeSources": "Kaynakları kalıcı olarak sil",
 	"flashcardBatchRemoveSourcesTip": "Kaynaklar (${sources}) kaldırıldığında seçilmeyenler dahil tüm kartları (${cards}) tekrardan çıkarılır. Geri yüklendiğinde programlar ve tekrar kayıtları (${reviews}) korunur",
@@ -796,7 +797,6 @@
 	"docTreeBatchSize": "Belge ağacında tek seferde yüklenen öğe sayısı",
 	"docTreeBatchSizeTip": "Tek seferde yüklenen belge sayısı; tüm belgeleri görmek için kaydırmaya devam edin",
 	"skipExitSync": "Eşitlemeyi atla ve çık",
-	"skipExitSyncConfirm": "Eşitleme henüz tamamlanmadı. Atlayıp çıkılsın mı? Eşitlenmemiş değişiklikler bu cihazda kayıtlı kalacak",
 	"automationCollectionReference": "Başvuru hedefi",
 	"automationCollectionReferenceTip": "Bir blok kimliği veya blok bağlantısı yapıştırın; gövde içindeki blok başvuruları geri bağlantı kurallarına göre gruplanır; belge hedefi içerik bloklarını kapsar, alt belgeleri kapsamaz",
 	"newItemTemplateOpenAfterCreate": "Öğeyi oluşturduktan sonra aç",

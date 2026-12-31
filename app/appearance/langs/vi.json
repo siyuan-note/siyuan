@@ -1,4 +1,5 @@
 {
+	"skipExitSyncTip": "Nếu bỏ qua đồng bộ, các thay đổi chưa đồng bộ sẽ chỉ được lưu trên thiết bị này",
 	"flashcardBatchRemoveSources": "Gỡ các nguồn",
 	"flashcardBatchPurgeSources": "Xóa vĩnh viễn các nguồn",
 	"flashcardBatchRemoveSourcesTip": "Khi gỡ ${sources} nguồn, toàn bộ ${cards} thẻ của các nguồn này, kể cả thẻ không được chọn, sẽ bị loại khỏi lượt ôn tập. Khi khôi phục nguồn, lịch và ${reviews} bản ghi ôn tập sẽ được giữ lại",
@@ -947,7 +948,6 @@
 	"docTreeBatchSize": "Số tài liệu tải mỗi lượt trong cây tài liệu",
 	"docTreeBatchSizeTip": "Số tài liệu được tải mỗi lượt trong cây tài liệu. Cuộn tiếp để xem toàn bộ tài liệu",
 	"skipExitSync": "Bỏ qua đồng bộ và thoát",
-	"skipExitSyncConfirm": "Chưa đồng bộ xong. Bỏ qua lượt đồng bộ này và thoát? Các thay đổi chưa đồng bộ vẫn được giữ trên thiết bị này",
 	"automationCollectionReference": "Đích tham chiếu",
 	"automationCollectionReferenceTip": "Dán ID khối hoặc liên kết khối. Chỉ thu thập tham chiếu đến các khối nội dung và nhóm chúng theo quy tắc của liên kết ngược. Nếu đích là tài liệu, sẽ tính các khối bên trong tài liệu đó, trừ tài liệu con",
 	"newItemTemplateOpenAfterCreate": "Mở mục sau khi tạo",

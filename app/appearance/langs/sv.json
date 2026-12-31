@@ -1,4 +1,5 @@
 {
+	"skipExitSyncTip": "Om du hoppar över synkroniseringen finns osynkroniserade ändringar kvar bara på den här enheten",
 	"flashcardBatchRemoveSources": "Ta bort källor",
 	"flashcardBatchPurgeSources": "Radera källor permanent",
 	"flashcardBatchRemoveSourcesTip": "När källorna (${sources}) tas bort undantas alla tillhörande kort (${cards}) från repetition, även om de inte är markerade. Vid återställning behålls scheman och repetitionshistorik (${reviews})",
@@ -796,7 +797,6 @@
 	"docTreeBatchSize": "Inläsningsmängd i dokumentträdet",
 	"docTreeBatchSizeTip": "Antal dokument som läses in åt gången; fortsätt rulla för att bläddra bland alla dokument",
 	"skipExitSync": "Hoppa över synkronisering och avsluta",
-	"skipExitSyncConfirm": "Synkroniseringen har inte slutförts. Hoppa över den och avsluta? Osynkroniserade ändringar förblir sparade på den här enheten",
 	"automationCollectionReference": "Referensmål",
 	"automationCollectionReferenceTip": "Klistra in ett block-ID eller en blocklänk; blockreferenser i brödtexten samlas in enligt bakåtlänksgruppering; ett dokumentmål omfattar sina innehållsblock, exklusive underdokument",
 	"newItemTemplateOpenAfterCreate": "Öppna post efter skapande",

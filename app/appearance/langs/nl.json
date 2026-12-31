@@ -1,4 +1,5 @@
 {
+	"skipExitSyncTip": "Als je de synchronisatie overslaat, blijven niet-gesynchroniseerde wijzigingen alleen op dit apparaat bewaard",
 	"flashcardBatchRemoveSources": "Bronnen verwijderen",
 	"flashcardBatchPurgeSources": "Bronnen definitief verwijderen",
 	"flashcardBatchRemoveSourcesTip": "Als je deze bronnen (${sources}) verwijdert, worden alle bijbehorende kaarten (${cards}), ook de niet-geselecteerde, uitgesloten van herhaling. Bij herstel blijven de planning en herhalingsgegevens (${reviews}) behouden",
@@ -796,7 +797,6 @@
 	"docTreeBatchSize": "Aantal documenten per laadbeurt",
 	"docTreeBatchSizeTip": "Aantal documenten dat tegelijk wordt geladen; blijf scrollen om alle documenten te bekijken",
 	"skipExitSync": "Synchronisatie overslaan en afsluiten",
-	"skipExitSyncConfirm": "De synchronisatie is nog niet voltooid. Overslaan en afsluiten? Niet-gesynchroniseerde wijzigingen blijven op dit apparaat opgeslagen",
 	"automationCollectionReference": "Verwijzingsdoel",
 	"automationCollectionReferenceTip": "Plak een blok-ID of bloklink; blokverwijzingen in de tekst worden gegroepeerd volgens de teruglinkregels; een documentdoel omvat zijn inhoudsblokken, maar geen subdocumenten",
 	"newItemTemplateOpenAfterCreate": "Item na aanmaken openen",

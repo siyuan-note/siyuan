@@ -17,15 +17,15 @@ const fixture = (mobile = false) => {
     const inputListeners = new Map<string, (event: Event) => void>();
     const timers = new Map<number, () => void>();
     const actions = new Map<string, () => void>();
-    const confirmations: {confirm: () => void, cancel: () => void, destroyed: boolean}[] = [];
     const dialogs: {destroyed: boolean, content: {innerHTML: string}, buttons: {click?: () => void}[]}[] = [];
     const exports: any = {};
     runInNewContext(compiled, {
         exports,
         AbortController,
+        document: {querySelector: (): null => null},
         window: {siyuan: {languages: {exitWaiting: "Saving",
-            exitWaitFailed: "Exit could not be confirmed", close: "Close", cancel: "Cancel", retry: "Retry", sync: "Sync",
-            skipExitSync: "Skip sync and exit", skipExitSyncConfirm: "Unsynced changes remain on this device"}},
+            exitWaitFailed: "Exit could not be confirmed", close: "Close", cancel: "Cancel", retry: "Retry",
+            skipExitSync: "Skip sync and exit", skipExitSyncTip: "Unsynced changes remain on this device"}},
             setTimeout: (callback: () => void, timeout: number) => {
                 assert.equal(timeout, 12000);
                 timers.set(1, callback);
@@ -38,21 +38,18 @@ const fixture = (mobile = false) => {
         require: (name: string) => {
             if (name === "../util/functions") return {isMobile: () => mobile};
             if (name === "./progress") return {progressLoading: (data: {code: number}, id: string,
-                                                               action?: {callback: () => void}) => {
+                                                               action?: Parameters<typeof import("./progress").progressLoading>[2]) => {
                 if (data.code === 2) { activeProgress.delete(id); actions.delete(id); }
                 else {
                     assert.equal(data.code, 1);
                     activeProgress.add(id);
                 }
-                if (action) actions.set(id, action.callback);
-            }};
-            if (name === "./confirmDialog") return {confirmDialog: ({text, confirm, cancel, confirmLabel}: {
-                text: string, confirm: () => void, cancel: () => void, confirmLabel: string}) => {
-                assert.equal(confirmLabel, "Skip sync and exit");
-                assert.match(text, /Unsynced/);
-                const confirmation = {destroyed: false, confirm, cancel: () => { confirmation.destroyed = true; cancel(); }};
-                confirmations.push(confirmation);
-                return {element: {contains: () => false}, destroy: confirmation.cancel};
+                if (action) {
+                    assert.equal(action.label, "Skip sync and exit");
+                    assert.match(action.description, /Unsynced/);
+                    assert.equal(action.dismissOnClick, true);
+                    actions.set(id, action.callback);
+                }
             }};
             if (name === "../util/escape") return {escapeHtml: (value: string) => value};
             if (name === "../util/hostCapabilities") return {sanitizeKernelHTML: (value: string) => value};
@@ -96,7 +93,7 @@ const fixture = (mobile = false) => {
         },
     });
     return {request: exports.requestSystemExit as (options: unknown, response: (value: any) => void) => Promise<void>,
-        requests, dialogs, activeProgress, inputListeners, timers, actions, confirmations,
+        requests, dialogs, activeProgress, inputListeners, timers, actions,
         resolve: (value: unknown) => resolve(value), reject: (error: Error) => reject(error),
         expire: () => expire()};
 };
@@ -141,36 +138,40 @@ test("slow exit retains endless progress and delivers success, sync failure and 
 test("slow exit offers a choice without automatically skipping synchronization", async () => {
     const state = fixture();
     const pending = state.request({force: false, setCurrentWorkspace: true}, () => {});
+    assert.equal(state.actions.size, 0);
     state.timers.get(1)();
     assert.equal(state.requests.length, 1);
-    assert.equal(state.confirmations.length, 0);
-    state.actions.get("exitProgress")();
-    assert.equal(state.confirmations.length, 1);
-    state.confirmations[0].cancel();
+    const skip = state.actions.get("exitProgress");
     assert.equal((state.requests[0][4] as AbortSignal).aborted, false);
-    state.actions.get("exitProgress")();
     state.resolve({code: 0});
     await pending;
-    assert.equal(state.confirmations[1].destroyed, true);
+    assert.equal(state.actions.size, 0);
     assert.equal(state.timers.size, 0);
-    state.confirmations[1].confirm();
-    assert.equal(state.requests.length, 1, "stale confirmation started another exit");
+    skip();
+    assert.equal((state.requests[0][4] as AbortSignal).aborted, false);
+    assert.equal(state.requests.length, 1);
 });
 
-test("confirmed skip cancels synchronization and waits for safe force cleanup", async () => {
+test("one click cancels synchronization and waits for safe force cleanup", async () => {
     const state = fixture();
     const responses: unknown[] = [];
     const pending = state.request({force: false, setCurrentWorkspace: false}, value => responses.push(value));
     state.timers.get(1)();
-    let prevented = false;
-    state.inputListeners.get("keydown")({type: "keydown", key: "Tab",
-        target: {closest: () => true}, preventDefault: () => { prevented = true; }} as unknown as Event);
-    assert.equal(prevented, true, "Tab moved focus under the exit overlay");
-    state.actions.get("exitProgress")();
-    state.confirmations[0].confirm();
+    const blocked = (key: string, repeat = false) => {
+        let prevented = false;
+        state.inputListeners.get("keydown")({type: "keydown", key, repeat,
+            target: {closest: () => true}, preventDefault: () => { prevented = true; }} as unknown as Event);
+        return prevented;
+    };
+    assert.equal(blocked("Tab"), true, "Tab moved focus under the exit overlay");
+    assert.equal(blocked("Enter", true), true, "a held Enter key could skip sync");
+    assert.equal(blocked("Enter"), false);
+    const skip = state.actions.get("exitProgress");
+    skip();
+    assert.equal((state.requests[0][4] as AbortSignal).aborted, true);
+    skip();
     await new Promise(resolve => setImmediate(resolve));
     assert.equal(state.requests.length, 2);
-    assert.equal((state.requests[0][4] as AbortSignal).aborted, true);
     assert.equal((state.requests[1][1] as {force: boolean}).force, true);
     assert.equal((state.requests[1][1] as {setCurrentWorkspace: boolean}).setCurrentWorkspace, false);
     assert.equal((state.requests[1][1] as {execInstallPkg: number}).execInstallPkg, 1);
@@ -184,12 +185,23 @@ test("confirmed skip cancels synchronization and waits for safe force cleanup", 
     assert.equal(state.inputListeners.size, 0);
 });
 
+test("skip racing a successful exit does not start a second request", async () => {
+    const state = fixture();
+    const responses: unknown[] = [];
+    const pending = state.request({force: false}, value => responses.push(value));
+    state.timers.get(1)();
+    state.resolve({code: 0});
+    state.actions.get("exitProgress")();
+    await pending;
+    assert.equal(state.requests.length, 1);
+    assert.deepEqual(responses, [{code: 0}]);
+});
+
 test("failed force cleanup stays open and retries the chosen force exit", async () => {
     const state = fixture();
     const pending = state.request({force: false, setCurrentWorkspace: true}, () => {});
     state.timers.get(1)();
     state.actions.get("exitProgress")();
-    state.confirmations[0].confirm();
     await new Promise(resolve => setImmediate(resolve));
     state.reject(new Error("kernel unavailable"));
     await pending;

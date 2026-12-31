@@ -1,4 +1,5 @@
 {
+	"skipExitSyncTip": "Si vous ignorez la synchronisation, les modifications non synchronisées resteront uniquement sur cet appareil",
 	"flashcardBatchRemoveSources": "Retirer les sources",
 	"flashcardBatchPurgeSources": "Supprimer définitivement les sources",
 	"flashcardBatchRemoveSourcesTip": "Le retrait de ces sources (${sources}) exclut toutes leurs cartes (${cards}) des révisions, même celles non sélectionnées. La restauration conserve les calendriers et les historiques de révision (${reviews})",
@@ -796,7 +797,6 @@
 	"docTreeBatchSize": "Nombre de documents chargés par lot",
 	"docTreeBatchSizeTip": "Nombre de documents chargés à la fois ; continuez à faire défiler pour parcourir tous les documents",
 	"skipExitSync": "Ignorer la synchronisation et quitter",
-	"skipExitSyncConfirm": "La synchronisation n’est pas terminée. L’ignorer et quitter ? Les modifications non synchronisées resteront enregistrées sur cet appareil",
 	"automationCollectionReference": "Cible de référence",
 	"automationCollectionReferenceTip": "Collez un ID de bloc ou un lien de bloc ; les références du corps sont regroupées selon les règles des liens retour ; un document inclut ses blocs de contenu, sans les sous-documents",
 	"newItemTemplateOpenAfterCreate": "Ouvrir l’élément après sa création",

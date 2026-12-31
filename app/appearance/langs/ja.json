@@ -1,4 +1,5 @@
 {
+	"skipExitSyncTip": "同期をスキップすると、未同期の変更はこの端末にのみ残ります",
 	"flashcardBatchRemoveSources": "カードソースを一括削除",
 	"flashcardBatchPurgeSources": "カードソースを一括で完全に削除",
 	"flashcardBatchRemoveSourcesTip": "${sources} 件のカードソースを削除すると、未選択のカードを含む全 ${cards} 枚が復習対象から外れます。復元すると元のスケジュールと ${reviews} 件の復習記録を引き継げます",
@@ -796,7 +797,6 @@
 	"docTreeBatchSize": "ドキュメントツリーの読み込み件数",
 	"docTreeBatchSizeTip": "一度に読み込むドキュメント数。スクロールを続けるとすべてのドキュメントを表示できます",
 	"skipExitSync": "同期をスキップして終了",
-	"skipExitSyncConfirm": "同期が完了していません。スキップして終了しますか？未同期の変更はこの端末に保存されたままになります",
 	"automationCollectionReference": "参照先",
 	"automationCollectionReferenceTip": "ブロック ID またはブロックリンクを貼り付けてください。本文中のブロック参照をバックリンクと同じ規則でまとめます。文書を指定すると内部のブロックも対象になり、子文書は含まれません",
 	"newItemTemplateOpenAfterCreate": "作成後に項目を開く",

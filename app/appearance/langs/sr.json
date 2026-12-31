@@ -1,4 +1,5 @@
 {
+	"skipExitSyncTip": "Ако прескочите синхронизацију, несинхронизоване измене ће остати само на овом уређају",
 	"flashcardBatchRemoveSources": "Уклони изворе",
 	"flashcardBatchPurgeSources": "Трајно избриши изворе",
 	"flashcardBatchRemoveSourcesTip": "Уклањањем извора (${sources}) све њихове картице (${cards}), укључујући неизабране, искључују се из понављања. При враћању извора остају распореди и записи понављања (${reviews})",
@@ -796,7 +797,6 @@
 	"docTreeBatchSize": "Broj dokumenata koji se učitavaju odjednom",
 	"docTreeBatchSizeTip": "Broj dokumenata učitanih odjednom; nastavite da pomerate prikaz da biste pregledali sve dokumente",
 	"skipExitSync": "Прескочи синхронизацију и изађи",
-	"skipExitSyncConfirm": "Синхронизација није завршена. Прескочити је и изаћи? Несинхронизоване измене остаће сачуване на овом уређају",
 	"automationCollectionReference": "Циљ референце",
 	"automationCollectionReferenceTip": "Налепите ID блока или везу ка блоку; референце у садржају се групишу по правилима повратних веза; документ обухвата своје блокове садржаја, без поддокумената",
 	"newItemTemplateOpenAfterCreate": "Отвори ставку након креирања",

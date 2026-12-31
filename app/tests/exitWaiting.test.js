@@ -37,16 +37,18 @@ const createExitDialog = (sources, languages, mobile) => {
         "./anchoredInput": {getAnchoredInputMask() {}},
     });
     const mobileRuntime = new Function("Dialog", "mobile", "return " + sources.mobileRuntime)(Dialog, mobile);
+    window.exitRequests = [];
     const {requestSystemExit, updateExitProgressStatus} = load(sources.exit, {
         "../util/functions": {isMobile: () => mobile},
         "./adaptiveDialog": mobileRuntime,
-        "./confirmDialog": mobileRuntime,
         "./progress": progress,
-        "../util/fetch": {fetchSyncPost: () => new Promise((resolve, reject) => {
+        "../util/fetch": {fetchSyncPost: (url, options, _callback, _showError, signal) => new Promise((resolve, reject) => {
+            window.exitRequests.push({url, force: options.force});
+            signal?.addEventListener("abort", () => reject(signal.reason), {once: true});
             window.finishExit = resolve;
             window.failExit = reject;
         })},
-        "../util/fetchTimeout": {withFetchTimeout: request => request()},
+        "../util/fetchTimeout": {withFetchTimeout: (request, signal) => request(signal)},
         "../util/escape": {escapeHtml},
         "../util/hostCapabilities": {sanitizeKernelHTML: escapeHtml},
     });
@@ -242,15 +244,30 @@ if (process.versions.electron && process.type === "browser") {
                 await win.webContents.executeJavaScript("window.offerExitSync();");
                 const afterAction = await win.webContents.executeJavaScript(`(() => {
                     const button = document.querySelector("#exitProgress button");
+                    window.showExitMessage(window.siyuan.languages._kernel[81]);
                     window.updateExitProgressStatus("Uploading 3/10");
+                    const description = document.getElementById(button.getAttribute("aria-describedby"));
                     return {text: document.querySelector('#exitProgress [data-type="status-message"]').textContent,
+                        description: description.innerText, label: button.textContent,
                         sameButton: button === document.querySelector("#exitProgress button"),
                         focused: document.activeElement === button};
                 })()`);
                 assert.equal(afterAction.text, "Uploading 3/10");
+                assert.equal(afterAction.description, languages.skipExitSyncTip);
+                assert.equal(afterAction.label, languages.skipExitSync);
                 assert.equal(afterAction.sameButton, true);
                 assert.equal(afterAction.focused, true);
                 await capture("exit-action");
+                const cleanup = await win.webContents.executeJavaScript(`(async () => {
+                    document.querySelector("#exitProgress button").click();
+                    await new Promise(resolve => setTimeout(resolve, 0));
+                    const root = document.getElementById("exitProgress");
+                    return {requests: window.exitRequests, message: root?.innerText.trim(),
+                        button: !!root?.querySelector("button"), dialog: !!document.querySelector(".b3-dialog__container")};
+                })()`);
+                assert.deepEqual(cleanup, {requests: [{url: "/api/system/exit", force: false},
+                    {url: "/api/system/exit", force: true}], message: languages.exitWaiting, button: false, dialog: false});
+                await capture("exit-cleanup");
                 await win.webContents.executeJavaScript("window.failExit(new Error('offline')); window.exitResult;");
                 await win.webContents.executeJavaScript(`new Promise((resolve, reject) => {
                     const deadline = performance.now() + 3000;

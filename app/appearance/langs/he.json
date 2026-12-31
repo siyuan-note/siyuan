@@ -1,4 +1,5 @@
 {
+	"skipExitSyncTip": "אם תדלג על הסנכרון, השינויים שלא סונכרנו יישמרו במכשיר זה בלבד",
 	"flashcardBatchRemoveSources": "הסרת מקורות",
 	"flashcardBatchPurgeSources": "מחיקת מקורות לצמיתות",
 	"flashcardBatchRemoveSourcesTip": "הסרת המקורות (${sources}) תוציא מהחזרה את כל הכרטיסים שלהם (${cards}), כולל אלה שלא נבחרו. בשחזור המקורות יישמרו לוחות הזמנים ורשומות החזרה (${reviews})",
@@ -796,7 +797,6 @@
 	"docTreeBatchSize": "מספר מסמכים לטעינה בכל פעם",
 	"docTreeBatchSizeTip": "מספר המסמכים שנטענים בכל פעם; יש להמשיך לגלול כדי לעיין בכל המסמכים",
 	"skipExitSync": "דלג על הסנכרון וצא",
-	"skipExitSyncConfirm": "הסנכרון עדיין לא הושלם. לדלג עליו ולצאת? השינויים שלא סונכרנו יישארו שמורים במכשיר זה",
 	"automationCollectionReference": "יעד ההפניה",
 	"automationCollectionReferenceTip": "יש להדביק מזהה בלוק או קישור לבלוק; הפניות לבלוקים בגוף התוכן נאספות לפי כללי הקישורים החוזרים; יעד מסוג מסמך כולל את בלוקי התוכן שלו, ללא מסמכי משנה",
 	"newItemTemplateOpenAfterCreate": "פתיחת הפריט לאחר יצירתו",

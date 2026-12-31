@@ -3779,6 +3779,21 @@ img.av__cellassetimg {
   position: relative;
 }
 
+// 树形列按扣除缩进和子条目控件后的宽度判断，列表的自动列宽不参与计算。
+.av[data-av-type="table"] .av__row[data-id] .av__cell:not([data-dtype="block"]) {
+  &:not([data-sub-items-cell]),
+  > .av__cellcontent {
+    container: av-cell-copy / inline-size;
+  }
+}
+
+// 除复制按钮和边距外，至少为单元格内容保留两个字的空间。
+@container av-cell-copy (width < calc(3.625em + 4px)) {
+  .av__cell-action[data-type="copy"] {
+    display: none;
+  }
+}
+
 .av__sub-items {
   display: inline-flex;
   align-items: center;

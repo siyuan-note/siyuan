@@ -57,7 +57,7 @@ const getRowsHTML = () => {
         const footer = "<div class=\"av__row--util\"><div class=\"av__colsticky\"><button class=\"b3-button av__button\" data-type=\"av-add-bottom\"><span>Add entry</span></button><span class=\"fn__space\"></span><span class=\"ft__on-surface av__sub-items-count\">2 roots, 5 matches</span></div></div>";
         return `<div class="av" data-av-type="${type}" data-sub-items-nested><div class="av__container"><div class="av__scroll"><div class="av__body" data-group-id="">${rows}${footer}</div></div></div></div>`;
     }).join("");
-    return result + ["select", "checkbox", "number", "url", "text"].map(type => {
+    return result + ["select", "checkbox", "number", "url", "text", "lineNumber"].map(type => {
         const data = {columns: [{id: "hidden", type: "text", hidden: true},
             {id: "first", type, width: "280px", wrap: true}, {id: "title", type: "block", width: "280px"}], showIcon: true} as IAVTable;
         data.nested = {childPaging: Object.fromEntries([0, 2].map(depth => [`first-${type}-${depth}`,
@@ -226,13 +226,47 @@ const checkLayout = (mobile: boolean, clickCode: string) => {
             check.equal(event.defaultPrevented, true);
             check.equal(cell.querySelector(".av__checkbox use")?.getAttribute("xlink:href"), checked);
         }
-        const root = block.querySelector('[data-index="0"] [data-sub-items-cell]');
+        const root = block.querySelector<HTMLElement>('[data-index="0"] [data-sub-items-cell]');
         const child = block.querySelector<HTMLElement>('[data-index="2"] [data-sub-items-cell]');
         check.equal(parseFloat(getComputedStyle(child.querySelector(".av__cellcontent")).marginLeft) -
             parseFloat(getComputedStyle(root.querySelector(".av__cellcontent")).marginLeft), 40);
         block.querySelector<HTMLElement>(".av__scroll").scrollLeft = 100;
         const controls = child.querySelector(".av__sub-items");
         check.ok(controls.getBoundingClientRect().left >= block.getBoundingClientRect().left);
+        if (block.dataset.firstType === "lineNumber") {
+            // 将行号列移入测试窗口，按真实坐标检查箭头的点击目标。
+            block.parentElement.prepend(block);
+            const copy = child.querySelector<HTMLButtonElement>('[data-type="copy"]');
+            const toggle = controls.querySelector("button");
+            root.style.fontSize = child.style.fontSize = "16px";
+            root.style.width = child.style.width = "120px";
+            check.ok(root.querySelector('[data-type="copy"]').getClientRects().length);
+            check.equal(copy.getClientRects().length, 0, "indentation reduces the space available for copying");
+            child.style.width = "90px";
+            toggle.focus({preventScroll: true});
+            const rect = toggle.getBoundingClientRect();
+            const hit = document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2);
+            check.equal(hit?.closest("button"), toggle);
+            check.equal(copy.getClientRects().length, 0, "focus must not reveal the copy button over the toggle");
+            child.style.width = "180px";
+            check.ok(copy.getClientRects().length);
+            check.equal(getComputedStyle(copy).opacity, "1");
+            check.ok(copy.getBoundingClientRect().left >= rect.right);
+            copy.focus();
+            check.equal(document.activeElement, copy);
+            copy.blur();
+            root.style.fontSize = "24px";
+            check.equal(root.querySelector('[data-type="copy"]').getClientRects().length, 0);
+
+            const plain = root.cloneNode(false) as HTMLElement;
+            plain.removeAttribute("data-sub-items-cell");
+            plain.innerHTML = root.querySelector(".av__cellcontent").innerHTML;
+            root.after(plain);
+            const plainCopy = plain.querySelector('[data-type="copy"]');
+            check.ok(plainCopy.getClientRects().length);
+            plain.style.width = "60px";
+            check.equal(plainCopy.getClientRects().length, 0);
+        }
         child.style.width = "25px";
         check.equal(child.getBoundingClientRect().width, 25, "tree indentation must not enlarge a narrow column");
     }

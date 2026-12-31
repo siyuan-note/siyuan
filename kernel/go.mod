@@ -102,7 +102,7 @@ require (
 	golang.org/x/time v0.16.0
 )
 
-require github.com/88250/lute v1.7.9-0.20261231025704-437f3b538932
+require github.com/88250/lute v1.7.9-0.20261231170950-6b8f420cb77a
 
 require (
 	github.com/alecthomas/chroma/v2 v2.27.0 // indirect

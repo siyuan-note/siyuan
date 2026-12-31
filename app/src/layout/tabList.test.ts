@@ -3,6 +3,7 @@ import {join} from "node:path";
 import {runInNewContext} from "node:vm";
 import {describe, it} from "node:test";
 import * as assert from "node:assert/strict";
+import {escapeHtml, escapeHtmlTextAndAttr} from "../util/escape";
 import * as ts from "../testSupport/typescript.mjs";
 const {loadMenuToggle} = require("../../tests/menu-toggle-fixture.cjs");
 
@@ -10,7 +11,7 @@ const source = ts.transpileModule(readFileSync(join(__dirname, "Wnd.ts"), "utf8"
     compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020},
 }).outputText;
 
-const fixture = (closeAction = false) => {
+const fixture = (closeAction = false, iconSrc?: string) => {
     const document = {activeElement: undefined as any};
     class Element {
         classes = new Set<string>();
@@ -59,7 +60,8 @@ const fixture = (closeAction = false) => {
     };
     const header = (title: string, active: boolean) => ({
         getAttribute: () => title,
-        querySelector: (selector: string) => selector === ".item__text" ? {textContent: title} : null,
+        querySelector: (selector: string) => selector === ".item__text" ? {textContent: title} :
+            selector === ".item__icon" && iconSrc ? {firstElementChild: {tagName: "IMG", getAttribute: () => iconSrc}} : null,
         classList: {contains: () => active},
     });
     const headers = [header("first", false), header("second", true)];
@@ -69,7 +71,7 @@ const fixture = (closeAction = false) => {
     const dependencies: Record<string, object> = {
         "../menus/menuToggle": loadMenuToggle({window: {siyuan: {menus: {menu}}}}),
         "../constants": {Constants: {MENU_TAB_LIST: "tab-list"}},
-        "../util/escape": {escapeHtml: (value: string) => value},
+        "../util/escape": {escapeHtml, escapeHtmlTextAndAttr},
         "../emoji/fileTreeIcon": {getFileTreeIconHTML: () => ""},
         "../protyle/util/hasClosest": {hasClosestByClassName: () => closeAction},
         "../util/setPosition": {setPosition() {}},
@@ -105,6 +107,12 @@ const fixture = (closeAction = false) => {
 };
 
 describe("tab switcher keyboard entry", () => {
+    it("preserves document icon addresses in a single image attribute", () => {
+        const f = fixture(false, 'assets/a&b"<1>.png');
+        f.wnd.renderTabList(f.anchor);
+        assert.equal(f.items[0].options.iconHTML, '<img src="assets/a&amp;b&quot;&lt;1&gt;.png" class="b3-menu__icon">');
+    });
+
     it("opens the current pane in header order and focuses its selected tab", () => {
         const f = fixture();
         f.wnd.renderTabList(undefined, true);

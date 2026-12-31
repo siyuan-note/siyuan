@@ -130,6 +130,20 @@ if (!process.versions.electron) {
             assert.ok(await evaluate('document.getElementById("restartTip").textContent.length > 10'));
             assert.equal(await evaluate('document.getElementById("appLinks").checked'), false);
             assert.ok(await evaluate('document.getElementById("appLinksTip").textContent.includes("Zotero")'));
+            assert.ok(await evaluate(`(() => {
+                const options = document.getElementById("iframeOptions");
+                const arrow = options.querySelector("summary svg");
+                const label = document.getElementById("iframeLabel");
+                const icon = arrow.getBoundingClientRect();
+                const text = label.getBoundingClientRect();
+                const aligned = Math.abs(icon.top + icon.height / 2 - text.top - text.height / 2) < 1;
+                const direction = () => new DOMMatrix(getComputedStyle(arrow).transform);
+                const closed = !options.open && direction().isIdentity;
+                label.click();
+                const expanded = options.open && direction().b === 1;
+                arrow.dispatchEvent(new MouseEvent("click", {bubbles: true}));
+                return aligned && closed && expanded && !options.open && direction().isIdentity;
+            })()`));
             fs.writeFileSync(path.join(os.tmpdir(), "siyuan-connections-preview.png"), (await window.webContents.capturePage()).toPNG());
             assert.ok(await evaluate(`["trust", "embeds", "appLinks"].every(id => {
                 const input = document.getElementById(id);
@@ -271,6 +285,7 @@ if (!process.versions.electron) {
             assert.equal(await runDialog('document.querySelectorAll(".b3-dialog").length'), 1);
             assert.equal(await runDialog('document.querySelector("[data-field=historySection]").classList.contains("fn__none")'), true);
             if (process.env.SIYUAN_CONNECTION_PREVIEW) {
+                await runDialog(fs.readFileSync(path.join(__dirname, "../../appearance/icons/litheness/icon.js"), "utf8"));
                 const buildDir = path.join(__dirname, "../../stage/build/app");
                 const index = fs.readFileSync(path.join(buildDir, "index.html"), "utf8");
                 const stylesheets = Array.from(index.matchAll(/href="(base\.[^"]+\.css)"/g), match => path.join(buildDir, match[1]));
@@ -294,6 +309,7 @@ if (!process.versions.electron) {
             await runDialog('document.querySelector("[data-field=trust]").checked = true; document.querySelector("[data-field=trust]").dispatchEvent(new Event("change"))');
             await runDialog('document.querySelector("[data-field=embeds]").click()');
             await runDialog('document.querySelector("[data-field=appLinks]").click()');
+            assert.equal(await runDialog('document.querySelector("[data-field=iframeOptions] summary use").getAttribute("xlink:href")'), "#iconRight");
             await runDialog('document.querySelector("[data-field=iframeOptions] summary").click()');
             await runDialog('document.querySelector("[data-field=iframes]").value = "https://player.example.com, https://media.example.org"');
             await runDialog('window.openRemoteConnection(); document.querySelector("[data-field=connect]").click()');
@@ -323,6 +339,10 @@ if (!process.versions.electron) {
             if (process.env.SIYUAN_CONNECTION_PREVIEW) {
                 await waitDialog('document.querySelector(".b3-dialog--open")');
                 await new Promise(resolve => setTimeout(resolve, 200));
+                assert.ok(await runDialog(`(() => {
+                    const arrow = document.querySelector("[data-field=iframeOptions] summary svg");
+                    return arrow.getBBox().width > 0 && new DOMMatrix(getComputedStyle(arrow).transform).b === 1;
+                })()`));
                 fs.writeFileSync(path.join(os.tmpdir(), "siyuan-connection-trust-preview.png"), (await dialogHost.webContents.capturePage()).toPNG());
                 dialogHost.setContentSize(510, 540);
                 await waitDialog("innerWidth <= 510 && innerHeight <= 540");

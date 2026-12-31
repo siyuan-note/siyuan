@@ -43,7 +43,10 @@ export const openRemoteConnection = (initialOrigin = "") => {
         <div class="ft__on-surface">${escapeHtml(languages.trustRemoteAppLinksTip)}</div>
         <div class="fn__hr"></div>
         <details data-field="iframeOptions">
-            <summary>${escapeHtml(languages.remoteIframeOrigins)}</summary>
+            <summary>
+                <svg class="b3-list-item__arrow" aria-hidden="true"><use xlink:href="#iconRight"></use></svg>
+                <span>${escapeHtml(languages.remoteIframeOrigins)}</span>
+            </summary>
             <div class="fn__hr"></div>
             <div id="remoteIframeTip" class="ft__on-surface">${escapeHtml(languages.remoteIframeOriginsTip)}</div>
             <div class="fn__hr"></div>

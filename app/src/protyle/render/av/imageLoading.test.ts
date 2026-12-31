@@ -11,16 +11,14 @@ const setup = (supported = true) => {
         src = "";
         resolve: () => void;
         reject: () => void;
-        result = new Promise<void>((resolve, reject) => {
-            this.resolve = resolve;
-            this.reject = reject;
-        });
         hasAttribute() {return !!this.src;}
-        removeAttribute() {
-            this.src = "";
-            this.reject();
+        removeAttribute() {this.src = "";}
+        decode() {
+            return new Promise<void>((resolve, reject) => {
+                this.resolve = resolve;
+                this.reject = reject;
+            });
         }
-        decode() {return this.result;}
     }
     type Picture = Image & {connectedCallback: () => void, disconnectedCallback: () => void};
     let Picture: new() => Picture;
@@ -29,6 +27,7 @@ const setup = (supported = true) => {
     const api = loadModule<typeof import("./imageLoading")>("src/protyle/render/av/imageLoading.ts", {
         require: (id: string) => id.endsWith("/escape") ? escape : imageURL,
         HTMLImageElement: Image,
+        queueMicrotask,
         customElements: {
             get: (): undefined => undefined,
             define: (_tag: string, ctor: typeof Picture) => {
@@ -81,6 +80,50 @@ test("可见的数据库图片限量解码，移出视口、移除和解码失�
     await Promise.resolve();
     assert.ok(images[3].src);
     assert.equal(observed.size, 0);
+});
+
+test("连续替换卡片时，已移除图片的解码一直未结束也能加载新卡片", async () => {
+    const {visible, create} = setup();
+    let images = Array.from({length: 6}, create);
+    visible(images);
+    for (let i = 0; i < 4; i++) {
+        const previous = images;
+        images = Array.from({length: 6}, create);
+        visible(images);
+        assert.ok(images.every(image => !image.src));
+        previous.forEach(image => {
+            image.isConnected = false;
+            image.disconnectedCallback();
+        });
+        await Promise.resolve();
+        assert.ok(previous.every(image => !image.src));
+        assert.equal(images.filter(image => image.src).length, 3);
+    }
+});
+
+test("图片重新挂载后，旧解码成功或失败都不会释放新任务的名额", async () => {
+    for (const result of ["resolve", "reject"] as const) {
+        const {visible, create} = setup();
+        const images = Array.from({length: 3}, create);
+        visible(images);
+        const image = images[0];
+        const finishOld = image[result];
+        image.isConnected = false;
+        image.disconnectedCallback();
+        image.isConnected = true;
+        image.connectedCallback();
+        const waiting = create();
+        visible([image, waiting]);
+        await Promise.resolve();
+        assert.ok(image.src);
+        assert.equal(waiting.src, "");
+        finishOld();
+        await Promise.resolve();
+        assert.equal(waiting.src, "");
+        image.resolve();
+        await Promise.resolve();
+        assert.ok(waiting.src);
+    }
 });
 
 test("不支持扩展 img 的环境保留原生懒加载", () => {

@@ -16,7 +16,7 @@ const registerAVImage = () => {
     }
 
     const pending = new Set<HTMLImageElement>();
-    const active = new Set<HTMLImageElement>();
+    const active = new Map<HTMLImageElement, Promise<void>>();
     const drain = () => {
         for (const image of pending) {
             if (active.size >= maxConcurrent) {
@@ -27,14 +27,18 @@ const registerAVImage = () => {
                 continue;
             }
             observer.unobserve(image);
-            active.add(image);
             image.src = image.dataset.avSrc;
-            // decode 在加载失败或元素移除导致请求取消时也会结束，不能让坏图阻塞后续卡片。
+            const decoding = image.decode();
+            active.set(image, decoding);
             const finish = () => {
+                // 同一节点重新挂载后，旧请求的回调不能释放新请求的名额。
+                if (active.get(image) !== decoding) {
+                    return;
+                }
                 active.delete(image);
                 drain();
             };
-            image.decode().then(finish, finish);
+            decoding.then(finish, finish);
         }
     };
     const observer = new IntersectionObserver(entries => {
@@ -60,8 +64,10 @@ const registerAVImage = () => {
             disconnectedCallback() {
                 observer.unobserve(this);
                 pending.delete(this);
-                if (active.has(this)) {
+                // 清除 src 后 decode 可能一直不结束。先释放名额，等本批节点移除完再调度。
+                if (active.delete(this)) {
                     this.removeAttribute("src");
+                    queueMicrotask(drain);
                 }
             }
         }, {extends: "img"});

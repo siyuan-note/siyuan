@@ -339,7 +339,7 @@ test("management reuses its dialog and groups batch commands in the menu", () =>
     const studyStart = management.indexOf('if (type === "study")');
     const studyEnd = management.indexOf('if (type === "managementLoadMore"', studyStart);
     assert.ok(studyStart >= 0 && studyEnd > studyStart);
-    const openTabStart = management.indexOf('if (type === "managementTab")');
+    const openTabStart = management.indexOf('if (type === "managementTab" || type === "cleanup")');
     const openTabEnd = management.indexOf('if (type === "managementLayout")', openTabStart);
     assert.ok(openTabStart > 0 && openTabEnd > openTabStart && openTabEnd < studyStart);
     const openSourceStart = management.indexOf("const openPendingSourceInEditor =");

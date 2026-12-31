@@ -2855,6 +2855,7 @@ interface IFlashcardPendingEditsState {
 let pendingEditsReturn: IFlashcardPendingEditsState & {reviewSetID: string};
 
 export interface IFlashcardManagementTabData {
+    cleanup?: boolean;
     allCardsTitle?: string;
     reviewSetID: string;
     name: string;
@@ -2964,7 +2965,9 @@ const openFlashcardManagement = async (reviewSetID: string, name: string, filter
 
 export const mountFlashcardManagement = (data: IFlashcardManagementTabData, mount: IFlashcardManagementMount) => {
     ensureFlashcardV2(() => {
-        if (data.pendingEdits) {
+        if (data.cleanup) {
+            openFlashcardV2Cleanup(() => notifyFlashcardV2ReviewChange("flashcard-review-card-removed"), mount);
+        } else if (data.pendingEdits) {
             openFlashcardPendingEditsView(data.reviewSetID, data.name, mount,
                 data.pendingEdits === true ? undefined : data.pendingEdits, data.layout);
         } else {
@@ -2977,7 +2980,7 @@ const openFlashcardManagementTab = async (data: IFlashcardManagementTabData, tit
     /// #if !MOBILE
     const {openFile} = await import("../editor/util");
     return openFile({app: window.siyuan.ws.app, openNewTab: true, removeCurrentTab: false, custom: {
-        id: "siyuan-card-management", icon: "iconRiffCard", title, data,
+        id: "siyuan-card-management", icon: data.cleanup ? "iconClear" : "iconRiffCard", title, data,
     }});
     /// #endif
 };
@@ -4148,14 +4151,18 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                     }
                     return;
                 }
-                if (target.dataset.type === "cleanup") {
-                    openFlashcardV2Cleanup(reloadPage);
-                    return;
-                }
                 const type = target.dataset.type;
-                if (type === "managementTab") {
+                if (type === "managementTab" || type === "cleanup") {
                     const data: IFlashcardManagementTabData = {reviewSetID, name, layout: owner.layout};
-                    if (owner.pendingEdits) {
+                    if (type === "cleanup") {
+                        if (isMobile()) {
+                            openFlashcardV2Cleanup(reloadPage);
+                            return;
+                        }
+                        data.cleanup = true;
+                        data.name = lang.flashcardCleanup;
+                        data.reviewSetID = "";
+                    } else if (owner.pendingEdits) {
                         data.name = lang.flashcardPendingEdits;
                         data.pendingEdits = capturePendingEdits();
                     } else {
@@ -4164,10 +4171,15 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                         data.scope = owner.scope;
                         data.scopeSwitch = owner.scopeSwitch;
                     }
-                    void openFlashcardManagementTab(data, owner.pendingEdits ? data.name : title)
-                        .then(tab => {
-                            if (tab && dialog.element.isConnected && !listenerOptions.signal.aborted) { dialog.destroy(); }
-                        }).catch(error => console.error(error));
+                    void openFlashcardManagementTab(data, data.cleanup || owner.pendingEdits ? data.name : title)
+                        .catch(error => console.error(error)).then(tab => {
+                            if (listenerOptions.signal.aborted || !dialog.element.isConnected) { return; }
+                            if (tab && !owner.mount) {
+                                dialog.destroy();
+                            } else if (!tab && data.cleanup) {
+                                openFlashcardV2Cleanup(reloadPage);
+                            }
+                        });
                     return;
                 }
                 if (type === "managementLayout") {

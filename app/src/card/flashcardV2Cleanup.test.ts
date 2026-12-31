@@ -8,7 +8,7 @@ const compile = (path: string) => transpileModule(readFileSync(path, "utf8"), {
     compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
 }).outputText;
 
-const harness = () => {
+const harness = (tab = false) => {
     const controls = new Map<string, {disabled: boolean, checked: boolean, textContent: string,
         addEventListener: (type: string, fn: () => void) => void, click?: () => void}>();
     for (const name of ["select-all", "delete", "scan", "result", "summary"]) {
@@ -39,7 +39,10 @@ const harness = () => {
     const forms = {};
     runInNewContext(compile("src/card/flashcardV2Form.ts"), {exports: forms,
         require: () => ({genUUID: () => String(++uuid)})});
-    const exports: {openFlashcardV2Cleanup?: (changed: () => void) => void} = {};
+    const controller = new AbortController();
+    const element = {innerHTML: "", querySelector: (selector: string) => selector === "[data-sources]" ? list :
+        controls.get(selector.slice(6, -1))};
+    const exports: {openFlashcardV2Cleanup?: (changed: () => void, mount?: unknown) => void} = {};
     runInNewContext(compile("src/card/flashcardV2Cleanup.ts"), {
         exports, console: {warn() {}},
         window: {siyuan: {languages: new Proxy({flashcardCleanupSummary: "${sources}/${cards}"},
@@ -47,8 +50,7 @@ const harness = () => {
         require: (name: string) => {
             if (name.endsWith("flashcardV2Form")) { return forms; }
             if (name.endsWith("/dialog")) { return {Dialog: class {
-                element = {querySelector: (selector: string) => selector === "[data-sources]" ? list :
-                    controls.get(selector.slice(6, -1))};
+                element = element;
                 constructor(value: typeof options) { options = value; }
             }}; }
             if (name.endsWith("confirmDialog")) {
@@ -67,10 +69,10 @@ const harness = () => {
                 })};
         },
     });
-    exports.openFlashcardV2Cleanup(() => { changes++; });
+    exports.openFlashcardV2Cleanup(() => { changes++; }, tab ? {element, signal: controller.signal} : undefined);
     return {requests, controls, html: () => html, inputs: () => inputs, changes: () => changes,
-        content: () => options.content, confirmText: () => confirmText,
-        close: () => options.beforeClose(), destroy: () => options.destroyCallback(), confirm: () => confirm()};
+        content: () => tab ? element.innerHTML : options.content, confirmText: () => confirmText,
+        close: () => tab ? controller.abort() : options.beforeClose(), destroy: () => options.destroyCallback(), confirm: () => confirm()};
 };
 
 const source = (reason = "missing", revisionID = "r1") => ({sourceID: "source", revisionID,
@@ -279,5 +281,22 @@ test("cleanup bounds requests and refreshes unknown deletion outcomes after clos
     ui.destroy();
     await ui.requests[1].finish(undefined, true);
     await pending;
+    assert.equal(ui.changes(), 1);
+});
+
+test("cleanup tabs refresh management immediately and ignore scans after the tab closes", async () => {
+    const ui = harness(true);
+    assert.match(ui.content(), /data-sources/);
+    await ui.requests[0].finish({sources: [source()]});
+    ui.inputs()[0].checked = true;
+    ui.controls.get("delete").click();
+    const pending = ui.confirm();
+    await ui.requests[1].finish({deleted: ["source"], skipped: []});
+    await pending;
+    assert.equal(ui.changes(), 1);
+    ui.controls.get("scan").click();
+    ui.close();
+    await ui.requests[2].finish({sources: [source()]});
+    assert.equal(ui.inputs().length, 0);
     assert.equal(ui.changes(), 1);
 });

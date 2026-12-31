@@ -24,7 +24,7 @@ export const newFlashcardManagementModel = (app: App, tab: Tab, data: IFlashcard
                     bindFlashcardReviewManagementTab(data.reviewSessionID, mount);
                     return;
                 }
-                mountFlashcardManagement((data?.filterKey || data?.pendingEdits) && data.name ? data : {
+                mountFlashcardManagement((data?.filterKey || data?.pendingEdits || data?.cleanup) && data.name ? data : {
                     filterKey: "global", reviewSetID: "", name: window.siyuan.languages.flashcardManageCards, scope: {},
                 }, mount);
             }).catch(error => {

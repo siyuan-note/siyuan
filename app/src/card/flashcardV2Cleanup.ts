@@ -13,7 +13,8 @@ interface IInvalidSource {
     reason: "missing" | "closed" | "unknown";
 }
 
-export const openFlashcardV2Cleanup = (onChanged: () => void) => {
+export const openFlashcardV2Cleanup = (onChanged: () => void, mount?: {element: HTMLElement; signal: AbortSignal}) => {
+    if (mount?.signal.aborted) { return; }
     const lang = window.siyuan.languages;
     let closed = false;
     let changed = false;
@@ -26,7 +27,21 @@ export const openFlashcardV2Cleanup = (onChanged: () => void) => {
             onChanged();
         }
     };
-    const dialog = new Dialog({
+    const content = `<div class="b3-dialog__content card__v2-panel">
+<div class="ft__on-surface">${lang.flashcardCleanupScanTip}</div>
+<div class="card__v2-panel-toolbar">
+<label class="card__v2-checkbox"><input data-select-all type="checkbox" disabled><span>${lang.selectAll}</span></label>
+<span class="fn__space"></span><span data-summary class="fn__flex-1"></span>
+<div class="card__v2-cleanup-actions">
+<button data-scan class="b3-button b3-button--outline">${lang.refresh}</button>
+<button data-delete class="b3-button b3-button--text" disabled>${lang.delete}</button></div>
+</div><div data-result role="status"></div>
+<ul data-sources class="b3-list b3-list--background fn__flex-1 card__v2-panel-list"></ul></div>`;
+    if (mount) {
+        mount.element.innerHTML = content;
+        mount.signal.addEventListener("abort", () => { closed = true; }, {once: true});
+    }
+    const dialog = mount || new Dialog({
         titleIcon: "iconClear",
         title: lang.flashcardCleanup,
         width: "min(900px, 96vw)",
@@ -36,16 +51,7 @@ export const openFlashcardV2Cleanup = (onChanged: () => void) => {
             return true;
         },
         destroyCallback: notifyChanged,
-        content: `<div class="b3-dialog__content card__v2-panel">
-<div class="ft__on-surface">${lang.flashcardCleanupScanTip}</div>
-<div class="card__v2-panel-toolbar">
-<label class="card__v2-checkbox"><input data-select-all type="checkbox" disabled><span>${lang.selectAll}</span></label>
-<span class="fn__space"></span><span data-summary class="fn__flex-1"></span>
-<div class="card__v2-cleanup-actions">
-<button data-scan class="b3-button b3-button--outline">${lang.refresh}</button>
-<button data-delete class="b3-button b3-button--text" disabled>${lang.delete}</button></div>
-</div><div data-result role="status"></div>
-<ul data-sources class="b3-list b3-list--background fn__flex-1 card__v2-panel-list"></ul></div>`,
+        content,
     });
     const all = dialog.element.querySelector<HTMLInputElement>("[data-select-all]");
     const remove = dialog.element.querySelector<HTMLButtonElement>("[data-delete]");
@@ -165,7 +171,7 @@ ${selection}
                         const deleted = new Set<string>(response.data.deleted);
                         if (deleted.size > 0) {
                             changed = true;
-                            if (closed) { notifyChanged(); }
+                            if (closed || mount) { notifyChanged(); }
                         }
                         if (closed) { return; }
                         sources = sources.filter((source) => !deleted.has(source.sourceID));
@@ -181,9 +187,9 @@ ${selection}
                 } finally {
                     busy = false;
                     if (!succeeded) {
-                        // 超时不代表服务端未删除，关闭后重新读取实际状态。
+                        // 超时不代表服务端未删除，页签立即刷新管理列表，弹窗关闭后刷新。
                         changed = true;
-                        if (closed) { notifyChanged(); }
+                        if (closed || mount) { notifyChanged(); }
                     }
                     if (!closed) {
                         if (!succeeded) { result.textContent = `${lang.flashcardCleanupUnknown} · ${lang.refresh}`; }

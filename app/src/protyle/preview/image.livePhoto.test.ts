@@ -61,7 +61,6 @@ test("image gallery handles source scopes, copy feedback, Live Photos, and mobil
             new Function("exports","require",${JSON.stringify(messageSource)})(messageAPI, () => ({
                 genUUID: () => crypto.randomUUID(),
                 getHostCapabilities: () => ({remoteKernel:false}),
-                sanitizeKernelHTML: text => text,
                 Constants: {SIYUAN_VERSION:"test"},
             }));
             const exports = {};

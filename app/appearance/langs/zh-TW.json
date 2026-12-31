@@ -4147,7 +4147,7 @@
 		"153": "下載檔案數 %d 下載分塊數 %d 接收位元組數 %s",
 		"154": "雲端最多只能支持備份 12 個快照",
 		"155": "雲端同步目錄已經重設為 [main]",
-		"156": "鎖屏密碼驗證失敗，請重新整理或者重新開啟 <button type=\"button\" class=\"b3-button b3-button--white\" onclick=\"window.location.reload()\">重新整理</button>",
+		"156": "鎖屏密碼驗證失敗，請重新整理或者重新開啟 <button type=\"button\" class=\"b3-button b3-button--white\" data-type=\"reload-window\">重新整理</button>",
 		"157": "無法識別金鑰，請確認複製的金鑰字串是否正確",
 		"158": "正在索引資料倉庫，遍歷資料 %s",
 		"159": "正在索引資料倉庫，取得最新檔案 %v/%v",

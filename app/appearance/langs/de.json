@@ -4147,7 +4147,7 @@
 		"153": "Heruntergeladene Dateien %d, Chunks %d, empfangene Bytes %s",
 		"154": "Die Cloud kann nur bis zu 12 Momentaufnahmen unterstützen",
 		"155": "Das Cloud-Synchronisationsverzeichnis wurde auf [main] zurückgesetzt",
-		"156": "Bildschirmsperrpasswort-Authentifizierung fehlgeschlagen, bitte aktualisieren oder erneut öffnen <button type=\"button\" class=\"b3-button b3-button--white\" onclick=\"window.location.reload()\">aktualisieren</button>",
+		"156": "Bildschirmsperrpasswort-Authentifizierung fehlgeschlagen, bitte aktualisieren oder erneut öffnen <button type=\"button\" class=\"b3-button b3-button--white\" data-type=\"reload-window\">aktualisieren</button>",
 		"157": "Der Schlüssel wird nicht erkannt, bitte bestätigen Sie, dass die kopierte Schlüsselzeichenfolge korrekt ist",
 		"158": "Indizierung des Daten-Repositories, gehn die Daten %s",
 		"159": "Indizierung des Daten-Repositorys, die neueste Datei abrufen %v/%v",

@@ -25,6 +25,9 @@ export const initMessage = () => {
                 hideMessage(target.parentElement.getAttribute("data-id"));
                 event.preventDefault();
                 break;
+            } else if (target.tagName === "BUTTON" && target.dataset.type === "reload-window") {
+                window.location.reload();
+                break;
             } else if (target.tagName === "BUTTON" && target.dataset.type === "download-update") {
                 event.preventDefault();
                 const button = target as HTMLButtonElement;
@@ -72,8 +75,15 @@ export const initMessage = () => {
     }
 };
 
+// 本地插件可提供带交互行为的自定义通知，内核和远程连接的消息始终经过净化。
+export const showPluginMessage = (message: string, timeout = 6000, type = "info", messageId?: string) =>
+    renderMessage(message, timeout, type, messageId, undefined, true);
+
 // type: info/error; timeout: 0 手动关闭；-1 永不关闭
-export const showMessage = (message: string, timeout = 6000, type = "info", messageId?: string, repoNotice?: string) => {
+export const showMessage = (message: string, timeout = 6000, type = "info", messageId?: string, repoNotice?: string) =>
+    renderMessage(message, timeout, type, messageId, repoNotice, false);
+
+const renderMessage = (message: string, timeout: number, type: string, messageId: string, repoNotice: string, fromPlugin: boolean) => {
     if (!message) {
         return;
     }
@@ -91,7 +101,17 @@ export const showMessage = (message: string, timeout = 6000, type = "info", mess
         timeout = Number.isFinite(timeout) ? Math.max(-1, Math.min(Math.trunc(timeout), 2147483647)) : 6000;
         type = type === "error" ? "error" : "info";
     }
-    let safeMessage = window.DOMPurify.sanitize(String(message));
+    // 启动时净化器可能仍在加载，此时只显示纯文本。
+    let safeMessage: string;
+    if (fromPlugin && !remoteKernel) {
+        safeMessage = message;
+    } else if (window.DOMPurify) {
+        safeMessage = window.DOMPurify.sanitize(String(message));
+    } else {
+        const text = document.createElement("div");
+        text.textContent = String(message);
+        safeMessage = text.innerHTML;
+    }
     if (messageId === "update-notify" && !getHostCapabilities().ownsKernel) {
         const template = document.createElement("template");
         template.innerHTML = safeMessage;

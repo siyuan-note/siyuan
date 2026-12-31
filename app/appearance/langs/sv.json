@@ -4147,7 +4147,7 @@
 		"153": "Nedladdade filer %d, blockdelar %d, mottagna byte %s",
 		"154": "Molnet stöder säkerhetskopiering av högst 12 ögonblicksbilder",
 		"155": "Katalogen för molnsynkronisering har återställts till [main]",
-		"156": "Autentiseringen med lösenord för skärmlås misslyckades; uppdatera eller öppna igen <button type=\"button\" class=\"b3-button b3-button--white\" onclick=\"window.location.reload()\">uppdatera</button>",
+		"156": "Autentiseringen med lösenord för skärmlås misslyckades; uppdatera eller öppna igen <button type=\"button\" class=\"b3-button b3-button--white\" data-type=\"reload-window\">uppdatera</button>",
 		"157": "Nyckeln känns inte igen; kontrollera att den kopierade nyckelsträngen är korrekt",
 		"158": "Indexerar dataarkiv, går igenom data %s",
 		"159": "Indexerar dataarkiv, hämtar senaste filen %v/%v",

@@ -8,7 +8,7 @@ import {promisify} from "node:util";
 import {ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 import {renderMessageAction} from "./messageAction";
 
-const cases = async (source: string, styles: string[], themes: string[], notifications: string[], repoSource: string, repoLang: ILanguages) => {
+const cases = async (source: string, styles: string[], themes: string[], notifications: string[], repoSource: string, repoLang: ILanguages, purify: string) => {
     const check = require("node:assert/strict");
     let ownsKernel = true;
     let finish: () => void;
@@ -44,14 +44,20 @@ const cases = async (source: string, styles: string[], themes: string[], notific
         saveExportFile: (file: string) => saved.push(file),
     };
     const repo = new Function(...Object.keys(repoDependencies), repoSource + "return {renderRepoNotice};")(...Object.values(repoDependencies));
-    const api = new Function(...Object.keys(dependencies), "require", source + "return {initMessage, showMessage, rememberSnapshotRollback};")(
+    const api = new Function(...Object.keys(dependencies), "require", source + "return {initMessage, showMessage, showPluginMessage, rememberSnapshotRollback};")(
         ...Object.values(dependencies), (name: string) => {check.equal(name, "./repoNotice"); return repo;});
     window.siyuan = {zIndex: 0, languages: {...repoLang, rollbackCompleted: "Rollback completed", close: "Close"},
         ws: {}, config: {lang: "zh-CN", system: {workspaceDir: "/notes"}}} as unknown as typeof window.siyuan;
-    window.DOMPurify = {sanitize: (value: string) => value.replace("<discard>", "")} as typeof window.DOMPurify;
     const message = document.createElement("div");
     message.id = "message";
     document.body.append(message);
+    api.showMessage("<b>Early & plain</b>", 0, "info", "early");
+    const early = document.querySelector('#tempMessage [data-message-id="early"]');
+    check.equal(early.textContent, "<b>Early & plain</b>");
+    check.equal(early.childElementCount, 0);
+    early.remove();
+    new Function("module", "exports", "define", purify)(undefined, undefined, undefined);
+    check.ok(window.DOMPurify);
     const startup = 'Startup <button class="caller-notice-action b3-button">Continue</button> then finish';
     const startupError = "Startup error <button>Retry</button> or reopen";
     api.showMessage("<discard>" + startup, -1, "info", "startup");
@@ -86,7 +92,6 @@ const cases = async (source: string, styles: string[], themes: string[], notific
     check.equal(exported, 1);
     check.deepEqual(saved, ["/export/system-log.zip"]);
     check.equal(links.length, 0);
-    notifications.push(repoContent.innerHTML);
     const feedback = repoContent.querySelector<HTMLButtonElement>('[data-action="feedback"]');
     feedback.click();
     window.siyuan.config.lang = "zh-TW";
@@ -141,7 +146,7 @@ const cases = async (source: string, styles: string[], themes: string[], notific
     check.equal(selectAllTip.textContent, "Loading...");
 
     const showContent = (html: string, id: string) => {
-        api.showMessage(html, -1, "info", id);
+        api.showPluginMessage(html, -1, "info", id);
         const content = message.querySelector(`[data-id="${id}"] .b3-snackbar__content`);
         const expected = document.createElement("div");
         expected.innerHTML = html;
@@ -151,6 +156,12 @@ const cases = async (source: string, styles: string[], themes: string[], notific
     const pluginHTML = '<section id="plugin-wrapper">Before <a href="https://example.com/help">Help</a> ' +
         '<button id="first" type="button" onclick="this.dataset.clicked = this.parentElement.id">First</button>' +
         ' after <strong>important</strong><span class="fn__space"></span><button id="second" type="button">Second</button></section>';
+    api.showMessage(pluginHTML, -1, "info", "local-notice");
+    check.equal(message.querySelector('[data-id="local-notice"] button').hasAttribute("onclick"), false);
+    ownsKernel = false;
+    api.showPluginMessage(pluginHTML, -1, "info", "remote-notice");
+    check.equal(message.querySelector('[data-id="remote-notice"] button').hasAttribute("onclick"), false);
+    ownsKernel = true;
     const plugin = showContent(pluginHTML, "plugin");
     const wrapper = plugin.firstElementChild;
     const first = plugin.querySelector<HTMLButtonElement>("#first");
@@ -207,6 +218,8 @@ const cases = async (source: string, styles: string[], themes: string[], notific
     check.equal(message.querySelector('[data-id="plain"] .b3-snackbar__actions'), null);
 
     notifications.forEach((html, index) => api.showMessage(html, -1, "info", `fixture-${index}`));
+    api.showMessage("Short status", -1, "error", "fixture-" + notifications.length, "80;490;all;SiYuan");
+    notifications.push(repoContent.innerHTML);
     const compactIndex = notifications.findIndex(html => html.includes(repoLang.resetEditorFontSize));
     await tick();
     const actionHTML = notifications.map((_, index) =>
@@ -453,6 +466,7 @@ test("notifications preserve inline reading order, custom layouts, actions, retr
             renderFontSizeMessage(JSON.parse(readFileSync(`appearance/langs/${name}`, "utf8")))),
     ];
     const directory = mkdtempSync(path.join(tmpdir(), "siyuan-update-message-"));
+    const purify = readFileSync("stage/protyle/js/protyle-html.js", "utf8").split("\n").slice(0, 2).join("\n");
     const script = path.join(directory, "main.cjs");
     writeFileSync(script, `const {app, BrowserWindow} = require("electron");
 app.setPath("userData", ${JSON.stringify(path.join(directory, "profile"))});
@@ -463,7 +477,7 @@ app.whenReady().then(async () => {
         console.log(await win.webContents.executeJavaScript(${JSON.stringify(
         "const __name = value => value; (" + cases.toString() + ")(" + JSON.stringify(source) + ", " + JSON.stringify(styles) +
         ", " + JSON.stringify(themes) + ", " + JSON.stringify(notifications) + ", " + JSON.stringify(repoSource) +
-        ", " + JSON.stringify(lang) + ")")}));
+        ", " + JSON.stringify(lang) + ", " + JSON.stringify(purify) + ")")}));
         app.exit(0);
     } catch (error) { console.error(error); app.exit(1); }
 });`);

@@ -4147,7 +4147,7 @@
 		"153": "Tệp đã tải xuống: %d, phần dữ liệu: %d, byte đã nhận: %s",
 		"154": "Chỉ có thể lưu tối đa 12 bản chụp nhanh trên đám mây",
 		"155": "Thư mục đồng bộ đám mây đã được đặt lại thành [main]",
-		"156": "Không thể xác thực mật khẩu khóa màn hình. Hãy mở lại ứng dụng hoặc chọn <button type=\"button\" class=\"b3-button b3-button--white\" onclick=\"window.location.reload()\">Tải lại</button>.",
+		"156": "Không thể xác thực mật khẩu khóa màn hình. Hãy mở lại ứng dụng hoặc chọn <button type=\"button\" class=\"b3-button b3-button--white\" data-type=\"reload-window\">Tải lại</button>.",
 		"157": "Không nhận dạng được khóa. Hãy kiểm tra chuỗi khóa đã sao chép.",
 		"158": "Đang lập chỉ mục kho dữ liệu: quét dữ liệu %s",
 		"159": "Đang lập chỉ mục kho dữ liệu: lấy tệp mới nhất %v/%v",

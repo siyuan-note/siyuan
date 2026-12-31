@@ -21,7 +21,7 @@ const createExitDialog = (sources, languages, mobile) => {
     const message = load(sources.message, {
         "../util/genID": {genUUID: () => "message-test"},
         "../constants": {Constants: {SIYUAN_VERSION: "test", TIMEOUT_INPUT: 0}},
-        "../util/hostCapabilities": {getHostCapabilities: () => ({remoteKernel: false}), sanitizeKernelHTML: text => text},
+        "../util/hostCapabilities": {getHostCapabilities: () => ({remoteKernel: false})},
         "./progress": progress,
     });
     document.body.insertAdjacentHTML("beforeend", '<div id="message"><div></div></div>');

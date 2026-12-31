@@ -126,12 +126,10 @@ export const setDefRefCount = (data: {
         });
     });
 
-    let liElement;
     /// #if MOBILE
-    liElement = window.siyuan.mobile.docks.file.element.querySelector(`li[data-node-id="${data.rootID}"]`);
+    window.siyuan.mobile.docks.file?.updateReferenceCount(data.rootID, data.rootRefCount);
     /// #else
-    liElement = (getDockByType("file")?.data["file"] as Files)?.element.querySelector(`li[data-node-id="${data.rootID}"]`);
-    /// #endif
+    const liElement = (getDockByType("file")?.data["file"] as Files)?.element.querySelector(`li[data-node-id="${data.rootID}"]`);
     if (liElement) {
         const counterElement = liElement.querySelector(".counter");
         if (counterElement) {
@@ -144,6 +142,7 @@ export const setDefRefCount = (data: {
             liElement.insertAdjacentHTML("beforeend", `<span class="popover__block counter b3-tooltips b3-tooltips__nw" aria-label="${window.siyuan.languages.ref}">${data.rootRefCount}</span>`);
         }
     }
+    /// #endif
 };
 
 let lockingNotebooks = false;

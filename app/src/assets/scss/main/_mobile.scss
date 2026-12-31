@@ -183,6 +183,37 @@ body.mobile-keyboard--open {
     --file-tree-toggle-size: 32px;
     --file-tree-toggle-padding: 8px;
 
+    > .file-tree__backlinks {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      align-self: center;
+      box-sizing: border-box;
+      flex-shrink: 0;
+      min-width: 32px;
+      height: 32px;
+      padding: 0 4px;
+      border: 0;
+      border-radius: var(--b3-border-radius);
+      background: transparent;
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+
+      > .counter {
+        margin: 0;
+      }
+
+      &:active {
+        background-color: var(--b3-list-icon-hover);
+      }
+
+      &:focus-visible {
+        outline: 1px solid var(--b3-theme-primary);
+        outline-offset: -1px;
+      }
+    }
+
     > .b3-list-item__text {
       overflow-x: auto;
       scrollbar-width: none;

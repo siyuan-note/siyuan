@@ -1,4 +1,5 @@
 import {getMobileEditorDialog, type MobileEditorDialog} from "./MobileEditorDialog";
+import type {App} from "../../index";
 import {BacklinkContent} from "../../layout/dock/BacklinkContent";
 import {activeBlur} from "./keyboardToolbar";
 import {registerMobileBacklinkPanel} from "./backlinkPanels";
@@ -8,7 +9,19 @@ import {bindBottomSheetDialog} from "./bindBottomSheetDialog";
 let currentDialog: MobileEditorDialog;
 let openVersion = 0;
 
-export const openMobileBacklinks = async (protyle: IProtyle, blockId: string, targetNotebook?: string, app = protyle?.app) => {
+export const openMobileBacklinks = (protyle: IProtyle, blockId: string, targetNotebook?: string, app = protyle?.app) => {
+    const tag = blockId.startsWith("tag:");
+    return openBacklinksPanel(app, blockId, targetNotebook || tag ? blockId : protyle?.block.rootID,
+        tag ? "" : targetNotebook || protyle?.notebookId, () => tag || !!protyle?.element.isConnected);
+};
+
+// 文档树的目标不依赖当前编辑器，等待上一个面板关闭后重新确认笔记本仍可访问。
+export const openMobileDocumentBacklinks = (app: App, blockId: string, notebookId: string) =>
+    openBacklinksPanel(app, blockId, blockId, notebookId, () => !window.siyuan.isPublish &&
+        window.siyuan.notebooks.some(notebook => notebook.id === notebookId &&
+            !notebook.closed && (!notebook.encrypted || notebook.unlocked)));
+
+const openBacklinksPanel = async (app: App, blockId: string, rootId: string, notebookId: string, isAvailable: () => boolean) => {
     const version = ++openVersion;
     activeBlur(true);
     window.siyuan.menus.menu.remove();
@@ -18,7 +31,7 @@ export const openMobileBacklinks = async (protyle: IProtyle, blockId: string, ta
         console.error(error);
         return;
     }
-    if (version !== openVersion || !app || (!blockId.startsWith("tag:") && !protyle?.element.isConnected)) {
+    if (version !== openVersion || !app || !isAvailable()) {
         return;
     }
     const MobileEditorDialog = getMobileEditorDialog();
@@ -44,8 +57,8 @@ export const openMobileBacklinks = async (protyle: IProtyle, blockId: string, ta
         app,
         element: dialog.element.querySelector(".mobile-backlinks-content"),
         blockId,
-        rootId: targetNotebook || blockId.startsWith("tag:") ? blockId : protyle.block.rootID,
-        notebookId: blockId.startsWith("tag:") ? "" : targetNotebook || protyle.notebookId,
+        rootId,
+        notebookId,
         type: "local",
         surface: "mobile-sheet",
         onlyBacklinks: true,

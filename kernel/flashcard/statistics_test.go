@@ -8,6 +8,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"maps"
 	"math"
 	"testing"
 	"time"
@@ -109,6 +110,48 @@ func TestStatisticsDashboardUsesRecordedReviewsAndKeepsSelectedHistory(t *testin
 	}
 }
 
+func TestStatisticsCompactDurabilityKeepsPeriodEndStates(t *testing.T) {
+	request := StatisticsRequest{Now: time.Date(2026, 12, 17, 12, 0, 0, 0, time.UTC).UnixMilli(),
+		Dashboard: true, TimeZone: "America/New_York"}
+	location := request.location()
+	today := time.UnixMilli(request.Now).In(location)
+	cards := []CardSearchResult{{Card: Card{ID: "one", GenerationStatus: GenerationActive}}}
+	var reviews []statisticsReview
+	for i := 1200; i >= 0; i -= 11 {
+		reviews = append(reviews, statisticsReview{Kind: "review", CardID: "one", ReviewMode: "normal",
+			ReviewedAt: today.AddDate(0, 0, -i).UnixMilli(), After: &ReviewStateSnapshot{Reps: 2, Stability: float64(i % 100)}})
+	}
+	points := func(compact bool) []StatisticsDurabilityPoint {
+		request.CompactDurability = compact
+		result := StatisticsResult{Dashboard: &StatisticsDashboard{}}
+		populateStatisticsDashboard(request, reviews, cards, &result)
+		return result.Dashboard.Durability
+	}
+	full, compact := points(false), points(true)
+	if len(full) < 1200 || len(compact) > 90+90+42 {
+		t.Fatalf("unexpected point counts: full=%d compact=%d", len(full), len(compact))
+	}
+	for unit, start := range map[StatisticsBucket]time.Time{
+		StatisticsBucketDay:   today.AddDate(0, 0, -89),
+		StatisticsBucketWeek:  today.AddDate(0, 0, -89*7),
+		StatisticsBucketMonth: today.AddDate(0, -41, 1-today.Day()),
+	} {
+		periods := func(points []StatisticsDurabilityPoint) map[int64]StatisticsDurabilityPoint {
+			values := map[int64]StatisticsDurabilityPoint{}
+			for _, p := range points {
+				bucket := startOfStatisticsBucket(time.UnixMilli(p.Start).In(location), unit)
+				if !bucket.Before(startOfStatisticsBucket(start, unit)) {
+					values[bucket.UnixMilli()] = p
+				}
+			}
+			return values
+		}
+		if !maps.Equal(periods(full), periods(compact)) {
+			t.Errorf("compact %s periods differ from full history", unit)
+		}
+	}
+}
+
 func TestDashboardGroupsCreationDatesAndPreReviewStages(t *testing.T) {
 	now := time.Date(2026, 12, 1, 20, 0, 0, 0, time.UTC)
 	start := now.Add(-48 * time.Hour).UnixMilli()
@@ -180,6 +223,58 @@ func TestStatisticsCurrentCardScopeDoesNotResurrectDeletedHistory(t *testing.T) 
 	}
 }
 
+func TestStatisticsUsesClientTimeZoneAcrossSeasons(t *testing.T) {
+	now := time.Date(2026, 12, 31, 17, 0, 0, 0, time.UTC).UnixMilli()
+	midsummer := time.Date(2026, 7, 1, 4, 0, 0, 0, time.UTC).UnixMilli()
+	request := StatisticsRequest{Now: now, To: now + 1, Bucket: StatisticsBucketDay, TimeZone: "America/New_York", TimezoneOffsetMinutes: -300}
+	reviews := []statisticsReview{{Kind: "review", ReviewedAt: midsummer + 1800000, Rating: ReviewGood, ReviewMode: "normal"}}
+	result := newStatisticsResult(request, "global")
+	result.Dashboard = &StatisticsDashboard{CardBuckets: map[string]int{}}
+	collectReviewStatistics(request, reviews, &result)
+	populateStatisticsDashboard(request, reviews, []CardSearchResult{{Card: Card{CreatedAt: midsummer}}}, &result)
+	if result.ByHour[0].Reviews != 1 || result.Series[0].Start != midsummer || result.Dashboard.StudyDays[0].Start != midsummer ||
+		result.Dashboard.Created[0].Start != midsummer || result.Dashboard.Today.Start != now-12*3600000 {
+		t.Fatal("statistics did not use the client offset at each recorded date")
+	}
+	for _, fallback := range []string{"", "unknown-zone"} {
+		request.TimeZone = fallback
+		result = newStatisticsResult(request, "global")
+		collectReviewStatistics(request, reviews, &result)
+		if result.ByHour[23].Reviews != 1 || result.Series[0].Start != midsummer-23*3600000 {
+			t.Fatal("missing or unknown zone did not preserve the fixed offset")
+		}
+	}
+}
+
+func TestStatisticsCalendarDayWithSkippedMidnight(t *testing.T) {
+	location := StatisticsRequest{TimeZone: "America/Sao_Paulo"}.location()
+	previous := time.Date(2018, 11, 3, 0, 0, 0, 0, location)
+	sunday := shiftStatisticsDay(previous, 1)
+	monday := shiftStatisticsDay(sunday, 1)
+	if sunday.Day() != 4 || sunday.Hour() != 1 || monday.Day() != 5 || monday.Hour() != 0 ||
+		!shiftStatisticsDay(monday, -1).Equal(sunday) || !shiftStatisticsDay(sunday, -1).Equal(previous) {
+		t.Fatalf("incorrect local day boundaries %v, %v, %v", previous, sunday, monday)
+	}
+}
+
+func TestStatisticsRetentionIntervalsRequireElapsedDay(t *testing.T) {
+	const now int64 = 1786431600000
+	request := StatisticsRequest{Now: now, To: now + 1, Bucket: StatisticsBucketDay}
+	result := newStatisticsResult(request, "global")
+	result.Dashboard = &StatisticsDashboard{CardBuckets: map[string]int{}}
+	reviews := []statisticsReview{
+		{Kind: "review", ReviewMode: "normal", ReviewedAt: now, Rating: ReviewAgain},
+		{Kind: "review", ReviewMode: "normal", ReviewedAt: now, Rating: ReviewAgain, Before: &ReviewStateSnapshot{State: "review", LastReview: now - 86400000 + 1}},
+		{Kind: "review", ReviewMode: "normal", ReviewedAt: now, Rating: ReviewHard, Before: &ReviewStateSnapshot{State: "relearning", LastReview: now - 86400000}},
+		{Kind: "review", ReviewMode: "reinforcement", ReviewedAt: now, Rating: ReviewGood, Before: &ReviewStateSnapshot{State: "review", LastReview: now - 86400000}},
+	}
+	collectReviewStatistics(request, reviews, &result)
+	populateStatisticsDashboard(request, reviews, nil, &result)
+	if result.History.RetentionReviews != 3 || result.Dashboard.Retention[0].Reviews != 1 || result.Dashboard.Retention[0].Passed != 1 {
+		t.Fatalf("unexpected historical or interval retention: %+v %+v", result.History, result.Dashboard.Retention)
+	}
+}
+
 func TestStatisticsRejectsAmbiguousScope(t *testing.T) {
 	ctx := context.Background()
 	store := newGenerationTestStore(t, ctx)
@@ -232,6 +327,31 @@ func TestStatisticsIntersectsReviewSetAndQuery(t *testing.T) {
 	}
 	if validations != 1 || result.Scope != "reviewSet" || result.Overview.CurrentCards != 1 {
 		t.Fatalf("review set query statistics did not intersect scopes: %+v", result)
+	}
+}
+
+func TestStatisticsEmptyReviewSetDoesNotIncludeGlobalHistory(t *testing.T) {
+	ctx := t.Context()
+	store := newGenerationTestStore(t, ctx)
+	defer store.Close()
+	const now int64 = 1786431600000
+	setupQueryFixtures(t, ctx, store, now)
+	revision, err := NewOperationEntityRevision("empty-set", EntityReviewSet, "empty", nil, now-2000, false, ReviewSet{
+		ID: "empty", Name: "Empty", NewLimit: 20, ReviewLimit: 200, DefaultReviewMode: "normal",
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err = store.Apply(ctx, "empty-set", []Change{{Kind: RecordEntityRevision, Revision: &revision}}); err != nil {
+		t.Fatal(err)
+	}
+	event := statisticsLegacyReviewEvent(t, "unrelated", "card-query-1", "source-query-1", ReviewGood, now-1000, nil)
+	if _, err := store.Apply(ctx, "unrelated-review", []Change{{Kind: RecordEvent, Event: &event}}); err != nil {
+		t.Fatal(err)
+	}
+	result, err := store.Projection().Statistics(ctx, StatisticsRequest{ReviewSetID: "empty", Now: now, Dashboard: true})
+	if err != nil || result.Overview.CurrentCards != 0 || result.History.Reviews != 0 || len(result.Dashboard.StudyDays) != 0 {
+		t.Fatalf("empty review set included unrelated data: overview=%+v history=%+v err=%v", result.Overview, result.History, err)
 	}
 }
 

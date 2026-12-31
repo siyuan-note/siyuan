@@ -3092,7 +3092,8 @@ const openFlashcardV2ReviewSetCards = (reviewSetID: string, name: string, offset
             if (response.code !== 0) { return; }
             if (pageGrouped) {
                 sourceTotal = response.data.total;
-                if (pageOffset === 0) {
+                total = response.data.cardTotal;
+                if (pageOffset === 0 && total === undefined) {
                     const count = await fetchSyncPost("/api/flashcard/previewReviewSet", {
                         reviewSetID, query: listQuery, options: {...options, limit: 1},
                     }, undefined, true, signal);

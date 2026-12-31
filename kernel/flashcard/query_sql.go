@@ -71,9 +71,10 @@ type CardSearchResult struct {
 
 // ReviewSetCardPage 返回复习集合并成员后的稳定分页和未分页总数。
 type ReviewSetCardPage struct {
-	CardIDs []string           `json:"cardIDs"`
-	Cards   []CardSearchResult `json:"cards,omitempty"`
-	Total   int                `json:"total"`
+	CardTotal *int               `json:"cardTotal,omitempty"`
+	CardIDs   []string           `json:"cardIDs"`
+	Cards     []CardSearchResult `json:"cards,omitempty"`
+	Total     int                `json:"total"`
 }
 
 // ReviewSetSummary 返回复习集列表所需的成员和到期摘要。
@@ -401,23 +402,32 @@ func (projection *Projection) searchCardSourcePage(ctx context.Context, where []
 	return ret, nil
 }
 
+func cardSearchFrom(orderedCardIDs []string) (string, []any, error) {
+	from := cardSearchFromSQL
+	args := []any{EntityCard, EntityReviewState}
+	if orderedCardIDs != nil {
+		ids, err := json.Marshal(orderedCardIDs)
+		if err != nil {
+			return "", nil, err
+		}
+		from += ` JOIN (SELECT value AS card_id, MIN(key) AS position FROM json_each(?) GROUP BY value) card_order
+			ON card_order.card_id = c.id`
+		args = append(args, string(ids))
+	}
+	return from, args, nil
+}
+
 func (projection *Projection) searchCardsWithFilter(ctx context.Context, where []string, args []any, order string,
 	limit, offset int, includeConflicts bool, orderedCardIDs []string) ([]CardSearchResult, error) {
 	conflict := compiledQuery{sql: "NULL"}
 	if includeConflicts {
 		conflict = unresolvedCardConflict(false)
 	}
-	from := cardSearchFromSQL
-	queryArgs := append(conflict.args, EntityCard, EntityReviewState)
-	if orderedCardIDs != nil {
-		ids, err := json.Marshal(orderedCardIDs)
-		if err != nil {
-			return nil, err
-		}
-		from += ` JOIN (SELECT value AS card_id, MIN(key) AS position FROM json_each(?) GROUP BY value) card_order
-			ON card_order.card_id = c.id`
-		queryArgs = append(queryArgs, string(ids))
+	from, fromArgs, err := cardSearchFrom(orderedCardIDs)
+	if err != nil {
+		return nil, err
 	}
+	queryArgs := append(conflict.args, fromArgs...)
 	statement := `SELECT ce.payload, se.payload, s.source_type, s.status, s.priority, ` + inheritedPrioritySQL +
 		`, ` + sourcePresetSQL + `, ` + effectivePrioritySQL + `, COALESCE(` + primaryBlockNotebookSQL +
 		`, ''), COALESCE(` + primaryBlockPathSQL + `, ''), COALESCE(` + primaryBlockRootSQL + `, ''), ` +
@@ -552,8 +562,9 @@ func (projection *Projection) fillReviewSetIDs(ctx context.Context, cards []Card
 	if err = rows.Err(); err != nil {
 		return err
 	}
+	eligible := reviewSetCandidates(cards)
 	for _, id := range sets {
-		page, err := projection.reviewSetCardPageWithEligible(ctx, id, nil, options, cards, true)
+		page, err := projection.reviewSetCardPageWithEligible(ctx, id, nil, options, eligible)
 		if errors.Is(err, errReviewSetConflict) || errors.Is(err, ErrReviewSetNotFound) {
 			continue
 		}
@@ -566,6 +577,68 @@ func (projection *Projection) fillReviewSetIDs(ctx context.Context, cards []Card
 		}
 	}
 	return nil
+}
+
+type reviewSetCandidate struct {
+	cardID   string
+	sourceID string
+	due      bool
+}
+
+func reviewSetCandidates(cards []CardSearchResult) []reviewSetCandidate {
+	items := make([]reviewSetCandidate, len(cards))
+	for i := range cards {
+		items[i] = reviewSetCandidate{cardID: cards[i].Card.ID, sourceID: cards[i].Card.SourceID}
+	}
+	return items
+}
+
+// 先按管理查询相同的条件和顺序选出 ID。计算集合、计数和分组时无需解码卡片内容和标签。
+func (projection *Projection) queryReviewSetCandidates(ctx context.Context, query *QueryAST,
+	options CardSearchOptions, countDue bool) ([]reviewSetCandidate, error) {
+	if options.Now < 0 || len(options.OrderedCardIDs) > maxCardSearchLimit {
+		return nil, errors.New("flashcard search options are invalid")
+	}
+	order, err := cardSearchOrder(options)
+	if err != nil {
+		return nil, err
+	}
+	var ordered []string
+	if options.SortBy == "" && !options.GroupBySource {
+		ordered, options.OrderedCardIDs = options.OrderedCardIDs, nil
+	}
+	where, args, err := compileCardSearchFilter(query, options)
+	if err != nil {
+		return nil, err
+	}
+	from, queryArgs, err := cardSearchFrom(ordered)
+	if err != nil {
+		return nil, err
+	}
+	due := "0"
+	if countDue {
+		// 摘要只查询活跃卡，暂停、搁置和待编辑卡仍计入成员总数。
+		due = `rs.due <= ? AND rs.suspended = 0 AND COALESCE(rs.buried_until, 0) <= ? AND ` +
+			effectivePrioritySQL + ` <> 'paused' AND json_extract(ce.payload, '$.editLater') IS NULL`
+		queryArgs = append([]any{options.Now, options.Now}, queryArgs...)
+	}
+	statement := "SELECT c.id, c.source_id, " + due + " " + from + " WHERE " + strings.Join(where, " AND ") +
+		" ORDER BY " + order + " LIMIT ?"
+	queryArgs = append(queryArgs, args...)
+	rows, err := projection.db.QueryContext(ctx, statement, append(queryArgs, maxCardSearchLimit)...)
+	if err != nil {
+		return nil, fmt.Errorf("query flashcard review set candidates: %w", err)
+	}
+	defer rows.Close()
+	items := []reviewSetCandidate{}
+	for rows.Next() {
+		var item reviewSetCandidate
+		if err = rows.Scan(&item.cardID, &item.sourceID, &item.due); err != nil {
+			return nil, err
+		}
+		items = append(items, item)
+	}
+	return items, rows.Err()
 }
 
 // ReviewSetSummaries 批量计算复习集列表摘要，跳过因冲突无法复习的复习集。
@@ -585,20 +658,20 @@ func (projection *Projection) ReviewSetSummaries(ctx context.Context, reviewSetI
 		seen[reviewSetID] = struct{}{}
 	}
 	options := CardSearchOptions{Now: now, IncludeSuspended: true, IncludeBuried: true, IncludePaused: true, reviewSummary: true}
-	eligibleResults, err := projection.SearchCards(ctx, nil, options)
+	eligibleResults, err := projection.queryReviewSetCandidates(ctx, nil, options, true)
 	if err != nil {
 		return nil, err
 	}
 	dueCardIDs := make(map[string]struct{}, len(eligibleResults))
 	for _, result := range eligibleResults {
-		if result.isStudyEligible(now) && result.ReviewState.Due <= now {
-			dueCardIDs[result.Card.ID] = struct{}{}
+		if result.due {
+			dueCardIDs[result.cardID] = struct{}{}
 		}
 	}
 	ret := make(map[string]ReviewSetSummary, len(reviewSetIDs))
 	for _, reviewSetID := range reviewSetIDs {
 		page, pageErr := projection.reviewSetCardPageWithEligible(ctx, reviewSetID, nil, options,
-			eligibleResults, true)
+			eligibleResults)
 		if errors.Is(pageErr, errReviewSetConflict) {
 			continue
 		}
@@ -635,17 +708,20 @@ func (projection *Projection) ReviewSetCardPage(ctx context.Context, reviewSetID
 // ReviewSetCardPageWithQuery 先计算复习集成员，再应用管理查询并分页。
 func (projection *Projection) ReviewSetCardPageWithQuery(ctx context.Context, reviewSetID string, query *QueryAST,
 	options CardSearchOptions) (ReviewSetCardPage, error) {
-	includeReviewSetIDs := options.IncludeReviewSetIDs
-	options.IncludeReviewSetIDs = false
-	page, err := projection.reviewSetCardPageWithEligible(ctx, reviewSetID, query, options, nil, false)
-	if err == nil && includeReviewSetIDs {
-		err = projection.fillReviewSetIDs(ctx, page.Cards, options)
+	page, err := projection.reviewSetCardPageWithEligible(ctx, reviewSetID, query, options, nil)
+	if err != nil || !options.ReturnCards || len(page.CardIDs) == 0 {
+		return page, err
 	}
+	// 仅为当前页加载完整卡片，保留分组、多条件排序和显式卡片顺序。
+	options.GroupBySource, options.SortBy, options.SortDescending = false, "", false
+	options.OrderedCardIDs = page.CardIDs
+	options.Limit, options.Offset = 0, 0
+	page.Cards, err = projection.SearchCards(ctx, nil, options)
 	return page, err
 }
 
 func (projection *Projection) reviewSetCardPageWithEligible(ctx context.Context, reviewSetID string, query *QueryAST,
-	options CardSearchOptions, eligibleResults []CardSearchResult, reuseEligible bool) (ReviewSetCardPage, error) {
+	options CardSearchOptions, eligibleResults []reviewSetCandidate) (ReviewSetCardPage, error) {
 	if options.Offset < 0 || options.Limit < 0 || options.Limit > maxCardSearchLimit {
 		return ReviewSetCardPage{}, errors.New("flashcard review set page options are invalid")
 	}
@@ -687,15 +763,15 @@ func (projection *Projection) reviewSetCardPageWithEligible(ctx context.Context,
 	filterOptions := setOptions
 	filterOptions.SortBy = ""
 	filterOptions.SortDescending = false
-	if !reuseEligible || options.SortBy != "" || options.OrderedCardIDs != nil {
-		eligibleResults, err = projection.SearchCards(ctx, nil, setOptions)
+	if eligibleResults == nil || options.SortBy != "" || options.OrderedCardIDs != nil {
+		eligibleResults, err = projection.queryReviewSetCandidates(ctx, nil, setOptions, false)
 		if err != nil {
 			return ReviewSetCardPage{}, err
 		}
 	}
 	eligible := make(map[string]struct{}, len(eligibleResults))
 	for _, result := range eligibleResults {
-		eligible[result.Card.ID] = struct{}{}
+		eligible[result.cardID] = struct{}{}
 	}
 	selected := map[string]struct{}{}
 	if len(reviewSet.QueryAST) != 0 {
@@ -703,12 +779,12 @@ func (projection *Projection) reviewSetCardPageWithEligible(ctx context.Context,
 		if parseErr != nil {
 			return ReviewSetCardPage{}, parseErr
 		}
-		dynamicResults, searchErr := projection.SearchCards(ctx, &query, filterOptions)
+		dynamicResults, searchErr := projection.queryReviewSetCandidates(ctx, &query, filterOptions, false)
 		if searchErr != nil {
 			return ReviewSetCardPage{}, searchErr
 		}
 		for _, result := range dynamicResults {
-			selected[result.Card.ID] = struct{}{}
+			selected[result.cardID] = struct{}{}
 		}
 	}
 	membershipSQL := `SELECT membership.card_id, membership.mode,
@@ -756,13 +832,13 @@ func (projection *Projection) reviewSetCardPageWithEligible(ctx context.Context,
 		delete(selected, cardID)
 	}
 	if query != nil {
-		filteredResults, searchErr := projection.SearchCards(ctx, query, filterOptions)
+		filteredResults, searchErr := projection.queryReviewSetCandidates(ctx, query, filterOptions, false)
 		if searchErr != nil {
 			return ReviewSetCardPage{}, searchErr
 		}
 		filtered := make(map[string]struct{}, len(filteredResults))
 		for _, result := range filteredResults {
-			filtered[result.Card.ID] = struct{}{}
+			filtered[result.cardID] = struct{}{}
 		}
 		for cardID := range selected {
 			if _, matched := filtered[cardID]; !matched {
@@ -773,8 +849,8 @@ func (projection *Projection) reviewSetCardPageWithEligible(ctx context.Context,
 	ret := make([]string, 0, len(selected))
 	if options.SortBy != "" || options.OrderedCardIDs != nil && !options.GroupBySource {
 		for _, card := range eligibleResults {
-			if _, included := selected[card.Card.ID]; included {
-				ret = append(ret, card.Card.ID)
+			if _, included := selected[card.cardID]; included {
+				ret = append(ret, card.cardID)
 			}
 		}
 	} else {
@@ -789,7 +865,7 @@ func (projection *Projection) reviewSetCardPageWithEligible(ctx context.Context,
 		cardsBySource := map[string][]string{}
 		sourceByCard := make(map[string]string, len(eligibleResults))
 		for _, result := range eligibleResults {
-			sourceByCard[result.Card.ID] = result.Card.SourceID
+			sourceByCard[result.cardID] = result.sourceID
 		}
 		for _, cardID := range ret {
 			sourceID := sourceByCard[cardID]
@@ -808,11 +884,12 @@ func (projection *Projection) reviewSetCardPageWithEligible(ctx context.Context,
 		if options.Limit > 0 {
 			end = min(start+options.Limit, total)
 		}
-		page := make([]string, 0)
+		var page []string
 		for _, sourceID := range sourceIDs[start:end] {
 			page = append(page, cardsBySource[sourceID]...)
 		}
-		return buildReviewSetCardPage(page, total, eligibleResults, options.ReturnCards), nil
+		cardTotal := len(ret)
+		return ReviewSetCardPage{CardIDs: page, Total: total, CardTotal: &cardTotal}, nil
 	}
 	total := len(ret)
 	start := min(options.Offset, total)
@@ -820,26 +897,7 @@ func (projection *Projection) reviewSetCardPageWithEligible(ctx context.Context,
 	if options.Limit > 0 {
 		end = min(start+options.Limit, total)
 	}
-	return buildReviewSetCardPage(ret[start:end], total, eligibleResults, options.ReturnCards), nil
-}
-
-func buildReviewSetCardPage(cardIDs []string, total int, eligibleResults []CardSearchResult,
-	returnCards bool) ReviewSetCardPage {
-	ret := ReviewSetCardPage{CardIDs: append([]string(nil), cardIDs...), Total: total}
-	if !returnCards {
-		return ret
-	}
-	results := make(map[string]CardSearchResult, len(eligibleResults))
-	for _, result := range eligibleResults {
-		results[result.Card.ID] = result
-	}
-	ret.Cards = make([]CardSearchResult, 0, len(cardIDs))
-	for _, cardID := range cardIDs {
-		if result, found := results[cardID]; found {
-			ret.Cards = append(ret.Cards, result)
-		}
-	}
-	return ret
+	return ReviewSetCardPage{CardIDs: append([]string(nil), ret[start:end]...), Total: total}, nil
 }
 
 func compileQueryExpression(expression *QueryExpression, now int64) (compiledQuery, error) {

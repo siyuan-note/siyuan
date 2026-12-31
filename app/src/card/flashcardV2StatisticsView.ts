@@ -48,18 +48,24 @@ interface IStatisticsChart {
 export interface IStatisticsViewOptions {
     section: TStatisticsSection;
     studyGranularity: TStatisticsGranularity;
+    manualStudyGranularity?: boolean;
     durabilityGranularity: TStatisticsGranularity;
     studyMode: "ratings" | "activity";
     forecastDays: number;
     percentile: number;
-    offsetMinutes: number;
+    bucket: "day" | "month";
     today: number;
 }
 
-const dateText = (value: number, offset: number, options: Intl.DateTimeFormatOptions = {}) =>
-    new Date(value + offset * 60000).toLocaleDateString(undefined, {...options, timeZone: "UTC"});
-export const dateKey = (value: number, offset: number) =>
-    new Date(value + offset * 60000).toISOString().slice(0, 10);
+// 用本地年月日构造等间距的日期坐标，避免夏令时切换日相差 23 或 25 小时。
+const localDay = (value: number) => {
+    const date = new Date(value);
+    return Date.UTC(date.getFullYear(), date.getMonth(), date.getDate());
+};
+const dates = new Intl.DateTimeFormat(undefined, {timeZone: "UTC"});
+const dateText = (day: number) => dates.format(day);
+const dayKey = (day: number) => new Date(day).toISOString().slice(0, 10);
+export const dateKey = (value: number) => dayKey(localDay(value));
 
 export const statisticsDayLabel = (days: number) => new Intl.NumberFormat(undefined, {style: "unit", unit: "day"}).format(days);
 const number = (value: number) => value.toLocaleString();
@@ -85,8 +91,8 @@ export const renderStatisticsOverview = (stats: FlashcardV2StatisticsResult) => 
     const today = dashboard?.today;
     const due = (dashboard?.pastDue ?? 0) + (stats.futureDue?.[0]?.cards ?? 0);
     const history = stats.history;
-    const days = new Map((dashboard?.studyDays ?? []).map(day => [day.start, day.reviews]));
-    const recent = Array.from({length: 14}, (_, index) => days.get((today?.start ?? 0) - (13 - index) * dayMS) ?? 0);
+    const days = new Map((dashboard?.studyDays ?? []).map(day => [localDay(day.start), day.reviews]));
+    const recent = Array.from({length: 14}, (_, index) => days.get(localDay(today?.start ?? 0) - (13 - index) * dayMS) ?? 0);
     const bars = (values: number[]) => {
         const max = Math.max(1, ...values);
         return `<span aria-hidden="true" class="card__stats-spark">${values.map(value =>
@@ -103,7 +109,7 @@ export const renderStatisticsOverview = (stats: FlashcardV2StatisticsResult) => 
         kpi(lang.flashcardAccuracy, history.reviews ? percentText(history.accuracy) : "—", pair(lang.flashcardReviews, history.reviews)),
         kpi(lang.flashcardStatisticsStreak, dashboard ? statisticsDayLabel(dashboard.consecutiveDays) : "—", "", bars(recent.map(value => value > 0 ? 1 : 0))),
     ].join("")}</dl>`;
-    return overview + (today ? `<section class="card__stats-snapshot"><h3>${escapeHtml(new Date(today.start + 12 * 3600000).toLocaleDateString(undefined,
+    return overview + (today ? `<section class="card__stats-snapshot"><h3>${escapeHtml(new Date(today.start).toLocaleDateString(undefined,
         {month: "long", day: "numeric", weekday: "short"}))}</h3>` + metricGrid([
         [lang.flashcardReviews, today.reviews], [lang.flashcardReviewedCards, today.uniqueCards],
         [lang.flashcardAccuracy, today.reviews ? percentText(today.correct / today.reviews) : "—"],
@@ -113,40 +119,39 @@ export const renderStatisticsOverview = (stats: FlashcardV2StatisticsResult) => 
     ], "card__stats-today") + "</section>" : "");
 };
 
-export const statisticsBucketStart = (value: number, unit: TStatisticsGranularity, offset: number) => {
-    const date = new Date(value + offset * 60000);
-    date.setUTCHours(0, 0, 0, 0);
+export const statisticsBucketStart = (value: number, unit: TStatisticsGranularity) => {
+    const date = new Date(localDay(value));
     if (unit === "week") {
         date.setUTCDate(date.getUTCDate() - (date.getUTCDay() + 6) % 7);
     } else if (unit === "month") {
         date.setUTCDate(1);
     }
-    return date.getTime() - offset * 60000;
+    return date.getTime();
 };
 
-const recentPeriods = (today: number, unit: TStatisticsGranularity, offset: number) => {
+const recentPeriods = (today: number, unit: TStatisticsGranularity) => {
     const length = unit === "month" ? 42 : 90;
-    const last = statisticsBucketStart(today, unit, offset);
+    const last = statisticsBucketStart(today, unit);
     return Array.from({length}, (_, index) => {
         const delta = index - length + 1;
         if (unit !== "month") {
             return last + delta * dayMS * (unit === "day" ? 1 : 7);
         }
-        const date = new Date(last + offset * 60000);
+        const date = new Date(last);
         date.setUTCMonth(date.getUTCMonth() + delta);
-        return date.getTime() - offset * 60000;
+        return date.getTime();
     });
 };
 
 const studyChart = (stats: FlashcardV2StatisticsResult, options: IStatisticsViewOptions): IStatisticsChart => {
     const lang = window.siyuan.languages;
     const unit = options.studyGranularity;
-    const starts = recentPeriods(options.today, unit, options.offsetMinutes);
+    const starts = recentPeriods(options.today, unit);
     const totals = new Map(starts.map(start => [start, {
         reviews: 0, newCards: 0, duration: 0, durationKnown: 0, ratings: {again: 0, hard: 0, good: 0, easy: 0},
     }]));
     for (const day of stats.dashboard?.studyDays ?? []) {
-        const point = totals.get(statisticsBucketStart(day.start, unit, options.offsetMinutes));
+        const point = totals.get(statisticsBucketStart(day.start, unit));
         if (point) {
             point.reviews += day.reviews;
             point.newCards += day.newCards;
@@ -173,7 +178,7 @@ const studyChart = (stats: FlashcardV2StatisticsResult, options: IStatisticsView
             [lang.flashcardTotalReviewDuration, duration(point.durationKnown ? point.duration : undefined)],
         ]);
     };
-    return {title: lang.flashcardStatisticsStudy, dateAxis: true, labels: starts.map(start => dateText(start, options.offsetMinutes)),
+    return {title: lang.flashcardStatisticsStudy, dateAxis: true, labels: starts.map(dateText),
         series, detail, selectedIndex: starts.length - 1};
 };
 
@@ -198,7 +203,11 @@ export const trimStatisticsDistribution = (points: FlashcardV2StatisticsDistribu
 
 const renderRetentionByInterval = (stats: FlashcardV2StatisticsResult, metrics: string) => {
     const lang = window.siyuan.languages;
+    let reviews = 0;
+    let passed = 0;
     const rows = (stats.dashboard?.retention ?? []).map(point => {
+        reviews += point.reviews;
+        passed += point.passed;
         const label = point.maxDays === point.minDays ? statisticsDayLabel(point.minDays) :
             point.maxDays ? `${point.minDays}–${statisticsDayLabel(point.maxDays)}` : `≥ ${statisticsDayLabel(point.minDays)}`;
         return `<tr><th scope="row">${escapeHtml(label)}</th><td>${number(point.reviews)}</td>
@@ -208,7 +217,36 @@ const renderRetentionByInterval = (stats: FlashcardV2StatisticsResult, metrics: 
 <div class="ft__on-surface">${escapeHtml(lang.flashcardStatisticsRetentionTip)}</div>
 <table class="card__stats-table"><thead><tr><th>${escapeHtml(lang.flashcardInterval)}</th>
 <th>${escapeHtml(lang.flashcardReviews)}</th><th>${escapeHtml(lang.flashcardTrueRetention)}</th></tr></thead>
-<tbody>${rows}</tbody></table>${metrics}</div>`;
+<tbody>${rows}</tbody><tfoot><tr><th scope="row">${escapeHtml(lang.total)}</th><td>${number(reviews)}</td>
+<td>${reviews ? percentText(passed / reviews) : "—"}</td></tr></tfoot></table>${metrics}</div>`;
+};
+
+// 空白日期也占一个位置。全部历史从首条记录开始，避免补齐到 1970 年。
+const historyChart = (stats: FlashcardV2StatisticsResult, options: IStatisticsViewOptions,
+                      points: {start: number; count: number}[], title: string, color: number): IStatisticsChart => {
+    const labels: string[] = [];
+    const data: number[] = [];
+    if (points.length) {
+        const start = stats.from || points[0].start;
+        const end = localDay(Math.min(stats.to - 1, Math.max(options.today, points[points.length - 1].start)));
+        const unit = end - localDay(start) >= 365 * dayMS ? "month" : options.bucket;
+        const counts = new Map<number, number>();
+        for (const point of points) {
+            const key = statisticsBucketStart(point.start, unit);
+            counts.set(key, (counts.get(key) ?? 0) + point.count);
+        }
+        const cursor = new Date(statisticsBucketStart(start, unit));
+        while (cursor.getTime() <= end) {
+            labels.push(dateText(cursor.getTime()));
+            data.push(counts.get(cursor.getTime()) ?? 0);
+            if (unit === "month") {
+                cursor.setUTCMonth(cursor.getUTCMonth() + 1);
+            } else {
+                cursor.setUTCDate(cursor.getUTCDate() + 1);
+            }
+        }
+    }
+    return {title, dateAxis: true, labels, series: [{name: title, data, color}]};
 };
 
 export const statisticsCharts = (stats: FlashcardV2StatisticsResult, options: IStatisticsViewOptions): {
@@ -216,7 +254,6 @@ export const statisticsCharts = (stats: FlashcardV2StatisticsResult, options: IS
 } => {
     const lang = window.siyuan.languages;
     const dashboard = stats.dashboard;
-    const date = (start: number) => dateText(start, options.offsetMinutes);
     switch (options.section) {
         case "study":
             return {charts: [studyChart(stats, options)]};
@@ -231,11 +268,11 @@ export const statisticsCharts = (stats: FlashcardV2StatisticsResult, options: IS
             note: lang.flashcardStatisticsRecallTip};
         }
         case "durability": {
-            const starts = recentPeriods(options.today, options.durabilityGranularity, options.offsetMinutes);
+            const starts = recentPeriods(options.today, options.durabilityGranularity);
             const data = new Map((dashboard?.durability ?? []).map(point =>
-                [statisticsBucketStart(point.start, options.durabilityGranularity, options.offsetMinutes), point]));
+                [statisticsBucketStart(point.start, options.durabilityGranularity), point]));
             const points = starts.map(start => data.get(start));
-            return {charts: [{title: lang.flashcardStatisticsDurability, dateAxis: true, labels: starts.map(date),
+            return {charts: [{title: lang.flashcardStatisticsDurability, dateAxis: true, labels: starts.map(dateText),
                 series: (["learned", "days10", "days30", "days60", "days90"] as const).map((key, i) => ({
                     name: key === "learned" ? lang.flashcardReviewedCards : `≥ ${statisticsDayLabel(Number(key.slice(4)))}`,
                     data: points.map(point => point?.[key] ?? 0), color: i, type: "line",
@@ -243,7 +280,7 @@ export const statisticsCharts = (stats: FlashcardV2StatisticsResult, options: IS
         }
         case "forecast": {
             const future = (stats.futureDue ?? []).slice(0, options.forecastDays);
-            return {charts: [{title: lang.flashcardUpcomingReviews, dateAxis: true, labels: future.map(point => date(point.start)),
+            return {charts: [{title: lang.flashcardUpcomingReviews, dateAxis: true, labels: future.map(point => dateText(localDay(point.start))),
                 series: [{name: lang.flashcardUpcomingReviews, data: future.map(point => point.cards), color: 0, stack: "due"},
                     {name: lang.flashcardStatisticsOverdue, data: future.map((_, i) => i === 0 ? dashboard?.pastDue ?? 0 : 0),
                         color: 4, stack: "due"}]}],
@@ -251,14 +288,16 @@ export const statisticsCharts = (stats: FlashcardV2StatisticsResult, options: IS
                 [lang.flashcardStatisticsOverdue, dashboard?.pastDue ?? 0]])};
         }
         case "calendar": {
-            const end = Math.min(options.today, stats.to - 1);
-            const start = Math.max(end - 364 * dayMS, stats.from);
-            const calendar = (dashboard?.studyDays ?? []).filter(point => start <= point.start && point.start <= end);
+            const end = localDay(Math.min(options.today, stats.to - 1));
+            const start = Math.max(end - 364 * dayMS, stats.from ? localDay(stats.from) : -Infinity);
+            // 自定义范围可能早于学习趋势的 42 个月窗口，日粒度直接使用请求范围内的记录。
+            const days = options.bucket === "day" ? stats.series : dashboard?.studyDays;
+            const calendar = (days ?? []).filter(point => start <= localDay(point.start) && localDay(point.start) <= end);
             return {charts: [{title: lang.flashcardStatisticsCalendar, calendar: {
-                start: dateKey(start, options.offsetMinutes), end: dateKey(end, options.offsetMinutes),
-                data: calendar.map(point => [dateKey(point.start, options.offsetMinutes), point.reviews]),
-            }}, {title: lang.flashcardReviews, dateAxis: true, labels: (stats.series ?? []).map(point => date(point.start)),
-                series: [{name: lang.flashcardReviews, data: (stats.series ?? []).map(point => point.reviews), color: 0}]}]};
+                start: dayKey(start), end: dayKey(end),
+                data: calendar.map(point => [dateKey(point.start), point.reviews]),
+            }}, historyChart(stats, options, (stats.series ?? []).map(point => ({start: point.start, count: point.reviews})),
+                lang.flashcardReviews, 0)]};
         }
         case "distribution": {
             const fields = [[lang.flashcardInterval, stats.intervalDistribution],
@@ -290,12 +329,10 @@ export const statisticsCharts = (stats: FlashcardV2StatisticsResult, options: IS
                 series: [{name: lang.flashcardReviews, color: 0, data: hours.map(hour => hour.reviews)},
                     {name: lang.flashcardAccuracy, color: 2, data: hours.map(hour => percentValue(hour.retention)),
                         type: "line", percent: true}]},
-            {title: lang.flashcardStatsCreated, dateAxis: true, labels: created.map(point => date(point.start)),
-                series: [{name: lang.flashcardStatsCreated, color: 2, data: created.map(point => point.cards)}]}],
+            historyChart(stats, options, created.map(point => ({start: point.start, count: point.cards})), lang.flashcardStatsCreated, 2)],
             details: renderRetentionByInterval(stats, metricGrid([
                 [lang.flashcardReviewedCards, stats.history.uniqueCards],
                 [lang.flashcardLapses, stats.history.lapses],
-                [lang.flashcardTrueRetention, stats.history.retentionReviews ? percentText(stats.history.trueRetention) : "—"],
                 [lang.flashcardKnownDurationReviews, stats.history.durationKnown],
                 [lang.flashcardUnknownDurationReviews, stats.history.durationUnknown],
             ]))};

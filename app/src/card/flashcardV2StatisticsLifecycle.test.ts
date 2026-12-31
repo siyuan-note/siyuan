@@ -34,7 +34,13 @@ const harness = (initial?: IFlashcardStatisticsTabData, openTab?: (data: IFlashc
         "[data-statistics-body]": body, "[data-statistics-status]": status, "[data-statistics-overview]": overview,
         "[data-statistics-options]": control("options"), "[data-statistics-content]": control("content"),
     };
-    const element = {...control("dialog"), isConnected: true, dataset: {dialogClosing: "false"},
+    const ownerDocument = Object.assign(new EventTarget(), {hidden: false});
+    let review: () => void;
+    let visibility: (entries: {isIntersecting: boolean}[]) => void;
+    let disconnected = false;
+    let observations = 0;
+    const element = {...control("dialog"), ownerDocument, isConnected: true, dataset: {dialogClosing: "false"},
+        getClientRects: () => [{}],
         querySelector: (selector: string) => controls[selector]};
     let options: {content: string, destroyCallback: () => void};
     const mount = new AbortController();
@@ -51,6 +57,12 @@ const harness = (initial?: IFlashcardStatisticsTabData, openTab?: (data: IFlashc
     };
     const api = loadModule<typeof import("./flashcardV2Statistics")>("src/card/flashcardV2Statistics.ts", {
         window: {siyuan: {languages}}, AbortController, setTimeout, clearTimeout, console: {error() {}},
+        IntersectionObserver: class {
+            constructor(callback: typeof visibility) { visibility = callback; }
+            observe() { observations++; }
+            unobserve() {}
+            disconnect() { disconnected = true; }
+        },
         require(name: string) {
             if (name === "../dialog/adaptiveDialog") return {AdaptiveDialog: class {
                 element = element;
@@ -59,7 +71,7 @@ const harness = (initial?: IFlashcardStatisticsTabData, openTab?: (data: IFlashc
             }};
             if (name === "../util/escape") return {escapeAttr, escapeHtml};
             if (name === "../datePicker/binding") return {bindDatePicker: (input: unknown) => boundDates.push(input)};
-            if (name === "./flashcardV2ReviewChanges") return {onFlashcardV2ReviewChange() {}};
+            if (name === "./flashcardV2ReviewChanges") return {onFlashcardV2ReviewChange(callback: () => void) { review = callback; }};
             if (name === "../util/fetch") return {fetchSyncPost: (_url: string, data: Record<string, unknown>, _a: unknown,
                                                                   _b: unknown, signal: AbortSignal) =>
                 new Promise((resolve, reject) => requests.push({data, resolve, reject, signal}))};
@@ -77,7 +89,8 @@ const harness = (initial?: IFlashcardStatisticsTabData, openTab?: (data: IFlashc
         initial, openTab, mount: initial ? {element: element as unknown as HTMLElement, signal: mount.signal} : undefined,
     });
     return {requests, chooseRange, deck, scope, from, to, body, overview, status, element, apply, handlers, languages, boundDates,
-        mount, open, get options() { return options; }, get writes() { return writes; }};
+        mount, open, review, visibility, get observations() { return observations; },
+        get disconnected() { return disconnected; }, get options() { return options; }, get writes() { return writes; }};
 };
 
 test("statistics filters have distinct escaped labels and the range explanation is translated", () => {
@@ -113,6 +126,8 @@ test("custom history and selected deck do not limit the forecast horizon", () =>
     assert.equal(request.reviewSetID, "deck-1");
     assert.equal(request.futureDays, 365);
     assert.equal(request.dashboard, true);
+    assert.equal(request.timeZone, Intl.DateTimeFormat().resolvedOptions().timeZone);
+    assert.equal(request.compactDurability, true);
     assert.equal(request.bucket, "day");
 });
 
@@ -135,6 +150,32 @@ for (const phase of ["closing", "detached", "destroyed"]) {
         });
     }
 }
+
+test("hidden statistics defer review refresh until both the pane and document are visible", async () => {
+    const h = harness({reviewSetID: ""});
+    h.element.getClientRects = () => [];
+    h.review();
+    h.review();
+    await new Promise(resolve => setTimeout(resolve, 300));
+    assert.equal(h.requests.length, 1);
+    assert.equal(h.observations, 2);
+    h.visibility([{isIntersecting: false}]);
+    h.element.getClientRects = () => [{}];
+    h.element.ownerDocument.dispatchEvent(new Event("visibilitychange"));
+    assert.equal(h.requests.length, 1);
+    h.element.ownerDocument.hidden = true;
+    h.visibility([{isIntersecting: true}]);
+    assert.equal(h.requests.length, 1);
+    h.element.ownerDocument.hidden = false;
+    h.element.ownerDocument.dispatchEvent(new Event("visibilitychange"));
+    h.visibility([{isIntersecting: true}]);
+    assert.equal(h.requests.length, 2);
+    h.review();
+    await new Promise(resolve => setTimeout(resolve, 300));
+    assert.equal(h.requests.length, 3);
+    h.mount.abort();
+    assert.equal(h.disconnected, true);
+});
 
 test("the latest statistics request wins and aborts the previous request", async () => {
     const h = harness();
@@ -162,6 +203,24 @@ test("a failed request leaves the refresh button available and can recover", asy
     await settle();
     assert.equal(h.overview.innerHTML, "recovered");
     assert.equal(h.status.textContent, "");
+});
+
+test("range changes choose a default study interval until the user selects one", async () => {
+    for (const manual of [false, true]) {
+        let opened: IFlashcardStatisticsTabData;
+        const h = harness(undefined, async (data) => { opened = data; return true; });
+        if (manual) {
+            h.handlers.get("dialog:click")({target: {
+                closest: (selector: string) => selector === "[data-statistics-tab]" ? {dataset: {statisticsTab: "study"}} : null,
+            }});
+            h.handlers.get("options:change")({target: {dataset: {type: "sectionGranularity"}, value: "month"}});
+        }
+        h.chooseRange("7");
+        h.handlers.get("open:click")();
+        await settle();
+        assert.equal(opened.view.studyGranularity, manual ? "month" : "day");
+        assert.equal(!!opened.view.manualStudyGranularity, manual);
+    }
 });
 
 test("opening statistics in a tab carries the deck, dates and dashboard state", async () => {

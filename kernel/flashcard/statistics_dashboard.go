@@ -49,11 +49,15 @@ type StatisticsRetentionPoint struct {
 	Passed  int `json:"passed"`
 }
 
+func statisticsDashboardStart(today time.Time) time.Time {
+	return startOfStatisticsDay(time.Date(today.Year(), today.Month()-41, 1, 12, 0, 0, 0, today.Location()))
+}
+
 func populateStatisticsDashboard(request StatisticsRequest, reviews []statisticsReview, current []CardSearchResult,
 	result *StatisticsResult) {
-	location := statisticsLocation(request.TimezoneOffsetMinutes)
+	location := request.location()
 	today := startOfStatisticsDay(time.UnixMilli(request.Now).In(location))
-	start := today.AddDate(0, -41, 1-today.Day())
+	start := statisticsDashboardStart(today)
 	dashboard := &StatisticsDashboard{
 		StudyDays:      []StatisticsStudyDay{},
 		Durability:     []StatisticsDurabilityPoint{},
@@ -129,11 +133,18 @@ func populateStatisticsDashboard(request StatisticsRequest, reviews []statistics
 	days := map[int64]*StatisticsStudyDay{}
 	unique := map[string]struct{}{}
 	currentDay := start
+	dailyStart := shiftStatisticsDay(today, -89)
+	weeklyStart := shiftStatisticsDay(startOfStatisticsBucket(today, StatisticsBucketWeek), -89*7)
 	saveDurability := func(end time.Time) {
 		for currentDay.Before(end) {
-			counts.Start = currentDay.UnixMilli()
-			dashboard.Durability = append(dashboard.Durability, counts)
-			currentDay = currentDay.AddDate(0, 0, 1)
+			next := shiftStatisticsDay(currentDay, 1)
+			// 趋势按周期末的状态绘制，保留最近 90 天、90 周和 42 个月各自需要的采样点。
+			if !request.CompactDurability || !currentDay.Before(dailyStart) ||
+				(!currentDay.Before(weeklyStart) && next.Weekday() == time.Monday) || next.Day() == 1 {
+				counts.Start = currentDay.UnixMilli()
+				dashboard.Durability = append(dashboard.Durability, counts)
+			}
+			currentDay = next
 		}
 	}
 	for _, review := range reviews {
@@ -190,14 +201,14 @@ func populateStatisticsDashboard(request StatisticsRequest, reviews []statistics
 			updateDurabilityCounts(&counts, states[review.CardID], 1)
 		}
 	}
-	saveDurability(today.AddDate(0, 0, 1))
+	saveDurability(shiftStatisticsDay(today, 1))
 	dashboard.Today = StatisticsStudyDay{StatisticsTimePoint: StatisticsTimePoint{Start: todayTime}, Ratings: map[string]int{}}
 	if day := days[todayTime]; day != nil {
 		dashboard.Today = *day
 	} else {
-		today = today.AddDate(0, 0, -1)
+		today = shiftStatisticsDay(today, -1)
 	}
-	for date := today; days[date.UnixMilli()] != nil; date = date.AddDate(0, 0, -1) {
+	for date := today; days[date.UnixMilli()] != nil; date = shiftStatisticsDay(date, -1) {
 		dashboard.ConsecutiveDays++
 	}
 	for _, day := range days {

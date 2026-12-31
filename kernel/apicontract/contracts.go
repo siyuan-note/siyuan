@@ -2370,7 +2370,10 @@ var GetFlashcardSourceHistory = define[FlashcardV2SourceHistoryRequest, Flashcar
 
 // GetFlashcardStatistics 统计指定范围的卡片与复习历史。dashboard=true 时返回仪表板数据，分布仅统计已复习的有效卡片。
 // activeOnly 将卡片和历史限定为当前有效卡片；省略时保留原范围。created 按制卡时间和请求粒度汇总，ratingsByStage 按评分前的状态和排期间隔分组。
-// 仪表板的近日趋势最多回溯 42 个历月，按间隔的留存仅统计有复习前状态的正常评分，原有历史汇总仍使用请求范围。
+// timeZone 为可选的 IANA 时区名，按当地日历分组。省略或无法识别时沿用 timezoneOffsetMinutes 固定偏移。
+// 仪表板的近日趋势最多回溯 42 个历月。retention 仅统计有评前快照且实际间隔至少 24 小时的正常复习和重学。
+// history.trueRetention 保留原有汇总口径，包含缺少快照或未满 24 小时的记录。
+// compactDurability=true 时仅返回最近 90 天、90 周、42 个月的期末状态（含当天），默认保留完整逐日数据。
 var GetFlashcardStatistics = define[FlashcardV2StatisticsRequest, FlashcardV2StatisticsResult]("getFlashcardStatistics", "/api/flashcard/getStatistics", AuthenticatedAccess|AdminAccess, StructJSONBody, ResponseOptions{}, "POST")
 
 // GetFlashcardStudyPolicy 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
@@ -2423,6 +2426,7 @@ var PreviewFlashcardMigration = define[EmptyRequest, FlashcardV2LegacyFlashcardM
 
 // PreviewFlashcardReviewSet 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
 // 合并动态成员、纳入和排除后，按 queryCards 的同一规则排序再分页。
+// 默认 total 为卡片总数。groupBySource=true 时 total 为卡源总数，另返回分页前的卡片总数 cardTotal。
 // orderedCardIDs 与卡包成员和查询条件取交集，再按相同规则排序和分页。
 // returnCards 和 includeReviewSetIDs 同时开启时按 queryCards 规则返回所有所属卡包的 reviewSetIDs，默认省略。
 var PreviewFlashcardReviewSet = define[FlashcardV2PreviewFlashcardReviewSetRequest, FlashcardV2ReviewSetCardPage]("previewFlashcardReviewSet", "/api/flashcard/previewReviewSet", AuthenticatedAccess|AdminAccess, StructJSONBody, ResponseOptions{}, "POST")

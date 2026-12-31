@@ -667,9 +667,10 @@ type FlashcardV2ReviewResult struct {
 }
 
 type FlashcardV2ReviewSetCardPage struct {
-	CardIDs []string                      `json:"cardIDs" api:"optional,nullable"`
-	Cards   []FlashcardV2CardSearchResult `json:"cards,omitempty" api:"optional,nullable"`
-	Total   int                           `json:"total" api:"optional,nullable"`
+	CardTotal *int                          `json:"cardTotal,omitempty"`
+	CardIDs   []string                      `json:"cardIDs" api:"optional,nullable"`
+	Cards     []FlashcardV2CardSearchResult `json:"cards,omitempty" api:"optional,nullable"`
+	Total     int                           `json:"total" api:"optional,nullable"`
 }
 
 type FlashcardV2ReviewSetMembership struct {
@@ -935,6 +936,7 @@ type FlashcardV2StatisticsOverview struct {
 }
 
 type FlashcardV2StatisticsRequest struct {
+	CompactDurability     bool                        `json:"compactDurability,omitempty" api:"optional,nullable"`
 	ReviewSetID           string                      `json:"reviewSetID,omitempty" api:"optional,nullable"`
 	Query                 *FlashcardV2QueryAST        `json:"query,omitempty" api:"optional,nullable"`
 	CardIDs               []string                    `json:"cardIDs,omitempty" api:"optional,nullable"`
@@ -943,6 +945,7 @@ type FlashcardV2StatisticsRequest struct {
 	Now                   int64                       `json:"now" api:"optional,nullable"`
 	Bucket                FlashcardV2StatisticsBucket `json:"bucket" api:"optional,nullable"`
 	TimezoneOffsetMinutes int                         `json:"timezoneOffsetMinutes" api:"optional,nullable"`
+	TimeZone              string                      `json:"timeZone,omitempty" api:"optional,nullable"`
 	FutureDays            int                         `json:"futureDays" api:"optional,nullable"`
 	Dashboard             bool                        `json:"dashboard,omitempty" api:"optional,nullable"`
 	ActiveOnly            bool                        `json:"activeOnly,omitempty" api:"optional,nullable"`

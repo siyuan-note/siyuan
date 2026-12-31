@@ -398,7 +398,7 @@ func TestReviewSetCombinesDynamicMembersIncludesAndExclusions(t *testing.T) {
 	page, err = store.Projection().ReviewSetCardPageWithQuery(ctx, "review-set-query", &filter, CardSearchOptions{
 		Now: now, IncludeInactive: true, IncludeSuspended: true, IncludeBuried: true, Limit: 1, Offset: 1,
 	})
-	if err != nil || page.Total != 2 || len(page.CardIDs) != 1 || page.CardIDs[0] != "card-query-5" {
+	if err != nil || page.Total != 2 || page.CardTotal != nil || len(page.CardIDs) != 1 || page.CardIDs[0] != "card-query-5" {
 		t.Fatalf("review set filter was not applied before pagination: page=%+v err=%v", page, err)
 	}
 	if _, err = store.SetReviewSetMemberships(ctx, SetReviewSetMembershipsRequest{
@@ -411,14 +411,16 @@ func TestReviewSetCombinesDynamicMembersIncludesAndExclusions(t *testing.T) {
 		Now: now, IncludeInactive: true, IncludeSuspended: true, IncludeBuried: true, IncludePaused: true,
 		GroupBySource: true, Limit: 1,
 	})
-	if err != nil || page.Total != 2 || len(page.CardIDs) != 1 || page.CardIDs[0] != "card-query-2" {
+	if err != nil || page.Total != 2 || page.CardTotal == nil || *page.CardTotal != 4 ||
+		len(page.CardIDs) != 1 || page.CardIDs[0] != "card-query-2" {
 		t.Fatalf("review set did not paginate complete source groups: page=%+v err=%v", page, err)
 	}
 	page, err = store.Projection().ReviewSetCardPage(ctx, "review-set-query", CardSearchOptions{
 		Now: now, IncludeInactive: true, IncludeSuspended: true, IncludeBuried: true, IncludePaused: true,
 		GroupBySource: true, ReturnCards: true, Limit: 1, Offset: 1,
 	})
-	if err != nil || page.Total != 2 || len(page.CardIDs) != 3 || len(page.Cards) != 3 {
+	if err != nil || page.Total != 2 || page.CardTotal == nil || *page.CardTotal != 4 ||
+		len(page.CardIDs) != 3 || len(page.Cards) != 3 {
 		t.Fatalf("review set split a source group across pages: page=%+v err=%v", page, err)
 	}
 	for index, cardID := range page.CardIDs {

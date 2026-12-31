@@ -37284,6 +37284,9 @@
             }
           ]
         },
+        "cardTotal": {
+          "type": "integer"
+        },
         "cards": {
           "type": "array",
           "items": {
@@ -38777,6 +38780,16 @@
             }
           ]
         },
+        "compactDurability": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "dashboard": {
           "anyOf": [
             {
@@ -38828,6 +38841,16 @@
           ]
         },
         "reviewSetID": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "timeZone": {
           "anyOf": [
             {
               "type": "string"

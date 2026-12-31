@@ -1336,21 +1336,17 @@ func validateFlashcardV2CardIDs(ctx context.Context, store *flashcardv2.Store, c
 
 func validateFlashcardV2SearchResults(ctx context.Context, store *flashcardv2.Store,
 	results []flashcardv2.CardSearchResult) error {
-	validatedSources := map[string]struct{}{}
-	for _, result := range results {
-		if result.Card.GenerationStatus != flashcardv2.GenerationActive {
-			continue
+	seen := make(map[string]bool)
+	var sources []string
+	for i := range results {
+		card := &results[i].Card
+		if card.GenerationStatus == flashcardv2.GenerationActive && !seen[card.SourceID] {
+			seen[card.SourceID] = true
+			sources = append(sources, card.SourceID)
 		}
-		sourceID := result.Card.SourceID
-		if _, validated := validatedSources[sourceID]; validated {
-			continue
-		}
-		if err := validateFlashcardV2Source(ctx, store, sourceID); err != nil {
-			return err
-		}
-		validatedSources[sourceID] = struct{}{}
 	}
-	return nil
+	_, err := validateFlashcardV2Sources(ctx, store, sources)
+	return err
 }
 
 // UpdateFlashcardV2SessionCard 更新会话跳过或展示状态。

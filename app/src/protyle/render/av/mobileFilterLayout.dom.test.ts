@@ -13,7 +13,7 @@ const filterSheet = (locale: string) => {
             "./capabilities": capabilities, "./filterTree": filterTree,
             "./view": {getFieldsByData: (data: IAV) => (data.view as IAVTable).columns},
             "./col": {getColIconByType: () => "iconText"},
-            "../../../util/escape": {escapeAttr: String, escapeHtml: String},
+            "../../../util/escape": {escapeHtmlTextAndAttr: String, escapeAttr: String, escapeHtml: String},
         })[name] || {},
         window: {siyuan: {languages: JSON.parse(readFileSync(`appearance/langs/${locale}.json`, "utf8"))}},
         document: {createElement: () => ({style: {}, offsetWidth: 40}), body: {appendChild() {}, removeChild() {}}},

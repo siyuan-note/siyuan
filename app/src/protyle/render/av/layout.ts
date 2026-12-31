@@ -10,7 +10,7 @@ import {getCardAspectRatioLabel, getCardAspectRatioValue, getCardWidth} from "./
 import {getFieldsByData} from "./view";
 import {unicode2Emoji} from "../../../emoji";
 import {getColIconByType} from "./col";
-import {escapeHtml} from "../../../util/escape";
+import {escapeHtml, escapeHtmlTextAndAttr} from "../../../util/escape";
 import {CARD_LAYOUT_COMPACT, CARD_LAYOUT_LIST} from "./gallery/cardLayout";
 import {Menu} from "../../../plugin/Menu";
 import {openViewSettingMenu} from "./viewSettingMenu";
@@ -40,7 +40,7 @@ const getCardFullRowHTML = (view: IAVGallery | IAVKanban) => {
         fieldsHTML += `<label class="b3-menu__item">
     ${field.icon ? unicode2Emoji(field.icon, "b3-menu__icon", true) : `<svg class="b3-menu__icon"><use xlink:href="#${getColIconByType(field.type)}"></use></svg>`}
     <span class="b3-menu__label">${escapeHtml(field.name) || "&nbsp;"}</span>
-    <input data-type="toggle-card-full-row" data-id="${field.id}" type="checkbox" class="b3-switch b3-switch--menu" ${checked ? "checked" : ""}${disabled ? " disabled" : ""}>
+    <input data-type="toggle-card-full-row" data-id="${escapeHtmlTextAndAttr(field.id)}" type="checkbox" class="b3-switch b3-switch--menu" ${checked ? "checked" : ""}${disabled ? " disabled" : ""}>
 </label>`;
     });
     return `<div class="b3-menu__items">

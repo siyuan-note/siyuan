@@ -63,3 +63,11 @@ test("relation and rollup references preserve literal block IDs", () => {
     body.innerHTML = genAVValueHTML({type: "rollup", rollup: {contents: [block]}} as IAVCellValue);
     assert.equal(body.querySelector('[data-type="block-ref"]').dataset.id, id);
 });
+
+test("sort controls preserve literal field IDs in rows and options", () => {
+    const {getSortsHTML} = loadModule<typeof import("./sort")>("src/protyle/render/av/sort.ts", environment);
+    const {body} = new DOMFixture();
+    body.innerHTML = getSortsHTML([{id: field, type: "text", name: "Name"} as IAVColumn], [{column: field, order: "ASC"}]);
+    assert.equal(body.querySelector(".av__sort-row").dataset.id, field);
+    assert.equal(body.querySelector("option").getAttribute("value"), field);
+});

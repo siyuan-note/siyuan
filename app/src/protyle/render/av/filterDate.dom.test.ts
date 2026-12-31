@@ -83,7 +83,7 @@ test("filter date dropdowns preserve endpoint semantics and isolate editor roots
         const stubs: Record<string, any> = {
             "./view": {getFieldsByData: (data: any) => data.view.columns},
             "./col": {getColIconByType: () => "iconCalendar"},
-            "../../../util/escape": {escapeHtml: String, escapeAttr: String},
+            "../../../util/escape": {escapeHtmlTextAndAttr: String, escapeHtml: String, escapeAttr: String},
             "../../wysiwyg/transaction": {transaction: (_: any, operations: any[], undo: any[]) => {
                 transactions.push(...operations);
                 undoTransactions.push(...undo);
@@ -334,7 +334,7 @@ for (const [width, scheme, frontend] of [[400, "daylight", "browser-desktop"], [
             const stubs: Record<string, any> = {
                 "./view": {getFieldsByData: (data: any) => data.view.columns},
                 "./col": {getColIconByType: () => "iconCalendar"},
-                "../../../util/escape": {escapeHtml: String, escapeAttr: String},
+                "../../../util/escape": {escapeHtmlTextAndAttr: String, escapeHtml: String, escapeAttr: String},
             };
             new Function("source", "modules", "stubs", "(" + source.setup + ")(source, modules, stubs)")(source, modules, stubs);
             for (const name of ["inline", "capabilities.generated", "capabilities", "filterTree", "filter"]) {

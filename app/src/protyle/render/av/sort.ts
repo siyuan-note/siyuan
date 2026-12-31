@@ -4,7 +4,7 @@ import {getColIconByType} from "./col";
 import {transaction} from "../../wysiwyg/transaction";
 import {setPosition} from "../../../util/setPosition";
 import {unicode2Emoji} from "../../../emoji";
-import {escapeHtml} from "../../../util/escape";
+import {escapeHtml, escapeHtmlTextAndAttr} from "../../../util/escape";
 import {getFieldsByData} from "./view";
 import {Constants} from "../../../constants";
 
@@ -132,7 +132,7 @@ export const getSortsHTML = (columns: IAVColumn[], sorts: IAVSort[]) => {
     const genSortItem = (id: string) => {
         let sortHTML = "";
         columns.forEach((item) => {
-            sortHTML += `<option value="${item.id}" ${item.id === id ? "selected" : ""}>${item.icon && unicode2Emoji(item.icon)}${escapeHtml(item.name)}</option>`;
+            sortHTML += `<option value="${escapeHtmlTextAndAttr(item.id)}" ${item.id === id ? "selected" : ""}>${item.icon && unicode2Emoji(item.icon)}${escapeHtml(item.name)}</option>`;
         });
         return sortHTML;
     };
@@ -148,7 +148,7 @@ export const getSortsHTML = (columns: IAVColumn[], sorts: IAVSort[]) => {
         <option value="start" ${item.dateEndpoint !== "end" ? "selected" : ""}>${window.siyuan.languages.startDate}</option>
         <option value="end" ${item.dateEndpoint === "end" ? "selected" : ""}>${window.siyuan.languages.endDate}</option>
     </select>` : "";
-        html += `<button draggable="true" class="b3-menu__item av__sort-row" data-id="${item.column}">
+        html += `<button draggable="true" class="b3-menu__item av__sort-row" data-id="${escapeHtmlTextAndAttr(item.column)}">
     <svg class="b3-menu__icon fn__grab"><use xlink:href="#iconDrag"></use></svg>
     <span class="av__sort-controls">
     <select class="b3-select" data-type="sortColumn">

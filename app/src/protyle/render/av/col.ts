@@ -171,7 +171,7 @@ export const getEditHTML = (options: {
         });
     } else if (colData.type === "number") {
         html += `<button class="b3-menu__separator" data-id="separator_2"></button>
-<button class="b3-menu__item" data-type="numberFormat" data-format="${colData.numberFormat}">
+<button class="b3-menu__item" data-type="numberFormat" data-format="${escapeHtmlTextAndAttr(colData.numberFormat || "")}">
     <svg class="b3-menu__icon"><use xlink:href="#iconFormat"></use></svg>
     <span class="b3-menu__label">${window.siyuan.languages.format}</span>
     <span class="b3-menu__accelerator">${getLabelByNumberFormat(colData.numberFormat)}</span>
@@ -211,7 +211,7 @@ export const getEditHTML = (options: {
     } else if (colData.type === "date") {
         html += `<button class="b3-menu__separator" data-id="separator_2"></button>
 <button class="b3-menu__item" data-type="dateCalendar"><svg class="b3-menu__icon"><use xlink:href="#iconMode"></use></svg><span class="b3-menu__label">${window.siyuan.languages._attrView.dateCalendar}</span><span class="b3-menu__accelerator">${colData.dateFormat === "lunar" ? window.siyuan.languages._attrView.lunarCalendar : window.siyuan.languages._attrView.solarCalendar}</span><svg class="b3-menu__icon b3-menu__icon--small"><use xlink:href="#iconRight"></use></svg></button>
-<button class="b3-menu__item${colData.dateFormat === "lunar" ? " fn__none" : ""}" data-type="dateFormat" data-format="${colData.dateFormat || ""}">
+<button class="b3-menu__item${colData.dateFormat === "lunar" ? " fn__none" : ""}" data-type="dateFormat" data-format="${escapeHtmlTextAndAttr(colData.dateFormat || "")}">
     <svg class="b3-menu__icon"><use xlink:href="#iconFormat"></use></svg>
     <span class="b3-menu__label">${window.siyuan.languages._attrView.dateFormat}</span>
     <span class="b3-menu__accelerator">${getLabelByDateFormat(colData.dateFormat)}</span>
@@ -230,7 +230,7 @@ export const getEditHTML = (options: {
 </label>`;
     } else if (isAVTimestampType(colData.type)) {
         html += `<button class="b3-menu__separator" data-id="separator_2"></button>
-<button class="b3-menu__item" data-type="dateFormat" data-format="${colData.dateFormat || ""}">
+<button class="b3-menu__item" data-type="dateFormat" data-format="${escapeHtmlTextAndAttr(colData.dateFormat || "")}">
     <svg class="b3-menu__icon"><use xlink:href="#iconFormat"></use></svg>
     <span class="b3-menu__label">${window.siyuan.languages._attrView.dateFormat}</span>
     <span class="b3-menu__accelerator">${getLabelByDateFormat(colData.dateFormat)}</span>

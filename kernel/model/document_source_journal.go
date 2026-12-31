@@ -5,12 +5,15 @@
 package model
 
 import (
+	"bufio"
 	"bytes"
 	"crypto/sha256"
+	"encoding/base64"
 	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
 	"os"
 	"path"
 	"path/filepath"
@@ -159,29 +162,7 @@ func (j *documentSourceJournal) save() error {
 	if util.QueueDir == "" || !persisted.valid() {
 		return errors.New("invalid document source recovery record")
 	}
-	if persisted.Forward {
-		// 单文档原子写入只需记录用于恢复索引的文档标识。
-		files := persisted.Files
-		persisted.Files = make([]*documentSourceFile, 0, len(files))
-		for _, file := range files {
-			identity := *file
-			identity.Before, identity.After = nil, nil
-			persisted.Files = append(persisted.Files, &identity)
-		}
-	}
-	data, err := json.Marshal(&persisted)
-	if err != nil {
-		return err
-	}
-	digest := sha256.Sum256(data)
-	// 数据已由JSON序列化器转义，直接封装保持原有字节和摘要。
-	envelope := make([]byte, 0, len(data)+len(`{"data":,"sha256":""}`)+hex.EncodedLen(len(digest)))
-	envelope = append(envelope, `{"data":`...)
-	envelope = append(envelope, data...)
-	envelope = append(envelope, `,"sha256":"`...)
-	envelope = hex.AppendEncode(envelope, digest[:])
-	envelope = append(envelope, '"', '}')
-	if err = os.MkdirAll(documentSourceJournalBase(), 0700); err != nil {
+	if err := os.MkdirAll(documentSourceJournalBase(), 0700); err != nil {
 		return err
 	}
 	file, err := os.CreateTemp(documentSourceJournalBase(), ".source-*")
@@ -190,7 +171,7 @@ func (j *documentSourceJournal) save() error {
 	}
 	defer os.Remove(file.Name())
 	if err = file.Chmod(0600); err == nil {
-		_, err = file.Write(envelope)
+		err = persisted.writeEnvelope(file)
 	}
 	if err == nil {
 		err = file.Sync()
@@ -200,6 +181,86 @@ func (j *documentSourceJournal) save() error {
 		return err
 	}
 	return j.replace(file.Name())
+}
+
+const (
+	journalDataPrefix   = `{"data":`
+	journalDigestPrefix = `,"sha256":"`
+	journalSuffix       = `"}`
+	journalTrailerSize  = len(journalDigestPrefix) + sha256.Size*2 + len(journalSuffix)
+)
+
+// writeEnvelope 只将元数据序列化到内存，快照直接编码到临时文件，避免同时持有整份 JSON 和带摘要的副本。
+func (j documentSourceJournal) writeEnvelope(dst io.Writer) error {
+	files := j.Files
+	j.Files = make([]*documentSourceFile, len(files))
+	for i, file := range files {
+		identity := *file
+		identity.Before, identity.After = nil, nil
+		j.Files[i] = &identity
+	}
+	metadata, err := json.Marshal(&j)
+	if err != nil {
+		return err
+	}
+
+	bufferSize := 32 * 1024
+	if j.Forward {
+		bufferSize = min(bufferSize, len(journalDataPrefix)+len(metadata)+journalTrailerSize)
+	}
+	out := bufio.NewWriterSize(dst, bufferSize)
+	if _, err = out.WriteString(journalDataPrefix); err != nil {
+		return err
+	}
+	digest := sha256.New()
+	data := io.MultiWriter(out, digest)
+	// Forward 仅持久化文档标识。其余记录按原顺序填入快照，保留版本 1 的逐字节格式。
+	if !j.Forward {
+		for _, file := range files {
+			// 只在上面生成的 JSON 中定位字段，字符串内的引号已由 json.Marshal 转义。
+			prefix, rest, ok := bytes.Cut(metadata, []byte(`"before":null,"after":null`))
+			if !ok {
+				return errors.New("missing document source snapshot fields")
+			}
+			if _, err = data.Write(prefix); err != nil {
+				return err
+			}
+			if err = writeDocumentSourceSnapshot(data, `"before":`, file.Before); err != nil {
+				return err
+			}
+			if err = writeDocumentSourceSnapshot(data, `,"after":`, file.After); err != nil {
+				return err
+			}
+			metadata = rest
+		}
+	}
+	if _, err = data.Write(metadata); err != nil {
+		return err
+	}
+	if _, err = fmt.Fprintf(out, journalDigestPrefix+"%x"+journalSuffix, digest.Sum(nil)); err != nil {
+		return err
+	}
+	return out.Flush()
+}
+
+func writeDocumentSourceSnapshot(w io.Writer, field string, snapshot []byte) error {
+	// null 表示文件不存在，空字符串表示文件存在且内容为空。
+	if snapshot == nil {
+		_, err := io.WriteString(w, field+"null")
+		return err
+	}
+	if _, err := io.WriteString(w, field+`"`); err != nil {
+		return err
+	}
+	encoder := base64.NewEncoder(base64.StdEncoding, w)
+	if _, err := encoder.Write(snapshot); err != nil {
+		return err
+	}
+	if err := encoder.Close(); err != nil {
+		return err
+	}
+	_, err := io.WriteString(w, `"`)
+	return err
 }
 
 func (j *documentSourceJournal) replace(name string) error {
@@ -252,19 +313,36 @@ func readDocumentSourceJournals() ([]*documentSourceJournal, error) {
 }
 
 func parseDocumentSourceJournal(data []byte, name string) (*documentSourceJournal, error) {
+	payload, checksum, err := documentSourceJournalPayload(data)
+	if err != nil {
+		return nil, err
+	}
+	digest := sha256.Sum256(payload)
+	j := &documentSourceJournal{}
+	if checksum != hex.EncodeToString(digest[:]) || json.Unmarshal(payload, j) != nil || !j.valid() || name != j.ID+".json" {
+		return nil, errors.New("unsupported or corrupt document source recovery record")
+	}
+	return j, nil
+}
+
+func documentSourceJournalPayload(data []byte) ([]byte, string, error) {
+	// 标准封装直接引用文件中的 JSON，避免 RawMessage 再复制全部快照。其他排版仍按原方式读取。
+	end := len(data) - journalTrailerSize
+	if end > len(journalDataPrefix) && bytes.HasPrefix(data, []byte(journalDataPrefix)) &&
+		bytes.HasPrefix(data[end:], []byte(journalDigestPrefix)) && bytes.HasSuffix(data, []byte(journalSuffix)) {
+		payload := bytes.Trim(data[len(journalDataPrefix):end], " \t\r\n")
+		if json.Valid(payload) {
+			return payload, string(data[end+len(journalDigestPrefix) : len(data)-len(journalSuffix)]), nil
+		}
+	}
 	var envelope struct {
 		Data   json.RawMessage `json:"data"`
 		Digest string          `json:"sha256"`
 	}
 	if json.Unmarshal(data, &envelope) != nil {
-		return nil, errors.New("corrupt document source recovery record")
+		return nil, "", errors.New("corrupt document source recovery record")
 	}
-	digest := sha256.Sum256(envelope.Data)
-	j := &documentSourceJournal{}
-	if envelope.Digest != hex.EncodeToString(digest[:]) || json.Unmarshal(envelope.Data, j) != nil || !j.valid() || name != j.ID+".json" {
-		return nil, errors.New("unsupported or corrupt document source recovery record")
-	}
-	return j, nil
+	return envelope.Data, envelope.Digest, nil
 }
 
 func equalDocumentSource(a, b []byte) bool {

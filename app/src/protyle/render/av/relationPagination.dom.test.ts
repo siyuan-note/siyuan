@@ -25,7 +25,10 @@ for (const [name, excludeSelected, attributePanel, rememberSort] of [
             };
             const check = (condition: boolean, message: string) => { if (!condition) throw new Error(message); };
             const tick = async () => { await Promise.resolve(); await Promise.resolve(); };
+            const rememberSort = JSON.parse(source.rememberSort);
+            const importedType = 'Unknown "type" &quot; <value>';
             const columns = [{id: "primary", name: "Title", type: "block"}];
+            if (rememberSort) columns.push({id: "imported", name: "Imported field", type: importedType});
             const rows = Array.from({length: 64}, (_, index) => ({id: `row-${index + 1}`, cells: [{id: `value-${index + 1}`,
                 value: {type: "block", keyID: "primary", isDetached: true, block: {id: "", icon: "",
                     content: `${index < 48 ? "Match" : "Other"} ${index + 1}`}}}]}));
@@ -166,7 +169,11 @@ for (const [name, excludeSelected, attributePanel, rememberSort] of [
                 byID(id).classList.add("b3-menu__item--current");
             };
             await respond();
-            if (JSON.parse(source.rememberSort)) {
+            if (rememberSort) {
+                for (const type of ["selected", "candidate"]) {
+                    const cell = list.querySelector<HTMLElement>(`[data-relation-type="${type}"] [data-relation-column="imported"]`);
+                    equal(cell.dataset.dtype, importedType, "Relation cells preserve the literal imported field type");
+                }
                 const storageKey = storagePrefix + "source:relation";
                 const header = () => menu.querySelector<HTMLElement>('[role="columnheader"]');
                 header().click();

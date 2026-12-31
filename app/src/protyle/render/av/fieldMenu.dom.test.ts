@@ -89,6 +89,15 @@ test("date and number field menus share placement, checked choices, cancellation
             modules["./fieldMenu"].bindFieldMenus(protyle, "database", field, owner);
             return owner.querySelector<HTMLElement>(`[data-type="${type === "number" ? "numberFormat" : "dateFormat"}"]`);
         };
+        const importedFieldType = 'Unknown "type" &quot; <value>';
+        mount(importedFieldType, "");
+        equal(owner.querySelector<HTMLElement>('[data-type="update-icon"]').dataset.colType, importedFieldType,
+            "The icon control preserves the literal imported field type");
+        const typeChoices = owner.querySelectorAll<HTMLElement>('[data-type="updateColType"]');
+        equal(typeChoices.length > 0, true, "Changing the field type remains available");
+        typeChoices.forEach(choice => equal(choice.dataset.oldType, importedFieldType,
+            "The type choice preserves the literal imported field type"));
+        owner.remove();
         for (const type of ["date", "created", "updated", "number"]) {
             const choicesForType = type === "number" ? numberFormats : formats;
             for (const oldFormat of choicesForType) {

@@ -336,6 +336,7 @@ func (m *PluginManager) ReloadPlugin(name string) {
 	}()
 
 	var requested *model.Petal
+	var superseded *KernelPlugin
 	var pluginMu *pluginLock
 	var release func()
 	for release == nil {
@@ -348,7 +349,7 @@ func (m *PluginManager) ReloadPlugin(name string) {
 		petal, err := model.LoadKernelPetal(name)
 		if err == nil {
 			requested = petal
-			pluginMu = m.lockPluginForReload(name, requested)
+			pluginMu, superseded = m.lockPluginForReload(name, requested)
 		} else if requested == nil {
 			logging.LogWarnf("[plugin:%s] not reloaded: %s", name, err)
 			return
@@ -374,7 +375,9 @@ func (m *PluginManager) ReloadPlugin(name string) {
 	p := m.GetPlugin(name)
 	if err != nil {
 		logging.LogWarnf("[plugin:%s] changed again and cannot be read: %s", name, err)
-		if requested == nil || p == nil || p.State() != PluginStateStopped {
+		// 旧内容的重复通知可能比更新通知更早取得锁，但它并未放弃旧插件的启动，不能重新启动旧内容并阻塞后续更新。
+		// 仅模块发生变化时，petal 内容可能相同，因此还要允许确实为此请求放弃启动的实例。
+		if requested == nil || p == nil || p.State() != PluginStateStopped || (superseded != p && p.loadedFrom(requested)) {
 			return
 		}
 		petal = requested // 已经为它放弃了正在进行的启动，不能使插件一直停止
@@ -412,19 +415,20 @@ func (m *PluginManager) reloadChangedSource(name string) {
 }
 
 // lockPluginForReload 为重新加载插件获取它的锁，petal 为 nil 表示停止插件。与 lockPlugin 不同，由相同内容启动的实例继续完成启动，否则同一次
-// 变更的多个报告会使插件反复重新启动。同样先登记再查找实例。
-func (m *PluginManager) lockPluginForReload(name string, petal *model.Petal) *pluginLock {
+// 变更的多个报告会使插件反复重新启动。同样先登记再查找实例。superseded 是本次请求要求放弃启动的实例。
+func (m *PluginManager) lockPluginForReload(name string, petal *model.Petal) (pluginMu *pluginLock, superseded *KernelPlugin) {
 	if petal == nil {
-		return m.lockPlugin(name)
+		return m.lockPlugin(name), nil
 	}
-	pluginMu := m.getPluginMu(name)
+	pluginMu = m.getPluginMu(name)
 	pluginMu.reload.Store(petal)
 	if p := m.GetPlugin(name); p != nil && !p.upToDate(petal) {
+		superseded = p
 		p.requestStop()
 	}
 	pluginMu.Lock()
 	pluginMu.reload.CompareAndSwap(petal, nil)
-	return pluginMu
+	return pluginMu, superseded
 }
 
 // lockPlugin 为启动或停止插件获取它的锁。正在启动的实例会放弃启动，因此无法完成启动的插件也可以随时停用或重新加载：先增加 waiting 再查找实例，

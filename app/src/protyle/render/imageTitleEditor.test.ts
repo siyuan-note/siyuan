@@ -92,7 +92,11 @@ const browserCases = async (source: string, luteSource: string, css: string, cas
     check.equal(caption().textContent, "<literal> & updated");
     check.equal(caption().querySelector("literal"), null);
     check.equal(image().hasAttribute("title"), false);
-    check.match(lute.BlockDOM2StdMd(root.innerHTML), /"<literal> & updated"/);
+    const exported = lute.BlockDOM2StdMd(root.innerHTML);
+    check.match(exported, /"&lt;literal&gt; &amp; updated"/);
+    const imported = document.createElement("div");
+    imported.innerHTML = lute.Md2BlockDOM(exported);
+    check.equal(api.getImageTitle(imported.querySelector("img")), "<literal> & updated");
     check.equal(lute.BlockDOM2StdMd(transactions[0].oldHTML), original);
     check.equal(transactions[0].newHTML.includes("textarea"), false);
     check.equal(transactions[0].oldHTML.includes("textarea"), false);

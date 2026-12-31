@@ -33,6 +33,18 @@ func (projection *Projection) cardRevisionsBySource(ctx context.Context,
 	return scanCurrentRevisions(rows, EntityCard)
 }
 
+func (projection *Projection) activeSessionRevisionsByReviewSet(ctx context.Context,
+	reviewSetID string) ([]EntityRevision, error) {
+	rows, err := projection.db.QueryContext(ctx, `SELECT e.entity_id, e.revision_id, e.updated_at, e.payload
+		FROM study_sessions s JOIN entities e ON e.entity_type = ? AND e.entity_id = s.id
+		WHERE s.review_set_id = ? AND s.status = 'active' AND e.deleted = 0 ORDER BY s.id`,
+		EntityStudySession, reviewSetID)
+	if err != nil {
+		return nil, fmt.Errorf("query active flashcard review set sessions: %w", err)
+	}
+	return scanCurrentRevisions(rows, EntityStudySession)
+}
+
 func scanCurrentRevisions(rows *sql.Rows, entityType EntityType) ([]EntityRevision, error) {
 	defer rows.Close()
 	var ret []EntityRevision

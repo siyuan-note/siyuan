@@ -390,9 +390,14 @@ func (projection *Projection) CardHistory(ctx context.Context, cardID string, li
 	return ret, rows.Err()
 }
 
-// DeleteReviewSet 删除复习集及其静态成员关系，不删除卡片、排期和历史会话。
+// DeleteReviewSet 放弃该复习集的活动会话并删除复习集及其静态成员关系，保留卡片、排期和历史。
 func (store *Store) DeleteReviewSet(ctx context.Context, operationID, reviewSetID, expectedRevisionID string,
 	deletedAt int64) (EntityMutationResult, error) {
+	store.mu.Lock()
+	defer store.mu.Unlock()
+	if store.closed {
+		return EntityMutationResult{}, errors.New("flashcard store is closed")
+	}
 	if strings.TrimSpace(operationID) == "" || strings.TrimSpace(reviewSetID) == "" || deletedAt <= 0 {
 		return EntityMutationResult{}, errors.New("flashcard review set deletion request is invalid")
 	}
@@ -406,13 +411,27 @@ func (store *Store) DeleteReviewSet(ctx context.Context, operationID, reviewSetI
 	if expectedRevisionID != "" && revision.RevisionID != expectedRevisionID {
 		return EntityMutationResult{}, ErrRevisionConflict
 	}
-	var activeSessions int
-	if err = store.projection.db.QueryRowContext(ctx, `SELECT COUNT(*) FROM study_sessions
-		WHERE review_set_id = ? AND status = 'active'`, reviewSetID).Scan(&activeSessions); err != nil {
-		return EntityMutationResult{}, fmt.Errorf("count active flashcard review set sessions: %w", err)
+	// 本机只记录上一次可恢复的复习，同步或中断后还可能有其他活动会话。随卡包一起提交，避免删除失败时丢失进度。
+	sessions, err := store.projection.activeSessionRevisionsByReviewSet(ctx, reviewSetID)
+	if err != nil {
+		return EntityMutationResult{}, err
 	}
-	if activeSessions != 0 {
-		return EntityMutationResult{}, errors.New("flashcard review set has an active study session")
+	mutations := make([]EntityMutation, 0, len(sessions)+1)
+	for _, current := range sessions {
+		var session StudySession
+		if err = decodeStrictJSON(current.Payload, &session); err != nil {
+			return EntityMutationResult{}, err
+		}
+		// 同步设备的时钟可能领先于本机。
+		endedAt := max(deletedAt, session.StartedAt)
+		session.Status = "abandoned"
+		session.EndedAt = &endedAt
+		payload, err := CanonicalJSON(session)
+		if err != nil {
+			return EntityMutationResult{}, err
+		}
+		mutations = append(mutations, EntityMutation{EntityType: EntityStudySession, EntityID: current.EntityID,
+			ExpectedRevisionID: current.RevisionID, UpdatedAt: endedAt, Payload: payload})
 	}
 	rows, err := store.projection.db.QueryContext(ctx, `SELECT e.entity_id, e.revision_id
 		FROM entities e JOIN review_set_memberships m ON m.id = e.entity_id
@@ -421,7 +440,6 @@ func (store *Store) DeleteReviewSet(ctx context.Context, operationID, reviewSetI
 	if err != nil {
 		return EntityMutationResult{}, fmt.Errorf("query flashcard review set memberships for deletion: %w", err)
 	}
-	mutations := make([]EntityMutation, 0)
 	for rows.Next() {
 		var entityID, membershipRevisionID string
 		if err = rows.Scan(&entityID, &membershipRevisionID); err != nil {
@@ -435,7 +453,10 @@ func (store *Store) DeleteReviewSet(ctx context.Context, operationID, reviewSetI
 	if err = rows.Close(); err != nil {
 		return EntityMutationResult{}, err
 	}
+	if err = rows.Err(); err != nil {
+		return EntityMutationResult{}, err
+	}
 	mutations = append(mutations, EntityMutation{EntityType: EntityReviewSet, EntityID: reviewSetID,
 		ExpectedRevisionID: revision.RevisionID, UpdatedAt: deletedAt, Deleted: true, Payload: json.RawMessage(`{}`)})
-	return store.MutateEntities(ctx, operationID, mutations)
+	return store.mutateEntitiesLocked(ctx, operationID, mutations)
 }

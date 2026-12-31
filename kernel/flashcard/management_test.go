@@ -213,6 +213,78 @@ func TestDeleteReviewSetPreservesCardsAndCompletedSessionHistory(t *testing.T) {
 	}
 }
 
+func TestDeleteReviewSetAbandonsOnlyItsActiveSessions(t *testing.T) {
+	ctx := t.Context()
+	store := newGenerationTestStore(t, ctx)
+	defer store.Close()
+	now := int64(1786431600000)
+	setupLegacyCompatibilityBuiltins(t, ctx, store, now)
+	for _, deck := range []string{"target", "other"} {
+		if _, err := store.CreateLegacyReviewSet(ctx, "create-"+deck, deck, deck, now, 20, 200); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := store.AddLegacyQuickCards(ctx, "add-"+deck, deck, []string{"shared"}, now+1); err != nil {
+			t.Fatal(err)
+		}
+	}
+	setID, cardID := LegacyReviewSetID("target"), LegacyQuickCardID("shared")
+	start := func(id, setID string, at int64) {
+		t.Helper()
+		queue, err := store.StartStudySession(ctx, StudyQueueRequest{OperationID: "start-" + id,
+			SessionID: id, ReviewSetID: setID, Now: at, NewLimit: 20, ReviewLimit: 200})
+		if err != nil || len(queue.SessionCards) != 1 || queue.SessionCards[0].CardID != cardID {
+			t.Fatalf("start %s: %+v, %v", id, queue.SessionCards, err)
+		}
+	}
+	start("remote", setID, now+1000)
+	start("local", setID, now+2)
+	start("unrelated", LegacyReviewSetID("other"), now+2)
+	start("global", "", now+2)
+	review, err := store.ReviewCard(ctx, ReviewRequest{OperationID: "rate", SessionID: "local",
+		ReviewSetID: setID, CardID: cardID, Rating: ReviewGood, ReviewedAt: now + 3, ReviewMode: "normal"})
+	if err != nil || review.AfterState == nil {
+		t.Fatalf("review failed: %+v, %v", review, err)
+	}
+	deletedAt := now + 4
+	if _, err = store.DeleteReviewSet(ctx, "stale", setID, "outdated", deletedAt); !errors.Is(err, ErrRevisionConflict) {
+		t.Fatalf("expected stale deck revision to be rejected: %v", err)
+	}
+	expected := OperationRevisionID("create-target", EntityReviewSet, setID)
+	result, err := store.DeleteReviewSet(ctx, "delete", setID, expected, deletedAt)
+	if err != nil {
+		t.Fatal(err)
+	}
+	// 两个会话、一个成员关系和卡包应在同一批次中更新，重建后仍保留原评分和排期。
+	if len(result.Revisions) != 4 {
+		t.Fatalf("unexpected deletion batch: %+v", result.Revisions)
+	}
+	if err = store.RebuildProjection(ctx); err != nil {
+		t.Fatal(err)
+	}
+	for id, endedAt := range map[string]int64{"remote": now + 1000, "local": deletedAt} {
+		revision, found, err := store.Projection().CurrentEntity(ctx, EntityStudySession, id)
+		var session StudySession
+		if err != nil || !found || revision.Deleted || decodeStrictJSON(revision.Payload, &session) != nil ||
+			session.Status != "abandoned" || session.EndedAt == nil || *session.EndedAt != endedAt ||
+			session.ReviewSetID != setID || revision.RevisionID != OperationRevisionID("delete", EntityStudySession, id) {
+			t.Fatalf("unexpected session %s after deletion: %+v, %v", id, session, err)
+		}
+	}
+	for _, id := range []string{"unrelated", "global"} {
+		if _, err = store.requireActiveSession(ctx, id, "", ""); err != nil {
+			t.Fatalf("unrelated session %s was interrupted: %v", id, err)
+		}
+	}
+	cards, err := store.Projection().LegacyQuickCards(ctx, "other")
+	if err != nil || len(cards) != 1 || cards[0].ReviewState.StateRevisionID != review.AfterState.StateRevisionID {
+		t.Fatalf("shared card schedule changed: %+v, %v", cards, err)
+	}
+	history, err := store.Projection().CardHistory(ctx, cardID, 0, 0)
+	if err != nil || len(history) != 1 || history[0].EventID != review.Event.EventID {
+		t.Fatalf("review history changed: %+v, %v", history, err)
+	}
+}
+
 func TestManageCardsRemovesOnlySelectedCardsAndKeepsReviewData(t *testing.T) {
 	ctx := context.Background()
 	store := newGenerationTestStore(t, ctx)

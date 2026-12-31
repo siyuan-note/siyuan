@@ -17,7 +17,7 @@ import (
 )
 
 var databaseActions = []string{
-	"create", "search", "get", "render", "keys", "key_add", "key_update", "key_set_template", "key_remove", "item_add", "item_remove", "item_update",
+	"create", "search", "get", "render", "bindings", "keys", "key_add", "key_update", "key_set_template", "key_remove", "item_add", "item_remove", "item_update",
 	"view_get", "view_add", "view_duplicate", "view_remove", "view_update", "view_move", "view_field_move", "view_visibility_set",
 	"view_filters_set", "view_sorts_set", "view_group_set", "view_layout_set", "unused", "clean",
 	"items_add", "items_update", "sub_items_set", "sub_items_display_set", "items_reparent",
@@ -35,13 +35,14 @@ type databaseToolOutput struct {
 
 var DatabaseTool = &Tool{
 	Name:        "database",
-	Description: "Attribute view (database) operations. Every successful call returns {action, data}. Actions: create(parentID, name?, primaryKeyName?, layout=table, keys?, previousID?, nextID?), search(keyword), get(id), render(id, viewID?, query?, page=1, pageSize=50, keyIDs?, includeColumns=true), keys(id), key_add(id, name, type, icon?, prev?), key_update(id, keyID, config), key_set_template(id, keyID, template), key_remove(id, keyID, removeRelationDest?), item_add(id, blockID?, content?, viewID?, groupID?, previousID?, detached?, ignoreDefaultFill?), item_remove(id, itemIDs), item_update(id, keyID, itemID, value), view_get(id, blockID, viewID), view_add(id, blockID, layout?, name?), view_duplicate(id, blockID, viewID, name?), view_remove(id, blockID, viewID), view_update(id, blockID, viewID, name?, icon?, desc?), view_move(id, blockID, viewID, previousID), view_field_move(id, blockID, viewID, keyID, previousID), view_visibility_set(id, blockID, viewIDs), view_filters_set(id, blockID, viewID, revision, filters), view_sorts_set(id, blockID, viewID, revision, sorts), view_group_set(id, blockID, viewID, revision, group), view_layout_set(id, blockID, viewID, revision, layout), unused(), clean(id?, dryRun?). view_field_move moves a field after previousID (empty string means first), preserving types, values, width and visibility; it changes only the specified view, shared by its mirrors. Read fieldIDs from view_get first and verify the returned fieldIDs. Across databases, match fields by name/type rather than reusing source IDs. view_get returns ordered fieldIDs (including hidden fields), metadata, ordered views and the carrier block's visibleViewIDs. view_update preserves omitted fields; empty icon or desc clears it. View metadata and order affect all mirrors; visibility affects only blockID and requires at least one visible view. Read view_get before replacing filters, sorts or visibleViewIDs, preserving unmodified entries. Pass its revision for filter, sort, group and layout changes. An empty filters or sorts array clears that setting. Supported layouts: table, list, gallery, kanban, calendar, chart. The layout string is validated by the kernel. clean only removes unused databases returned by unused(); referenced databases are rejected.",
+	Description: "Attribute view (database) operations. Every successful call returns {action, data}. Actions: create(parentID, name?, primaryKeyName?, layout=table, keys?, previousID?, nextID?), search(keyword), get(id), render(id, viewID?, query?, page=1, pageSize=50, keyIDs?, includeColumns=true), bindings(id, blockIDs OR itemIDs, notebook?), keys(id), key_add(id, name, type, icon?, prev?), key_update(id, keyID, config), key_set_template(id, keyID, template), key_remove(id, keyID, removeRelationDest?), item_add(id, blockID?, content?, viewID?, groupID?, previousID?, detached?, ignoreDefaultFill?), item_remove(id, itemIDs), item_update(id, keyID, itemID, value), view_get(id, blockID, viewID), view_add(id, blockID, layout?, name?), view_duplicate(id, blockID, viewID, name?), view_remove(id, blockID, viewID), view_update(id, blockID, viewID, name?, icon?, desc?), view_move(id, blockID, viewID, previousID), view_field_move(id, blockID, viewID, keyID, previousID), view_visibility_set(id, blockID, viewIDs), view_filters_set(id, blockID, viewID, revision, filters), view_sorts_set(id, blockID, viewID, revision, sorts), view_group_set(id, blockID, viewID, revision, group), view_layout_set(id, blockID, viewID, revision, layout), unused(), clean(id?, dryRun?). view_field_move moves a field after previousID (empty string means first), preserving types, values, width and visibility; it changes only the specified view, shared by its mirrors. Read fieldIDs from view_get first and verify the returned fieldIDs. Across databases, match fields by name/type rather than reusing source IDs. view_get returns ordered fieldIDs (including hidden fields), metadata, ordered views and the carrier block's visibleViewIDs. view_update preserves omitted fields; empty icon or desc clears it. View metadata and order affect all mirrors; visibility affects only blockID and requires at least one visible view. Read view_get before replacing filters, sorts or visibleViewIDs, preserving unmodified entries. Pass its revision for filter, sort, group and layout changes. An empty filters or sorts array clears that setting. Supported layouts: table, list, gallery, kanban, calendar, chart. The layout string is validated by the kernel. clean only removes unused databases returned by unused(); referenced databases are rejected.",
 	EffectScope: EffectScopeLocal,
 	ActionEffects: map[string]ToolEffects{
 		"create":                {LocalWrite: true},
 		"search":                {LocalRead: true},
 		"get":                   {LocalRead: true},
 		"render":                {LocalRead: true},
+		"bindings":              {LocalRead: true},
 		"keys":                  {LocalRead: true},
 		"key_add":               {LocalWrite: true},
 		"key_update":            {LocalWrite: true},
@@ -75,7 +76,7 @@ var DatabaseTool = &Tool{
 		Properties: map[string]Property{
 			"dryRun":         {Type: "boolean", Description: "Preview clean without writing. Normal permissions still apply."},
 			"action":         {Type: "string", Description: "Operation", Enum: databaseActions},
-			"notebook":       {Type: "string", Description: "Notebook ID that owns the new database; required for encrypted notebooks"},
+			"notebook":       {Type: "string", Description: "Owning notebook ID for create and bindings. Required for encrypted notebooks."},
 			"keyword":        {Type: "string", Description: "Search keyword (for search)"},
 			"id":             {Type: "string", Description: "Attribute view ID for database and view actions"},
 			"parentID":       {Type: "string", Description: "Parent block ID for the new database (for create)"},
@@ -110,6 +111,7 @@ var DatabaseTool = &Tool{
 			"template":           {Type: "string", Description: "Formula for key_set_template on an existing template field, e.g. .action{add .Number 1}; empty string clears it. Use keys to inspect field names and IDs, then render to verify results. Do not write calculated template cells with item_update"},
 			"config":             databaseKeyConfigProperty,
 			"removeRelationDest": {Type: "boolean", Description: "Also remove related data in linked databases (for key_remove, optional)"},
+			"blockIDs":           {Type: "array", Items: &Property{Type: "string"}, Description: "1-100 block IDs for bindings. Supply exactly one of blockIDs and itemIDs. Returns data.bindings in input order, ignoring view filters and pagination. Only bound results have a usable blockID. Detached rows have status detached. Unresolved does not establish absence."},
 			"blockID":            {Type: "string", Description: "Block ID to bind (item_add), or the database carrier block ID (view actions)"},
 			"revision":           {Type: "string", Description: "Revision from view_get, required for view_filters_set, view_sorts_set, view_group_set and view_layout_set"},
 			"filters":            {Type: "array", Description: "Complete native ViewFilter tree for view_filters_set. Use one root group with combination and/or and a filters child array; leaf nodes have column (key ID), operator and typed value. Date leaves can also use relativeDate and relativeDate2. Copy unchanged nodes from view_get; [] clears filters", Items: &Property{Type: "object"}},
@@ -121,7 +123,7 @@ var DatabaseTool = &Tool{
 			"detached":           {Type: "boolean", Description: "Create detached row (for item_add, optional)"},
 			"ignoreDefaultFill":  {Type: "boolean", Description: "Skip filling default values (for item_add, optional)"},
 			"itemID":             {Type: "string", Description: "Item ID (for item_update)"},
-			"itemIDs":            {Type: "array", Description: "Item IDs (for item_remove or items_reparent)", Items: &Property{Type: "string"}},
+			"itemIDs":            {Type: "array", Description: "Row IDs for item_remove, items_reparent or bindings (1-100 for bindings)", Items: &Property{Type: "string"}},
 			"value":              databaseCellValueProperty,
 			"items":              databaseItemsProperty,
 			"parentItemID":       {Type: "string", Description: "Parent database item ID for item_add or items_reparent. For items_reparent pass an empty string to move the items to the root"},
@@ -162,6 +164,8 @@ func databaseHandler(args map[string]any) (CallToolResult, error) {
 		return databaseGet(args)
 	case "render":
 		return databaseRender(args)
+	case "bindings":
+		return databaseBindings(args)
 	case "keys":
 		return databaseKeys(args)
 	case "key_add":

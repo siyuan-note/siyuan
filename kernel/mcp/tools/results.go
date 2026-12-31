@@ -7,6 +7,8 @@ package tools
 import (
 	"encoding/json"
 	"fmt"
+
+	"github.com/88250/lute/ast"
 )
 
 func textResult(text string, data map[string]any) CallToolResult {
@@ -21,6 +23,28 @@ func previewResult(action string, data map[string]any) (CallToolResult, error) {
 		return CallToolResult{}, err
 	}
 	return textResult(string(encoded), data), nil
+}
+
+func readBatchIDs(args map[string]any, key string) ([]string, error) {
+	var ids []string
+	switch values := args[key].(type) {
+	case []string:
+		ids = values
+	case []any:
+		for _, value := range values {
+			id, _ := value.(string)
+			ids = append(ids, id)
+		}
+	}
+	if len(ids) == 0 || len(ids) > 100 {
+		return nil, fmt.Errorf("%s must contain 1-100 IDs", key)
+	}
+	for _, id := range ids {
+		if !ast.IsNodeIDPattern(id) {
+			return nil, fmt.Errorf("invalid ID in %s", key)
+		}
+	}
+	return ids, nil
 }
 
 func positiveInt(args map[string]any, key string, fallback int) (int, error) {

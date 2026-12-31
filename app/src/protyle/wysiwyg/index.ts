@@ -455,6 +455,7 @@ export class WYSIWYG {
     private disposeTouchCaret?: () => void;
     private disposeTouchBlockDragSelect?: () => void;
     private disposeListMarkerCaret?: () => void;
+    private disposeDocumentDragEnd?: () => void;
     private imageTitleEditor: ReturnType<typeof bindImageTitleEditor>;
     private disposeImageResize?: () => void;
 
@@ -655,7 +656,7 @@ export class WYSIWYG {
             this.largeListVirtualizer = new LargeListVirtualizer(protyle.element, this.element, protyle.id);
         }
         keydown(protyle, this.element);
-        dropEvent(protyle, this.element);
+        this.disposeDocumentDragEnd = dropEvent(protyle, this.element);
     }
 
     public destroy() {
@@ -672,6 +673,7 @@ export class WYSIWYG {
         this.disposeTouchCaret?.();
         this.disposeTouchBlockDragSelect?.();
         this.disposeListMarkerCaret?.();
+        this.disposeDocumentDragEnd?.();
         this.largeListVirtualizer?.destroy();
         this.largeTableVirtualizer?.destroy();
     }

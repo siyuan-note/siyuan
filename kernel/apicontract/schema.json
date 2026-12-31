@@ -9905,6 +9905,65 @@
       ],
       "additionalProperties": false
     },
+    "AVBlockCollectionScope": {
+      "type": "object",
+      "properties": {
+        "documentDepth": {
+          "type": "integer"
+        },
+        "documentIDs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "includeSelectedDocuments": {
+          "type": "boolean"
+        },
+        "notebookIDs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "AVBlockCollectionScopeSummary": {
+      "type": "object",
+      "properties": {
+        "avID": {
+          "type": "string"
+        },
+        "scopes": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/AVBlockCollectionScope"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "required": [
+        "avID",
+        "scopes"
+      ],
+      "additionalProperties": false
+    },
+    "AVBlockCollectionScopesRequestInput": {
+      "type": "object",
+      "properties": {
+        "encryptedNotebook": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
     "AVBlockSourceInput": {
       "type": "object",
       "properties": {
@@ -156857,6 +156916,88 @@
               },
               "data": {
                 "$ref": "#/$defs/AVCalendarUndatedData"
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  -1
+                ]
+              },
+              "data": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "closeTimeout": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "closeTimeout"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": true
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/av/getAttributeViewCollectionScopes",
+      "handler": "getAttributeViewCollectionScopes",
+      "authorization": [
+        "authenticated",
+        "admin"
+      ],
+      "body": "structJSON",
+      "request": {
+        "$ref": "#/$defs/AVBlockCollectionScopesRequestInput"
+      },
+      "response": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  0
+                ]
+              },
+              "data": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/AVBlockCollectionScopeSummary"
+                }
               },
               "msg": {
                 "type": "string"

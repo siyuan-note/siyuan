@@ -164,6 +164,27 @@ type AVAutomationTemplatePreviewRequest struct {
 	Inputs      map[string]string `json:"inputs,omitempty" api:"optional"`
 }
 
+// AVBlockCollectionScopesRequest 缺省查询普通笔记本共享的数据库范围；encryptedNotebook 指定已解锁的加密笔记本。
+type AVBlockCollectionScopesRequest struct {
+	EncryptedNotebook string `json:"encryptedNotebook" api:"optional"`
+}
+
+// AVBlockCollectionScopeSummary 仅包含目标数据库标识和已启用普通块收集规则的来源范围。
+type AVBlockCollectionScopeSummary struct {
+	AvID string `json:"avID"`
+	// 每项表示一个规则范围；null 表示无法判定范围，必须保留此库作为候选。
+	Scopes []*AVBlockCollectionScope `json:"scopes" api:"nonnullable"`
+}
+
+// AVBlockCollectionScope 的笔记本与文档范围取并集，文档深度缺省不限；0 仅自身。
+// includeSelectedDocuments 缺省为 true，false 排除所选文档自身，不影响笔记本范围。
+type AVBlockCollectionScope struct {
+	NotebookIDs              []string `json:"notebookIDs,omitempty"`
+	DocumentIDs              []string `json:"documentIDs,omitempty"`
+	DocumentDepth            *int     `json:"documentDepth,omitempty"`
+	IncludeSelectedDocuments *bool    `json:"includeSelectedDocuments,omitempty"`
+}
+
 // 预览已保存且启用的收集规则，不修改数据。只读取目标数据库所在加密边界内的源文档。
 // page 从 1 开始，每页至多 100 个匹配块；字段较多时缩小页大小，使整页可在自动操作上限内收集。
 type AVBlockCollectionPreviewRequest struct {

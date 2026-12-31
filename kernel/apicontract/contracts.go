@@ -1850,6 +1850,12 @@ var SearchAttributeViewRelationKey = define[SearchAttributeViewRelationKeyReques
 // 规则通过 `/api/transactions` 的 setAttrViewAutomations 操作整体保存。
 var GetAttributeView = define[GetAttributeViewRequest, AVData]("getAttributeView", "/api/av/getAttributeView", AuthenticatedAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
 
+// GetAttributeViewCollectionScopes 只读查询同一加密边界内全部启用的普通块收集规则范围，不返回行、条件或赋值。
+// encryptedNotebook 省略或为空时查询普通笔记本共享的范围；非空必须是已解锁的加密笔记本 ID。
+// 成功返回按 avID 排序的列表（无规则时为空数组）；未知范围以 scopes 中的 null 表示，不能排除此库。
+// 无法完整读取时返回 code -1、data null；快照仅用于写入前辅助预检，不保证随后提交时规则不变。
+var GetAttributeViewCollectionScopes = define[AVBlockCollectionScopesRequest, []AVBlockCollectionScopeSummary]("getAttributeViewCollectionScopes", "/api/av/getAttributeViewCollectionScopes", AuthenticatedAccess|AdminAccess, StructJSONBody, ResponseOptions{NonNullable: true}, "POST")
+
 // PreviewAttributeViewCollection 预览已保存且启用的普通块收集规则，不修改文档或数据库。
 // 仅在目标数据库的加密边界内查询；page 从 1 开始，每页最多 100 个，hasMore 表示还有下一页。
 var PreviewAttributeViewCollection = define[AVBlockCollectionPreviewRequest, *AVBlockCollectionPreview]("previewAttributeViewCollection", "/api/av/previewAttributeViewCollection", AuthenticatedAccess|AdminAccess, StructJSONBody, ResponseOptions{}, "POST")

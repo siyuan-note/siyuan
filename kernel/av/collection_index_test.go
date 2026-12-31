@@ -11,7 +11,9 @@ import (
 	"os"
 	"path/filepath"
 	"slices"
+	"strings"
 	"testing"
+	"time"
 
 	"github.com/88250/lute/ast"
 	"github.com/siyuan-note/siyuan/kernel/cache"
@@ -219,6 +221,82 @@ func TestBlockCollectionIndexSelectedDocuments(t *testing.T) {
 	restored, err := BlockCollectionIndexInBox("")
 	if err != nil || index.Current() || !restored.MatchesDocument("", parent, "/"+parent+".sy") {
 		t.Fatal("restoring default did not invalidate exclusion snapshot", err)
+	}
+}
+
+func TestAttributeViewHistoryContentDoesNotUseLiveCache(t *testing.T) {
+	setupCollectionIndexTest(t)
+	view := collectionIndexTestView()
+	view.Name = "current-scope"
+	writeCollectionIndexView(t, view)
+	live := attributeViewDataPathByBox(view.ID, "")
+	liveData, err := os.ReadFile(live)
+	if err != nil {
+		t.Fatal(err)
+	}
+	view.Name = "history-scope"
+	historyData, err := json.Marshal(view)
+	if err != nil {
+		t.Fatal(err)
+	}
+	history := filepath.Join(t.TempDir(), view.ID+".json")
+	if err = os.WriteFile(history, historyData, 0600); err != nil {
+		t.Fatal(err)
+	}
+	cache.SetAVDataInBox(view.ID, "", liveData)
+	deadline := time.Now().Add(5 * time.Second)
+	for {
+		if data, ok := cache.GetAVDataInBox(view.ID, ""); ok && bytes.Equal(data, liveData) {
+			break
+		}
+		if time.Now().After(deadline) {
+			t.Fatal("live cache was not populated")
+		}
+		time.Sleep(time.Millisecond)
+	}
+	if content := GetAttributeViewContentByPath(history); !strings.Contains(content, "history-scope") || strings.Contains(content, "current-scope") {
+		t.Fatalf("history content ignored snapshot: %q", content)
+	}
+	if cached, ok := cache.GetAVDataInBox(view.ID, ""); !ok || !bytes.Equal(cached, liveData) {
+		t.Fatal("history read changed live cache")
+	}
+	cache.RemoveAVDataInBox(view.ID, "")
+	version := cache.AVDataReadVersion()
+	if content := GetAttributeViewContentByPath(history); !strings.Contains(content, "history-scope") {
+		t.Fatalf("cold history read failed: %q", content)
+	}
+	if cache.AVDataReadVersion() != version {
+		t.Fatal("history read populated live cache")
+	}
+}
+
+func TestBlockCollectionIndexScopeProjectionIsIndependent(t *testing.T) {
+	setupCollectionIndexTest(t)
+	view := collectionIndexTestView()
+	source := view.Automations.Rules[0].BlockSource
+	source.NotebookIDs = []string{ast.NewNodeID()}
+	view.Automations.Spec = 7
+	source.IncludeSelectedDocuments = new(false)
+	source.Tags = []string{"private"}
+	writeCollectionIndexView(t, view)
+	index, err := BlockCollectionIndexInBox("")
+	if err != nil || index.Empty() {
+		t.Fatal("missing scope projection", err)
+	}
+	for id, scopes := range index.Scopes() {
+		if id != view.ID || len(scopes) != 1 || len(scopes[0].Tags) != 0 {
+			t.Fatalf("unexpected scope projection: %s %+v", id, scopes)
+		}
+		scopes[0].NotebookIDs[0], scopes[0].DocumentIDs[0] = "changed", "changed"
+		*scopes[0].DocumentDepth = 0
+		*scopes[0].IncludeSelectedDocuments = true
+	}
+	for id, scopes := range index.Scopes() {
+		if id != view.ID || len(scopes) != 1 || !slices.Equal(scopes[0].NotebookIDs, source.NotebookIDs) ||
+			!slices.Equal(scopes[0].DocumentIDs, source.DocumentIDs) || *scopes[0].DocumentDepth != 1 ||
+			*scopes[0].IncludeSelectedDocuments {
+			t.Fatal("projection mutated the index snapshot")
+		}
 	}
 }
 

@@ -426,6 +426,12 @@ export type AVBlockCollectionPreview = { "blocks": Array<AVBlockCollectionMatch 
 
 export type AVBlockCollectionPreviewRequestInput = { "avID": string; "page"?: number; "ruleID": string; };
 
+export type AVBlockCollectionScope = { "documentDepth"?: number; "documentIDs"?: Array<string>; "includeSelectedDocuments"?: boolean; "notebookIDs"?: Array<string>; };
+
+export type AVBlockCollectionScopeSummary = { "avID": string; "scopes": Array<AVBlockCollectionScope | null>; };
+
+export type AVBlockCollectionScopesRequestInput = { "encryptedNotebook"?: string; };
+
 export type AVBlockSourceInput = { "content"?: string | null; "id"?: string | null; "isDetached": boolean; "itemID"?: string | null; };
 
 export type AVCalendarRange = { "end": number; "start": number; "timeZone": string; };
@@ -4923,6 +4929,19 @@ export interface APIPOSTRoutes {
         body: "json";
         /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
         authorization?: readonly ["authenticated","admin","writable"];
+    };
+    /**
+     * 只读查询同一加密边界内全部启用的普通块收集规则范围，不返回行、条件或赋值。
+     * encryptedNotebook 省略或为空时查询普通笔记本共享的范围；非空必须是已解锁的加密笔记本 ID。
+     * 成功返回按 avID 排序的列表（无规则时为空数组）；未知范围以 scopes 中的 null 表示，不能排除此库。
+     * 无法完整读取时返回 code -1、data null；快照仅用于写入前辅助预检，不保证随后提交时规则不变。
+     */
+    "/api/av/getAttributeViewCollectionScopes": {
+        request: AVBlockCollectionScopesRequestInput;
+        response: { "code": 0; "data": Array<AVBlockCollectionScopeSummary>; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "structJSON";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin"];
     };
     "/api/av/getAttributeViewFieldViews": {
         request: GetAttributeViewFieldViewsRequestInput;

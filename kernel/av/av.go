@@ -727,7 +727,8 @@ func GetAttributeViewContent(avID string) (content string) {
 }
 
 func GetAttributeViewContentByPath(avJSONPath string) (content string) {
-	attrView, err := parseAttributeViewByPathInBoxWithOptions(avJSONPath, avBoxIDFromPath(avJSONPath), false)
+	// 历史快照不能读取或填充实时数据库缓存，否则同 ID 的旧数据会污染实时读取及保存。
+	attrView, err := parseAttributeViewContentSnapshot(avJSONPath)
 	if err != nil {
 		logging.LogErrorf("parse attribute view [%s] failed: %s", avJSONPath, err)
 		return
@@ -736,6 +737,30 @@ func GetAttributeViewContentByPath(avJSONPath string) (content string) {
 		return
 	}
 	return formatAttributeViewContent(attrView, nil)
+}
+
+// parseAttributeViewContentSnapshot 按给定路径读取快照，不复用数据库 ID 的实时缓存。
+func parseAttributeViewContentSnapshot(avJSONPath string) (*AttributeView, error) {
+	boxID := avBoxIDFromPath(avJSONPath)
+	release, err := holdAVBoxReadLock(boxID)
+	if err != nil {
+		return nil, err
+	}
+	defer release()
+	data, err := filelock.ReadFile(avJSONPath)
+	if err != nil {
+		return nil, err
+	}
+	avID := strings.TrimSuffix(filepath.Base(avJSONPath), filepath.Ext(avJSONPath))
+	if boxID != "" {
+		data, err = decryptAVDataLocked(boxID, avID, data)
+		if err != nil {
+			return nil, err
+		}
+	} else if util.IsCiphertext(data) {
+		return nil, nil
+	}
+	return ParseAttributeViewData(avID, data)
 }
 
 func (av *AttributeView) PrimaryItemIDs() map[string]struct{} {

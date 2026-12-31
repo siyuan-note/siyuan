@@ -916,6 +916,7 @@ func registerAvRoutes(ginServer *gin.Engine) {
 	ginServer.Handle("POST", "/api/av/batchSetAttributeViewBlockAttrs", contractRouteHandlers(apicontract.BatchSetAttributeViewBlockAttrs, batchSetAttributeViewBlockAttrs)...)
 	ginServer.Handle("POST", "/api/av/searchAttributeView", contractRouteHandlers(apicontract.SearchAttributeView, searchAttributeView)...)
 	ginServer.Handle("POST", "/api/av/getAttributeView", contractRouteHandlers(apicontract.GetAttributeView, getAttributeView)...)
+	ginServer.Handle("POST", "/api/av/getAttributeViewCollectionScopes", contractRouteHandlers(apicontract.GetAttributeViewCollectionScopes, getAttributeViewCollectionScopes)...)
 	ginServer.Handle("POST", "/api/av/previewAttributeViewCollection", contractRouteHandlers(apicontract.PreviewAttributeViewCollection, previewAttributeViewCollection)...)
 	ginServer.Handle("POST", "/api/av/reviewAttributeViewCollection", contractRouteHandlers(apicontract.ReviewAttributeViewCollection, reviewAttributeViewCollection)...)
 	ginServer.Handle("POST", "/api/av/previewCollectionRemoval", contractRouteHandlers(apicontract.PreviewCollectionRemoval, previewCollectionRemoval)...)

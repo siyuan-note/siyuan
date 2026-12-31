@@ -89,6 +89,8 @@ func RemoveUnusedAttributeView(id string) (err error) {
 		util.PushErrMsg(fmt.Sprintf("%s", err), 7000)
 		return
 	}
+	cache.RemoveAVDataInBox(id, "")
+	av.ClearBlockCollectionIndex("")
 	GlobalUndoLog.ClearAttributeView(id)
 
 	IncSync()
@@ -147,6 +149,8 @@ func RemoveUnusedAttributeViews() (ret []string, err error) {
 				util.PushErrMsg(fmt.Sprintf("%s", removeErr), 7000)
 				return
 			}
+			cache.RemoveAVDataInBox(id, "")
+			av.ClearBlockCollectionIndex("")
 			GlobalUndoLog.ClearAttributeView(id)
 		}
 		ret = append(ret, absPath)

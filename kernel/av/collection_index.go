@@ -78,6 +78,32 @@ func (index *BlockCollectionIndex) Current() bool {
 
 func (index *BlockCollectionIndex) Empty() bool { return len(index.ids) == 0 }
 
+// Scopes 按数据库 ID 遍历范围快照的独立副本；nil 范围表示无法排除该数据库。
+func (index *BlockCollectionIndex) Scopes() iter.Seq2[string, []*AutomationBlockSource] {
+	return func(yield func(string, []*AutomationBlockSource) bool) {
+		for _, id := range index.ids {
+			scopes := make([]*AutomationBlockSource, 0, len(index.scopes[id]))
+			for _, scope := range index.scopes[id] {
+				if scope == nil {
+					scopes = append(scopes, nil)
+					continue
+				}
+				copy := &AutomationBlockSource{NotebookIDs: slices.Clone(scope.NotebookIDs), DocumentIDs: slices.Clone(scope.DocumentIDs)}
+				if scope.DocumentDepth != nil {
+					copy.DocumentDepth = new(*scope.DocumentDepth)
+				}
+				if scope.IncludeSelectedDocuments != nil {
+					copy.IncludeSelectedDocuments = new(*scope.IncludeSelectedDocuments)
+				}
+				scopes = append(scopes, copy)
+			}
+			if !yield(id, scopes) {
+				return
+			}
+		}
+	}
+}
+
 func (index *BlockCollectionIndex) MatchesView(id, notebookID, documentID, documentPath string) bool {
 	for _, scope := range index.scopes[id] {
 		if scope == nil || scope.MatchesDocument(notebookID, documentID, documentPath) {

@@ -617,7 +617,9 @@ func TestAPIContractRelationDetailEncryptedBoundary(t *testing.T) {
 		t.Fatal(err)
 	}
 	payload["id"] = target.ID
+	assertCollectionScopesEncryptedBoundaries(t, boxes)
 	model.LockBox(boxes[0])
+	requireCollectionScopesError(t, `{"encryptedNotebook":"`+boxes[0]+`"}`)
 	assertLockedMetadata()
 	assertLockedCells()
 	response = requireRelationDetailRejected(t, payload, model.RoleAdministrator)

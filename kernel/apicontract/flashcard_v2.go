@@ -875,6 +875,18 @@ type FlashcardV2SourceLifecycleResult struct {
 	SourceRevision FlashcardV2EntityRevision      `json:"sourceRevision" api:"optional,nullable"`
 }
 
+type FlashcardV2SourceBatchRequest struct {
+	SourceIDs []string `json:"sourceIDs"`
+	Action    string   `json:"action" api:"enum=previewDelete|delete|previewPurge|purge"`
+	Token     string   `json:"token,omitempty" api:"optional"`
+	ChangedAt int64    `json:"changedAt,omitempty" api:"optional"`
+}
+
+type FlashcardV2SourceBatchResult struct {
+	SourceCount int                            `json:"sourceCount"`
+	Preview     *FlashcardV2SourcePurgePreview `json:"preview,omitempty" api:"optional,nullable"`
+}
+
 type FlashcardV2StatisticsBucket string
 
 type FlashcardV2StatisticsDistributionPoint struct {
@@ -1235,6 +1247,10 @@ func init() {
 	ManageFlashcardSourceLifecycle.decodeRequest = decodeFlashcardV2Request[FlashcardV2SourceLifecycleRequest]
 	ManageFlashcardSourceLifecycle.decodeFailure = func(err error) Response[FlashcardV2SourceLifecycleResult] {
 		return Failure[FlashcardV2SourceLifecycleResult](-1, "invalid flashcard request: "+err.Error())
+	}
+	ManageFlashcardSources.decodeRequest = decodeFlashcardV2Request[FlashcardV2SourceBatchRequest]
+	ManageFlashcardSources.decodeFailure = func(err error) Response[FlashcardV2SourceBatchResult] {
+		return Failure[FlashcardV2SourceBatchResult](-1, "invalid flashcard request: "+err.Error())
 	}
 	MutateFlashcardEntities.decodeRequest = decodeFlashcardV2Request[FlashcardV2MutateFlashcardEntitiesRequest]
 	MutateFlashcardEntities.decodeFailure = func(err error) Response[FlashcardV2EntityMutationResult] {

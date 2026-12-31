@@ -1,4 +1,8 @@
 {
+	"flashcardBatchRemoveSources": "批次移除卡源",
+	"flashcardBatchPurgeSources": "批次永久刪除卡源",
+	"flashcardBatchRemoveSourcesTip": "移除 ${sources} 個卡源後，全部 ${cards} 張同源卡片（含未選取的卡片）都將退出複習。還原卡源後可沿用原排程和 ${reviews} 筆複習紀錄",
+	"flashcardBatchPurgeSourcesTip": "將永久刪除 ${sources} 個卡源、全部 ${cards} 張同源卡片（含未選取的卡片）、排程和 ${reviews} 筆複習紀錄，無法復原。筆記原文、同步日誌和備份會保留",
 	"remoteIframeOrigins": "允許嵌入的網站（iframe）",
 	"remoteIframeOriginsTip": "填寫不含路徑的外部 HTTPS 網址，以半形逗號分隔。開啟筆記時，這些網站可能取得你的 IP 位址。留空禁止所有外部嵌入",
 	"flashcardPurgeSource": "永久刪除卡源",

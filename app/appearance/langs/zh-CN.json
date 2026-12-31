@@ -1,4 +1,8 @@
 {
+	"flashcardBatchRemoveSources": "批量移除卡源",
+	"flashcardBatchPurgeSources": "批量永久删除卡源",
+	"flashcardBatchRemoveSourcesTip": "移除 ${sources} 个卡源后，全部 ${cards} 张同源卡片（含未选中的卡片）都将退出复习。恢复卡源后可沿用原排期和 ${reviews} 条复习记录",
+	"flashcardBatchPurgeSourcesTip": "将永久删除 ${sources} 个卡源、全部 ${cards} 张同源卡片（含未选中的卡片）、排期和 ${reviews} 条复习记录，无法撤销。笔记原文、同步日志和备份会保留",
 	"remoteIframeOrigins": "允许嵌入的网站（iframe）",
 	"remoteIframeOriginsTip": "填写不含路径的外部 HTTPS 地址，用英文逗号分隔。打开笔记时，这些网站可能获取你的 IP 地址。留空禁止所有外部嵌入",
 	"flashcardPurgeSource": "永久删除卡源",

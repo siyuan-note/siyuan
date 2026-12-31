@@ -1,4 +1,8 @@
 {
+	"flashcardBatchRemoveSources": "Hapus sumber",
+	"flashcardBatchPurgeSources": "Hapus sumber secara permanen",
+	"flashcardBatchRemoveSourcesTip": "Menghapus sumber (${sources}) akan mengeluarkan semua kartunya (${cards}), termasuk yang tidak dipilih, dari tinjauan. Saat sumber dipulihkan, jadwal dan catatan tinjauan (${reviews}) tetap tersimpan",
+	"flashcardBatchPurgeSourcesTip": "Hapus sumber (${sources}), semua kartunya (${cards}), termasuk yang tidak dipilih, jadwal, dan catatan tinjauan (${reviews}) secara permanen? Catatan asli, log sinkronisasi, dan cadangan tetap tersimpan. Tindakan ini tidak dapat dibatalkan",
 	"remoteIframeOrigins": "Situs iframe yang diizinkan",
 	"remoteIframeOriginsTip": "Masukkan alamat HTTPS eksternal tanpa jalur, dipisahkan dengan koma. Situs ini dapat menerima alamat IP Anda saat catatan dibuka. Kosongkan untuk memblokir semua",
 	"flashcardPurgeSource": "Hapus sumber secara permanen",

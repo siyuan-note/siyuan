@@ -1,4 +1,8 @@
 {
+	"flashcardBatchRemoveSources": "Bronnen verwijderen",
+	"flashcardBatchPurgeSources": "Bronnen definitief verwijderen",
+	"flashcardBatchRemoveSourcesTip": "Als je deze bronnen (${sources}) verwijdert, worden alle bijbehorende kaarten (${cards}), ook de niet-geselecteerde, uitgesloten van herhaling. Bij herstel blijven de planning en herhalingsgegevens (${reviews}) behouden",
+	"flashcardBatchPurgeSourcesTip": "Deze bronnen (${sources}), alle bijbehorende kaarten (${cards}), ook de niet-geselecteerde, de planning en herhalingsgegevens (${reviews}) definitief verwijderen? Notities, synchronisatielogboeken en back-ups blijven behouden. Dit kan niet ongedaan worden gemaakt",
 	"remoteIframeOrigins": "Toegestane iframe-sites",
 	"remoteIframeOriginsTip": "Voer externe HTTPS-adressen zonder pad in, gescheiden door komma’s. Deze sites kunnen je IP-adres ontvangen bij het openen van een notitie. Laat leeg om alles te blokkeren",
 	"flashcardPurgeSource": "Bron definitief verwijderen",

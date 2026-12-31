@@ -1,4 +1,8 @@
 {
+	"flashcardBatchRemoveSources": "Retirer les sources",
+	"flashcardBatchPurgeSources": "Supprimer définitivement les sources",
+	"flashcardBatchRemoveSourcesTip": "Le retrait de ces sources (${sources}) exclut toutes leurs cartes (${cards}) des révisions, même celles non sélectionnées. La restauration conserve les calendriers et les historiques de révision (${reviews})",
+	"flashcardBatchPurgeSourcesTip": "Supprimer définitivement ces sources (${sources}), toutes leurs cartes (${cards}), même celles non sélectionnées, les calendriers et les historiques de révision (${reviews}) ? Les notes, journaux de synchronisation et sauvegardes sont conservés. Cette action est irréversible",
 	"remoteIframeOrigins": "Sites autorisés dans les iframes",
 	"remoteIframeOriginsTip": "Saisissez des adresses HTTPS externes sans chemin, séparées par des virgules. Ces sites peuvent recevoir votre adresse IP à l’ouverture d’une note. Laissez vide pour tout bloquer",
 	"flashcardPurgeSource": "Supprimer définitivement la source",

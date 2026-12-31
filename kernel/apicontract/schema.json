@@ -38097,6 +38097,52 @@
       ],
       "additionalProperties": false
     },
+    "FlashcardV2SourceBatchRequestInput": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "previewDelete",
+            "delete",
+            "previewPurge",
+            "purge"
+          ]
+        },
+        "changedAt": {
+          "type": "integer"
+        },
+        "sourceIDs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "token": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "action",
+        "sourceIDs"
+      ],
+      "additionalProperties": false
+    },
+    "FlashcardV2SourceBatchResult": {
+      "type": "object",
+      "properties": {
+        "preview": {
+          "$ref": "#/$defs/FlashcardV2SourcePurgePreview"
+        },
+        "sourceCount": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "sourceCount"
+      ],
+      "additionalProperties": false
+    },
     "FlashcardV2SourceHistoryList": {
       "type": "object",
       "properties": {
@@ -179241,6 +179287,86 @@
               },
               "data": {
                 "$ref": "#/$defs/FlashcardV2SourceLifecycleResult"
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  -1
+                ]
+              },
+              "data": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "closeTimeout": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "closeTimeout"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": true
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/flashcard/manageSources",
+      "handler": "manageFlashcardSources",
+      "authorization": [
+        "authenticated",
+        "admin",
+        "writable"
+      ],
+      "body": "structJSON",
+      "request": {
+        "$ref": "#/$defs/FlashcardV2SourceBatchRequestInput"
+      },
+      "response": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  0
+                ]
+              },
+              "data": {
+                "$ref": "#/$defs/FlashcardV2SourceBatchResult"
               },
               "msg": {
                 "type": "string"

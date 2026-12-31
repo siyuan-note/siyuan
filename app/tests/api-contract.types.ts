@@ -6,6 +6,12 @@ declare const fetchGet: FetchGet;
 declare const fetchSyncPost: FetchSyncPost;
 declare const dynamicURL: string;
 
+fetchSyncPost("/api/flashcard/manageSources", {sourceIDs: ["a", "b"], action: "previewDelete"});
+fetchSyncPost("/api/flashcard/manageSources", {sourceIDs: ["a"], action: "purge", token: "preview", changedAt: 1});
+// @ts-expect-error 批量接口不支持恢复卡源。
+fetchSyncPost("/api/flashcard/manageSources", {sourceIDs: ["a"], action: "restore"});
+// @ts-expect-error 必须指定卡源集合。
+fetchSyncPost("/api/flashcard/manageSources", {action: "previewPurge"});
 fetchSyncPost("/api/flashcard/startSession", {reviewMode: "normal", normalOrder: "difficulty"});
 fetchSyncPost("/api/flashcard/startSession", {reviewMode: "normal"});
 fetchSyncPost("/api/setting/setFlashcard", {documentNormalOrder: "default", documentReinforcementOrder: null});

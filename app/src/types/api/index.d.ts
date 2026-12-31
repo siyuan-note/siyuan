@@ -1724,6 +1724,10 @@ export type FlashcardV2SetTagAssignmentsRequestInput = { "changedAt"?: number | 
 
 export type FlashcardV2SetTagAssignmentsResult = { "assignments": Record<string, Array<string> | null> | null; "batch": FlashcardV2OperationBatch; };
 
+export type FlashcardV2SourceBatchRequestInput = { "action": "previewDelete" | "delete" | "previewPurge" | "purge"; "changedAt"?: number; "sourceIDs": Array<string>; "token"?: string; };
+
+export type FlashcardV2SourceBatchResult = { "preview"?: FlashcardV2SourcePurgePreview; "sourceCount": number; };
+
 export type FlashcardV2SourceHistoryList = { "versions": Array<FlashcardV2EntityRevision> | null; };
 
 export type FlashcardV2SourceHistoryRequestInput = { "limit"?: number | null; "offset"?: number | null; "revisionID"?: string | null; "sourceID"?: string | null; };
@@ -7381,6 +7385,20 @@ export interface APIPOSTRoutes {
     "/api/flashcard/manageSourceLifecycle": {
         request: FlashcardV2SourceLifecycleRequestInput;
         response: { "code": 0; "data": FlashcardV2SourceLifecycleResult; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "structJSON";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin","writable"];
+    };
+    /**
+     * 对 1 至 100 个不重复的 sourceIDs 批量操作。previewDelete 预览移除尚未移除的卡源，
+     * previewPurge 仅预览已移除卡源的永久删除。两者返回 sourceCount 和 preview（全部同源卡片数、复习记录数和 token），不写入。
+     * 确认后传相同的卡源集合、对应的 delete 或 purge、token 和正数 changedAt（毫秒）。delete 保留卡片排期和复习历史，
+     * purge 永久删除卡源、全部同源卡片、排期和复习历史，保留笔记原文、同步日志和备份。已提交的相同请求可幂等重试。
+     * 单次请求整批写入，成功只返回 sourceCount。状态不符、版本变化或关联记录冲突时整批拒绝，失败返回 code=-1 和空 data。
+     */
+    "/api/flashcard/manageSources": {
+        request: FlashcardV2SourceBatchRequestInput;
+        response: { "code": 0; "data": FlashcardV2SourceBatchResult; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
         body: "structJSON";
         /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
         authorization?: readonly ["authenticated","admin","writable"];

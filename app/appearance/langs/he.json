@@ -1,4 +1,8 @@
 {
+	"flashcardBatchRemoveSources": "הסרת מקורות",
+	"flashcardBatchPurgeSources": "מחיקת מקורות לצמיתות",
+	"flashcardBatchRemoveSourcesTip": "הסרת המקורות (${sources}) תוציא מהחזרה את כל הכרטיסים שלהם (${cards}), כולל אלה שלא נבחרו. בשחזור המקורות יישמרו לוחות הזמנים ורשומות החזרה (${reviews})",
+	"flashcardBatchPurgeSourcesTip": "למחוק לצמיתות את המקורות (${sources}), את כל הכרטיסים שלהם (${cards}), כולל אלה שלא נבחרו, את לוחות הזמנים ואת רשומות החזרה (${reviews})? ההערות, יומני הסנכרון והגיבויים יישמרו. אי אפשר לבטל פעולה זו",
 	"remoteIframeOrigins": "אתרים מותרים להטמעה ב־iframe",
 	"remoteIframeOriginsTip": "יש להזין כתובות HTTPS חיצוניות ללא נתיבים, מופרדות בפסיקים. האתרים עשויים לקבל את כתובת ה־IP שלך בפתיחת הערה. יש להשאיר ריק לחסימת כולם",
 	"flashcardPurgeSource": "מחיקת המקור לצמיתות",

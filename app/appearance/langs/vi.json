@@ -1,4 +1,8 @@
 {
+	"flashcardBatchRemoveSources": "Gỡ các nguồn",
+	"flashcardBatchPurgeSources": "Xóa vĩnh viễn các nguồn",
+	"flashcardBatchRemoveSourcesTip": "Khi gỡ ${sources} nguồn, toàn bộ ${cards} thẻ của các nguồn này, kể cả thẻ không được chọn, sẽ bị loại khỏi lượt ôn tập. Khi khôi phục nguồn, lịch và ${reviews} bản ghi ôn tập sẽ được giữ lại",
+	"flashcardBatchPurgeSourcesTip": "Xóa vĩnh viễn ${sources} nguồn, toàn bộ ${cards} thẻ liên quan, kể cả thẻ không được chọn, lịch và ${reviews} bản ghi ôn tập? Ghi chú, nhật ký đồng bộ và bản sao lưu vẫn được giữ lại. Không thể hoàn tác",
 	"remoteIframeOrigins": "Trang web được phép nhúng trong iframe",
 	"remoteIframeOriginsTip": "Nhập các địa chỉ HTTPS bên ngoài không có đường dẫn, phân cách bằng dấu phẩy. Các trang này có thể nhận địa chỉ IP của bạn khi mở ghi chú. Để trống để chặn tất cả",
 	"flashcardPurgeSource": "Xóa vĩnh viễn nguồn thẻ",

@@ -930,6 +930,15 @@ func ManageFlashcardV2SourceLifecycle(ctx context.Context,
 	return store.ManageSourceLifecycle(ctx, request)
 }
 
+// ManageFlashcardV2Sources 与单卡源移除和永久删除使用相同的写权限，不读取原文块。
+func ManageFlashcardV2Sources(ctx context.Context, request flashcardv2.SourceBatchRequest) (flashcardv2.SourceBatchResult, error) {
+	store, err := requireFlashcardV2Store(ctx, true)
+	if err != nil {
+		return flashcardv2.SourceBatchResult{}, err
+	}
+	return store.ManageSources(ctx, request)
+}
+
 // ListFlashcardV2Conflicts 返回未解决冲突，可限定到指定复习集。
 func ListFlashcardV2Conflicts(ctx context.Context, limit int, reviewSetID string) ([]flashcardv2.EntityConflictGroup, error) {
 	store, err := requireFlashcardV2Store(ctx, false)

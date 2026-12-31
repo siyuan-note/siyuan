@@ -1,4 +1,8 @@
 {
+	"flashcardBatchRemoveSources": "Usuń źródła",
+	"flashcardBatchPurgeSources": "Trwale usuń źródła",
+	"flashcardBatchRemoveSourcesTip": "Usunięcie źródeł (${sources}) wykluczy z powtórek wszystkie powiązane karty (${cards}), także niezaznaczone. Przywrócenie źródeł zachowa harmonogramy i wpisy historii powtórek (${reviews})",
+	"flashcardBatchPurgeSourcesTip": "Trwale usunąć źródła (${sources}), wszystkie ich karty (${cards}), także niezaznaczone, harmonogramy i wpisy historii powtórek (${reviews})? Notatki, dzienniki synchronizacji i kopie zapasowe pozostaną. Tej operacji nie można cofnąć",
 	"remoteIframeOrigins": "Witryny dozwolone w iframe",
 	"remoteIframeOriginsTip": "Wpisz zewnętrzne adresy HTTPS bez ścieżek, oddzielone przecinkami. Po otwarciu notatki witryny mogą otrzymać Twój adres IP. Pozostaw puste, aby zablokować wszystkie",
 	"flashcardPurgeSource": "Usuń źródło na stałe",

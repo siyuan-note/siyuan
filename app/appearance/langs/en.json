@@ -1,4 +1,8 @@
 {
+	"flashcardBatchRemoveSources": "Remove sources",
+	"flashcardBatchPurgeSources": "Permanently delete sources",
+	"flashcardBatchRemoveSourcesTip": "Removing these sources (${sources}) takes all their cards (${cards}) out of review, including unselected cards. Restoring the sources keeps their schedules and review records (${reviews})",
+	"flashcardBatchPurgeSourcesTip": "Permanently delete these sources (${sources}), all their cards (${cards}), including unselected cards, their schedules and review records (${reviews})? Notes, sync logs and backups are kept. This cannot be undone",
 	"remoteIframeOrigins": "Allowed iframe sites",
 	"remoteIframeOriginsTip": "Enter external HTTPS origins without paths, separated by commas. These sites may receive your IP address when you open a note. Leave blank to block all",
 	"flashcardPurgeSource": "Permanently delete source",

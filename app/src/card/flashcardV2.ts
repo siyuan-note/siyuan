@@ -1,3 +1,4 @@
+import type {FlashcardV2SourceBatchRequestInput} from "../types/api";
 import {withFlashcardLoading} from "./flashcardLoading";
 import {addClearButton} from "../util/addClearButton";
 import {openFlashcardV2CardHistory} from "./flashcardV2CardHistory";
@@ -3751,13 +3752,26 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                 const card = visibleCards.get(id) || owner.crossPageCards?.get(id);
                 return card ? [card] : [];
             });
+            const flashcardSourceSelection = (cards: IFlashcardSearchResult[]) => {
+                const actions = new Map<string, "delete" | "purge" | "skip">();
+                for (const {card, sourceStatus, hasUnresolvedConflict} of cards) {
+                    const action = sourceStatus === "deleted" ? "purge" : "delete";
+                    const previous = actions.get(card.sourceID);
+                    actions.set(card.sourceID, hasUnresolvedConflict || (previous && previous !== action) ? "skip" : action);
+                }
+                const selection = {total: actions.size, delete: new Array<string>(), purge: new Array<string>()};
+                actions.forEach((action, id) => {
+                    if (action !== "skip") { selection[action].push(id); }
+                });
+                return selection;
+            };
             const applyBatchAction = (batchAction: string, target: HTMLElement, singleCard?: IFlashcardSearchResult) => {
                 if (isBatchPending() || listenerOptions.signal.aborted ||
                     !dialog.element.isConnected || dialog.element.dataset.dialogClosing === "true") { return; }
                 const [action, value] = batchAction.split(":");
                 if (action === "remove" && window.siyuan.config.readonly) { return; }
                 const targets = singleCard ? [singleCard] : selectedManagementCards();
-                // 移除只让卡片退出复习。已删除的卡片不能再次移除，也不能由批量操作永久删除卡源。
+                // 移除闪卡只让卡片退出复习，批量操作卡源走独立的预览和确认流程。
                 const matching = action === "remove" ? targets.filter(card => card.card.generationStatus !== "deleted") : targets;
                 const selectedCards = matching.filter(card => !card.hasUnresolvedConflict);
                 const selected = selectedCards.map((card) => card.card.id);
@@ -3888,6 +3902,90 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                     void execute();
                 }
             };
+            const applySourceBatch = async (action: "delete" | "purge", label: string) => {
+                const alive = () => !listenerOptions.signal.aborted && dialog.element.isConnected &&
+                    dialog.element.dataset.dialogClosing !== "true";
+                if (!alive() || isBatchPending() || window.siyuan.config.readonly) { return; }
+                const selection = flashcardSourceSelection(selectedManagementCards());
+                const ids = selection[action];
+                if (!ids.length) { return; }
+                const token = Symbol();
+                owner.batchPending = token;
+                let submitted = false;
+                let completed = 0;
+                const current = () => alive() && owner.batchPending === token && !window.siyuan.config.readonly;
+                const progress = (count: number) => {
+                    owner.batchProgress = `${lang.loading} ${count}/${ids.length}`;
+                    owner.refreshBatch?.();
+                };
+                const send = async (request: FlashcardV2SourceBatchRequestInput) => {
+                    const response = await withFetchTimeout(signal => fetchSyncPost(
+                        "/api/flashcard/manageSources", request, undefined, false, signal), undefined, 30000);
+                    if (response.code !== 0 || response.data.sourceCount !== request.sourceIDs.length) {
+                        throw new Error(response.msg || lang.flashcardSaveFailed);
+                    }
+                    return response.data;
+                };
+                try {
+                    // 先预览所有批次，再统一确认。按卡源计数，包含筛选和分页之外的同源卡片。
+                    const batches: Array<{sourceIDs: string[], token: string}> = [];
+                    let cards = 0;
+                    let reviews = 0;
+                    const batchSize = 100;
+                    for (let start = 0; start < ids.length; start += batchSize) {
+                        if (!current()) { return; }
+                        progress(start);
+                        const sourceIDs = ids.slice(start, start + batchSize);
+                        const {preview} = await send({sourceIDs, action: action === "purge" ? "previewPurge" : "previewDelete"});
+                        if (!preview?.token) { throw new Error(lang.flashcardSaveFailed); }
+                        cards += preview.cardCount;
+                        reviews += preview.reviewCount;
+                        batches.push({sourceIDs, token: preview.token});
+                    }
+                    if (!current()) { return; }
+                    const latest = flashcardSourceSelection(selectedManagementCards())[action];
+                    if (ids.length !== latest.length || ids.some((id, i) => id !== latest[i])) { return; }
+                    owner.batchProgress = undefined;
+                    owner.refreshBatch?.();
+                    const skipped = selection.total - ids.length;
+                    const tip = (action === "purge" ? lang.flashcardBatchPurgeSourcesTip : lang.flashcardBatchRemoveSourcesTip)
+                        .replace("${sources}", ids.length.toLocaleString()).replace("${cards}", cards.toLocaleString())
+                        .replace("${reviews}", reviews.toLocaleString());
+                    const confirmed = await new Promise<boolean>(resolve => confirmDialog({
+                        title: label, confirmLabel: label, isDelete: true,
+                        text: escapeHtml(tip) + (skipped ? `<br>${escapeHtml(lang.flashcardCardSource)} · ${escapeHtml(lang.flashcardSessionSkipped)} ${skipped}` : ""),
+                        confirm: () => { resolve(true); },
+                        cancel: () => { resolve(false); },
+                    }));
+                    if (!confirmed) { return; }
+                    for (const batch of batches) {
+                        if (!current()) { return; }
+                        progress(completed);
+                        submitted = true;
+                        await send({...batch, action, changedAt: Date.now()});
+                        completed += batch.sourceIDs.length;
+                    }
+                } catch (error) {
+                    if (alive()) {
+                        const message = error instanceof Error && error.message || lang.flashcardSaveFailed;
+                        showMessage(escapeHtml((submitted ? `${completed}/${ids.length} · ` : "") + message), 6000, "error");
+                    }
+                } finally {
+                    if (owner.batchPending === token) {
+                        owner.batchPending = undefined;
+                        owner.batchProgress = undefined;
+                        if (submitted) {
+                            selectedCardIDs.clear();
+                            owner.crossPageCards = undefined;
+                            owner.view.resetSelectionAnchor();
+                            void refreshFlashcardV2Badges();
+                            reloadPage();
+                        }
+                        owner.refreshBatch?.();
+                    }
+                }
+            };
+
             const openBatchMenu = (target: HTMLButtonElement, position?: {x: number, y: number}) => {
                 const lang = window.siyuan.languages;
                 const option = (value: string, label: string, icon?: string, description?: string): IMenu => ({
@@ -3914,8 +4012,20 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                         ...managementOptions.presets.map(preset => option("setPreset:" + preset.id, preset.name))]});
                     menu.addItem({label: lang.flashcardPriority, icon: "iconUp", submenu: ["", "exam", "learning", "retaining", "paused"]
                         .map(priority => option("setPriority:" + priority, priority ? priorityLabel(priority) : lang.default))});
-                    if (!window.siyuan.config.readonly && selectedManagementCards().some(card => card.card.generationStatus !== "deleted")) {
-                        menu.addItem(option("remove", lang.removeCard, "iconTrashcan", lang.flashcardReviewRemoveTip));
+                    if (!window.siyuan.config.readonly) {
+                        const cards = selectedManagementCards();
+                        if (cards.some(card => card.card.generationStatus !== "deleted")) {
+                            menu.addItem(option("remove", lang.removeCard, "iconTrashcan", lang.flashcardReviewRemoveTip));
+                        }
+                        const sources = flashcardSourceSelection(cards);
+                        if (sources.delete.length) {
+                            menu.addItem({label: lang.flashcardBatchRemoveSources, icon: "iconTrashcan",
+                                click: () => { void applySourceBatch("delete", lang.flashcardBatchRemoveSources); }});
+                        }
+                        if (sources.purge.length) {
+                            menu.addItem({label: lang.flashcardBatchPurgeSources, icon: "iconTrashcan",
+                                click: () => { void applySourceBatch("purge", lang.flashcardBatchPurgeSources); }});
+                        }
                     }
                     menu.addSeparator();
                     menu.addItem({label: lang.cancel, icon: "iconClose", click: () => {

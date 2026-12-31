@@ -230,6 +230,15 @@ func TestAPIContractFlashcardPurgeSource(t *testing.T) {
 	}
 }
 
+func TestAPIContractFlashcardSourceBatch(t *testing.T) {
+	compareFlashcardRequest[apicontract.FlashcardV2SourceBatchRequest, apicontract.FlashcardV2SourceBatchResult, flashcardv2.SourceBatchRequest](t, apicontract.ManageFlashcardSources, []string{
+		`{"sourceIDs":["a","b"],"action":"previewDelete"}`, `{"sourceIDs":["a","b"],"action":"purge","token":"t","changedAt":1}`, `{"sourceIDs":[false]}`,
+	})
+	for _, preview := range []*flashcardv2.SourcePurgePreview{nil, {Token: "t", CardCount: 3, ReviewCount: 4}} {
+		compareFlashcardResponse[apicontract.FlashcardV2SourceBatchResult](t, "/api/flashcard/manageSources", flashcardv2.SourceBatchResult{SourceCount: 2, Preview: preview})
+	}
+}
+
 func TestAPIContractFlashcardTagDeletionResponses(t *testing.T) {
 	compareFlashcardResponse[apicontract.FlashcardV2TagDeletionPreview](t, "/api/flashcard/previewTagDeletion",
 		flashcardv2.TagDeletionPreview{Token: "token", CardCount: 3, SourceCount: 2,

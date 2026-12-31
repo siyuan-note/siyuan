@@ -1,4 +1,8 @@
 {
+	"flashcardBatchRemoveSources": "Ta bort källor",
+	"flashcardBatchPurgeSources": "Radera källor permanent",
+	"flashcardBatchRemoveSourcesTip": "När källorna (${sources}) tas bort undantas alla tillhörande kort (${cards}) från repetition, även om de inte är markerade. Vid återställning behålls scheman och repetitionshistorik (${reviews})",
+	"flashcardBatchPurgeSourcesTip": "Radera källorna (${sources}), alla tillhörande kort (${cards}), även om de inte är markerade, scheman och repetitionshistorik (${reviews}) permanent? Anteckningar, synkroniseringsloggar och säkerhetskopior behålls. Detta går inte att ångra",
 	"remoteIframeOrigins": "Tillåtna webbplatser för iframe",
 	"remoteIframeOriginsTip": "Ange externa HTTPS-adresser utan sökväg, separerade med kommatecken. Webbplatserna kan få din IP-adress när du öppnar en anteckning. Lämna tomt för att blockera alla",
 	"flashcardPurgeSource": "Ta bort källan permanent",

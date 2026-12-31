@@ -1,4 +1,8 @@
 {
+	"flashcardBatchRemoveSources": "Odstrániť zdroje",
+	"flashcardBatchPurgeSources": "Natrvalo odstrániť zdroje",
+	"flashcardBatchRemoveSourcesTip": "Po odstránení zdrojov (${sources}) sa z opakovania vyradia všetky ich karty (${cards}) vrátane nevybraných. Pri obnovení sa zachovajú plány a záznamy opakovaní (${reviews})",
+	"flashcardBatchPurgeSourcesTip": "Natrvalo odstrániť zdroje (${sources}), všetky ich karty (${cards}) vrátane nevybraných, plány a záznamy opakovaní (${reviews})? Poznámky, denníky synchronizácie a zálohy zostanú zachované. Táto akcia sa nedá vrátiť späť",
 	"remoteIframeOrigins": "Povolené stránky pre iframe",
 	"remoteIframeOriginsTip": "Zadajte externé adresy HTTPS bez cesty oddelené čiarkami. Pri otvorení poznámky môžu tieto stránky získať vašu IP adresu. Ak chcete všetky blokovať, nechajte pole prázdne",
 	"flashcardPurgeSource": "Natrvalo odstrániť zdroj",

@@ -6,9 +6,9 @@ import {ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 import {escapeHtml} from "../util/escape";
 import {getFlashcardV2TagSelection} from "./flashcardV2State";
 
-const harness = (reviewSetID = "", mobile = false, targets = ["a", "b"], conflicts = new Set<string>(), deleted = new Set<string>()) => {
+const harness = (reviewSetID = "", mobile = false, targets = ["a", "b"], conflicts = new Set<string>(), deleted = new Set<string>(), removed = new Set<string>()) => {
     const source = readFileSync("src/card/flashcardV2.ts", "utf8");
-    const start = source.indexOf("const applyBatchAction =");
+    const start = source.indexOf("const flashcardSourceSelection =");
     const end = source.indexOf('management.addEventListener("contextmenu"', start);
     const busyStart = source.indexOf("const isBatchPending =");
     const busy = source.slice(busyStart, source.indexOf("const refreshSelection =", busyStart));
@@ -18,10 +18,13 @@ const harness = (reviewSetID = "", mobile = false, targets = ["a", "b"], conflic
     let serial = 0;
     let refreshed = 0;
     let errors = 0;
-    const requests: Array<{payload: Record<string, unknown>, complete: (saved: boolean, msg?: string) => void}> = [];
+    const requests: Array<{payload: Record<string, unknown>, complete: (saved: boolean, msg?: string, data?: unknown) => void}> = [];
     const messages: string[] = [];
     const confirms: Array<{accept: () => void, cancel: () => void; title?: string; text?: string; isDelete?: boolean}> = [];
-    const owner: {batchPending?: symbol, batchProgress?: string, membershipSubmission?: {pending: boolean}, refreshBatch?: () => void} = {};
+    const owner: {
+        view: {resetSelectionAnchor: () => void}, batchPending?: symbol, batchProgress?: string,
+        membershipSubmission?: {pending: boolean}, refreshBatch?: () => void,
+    } = {view: {resetSelectionAnchor() {}}};
     const element = {isConnected: true, dataset: {dialogClosing: "false"}};
     const signal = {aborted: false};
     const selectedCardIDs = new Set(targets);
@@ -33,7 +36,7 @@ const harness = (reviewSetID = "", mobile = false, targets = ["a", "b"], conflic
         resetCardTip: "Reset ${x}", flashcardSaveFailed: "failed", removeCard: "Remove flashcard", selected: "Selected"};
     let presentation = "";
     const context = {
-        visibleCards: new Map(),
+        refreshFlashcardV2Badges() {}, visibleCards: new Map(),
         reviewSetID, isMobile: () => mobile, flagDefinitions: [{flag: 2, name: "Blue"}],
         managementOptions: {presets: [{id: "preset", name: "Custom preset"}]},
         flashcardV2FlagMenuItems: (_current: number, _definitions: unknown, select: (flag: number) => void) =>
@@ -59,7 +62,8 @@ const harness = (reviewSetID = "", mobile = false, targets = ["a", "b"], conflic
         },
         owner, dialog: {element}, listenerOptions: {signal}, selectedCardIDs,
         selectedManagementCards: () => targets.filter(id => selectedCardIDs.has(id)).map(id => ({
-            card: {id, generationStatus: deleted.has(id) ? "deleted" : "active"}, hasUnresolvedConflict: conflicts.has(id),
+            sourceStatus: removed.has(id) ? "deleted" : "active",
+            card: {id, sourceID: id.split("/")[0], generationStatus: deleted.has(id) ? "deleted" : "active"}, hasUnresolvedConflict: conflicts.has(id),
         })),
         flashcardV2ManagementBatchSize: 200,
         lang,
@@ -76,7 +80,7 @@ const harness = (reviewSetID = "", mobile = false, targets = ["a", "b"], conflic
         },
         fetchSyncPost: (_url: string, payload: Record<string, unknown>, _headers: unknown, process: boolean) => new Promise((resolve) => {
             assert.equal(process, false);
-            requests.push({payload, complete: (saved: boolean, msg = "") => resolve({code: saved ? 0 : -1, msg})});
+            requests.push({payload, complete: (saved: boolean, msg = "", data?: unknown) => resolve({code: saved ? 0 : -1, msg, data})});
         }),
     };
     const removalText = source.slice(source.indexOf("const flashcardRemovalText ="), source.indexOf("export const confirmFlashcardV2RemovalByRoots ="));
@@ -510,4 +514,80 @@ test("batch removal skips deleted cards before counting and reports progress for
     assert.equal(h.owner.batchProgress, undefined);
     assert.equal(h.owner.batchPending, undefined);
     assert.match(h.messages[0], /200\/201/);
+});
+
+test("source batches preview unselected siblings, skip conflicting sources and use source status", async () => {
+    for (const mobile of [false, true]) {
+        const h = harness("", mobile, ["a/1", "a/2", "b", "c/1", "c/2"], new Set(["c/2"]),
+            new Set(["a/1", "a/2", "b"]), new Set(["b"]));
+        h.apply(h.lang.flashcardBatchRemoveSources);
+        h.apply(h.lang.flashcardBatchRemoveSources);
+        assert.equal(h.requests.length, 1);
+        assert.equal(h.requests[0].payload.action, "previewDelete");
+        assert.deepEqual(Array.from(h.requests[0].payload.sourceIDs as string[]), ["a"]);
+        h.requests[0].complete(true, "", {sourceCount: 1, preview: {token: "a", cardCount: 4, reviewCount: 27}});
+        await tick();
+        assert.match(h.confirms[0].text, /sources \(1\).*cards \(4\).*records \(27\)/);
+        assert.ok(h.confirms[0].text.includes(h.lang.flashcardSessionSkipped + " 2"));
+        h.confirms[0].cancel();
+        await tick();
+        assert.equal(h.selectedCardIDs.size, 5);
+        h.apply(h.lang.flashcardBatchPurgeSources);
+        assert.equal(h.requests[1].payload.action, "previewPurge");
+        assert.deepEqual(Array.from(h.requests[1].payload.sourceIDs as string[]), ["b"]);
+        h.requests[1].complete(true, "", {sourceCount: 1, preview: {token: "b", cardCount: 2, reviewCount: 3}});
+        await tick();
+        assert.match(h.confirms[1].text, /cannot be undone/);
+        h.config.readonly = true;
+        h.confirms[1].accept();
+        await tick();
+        assert.equal(h.requests.length, 2);
+        assert.equal(h.owner.batchPending, undefined);
+    }
+});
+
+test("source batches preview the entire selection before confirming and stop on a failed chunk", async () => {
+    const ids = Array.from({length: 1138}, (_, i) => "gone-" + i);
+    const h = harness("", false, ids, new Set(), new Set(ids), new Set(ids));
+    assert.equal(h.items.has(h.lang.flashcardBatchRemoveSources), false);
+    h.apply(h.lang.flashcardBatchPurgeSources);
+    for (let i = 0; i < 12; i++) {
+        const count = i === 11 ? 38 : 100;
+        assert.equal(h.confirms.length, 0);
+        assert.equal(h.requests[i].payload.action, "previewPurge");
+        assert.deepEqual(Array.from(h.requests[i].payload.sourceIDs as string[]), ids.slice(i * 100, i * 100 + count));
+        h.requests[i].complete(true, "", {sourceCount: count, preview: {token: "token-" + i, cardCount: count, reviewCount: 1}});
+        await tick();
+    }
+    assert.match(h.confirms[0].text, /records \(12\)/);
+    h.confirms[0].accept();
+    h.confirms[0].accept();
+    await tick();
+    assert.equal(h.requests[12].payload.token, "token-0");
+    assert.equal(h.requests[12].payload.action, "purge");
+    h.requests[12].complete(true, "", {sourceCount: 100});
+    await tick();
+    assert.equal(h.requests[13].payload.token, "token-1");
+    h.requests[13].complete(false, "conflict");
+    await tick();
+    assert.equal(h.requests.length, 14);
+    assert.equal(h.refreshed(), 1);
+    assert.equal(h.owner.batchPending, undefined);
+    assert.match(h.messages[0], /100\/1138.*conflict/);
+});
+
+test("a changed selection or a failed preview never opens the source confirmation", async () => {
+    const h = harness();
+    h.apply(h.lang.flashcardBatchRemoveSources);
+    h.selectedCardIDs.delete("a");
+    h.requests[0].complete(true, "", {sourceCount: 2, preview: {token: "ab", cardCount: 2, reviewCount: 0}});
+    await tick();
+    assert.equal(h.confirms.length, 0);
+    assert.equal(h.owner.batchPending, undefined);
+    h.apply(h.lang.flashcardBatchRemoveSources);
+    h.requests[1].complete(false, "conflict");
+    await tick();
+    assert.equal(h.confirms.length, 0);
+    assert.equal(h.owner.batchPending, undefined);
+    assert.equal(h.messages[0], "conflict");
 });

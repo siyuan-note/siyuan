@@ -1,4 +1,8 @@
 {
+	"flashcardBatchRemoveSources": "Quellen entfernen",
+	"flashcardBatchPurgeSources": "Quellen endgültig löschen",
+	"flashcardBatchRemoveSourcesTip": "Beim Entfernen der Quellen (${sources}) werden alle zugehörigen Karten (${cards}) einschließlich nicht ausgewählter Karten von der Wiederholung ausgeschlossen. Beim Wiederherstellen bleiben Zeitpläne und Wiederholungsprotokolle (${reviews}) erhalten",
+	"flashcardBatchPurgeSourcesTip": "Quellen (${sources}), alle zugehörigen Karten (${cards}) einschließlich nicht ausgewählter Karten, Zeitpläne und Wiederholungsprotokolle (${reviews}) endgültig löschen? Notizen, Synchronisierungsprotokolle und Sicherungen bleiben erhalten. Dies kann nicht rückgängig gemacht werden",
 	"remoteIframeOrigins": "Zugelassene iframe-Websites",
 	"remoteIframeOriginsTip": "Externe HTTPS-Adressen ohne Pfad durch Kommas trennen. Die Websites können beim Öffnen einer Notiz deine IP-Adresse erhalten. Leer lassen, um alle zu blockieren",
 	"flashcardPurgeSource": "Quelle endgültig löschen",

@@ -1038,6 +1038,7 @@ func registerFlashcardRoutes(ginServer *gin.Engine) {
 	ginServer.Handle("POST", "/api/flashcard/createBasicSource", contractRouteHandlers(apicontract.CreateBasicFlashcardSource, createBasicFlashcardSource)...)
 	ginServer.Handle("POST", "/api/flashcard/createQuickSources", contractRouteHandlers(apicontract.CreateQuickFlashcardSources, createQuickFlashcardSources)...)
 	ginServer.Handle("POST", "/api/flashcard/manageSourceLifecycle", contractRouteHandlers(apicontract.ManageFlashcardSourceLifecycle, manageFlashcardSourceLifecycle)...)
+	ginServer.Handle("POST", "/api/flashcard/manageSources", contractRouteHandlers(apicontract.ManageFlashcardSources, manageFlashcardSources)...)
 	ginServer.Handle("POST", "/api/flashcard/inspectInvalidSources", contractRouteHandlers(apicontract.InspectInvalidFlashcardSources, inspectInvalidFlashcardSources)...)
 	ginServer.Handle("POST", "/api/flashcard/deleteInvalidSources", contractRouteHandlers(apicontract.DeleteInvalidFlashcardSources, deleteInvalidFlashcardSources)...)
 	ginServer.Handle("POST", "/api/flashcard/listConflicts", contractRouteHandlers(apicontract.ListFlashcardConflicts, listFlashcardConflicts)...)

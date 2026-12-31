@@ -1,4 +1,8 @@
 {
+	"flashcardBatchRemoveSources": "カードソースを一括削除",
+	"flashcardBatchPurgeSources": "カードソースを一括で完全に削除",
+	"flashcardBatchRemoveSourcesTip": "${sources} 件のカードソースを削除すると、未選択のカードを含む全 ${cards} 枚が復習対象から外れます。復元すると元のスケジュールと ${reviews} 件の復習記録を引き継げます",
+	"flashcardBatchPurgeSourcesTip": "${sources} 件のカードソース、未選択分を含む全 ${cards} 枚のカード、スケジュール、${reviews} 件の復習記録を完全に削除します。元のノート、同期ログ、バックアップは残ります。元に戻せません",
 	"remoteIframeOrigins": "埋め込みを許可するサイト（iframe）",
 	"remoteIframeOriginsTip": "パスを含まない外部 HTTPS アドレスを半角カンマで区切って入力してください。ノートを開くとサイトに IP アドレスが送信される場合があります。空欄ですべて拒否します",
 	"flashcardPurgeSource": "カードソースを完全に削除",

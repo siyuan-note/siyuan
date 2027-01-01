@@ -98,6 +98,10 @@ func TestBlockReadsDistinguishTitlesPreviewsAndDocumentBody(t *testing.T) {
 			t.Fatalf("document metadata must contain the title, not its body: %s", text)
 		}
 	}
+	document, err := documentGet(map[string]any{"id": rootID})
+	if err != nil || document.IsError || !strings.Contains(probeText(document), "\nTitle: Document title\n") {
+		t.Fatalf("document.get must return the document title: %+v, %v", document, err)
+	}
 	preview, err := blockGetChildren(map[string]any{"id": rootID})
 	if err != nil || preview.IsError || !strings.Contains(probeText(preview), paragraph.ID) || !strings.Contains(probeText(preview), "...") || strings.Contains(probeText(preview), "complete body tail") {
 		t.Fatalf("child listing must return a truncated preview with its ID: %+v, %v", preview, err)

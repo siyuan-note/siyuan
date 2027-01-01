@@ -289,9 +289,13 @@ function loadMobileTreeGestures(pinned = false) {
         cancelTouchDrag: () => callbacks.cancel.call(panel),
         signalTouchDragHold: () => holds.push(now),
     };
-    const dispatch = (name: string, time: number, x = 10, y = 20, options: {mouse?: boolean, cancelable?: boolean, count?: number} = {}) => {
+    const dispatch = (name: string, time: number, x = 10, y = 20, options: {mouse?: boolean, cancelable?: boolean, count?: number, backlinks?: boolean} = {}) => {
         now = time;
-        const touch = {target: {closest: () => row}, clientX: x, clientY: y};
+        const touch = {target: {closest: (selector: string) => {
+            if (selector === ".b3-list-item") return row;
+            if (selector === 'button[data-type="docTreeBacklinks"]' && options.backlinks) return {};
+            return null;
+        }}, clientX: x, clientY: y};
         const event = {
             touches: Array.from({length: options.count ?? 1}, () => touch),
             changedTouches: [touch],
@@ -336,6 +340,17 @@ test("mobile source tree skips bubbled pinned touches and still starts ordinary 
     assert.equal(move.stopped, true);
     assert.equal(tree.ghost.style.top, "25px");
     assert.equal(tree.updates.length, 1);
+});
+
+test("mobile tree backlinks button does not arm a document drag", () => {
+    for (const mouse of [false, true]) {
+        const tree = loadMobileTreeGestures();
+        tree.dispatch("touchstart", 0, 10, 20, {mouse, backlinks: true});
+        assert.equal(tree.panel.touchDragState, undefined);
+        assert.equal(tree.timers.length, 0);
+        assert.equal(tree.dispatch("touchmove", 480, 10, 30, {mouse, backlinks: true}).prevented, false);
+        assert.deepEqual(tree.starts, []);
+    }
 });
 
 test("mobile tree real touch cancels at the exact slop boundary and on moves before a late timer", () => {

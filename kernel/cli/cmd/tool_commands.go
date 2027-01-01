@@ -25,13 +25,20 @@ func init() {
 	toolCommand{tools.SystemTool, "version", "version", "Show kernel version", "", ""}.addTo(systemCmd)
 	toolCommand{tools.SystemTool, "workspace", "workspace", "Show current workspace, version and container", "", ""}.addTo(systemCmd)
 	registerDatabaseCommands()
+	refBatchQuerySpec.addTo(refCmd)
 	registerMediaCommands()
 	registerNetworkCommands()
 	registerExtensionCommands()
 }
 
+var databaseBindingsSpec = toolCommand{tools.DatabaseTool, "bindings", "bindings", "Look up exact block or row bindings", "id", "blockIDs itemIDs notebook"}
+var databaseRowsSpec = toolCommand{tools.DatabaseTool, "rows", "rows", "Read exact database rows in request order", "id itemIDs", "viewID keyIDs includeColumns notebook"}
+var refBatchQuerySpec = toolCommand{tools.RefTool, "batch_query", "batch-query", "Read exact indexed block reference edges", "ids direction", "page pageSize notebook"}
+
 func registerDatabaseCommands() {
 	db := tools.DatabaseTool
+	databaseBindingsSpec.addTo(databaseCmd)
+	databaseRowsSpec.addTo(databaseCmd)
 	view := toolGroup(databaseCmd, "view", "Manage database views and their settings")
 	items := toolGroup(databaseCmd, "items", "Add or update multiple rows and manage their parents")
 	sub := toolGroup(databaseCmd, "sub-items", "Manage database row hierarchy")

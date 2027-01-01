@@ -352,7 +352,6 @@ export const getTableCellVerticalAlignmentMenus = (
 const TABLE_HANDLE_THICKNESS = 16;
 const TABLE_EDGE_CONTROL_TRIGGER_SIZE = 8;
 const TABLE_ADD_EDGE_TRIGGER_SIZE = 2;
-const TABLE_HEIGHT_CONTROL_INSET = 10;
 const TABLE_RESIZE_DRAG_THRESHOLD = 4;
 const TABLE_NON_TEXT_CONTENT_SELECTOR = "img, audio, video, iframe, canvas, svg, math, input, textarea, select, button, object, embed";
 
@@ -1225,7 +1224,8 @@ export class TableControl {
         const fromCellHandle = fromControl && this.cellHandle.contains(event.target as Node);
         const fromAddControl = fromControl && [this.addRowButton, this.addColumnButton, this.addBothButton]
             .some(button => button.contains(event.target as Node));
-        const edgeHover = !fromCellHandle && (!targetCell || (targetViewportRect &&
+        const fromHeightHandle = fromControl && this.tableHeightResizeHandle.contains(event.target as Node);
+        const edgeHover = !fromCellHandle && !fromHeightHandle && (!targetCell || (targetViewportRect &&
             (event.clientX <= targetViewportRect.left + TABLE_EDGE_CONTROL_TRIGGER_SIZE ||
                 event.clientX >= targetViewportRect.right - TABLE_ADD_EDGE_TRIGGER_SIZE ||
                 event.clientY >= Math.min(targetViewportRect.bottom,
@@ -2135,8 +2135,9 @@ export class TableControl {
         }
         this.tableHeightResizeTable = table;
         const scrollbarTop = this.touch ? undefined : getTableHorizontalScrollbarTop(table.parentElement);
+        this.tableHeightResizeHandle.classList.toggle("protyle-table-control__table-height--scrollbar", scrollbarTop !== undefined);
         this.setPosition(this.tableHeightResizeHandle, edge.left + edge.width / 2,
-            (scrollbarTop ?? edge.bottom) - TABLE_HEIGHT_CONTROL_INSET);
+            scrollbarTop === undefined ? edge.bottom : Math.floor(scrollbarTop));
         this.tableHeightResizeHandle.classList.remove("fn__none");
     }
 

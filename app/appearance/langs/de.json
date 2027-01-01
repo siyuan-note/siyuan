@@ -1,4 +1,5 @@
 {
+	"flashcardEditInSequence": "Karten nacheinander bearbeiten",
 	"tagReference": "Tag-Verweis",
 	"skipExitSyncTip": "Wenn du die Synchronisierung überspringst, bleiben nicht synchronisierte Änderungen nur auf diesem Gerät",
 	"flashcardBatchRemoveSources": "Quellen entfernen",

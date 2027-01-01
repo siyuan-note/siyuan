@@ -1,4 +1,5 @@
 {
+	"flashcardEditInSequence": "Edit cards one by one",
 	"tagReference": "Tag reference",
 	"skipExitSyncTip": "If you skip sync, unsynced changes stay on this device only",
 	"flashcardBatchRemoveSources": "Remove sources",

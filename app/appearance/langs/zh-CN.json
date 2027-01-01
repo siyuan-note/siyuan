@@ -1,4 +1,5 @@
 {
+	"flashcardEditInSequence": "逐张编辑",
 	"tagReference": "标签引用",
 	"skipExitSyncTip": "跳过后，未同步的更改只保留在本机",
 	"flashcardBatchRemoveSources": "批量移除卡源",

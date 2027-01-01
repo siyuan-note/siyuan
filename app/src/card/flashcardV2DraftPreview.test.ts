@@ -281,3 +281,67 @@ test("revealing an Anki answer keeps the visible front and its audio only once",
         globalThis.window = previous;
     }
 });
+
+test("pending edits follow the live card, persist across navigation and advance only on completion", () => {
+    const source = readFileSync("src/card/flashcardV2Session.ts", "utf8");
+    const preview = source.slice(source.indexOf("export const openFlashcardV2Preview ="), source.indexOf("export const openFlashcardV2SourceEditor ="));
+    const script = transpileModule(preview, {compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021}}).outputText;
+    const createNode = (selector: string) => ({
+        textContent: "", disabled: false, dataset: {type: selector.split('"')[1]},
+        classList: {add() {}, remove() {}, toggle() {}},
+    });
+    const nodes = new Map<string, ReturnType<typeof createNode>>();
+    const querySelector = (selector: string) => {
+        if (!nodes.has(selector)) {
+            nodes.set(selector, createNode(selector));
+        }
+        return nodes.get(selector);
+    };
+    let click: (event: unknown) => void;
+    const press = (name: string) => click({target: {closest: () => querySelector(`[data-type="${name}"]`)}});
+    const notes = new Map([["a", "<b>note</b>"], ["b", "second"]]);
+    const ids = ["a", "completed", "b"];
+    const exports = {} as {openFlashcardV2Preview: typeof import("./flashcardV2Session").openFlashcardV2Preview};
+    let refreshed = 0;
+    const element = {isConnected: true, querySelector, addEventListener: (_type: string, handler: typeof click) => {click = handler;}};
+    runInNewContext(script, {
+        exports, window: {siyuan: {languages: {}, ws: {}, config: {readonly: false}}},
+        createSessionSurface: ({destroyCallback}: {destroyCallback: () => void}) => ({element, destroy: destroyCallback}),
+        bindFlashcardSourcePath() {}, destroyFlashcardV2Tabs() {}, closeFlashcardPathPanels() {}, setReviewActionsEnabled() {},
+        renderFlashcardV2Card: (_dialog: unknown, {cardID}: {cardID: string}, current: () => boolean, done: (result: unknown) => void) => {
+            assert.ok(current());
+            done({sourceBlockID: cardID, playbackController: {cancel() {}},
+                model: {card: {editLater: notes.has(cardID) ? {note: notes.get(cardID)} : undefined}}});
+        },
+        openFlashcardV2SourceEditor: (_app: unknown, id: string, close: () => void) => { assert.equal(id, "a"); close(); },
+        openFlashcardV2EditLater: (id: string, saved: (value?: object) => void) => {
+            if (notes.get(id) === "second") {
+                notes.set(id, "changed");
+                saved({note: "changed"});
+            } else {
+                notes.delete(id);
+                saved();
+            }
+        },
+    });
+    exports.openFlashcardV2Preview(ids, 0, {onPendingChange: () => {refreshed++;}});
+    const note = querySelector("[data-pending-note]");
+    const count = querySelector("[data-flashcard-count]");
+    assert.equal(note.textContent, "<b>note</b>");
+    press("edit-source");
+    assert.equal(count.textContent, "1 / 3");
+    press("next");
+    assert.equal(note.textContent, "second");
+    assert.equal(count.textContent, "2 / 2");
+    press("edit-pending");
+    assert.equal(note.textContent, "changed");
+    assert.equal(count.textContent, "2 / 2");
+    press("previous");
+    press("edit-pending");
+    assert.equal(note.textContent, "changed");
+    assert.equal(count.textContent, "1 / 1");
+    assert.equal(refreshed, 0);
+    press("edit-pending");
+    assert.equal(refreshed, 1);
+    assert.deepEqual(ids, ["a", "completed", "b"]);
+});

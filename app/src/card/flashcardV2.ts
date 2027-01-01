@@ -4005,6 +4005,19 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                 }
             };
 
+            const addPendingEditsQueue = (menu: Menu, cards: IFlashcardSearchResult[]) => {
+                if (window.siyuan.config.readonly || !cards.length || !cards.every(({card, hasUnresolvedConflict}) =>
+                    card.editLater && card.generationStatus !== "deleted" && !hasUnresolvedConflict)) {
+                    return;
+                }
+                menu.addItem({
+                    label: lang.flashcardEditInSequence, icon: "iconEdit",
+                    click: () => {
+                        if (listenerOptions.signal.aborted || isBatchPending() || window.siyuan.config.readonly) { return; }
+                        openFlashcardV2Preview(cards.map(({card}) => card.id), 0, {onPendingChange: reloadPage});
+                    },
+                });
+            };
             const openBatchMenu = (target: HTMLButtonElement, position?: {x: number, y: number}) => {
                 const lang = window.siyuan.languages;
                 const option = (value: string, label: string, icon?: string, description?: string): IMenu => ({
@@ -4014,6 +4027,10 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                 toggleMenu({target, toggle: position ? false : undefined, build: (_menu, session) => {
                     const menu = new Menu();
                     menu.element.classList.add("b3-menu--compact-icons");
+                    const cards = selectedManagementCards();
+                    if (cards.length === selectedCardIDs.size) {
+                        addPendingEditsQueue(menu, cards);
+                    }
                     menu.addItem(option("tags", lang.flashcardTag, "iconTag"));
                     menu.addItem(option("editLater", lang.flashcardEditLater, "iconClock"));
                     menu.addItem(option("membership", reviewSetID ? lang.remove : lang.flashcardReviewSet, reviewSetID ? "iconClose" : "iconDeck"));
@@ -4032,7 +4049,6 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                     menu.addItem({label: lang.flashcardPriority, icon: "iconUp", submenu: ["", "exam", "learning", "retaining", "paused"]
                         .map(priority => option("setPriority:" + priority, priority ? priorityLabel(priority) : lang.default))});
                     if (!window.siyuan.config.readonly) {
-                        const cards = selectedManagementCards();
                         if (cards.some(card => card.card.generationStatus !== "deleted")) {
                             menu.addItem(option("remove", lang.removeCard, "iconTrashcan", lang.flashcardReviewRemoveTip));
                         }
@@ -4070,6 +4086,7 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                     build: (_menu, session) => {
                         const menu = new Menu();
                         menu.element.classList.add("b3-menu--compact-icons");
+                        addPendingEditsQueue(menu, [card]);
                         const addAction = (id: string, label: string, action: string, icon: string, description?: string) => {
                             menu.addItem({
                                 id,

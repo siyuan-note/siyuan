@@ -6,7 +6,8 @@ import {ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 import {escapeHtml} from "../util/escape";
 import {getFlashcardV2TagSelection} from "./flashcardV2State";
 
-const harness = (reviewSetID = "", mobile = false, targets = ["a", "b"], conflicts = new Set<string>(), deleted = new Set<string>(), removed = new Set<string>()) => {
+const harness = (reviewSetID = "", mobile = false, targets = ["a", "b"], conflicts = new Set<string>(), deleted = new Set<string>(), removed = new Set<string>(),
+    pending = new Set<string>()) => {
     const source = readFileSync("src/card/flashcardV2.ts", "utf8");
     const start = source.indexOf("const flashcardSourceSelection =");
     const end = source.indexOf('management.addEventListener("contextmenu"', start);
@@ -36,6 +37,11 @@ const harness = (reviewSetID = "", mobile = false, targets = ["a", "b"], conflic
         resetCardTip: "Reset ${x}", flashcardSaveFailed: "failed", removeCard: "Remove flashcard", selected: "Selected"};
     let presentation = "";
     const context = {
+        openFlashcardV2Preview: (ids: string[], index: number, options: {onPendingChange: () => void}) => {
+            assert.equal(index, 0);
+            assert.equal(options.onPendingChange, context.reloadPage);
+            formOpened("pending", ids);
+        },
         refreshFlashcardV2Badges() {}, visibleCards: new Map(),
         reviewSetID, isMobile: () => mobile, flagDefinitions: [{flag: 2, name: "Blue"}],
         managementOptions: {presets: [{id: "preset", name: "Custom preset"}]},
@@ -63,7 +69,7 @@ const harness = (reviewSetID = "", mobile = false, targets = ["a", "b"], conflic
         owner, dialog: {element}, listenerOptions: {signal}, selectedCardIDs,
         selectedManagementCards: () => targets.filter(id => selectedCardIDs.has(id)).map(id => ({
             sourceStatus: removed.has(id) ? "deleted" : "active",
-            card: {id, sourceID: id.split("/")[0], generationStatus: deleted.has(id) ? "deleted" : "active"}, hasUnresolvedConflict: conflicts.has(id),
+            card: {id, editLater: pending.has(id) ? {} : undefined, sourceID: id.split("/")[0], generationStatus: deleted.has(id) ? "deleted" : "active"}, hasUnresolvedConflict: conflicts.has(id),
         })),
         flashcardV2ManagementBatchSize: 200,
         lang,
@@ -104,6 +110,27 @@ const harness = (reviewSetID = "", mobile = false, targets = ["a", "b"], conflic
         refreshed: () => refreshed, errors: () => errors};
 };
 const tick = () => new Promise<void>((resolve) => setImmediate(resolve));
+
+test("only an entirely pending, conflict-free selection opens the editing queue in selection order", () => {
+    const targets = ["b", "a"];
+    const pending = new Set(targets);
+    for (const mobile of [false, true]) {
+        const h = harness("", mobile, targets, undefined, undefined, undefined, pending);
+        h.apply(h.lang.flashcardEditInSequence);
+        assert.deepEqual(h.forms, [["pending", targets]]);
+        assert.equal(h.requests.length, 0);
+        h.config.readonly = true;
+        h.apply(h.lang.flashcardEditInSequence);
+        assert.equal(h.forms.length, 1);
+    }
+    for (const h of [
+        harness("", false, targets, undefined, undefined, undefined, new Set(["a"])),
+        harness("", false, targets, new Set(["a"]), undefined, undefined, pending),
+        harness("", false, targets, undefined, new Set(["b"]), undefined, pending),
+    ]) {
+        assert.ok(!h.items.has(h.lang.flashcardEditInSequence));
+    }
+});
 
 test("matching cards are updated in bounded batches and conflicted cards are skipped", async () => {
     const ids = Array.from({length: 203}, (_, index) => "card-" + index);

@@ -113,6 +113,7 @@ export interface IFlashcardV2RenderModel {
         id: string;
         sourceID?: string;
         flag?: number;
+        editLater?: FlashcardV2CardRenderModel["card"]["editLater"];
         variantKey: string;
         variantData?: Record<string, unknown>;
     };

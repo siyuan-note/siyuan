@@ -285,6 +285,13 @@
     overflow-wrap: anywhere;
   }
 
+  &__v2-preview-note {
+    flex: none;
+    max-block-size: 4.5em;
+    overflow: auto;
+    margin: 8px 16px;
+  }
+
   &__v2-edit-later-tools {
     display: flex;
     flex-wrap: wrap;

@@ -1427,8 +1427,13 @@ const renderSessionCard = (dialog: IFlashcardSessionSurface, queue: IFlashcardV2
 };
 
 // 预览仅加载渲染模型和块内容，不打开复习会话，也不发送评分或会话事件。
-export const openFlashcardV2Preview = (cardIDs: string[], initialIndex = 0,
-    draft?: {models: IFlashcardV2RenderModel[], doms: Record<string, string>}) => {
+export const openFlashcardV2Preview = (ids: string[], initialIndex = 0,
+    options?: {models: IFlashcardV2RenderModel[], doms: Record<string, string>} | {onPendingChange: () => void}) => {
+    const cardIDs = ids.slice();
+    const draft = options && "models" in options ? options : undefined;
+    const pending = options && "onPendingChange" in options ? options : undefined;
+    const lang = window.siyuan.languages;
+    let changed = false;
     if (cardIDs.length === 0) {
         return;
     }
@@ -1436,7 +1441,7 @@ export const openFlashcardV2Preview = (cardIDs: string[], initialIndex = 0,
     let generation = 0;
     let rendered: IFlashcardV2RenderedCard | undefined;
     const dialog = createSessionSurface({
-        title: window.siyuan.languages.flashcardPreview,
+        title: pending ? lang.flashcardEditInSequence : lang.flashcardPreview,
         width: "min(880px, 96vw)",
         height: "min(760px, 86vh)",
         destroyCallback: () => {
@@ -1445,6 +1450,7 @@ export const openFlashcardV2Preview = (cardIDs: string[], initialIndex = 0,
             closeFlashcardPathPanels(dialog.element);
             rendered?.revealController?.destroy?.();
             rendered?.playbackController.cancel();
+            if (changed) { pending?.onPendingChange(); }
         },
         content: `<div class="b3-dialog__content fn__flex-column card__v2-session card__v2-preview">
 <div data-flashcard-toolbar class="fn__flex card__v2-session-toolbar">
@@ -1452,6 +1458,7 @@ export const openFlashcardV2Preview = (cardIDs: string[], initialIndex = 0,
 <span data-flashcard-count class="fn__flex-shrink" aria-live="polite"></span>
 <button data-type="next" class="b3-button b3-button--outline">${window.siyuan.languages.next}</button>
 </div>
+${pending ? '<div data-pending-note class="card__v2-edit-later-note card__v2-preview-note ft__on-surface fn__none"></div>' : ""}
 <div class="protyle-breadcrumb card__v2-session-breadcrumb${draft ? " fn__none" : ""}">
 <div data-flashcard-path class="protyle-breadcrumb__bar protyle-breadcrumb__bar--nowrap"></div>
 </div>
@@ -1462,7 +1469,9 @@ export const openFlashcardV2Preview = (cardIDs: string[], initialIndex = 0,
 </div>
 <div data-flashcard-action="reveal" class="card__v2-preview-actions">
 ${draft ? `<button data-type="back" class="b3-button b3-button--outline">${window.siyuan.languages.back}</button>` : ""}
-<button data-type="reset" class="b3-button b3-button--outline">${window.siyuan.languages.refresh}</button>
+${pending ? `<button data-type="edit-source" class="b3-button b3-button--outline" disabled>${lang.edit}</button>
+<button data-type="edit-pending" class="b3-button b3-button--outline" disabled>${lang.flashcardEditLaterComplete}</button>` :
+        `<button data-type="reset" class="b3-button b3-button--outline">${lang.refresh}</button>`}
 <button data-type="show" class="b3-button b3-button--text" disabled>${window.siyuan.languages.cardShowAnswer}</button>
 <button data-type="retry" class="b3-button b3-button--text fn__none">${window.siyuan.languages.retry}</button>
 </div>
@@ -1472,9 +1481,27 @@ ${draft ? `<button data-type="back" class="b3-button b3-button--outline">${windo
     bindFlashcardSourcePath(window.siyuan.ws.app, dialog.element);
     const show = dialog.element.querySelector<HTMLButtonElement>('[data-type="show"]');
     const retry = dialog.element.querySelector<HTMLButtonElement>('[data-type="retry"]');
+    const note = dialog.element.querySelector<HTMLElement>("[data-pending-note]");
+    const edit = dialog.element.querySelector<HTMLButtonElement>('[data-type="edit-source"]');
+    const complete = dialog.element.querySelector<HTMLButtonElement>('[data-type="edit-pending"]');
+    const advance = () => {
+        changed = true;
+        cardIDs.splice(index, 1);
+        if (!cardIDs.length) {
+            dialog.destroy();
+            return;
+        }
+        index = Math.min(index, cardIDs.length - 1);
+        load();
+    };
     const load = () => {
         const request = ++generation;
         const isCurrent = () => request === generation && dialog.element.isConnected;
+        if (pending) {
+            note.textContent = "";
+            note.classList.add("fn__none");
+            edit.disabled = complete.disabled = true;
+        }
         rendered?.revealController?.destroy?.();
         rendered?.playbackController.cancel();
         rendered = undefined;
@@ -1489,6 +1516,18 @@ ${draft ? `<button data-type="back" class="b3-button b3-button--outline">${windo
         dialog.element.querySelector("[data-flashcard-answer]").classList.add("fn__none");
         renderFlashcardV2Card(dialog, {cardID: cardIDs[index]}, isCurrent, (result) => {
             rendered = result;
+            if (pending) {
+                // 管理列表打开后其他窗口可能已经完成了这张卡片，按最新状态跳过。
+                const current = result.model.card.editLater;
+                if (!current) {
+                    advance();
+                    return;
+                }
+                note.textContent = current.note;
+                note.classList.toggle("fn__none", !current.note);
+                edit.disabled = !result.sourceBlockID || window.siyuan.config.readonly;
+                complete.disabled = window.siyuan.config.readonly;
+            }
             setReviewActionsEnabled(dialog, true);
             dialog.element.querySelector('[data-flashcard-action="reveal"]').classList.remove("fn__none");
         }, () => {
@@ -1502,6 +1541,25 @@ ${draft ? `<button data-type="back" class="b3-button b3-button--outline">${windo
         const button = (event.target as HTMLElement).closest<HTMLButtonElement>("button[data-type]");
         if (!button || button.disabled) {
             return;
+        }
+        if (pending && rendered && !window.siyuan.config.readonly) {
+            const request = generation;
+            const current = () => request === generation && dialog.element.isConnected;
+            if (button === edit && rendered.sourceBlockID) {
+                openFlashcardV2SourceEditor(window.siyuan.ws.app, rendered.sourceBlockID, () => {
+                    if (!current()) { return; }
+                    changed = true;
+                    load();
+                }, false, rendered.model, true);
+                return;
+            }
+            if (button === complete) {
+                void openFlashcardV2EditLater(cardIDs[index], updated => {
+                    changed = true;
+                    if (updated) { load(); } else { advance(); }
+                }, current);
+                return;
+            }
         }
         if (draft && button.dataset.type === "back") {
             dialog.destroy();

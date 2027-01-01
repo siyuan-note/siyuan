@@ -1,4 +1,5 @@
 {
+	"flashcardEditInSequence": "แก้ไขการ์ดทีละใบ",
 	"tagReference": "การอ้างอิงแท็ก",
 	"skipExitSyncTip": "หากข้ามการซิงค์ การเปลี่ยนแปลงที่ยังไม่ได้ซิงค์จะเก็บไว้ในอุปกรณ์นี้เท่านั้น",
 	"flashcardBatchRemoveSources": "นำแหล่งที่มาออก",

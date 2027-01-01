@@ -156,10 +156,21 @@ const renderTabs = (element: Element, options: ITabsRenderOptions, blockDragHove
             schedule();
         }
     };
-    const onFocusOut = () => queueMicrotask(() => {
+    const refreshAfterFocusOut = () => {
+        if (destroyed) {
+            return;
+        }
         endTitleEditing();
         schedule();
-    });
+    };
+    const onFocusOut = (event: Event) => {
+        // 点击正文时，Chromium 在标题失焦的微任务之后才定位光标。提前隐藏标题会让粘贴仍使用标题选区。
+        if (event.target instanceof Element && event.target.closest(".tab-item-title")) {
+            window.setTimeout(refreshAfterFocusOut, 0);
+        } else {
+            queueMicrotask(refreshAfterFocusOut);
+        }
+    };
     const onAncestorScroll = (event: Event) => {
         // 吸顶标题随外层容器滚动时，同步正文内重命名输入层的位置。
         if ((event.target === document || (event.target instanceof Element &&

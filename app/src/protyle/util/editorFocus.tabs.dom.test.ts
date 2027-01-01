@@ -138,6 +138,34 @@ const browserCases = async () => {
             }
         }
     }
+    // 点击空正文后，粘贴块时读取的原生选区必须位于正文段落，不能留在已隐藏的标题中。
+    for (const text of ["", "Title"]) {
+        const editor = document.createElement("div");
+        editor.className = "protyle-wysiwyg";
+        editor.contentEditable = "true";
+        document.body.append(editor);
+        editor.innerHTML = '<div class="tabs" data-type="NodeTabs" data-node-id="tabs">' +
+            '<div class="tab-item" data-type="NodeTabItem" data-node-id="item" data-tabs-editing="true">' +
+            '<div class="tab-item-info" contenteditable="false"><span class="tab-item-title callout-title" contenteditable="true">' +
+            text + '</span></div><div class="tab-item-content"><div class="p" data-type="NodeParagraph" data-node-id="p">' +
+            '<div contenteditable="true" style="min-height: 24px"></div></div></div></div></div>';
+        try {
+            api.tabsRender(editor, {readonly: () => false});
+            const title = editor.querySelector<HTMLElement>(".tab-item-title");
+            const body = editor.querySelector(".p > [contenteditable]");
+            title.focus();
+            getSelection().selectAllChildren(title);
+            const rect = body.getBoundingClientRect();
+            await require("electron").ipcRenderer.invoke("click-tab-body", Math.round(rect.left + 12), Math.round(rect.top + 12));
+            await new Promise(resolve => setTimeout(resolve, 0));
+            check.equal(document.activeElement, editor);
+            check.equal(title.getClientRects().length, 0);
+            check.ok(body.contains(getSelection().getRangeAt(0).startContainer), "paste must target the paragraph after editing " + text);
+        } finally {
+            api.destroyTabsRender(editor);
+            editor.remove();
+        }
+    }
     // 完整应用预检会使标题先退出再恢复；定向暂停避免等待期间编辑层关闭。
     for (const keepFocus of [true, false]) {
         const host = document.createElement("div");
@@ -191,7 +219,7 @@ const browserCases = async () => {
     return "tab-title-focus-restored";
 };
 
-test("restores paragraph and tab title focus after asynchronous collection removal", {timeout: 45000}, async () => {
+test("preserves paragraph and tab title selection across focus changes and collection removal", {timeout: 45000}, async () => {
     const files = ["src/util/escape.ts", "src/util/tabHoverSwitch.ts", "src/protyle/render/tabsState.ts", "src/protyle/render/tabsDrag.ts",
         "src/protyle/render/tabsAttributes.ts", "src/protyle/render/tabsVisibility.ts",
         "src/protyle/render/tabsRender.ts", "src/protyle/util/editorFocus.ts"];
@@ -225,11 +253,16 @@ test("restores paragraph and tab title focus after asynchronous collection remov
     const renderer = `${source}\n${pendingSource}\nwindow.focusTest={tabsRender,destroyTabsRender,suspendTabTitleEditingExit,getEditorFocusRange,restoreEditorFocusRange,canRestoreEditorFocus,restorePendingFocus};
         const style=document.createElement('style');style.textContent=${JSON.stringify(css)};document.head.append(style);
         const __name=value=>value; (${browserCases.toString()})()`;
-    writeFileSync(script, `const {app,BrowserWindow}=require('electron');
+    writeFileSync(script, `const {app,BrowserWindow,ipcMain}=require('electron');
 app.setPath('userData',${JSON.stringify(path.join(directory, "profile"))});app.disableHardwareAcceleration();
 app.whenReady().then(async()=>{const win=new BrowserWindow({show:false,webPreferences:{nodeIntegration:true,
 contextIsolation:false,offscreen:true,backgroundThrottling:false}});try{await win.loadURL('about:blank');
 win.webContents.debugger.attach('1.3');await win.webContents.debugger.sendCommand('Emulation.setFocusEmulationEnabled',{enabled:true});
+ipcMain.handle("click-tab-body", async (_event, x, y) => {
+    for (const type of ["mousePressed", "mouseReleased"]) {
+        await win.webContents.debugger.sendCommand("Input.dispatchMouseEvent", {type, x, y, button: "left", clickCount: 1});
+    }
+});
 console.log(await win.webContents.executeJavaScript(${JSON.stringify(renderer)}));app.exit(0);
 }catch(error){console.error(error);app.exit(1)}});`);
     const env: NodeJS.ProcessEnv = {...process.env, XDG_CACHE_HOME: path.join(directory, "cache")};

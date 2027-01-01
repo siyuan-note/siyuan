@@ -285,7 +285,7 @@ export const persistAVLocateView = (blockElement: HTMLElement, protyle: IProtyle
     return true;
 };
 
-export const failAVRender = (blockElement: HTMLElement, response: IWebSocketData) => {
+export const failAVRender = (blockElement: HTMLElement, response: IWebSocketData, retry: () => void) => {
     if (window.siyuan.isPublish && response.data?.error === "viewNotFound" &&
         getPublishAVView(blockElement) && !getAVLocateRequest(blockElement)) {
         setPublishAVView(blockElement, "");
@@ -295,6 +295,23 @@ export const failAVRender = (blockElement: HTMLElement, response: IWebSocketData
     const request = getAVLocateRequest(blockElement);
     if (request) {
         clearAVLocateRequest(blockElement, request);
+    }
+    // 初次加载失败时替换占位行。已有视图刷新失败时保留原有内容和工具栏。
+    const container = blockElement.firstElementChild;
+    if (container?.querySelector(".av__pulse") && !container.querySelector(".av__header")) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "b3-button b3-button--outline b3-button--wrap";
+        if (blockElement.classList.contains("av--touch")) {
+            button.classList.add("b3-button--touch");
+        }
+        button.textContent = window.siyuan.languages.retry;
+        button.addEventListener("click", event => {
+            event.stopPropagation();
+            button.remove();
+            retry();
+        });
+        container.replaceChildren(button);
     }
     const viewNotFound = request?.viewID && response.data?.error === "viewNotFound";
     showMessage(viewNotFound ? window.siyuan.languages.databaseViewNotFound : response.msg);

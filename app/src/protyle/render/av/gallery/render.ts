@@ -1,5 +1,5 @@
 import {afterRenderCards, captureAVCardRenderState, getAVCardHTML} from "../cardLayout";
-import {fetchAVRender, AVAutomaticRefresh} from "../httpRender";
+import {avRenderRequestError, fetchAVRender, AVAutomaticRefresh} from "../httpRender";
 import {guardTemplateHTTPRequest} from "../../../../template/http";
 import type {IAVCardRenderOptions} from "../renderState";
 import {escapeAttr, escapeHtmlTextAndAttr} from "../../../../util/escape";
@@ -108,12 +108,13 @@ export const renderGallery = async (options: {
             temporarySort: getReadonlyAVSortRequest(options.blockElement, options.protyle, common.viewID),
         }, requestGuard.signal, options.blockElement, () => isCurrentAVRender(options.blockElement, renderToken),
         preview => avRender(options.blockElement, options.protyle, undefined, true, preview,
-            options.automaticRefresh, renderToken))).finally(requestGuard.dispose);
+            options.automaticRefresh, renderToken))).catch(avRenderRequestError).finally(requestGuard.dispose);
         if (!isCurrentAVRender(options.blockElement, renderToken)) {
             return;
         }
         if (response.code !== 0 || !isAVRenderData(response.data)) {
-            if (failAVRender(options.blockElement, response)) {
+            if (failAVRender(options.blockElement, response, () =>
+                avRender(options.blockElement, options.protyle, options.cb, true, undefined, options.automaticRefresh))) {
                 await renderGallery(options);
             }
             return;

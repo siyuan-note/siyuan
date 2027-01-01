@@ -1,5 +1,6 @@
 import * as assert from "node:assert/strict";
 import {test} from "node:test";
+import {withFetchTimeout} from "../../../util/fetchTimeout";
 import {compileModule, evaluateModule} from "../../../testSupport/loadModule";
 
 const compiled = compileModule("src/protyle/render/av/httpRender.ts");
@@ -37,6 +38,7 @@ const fixture = (header = false, publish = false, cells = true) => {
         }},
         require: () => ({
             isAVRenderData: (data: {view?: unknown}) => !!data?.view,
+            withFetchTimeout,
             fetchSyncPost: async (_url: string, request: Record<string, unknown>) => {
                 requests.push(request);
                 events.push(request.deferHTTPTemplates ? "preview-request" : "network-request");
@@ -118,6 +120,20 @@ test("an automatic refresh waits for the background database tab to become visib
     assert.equal(f.observing(), false);
     assert.equal(f.requests.length, 1);
     assert.equal(f.requests[0].automaticRefresh, true);
+});
+
+test("switching tabs during first paint defers only the interactive template phase", async () => {
+    const f = fixture();
+    const pending = f.run();
+    f.setHidden(true);
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(f.observing(), true);
+    assert.deepEqual(f.events, ["preview-request"]);
+    f.setHidden(false);
+    f.finish();
+    await pending;
+    assert.equal(f.observing(), false);
+    assert.equal(f.requests.length, 2);
 });
 
 test("closing a background database cancels its pending automatic refresh", async () => {

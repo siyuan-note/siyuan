@@ -2135,10 +2135,14 @@ export class TableControl {
         }
         this.tableHeightResizeTable = table;
         const scrollbarTop = this.touch ? undefined : getTableHorizontalScrollbarTop(table.parentElement);
-        this.tableHeightResizeHandle.classList.toggle("protyle-table-control__table-height--scrollbar", scrollbarTop !== undefined);
-        this.setPosition(this.tableHeightResizeHandle, edge.left + edge.width / 2,
-            scrollbarTop === undefined ? edge.bottom : Math.floor(scrollbarTop));
-        this.tableHeightResizeHandle.classList.remove("fn__none");
+        const handle = this.tableHeightResizeHandle;
+        handle.classList.toggle("protyle-table-control__table-height--scrollbar", scrollbarTop !== undefined);
+        // 缩放后按物理像素对齐表格底边，避免取整到 CSS 像素时短线上下偏移。
+        const ratio = window.devicePixelRatio || 1;
+        const top = scrollbarTop === undefined ? Math.round(edge.bottom * ratio) / ratio : Math.floor(scrollbarTop);
+        handle.style.left = `${Math.round(edge.left + edge.width / 2)}px`;
+        handle.style.top = `${top}px`;
+        handle.classList.remove("fn__none");
     }
 
     private render() {

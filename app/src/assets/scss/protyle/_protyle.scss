@@ -1772,6 +1772,8 @@ table + .protyle-action__table {
   &__table-height {
     width: 48px;
     height: 16px;
+    // 命中区域以表格外沿为中心，短线以 1px 底边线为中心。
+    padding-bottom: 1px;
     border: 0;
     background: transparent;
     box-shadow: none;
@@ -1790,6 +1792,7 @@ table + .protyle-action__table {
     // 横向滚动条上方只保留手柄内侧的命中区域，避免挡住滚动条。
     &--scrollbar {
       height: 8px;
+      padding-bottom: 0;
       align-items: flex-end;
       transform: translate(-50%, -100%);
     }

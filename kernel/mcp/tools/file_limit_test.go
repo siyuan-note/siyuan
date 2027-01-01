@@ -29,6 +29,7 @@ func TestFileQueryLimits(t *testing.T) {
 			{"zero", float64(0), 205},
 			{"negative", float64(-1), 205},
 			{"positive", float64(3), 3},
+			{"exact", float64(205), 205},
 		} {
 			t.Run(operation+"/"+tc.name, func(t *testing.T) {
 				t.Parallel()
@@ -61,6 +62,9 @@ func TestFileQueryLimits(t *testing.T) {
 				}
 				if count := strings.Count(text, marker); count != tc.count {
 					t.Fatalf("returned %d results, want %d: %s", count, tc.count, text)
+				}
+				if limited := strings.Contains(text, "output limited to"); limited != (tc.count < 205) {
+					t.Fatalf("limited notice = %t for %d of 205 results", limited, tc.count)
 				}
 			})
 		}

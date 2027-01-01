@@ -1122,6 +1122,8 @@ func formatRepoErrorMsg(err error) string {
 		msg = Conf.Language(195)
 	} else if errors.Is(err, cloud.ErrDeprecatedVersion) {
 		msg = Conf.Language(212)
+	} else if errors.Is(err, dejavu.ErrSyncIndexSizeMismatch) {
+		msg = Conf.Language(510)
 	} else if errors.Is(err, cloud.ErrCloudCheckFailed) {
 		if provider == conf.ProviderSiYuan {
 			msg = Conf.Language(213)

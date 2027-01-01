@@ -204,6 +204,10 @@ func TestFormatSyncVerificationError(t *testing.T) {
 		if got, want := formatSyncRepoErrorMsg(missing), "Sync failed: missing data"+suffix; got != want {
 			t.Errorf("got %q, want %q", got, want)
 		}
+		sizeErr := fmt.Errorf("%w private-id (index size 46, file total 4)", dejavu.ErrSyncIndexSizeMismatch)
+		if got, want := formatSyncRepoErrorMsg(sizeErr), "Sync failed: verification failed"+suffix; got != want {
+			t.Errorf("got %q, want %q", got, want)
+		}
 		err := fmt.Errorf("private details: %w", cloud.ErrCloudCheckFailed)
 		if got, want := formatSyncRepoErrorMsg(err), "Sync failed: "+tc.want+suffix; got != want {
 			t.Errorf("got %q, want %q", got, want)

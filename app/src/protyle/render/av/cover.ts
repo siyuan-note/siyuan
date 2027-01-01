@@ -1,3 +1,4 @@
+import {getAVImageAttributes} from "./imageLoading";
 import {escapeAttr} from "../../../util/escape";
 import {isBrowserRenderableImagePath} from "../../../util/imageURL";
 
@@ -37,7 +38,7 @@ export const getCardCoverImageHTML = (coverURL: string, imageURL: string, fitIma
         return "";
     }
     const objectPosition = position?.image === coverURL ? ` style="object-position:${position.x}% ${position.y}%"` : "";
-    return `<img loading="lazy" class="av__gallery-img${fitImage ? " av__gallery-img--fit" : ""}" src="${escapeAttr(imageURL)}"${objectPosition}>`;
+    return `<img class="av__gallery-img${fitImage ? " av__gallery-img--fit" : ""}" ${getAVImageAttributes(imageURL)}${objectPosition}>`;
 };
 
 export const getCardCoverHTML = (coverClass: string, coverURL: string, imageURL: string, fitImage: boolean,

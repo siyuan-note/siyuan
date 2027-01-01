@@ -123,11 +123,12 @@ func printPathTable(paths []*model.Path, showBox bool) {
 func init() {
 	refBacklinksCmd.Flags().String("id", "", "block ID")
 	refBacklinksCmd.Flags().String("keyword", "", "filter by keyword")
-	refBacklinksCmd.Flags().Int("sort", 0, "sort: 0=updated-desc 1=updated-asc 2=created-desc 3=created-asc 4=name-desc 5=name-asc 6=alphanum-desc 7=alphanum-asc")
+	const documentSort = "sort: 0=name-asc 1=name-desc 2=updated-asc 3=updated-desc 4=alphanum-asc 5=alphanum-desc 9=created-asc 10=created-desc"
+	refBacklinksCmd.Flags().Int("sort", 0, documentSort+" 7=ref-count-asc 8=ref-count-desc")
 
 	refMentionsCmd.Flags().String("id", "", "block ID")
 	refMentionsCmd.Flags().String("keyword", "", "filter by keyword")
-	refMentionsCmd.Flags().Int("sort", 0, "sort: 0=updated-desc 1=updated-asc 2=created-desc 3=created-asc 4=name-desc 5=name-asc 6=alphanum-desc 7=alphanum-asc")
+	refMentionsCmd.Flags().Int("sort", 0, documentSort)
 
 	refRefreshCmd.Flags().String("id", "", "block ID")
 

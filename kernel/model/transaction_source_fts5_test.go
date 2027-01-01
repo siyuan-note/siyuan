@@ -348,11 +348,7 @@ func TestTransactionSourceRejectsConcurrentDatabaseWrite(t *testing.T) {
 		t.Fatal(err)
 	}
 	tx.watchSourceDatabase(view)
-	defer func() {
-		for _, release := range tx.sourceWatchers {
-			release()
-		}
-	}()
+	defer tx.sourceWrites.Close()
 	tx.sourceJournal = &documentSourceJournal{Version: 1, ID: ast.NewNodeID(), State: "pending"}
 	newer := bytes.ReplaceAll(original, []byte("Original primary"), []byte("Concurrent primary"))
 	if bytes.Equal(newer, original) {
@@ -369,5 +365,47 @@ func TestTransactionSourceRejectsConcurrentDatabaseWrite(t *testing.T) {
 	actual, err := os.ReadFile(filename)
 	if err != nil || !bytes.Equal(actual, newer) {
 		t.Fatal("rejected transaction overwrote the newer database", err)
+	}
+}
+
+func TestTransactionSourceReleaseWaitsForDatabaseWrite(t *testing.T) {
+	_, view, tx := setupAttributeViewBindingUndoTest(t, false)
+	oldQueue := util.QueueDir
+	util.QueueDir = t.TempDir()
+	t.Cleanup(func() { util.QueueDir = oldQueue })
+	journal := &documentSourceJournal{Version: 1, ID: ast.NewNodeID(), State: "pending"}
+	tx.sourceJournal = journal
+	tx.watchSourceDatabase(view)
+	defer tx.sourceWrites.Close()
+	view.Name = "Committed database"
+	filename, _ := view.StoragePath()
+
+	// 暂停恢复记录落盘，让事务在另一请求保存数据库期间结束。
+	documentSourceJournalLock.Lock()
+	saved := make(chan error, 1)
+	go func() { saved <- av.SaveAttributeView(view) }()
+	deadline := time.Now().Add(10 * time.Second)
+	for tx.sourceWrites.TryLock() {
+		tx.sourceWrites.Unlock()
+		if time.Now().After(deadline) {
+			documentSourceJournalLock.Unlock()
+			t.Fatalf("write did not acquire the transaction lock: %v", <-saved)
+		}
+		time.Sleep(time.Millisecond)
+	}
+	released := make(chan []byte, 1)
+	go func() {
+		tx.releaseDocumentSources(false)
+		data, _ := os.ReadFile(filename)
+		released <- data
+	}()
+	documentSourceJournalLock.Unlock()
+	err := <-saved
+	data := <-released
+	if err != nil || len(journal.Files) != 1 || !bytes.Equal(data, journal.Files[0].After) || bytes.Equal(data, journal.Files[0].Before) {
+		t.Fatalf("transaction released before the recorded write finished: %v", err)
+	}
+	if tx.sourceJournal != nil {
+		t.Fatal("transaction retained the journal")
 	}
 }

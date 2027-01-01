@@ -11,6 +11,11 @@ const createResponseHeaderFilter = (kernelTarget: KernelTarget) =>
         if (kernelTarget.mode === "remote") {
             try {
                 const responseURL = new URL(details.url);
+                // 白名单仅表示客户端允许嵌入。网站自身的嵌入限制也必须保留，包括会话内部转发的请求。
+                if (kernelTarget.allowedIframeOrigins?.length && responseURL.origin !== kernelTarget.origin) {
+                    cb({responseHeaders: details.responseHeaders || {}});
+                    return;
+                }
                 preserveRemoteDocumentCSP = responseURL.origin === kernelTarget.origin &&
                     [CHECK_AUTH_PAGE, APP_PAGE, WINDOW_PAGE, SETTINGS_PAGE].includes(responseURL.pathname);
             } catch (error) {

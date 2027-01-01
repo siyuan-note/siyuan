@@ -1,4 +1,12 @@
 {
+	"tagReference": "Odwołanie przez tag",
+	"skipExitSyncTip": "Jeśli pominiesz synchronizację, niezsynchronizowane zmiany pozostaną tylko na tym urządzeniu",
+	"flashcardBatchRemoveSources": "Usuń źródła",
+	"flashcardBatchPurgeSources": "Trwale usuń źródła",
+	"flashcardBatchRemoveSourcesTip": "Usunięcie źródeł (${sources}) wykluczy z powtórek wszystkie powiązane karty (${cards}), także niezaznaczone. Przywrócenie źródeł zachowa harmonogramy i wpisy historii powtórek (${reviews})",
+	"flashcardBatchPurgeSourcesTip": "Trwale usunąć źródła (${sources}), wszystkie ich karty (${cards}), także niezaznaczone, harmonogramy i wpisy historii powtórek (${reviews})? Notatki, dzienniki synchronizacji i kopie zapasowe pozostaną. Tej operacji nie można cofnąć",
+	"remoteIframeOrigins": "Witryny dozwolone w iframe",
+	"remoteIframeOriginsTip": "Wpisz zewnętrzne adresy HTTPS bez ścieżek, oddzielone przecinkami. Po otwarciu notatki witryny mogą otrzymać Twój adres IP. Pozostaw puste, aby zablokować wszystkie",
 	"flashcardPurgeSource": "Usuń źródło na stałe",
 	"flashcardPurgeSourceTip": "Źródło, wszystkie jego karty (${cards}), harmonogramy i wpisy historii powtórek (${reviews}) zostaną trwale usunięte. Notatka, dzienniki synchronizacji i kopie zapasowe zostaną zachowane. Tej operacji nie można cofnąć",
 	"flashcardCleanupNoReviewState": "Brak stanu powtórki",
@@ -809,7 +817,6 @@
 	"docTreeBatchSize": "Liczba dokumentów ładowanych jednorazowo",
 	"docTreeBatchSizeTip": "Liczba dokumentów ładowanych naraz; przewijaj dalej, aby przejrzeć wszystkie dokumenty",
 	"skipExitSync": "Pomiń synchronizację i wyjdź",
-	"skipExitSyncConfirm": "Synchronizacja nie została zakończona. Pominąć ją i wyjść? Niezsynchronizowane zmiany pozostaną zapisane na tym urządzeniu",
 	"automationCollectionReference": "Cel odwołania",
 	"automationCollectionReferenceTip": "Wklej ID bloku lub łącze do bloku; odwołania w treści są grupowane według reguł linków zwrotnych; dokument obejmuje swoje bloki treści, bez dokumentów podrzędnych",
 	"newItemTemplateOpenAfterCreate": "Otwórz element po utworzeniu",
@@ -4160,7 +4167,7 @@
 		"153": "Pobrane pliki %d, fragmenty %d, odebrane bajty %s",
 		"154": "Chmura może obsługiwać tylko kopię zapasową do 12 zrzutów",
 		"155": "Katalog synchronizacji w chmurze został zresetowany na [główny]",
-		"156": "Błąd uwierzytelniania hasła blokady ekranu, proszę odśwież lub otwórz ponownie <button type=\"button\" class=\"b3-button b3-button--white\" onclick=\"window.location.reload()\">odśwież</button>",
+		"156": "Błąd uwierzytelniania hasła blokady ekranu, proszę odśwież lub otwórz ponownie <button type=\"button\" class=\"b3-button b3-button--white\" data-type=\"reload-window\">odśwież</button>",
 		"157": "Klucz nie jest rozpoznawany, proszę potwierdzić, że skopiowany ciąg klucza jest poprawny",
 		"158": "Indeksowanie repozytorium danych, przetwarzanie danych %s",
 		"159": "Indeksowanie repozytorium danych, pobieranie najnowszego pliku %v/%v",
@@ -4515,6 +4522,7 @@
 		"509": "Weryfikowanie wpisów plików z poprzednich wersji %v/%v",
 		"510": "Nie udało się zweryfikować danych synchronizacji",
 		"511": "Zbyt wiele żądań. Spróbuj ponownie później lub zmniejsz liczbę jednoczesnych żądań",
-		"512": "Podczas sprawdzania fiszek zmieniły się pliki notatnika. Spróbuj ponownie"
+		"512": "Podczas sprawdzania fiszek zmieniły się pliki notatnika. Spróbuj ponownie",
+		"513": "Nie udało się zapisać niektórych starszych wersji w historii lokalnej z powodu brakujących danych w chmurze"
 	}
 }

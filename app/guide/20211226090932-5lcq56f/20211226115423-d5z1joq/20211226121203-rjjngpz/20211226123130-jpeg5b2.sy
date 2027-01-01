@@ -6,7 +6,7 @@
 		"id": "20211226123130-jpeg5b2",
 		"title": "書籤和標籤",
 		"type": "doc",
-		"updated": "20261229180145"
+		"updated": "20261231210251"
 	},
 	"Children": [
 		{
@@ -620,6 +620,47 @@
 				{
 					"Type": "NodeText",
 					"Data": "有多份同名文件時，在預引用面板中選定目標，會關聯這一組裡該標籤的所有預引用。一般預引用分開處理。"
+				}
+			]
+		},
+		{
+			"ID": "20261231210251-ywfmte9",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261231210251-ywfmte9",
+				"updated": "20261231210251"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "若要單獨指定一處標籤的目標，輸入 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "[["
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 搜尋並插入文件引用，再從該引用的選單中選擇 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "轉換為"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "標籤引用"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。只有這處引用會變成標籤，仍指向所選文件。標籤會顯示完整文件標題，取代自訂錨文字。"
 				}
 			]
 		},

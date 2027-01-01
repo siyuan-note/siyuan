@@ -59,16 +59,9 @@ func writeHistoryDocument(tree *parse.Tree, workingDoc *treenode.BlockTree, remo
 		_, writeErr := filesys.WriteTree(tree)
 		return writeErr
 	})
-	if err == nil {
-		if recovery != nil {
-			file, recordErr := recovery.remember(&documentSourceFile{Box: workingDoc.BoxID, Path: workingDoc.Path,
-				Before: bytes.Clone(originalSource), After: bytes.Clone(originalSource)})
-			if recordErr != nil {
-				err = recordErr
-			} else {
-				err = recovery.record(file, originalSource, nil)
-			}
-		}
+	if err == nil && recovery != nil {
+		previous := &parse.Tree{Box: workingDoc.BoxID, Path: workingDoc.Path}
+		err = recovery.recordTree(previous, originalSource, nil)
 	}
 	if err == nil {
 		err = removeOldDoc(filepath.Join(util.DataDir, tree.Box, workingDoc.Path), originalSource)

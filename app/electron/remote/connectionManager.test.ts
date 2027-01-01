@@ -130,6 +130,20 @@ if (!process.versions.electron) {
             assert.ok(await evaluate('document.getElementById("restartTip").textContent.length > 10'));
             assert.equal(await evaluate('document.getElementById("appLinks").checked'), false);
             assert.ok(await evaluate('document.getElementById("appLinksTip").textContent.includes("Zotero")'));
+            assert.ok(await evaluate(`(() => {
+                const options = document.getElementById("iframeOptions");
+                const arrow = options.querySelector("summary svg");
+                const label = document.getElementById("iframeLabel");
+                const icon = arrow.getBoundingClientRect();
+                const text = label.getBoundingClientRect();
+                const aligned = Math.abs(icon.top + icon.height / 2 - text.top - text.height / 2) < 1;
+                const direction = () => new DOMMatrix(getComputedStyle(arrow).transform);
+                const closed = !options.open && direction().isIdentity;
+                label.click();
+                const expanded = options.open && direction().b === 1;
+                arrow.dispatchEvent(new MouseEvent("click", {bubbles: true}));
+                return aligned && closed && expanded && !options.open && direction().isIdentity;
+            })()`));
             fs.writeFileSync(path.join(os.tmpdir(), "siyuan-connections-preview.png"), (await window.webContents.capturePage()).toPNG());
             assert.ok(await evaluate(`["trust", "embeds", "appLinks"].every(id => {
                 const input = document.getElementById(id);
@@ -153,7 +167,11 @@ if (!process.versions.electron) {
             assert.ok((await invoke({cmd: "open", origin})).error);
             assert.equal((await invoke({cmd: "login", origin, authCode: "bad"})).captcha, true);
             assert.equal((await invoke({cmd: "login", origin, authCode: "valid", rememberMe: true})).authenticated, true);
-            assert.deepEqual(await invoke({cmd: "open", origin}), {});
+            const allowedIframeOrigins = ["https://player.example.com"];
+            assert.ok((await invoke({cmd: "open", origin, allowedIframeOrigins: ["https://*.example.com"]})).error);
+            assert.equal(restarts.length, 0);
+            assert.deepEqual(await invoke({cmd: "open", origin, allowedIframeOrigins}), {});
+            assert.deepEqual(restarts[0].allowedIframeOrigins, allowedIframeOrigins);
             assert.equal(restarts[0].origin, origin);
             assert.equal(restarts[0].trustRemoteExtensions, false);
             assert.equal(restarts[0].trustRemoteJSEmbeds, false);
@@ -169,8 +187,14 @@ if (!process.versions.electron) {
             await reloaded;
             await waitForTitle();
             assert.equal(await evaluate('document.getElementById("appLinks").checked'), true);
+            assert.equal(await evaluate('document.getElementById("iframes").value'), allowedIframeOrigins[0]);
+            assert.equal(await evaluate('document.getElementById("iframeOptions").open'), true);
             await evaluate('document.getElementById("origin").value = "https://example.com:8443"; document.getElementById("origin").dispatchEvent(new Event("input"))');
             assert.equal(await evaluate('document.getElementById("appLinks").checked'), false);
+            assert.equal(await evaluate('document.getElementById("iframes").value'), "");
+            await evaluate('document.querySelector("#history .entry button:nth-child(2)").click()');
+            assert.equal(await evaluate('document.getElementById("iframes").value'), allowedIframeOrigins[0]);
+            assert.equal(restarts.length, 1);
             assert.ok((await invoke({cmd: "trust", origin: "https://example.com:8443", trustRemoteExtensions: true})).error);
             assert.equal((await invoke({cmd: "trust", origin, trustRemoteExtensions: true})).entries[0].trustRemoteExtensions, true);
             assert.deepEqual(readConnections(path.join(profile, "connections.json")).trustedOrigins, [origin]);
@@ -187,6 +211,7 @@ if (!process.versions.electron) {
             }
             assert.deepEqual(readConnections(path.join(profile, "connections.json")).origins, [origin]);
             assert.ok((await invoke({cmd: "remove", origin})).entries);
+            assert.deepEqual(readConnections(path.join(profile, "connections.json")).trustedIframeOrigins, {});
             assert.deepEqual(readConnections(path.join(profile, "connections.json")).origins, []);
             assert.deepEqual(readConnections(path.join(profile, "connections.json")).trustedOrigins, []);
             assert.deepEqual(readConnections(path.join(profile, "connections.json")).trustedJSEmbedOrigins, []);
@@ -260,6 +285,7 @@ if (!process.versions.electron) {
             assert.equal(await runDialog('document.querySelectorAll(".b3-dialog").length'), 1);
             assert.equal(await runDialog('document.querySelector("[data-field=historySection]").classList.contains("fn__none")'), true);
             if (process.env.SIYUAN_CONNECTION_PREVIEW) {
+                await runDialog(fs.readFileSync(path.join(__dirname, "../../appearance/icons/litheness/icon.js"), "utf8"));
                 const buildDir = path.join(__dirname, "../../stage/build/app");
                 const index = fs.readFileSync(path.join(buildDir, "index.html"), "utf8");
                 const stylesheets = Array.from(index.matchAll(/href="(base\.[^"]+\.css)"/g), match => path.join(buildDir, match[1]));
@@ -283,6 +309,9 @@ if (!process.versions.electron) {
             await runDialog('document.querySelector("[data-field=trust]").checked = true; document.querySelector("[data-field=trust]").dispatchEvent(new Event("change"))');
             await runDialog('document.querySelector("[data-field=embeds]").click()');
             await runDialog('document.querySelector("[data-field=appLinks]").click()');
+            assert.equal(await runDialog('document.querySelector("[data-field=iframeOptions] summary use").getAttribute("xlink:href")'), "#iconRight");
+            await runDialog('document.querySelector("[data-field=iframeOptions] summary").click()');
+            await runDialog('document.querySelector("[data-field=iframes]").value = "https://player.example.com, https://media.example.org"');
             await runDialog('window.openRemoteConnection(); document.querySelector("[data-field=connect]").click()');
             await waitDialog('!document.querySelector("[data-field=auth]").classList.contains("fn__none")');
             assert.equal(BrowserWindow.getAllWindows().length, windowCount);
@@ -295,6 +324,7 @@ if (!process.versions.electron) {
             assert.equal(restarts[1].trustRemoteExtensions, true);
             assert.equal(restarts[1].trustRemoteJSEmbeds, true);
             assert.equal(restarts[1].trustRemoteAppLinks, true);
+            assert.deepEqual(restarts[1].allowedIframeOrigins, ["https://player.example.com", "https://media.example.org"]);
             assert.deepEqual(readConnections(path.join(profile, "connections.json")).trustedOrigins, [origin]);
             assert.ok((await handler({sender: dialogHost.webContents, senderFrame: {}}, {cmd: "init", dialog: true})).error);
             await runDialog('document.querySelector("[data-field=cancel]").click()');
@@ -305,9 +335,14 @@ if (!process.versions.electron) {
             await waitDialog('!document.querySelector("[data-field=connect]").disabled');
             assert.equal(await runDialog('document.querySelector("[data-field=trust]").checked'), true);
             assert.equal(await runDialog('document.querySelector("[data-field=history] input").checked'), true);
+            assert.equal(await runDialog('document.querySelector("[data-field=iframes]").value'), "https://player.example.com, https://media.example.org");
             if (process.env.SIYUAN_CONNECTION_PREVIEW) {
                 await waitDialog('document.querySelector(".b3-dialog--open")');
                 await new Promise(resolve => setTimeout(resolve, 200));
+                assert.ok(await runDialog(`(() => {
+                    const arrow = document.querySelector("[data-field=iframeOptions] summary svg");
+                    return arrow.getBBox().width > 0 && new DOMMatrix(getComputedStyle(arrow).transform).b === 1;
+                })()`));
                 fs.writeFileSync(path.join(os.tmpdir(), "siyuan-connection-trust-preview.png"), (await dialogHost.webContents.capturePage()).toPNG());
                 dialogHost.setContentSize(510, 540);
                 await waitDialog("innerWidth <= 510 && innerHeight <= 540");
@@ -333,11 +368,14 @@ if (!process.versions.electron) {
             await runDialog('document.querySelector("[data-field=history] input").click()');
             await waitDialog('!document.querySelector("[data-field=trust]").checked');
             assert.deepEqual(readConnections(path.join(profile, "connections.json")).trustedOrigins, []);
+            await runDialog('document.querySelector("[data-field=iframes]").value = ""');
             await runDialog('document.querySelector("[data-field=connect]").click()');
             await waitDialog('!document.querySelector("[data-field=connect]").disabled');
             assert.equal(restarts[2].trustRemoteExtensions, false);
             assert.equal(restarts[2].trustRemoteJSEmbeds, true);
             assert.equal(restarts[2].trustRemoteAppLinks, true);
+            assert.deepEqual(restarts[2].allowedIframeOrigins, []);
+            assert.deepEqual(readConnections(path.join(profile, "connections.json")).trustedIframeOrigins, {});
             await runDialog('document.querySelectorAll("[data-field=history] input")[1].click()');
             await waitDialog('!document.querySelector("[data-field=embeds]").checked');
             assert.deepEqual(readConnections(path.join(profile, "connections.json")).trustedJSEmbedOrigins, []);

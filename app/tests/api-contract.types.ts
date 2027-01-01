@@ -6,6 +6,12 @@ declare const fetchGet: FetchGet;
 declare const fetchSyncPost: FetchSyncPost;
 declare const dynamicURL: string;
 
+fetchSyncPost("/api/flashcard/manageSources", {sourceIDs: ["a", "b"], action: "previewDelete"});
+fetchSyncPost("/api/flashcard/manageSources", {sourceIDs: ["a"], action: "purge", token: "preview", changedAt: 1});
+// @ts-expect-error 批量接口不支持恢复卡源。
+fetchSyncPost("/api/flashcard/manageSources", {sourceIDs: ["a"], action: "restore"});
+// @ts-expect-error 必须指定卡源集合。
+fetchSyncPost("/api/flashcard/manageSources", {action: "previewPurge"});
 fetchSyncPost("/api/flashcard/startSession", {reviewMode: "normal", normalOrder: "difficulty"});
 fetchSyncPost("/api/flashcard/startSession", {reviewMode: "normal"});
 fetchSyncPost("/api/setting/setFlashcard", {documentNormalOrder: "default", documentReinforcementOrder: null});
@@ -572,6 +578,30 @@ void aiStreamContent;
 // @ts-expect-error 流式内容必须是字符串
 const invalidAIStreamContent: import("../src/types/api").APIPOSTRoutes["/api/ai/editor/chat"]["sse"]["events"]["content"] = {token: 1};
 void invalidAIStreamContent;
+
+fetchPost("/api/av/getAttributeViewCollectionScopes", {});
+fetchPost("/api/av/getAttributeViewCollectionScopes", {encryptedNotebook: "notebook"}, response => {
+    if (response.code === 0) {
+        for (const entry of response.data) {
+            const avID: string = entry.avID;
+            for (const scope of entry.scopes) {
+                if (scope !== null) {
+                    const depth: number | null | undefined = scope.documentDepth;
+                    void depth;
+                    // @ts-expect-error 精简范围不返回规则匹配条件。
+                    void scope.conditions;
+                }
+            }
+            void avID;
+        }
+    }
+});
+// @ts-expect-error 加密笔记本 ID 必须是字符串。
+fetchPost("/api/av/getAttributeViewCollectionScopes", {encryptedNotebook: 1});
+// @ts-expect-error 不接受版本标识。
+fetchPost("/api/av/getAttributeViewCollectionScopes", {version: "old"});
+// @ts-expect-error 此接口只支持 POST。
+fetchGet("/api/av/getAttributeViewCollectionScopes", response => void response);
 
 // AV 契约的合法调用和固定结构拒绝用例，合并到共享类型检查文件。
 fetchPost("/api/av/setAttributeViewBlockAttr", {avID: "av", keyID: "key", itemID: "item", value: {text: {}}});

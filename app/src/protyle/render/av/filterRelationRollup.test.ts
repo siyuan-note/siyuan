@@ -25,7 +25,7 @@ const createEditor = () => {
             "./view": {getFieldsByData: () => fields},
             "./filterDropdown": filterDropdown,
             "./col": {getColIconByType: () => "iconDatabase"},
-            "../../../util/escape": {escapeAttr: String, escapeHtml: String},
+            "../../../util/escape": {escapeHtmlTextAndAttr: String, escapeAttr: String, escapeHtml: String},
             "../../../constants": {Constants: {}},
             "../../../util/fetch": {fetchSyncPost: async (url: string, data: typeof requests[number]["data"]) => {
                 requests.push({url, data});

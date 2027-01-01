@@ -42,7 +42,7 @@ const rememberWindowKernelTarget = (window: BrowserWindow, target: KernelTarget,
     });
     if (target.mode === "remote") {
         window.webContents.on("will-frame-navigate", (event: ElectronEvent<WebContentsWillFrameNavigateEventParams>) => {
-            if (shouldBlockRemoteFrameNavigation({isMainFrame: event.isMainFrame})) {
+            if (shouldBlockRemoteFrameNavigation({isMainFrame: event.isMainFrame, url: event.url, origins: target.allowedIframeOrigins})) {
                 event.preventDefault();
                 writeLog("blocked subframe navigation in remote kernel mode [url=" + event.url + "]");
             }

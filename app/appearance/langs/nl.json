@@ -1,4 +1,12 @@
 {
+	"tagReference": "Tagverwijzing",
+	"skipExitSyncTip": "Als je de synchronisatie overslaat, blijven niet-gesynchroniseerde wijzigingen alleen op dit apparaat bewaard",
+	"flashcardBatchRemoveSources": "Bronnen verwijderen",
+	"flashcardBatchPurgeSources": "Bronnen definitief verwijderen",
+	"flashcardBatchRemoveSourcesTip": "Als je deze bronnen (${sources}) verwijdert, worden alle bijbehorende kaarten (${cards}), ook de niet-geselecteerde, uitgesloten van herhaling. Bij herstel blijven de planning en herhalingsgegevens (${reviews}) behouden",
+	"flashcardBatchPurgeSourcesTip": "Deze bronnen (${sources}), alle bijbehorende kaarten (${cards}), ook de niet-geselecteerde, de planning en herhalingsgegevens (${reviews}) definitief verwijderen? Notities, synchronisatielogboeken en back-ups blijven behouden. Dit kan niet ongedaan worden gemaakt",
+	"remoteIframeOrigins": "Toegestane iframe-sites",
+	"remoteIframeOriginsTip": "Voer externe HTTPS-adressen zonder pad in, gescheiden door komma’s. Deze sites kunnen je IP-adres ontvangen bij het openen van een notitie. Laat leeg om alles te blokkeren",
 	"flashcardPurgeSource": "Bron definitief verwijderen",
 	"flashcardPurgeSourceTip": "De bron, alle bijbehorende kaarten (${cards}), hun planning en de herhalingsgeschiedenis (${reviews} vermeldingen) worden definitief verwijderd. De notitie, synchronisatielogboeken en back-ups blijven behouden. Dit kan niet ongedaan worden gemaakt",
 	"flashcardCleanupNoReviewState": "Herhalingsstatus ontbreekt",
@@ -809,7 +817,6 @@
 	"docTreeBatchSize": "Aantal documenten per laadbeurt",
 	"docTreeBatchSizeTip": "Aantal documenten dat tegelijk wordt geladen; blijf scrollen om alle documenten te bekijken",
 	"skipExitSync": "Synchronisatie overslaan en afsluiten",
-	"skipExitSyncConfirm": "De synchronisatie is nog niet voltooid. Overslaan en afsluiten? Niet-gesynchroniseerde wijzigingen blijven op dit apparaat opgeslagen",
 	"automationCollectionReference": "Verwijzingsdoel",
 	"automationCollectionReferenceTip": "Plak een blok-ID of bloklink; blokverwijzingen in de tekst worden gegroepeerd volgens de teruglinkregels; een documentdoel omvat zijn inhoudsblokken, maar geen subdocumenten",
 	"newItemTemplateOpenAfterCreate": "Item na aanmaken openen",
@@ -4160,7 +4167,7 @@
 		"153": "Gedownload: %d bestanden, %d chunks, %s bytes",
 		"154": "Maximaal 12 momentopnamen in cloud",
 		"155": "Cloud sync-map gereset naar main",
-		"156": "Schermvergrendelingswachtwoord verificatie mislukt; ververs of heropen <button type=\"button\" class=\"b3-button b3-button--white\" onclick=\"window.location.reload()\">ververs</button>",
+		"156": "Schermvergrendelingswachtwoord verificatie mislukt; ververs of heropen <button type=\"button\" class=\"b3-button b3-button--white\" data-type=\"reload-window\">ververs</button>",
 		"157": "Sleutel niet herkend; controleer sleutelreeks",
 		"158": "Data-repo indexeren; gegevens doorlopen %s",
 		"159": "Data-repo indexeren; laatste bestand ophalen %v/%v",
@@ -4515,6 +4522,7 @@
 		"509": "Bestandsgegevens van eerdere versies controleren %v/%v",
 		"510": "Verificatie van synchronisatiegegevens mislukt",
 		"511": "Te veel verzoeken. Probeer het later opnieuw of verlaag het aantal gelijktijdige verzoeken",
-		"512": "Tijdens de controle van de leerkaarten zijn bestanden in het notitieboek gewijzigd. Probeer het opnieuw"
+		"512": "Tijdens de controle van de leerkaarten zijn bestanden in het notitieboek gewijzigd. Probeer het opnieuw",
+		"513": "Sommige oudere versies konden niet in de lokale geschiedenis worden opgeslagen omdat er gegevens in de cloud ontbreken"
 	}
 }

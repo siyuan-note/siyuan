@@ -9,6 +9,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"html"
 	"io"
 	"io/fs"
 	"math"
@@ -565,7 +566,7 @@ func rollbackDocHistory(historyPath string, removeOldDoc func(string, []byte) er
 	ReloadFiletree()
 	ReloadProtyle(tree.ID)
 
-	msg := fmt.Sprintf(Conf.Language(286), box.Name+tree.HPath)
+	msg := fmt.Sprintf(Conf.Language(286), html.EscapeString(box.Name+tree.HPath))
 	util.PushMsg(msg, 7000)
 	IncSync()
 

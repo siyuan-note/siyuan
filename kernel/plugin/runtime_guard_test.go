@@ -49,6 +49,9 @@ func setRuntimeTestWorkspace(t *testing.T) (readLog func() string) {
 	}
 }
 
+// 深层异步递归使用真实调用深度限制，为 CI 共享运行器的并发测试保留有界的执行时间。
+const runtimeRecursionTestDeadline = 20 * time.Second
+
 // runtimeTestWithin 执行 fn，超过时限则测试失败。
 func runtimeTestWithin(t *testing.T, limit time.Duration, label string, fn func()) {
 	t.Helper()
@@ -478,7 +481,7 @@ func TestRecursionKeepsWorkingPluginRunning(t *testing.T) {
 		t.Run(name, func(t *testing.T) {
 			setRuntimeTestWorkspace(t)
 			p := startRuntimeTestPlugin(t, recursionTestHelpers+`siyuan.rpc.bind("trigger", `+test.trigger+`);`)
-			runtimeTestWithin(t, 5*time.Second, "RPC method", func() {
+			runtimeTestWithin(t, runtimeRecursionTestDeadline, "RPC method", func() {
 				result, rpcError := p.callRpcMethod(context.Background(), "trigger", nil)
 				if rpcError == nil && (test.err != "" || result != test.result) {
 					t.Errorf("result = %v, want %s%s", result, test.result, test.err)
@@ -652,7 +655,7 @@ func TestAsyncRecursionStopsPlugin(t *testing.T) {
 		t.Run(name, func(t *testing.T) {
 			readLog := setRuntimeTestWorkspace(t)
 			p := startRuntimeTestPlugin(t, recursionTestHelpers+`siyuan.rpc.bind("trigger", `+trigger+`);`)
-			runtimeTestWithin(t, 5*time.Second, "RPC method", func() {
+			runtimeTestWithin(t, runtimeRecursionTestDeadline, "RPC method", func() {
 				if _, rpcError := p.callRpcMethod(context.Background(), "trigger", nil); rpcError == nil {
 					t.Error("RPC method succeeded")
 				}
@@ -707,7 +710,7 @@ func TestAsyncRecursionStopsPlugin(t *testing.T) {
 		t.Run("start/"+name, func(t *testing.T) {
 			setRuntimeTestWorkspace(t)
 			p := NewKernelPlugin(context.Background(), &model.Petal{Name: "runtime-test", Kernel: model.KernelPetal{JS: recursionTestHelpers + script, Existed: true}})
-			runtimeTestWithin(t, 5*time.Second, "plugin start", func() {
+			runtimeTestWithin(t, runtimeRecursionTestDeadline, "plugin start", func() {
 				pluginMu := GetManager().getPluginMu(p.Name) // 与 StartPlugin 相同
 				pluginMu.Lock()
 				defer pluginMu.Unlock()

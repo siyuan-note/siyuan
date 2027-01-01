@@ -77,9 +77,14 @@ func TestExportSystemLogIncludesStallWhileTransactionsBlocked(t *testing.T) {
 	t.Cleanup(func() {
 		util.TempDir, util.HomeDir, util.SystemTempDir = oldTemp, oldHome, oldSystemTemp
 	})
-	want := "operation: remove document\nstage: index document history\n"
-	if err := os.WriteFile(filepath.Join(util.TempDir, util.OperationStallLogName), []byte(want), 0600); err != nil {
-		t.Fatal(err)
+	expected := map[string]string{
+		util.OperationStallLogName: "operation: remove document\nstage: index document history\n",
+		util.KernelCrashLogName:    "panic: test kernel crash\n",
+	}
+	for name, content := range expected {
+		if err := os.WriteFile(filepath.Join(util.TempDir, name), []byte(content), 0600); err != nil {
+			t.Fatal(err)
+		}
 	}
 	// 持有事务执行锁并标记正在刷新，验证导出不依赖编辑事务完成。
 	flushLock.Lock()
@@ -94,7 +99,9 @@ func TestExportSystemLogIncludesStallWhileTransactionsBlocked(t *testing.T) {
 	}
 	defer archive.Close()
 	for _, entry := range archive.File {
-		if filepath.Base(entry.Name) != util.OperationStallLogName {
+		name := filepath.Base(entry.Name)
+		want, ok := expected[name]
+		if !ok {
 			continue
 		}
 		reader, err := entry.Open()
@@ -104,11 +111,13 @@ func TestExportSystemLogIncludesStallWhileTransactionsBlocked(t *testing.T) {
 		data, err := io.ReadAll(reader)
 		reader.Close()
 		if err != nil || string(data) != want {
-			t.Fatalf("unexpected stall snapshot: %q, %v", data, err)
+			t.Fatalf("unexpected %s: %q, %v", name, data, err)
 		}
-		return
+		delete(expected, name)
 	}
-	t.Fatal("stall snapshot missing from export")
+	if len(expected) != 0 {
+		t.Fatalf("missing diagnostics: %v", expected)
+	}
 }
 
 func TestWriteSystemGoroutineLog(t *testing.T) {

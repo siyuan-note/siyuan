@@ -15,6 +15,8 @@ const browserCases = async (sources: string[], css: string) => {
     let message = "";
     let menuClosed = 0;
     let move: () => void;
+    const openedBacklinks: {blockId: string, rootId: string, notebookId: string, useBlockId: boolean, reveal: boolean}[] = [];
+    let finishOpening: (opened: boolean) => void;
     const components: {editors: {resize: () => void, flushPendingTransactions: () => Promise<void>,
         protyle: {notebookId: string, block: {rootID: string}}}[], blockId: string, rootId: string,
         notebookId: string, surface: string, onlyBacklinks: boolean}[] = [];
@@ -36,6 +38,10 @@ const browserCases = async (sources: string[], css: string) => {
         moveResize: (_element: HTMLElement, callback: () => void) => { move = callback; },
         showMessage: (value: string) => { message = value; },
         fetchPost() {}, hideElements() {}, resize() {}, getTopBarHeight: () => 32,
+        openBacklink: (options: typeof openedBacklinks[number]) => {
+            openedBacklinks.push(options);
+            return new Promise<boolean>(resolve => { finishOpening = resolve; });
+        },
         BacklinkContent: class {
             editors: typeof components[number]["editors"] = [];
             constructor(options: {element: HTMLElement}) {
@@ -50,7 +56,7 @@ const browserCases = async (sources: string[], css: string) => {
             destroy() { componentDestroyed++; this.editors = []; }
         },
     }));
-    window.siyuan = {blockPanels: [], zIndex: 0, languages: {},
+    window.siyuan = {blockPanels: [], zIndex: 0, languages: {openInNewTab: "Open in new tab", pin: "Pin", close: "Close"},
         config: {keymap: {general: {closeTab: {custom: ""}}, editor: {general: {openInNewTab: {custom: ""}}}}},
         menus: {menu: {element: document.createElement("div"), remove: () => { menuClosed++; }}},
     } as unknown as typeof window.siyuan;
@@ -142,6 +148,8 @@ body {margin:0} .fn__flex-column {display:flex;flex-direction:column} .fn__flex-
         destroy: () => { editorDestroyed = true; },
     }]);
     check.equal(panel.element.dataset.pin, "false", "the reference does not pin on hover");
+    check.ok(panel.element.querySelector('[data-type="stickTab"]'), "ordinary preview retains its tab entry");
+    check.equal(panel.element.querySelector('[data-type="stickBacklinkTab"]'), null);
     const saved = panel.close();
     check.equal(panel.element.hasAttribute("inert"), true);
     check.equal(editorDestroyed, false);
@@ -149,6 +157,30 @@ body {margin:0} .fn__flex-column {display:flex;flex-direction:column} .fn__flex-
     await saved;
     check.equal(editorDestroyed, true);
     check.equal(panel.element, undefined);
+
+    panel = create();
+    const controls = Array.from(panel.element.firstElementChild.querySelectorAll<HTMLElement>(".block__icon"));
+    check.deepEqual(controls.map(control => control.dataset.type), ["stickBacklinkTab", "pin", "close"]);
+    check.equal(controls[0].getAttribute("aria-label"), "Open in new tab");
+    check.equal(controls[0].querySelector("use").getAttribute("xlink:href"), "#iconOpen");
+    const bounds = controls.map(control => control.getBoundingClientRect());
+    check.ok(bounds[0].width > 0 && bounds[0].right <= bounds[1].left && bounds[1].right <= bounds[2].left);
+    check.equal(bounds[0].top + bounds[0].height / 2, bounds[1].top + bounds[1].height / 2);
+    controls[0].click();
+    controls[0].click();
+    check.equal(openedBacklinks.length, 1, "double clicks cannot open two tabs");
+    const opened = openedBacklinks[0];
+    check.deepEqual([opened.blockId, opened.rootId, opened.notebookId, opened.useBlockId, opened.reveal],
+        ["heading", "document", "encrypted", true, true]);
+    finishOpening(false);
+    await new Promise(resolve => setTimeout(resolve, 0));
+    check.ok(panel.element, "a failed tab open keeps the popover available");
+    controls[0].click();
+    check.equal(openedBacklinks.length, 2);
+    finishOpening(true);
+    await new Promise(resolve => setTimeout(resolve, 0));
+    check.equal(panel.element, undefined, "successful tab opening dismisses the popover");
+    check.equal(window.siyuan.blockPanels.length, 0);
     return "Backlink popover lifecycle cases passed";
 };
 

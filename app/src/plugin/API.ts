@@ -3,7 +3,7 @@ import {openMobileSheetDialog, resolveMobileSheetOptions, type MobileSheetOption
 import {openColorPicker} from "../colorPicker";
 import {openDatePicker} from "../datePicker";
 import {Plugin} from "./index";
-import {hideMessage, showMessage} from "../dialog/message";
+import {hideMessage, showMessage, showPluginMessage} from "../dialog/message";
 import {Dialog} from "../dialog";
 import {flashcardTabQuery, type IFlashcardTabOptions} from "../card/flashcardTab";
 import {openPluginInputDialog} from "../dialog/inputDialog";
@@ -441,7 +441,7 @@ const createAPI = () => ({
     adaptHotkey: updateHotkeyTip,
     confirm: confirmForPlugin,
     Constants,
-    showMessage,
+    showMessage: showPluginMessage,
     hideMessage,
     adjustEditorFontSize,
     setEditorFontSize,

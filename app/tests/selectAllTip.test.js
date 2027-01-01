@@ -13,7 +13,7 @@ const runCases = async sources => {
     const modules = {
         "util/genID": {genUUID: () => "generated"},
         constants: {Constants: {TIMEOUT_INPUT: 0}},
-        "util/hostCapabilities": {getHostCapabilities: () => ({}), sanitizeKernelHTML: text => text},
+        "util/hostCapabilities": {getHostCapabilities: () => ({})},
         "dialog/progress": {},
         "util/fetch": {},
         "layout/status": {countBlockWord: ids => counted = ids},
@@ -313,8 +313,10 @@ if (process.versions.electron && process.type === "browser") {
                     compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020},
                 }).outputText]));
             await win.loadURL("data:text/html,<html><head></head><body></body></html>");
+            const purify = readFileSync(path.join(__dirname, "../stage/protyle/js/protyle-html.js"), "utf8").split("\n").slice(0, 2).join("\n");
             const result = await win.webContents.executeJavaScript(`(async () => {
                 try {
+                    new Function("module", "exports", "define", ${JSON.stringify(purify)})(undefined, undefined, undefined);
                     await (${runCases.toString()})(${JSON.stringify(sources)});
                     return "passed";
                 } catch (error) {

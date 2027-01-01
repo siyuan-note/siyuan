@@ -111,6 +111,98 @@ test("failed document metadata does not split or resize an outline", async () =>
     assert.equal(fixture.original.style.width, "50%");
 });
 
+const backlinkFixture = (responseCode = 0) => {
+    const models: {blockId: string, rootId: string, notebookId: string, type: string, parent: {id: string, parent: object, headElement: object}}[] = [];
+    const restored: {headElement: {getAttribute: () => string}, parent: object}[] = [];
+    const requests: {id: string, notebook?: string}[] = [];
+    const activated: object[] = [];
+    let splits = 0;
+    const wnd = {
+        split: (direction: string) => {
+            assert.equal(direction, "lr");
+            splits++;
+            return wnd;
+        },
+        addTab: (tab: {callback: (tab: object) => void}) => {
+            tab.callback({id: "backlink-" + splits, parent: wnd, headElement: {}, addModel: (model: typeof models[number]) => models.push(model)});
+        },
+        switchTab: (head: object, reveal: boolean) => {
+            assert.equal(reveal, true);
+            activated.push(head);
+        },
+        removeTab: (id: string) => models.splice(models.findIndex(model => model.parent.id === id), 1),
+    };
+    const util = {} as typeof import("./util");
+    runInNewContext(compile("src/layout/dock/util.ts"), {
+        exports: util,
+        window: {siyuan: {layout: {centerLayout: {}}}},
+        document: {querySelector: () => ({getAttribute: () => "active"})},
+        require: () => ({
+            Constants, getAllModels: () => ({backlink: models}), getAllTabs: () => restored,
+            getInstanceById: () => wnd, getWndByLayout: () => wnd,
+            fetchSyncPost: async (url: string, request: typeof requests[number]) => {
+                assert.equal(url, "/api/block/getDocInfo");
+                requests.push(request);
+                return {code: responseCode, data: {name: "Document", id: request.id, rootID: "document", ial: {}}};
+            },
+            isEncryptedBox: (notebook: string) => notebook === "encrypted",
+            getDocDisplayName: (name: string) => name,
+            Tab: class {constructor(options: object) {Object.assign(this, options);}},
+            Backlink: class {
+                constructor(options: {tab: object}) {Object.assign(this, options, {parent: options.tab});}
+            },
+        }),
+    });
+    const open = (blockId: string, reveal = true) => util.openBacklink({
+        app: undefined, blockId, rootId: "document", notebookId: "encrypted", useBlockId: true, reveal,
+    });
+    return {open, models, requests, activated, restored, wnd, splits: () => splits};
+};
+
+test("backlink tab opens the exact block, reveals rather than toggles, and keeps document backlinks distinct", async () => {
+    const f = backlinkFixture();
+    assert.equal(await f.open("heading"), true);
+    assert.equal(f.models.length, 1);
+    assert.equal(f.models[0].blockId, "heading");
+    assert.equal(f.models[0].rootId, "document");
+    assert.equal(f.models[0].notebookId, "encrypted");
+    assert.equal(f.requests[0].notebook, "encrypted");
+    assert.equal(await f.open("heading"), true);
+    assert.equal(f.splits(), 1);
+    assert.equal(f.activated[0], f.models[0].parent.headElement);
+    assert.equal(await f.open("document"), true);
+    assert.equal(f.models.length, 2);
+    assert.equal(f.models[1].blockId, "document");
+    await f.open("heading", false);
+    assert.equal(f.models.length, 1, "existing editor commands retain toggle behavior");
+    assert.equal(f.models[0].blockId, "document");
+});
+
+test("revealing a restored backlink tab does not create a duplicate split", async () => {
+    const f = backlinkFixture();
+    const head = {getAttribute: () => JSON.stringify({instance: "Backlink", type: "local", blockId: "heading"})};
+    f.restored.push({headElement: head, parent: f.wnd});
+    assert.equal(await f.open("heading"), true);
+    assert.equal(f.activated[0], head);
+    assert.equal(f.splits(), 0);
+    assert.equal(f.requests.length, 0);
+});
+
+test("simultaneous backlink reveal requests only open one tab", async () => {
+    const f = backlinkFixture();
+    assert.deepEqual(await Promise.all([f.open("heading"), f.open("heading")]), [true, true]);
+    assert.equal(f.splits(), 1);
+    assert.equal(f.models.length, 1);
+    assert.equal(f.activated.length, 1);
+});
+
+test("failed backlink metadata does not create a split", async () => {
+    const f = backlinkFixture(-1);
+    assert.equal(await f.open("heading"), false);
+    assert.equal(f.models.length, 0);
+    assert.equal(f.splits(), 0);
+});
+
 for (const hidden of [false, true]) {
     test(`dock toggle tip describes the next action at startup, after clicks and shortcut toggles (hidden=${hidden})`, () => {
         const buttonAttributes = new Map<string, string>();

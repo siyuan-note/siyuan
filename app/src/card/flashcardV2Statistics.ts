@@ -53,7 +53,7 @@ export const openFlashcardStatisticsDashboard = (reviewSetID: string, query: IFl
     const options: IStatisticsViewOptions = {
         section: "curve", studyGranularity: "week", durabilityGranularity: "day", studyMode: "ratings",
         forecastDays: 30, percentile: 100, ...initial?.view,
-        today: initialNow.getTime(), offsetMinutes: -initialNow.getTimezoneOffset(),
+        today: initialNow.getTime(), bucket: "month",
     };
     let data: FlashcardV2StatisticsResult;
     let activeRequest: AbortController;
@@ -62,6 +62,7 @@ export const openFlashcardStatisticsDashboard = (reviewSetID: string, query: IFl
     let chartObserver: ResizeObserver;
     let resizeTimer: ReturnType<typeof setTimeout>;
     let reviewTimer: ReturnType<typeof setTimeout>;
+    let reviewDirty = false;
     const clearCharts = () => {
         chartGeneration++;
         clearTimeout(resizeTimer);
@@ -88,9 +89,9 @@ ${ranges.map(key => `<button type="button" data-statistics-range="${key}" class=
         key === "custom" ? lang.custom : key === "all" ? lang.all : statisticsDayLabel(Number(key)))}</button>`).join("")}</div>
 <button data-type="statisticsApply" type="button" class="block__icon block__icon--show ariaLabel" aria-label="${escapeAttr(lang.refresh)}"><svg aria-hidden="true"><use xlink:href="#iconRefresh"></use></svg></button></div>
 <label class="fn__none" data-custom-date><span>${escapeHtml(lang.startDate)}</span><input data-type="statisticsFrom" class="b3-text-field"
- type="date" value="${dateKey(initialStart.getTime(), -initialStart.getTimezoneOffset())}"></label>
+ type="date" value="${dateKey(initialStart.getTime())}"></label>
 <label class="fn__none" data-custom-date><span>${escapeHtml(lang.endDate)}</span><input data-type="statisticsTo" class="b3-text-field"
- type="date" value="${dateKey(options.today, options.offsetMinutes)}"></label>
+ type="date" value="${dateKey(options.today)}"></label>
 ${openTab ? `<button data-type="statisticsOpenTab" type="button" class="b3-button b3-button--outline">${escapeHtml(lang.openInNewTab)}</button>` : ""}
 </div>
 <div class="card__stats-note ft__on-surface">${escapeHtml(lang.flashcardStatisticsScopeTip)}</div>
@@ -216,6 +217,8 @@ ${note ? `<p class="card__stats-note ft__on-surface">${escapeHtml(note)}</p>` : 
 
     const load = async () => {
         if (!active()) { return; }
+        clearTimeout(reviewTimer);
+        reviewDirty = false;
         activeRequest?.abort();
         const request = new AbortController();
         activeRequest = request;
@@ -223,11 +226,11 @@ ${note ? `<p class="card__stats-note ft__on-surface">${escapeHtml(note)}</p>` : 
         const start = range === "custom" ? new Date(from.value + "T00:00:00") : new Date(now);
         const end = range === "custom" ? new Date(to.value + "T00:00:00") : new Date(now);
         if (range !== "custom") {
-            start.setHours(0, 0, 0, 0);
             start.setDate(start.getDate() - (Number(range) || 1) + 1);
+            start.setHours(0, 0, 0, 0);
         }
-        end.setHours(0, 0, 0, 0);
         end.setDate(end.getDate() + 1);
+        end.setHours(0, 0, 0, 0);
         if (!Number.isFinite(start.getTime()) || !Number.isFinite(end.getTime()) || start >= end) {
             body.setAttribute("aria-busy", "false");
             status.textContent = lang.flashcardStatisticsInvalidRange;
@@ -235,15 +238,15 @@ ${note ? `<p class="card__stats-note ft__on-surface">${escapeHtml(note)}</p>` : 
             return;
         }
         const dateRange = range;
-        const offsetMinutes = -now.getTimezoneOffset();
+        const bucket = dateRange === "all" || Number(dateRange) > 90 ? "month" : "day";
         body.setAttribute("aria-busy", "true");
         apply.disabled = true;
         status.textContent = lang.loading;
         try {
             const response = await fetchSyncPost("/api/flashcard/getStatistics", {
                 reviewSetID: deck.value, activeOnly: scope.value !== "history", query, from: dateRange === "all" ? 0 : start.getTime(), to: end.getTime(),
-                now: now.getTime(), timezoneOffsetMinutes: offsetMinutes, futureDays: 365,
-                bucket: dateRange === "all" || Number(dateRange) > 90 ? "month" : "day", dashboard: true,
+                now: now.getTime(), timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+                timezoneOffsetMinutes: -now.getTimezoneOffset(), futureDays: 365, bucket, dashboard: true, compactDurability: true,
             }, undefined, false, request.signal);
             if (!active() || activeRequest !== request) { return; }
             if (response.code !== 0) {
@@ -251,7 +254,7 @@ ${note ? `<p class="card__stats-note ft__on-surface">${escapeHtml(note)}</p>` : 
                 return;
             }
             options.today = now.getTime();
-            options.offsetMinutes = offsetMinutes;
+            options.bucket = bucket;
             data = response.data;
             status.textContent = "";
             overview.innerHTML = renderStatisticsOverview(data);
@@ -275,7 +278,7 @@ ${note ? `<p class="card__stats-note ft__on-surface">${escapeHtml(note)}</p>` : 
         const rangeButton = target.closest<HTMLButtonElement>("[data-statistics-range]");
         if (rangeButton) {
             range = rangeButton.dataset.statisticsRange;
-            if (range !== "custom") {
+            if (range !== "custom" && !options.manualStudyGranularity) {
                 options.studyGranularity = range === "all" ? "month" : Number(range) > 90 ? "week" : "day";
             }
             updateRange();
@@ -293,8 +296,12 @@ ${note ? `<p class="card__stats-note ft__on-surface">${escapeHtml(note)}</p>` : 
         const select = event.target as HTMLSelectElement;
         switch (select.dataset.type) {
             case "sectionGranularity":
-                if (options.section === "study") { options.studyGranularity = select.value as TStatisticsGranularity; }
-                else { options.durabilityGranularity = select.value as TStatisticsGranularity; }
+                if (options.section === "study") {
+                    options.studyGranularity = select.value as TStatisticsGranularity;
+                    options.manualStudyGranularity = true;
+                } else {
+                    options.durabilityGranularity = select.value as TStatisticsGranularity;
+                }
                 break;
             case "studyMode": options.studyMode = select.value === "activity" ? "activity" : "ratings"; break;
             case "forecastDays": options.forecastDays = Number(select.value); break;
@@ -331,9 +338,30 @@ ${note ? `<p class="card__stats-note ft__on-surface">${escapeHtml(note)}</p>` : 
             if (active()) { openTabButton.disabled = false; }
         }
     }, listener);
+    // 隐藏的页签仍挂在文档中。复习期间只记下变更，切回时刷新一次，分屏可见的页签继续实时更新。
+    let visible = true;
+    const refreshReviews = () => {
+        if (!reviewDirty || !visible || root.ownerDocument.hidden || !active()) { return; }
+        if (!root.getClientRects().length) {
+            // 布局已隐藏，观察回调还未到达。重新观察可避免快速切回时漏掉一次刷新。
+            visible = false;
+            visibility.unobserve(root);
+            visibility.observe(root);
+            return;
+        }
+        void load();
+    };
+    const visibility = new IntersectionObserver((entries) => {
+        visible = entries[entries.length - 1].isIntersecting;
+        refreshReviews();
+    });
+    visibility.observe(root);
+    lifetime.signal.addEventListener("abort", () => visibility.disconnect(), {once: true});
+    root.ownerDocument.addEventListener("visibilitychange", refreshReviews, listener);
     onFlashcardV2ReviewChange(() => {
         clearTimeout(reviewTimer);
-        reviewTimer = setTimeout(() => void load(), 250);
+        reviewDirty = true;
+        reviewTimer = setTimeout(refreshReviews, 250);
     }, lifetime.signal);
     void getDecks(lifetime.signal).then(decks => {
         if (!active()) { return; }

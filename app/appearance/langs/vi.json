@@ -1,4 +1,12 @@
 {
+	"tagReference": "Tham chiếu thẻ",
+	"skipExitSyncTip": "Nếu bỏ qua đồng bộ, các thay đổi chưa đồng bộ sẽ chỉ được lưu trên thiết bị này",
+	"flashcardBatchRemoveSources": "Gỡ các nguồn",
+	"flashcardBatchPurgeSources": "Xóa vĩnh viễn các nguồn",
+	"flashcardBatchRemoveSourcesTip": "Khi gỡ ${sources} nguồn, toàn bộ ${cards} thẻ của các nguồn này, kể cả thẻ không được chọn, sẽ bị loại khỏi lượt ôn tập. Khi khôi phục nguồn, lịch và ${reviews} bản ghi ôn tập sẽ được giữ lại",
+	"flashcardBatchPurgeSourcesTip": "Xóa vĩnh viễn ${sources} nguồn, toàn bộ ${cards} thẻ liên quan, kể cả thẻ không được chọn, lịch và ${reviews} bản ghi ôn tập? Ghi chú, nhật ký đồng bộ và bản sao lưu vẫn được giữ lại. Không thể hoàn tác",
+	"remoteIframeOrigins": "Trang web được phép nhúng trong iframe",
+	"remoteIframeOriginsTip": "Nhập các địa chỉ HTTPS bên ngoài không có đường dẫn, phân cách bằng dấu phẩy. Các trang này có thể nhận địa chỉ IP của bạn khi mở ghi chú. Để trống để chặn tất cả",
 	"flashcardPurgeSource": "Xóa vĩnh viễn nguồn thẻ",
 	"flashcardPurgeSourceTip": "Nguồn này, tất cả thẻ của nguồn (${cards}), lịch ôn tập và các bản ghi ôn tập (${reviews}) sẽ bị xóa vĩnh viễn. Ghi chú gốc, nhật ký đồng bộ và bản sao lưu sẽ được giữ lại. Không thể hoàn tác thao tác này",
 	"flashcardCleanupNoReviewState": "Thiếu trạng thái ôn tập",
@@ -960,7 +968,6 @@
 	"docTreeBatchSize": "Số tài liệu tải mỗi lượt trong cây tài liệu",
 	"docTreeBatchSizeTip": "Số tài liệu được tải mỗi lượt trong cây tài liệu. Cuộn tiếp để xem toàn bộ tài liệu",
 	"skipExitSync": "Bỏ qua đồng bộ và thoát",
-	"skipExitSyncConfirm": "Chưa đồng bộ xong. Bỏ qua lượt đồng bộ này và thoát? Các thay đổi chưa đồng bộ vẫn được giữ trên thiết bị này",
 	"automationCollectionReference": "Đích tham chiếu",
 	"automationCollectionReferenceTip": "Dán ID khối hoặc liên kết khối. Chỉ thu thập tham chiếu đến các khối nội dung và nhóm chúng theo quy tắc của liên kết ngược. Nếu đích là tài liệu, sẽ tính các khối bên trong tài liệu đó, trừ tài liệu con",
 	"newItemTemplateOpenAfterCreate": "Mở mục sau khi tạo",
@@ -4160,7 +4167,7 @@
 		"153": "Tệp đã tải xuống: %d, phần dữ liệu: %d, byte đã nhận: %s",
 		"154": "Chỉ có thể lưu tối đa 12 bản chụp nhanh trên đám mây",
 		"155": "Thư mục đồng bộ đám mây đã được đặt lại thành [main]",
-		"156": "Không thể xác thực mật khẩu khóa màn hình. Hãy mở lại ứng dụng hoặc chọn <button type=\"button\" class=\"b3-button b3-button--white\" onclick=\"window.location.reload()\">Tải lại</button>.",
+		"156": "Không thể xác thực mật khẩu khóa màn hình. Hãy mở lại ứng dụng hoặc chọn <button type=\"button\" class=\"b3-button b3-button--white\" data-type=\"reload-window\">Tải lại</button>.",
 		"157": "Không nhận dạng được khóa. Hãy kiểm tra chuỗi khóa đã sao chép.",
 		"158": "Đang lập chỉ mục kho dữ liệu: quét dữ liệu %s",
 		"159": "Đang lập chỉ mục kho dữ liệu: lấy tệp mới nhất %v/%v",
@@ -4515,6 +4522,7 @@
 		"509": "Đang xác minh bản ghi tệp từ các phiên bản trước %v/%v",
 		"510": "Không thể xác minh dữ liệu đồng bộ",
 		"511": "Quá nhiều yêu cầu. Hãy thử lại sau hoặc giảm số yêu cầu đồng thời",
-		"512": "Các tệp sổ tay đã thay đổi trong khi kiểm tra thẻ ghi nhớ. Vui lòng thử lại"
+		"512": "Các tệp sổ tay đã thay đổi trong khi kiểm tra thẻ ghi nhớ. Vui lòng thử lại",
+		"513": "Không thể lưu một số phiên bản cũ vào lịch sử cục bộ vì thiếu dữ liệu trên đám mây"
 	}
 }

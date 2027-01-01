@@ -29,10 +29,6 @@ func (recovery *attributeViewHistoryRecovery) writeBoxDocTitleName(tree *parse.T
 	if err != nil {
 		return "", err
 	}
-	if _, err = recovery.remember(&documentSourceFile{Box: tree.Box, Path: tree.Path,
-		Before: bytes.Clone(source), After: bytes.Clone(source)}); err != nil {
-		return "", err
-	}
 	file := &documentSourceFile{Kind: "notebook", Box: tree.Box, Path: "/.siyuan/conf.json"}
 	filename, err := file.filename()
 	if err != nil {
@@ -75,6 +71,12 @@ func (recovery *attributeViewHistoryRecovery) writeBoxDocTitleName(tree *parse.T
 		if after, err = json.MarshalIndent(fields, "", "  "); err != nil {
 			return "", err
 		}
+	}
+	recovery.writes.Lock()
+	defer recovery.writes.Unlock()
+	if _, err = recovery.remember(&documentSourceFile{Box: tree.Box, Path: tree.Path,
+		Before: bytes.Clone(source), After: bytes.Clone(source)}); err != nil {
+		return "", err
 	}
 	file.Before, file.After = bytes.Clone(before), bytes.Clone(before)
 	if file, err = recovery.remember(file); err != nil {

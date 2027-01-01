@@ -53,6 +53,15 @@ if (!process.versions.electron) {
         }
     });
 
+    test("remote iframe support preserves third-party framing restrictions", () => {
+        const filter = createResponseHeaderFilter({mode: "remote", origin: "https://kernel.example",
+            allowedIframeOrigins: ["https://player.example"]});
+        const headers = {"Content-Security-Policy": ["frame-ancestors 'none'"], "X-Frame-Options": ["DENY"]};
+        filter({url: "https://player.example/embed", responseHeaders: {...headers}}, result => {
+            assert.deepEqual(result.responseHeaders, headers);
+        });
+    });
+
     test("cross-site iframe scripts and fetches load in main and detached Electron windows", async () => {
         const profile = fs.mkdtempSync(path.join(os.tmpdir(), "siyuan-iframe-cors-"));
         const env = {...process.env};
@@ -75,6 +84,73 @@ if (!process.versions.electron) {
     app.setPath("userData", process.argv[2]);
     app.disableHardwareAcceleration();
     app.on("window-all-closed", () => {});
+
+    // 使用真实的远端窗口策略和协议处理器。仅模拟网络响应，不依赖外部播放器或证书。
+    const checkRemoteFrames = async () => {
+        const {net} = require("electron");
+        const {EventEmitter} = require("node:events");
+        const {paths} = require("../shared/runtime");
+        const {createRemoteKernelTarget} = require("./remoteKernel");
+        const {getRemoteSession} = require("./connectionManager");
+        const {installRemoteFrontendProtocol} = require("./remoteProtocol");
+        const {kernelWindowPreferences} = require("../window/windowPreferences");
+        const {rememberWindowKernelTarget} = require("../window/windowLifecycle");
+        const target = createRemoteKernelTarget("https://notes.example", ["--allowed-iframe-origins=https://player.example"]);
+        const session = getRemoteSession(target);
+        const fetched = [];
+        paths.appDir = process.argv[2];
+        paths.appVer = "1.0.0";
+        const dir = path.join(paths.appDir, "stage/build/app");
+        fs.mkdirSync(dir, {recursive: true});
+        for (const page of ["index.html", "window.html", "settings.html"]) {
+            fs.writeFileSync(path.join(dir, page), '<!doctype html><iframe src="https://player.example/embed"></iframe>' +
+                '<iframe src="https://other.example/embed"></iframe><iframe src="https://player.example/deny"></iframe>');
+        }
+        const request = net.request.bind(net);
+        net.request = options => {
+            if (!options.url?.startsWith(target.origin + "/")) {
+                return request(options);
+            }
+            const probe = new EventEmitter();
+            probe.abort = () => {};
+            probe.end = () => setImmediate(() => probe.emit("response", Object.assign(new EventEmitter(), {statusCode: 200})));
+            return probe;
+        };
+        session.fetch = async (input, options) => {
+            if (typeof input === "string") {
+                return Response.json({code: 0, data: paths.appVer});
+            }
+            fetched.push(input.url);
+            if (input.url === "https://static.example/player.js") {
+                return new Response('document.title = "ready";', {headers: {"Content-Type": "application/javascript"}});
+            }
+            assert.equal(options.credentials, "omit");
+            return new Response('<script src="https://static.example/player.js"></script>', {headers: {
+                "Content-Type": "text/html", ...(input.url.endsWith("/deny") ? {"X-Frame-Options": "DENY"} : {}),
+            }});
+        };
+        installRemoteFrontendProtocol(target);
+        const win = new BrowserWindow({show: false, webPreferences: kernelWindowPreferences(target, getRemoteSession)});
+        try {
+            rememberWindowKernelTarget(win, target);
+            installResponseHeaders(win, target);
+            for (const page of ["", "window.html", "settings.html"]) {
+                fetched.length = 0;
+                await win.loadURL(target.origin + "/stage/build/app/" + page);
+                if (page === "settings.html") {
+                    assert.deepEqual(fetched, []);
+                    continue;
+                }
+                assert.deepEqual(fetched.sort(), ["https://player.example/deny", "https://player.example/embed", "https://static.example/player.js"]);
+                const frame = win.webContents.mainFrame.frames.find(item => item.url === "https://player.example/embed");
+                assert.ok(frame);
+                assert.deepEqual(await frame.executeJavaScript("[document.title, typeof require]"), ["ready", "undefined"]);
+            }
+        } finally {
+            net.request = request;
+            win.destroy();
+        }
+    };
 
     app.whenReady().then(async () => {
         const windows = [];
@@ -137,6 +213,7 @@ if (!process.versions.electron) {
             assert.ok(requests.some(request => request.method === "OPTIONS"));
             assert.equal(requests.filter(request => request.method === "GET").length, 2);
             assert.ok(requests.every(request => request.origin === frameOrigin));
+            await checkRemoteFrames();
         } catch (error) {
             console.error(error);
             exitCode = 1;

@@ -1,10 +1,8 @@
-import {Dialog} from "./index";
 import {AdaptiveDialog} from "./adaptiveDialog";
 import {fetchSyncPost} from "../util/fetch";
 import {withFetchTimeout} from "../util/fetchTimeout";
 import {escapeHtml} from "../util/escape";
 import {progressLoading} from "./progress";
-import {confirmDialog} from "./confirmDialog";
 import {sanitizeKernelHTML} from "../util/hostCapabilities";
 import {isMobile} from "../util/functions";
 
@@ -38,40 +36,26 @@ export const requestSystemExit = (options: {
     const languages = window.siyuan.languages;
     const progressID = "exitProgress";
     const controller = new AbortController();
-    let skipSync = false;
     let settled = false;
-    let confirmation: Dialog;
     progressLoading({code: 1, msg: languages.exitWaiting}, progressID);
     const timer = options.force ? undefined : window.setTimeout(() => {
         progressLoading({code: 1, msg: languages.exitWaiting}, progressID, {
             label: languages.skipExitSync,
+            description: languages.skipExitSyncTip,
+            dismissOnClick: true,
             callback: () => {
-                if (settled || skipSync || confirmation) {
-                    return;
+                if (!settled) {
+                    controller.abort();
                 }
-                confirmation = confirmDialog({
-                    titleIcon: "iconCloud",
-                    title: languages.sync,
-                    text: escapeHtml(languages.skipExitSyncConfirm),
-                    confirm: () => {
-                        if (!settled) {
-                            skipSync = true;
-                            controller.abort();
-                        }
-                    },
-                    cancel: () => { confirmation = undefined; },
-                    confirmLabel: languages.skipExitSync,
-                });
             },
         });
     }, 12000);
     // 等待退出时阻止输入，避免遮罩下仍有编辑器保留焦点并接收修改。
     const blockInput = (event: Event) => {
-        if (confirmation?.element.contains(event.target as Node)) {
-            return;
-        }
         if ((event.target as HTMLElement)?.closest?.("#exitProgress button")) {
-            if (event.type === "keydown" && (event as KeyboardEvent).key === "Tab") {
+            // 按钮出现时会自动获得焦点，防止按住回车时意外跳过同步。
+            const {key, repeat} = event as KeyboardEvent;
+            if (event.type === "keydown" && (key === "Tab" || (key === "Enter" && repeat))) {
                 event.preventDefault();
             }
             return;
@@ -88,12 +72,14 @@ export const requestSystemExit = (options: {
         try {
             response = await sendExit(controller.signal);
         } catch (error) {
-            if (!skipSync) {
+            if (!controller.signal.aborted) {
                 throw error;
             }
         }
-        if (skipSync && response?.code !== 0) {
+        if (controller.signal.aborted && response?.code !== 0) {
             // 先取消原请求的同步，再由内核等待仓库收尾并完成退出清理。
+            document.querySelector('#exitProgress [data-type="status-message"]')?.remove();
+            progressLoading({code: 1, msg: languages.exitWaiting}, progressID);
             options = {...options, force: true, execInstallPkg: options.execInstallPkg ?? 1};
             response = await sendExit();
         }
@@ -131,7 +117,6 @@ export const requestSystemExit = (options: {
     }).finally(() => {
         settled = true;
         window.clearTimeout(timer);
-        confirmation?.destroy();
         inputEvents.forEach(type => window.removeEventListener(type, blockInput, true));
         pendingExit = undefined;
     }).then(response => {

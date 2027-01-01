@@ -160,6 +160,11 @@ const isTableFitWidth = (node: Element) => node?.getAttribute(Constants.CUSTOM_S
 
 const isPrimaryModifier = (event: MouseEvent | KeyboardEvent) => isMac() ? event.metaKey : event.ctrlKey;
 
+// 编辑菜单中的插入数量时保留表格选区，但按键和剪贴板事件应交给输入框处理。
+const isMenuInput = (target: EventTarget) => target instanceof HTMLElement &&
+    document.getElementById("commonMenu")?.contains(target) &&
+    (target.matches("input, textarea, select") || target.isContentEditable);
+
 const getRangeIndexes = (start: number, end: number) => {
     const indexes: number[] = [];
     for (let index = Math.min(start, end); index <= Math.max(start, end); index++) {
@@ -997,7 +1002,7 @@ export class TableControl {
             this.openMenu(event.clientX, event.clientY);
         }, {capture: true, signal});
         document.addEventListener("keydown", event => {
-            if (!this.selection || this.protyle.disabled) {
+            if (!this.selection || this.protyle.disabled || isMenuInput(event.target)) {
                 return;
             }
             if (this.handleTableHotkey(event)) {
@@ -1061,7 +1066,7 @@ export class TableControl {
             this.clear();
         }, {capture: true, signal});
         document.addEventListener("copy", event => {
-            if (!this.selection || this.bypassClipboardEvent) {
+            if (!this.selection || this.bypassClipboardEvent || isMenuInput(event.target)) {
                 return;
             }
             this.writeClipboard(event);
@@ -1069,7 +1074,7 @@ export class TableControl {
             event.stopImmediatePropagation();
         }, {capture: true, signal});
         document.addEventListener("cut", event => {
-            if (!this.selection || this.bypassClipboardEvent) {
+            if (!this.selection || this.bypassClipboardEvent || isMenuInput(event.target)) {
                 return;
             }
             event.preventDefault();
@@ -1081,8 +1086,8 @@ export class TableControl {
                 this.deleteSelection(true);
             }
         }, {capture: true, signal});
-        document.addEventListener("paste", () => {
-            if (!this.selection || this.protyle.disabled) {
+        document.addEventListener("paste", event => {
+            if (!this.selection || this.protyle.disabled || isMenuInput(event.target)) {
                 return;
             }
             const cell = this.getSelectedCells()[0];

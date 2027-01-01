@@ -728,7 +728,8 @@ func GetAttributeViewContent(avID string) (content string) {
 }
 
 func GetAttributeViewContentByPath(avJSONPath string) (content string) {
-	attrView, err := parseAttributeViewByPathInBoxWithOptions(avJSONPath, avBoxIDFromPath(avJSONPath), false)
+	// 历史快照不能读取或填充实时数据库缓存，否则同 ID 的旧数据会污染实时读取及保存。
+	attrView, err := parseAttributeViewContentSnapshot(avJSONPath)
 	if err != nil {
 		logging.LogErrorf("parse attribute view [%s] failed: %s", avJSONPath, err)
 		return
@@ -737,6 +738,30 @@ func GetAttributeViewContentByPath(avJSONPath string) (content string) {
 		return
 	}
 	return formatAttributeViewContent(attrView, nil)
+}
+
+// parseAttributeViewContentSnapshot 按给定路径读取快照，不复用数据库 ID 的实时缓存。
+func parseAttributeViewContentSnapshot(avJSONPath string) (*AttributeView, error) {
+	boxID := avBoxIDFromPath(avJSONPath)
+	release, err := holdAVBoxReadLock(boxID)
+	if err != nil {
+		return nil, err
+	}
+	defer release()
+	data, err := filelock.ReadFile(avJSONPath)
+	if err != nil {
+		return nil, err
+	}
+	avID := strings.TrimSuffix(filepath.Base(avJSONPath), filepath.Ext(avJSONPath))
+	if boxID != "" {
+		data, err = decryptAVDataLocked(boxID, avID, data)
+		if err != nil {
+			return nil, err
+		}
+	} else if util.IsCiphertext(data) {
+		return nil, nil
+	}
+	return ParseAttributeViewData(avID, data)
 }
 
 func (av *AttributeView) PrimaryItemIDs() map[string]struct{} {
@@ -1167,7 +1192,21 @@ func saveAttributeView(av *AttributeView, original []byte) (err error) {
 		// 加密笔记本的首次创建由 handler 层通过 SetAVBoxID 预设路径
 		avJSONPath = GetAttributeViewDataPath(av.ID)
 	}
-	if value, recorded := sourceWriteRecorders.Load(avBoxID + "/" + av.ID); recorded && value.(*sourceWriteRecord).active() {
+	// 保存通知会重新读取数据库并刷新引用索引，先释放事务记录锁。
+	notify := false
+	defer func() {
+		if notify {
+			NotifyAttributeViewSaved(av.ID, avBoxID)
+		}
+	}()
+	recorder, err := lockSourceWrite(&sourceWriteRecorders, avBoxID+"/"+av.ID)
+	if err != nil {
+		return err
+	}
+	if recorder != nil {
+		defer recorder.scope.Unlock()
+	}
+	if recorder != nil && (recorder.active == nil || recorder.active()) {
 		before, readErr := filelock.ReadFile(avJSONPath)
 		if os.IsNotExist(readErr) {
 			before, readErr = nil, nil
@@ -1191,7 +1230,7 @@ func saveAttributeView(av *AttributeView, original []byte) (err error) {
 			if readErr != nil {
 				return readErr
 			}
-			if value.(*sourceWriteRecord).recovery {
+			if recorder.recovery {
 				_, readErr = ParseAttributeViewRecoveryData(av.ID, plain)
 			} else {
 				_, readErr = ParseAttributeViewData(av.ID, plain)
@@ -1206,7 +1245,7 @@ func saveAttributeView(av *AttributeView, original []byte) (err error) {
 				return err
 			}
 		}
-		if err = value.(*sourceWriteRecord).record(avBoxID, before, writeData); err != nil {
+		if err = recorder.record(avBoxID, before, writeData); err != nil {
 			return err
 		}
 		if err = os.MkdirAll(filepath.Dir(avJSONPath), 0755); err != nil {
@@ -1216,7 +1255,7 @@ func saveAttributeView(av *AttributeView, original []byte) (err error) {
 			return err
 		}
 		cacheAttributeViewData(av, avBoxID, data)
-		NotifyAttributeViewSaved(av.ID, avBoxID)
+		notify = true
 		return nil
 	}
 	if original != nil {
@@ -1227,7 +1266,7 @@ func saveAttributeView(av *AttributeView, original []byte) (err error) {
 			return err
 		}
 		cacheAttributeViewData(av, avBoxID, data)
-		NotifyAttributeViewSaved(av.ID, avBoxID)
+		notify = true
 		return nil
 	}
 	if cachedData, version, ok := cache.GetAVDataWithVersionInBox(av.ID, avBoxID); ok {
@@ -1276,7 +1315,7 @@ func saveAttributeView(av *AttributeView, original []byte) (err error) {
 	}
 
 	cacheAttributeViewData(av, avBoxID, data)
-	NotifyAttributeViewSaved(av.ID, avBoxID)
+	notify = true
 
 	if util.ExceedLargeFileWarningSize(len(data)) {
 		msg := fmt.Sprintf(util.Langs[util.Lang][268], av.Name+" "+filepath.Base(avJSONPath), util.LargeFileWarningSize.Load())

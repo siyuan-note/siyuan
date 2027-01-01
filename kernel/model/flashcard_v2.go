@@ -282,17 +282,19 @@ func refreshFlashcardV2ReviewMetadata(ctx context.Context, store *flashcardv2.St
 	if err != nil {
 		return err
 	}
-	if len(previous) > 0 {
-		ids := make([]string, len(previous))
-		for i, block := range previous {
-			ids[i] = block.BlockID
-		}
-		current, _ := readFlashcardV2BlockMetadata(ids, ids)
-		if slices.Equal(current, previous) {
-			return nil
-		}
+	if len(previous) > 0 && flashcardV2BlockMetadataUnchanged(previous) {
+		return nil
 	}
 	return refreshFlashcardV2BlockMetadata(ctx, store, cardID != "")
+}
+
+func flashcardV2BlockMetadataUnchanged(previous []flashcardv2.BlockMetadata) bool {
+	ids := make([]string, len(previous))
+	for i, block := range previous {
+		ids[i] = block.BlockID
+	}
+	current, _ := readFlashcardV2BlockMetadata(ids, ids)
+	return slices.Equal(current, previous)
 }
 
 func closeFlashcardV2Store() {
@@ -928,6 +930,15 @@ func ManageFlashcardV2SourceLifecycle(ctx context.Context,
 	return store.ManageSourceLifecycle(ctx, request)
 }
 
+// ManageFlashcardV2Sources 与单卡源移除和永久删除使用相同的写权限，不读取原文块。
+func ManageFlashcardV2Sources(ctx context.Context, request flashcardv2.SourceBatchRequest) (flashcardv2.SourceBatchResult, error) {
+	store, err := requireFlashcardV2Store(ctx, true)
+	if err != nil {
+		return flashcardv2.SourceBatchResult{}, err
+	}
+	return store.ManageSources(ctx, request)
+}
+
 // ListFlashcardV2Conflicts 返回未解决冲突，可限定到指定复习集。
 func ListFlashcardV2Conflicts(ctx context.Context, limit int, reviewSetID string) ([]flashcardv2.EntityConflictGroup, error) {
 	store, err := requireFlashcardV2Store(ctx, false)
@@ -1068,6 +1079,21 @@ func validateFlashcardV2Sources(ctx context.Context, store *flashcardv2.Store, s
 	return missingFields, nil
 }
 
+// 全局普通复习只需核对可能入队的到期卡。引用变化或不完整时仍需协调卡源，不能用局部结果覆盖完整索引。
+func refreshFlashcardV2SessionMetadata(ctx context.Context, store *flashcardv2.Store, request flashcardv2.StudyQueueRequest) error {
+	if request.Query == nil && request.CardIDs == nil && request.ReviewSetID == "" && len(request.ReviewSetIDs) == 0 &&
+		(request.ReviewMode == "" || request.ReviewMode == "normal") {
+		previous, err := store.Projection().DueReviewBlockMetadata(ctx, request.Now)
+		if err != nil {
+			return err
+		}
+		if previous != nil && (len(previous) == 0 || flashcardV2BlockMetadataUnchanged(previous)) {
+			return nil
+		}
+	}
+	return refreshFlashcardV2BlockMetadata(ctx, store, true)
+}
+
 // StartFlashcardV2Session 启动复习集或临时查询会话。
 func StartFlashcardV2Session(ctx context.Context,
 	request flashcardv2.StudyQueueRequest) (flashcardv2.StudyQueueResult, error) {
@@ -1080,7 +1106,7 @@ func StartFlashcardV2Session(ctx context.Context,
 	if err != nil {
 		return flashcardv2.StudyQueueResult{}, err
 	}
-	if err = refreshFlashcardV2BlockMetadata(ctx, store, true); err != nil {
+	if err = refreshFlashcardV2SessionMetadata(ctx, store, request); err != nil {
 		return flashcardv2.StudyQueueResult{}, err
 	}
 	request.ValidateCardIDs = func(validationContext context.Context, cardIDs []string) error {
@@ -1310,21 +1336,17 @@ func validateFlashcardV2CardIDs(ctx context.Context, store *flashcardv2.Store, c
 
 func validateFlashcardV2SearchResults(ctx context.Context, store *flashcardv2.Store,
 	results []flashcardv2.CardSearchResult) error {
-	validatedSources := map[string]struct{}{}
-	for _, result := range results {
-		if result.Card.GenerationStatus != flashcardv2.GenerationActive {
-			continue
+	seen := make(map[string]bool)
+	var sources []string
+	for i := range results {
+		card := &results[i].Card
+		if card.GenerationStatus == flashcardv2.GenerationActive && !seen[card.SourceID] {
+			seen[card.SourceID] = true
+			sources = append(sources, card.SourceID)
 		}
-		sourceID := result.Card.SourceID
-		if _, validated := validatedSources[sourceID]; validated {
-			continue
-		}
-		if err := validateFlashcardV2Source(ctx, store, sourceID); err != nil {
-			return err
-		}
-		validatedSources[sourceID] = struct{}{}
 	}
-	return nil
+	_, err := validateFlashcardV2Sources(ctx, store, sources)
+	return err
 }
 
 // UpdateFlashcardV2SessionCard 更新会话跳过或展示状态。

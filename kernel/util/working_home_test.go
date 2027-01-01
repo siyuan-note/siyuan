@@ -172,6 +172,11 @@ func TestBootHomeDirProcess(t *testing.T) {
 	}
 	BootWithFlags(*workspace, *wd, "0", "false", "", "", "prod", false, false, false, false, *fixedPort)
 	defer UnlockWorkspace()
+	if os.Getenv("SIYUAN_TEST_KERNEL_CRASH") == "1" {
+		// 独立协程中的未捕获异常不经过 testing 的恢复逻辑。
+		go func() { panic("test kernel crash") }()
+		select {}
+	}
 	fmt.Printf("FIXED_PORT=%t\n", FixedPortEnabled)
 	if LocalDir != filepath.Join(WorkspaceDir, "local") {
 		t.Fatalf("unexpected local directory: %q", LocalDir)

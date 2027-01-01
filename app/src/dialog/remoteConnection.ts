@@ -16,7 +16,7 @@ export const openRemoteConnection = (initialOrigin = "") => {
     let checked = false;
     let authenticated = false;
     let initialized = false;
-    let history: {origin: string, trustRemoteExtensions: boolean, trustRemoteJSEmbeds: boolean, trustRemoteAppLinks: boolean}[] = [];
+    let history: {origin: string, trustRemoteExtensions: boolean, trustRemoteJSEmbeds: boolean, trustRemoteAppLinks: boolean, allowedIframeOrigins: string[]}[] = [];
     const dialog = new Dialog({
         titleIcon: "iconGlobe",
         title: escapeHtml(languages.connectRemoteKernel),
@@ -41,6 +41,19 @@ export const openRemoteConnection = (initialOrigin = "") => {
         <label class="fn__flex"><input data-field="appLinks" type="checkbox" class="b3-switch fn__flex-center"><span class="fn__space"></span>${escapeHtml(languages.trustRemoteAppLinks)}</label>
         <div class="fn__hr"></div>
         <div class="ft__on-surface">${escapeHtml(languages.trustRemoteAppLinksTip)}</div>
+        <div class="fn__hr"></div>
+        <details data-field="iframeOptions">
+            <summary>
+                <svg class="b3-list-item__arrow" aria-hidden="true"><use xlink:href="#iconRight"></use></svg>
+                <span>${escapeHtml(languages.remoteIframeOrigins)}</span>
+            </summary>
+            <div class="fn__hr"></div>
+            <div id="remoteIframeTip" class="ft__on-surface">${escapeHtml(languages.remoteIframeOriginsTip)}</div>
+            <div class="fn__hr"></div>
+            <input data-field="iframes" class="b3-text-field fn__block" type="text" dir="ltr" spellcheck="false" autocomplete="off"
+                   aria-label="${escapeAttr(escapeHtml(languages.remoteIframeOrigins))}" aria-describedby="remoteIframeTip"
+                   placeholder="https://www.youtube.com, https://player.vimeo.com">
+        </details>
         <div data-field="auth" class="fn__none">
             <div class="fn__hr"></div>
             <input data-field="authCode" class="b3-text-field fn__block" type="password" autocomplete="current-password">
@@ -86,6 +99,7 @@ export const openRemoteConnection = (initialOrigin = "") => {
     const trust = field<HTMLInputElement>("trust");
     const embeds = field<HTMLInputElement>("embeds");
     const appLinks = field<HTMLInputElement>("appLinks");
+    const iframes = field<HTMLInputElement>("iframes");
     const selectedOrigin = () => {
         try {
             return new URL(origin.value.trim()).origin;
@@ -99,6 +113,8 @@ export const openRemoteConnection = (initialOrigin = "") => {
         trust.checked = entry?.trustRemoteExtensions === true;
         embeds.checked = entry?.trustRemoteJSEmbeds === true;
         appLinks.checked = entry?.trustRemoteAppLinks === true;
+        iframes.value = (entry?.allowedIframeOrigins || []).join(", ");
+        field<HTMLDetailsElement>("iframeOptions").open = !!iframes.value;
     };
     const form = dialog.element.querySelector("form");
     const message = (value = "", error = true) => {
@@ -192,6 +208,17 @@ export const openRemoteConnection = (initialOrigin = "") => {
                 });
                 return trustLabel;
             });
+            const edit = document.createElement("button");
+            edit.className = "b3-button b3-button--outline";
+            edit.textContent = languages.edit;
+            edit.addEventListener("click", () => {
+                reset();
+                origin.value = entry.origin;
+                restoreTrust();
+                origin.focus();
+            });
+            const space = document.createElement("span");
+            space.className = "fn__space";
             const remove = document.createElement("button");
             remove.className = "b3-button b3-button--outline";
             remove.textContent = languages.remove;
@@ -214,7 +241,7 @@ export const openRemoteConnection = (initialOrigin = "") => {
                     }
                 }
             });
-            row.append(open, remove);
+            row.append(open, edit, space, remove);
             field("history").append(row, ...labels);
         });
     };
@@ -228,6 +255,8 @@ export const openRemoteConnection = (initialOrigin = "") => {
         const trustRemoteExtensions = trust.checked;
         const trustRemoteJSEmbeds = embeds.checked;
         const trustRemoteAppLinks = appLinks.checked;
+        const sites = iframes.value.trim();
+        const allowedIframeOrigins = sites ? sites.split(",") : [];
         connect.disabled = true;
         message(languages.checkingRemoteKernel, false);
         try {
@@ -249,7 +278,7 @@ export const openRemoteConnection = (initialOrigin = "") => {
                 authenticated = result.authenticated;
             }
             if (authenticated) {
-                const opened = await invoke("open", {origin: address, trustRemoteExtensions, trustRemoteJSEmbeds, trustRemoteAppLinks});
+                const opened = await invoke("open", {origin: address, trustRemoteExtensions, trustRemoteJSEmbeds, trustRemoteAppLinks, allowedIframeOrigins});
                 if (!closed && sequence === requestSequence) {
                     message(opened.error || languages.switchConnectionRestartTip, !!opened.error);
                 }
@@ -281,10 +310,11 @@ export const openRemoteConnection = (initialOrigin = "") => {
     trust.addEventListener("change", reset);
     embeds.addEventListener("change", reset);
     appLinks.addEventListener("change", reset);
+    iframes.addEventListener("input", reset);
     field("cancel").addEventListener("click", () => dialog.destroy());
     field("refreshCaptcha").addEventListener("click", refreshCaptcha);
     connect.addEventListener("click", () => form.requestSubmit());
-    [origin, authCode, captcha].forEach(input => dialog.bindInput(input, () => form.requestSubmit()));
+    [origin, iframes, authCode, captcha].forEach(input => dialog.bindInput(input, () => form.requestSubmit()));
     origin.value = initialOrigin;
     origin.focus();
     void invoke("init", {dialog: true, lang: window.siyuan.config.lang, origin: initialOrigin}).then(result => {

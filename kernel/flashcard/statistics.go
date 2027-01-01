@@ -14,6 +14,7 @@ import (
 	"sort"
 	"strings"
 	"time"
+	_ "time/tzdata"
 )
 
 const maxStatisticsFutureDays = 3650
@@ -37,8 +38,10 @@ type StatisticsRequest struct {
 	Now                   int64            `json:"now"`
 	Bucket                StatisticsBucket `json:"bucket"`
 	TimezoneOffsetMinutes int              `json:"timezoneOffsetMinutes"`
+	TimeZone              string           `json:"timeZone,omitempty"`
 	FutureDays            int              `json:"futureDays"`
 	Dashboard             bool             `json:"dashboard,omitempty"`
+	CompactDurability     bool             `json:"compactDurability,omitempty"`
 	ActiveOnly            bool             `json:"activeOnly,omitempty"`
 
 	ValidateCards func(context.Context, []CardSearchResult) error `json:"-"`
@@ -162,8 +165,8 @@ func (projection *Projection) Statistics(ctx context.Context, request Statistics
 	}
 	from, to := request.From, request.To
 	if request.Dashboard {
-		today := startOfStatisticsDay(time.UnixMilli(request.Now).In(statisticsLocation(request.TimezoneOffsetMinutes)))
-		from = min(from, today.AddDate(0, -41, 1-today.Day()).UnixMilli())
+		today := startOfStatisticsDay(time.UnixMilli(request.Now).In(request.location()))
+		from = min(from, statisticsDashboardStart(today).UnixMilli())
 		from = max(0, from)
 		to = max(to, request.Now+1)
 	}
@@ -224,42 +227,41 @@ func normalizeStatisticsRequest(request StatisticsRequest) (StatisticsRequest, e
 }
 
 func (projection *Projection) resolveStatisticsScope(ctx context.Context, request StatisticsRequest) (
-	[]CardSearchResult, map[string]struct{}, string, error) {
+	[]CardSearchResult, []string, string, error) {
 	options := CardSearchOptions{Now: request.Now, IncludeInactive: !request.ActiveOnly, IncludeSuspended: true,
 		IncludeBuried: true, IncludePaused: true}
-	var current []CardSearchResult
-	var err error
 	scope := "global"
+	cardIDs := request.CardIDs
 	if request.ReviewSetID != "" {
 		scope = "reviewSet"
-		var cardIDs []string
+		var err error
 		cardIDs, err = projection.ReviewSetCardIDs(ctx, request.ReviewSetID, options)
 		if err != nil {
 			return nil, nil, "", err
 		}
-		requested := stringSet(cardIDs)
-		current, err = projection.SearchCards(ctx, request.Query, options)
-		current = filterCardSearchResults(current, requested)
 	} else if request.Query != nil {
 		scope = "query"
-		current, err = projection.SearchCards(ctx, request.Query, options)
-	} else if len(request.CardIDs) != 0 {
+	} else if len(cardIDs) != 0 {
 		scope = "cards"
-		requested := stringSet(request.CardIDs)
-		current, err = projection.SearchCards(ctx, nil, options)
-		current = filterCardSearchResults(current, requested)
-	} else {
-		current, err = projection.SearchCards(ctx, nil, options)
 	}
+	if scope == "reviewSet" || scope == "cards" {
+		// 空卡包也要保留范围条件，不能回退到全局历史。
+		ids, err := json.Marshal(cardIDs)
+		if err != nil {
+			return nil, nil, "", err
+		}
+		options.scopedCardIDsJSON = string(ids)
+	}
+	current, err := projection.statisticsCards(ctx, request.Query, options)
 	if err != nil {
 		return nil, nil, "", err
 	}
 	if scope == "global" && !request.ActiveOnly {
 		return current, nil, scope, nil
 	}
-	ids := make(map[string]struct{}, len(current))
-	for _, card := range current {
-		ids[card.Card.ID] = struct{}{}
+	ids := make([]string, len(current))
+	for i := range current {
+		ids[i] = current[i].Card.ID
 	}
 	return current, ids, scope, nil
 }
@@ -272,14 +274,40 @@ func stringSet(values []string) map[string]struct{} {
 	return ret
 }
 
-func filterCardSearchResults(results []CardSearchResult, ids map[string]struct{}) []CardSearchResult {
-	ret := make([]CardSearchResult, 0, len(ids))
-	for _, result := range results {
-		if _, found := ids[result.Card.ID]; found {
-			ret = append(ret, result)
-		}
+// 统计只需要卡片和排期的部分字段，筛选与管理查询共用同一组可用性、冲突和范围条件。
+func (projection *Projection) statisticsCards(ctx context.Context, query *QueryAST, options CardSearchOptions) ([]CardSearchResult, error) {
+	where, args, err := compileCardSearchFilter(query, options)
+	if err != nil {
+		return nil, err
 	}
-	return ret
+	statement := `SELECT c.id, c.source_id, c.created_at, ` + effectiveGenerationStatusSQL + `,
+		json_extract(ce.payload, '$.editLater') IS NOT NULL, ` + effectivePrioritySQL + ", " + effectivePresetSQL + `,
+		rs.state, rs.due, COALESCE(rs.last_review, 0), rs.stability, rs.difficulty, rs.scheduled_days, rs.reps,
+		rs.lapses, rs.suspended, COALESCE(rs.buried_until, 0) ` + cardSearchFromSQL +
+		" WHERE " + strings.Join(where, " AND ") + " ORDER BY c.id LIMIT ?"
+	args = append(args, maxCardSearchLimit)
+	rows, err := projection.db.QueryContext(ctx, statement, append([]any{EntityCard, EntityReviewState}, args...)...)
+	if err != nil {
+		return nil, fmt.Errorf("query flashcard statistics cards: %w", err)
+	}
+	defer rows.Close()
+	var cards []CardSearchResult
+	for rows.Next() {
+		var card CardSearchResult
+		var editLater bool
+		state := &card.ReviewState
+		if err = rows.Scan(&card.Card.ID, &card.Card.SourceID, &card.Card.CreatedAt, &card.Card.GenerationStatus,
+			&editLater, &card.EffectivePriority, &card.EffectivePresetID, &state.State, &state.Due, &state.LastReview,
+			&state.Stability, &state.Difficulty, &state.ScheduledDays, &state.Reps, &state.Lapses, &state.Suspended,
+			&state.BuriedUntil); err != nil {
+			return nil, fmt.Errorf("scan flashcard statistics card: %w", err)
+		}
+		if editLater {
+			card.Card.EditLater = &CardEditLater{}
+		}
+		cards = append(cards, card)
+	}
+	return cards, rows.Err()
 }
 
 func newStatisticsResult(request StatisticsRequest, scope string) StatisticsResult {
@@ -303,7 +331,7 @@ func newStatisticsResult(request StatisticsRequest, scope string) StatisticsResu
 }
 
 func (projection *Projection) collectCurrentStatistics(ctx context.Context, request StatisticsRequest,
-	current []CardSearchResult, scopeIDs map[string]struct{}, result *StatisticsResult) error {
+	current []CardSearchResult, scopeIDs []string, result *StatisticsResult) error {
 	result.Overview.CurrentCards = len(current)
 	if scopeIDs == nil {
 		if err := projection.db.QueryRowContext(ctx,
@@ -312,9 +340,9 @@ func (projection *Projection) collectCurrentStatistics(ctx context.Context, requ
 			return fmt.Errorf("count deleted flashcards: %w", err)
 		}
 	}
-	location := statisticsLocation(request.TimezoneOffsetMinutes)
+	location := request.location()
 	futureStart := startOfStatisticsDay(time.UnixMilli(request.Now).In(location))
-	futureEnd := futureStart.AddDate(0, 0, request.FutureDays)
+	futureEnd := shiftStatisticsDay(futureStart, request.FutureDays)
 	futureCounts := make(map[int64]int)
 	presetThresholds := map[string]int{}
 	for _, item := range current {
@@ -361,7 +389,7 @@ func (projection *Projection) collectCurrentStatistics(ctx context.Context, requ
 			futureCounts[startOfStatisticsDay(due).UnixMilli()]++
 		}
 	}
-	for day := futureStart; day.Before(futureEnd); day = day.AddDate(0, 0, 1) {
+	for day := futureStart; day.Before(futureEnd); day = shiftStatisticsDay(day, 1) {
 		start := day.UnixMilli()
 		result.FutureDue = append(result.FutureDue, StatisticsDuePoint{Start: start, Cards: futureCounts[start]})
 	}
@@ -372,10 +400,7 @@ const defaultLeechThreshold = 8
 
 func (projection *Projection) statisticsLeechThreshold(ctx context.Context, item CardSearchResult,
 	cache map[string]int) (int, error) {
-	presetID := item.Card.PresetOverrideID
-	if presetID == "" {
-		presetID = item.DefaultPresetID
-	}
+	presetID := item.EffectivePresetID
 	if presetID == "" {
 		return defaultLeechThreshold, nil
 	}
@@ -399,14 +424,30 @@ func (projection *Projection) statisticsLeechThreshold(ctx context.Context, item
 }
 
 func (projection *Projection) statisticsReviews(ctx context.Context, from, to int64,
-	scopeIDs map[string]struct{}) ([]statisticsReview, error) {
-	undone, err := projection.undoneReviewEventIDs(ctx, "")
-	if err != nil {
-		return nil, err
+	scopeIDs []string) ([]statisticsReview, error) {
+	if scopeIDs != nil && len(scopeIDs) == 0 {
+		return nil, nil
 	}
-	rows, err := projection.db.QueryContext(ctx, `SELECT event_id, card_id, kind, rating, reviewed_at, duration_ms,
-		review_mode, before_state, after_state
-		FROM review_events WHERE reviewed_at >= ? AND reviewed_at < ? ORDER BY reviewed_at, event_id`, from, to)
+	// 投影写入时已校验完整快照。统计仅读取分组、遗忘和稳定度计算所需的字段。
+	query := `SELECT card_id, kind, rating, reviewed_at, duration_ms, review_mode,
+        before_state IS NOT NULL, COALESCE(json_extract(before_state, '$.state'), ''),
+        COALESCE(json_extract(before_state, '$.lastReview'), 0), COALESCE(json_extract(before_state, '$.stability'), 0),
+        COALESCE(json_extract(before_state, '$.scheduledDays'), 0), COALESCE(json_extract(before_state, '$.reps'), 0),
+        COALESCE(json_extract(before_state, '$.lapses'), 0), after_state IS NOT NULL,
+        COALESCE(json_extract(after_state, '$.stability'), 0), COALESCE(json_extract(after_state, '$.reps'), 0),
+        COALESCE(json_extract(after_state, '$.lapses'), 0)
+        FROM review_events WHERE reviewed_at >= ? AND reviewed_at < ?
+        AND event_id NOT IN (SELECT COALESCE(json_extract(payload, '$.reviewEventID'), '') FROM events WHERE event_type = ?)`
+	args := []any{from, to, EventReviewUndone}
+	if scopeIDs != nil {
+		ids, err := json.Marshal(scopeIDs)
+		if err != nil {
+			return nil, err
+		}
+		query += " AND card_id IN (SELECT value FROM json_each(?))"
+		args = append(args, string(ids))
+	}
+	rows, err := projection.db.QueryContext(ctx, query+" ORDER BY reviewed_at, event_id", args...)
 	if err != nil {
 		return nil, fmt.Errorf("query flashcard statistics reviews: %w", err)
 	}
@@ -414,31 +455,18 @@ func (projection *Projection) statisticsReviews(ctx context.Context, from, to in
 	ret := make([]statisticsReview, 0)
 	for rows.Next() {
 		var review statisticsReview
-		var eventID string
-		var beforePayload, afterPayload []byte
-		if err = rows.Scan(&eventID, &review.CardID, &review.Kind, &review.Rating, &review.ReviewedAt, &review.DurationMS,
-			&review.ReviewMode, &beforePayload, &afterPayload); err != nil {
+		var before, after ReviewStateSnapshot
+		var hasBefore, hasAfter bool
+		if err = rows.Scan(&review.CardID, &review.Kind, &review.Rating, &review.ReviewedAt, &review.DurationMS,
+			&review.ReviewMode, &hasBefore, &before.State, &before.LastReview, &before.Stability, &before.ScheduledDays,
+			&before.Reps, &before.Lapses, &hasAfter, &after.Stability, &after.Reps, &after.Lapses); err != nil {
 			return nil, fmt.Errorf("scan flashcard statistics review: %w", err)
 		}
-		if _, found := undone[eventID]; found {
-			continue
+		if hasBefore {
+			review.Before = &before
 		}
-		if scopeIDs != nil {
-			if _, found := scopeIDs[review.CardID]; !found {
-				continue
-			}
-		}
-		if len(beforePayload) != 0 {
-			review.Before = &ReviewStateSnapshot{}
-			if err = decodeStrictJSON(beforePayload, review.Before); err != nil {
-				return nil, err
-			}
-		}
-		if len(afterPayload) != 0 {
-			review.After = &ReviewStateSnapshot{}
-			if err = decodeStrictJSON(afterPayload, review.After); err != nil {
-				return nil, err
-			}
+		if hasAfter {
+			review.After = &after
 		}
 		ret = append(ret, review)
 	}
@@ -449,7 +477,7 @@ func (projection *Projection) statisticsReviews(ctx context.Context, from, to in
 }
 
 func collectReviewStatistics(request StatisticsRequest, reviews []statisticsReview, result *StatisticsResult) {
-	location := statisticsLocation(request.TimezoneOffsetMinutes)
+	location := request.location()
 	uniqueCards := map[string]struct{}{}
 	series := map[int64]*statisticsAccumulator{}
 	retentionCorrect := 0
@@ -541,12 +569,33 @@ func collectReviewStatistics(request StatisticsRequest, reviews []statisticsRevi
 	}
 }
 
-func statisticsLocation(offsetMinutes int) *time.Location {
-	return time.FixedZone("flashcard-statistics", offsetMinutes*60)
+func (request StatisticsRequest) location() *time.Location {
+	if request.TimeZone != "" && request.TimeZone != "Local" {
+		if location, err := time.LoadLocation(request.TimeZone); err == nil {
+			return location
+		}
+	}
+	return time.FixedZone("flashcard-statistics", request.TimezoneOffsetMinutes*60)
 }
 
 func startOfStatisticsDay(value time.Time) time.Time {
-	return time.Date(value.Year(), value.Month(), value.Day(), 0, 0, 0, 0, value.Location())
+	start := time.Date(value.Year(), value.Month(), value.Day(), 0, 0, 0, 0, value.Location())
+	// 部分时区在午夜跳到 01:00，构造不存在的 00:00 可能得到前一天的 23:00。
+	if start.Day() != value.Day() {
+		_, next := start.ZoneBounds()
+		if !next.IsZero() && !next.After(value) {
+			return next
+		}
+	}
+	return start
+}
+
+// 以当地正午定位目标日期，避免跳过午夜后把 01:00 延续到后面的日期。
+func shiftStatisticsDay(day time.Time, days int) time.Time {
+	if days == -1 {
+		return startOfStatisticsDay(day.Add(-time.Nanosecond))
+	}
+	return startOfStatisticsDay(time.Date(day.Year(), day.Month(), day.Day()+days, 12, 0, 0, 0, day.Location()))
 }
 
 func startOfStatisticsBucket(value time.Time, bucket StatisticsBucket) time.Time {
@@ -554,9 +603,9 @@ func startOfStatisticsBucket(value time.Time, bucket StatisticsBucket) time.Time
 	switch bucket {
 	case StatisticsBucketWeek:
 		weekday := (int(day.Weekday()) + 6) % 7
-		return day.AddDate(0, 0, -weekday)
+		return shiftStatisticsDay(day, -weekday)
 	case StatisticsBucketMonth:
-		return time.Date(day.Year(), day.Month(), 1, 0, 0, 0, 0, day.Location())
+		return shiftStatisticsDay(day, 1-day.Day())
 	default:
 		return day
 	}

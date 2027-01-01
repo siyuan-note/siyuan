@@ -262,9 +262,7 @@ func TestHistoryRecoveryFailureAndRestart(t *testing.T) {
 					return
 				}
 				if scenario == "restart" {
-					for _, release := range tx.historyRecovery.releases {
-						release()
-					}
+					tx.historyRecovery.writes.Close()
 					if err := recoverDocumentSources(); err != nil {
 						t.Fatal(err)
 					}

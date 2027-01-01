@@ -300,6 +300,35 @@ func importSY(zipPath, boxID, toPath string, createNotebook, autoDetect bool) (c
 	return importSY0(zipPath, boxID, toPath, createNotebook, autoDetect, nil, false)
 }
 
+// 行内标记和单元格不应通过属性声明编辑器块类型或查询内容。
+func sanitizeImportedNode(n *ast.Node) {
+	if n.Type == ast.NodeBlockQueryEmbed {
+		neutralizeImportedJSEmbed(n)
+	}
+	if strings.EqualFold(n.TextMarkType, ast.NodeBlockQueryEmbed.String()) {
+		n.TextMarkType = "text"
+	}
+	if len(n.KramdownIAL) > 0 {
+		attrs := n.KramdownIAL[:0]
+		for _, attr := range n.KramdownIAL {
+			if len(attr) != 2 || strings.EqualFold(attr[0], "data-type") || strings.EqualFold(attr[0], "data-content") || strings.EqualFold(attr[0], "data-node-id") {
+				continue
+			}
+			attrs = append(attrs, attr)
+		}
+		n.KramdownIAL = attrs
+	}
+}
+
+func sanitizeImportedTree(tree *parse.Tree) {
+	ast.Walk(tree.Root, func(n *ast.Node, entering bool) ast.WalkStatus {
+		if entering {
+			sanitizeImportedNode(n)
+		}
+		return ast.WalkContinue
+	})
+}
+
 // 与粘贴保持一致，将导入的 JavaScript 查询保留为普通代码块，避免打开文档时自动执行。
 // 原地转换以保留块 ID、属性和引用关系。
 func neutralizeImportedJSEmbed(node *ast.Node) {
@@ -630,9 +659,7 @@ func importSY0(zipPath, boxID, toPath string, createNotebook, autoDetect bool, s
 			if !entering {
 				return ast.WalkContinue
 			}
-			if n.Type == ast.NodeBlockQueryEmbed {
-				neutralizeImportedJSEmbed(n)
-			}
+			sanitizeImportedNode(n)
 			if "" == n.ID {
 				return ast.WalkContinue
 			}
@@ -2231,6 +2258,7 @@ func parseStdMd(markdown []byte, footnotes bool) (ret *parse.Tree, yfmRootID, yf
 	htmlBlock2Inline(ret)
 	parse.TextMarks2Inlines(ret) // 先将 TextMark 转换为 Inlines https://github.com/siyuan-note/siyuan/issues/13056
 	parse.NestedInlines2FlattedSpansHybrid(ret, false)
+	sanitizeImportedTree(ret)
 	return
 }
 

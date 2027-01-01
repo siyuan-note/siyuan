@@ -203,6 +203,29 @@
   max-height: 90dvh;
 }
 
+.remote-connection-dialog details {
+  > summary {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    width: fit-content;
+    list-style: none;
+    cursor: pointer;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+  }
+
+  &:not([open]) > summary:dir(rtl) > .b3-list-item__arrow {
+    transform: scaleX(-1);
+  }
+
+  &[open] > summary > .b3-list-item__arrow {
+    transform: rotate(90deg);
+  }
+}
+
 @media screen and (max-width: 750px) {
   .config-sync-field {
     > label {

@@ -667,9 +667,10 @@ type FlashcardV2ReviewResult struct {
 }
 
 type FlashcardV2ReviewSetCardPage struct {
-	CardIDs []string                      `json:"cardIDs" api:"optional,nullable"`
-	Cards   []FlashcardV2CardSearchResult `json:"cards,omitempty" api:"optional,nullable"`
-	Total   int                           `json:"total" api:"optional,nullable"`
+	CardTotal *int                          `json:"cardTotal,omitempty"`
+	CardIDs   []string                      `json:"cardIDs" api:"optional,nullable"`
+	Cards     []FlashcardV2CardSearchResult `json:"cards,omitempty" api:"optional,nullable"`
+	Total     int                           `json:"total" api:"optional,nullable"`
 }
 
 type FlashcardV2ReviewSetMembership struct {
@@ -875,6 +876,18 @@ type FlashcardV2SourceLifecycleResult struct {
 	SourceRevision FlashcardV2EntityRevision      `json:"sourceRevision" api:"optional,nullable"`
 }
 
+type FlashcardV2SourceBatchRequest struct {
+	SourceIDs []string `json:"sourceIDs"`
+	Action    string   `json:"action" api:"enum=previewDelete|delete|previewPurge|purge"`
+	Token     string   `json:"token,omitempty" api:"optional"`
+	ChangedAt int64    `json:"changedAt,omitempty" api:"optional"`
+}
+
+type FlashcardV2SourceBatchResult struct {
+	SourceCount int                            `json:"sourceCount"`
+	Preview     *FlashcardV2SourcePurgePreview `json:"preview,omitempty" api:"optional,nullable"`
+}
+
 type FlashcardV2StatisticsBucket string
 
 type FlashcardV2StatisticsDistributionPoint struct {
@@ -923,6 +936,7 @@ type FlashcardV2StatisticsOverview struct {
 }
 
 type FlashcardV2StatisticsRequest struct {
+	CompactDurability     bool                        `json:"compactDurability,omitempty" api:"optional,nullable"`
 	ReviewSetID           string                      `json:"reviewSetID,omitempty" api:"optional,nullable"`
 	Query                 *FlashcardV2QueryAST        `json:"query,omitempty" api:"optional,nullable"`
 	CardIDs               []string                    `json:"cardIDs,omitempty" api:"optional,nullable"`
@@ -931,6 +945,7 @@ type FlashcardV2StatisticsRequest struct {
 	Now                   int64                       `json:"now" api:"optional,nullable"`
 	Bucket                FlashcardV2StatisticsBucket `json:"bucket" api:"optional,nullable"`
 	TimezoneOffsetMinutes int                         `json:"timezoneOffsetMinutes" api:"optional,nullable"`
+	TimeZone              string                      `json:"timeZone,omitempty" api:"optional,nullable"`
 	FutureDays            int                         `json:"futureDays" api:"optional,nullable"`
 	Dashboard             bool                        `json:"dashboard,omitempty" api:"optional,nullable"`
 	ActiveOnly            bool                        `json:"activeOnly,omitempty" api:"optional,nullable"`
@@ -1235,6 +1250,10 @@ func init() {
 	ManageFlashcardSourceLifecycle.decodeRequest = decodeFlashcardV2Request[FlashcardV2SourceLifecycleRequest]
 	ManageFlashcardSourceLifecycle.decodeFailure = func(err error) Response[FlashcardV2SourceLifecycleResult] {
 		return Failure[FlashcardV2SourceLifecycleResult](-1, "invalid flashcard request: "+err.Error())
+	}
+	ManageFlashcardSources.decodeRequest = decodeFlashcardV2Request[FlashcardV2SourceBatchRequest]
+	ManageFlashcardSources.decodeFailure = func(err error) Response[FlashcardV2SourceBatchResult] {
+		return Failure[FlashcardV2SourceBatchResult](-1, "invalid flashcard request: "+err.Error())
 	}
 	MutateFlashcardEntities.decodeRequest = decodeFlashcardV2Request[FlashcardV2MutateFlashcardEntitiesRequest]
 	MutateFlashcardEntities.decodeFailure = func(err error) Response[FlashcardV2EntityMutationResult] {

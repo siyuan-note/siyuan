@@ -34,7 +34,7 @@ var Mode = "prod"
 // SystemTempDir 保存工作空间初始化重定向之前的系统临时目录。
 var SystemTempDir = os.TempDir()
 
-const Ver = "3.9.2-alpha.2"
+const Ver = "3.9.2-alpha.5"
 
 // IsReleaseVer 判断是否为正式版（不含 alpha、beta、rc 等预发布标识）。
 func IsReleaseVer(ver string) bool {
@@ -154,6 +154,9 @@ func BootWithFlags(workspacePath, wdPath, port, readOnly, accessAuthCode, lang, 
 	// 工作空间仅允许被一个内核进程伺服
 	tryLockWorkspace()
 	clearWorkspaceStartupTemp()
+	if err := startKernelCrashLog(TempDir); err != nil {
+		logging.LogWarnf("enable kernel crash log failed: %s", err)
+	}
 
 	bootBanner := figure.NewColorFigure("SiYuan", "isometric3", "green", true)
 	logging.LogInfo("\n" + bootBanner.String())
@@ -719,6 +722,7 @@ func UnlockWorkspace() {
 		return
 	}
 
+	stopKernelCrashLog()
 	if err := WorkspaceLock.Unlock(); err != nil {
 		logging.LogErrorf("unlock workspace [%s] failed: %s", WorkspaceDir, err)
 		return

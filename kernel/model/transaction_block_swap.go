@@ -304,7 +304,7 @@ func (tx *Transaction) finishBlockSwap(from, to []blockSwapFragment, trees []*pa
 			origins[id] = fragment.rootID
 		}
 		if err := treenode.RemoveBlockTreesByIDsWithError(fragment.boxID, fragment.node.BlockIDs()); err != nil {
-			tx.sourceErr = err
+			tx.setSourceError(err)
 			return
 		}
 	}

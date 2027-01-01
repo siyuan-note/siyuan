@@ -49,6 +49,27 @@ func TestSyncErrorNoticeFor(t *testing.T) {
 	}
 }
 
+func TestSyncMergeStatIncompleteHistory(t *testing.T) {
+	prepareSyncDirectoryTest(t)
+	previousLangs := util.Langs
+	t.Cleanup(func() { util.Langs = previousLangs })
+	Conf.Lang = "en"
+	const notice = "Older versions unavailable"
+	util.Langs = map[string]map[int]string{"en": {150: "%d/%d %d/%d %s/%s", 370: "LAN %s", 513: notice}}
+	traffic := &dejavu.TrafficStat{}
+	traffic.UploadFileCount, traffic.DownloadFileCount = 1, 2
+	merge := &dejavu.MergeResult{}
+	normal, warning := syncMergeStat(traffic, merge)
+	if warning != "" || !strings.HasPrefix(normal, "1/2 ") {
+		t.Fatalf("unexpected normal sync status %q, %q", normal, warning)
+	}
+	merge.IncompleteHistory = true
+	message, warning := syncMergeStat(traffic, merge)
+	if merge.DataChanged() || warning != notice || removeLANSyncTrafficStat(message) != removeLANSyncTrafficStat(normal)+"<br>&emsp;"+notice {
+		t.Fatalf("missing history notice for unchanged workspace: %q, %q", message, warning)
+	}
+}
+
 func TestSyncResultPersistenceAndLegacyConfiguration(t *testing.T) {
 	var legacy conf.Sync
 	if err := json.Unmarshal([]byte(`{"enabled":true,"stat":"Localized historical message","synced":42}`), &legacy); err != nil {

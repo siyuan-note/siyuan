@@ -50,8 +50,8 @@ func testServeTIFFEncryptedLifecycle(t *testing.T, boxID string) {
 	}
 	assetPath := filepath.Join(util.DataDir, boxID, "assets", "preview.tif")
 	historyPath := filepath.Join(util.HistoryDir, "2026-10-21-120000-update", boxID, "assets", "preview.tif")
-	writeTIFFTestFile(t, assetPath, ciphertext)
-	writeTIFFTestFile(t, historyPath, ciphertext)
+	writeAssetTestFile(t, assetPath, ciphertext)
+	writeAssetTestFile(t, historyPath, ciphertext)
 	repoPath := filepath.ToSlash(filepath.Join(boxID, "assets", "preview.tif"))
 	previews := openTIFFSnapshots(t, repoPath)
 	stagedPath := filepath.Join(util.TempDir, "repo", "diff", filepath.FromSlash(repoPath))
@@ -93,7 +93,7 @@ func testServeTIFFEncryptedLifecycle(t *testing.T, boxID string) {
 		}
 		corrupt := bytes.Clone(ciphertext)
 		corrupt[len(corrupt)-1] ^= 1
-		writeTIFFTestFile(t, path, corrupt)
+		writeAssetTestFile(t, path, corrupt)
 	}
 	for _, url := range urls {
 		recorder := httptest.NewRecorder()
@@ -102,9 +102,9 @@ func testServeTIFFEncryptedLifecycle(t *testing.T, boxID string) {
 			t.Fatalf("authentication failure %s = %d", url, recorder.Code)
 		}
 	}
-	writeTIFFTestFile(t, assetPath, ciphertext)
-	writeTIFFTestFile(t, historyPath, ciphertext)
-	writeTIFFTestFile(t, stagedPath, ciphertext)
+	writeAssetTestFile(t, assetPath, ciphertext)
+	writeAssetTestFile(t, historyPath, ciphertext)
+	writeAssetTestFile(t, stagedPath, ciphertext)
 	writer := &tiffBlockedWriter{ResponseRecorder: httptest.NewRecorder(), ready: make(chan struct{}), release: make(chan struct{})}
 	var release sync.Once
 	defer release.Do(func() { close(writer.release) })

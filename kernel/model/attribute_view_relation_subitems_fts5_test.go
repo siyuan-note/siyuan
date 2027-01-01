@@ -428,14 +428,15 @@ func TestRelationDetailSubItemsReplaySaveFailure(t *testing.T) {
 	if err = replay.prepareRelationDetailOperations(); err != nil {
 		t.Fatal(err)
 	}
-	release := av.RecordSourceWrites(current, func() bool { return true }, func(string, []byte, []byte) error {
+	var scope av.SourceWriteScope
+	scope.RecordSourceWrites(current, func() bool { return true }, func(string, []byte, []byte) error {
 		return errors.New("injected sub-item replay save failure")
 	})
-	defer release()
+	defer scope.Close()
 	if err = replay.updateAttrViewRelationItems(replay.DoOperations[0]); err == nil {
 		t.Fatal("injected replay save failure was accepted")
 	}
-	release()
+	scope.Close()
 	replay.rollback()
 	after, err := os.ReadFile(path)
 	if err != nil || !bytes.Equal(before, after) {

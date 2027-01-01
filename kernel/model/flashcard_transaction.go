@@ -57,6 +57,8 @@ func (tx *Transaction) rememberFlashcardDeck(id string) error {
 		}
 		files = append(files, &documentSourceFile{Kind: "flashcard", Path: path, Before: data, After: data})
 	}
+	tx.sourceWrites.Lock()
+	defer tx.sourceWrites.Unlock()
 	if tx.sourceJournal == nil {
 		tx.sourceJournal = &documentSourceJournal{Version: 1, ID: ast.NewNodeID(), State: "pending"}
 	}
@@ -74,6 +76,8 @@ func (tx *Transaction) saveFlashcardDeck(deck *riff.Deck) error {
 		return err
 	}
 	return deck.SaveWithWriter(func(name string, data []byte) error {
+		tx.sourceWrites.Lock()
+		defer tx.sourceWrites.Unlock()
 		for _, file := range tx.sourceJournal.Files {
 			if file.Kind != "flashcard" {
 				continue

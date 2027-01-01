@@ -252,62 +252,69 @@ func removeAssetThumbnail(assetAbsPath string) {
 	}
 }
 
-func NeedGenerateAssetsThumbnail(sourceImgPath string) bool {
-	info, err := os.Stat(sourceImgPath)
+const MaxThumbnailInputBytes = 64 * 1024 * 1024
+
+// AssetThumbnail 先检查图片尺寸。高度压缩的图片即使只有几十 KiB，解码也可能占用数十 MiB。
+// 只有尺寸和文件大小均适合直接展示时才返回 nil, nil。加密资源复用这条路径，无需把明文写入缓存。
+func AssetThumbnail(source io.ReaderAt, size int64, name string) ([]byte, error) {
+	const maxThumbnailSourcePixels = 12_500_000
+	const edge = 520
+	if size > MaxThumbnailInputBytes {
+		return nil, fmt.Errorf("thumbnail source exceeds %d bytes", MaxThumbnailInputBytes)
+	}
+	reader := io.NewSectionReader(source, 0, size)
+	config, _, err := image.DecodeConfig(reader)
 	if err != nil {
-		return false
+		return nil, err
 	}
-	if info.IsDir() {
-		return false
+	if config.Width < 1 || config.Height < 1 || config.Width > maxThumbnailSourcePixels/config.Height {
+		return nil, errors.New("thumbnail source exceeds the image dimension limit")
 	}
-	return info.Size() > 1024*1024
+	if size <= 1024*1024 && config.Width <= edge && config.Height <= edge {
+		return nil, nil
+	}
+	format, err := imaging.FormatFromFilename(name)
+	if err != nil {
+		return nil, err
+	}
+	if _, err = reader.Seek(0, io.SeekStart); err != nil {
+		return nil, err
+	}
+	img, err := imaging.Decode(reader)
+	if err != nil {
+		return nil, err
+	}
+	var buf bytes.Buffer
+	if err = imaging.Encode(&buf, imaging.Fit(img, edge, edge, imaging.Lanczos), format); err != nil {
+		return nil, err
+	}
+	return buf.Bytes(), nil
 }
 
-func GenerateAssetsThumbnail(sourceImgPath, resizedImgPath string) (err error) {
+func GenerateAssetsThumbnail(sourceImgPath, resizedImgPath string) (bool, error) {
 	start := time.Now()
 	file, err := os.Open(sourceImgPath)
 	if err != nil {
-		return err
+		return false, err
 	}
 	defer file.Close()
-
-	const maxThumbnailInputBytes = 64 * 1024 * 1024
-	const maxThumbnailSourcePixels = 12_500_000
 	info, err := file.Stat()
 	if err != nil {
-		return err
+		return false, err
 	}
-	if info.Size() > maxThumbnailInputBytes {
-		return fmt.Errorf("thumbnail source exceeds %d bytes", maxThumbnailInputBytes)
+	data, err := AssetThumbnail(file, info.Size(), resizedImgPath)
+	if err != nil || data == nil {
+		return false, err
 	}
-	source := io.NewSectionReader(file, 0, info.Size())
-	config, _, err := image.DecodeConfig(source)
-	if err != nil {
-		return err
+	if err = os.MkdirAll(filepath.Dir(resizedImgPath), 0755); err != nil {
+		return false, err
 	}
-	if config.Width < 1 || config.Height < 1 || config.Width > maxThumbnailSourcePixels/config.Height {
-		return errors.New("thumbnail source exceeds the image dimension limit")
-	}
-	if _, err = source.Seek(0, io.SeekStart); err != nil {
-		return err
-	}
-	img, err := imaging.Decode(source)
-	if err != nil {
-		return err
-	}
-	resizedImg := imaging.Fit(img, 520, 520, imaging.Lanczos)
-
-	// 保存缩放后的图片
-	err = os.MkdirAll(filepath.Dir(resizedImgPath), 0755)
-	if err != nil {
-		return
-	}
-	err = imaging.Save(resizedImg, resizedImgPath)
-	if err != nil {
-		return
+	// 并发读缓存时不能暴露还在编码或写入中的文件。
+	if err = gulu.File.WriteFileSafer(resizedImgPath, data, 0644); err != nil {
+		return false, err
 	}
 	logging.LogDebugf("generated thumbnail image [%s] to [%s], cost [%d]ms", sourceImgPath, resizedImgPath, time.Since(start).Milliseconds())
-	return
+	return true, nil
 }
 
 func DocImageAssets(rootID string) (ret []string, err error) {
@@ -813,7 +820,7 @@ func netAssets2LocalAssets0(tree *parse.Tree, onlyImg bool, originalURL string, 
 					displayU = util.TruncateUTF8Bytes(displayU, 64) + "..."
 				}
 
-				util.PushUpdateMsg(msgId, fmt.Sprintf(Conf.Language(119), displayU), 15000)
+				util.PushUpdateMsg(msgId, fmt.Sprintf(Conf.Language(119), html.EscapeHTMLStr(displayU)), 15000)
 				request := browserClient.R()
 				request.SetRetryCount(1).SetRetryFixedInterval(3 * time.Second)
 				if "" != originalURL {

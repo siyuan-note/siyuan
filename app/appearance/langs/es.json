@@ -1,4 +1,12 @@
 {
+	"tagReference": "Referencia de etiqueta",
+	"skipExitSyncTip": "Si omites la sincronización, los cambios sin sincronizar se conservarán solo en este dispositivo",
+	"flashcardBatchRemoveSources": "Retirar fuentes",
+	"flashcardBatchPurgeSources": "Eliminar fuentes definitivamente",
+	"flashcardBatchRemoveSourcesTip": "Al retirar estas fuentes (${sources}), todas sus tarjetas (${cards}), incluso las no seleccionadas, dejarán de aparecer en los repasos. Al restaurarlas se conservarán los horarios y los registros de repaso (${reviews})",
+	"flashcardBatchPurgeSourcesTip": "¿Eliminar definitivamente estas fuentes (${sources}), todas sus tarjetas (${cards}), incluso las no seleccionadas, los horarios y los registros de repaso (${reviews})? Se conservarán las notas, los registros de sincronización y las copias de seguridad. Esta acción es irreversible",
+	"remoteIframeOrigins": "Sitios permitidos en iframes",
+	"remoteIframeOriginsTip": "Introduce direcciones HTTPS externas sin rutas, separadas por comas. Estos sitios pueden recibir tu dirección IP al abrir una nota. Deja el campo vacío para bloquearlos todos",
 	"flashcardPurgeSource": "Eliminar fuente definitivamente",
 	"flashcardPurgeSourceTip": "Se eliminarán definitivamente la fuente, todas sus tarjetas (${cards}), sus programaciones y los registros de repaso (${reviews}). Se conservarán la nota, los registros de sincronización y las copias de seguridad. Esta acción no se puede deshacer",
 	"flashcardCleanupNoReviewState": "Falta el estado de repaso",
@@ -809,7 +817,6 @@
 	"docTreeBatchSize": "Tamaño del lote del árbol de documentos",
 	"docTreeBatchSizeTip": "Número de documentos cargados a la vez; sigue desplazándote para ver todos los documentos",
 	"skipExitSync": "Omitir sincronización y salir",
-	"skipExitSyncConfirm": "La sincronización no ha terminado. ¿Omitirla y salir? Los cambios sin sincronizar permanecerán guardados en este dispositivo",
 	"automationCollectionReference": "Destino de la referencia",
 	"automationCollectionReferenceTip": "Pegue un ID de bloque o enlace de bloque; las referencias del cuerpo se agrupan según las reglas de los enlaces inversos; un documento incluye sus bloques de contenido, sin los subdocumentos",
 	"newItemTemplateOpenAfterCreate": "Abrir el elemento después de crearlo",
@@ -4160,7 +4167,7 @@
 		"153": "Archivos descargados %d, fragmentos %d, bytes recibidos %s",
 		"154": "La nube solo admite copias de seguridad de hasta 12 instantáneas",
 		"155": "El directorio de sincronización de la nube se ha restablecido a [main]",
-		"156": "Error de autenticación de la contraseña de bloqueo de pantalla, por favor actualiza o vuelve a abrir <button type=\"button\" class=\"b3-button b3-button--white\" onclick=\"window.location.reload()\">actualiza</button>",
+		"156": "Error de autenticación de la contraseña de bloqueo de pantalla, por favor actualiza o vuelve a abrir <button type=\"button\" class=\"b3-button b3-button--white\" data-type=\"reload-window\">actualiza</button>",
 		"157": "No se reconoce la clave, confirme que la cadena de clave copiada es correcta",
 		"158": "Indexando repositorio de datos, datos para caminar %s",
 		"159": "Indexando repositorio de datos, obteniendo el último archivo %v/%v",
@@ -4515,6 +4522,7 @@
 		"509": "Verificando registros de archivos de versiones anteriores %v/%v",
 		"510": "No se pudieron verificar los datos de sincronización",
 		"511": "Demasiadas solicitudes. Inténtalo más tarde o reduce el número de solicitudes simultáneas",
-		"512": "Los archivos del cuaderno cambiaron durante la comprobación de las tarjetas. Vuelve a intentarlo"
+		"512": "Los archivos del cuaderno cambiaron durante la comprobación de las tarjetas. Vuelve a intentarlo",
+		"513": "No se pudieron guardar algunas versiones anteriores en el historial local porque faltan datos en la nube"
 	}
 }

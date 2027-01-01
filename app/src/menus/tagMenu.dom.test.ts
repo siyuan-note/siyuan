@@ -8,7 +8,7 @@ import {promisify} from "node:util";
 import {compileString} from "sass";
 import {createSourceFile, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 
-const browserCases = (sources: Record<string, string>, tagSource: string, focusSource: string, css: string) => {
+const browserCases = async (sources: Record<string, string>, tagSource: string, focusSource: string, css: string) => {
     const check: typeof assert = require("node:assert/strict");
     const modules: Record<string, {exports: any}> = {};
     const load = (name: string) => {
@@ -53,6 +53,121 @@ const browserCases = (sources: Record<string, string>, tagSource: string, focusS
     const style = document.createElement("style");
     style.textContent = css;
     document.head.append(style);
+    const createMenu = () => {
+        const menuElement = document.createElement("div");
+        document.body.replaceChildren(menuElement);
+        const options = new Map<string, IMenu>();
+        const menu = {element: menuElement, removeCB: undefined as (() => void), remove() {
+            const callback = this.removeCB;
+            this.removeCB = undefined;
+            callback?.();
+        },
+            append: (element: Element) => menuElement.append(element), fullscreen() {}, popup() {}};
+        const keys = ["openBy", "refTab", "insertRight", "insertBottom", "backlinks", "graphView"];
+        const general = Object.fromEntries(keys.map(name => [name, {custom: ""}]));
+        const languages = {tag: "Tag", convertToRegularTag: "Convert to regular tag"};
+        Object.assign(window, {siyuan: {menus: {menu}, languages, config: {keymap: {editor: {general}}}}});
+        class MenuItem {
+            element: HTMLElement;
+            constructor(option: IMenu) {
+                options.set(option.id || option.label, option);
+                this.element = document.createElement("div");
+                this.element.innerHTML = option.label || "";
+                option.bind?.(this.element);
+            }
+        }
+        return {menuElement, options, menu, MenuItem};
+    };
+    for (const mobile of [false, true]) {
+        const {menuElement, options, menu, MenuItem} = createMenu();
+        const editor = document.createElement("div");
+        editor.className = "editor";
+        document.body.append(editor);
+        const id = "20261002180001-abcdefg";
+        const ref = `<span data-type="strong block-ref" data-id="${id}" data-subtype="s">Alias</span>`;
+        editor.innerHTML = paragraph(ref + ", " + ref);
+        const block = editor.firstElementChild;
+        const current = block.querySelector("span");
+        const neighbor = current.nextElementSibling.outerHTML;
+        const before = block.outerHTML;
+        const title = "Research & <Notes>";
+        const data = {rootID: id, rootTitle: title, rootTitleEmpty: false, box: "target"};
+        let requests = 0;
+        const transactions: string[] = [];
+        let restoreAnchor: (response: {data: string}) => void;
+        const dependencies = {
+            Constants, MenuItem, focusByRange, ...marker,
+            fetchPost(_url: string, _params: unknown, callback: typeof restoreAnchor) {
+                restoreAnchor = callback;
+            },
+            sanitizeKernelHTML: (text: string) => text,
+            hasClosestBlock: () => block, hasTopClosestByClassName: (): null => null,
+            isMobile: () => mobile, isEncryptedBox: (box: string) => box === "encrypted",
+            updateHotkeyTip: (value: string) => value, hideElements() {}, emitOpenMenu() {},
+            dayjs: () => ({format: () => "20261002180000"}),
+            fetchSyncPost: async (url: string, params: {id: string}) => {
+                check.equal(url, "/api/block/getBlockInfo");
+                check.deepEqual(params, {id});
+                requests++;
+                return {code: 0, data};
+            },
+            updateTransaction(_protyle: IProtyle, element: Element, oldHTML: string) {
+                check.equal(oldHTML, before);
+                transactions.push(boundary.restoreInlineElementBoundaryHTML(element.outerHTML));
+            },
+        };
+        const refMenu = new Function(...Object.keys(dependencies), sources[mobile ? "mobileRef" : "desktopRef"] +
+            "\nreturn refMenu;")(...Object.values(dependencies));
+        const protyle = {notebookId: "source", wysiwyg: {element: editor}, element: editor, toolbar: {range: document.createRange()}};
+        refMenu(protyle, current);
+        check.equal(requests, 0);
+        const input = menuElement.querySelector("input");
+        if (mobile) {
+            input.value = "";
+            input.dispatchEvent(new Event("input"));
+        }
+        const turnInto = options.get("turnInto");
+        const conversion = async () => (await turnInto.loadSubmenu()).find(item => item.id === "tagReference");
+        data.rootID = "parent";
+        check.equal(await conversion(), undefined, "a paragraph has the same document title");
+        data.rootID = id;
+        data.box = "encrypted";
+        check.equal(await conversion(), undefined);
+        data.box = "target";
+        data.rootTitleEmpty = true;
+        check.equal(await conversion(), undefined);
+        data.rootTitleEmpty = false;
+        const action = await conversion();
+        check.ok(action);
+        current.dataset.id = "other";
+        action.click(null, null);
+        check.equal(current.dataset.type, "strong block-ref");
+        current.dataset.id = id;
+        action.click(null, null);
+        menu.remove();
+        restoreAnchor?.({data: "Truncated..."});
+        check.equal(transactions.length, 1);
+        check.equal(current.nextElementSibling.outerHTML, neighbor);
+        check.equal(getComputedStyle(current, "::before").content, '"#"');
+        const saved = document.createElement("template");
+        saved.innerHTML = lute.SpinBlockDOM(transactions[0]);
+        for (const root of [block, saved.content]) {
+            const tags = root.querySelectorAll<HTMLElement>('[data-type~="tag"]');
+            check.equal(tags.length, 1);
+            check.ok(tags[0].matches('[data-type~="strong"][data-type~="block-ref"]'));
+            check.equal(tags[0].dataset.id, id);
+            check.equal(tags[0].dataset.subtype, "d");
+            check.equal(marker.getSemanticInlineVisibleText(tags[0]), title);
+            check.equal(root.querySelectorAll('[data-type~="block-ref"]').length, 2);
+        }
+        refMenu(protyle, current);
+        check.equal(options.get("turnInto").loadSubmenu, undefined);
+        menu.remove();
+        protyle.notebookId = "encrypted";
+        refMenu(protyle, block.querySelectorAll("span")[1]);
+        check.equal(options.get("turnInto").loadSubmenu, undefined);
+        menu.remove();
+    }
     for (const type of ["tag", "block-ref", "pre-block-ref"]) {
         const reference = type !== "tag";
         const refAction = type === "block-ref" ? "ref" : "preBlockRef";
@@ -70,25 +185,7 @@ const browserCases = (sources: Record<string, string>, tagSource: string, focusS
             }
         }
         for (const {operation, surrounding, strong} of cases) {
-            const menuElement = document.createElement("div");
-            document.body.replaceChildren(menuElement);
-            const options = new Map<string, IMenu>();
-            const menu = {element: menuElement, removeCB: undefined as (() => void), remove() {
-                const callback = this.removeCB;
-                this.removeCB = undefined;
-                callback?.();
-            },
-                append: (element: Element) => menuElement.append(element), fullscreen() {}, popup() {}};
-            Object.assign(window, {siyuan: {menus: {menu}, languages: {tag: "Tag", convertToRegularTag: "Convert to regular tag"}}});
-            class MenuItem {
-                element: HTMLElement;
-                constructor(option: IMenu) {
-                    options.set(option.id || option.label, option);
-                    this.element = document.createElement("div");
-                    this.element.innerHTML = option.label || "";
-                    option.bind?.(this.element);
-                }
-            }
+            const {menuElement, options, menu, MenuItem} = createMenu();
             const editor = document.createElement("div");
             editor.contentEditable = "true";
             editor.className = "editor";
@@ -263,7 +360,7 @@ const renameCases = async (source: string, css: string) => {
     check.ok(list.getBoundingClientRect().bottom <= confirm.getBoundingClientRect().top);
 };
 
-test("tag menus share actions, preserve neighbors and formatting, and keep rename controls accessible", {
+test("tag and document reference menus convert individual marks, preserve formatting and keep rename controls accessible", {
     skip: process.platform === "linux" && !process.env.DISPLAY && !process.env.WAYLAND_DISPLAY,
     timeout: 45000,
 }, async () => {
@@ -271,14 +368,19 @@ test("tag menus share actions, preserve neighbors and formatting, and keep renam
         compilerOptions: {target: ScriptTarget.ES2021, module: ModuleKind.CommonJS},
     }).outputText;
     const read = (name: string) => readFileSync(path.join(__dirname, "..", name + ".ts"), "utf8");
-    const extract = (file: string, name: string) => {
-        const source = createSourceFile(file, read(file));
+    const extract = (file: string, name: string, text = read(file)) => {
+        const source = createSourceFile(file, text);
         const declaration = source.statements.filter(isVariableStatement).flatMap(statement =>
             Array.from(statement.declarationList.declarations)).find(item => item.name.getText(source) === name);
         return compile(`const ${name} = ${declaration.initializer.getText(source)};`);
     };
     const sources = Object.fromEntries(["protyle/wysiwyg/compositionInput", "protyle/util/longTextWrap",
         "protyle/util/inlineElementBoundary", "protyle/util/inlineElementMarker"].map(name => [name, compile(read(name))]));
+    const {parse} = require("ifdef-loader/preprocessor");
+    for (const mobile of [false, true]) {
+        sources[mobile ? "mobileRef" : "desktopRef"] = extract("menus/protyle", "refMenu",
+            parse(read("menus/protyle"), {MOBILE: mobile, BROWSER: false}, false, true, "protyle.ts"));
+    }
     const tagSource = extract("menus/protyle", "tagMenu") + extract("menus/protyle", "tagReferenceMenu") +
         extract("menus/protyle", "appendTagActions") + extract("protyle/toolbar/util", "removeInlineType") +
         extract("protyle/util/tagReference", "clearTagReference");

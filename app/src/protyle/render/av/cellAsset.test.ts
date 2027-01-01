@@ -1,3 +1,4 @@
+import * as imageLoading from "./imageLoading";
 import * as assert from "node:assert/strict";
 import {test} from "node:test";
 import * as capabilities from "./capabilities";
@@ -10,6 +11,7 @@ import {loadModule} from "../../../testSupport/loadModule";
 
 // 表格资源单元格直接拼接 innerHTML；未列出的依赖一旦被调用就立即失败，避免替身掩盖转义路径。
 const dependencies: Record<string, unknown> = {
+    "./imageLoading": imageLoading,
     "./capabilities": capabilities,
     "./cellValue": cellValue,
     "./locationValue": locationValue,
@@ -48,7 +50,7 @@ test("表格资源单元格转义图片地址中的引号", () => {
 test("表格资源单元格保留已编码路径和查询串", () => {
     const html = cell.renderCell(assetCell("assets/%E6%B5%8B%E8%AF%95.png?box=1"), 0, false, "table");
 
-    assert.match(html, /src="assets\/%E6%B5%8B%E8%AF%95\.png\?box=1&style=thumb"/);
+    assert.match(html, /src="assets\/%E6%B5%8B%E8%AF%95\.png\?box=1&amp;style=thumb"/);
 });
 
 test("资源单元格保留原始图片地址和上传文件名", () => {

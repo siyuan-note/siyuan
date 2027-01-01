@@ -36,14 +36,14 @@ func projectLegacyMigrationBatch(ctx context.Context, tx *sql.Tx, batch *Operati
 
 // 等价根共享后继。只要其中任一版本已有后继，其他等价根就不能重新覆盖用户修改或与之冲突。
 // 保留每个原始修订及其父边，供复习历史、撤销和后续同步按原 ID 查询。
-func selectLegacyMigrationBranches(ctx context.Context, tx *sql.Tx, revision *EntityRevision, currentID string) (bool, error) {
+func reconcileRevisionBranches(ctx context.Context, tx *sql.Tx, revision *EntityRevision, currentID string) (bool, error) {
 	rows, err := tx.QueryContext(ctx, `SELECT r.revision_id, r.updated_at, r.deleted, r.payload, COALESCE(m.input_digest, ''),
 		CASE WHEN r.entity_type = 'reviewState' AND m.batch_id IS NOT NULL THEN json_remove(r.payload, '$.stateRevisionID') END,
 		EXISTS(SELECT 1 FROM revision_parents p WHERE p.parent_revision_id = r.revision_id)
 		FROM entity_revisions r LEFT JOIN legacy_migration_batches m ON r.batch_id = m.batch_id
 		WHERE r.entity_type = ? AND r.entity_id = ?`, revision.EntityType, revision.EntityID)
 	if err != nil {
-		return false, fmt.Errorf("query flashcard migration branches: %w", err)
+		return false, fmt.Errorf("query flashcard revision branches: %w", err)
 	}
 	defer rows.Close()
 	type rootKey struct {
@@ -86,7 +86,7 @@ func selectLegacyMigrationBranches(ctx context.Context, tx *sql.Tx, revision *En
 		}
 		roots[key] = previous
 	}
-	if err = rows.Err(); err != nil || !merged {
+	if err = rows.Err(); err != nil {
 		return false, err
 	}
 	for _, branch := range roots {
@@ -96,6 +96,11 @@ func selectLegacyMigrationBranches(ctx context.Context, tx *sql.Tx, revision *En
 	}
 	if len(leaves) == 0 {
 		return false, ErrProjectionConflict
+	}
+	// 修订图无环，只有一个末端时其他修订必定都是它的祖先，不能再按时间戳选回旧版本。
+	// 仍有多条分支且没有等价迁移根时，交给常规冲突处理。
+	if len(leaves) > 1 && !merged {
+		return false, nil
 	}
 	selected := leaves[0]
 	ids := make([]string, 0, len(leaves))
@@ -120,7 +125,7 @@ func selectLegacyMigrationBranches(ctx context.Context, tx *sql.Tx, revision *En
 	return true, nil
 }
 
-func (projection *Projection) usesConflictingMigrationLimit(ctx context.Context, cards []CardSearchResult, setIDs []string) (bool, error) {
+func (projection *Projection) usesConflictingMigrationLimit(ctx context.Context, cards []studyCandidate, setIDs []string) (bool, error) {
 	if len(cards) == 0 {
 		return false, nil
 	}
@@ -136,7 +141,7 @@ func (projection *Projection) usesConflictingMigrationLimit(ctx context.Context,
 			return false, err
 		}
 		if kind == EntityReviewSet && slices.Contains(setIDs, id) || kind == EntitySchedulerPreset &&
-			slices.ContainsFunc(cards, func(card CardSearchResult) bool { return card.EffectivePresetID == id }) {
+			slices.ContainsFunc(cards, func(card studyCandidate) bool { return card.presetID == id }) {
 			return true, nil
 		}
 	}

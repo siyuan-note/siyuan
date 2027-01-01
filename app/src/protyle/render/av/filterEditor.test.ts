@@ -16,7 +16,7 @@ for (const action of [undefined, "setAttrViewColRelationFilters", "setAttrViewCo
                 "./filterTree": filterTree,
                 "./view": {getFieldsByData: (data: IAV) => "columns" in data.view ? data.view.columns : data.view.fields},
                 "./col": {getColIconByType: () => "iconText"},
-                "../../../util/escape": {escapeAttr: String, escapeHtml: String},
+                "../../../util/escape": {escapeHtmlTextAndAttr: String, escapeAttr: String, escapeHtml: String},
                 "../../../util/setPosition": {setPosition() {}},
                 "../../../constants": {Constants: {}},
                 "../../../plugin/Menu": {Menu: class {

@@ -229,7 +229,7 @@ func createDocByParent(request DocumentCreateRequest, creationLocked bool) (docu
 			strings.HasPrefix(request.ClippingHref, "https://liuyun.io/article/") {
 			enableLuteInlineSyntax(luteEngine)
 		}
-		dom := markdownWithFootnotes2BlockDOM(luteEngine, request.Markdown)
+		dom := documentMarkdown2BlockDOM(luteEngine, request.Markdown, request.ClippingHref != "")
 		if request.DOM != nil {
 			dom = *request.DOM
 		}

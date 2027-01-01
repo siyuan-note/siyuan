@@ -79,7 +79,12 @@ func writeRelations(boxID string, avRels map[string][]string) error {
 		}
 		data = enc
 	}
-	if value, ok := relationWriteRecorders.Load(boxID); ok {
+	recorder, err := lockSourceWrite(&relationWriteRecorders, boxID)
+	if err != nil {
+		return err
+	}
+	if recorder != nil {
+		defer recorder.scope.Unlock()
 		before, readErr := filelock.ReadFile(p)
 		if os.IsNotExist(readErr) {
 			before, readErr = nil, nil
@@ -87,7 +92,7 @@ func writeRelations(boxID string, avRels map[string][]string) error {
 		if readErr != nil {
 			return readErr
 		}
-		if err = value.(SourceWriteRecorder)(boxID, before, data); err != nil {
+		if err = recorder.record(boxID, before, data); err != nil {
 			return err
 		}
 		return util.WriteFileIfUnchanged(p, before, data)

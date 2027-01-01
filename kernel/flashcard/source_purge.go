@@ -76,25 +76,10 @@ func (store *Store) purgeSourceLocked(ctx context.Context, request SourceLifecyc
 		return result, ErrRevisionConflict
 	}
 
-	// 所有从属实体都写入正常的删除修订。保留共享卡型、卡包、标签、预设和笔记正文。
-	changes := make([]Change, 0, len(targets)+1)
-	for _, target := range targets {
-		revision, err := NewOperationEntityRevision(request.OperationID, target.EntityType, target.EntityID,
-			[]string{target.RevisionID}, request.ChangedAt, true, struct{}{})
-		if err != nil {
-			return result, err
-		}
-		changes = append(changes, Change{Kind: RecordEntityRevision, Revision: &revision})
-	}
-	history.Token = preview.Token
-	history.RevisionIDs = append(history.RevisionIDs, changes[0].Revision.RevisionID)
-	payload, err := CanonicalJSON(history)
+	changes, err := sourcePurgeChanges(request.OperationID, request.ChangedAt, targets, history, preview.Token)
 	if err != nil {
 		return result, err
 	}
-	changes = append(changes, Change{Kind: RecordEvent, Event: &Event{EventType: eventSourcePurged,
-		EventID:  DeterministicID(eventSourcePurged, request.OperationID, source.EntityID),
-		EntityID: source.EntityID, OccurredAt: request.ChangedAt, Payload: payload}})
 	if err = store.projection.ValidateBusinessChanges(ctx, changes); err != nil {
 		return result, err
 	}
@@ -103,6 +88,30 @@ func (store *Store) purgeSourceLocked(ctx context.Context, request SourceLifecyc
 		return result, err
 	}
 	return SourceLifecycleResult{Batch: &batch, SourceRevision: *changes[0].Revision}, nil
+}
+
+func sourcePurgeChanges(operationID string, changedAt int64, targets []EntityRevision, history sourcePurgeHistory, token string) ([]Change, error) {
+	source := targets[0]
+	// 所有从属实体都写入正常的删除修订。保留共享卡型、卡包、标签、预设和笔记正文。
+	changes := make([]Change, 0, len(targets)+1)
+	for _, target := range targets {
+		revision, err := NewOperationEntityRevision(operationID, target.EntityType, target.EntityID,
+			[]string{target.RevisionID}, changedAt, true, struct{}{})
+		if err != nil {
+			return nil, err
+		}
+		changes = append(changes, Change{Kind: RecordEntityRevision, Revision: &revision})
+	}
+	history.Token = token
+	history.RevisionIDs = append(history.RevisionIDs, changes[0].Revision.RevisionID)
+	payload, err := CanonicalJSON(history)
+	if err != nil {
+		return nil, err
+	}
+	changes = append(changes, Change{Kind: RecordEvent, Event: &Event{EventType: eventSourcePurged,
+		EventID:  DeterministicID(eventSourcePurged, operationID, source.EntityID),
+		EntityID: source.EntityID, OccurredAt: changedAt, Payload: payload}})
+	return changes, nil
 }
 
 func (projection *Projection) sourcePurgePlan(ctx context.Context, source EntityRevision) ([]EntityRevision, sourcePurgeHistory, SourcePurgePreview, error) {

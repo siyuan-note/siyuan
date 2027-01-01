@@ -14,6 +14,7 @@ export type KernelTarget = {
     trustRemoteExtensions?: boolean;
     trustRemoteJSEmbeds?: boolean;
     trustRemoteAppLinks?: boolean;
+    allowedIframeOrigins?: string[];
     // 信任远端扩展时为主进程生成的脚本授权随机数。
     extensionScriptNonce?: string;
 };

@@ -279,6 +279,14 @@ var manageFlashcardSourceLifecycle = contractHandler(apicontract.ManageFlashcard
 	return flashcardPayloadResponse[apicontract.FlashcardV2SourceLifecycleResult](result)
 })
 
+var manageFlashcardSources = contractHandler(apicontract.ManageFlashcardSources, func(c *gin.Context, input apicontract.FlashcardV2SourceBatchRequest) apicontract.Response[apicontract.FlashcardV2SourceBatchResult] {
+	result, err := model.ManageFlashcardV2Sources(c.Request.Context(), flashcardv2.SourceBatchRequest(input))
+	if err != nil {
+		return apicontract.Failure[apicontract.FlashcardV2SourceBatchResult](-1, err.Error())
+	}
+	return flashcardPayloadResponse[apicontract.FlashcardV2SourceBatchResult](result)
+})
+
 var listFlashcardConflicts = contractHandler(apicontract.ListFlashcardConflicts, func(c *gin.Context, input apicontract.FlashcardV2ListFlashcardConflictsRequest) apicontract.Response[[]apicontract.FlashcardV2EntityConflictGroup] {
 	request, err := convertFlashcardPayload[listFlashcardConflictsRequest](input)
 	if err != nil {

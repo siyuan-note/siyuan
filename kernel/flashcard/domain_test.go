@@ -1002,6 +1002,83 @@ func TestUnresolvedGeneratedCardDoesNotBlockReview(t *testing.T) {
 	}
 }
 
+func TestIncompleteSyncedSessionDoesNotBlockReview(t *testing.T) {
+	ctx := t.Context()
+	store := newGenerationTestStore(t, ctx)
+	defer store.Close()
+	setupLegacyCompatibilityBuiltins(t, ctx, store, 1)
+	ready := LegacyQuickCardID("ready")
+	if _, err := store.CreateQuickSources(ctx, QuickSourceRequest{OperationID: "setup", BlockIDs: []string{"ready"}, CreatedAt: 2}); err != nil {
+		t.Fatal(err)
+	}
+	// 旧会话可能先于卡包、卡片到达，队列项也可能先于会话到达。本地写入仍必须检查这些引用。
+	session := StudySession{ID: "prior", ReviewSetID: "late-set", ReviewMode: "normal",
+		Status: "active", Seed: "seed", SelectionDigest: "digest", StartedAt: 3}
+	queued := SessionCard{ID: "queued", SessionID: session.ID, CardID: "late-card", Status: "queued"}
+	early := SessionCard{ID: "early", SessionID: "late-session", CardID: ready, Status: "queued"}
+	for _, item := range []struct {
+		kind    EntityType
+		id      string
+		payload any
+		want    string
+	}{
+		{EntityStudySession, session.ID, session, "study session review set"},
+		{EntitySessionCard, queued.ID, queued, "study session card"},
+		{EntitySessionCard, early.ID, early, "study session card"},
+	} {
+		revision, err := NewOperationEntityRevision(item.id, item.kind, item.id, nil, 3, false, item.payload)
+		if err != nil {
+			t.Fatal(err)
+		}
+		changes := []Change{{Kind: RecordEntityRevision, Revision: &revision}}
+		if err = store.projection.ValidateBusinessChanges(ctx, changes); err == nil || !strings.Contains(err.Error(), item.want) {
+			t.Fatalf("local write %s: %v", item.id, err)
+		}
+		if _, err = store.Apply(ctx, item.id, changes); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := store.RebuildProjection(ctx); err != nil {
+		t.Fatal(err)
+	}
+	result, err := store.StartStudySession(ctx, StudyQueueRequest{OperationID: "start", SessionID: "fresh",
+		Now: 1000, NewLimit: 20, ReviewLimit: 20})
+	if err != nil || len(result.SessionCards) != 1 || result.SessionCards[0].CardID != ready {
+		t.Fatalf("global review: %+v %v", result.SessionCards, err)
+	}
+	if _, err = store.ReviewCard(ctx, ReviewRequest{OperationID: "rate", SessionID: result.Session.ID,
+		CardID: ready, Rating: ReviewGood, ReviewedAt: 2000, ReviewMode: "normal"}); err != nil {
+		t.Fatal(err)
+	}
+	if prior, found, err := store.projection.CurrentEntity(ctx, EntityStudySession, session.ID); err != nil || !found || prior.Deleted ||
+		prior.RevisionID != OperationRevisionID(session.ID, EntityStudySession, session.ID) {
+		t.Fatalf("prior session changed: %+v %v", prior, err)
+	}
+	// 卡包补齐后，删除任一被引用的实体都不能留下新的悬空引用。
+	set := ReviewSet{ID: session.ReviewSetID, Name: "Late", DefaultReviewMode: "normal"}
+	if _, err = store.MutateEntities(ctx, "restore-set", []EntityMutation{{
+		EntityType: EntityReviewSet, EntityID: set.ID, UpdatedAt: 2001, Payload: mustRawJSON(t, set),
+	}}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err = store.MutateEntities(ctx, "delete-set", []EntityMutation{
+		{EntityType: EntityReviewSet, EntityID: set.ID, Deleted: true, UpdatedAt: 2002},
+	}); err == nil || !strings.Contains(err.Error(), "study session review set") {
+		t.Fatalf("active session lost its deck: %v", err)
+	}
+	if _, err = store.MutateEntities(ctx, "delete-session", []EntityMutation{
+		{EntityType: EntityStudySession, EntityID: result.Session.ID, Deleted: true, UpdatedAt: 2002},
+	}); err == nil || !strings.Contains(err.Error(), "study session card") {
+		t.Fatalf("queue lost its session: %v", err)
+	}
+	if _, err = store.MutateEntities(ctx, "delete-card", []EntityMutation{
+		{EntityType: EntityCard, EntityID: ready, Deleted: true, UpdatedAt: 2002},
+		{EntityType: EntityReviewState, EntityID: ready, Deleted: true, UpdatedAt: 2002},
+	}); err == nil || !strings.Contains(err.Error(), "study session card") {
+		t.Fatalf("queue lost its card: %v", err)
+	}
+}
+
 func TestMissingReviewStateDoesNotBlockReview(t *testing.T) {
 	ctx := context.Background()
 	store := newGenerationTestStore(t, ctx)

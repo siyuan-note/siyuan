@@ -1,3 +1,4 @@
+import {allowsIframeURL, restrictIframeResponse} from "./iframeOrigins";
 import {createRemoteKernelTarget} from "./remoteKernel";
 import {createRemoteDocumentContentSecurityPolicy, getRemoteDocumentInlineScriptSources} from "./remoteDocument";
 const assert = require("node:assert/strict");
@@ -84,4 +85,36 @@ test("query embed trust only enables dynamic evaluation on the selected host", (
     const policy = createRemoteDocumentContentSecurityPolicy("", origin, target.extensionScriptNonce, target.trustRemoteJSEmbeds);
     assert.equal(policy, createRemoteDocumentContentSecurityPolicy("", origin)
         .replace("'wasm-unsafe-eval'", "'wasm-unsafe-eval' 'unsafe-eval'"));
+});
+
+test("remote iframe grants are independent, canonical HTTPS origins and never active script sources", () => {
+    const kernel = "https://kernel.example";
+    const option = "--allowed-iframe-origins=";
+    const target = createRemoteKernelTarget(kernel, [option + "https://PLAYER.example:443/,https://player.example,https://cdn.example:8080"]);
+    assert.deepEqual(target.allowedIframeOrigins, ["https://player.example", "https://cdn.example:8080"]);
+    assert.equal(target.trustRemoteExtensions || target.trustRemoteJSEmbeds || target.trustRemoteAppLinks, false);
+    const policy = createRemoteDocumentContentSecurityPolicy("", kernel, undefined, false, target.allowedIframeOrigins);
+    assert.deepEqual(policy.split("; ").filter(entry => entry.includes("player.example")),
+        ["frame-src https://player.example https://cdn.example:8080"]);
+    assert.equal(allowsIframeURL("https://player.example/video?id=1", target.allowedIframeOrigins), true);
+    for (const url of ["", "https://else.example", "https://player.example:8443", "https://sub.player.example",
+        "http://player.example", "blob:https://player.example/1", "https://user@player.example"]) {
+        assert.equal(allowsIframeURL(url, target.allowedIframeOrigins), false);
+    }
+    for (const value of [kernel, "http://player.example", "https://*.example", "https://player.example/path",
+        "https://user@player.example", "https://x.example?y", "https://x.example#f", "", "https://x.example;"]) {
+        assert.throws(() => createRemoteKernelTarget(kernel, [option + value]));
+    }
+    assert.throws(() => createRemoteKernelTarget(kernel, [option + "https://a.example", option + "https://b.example"]));
+});
+
+test("iframe responses keep the publisher policy and apply sandbox even to HTML error pages", async () => {
+    const result = restrictIframeResponse(new Response("page", {status: 404, headers: {
+        "Content-Security-Policy": "frame-ancestors 'none'", "X-Frame-Options": "DENY",
+    }}));
+    assert.equal(result.status, 404);
+    assert.equal(result.headers.get("X-Frame-Options"), "DENY");
+    assert.match(result.headers.get("Content-Security-Policy"), /frame-ancestors 'none', sandbox allow-scripts allow-same-origin;/);
+    assert.match(result.headers.get("Permissions-Policy"), /camera=\(\)/);
+    assert.equal(await result.text(), "page");
 });

@@ -26,14 +26,15 @@ func TestRelationSourceRecorderRejectsIncompleteDependencyWrites(t *testing.T) {
 	}
 	injected := errors.New("injected relation journal failure")
 	calls := 0
-	release := RecordRelationWrites("", func(box string, before, after []byte) error {
+	var scope SourceWriteScope
+	scope.RecordRelationWrites("", func(box string, before, after []byte) error {
 		calls++
 		if box != "" || !bytes.Equal(before, original) || bytes.Equal(before, after) {
 			t.Fatal("missing exact dependency-index write bytes")
 		}
 		return injected
 	})
-	defer release()
+	defer scope.Close()
 	if err = UpsertAvBackRelWithErr(peer, target); !errors.Is(err, injected) {
 		t.Fatal("dependency insertion ignored recovery failure", err)
 	}
@@ -44,7 +45,7 @@ func TestRelationSourceRecorderRejectsIncompleteDependencyWrites(t *testing.T) {
 	if err != nil || !bytes.Equal(current, original) || calls != 2 {
 		t.Fatal("rejected dependency write changed its source", err, calls)
 	}
-	release()
+	scope.Close()
 	if err = UpsertAvBackRelWithErr(peer, target); err != nil {
 		t.Fatal("released dependency recorder remained active", err)
 	}

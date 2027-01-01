@@ -1,4 +1,12 @@
 {
+	"tagReference": "Etiket başvurusu",
+	"skipExitSyncTip": "Eşitlemeyi atlarsanız eşitlenmemiş değişiklikler yalnızca bu cihazda kalır",
+	"flashcardBatchRemoveSources": "Kaynakları kaldır",
+	"flashcardBatchPurgeSources": "Kaynakları kalıcı olarak sil",
+	"flashcardBatchRemoveSourcesTip": "Kaynaklar (${sources}) kaldırıldığında seçilmeyenler dahil tüm kartları (${cards}) tekrardan çıkarılır. Geri yüklendiğinde programlar ve tekrar kayıtları (${reviews}) korunur",
+	"flashcardBatchPurgeSourcesTip": "Kaynaklar (${sources}), seçilmeyenler dahil tüm kartları (${cards}), programlar ve tekrar kayıtları (${reviews}) kalıcı olarak silinsin mi? Notlar, eşitleme günlükleri ve yedekler korunur. Bu işlem geri alınamaz",
+	"remoteIframeOrigins": "İzin verilen iframe siteleri",
+	"remoteIframeOriginsTip": "Yol içermeyen harici HTTPS adreslerini virgülle ayırarak girin. Bir notu açtığınızda bu siteler IP adresinizi alabilir. Tümünü engellemek için boş bırakın",
 	"flashcardPurgeSource": "Kaynağı kalıcı olarak sil",
 	"flashcardPurgeSourceTip": "Bu kaynak, tüm kartları (${cards}), kartların çalışma planları ve tekrar kayıtları (${reviews}) kalıcı olarak silinecek. Not, eşitleme günlükleri ve yedekler korunacak. Bu işlem geri alınamaz",
 	"flashcardCleanupNoReviewState": "Tekrar durumu eksik",
@@ -809,7 +817,6 @@
 	"docTreeBatchSize": "Belge ağacında tek seferde yüklenen öğe sayısı",
 	"docTreeBatchSizeTip": "Tek seferde yüklenen belge sayısı; tüm belgeleri görmek için kaydırmaya devam edin",
 	"skipExitSync": "Eşitlemeyi atla ve çık",
-	"skipExitSyncConfirm": "Eşitleme henüz tamamlanmadı. Atlayıp çıkılsın mı? Eşitlenmemiş değişiklikler bu cihazda kayıtlı kalacak",
 	"automationCollectionReference": "Başvuru hedefi",
 	"automationCollectionReferenceTip": "Bir blok kimliği veya blok bağlantısı yapıştırın; gövde içindeki blok başvuruları geri bağlantı kurallarına göre gruplanır; belge hedefi içerik bloklarını kapsar, alt belgeleri kapsamaz",
 	"newItemTemplateOpenAfterCreate": "Öğeyi oluşturduktan sonra aç",
@@ -4160,7 +4167,7 @@
 		"153": "İndirilen dosyalar %d, parçalar %d, alınan veri %s",
 		"154": "Bulut en fazla 12 yedek anlık görüntüyü destekler",
 		"155": "Bulut senkron klasörü [main] olarak sıfırlandı",
-		"156": "Ekran kilidi şifresi kimlik doğrulaması başarısız, lütfen yenile veya yeniden aç <button type=\"button\" class=\"b3-button b3-button--white\" onclick=\"window.location.reload()\">yenile</button>",
+		"156": "Ekran kilidi şifresi kimlik doğrulaması başarısız, lütfen yenile veya yeniden aç <button type=\"button\" class=\"b3-button b3-button--white\" data-type=\"reload-window\">yenile</button>",
 		"157": "Anahtar tanınmadı, kopyalanan anahtarın doğru olduğundan emin ol",
 		"158": "Veri deposu indeksleniyor, veriler taranıyor %s",
 		"159": "Veri deposu indeksleniyor, en son dosya alınıyor %v/%v",
@@ -4515,6 +4522,7 @@
 		"509": "Önceki sürümlerin dosya kayıtları doğrulanıyor %v/%v",
 		"510": "Senkronizasyon verileri doğrulanamadı",
 		"511": "Çok fazla istek gönderildi. Daha sonra tekrar deneyin veya eşzamanlı istek sayısını azaltın",
-		"512": "Bilgi kartları kontrol edilirken not defteri dosyaları değişti. Lütfen tekrar deneyin"
+		"512": "Bilgi kartları kontrol edilirken not defteri dosyaları değişti. Lütfen tekrar deneyin",
+		"513": "Bulutta eksik veriler olduğundan bazı eski sürümler yerel geçmişe kaydedilemedi"
 	}
 }

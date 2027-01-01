@@ -45,7 +45,8 @@ const parseAssetURL = (url: string): IAssetURLParts | undefined => {
     const urlWithoutFragment = fragmentIndex === -1 ? url : url.substring(0, fragmentIndex);
     const queryIndex = urlWithoutFragment.indexOf("?");
     const path = queryIndex === -1 ? urlWithoutFragment : urlWithoutFragment.substring(0, queryIndex);
-    if (!path.startsWith("assets/") || !THUMBNAIL_EXTENSIONS.some(extension => path.toLowerCase().endsWith(extension))) {
+    if (!THUMBNAIL_EXTENSIONS.some(extension => path.toLowerCase().endsWith(extension)) ||
+        (!path.startsWith("assets/") && !resolveHTTPURL(path)?.pathname.startsWith("/assets/"))) {
         return;
     }
     return {

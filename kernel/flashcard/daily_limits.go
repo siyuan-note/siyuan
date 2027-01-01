@@ -46,18 +46,18 @@ func reviewDayBounds(now, start, end int64) (int64, int64, error) {
 
 // dailyPresetBudget 按当天首次有效正常评分计算用量，不为缺少原状态的导入历史推测新卡类别。
 func (projection *Projection) dailyPresetBudget(ctx context.Context, start, end int64) (*presetDailyBudget, error) {
-	undone, err := projection.undoneReviewEventIDs(ctx, "")
-	if err != nil {
-		return nil, err
-	}
-	rows, err := projection.db.QueryContext(ctx, `SELECT review.event_id, review.card_id,
+	// 撤销可以跨日，只按候选卡和复习事件 ID 核对，不能限制撤销发生的时间。
+	rows, err := projection.db.QueryContext(ctx, `SELECT review.card_id,
 		COALESCE(preset.entity_id, ''), review.before_state
 		FROM review_events review
 		LEFT JOIN entity_revisions preset ON preset.revision_id = review.preset_revision_id
 			AND preset.entity_type = ?
 		WHERE review.reviewed_at >= ? AND review.reviewed_at < ?
 			AND review.kind = 'review' AND review.review_mode = 'normal'
-		ORDER BY review.reviewed_at, review.event_id`, EntitySchedulerPreset, start, end)
+			AND NOT EXISTS (SELECT 1 FROM events undo INDEXED BY idx_events_entity_time
+				WHERE undo.entity_id = review.card_id AND undo.event_type = ?
+				AND json_extract(undo.payload, '$.reviewEventID') = review.event_id)
+		ORDER BY review.reviewed_at, review.event_id`, EntitySchedulerPreset, start, end, EventReviewUndone)
 	if err != nil {
 		return nil, fmt.Errorf("query flashcard daily preset usage: %w", err)
 	}
@@ -65,13 +65,10 @@ func (projection *Projection) dailyPresetBudget(ctx context.Context, start, end 
 	budget := &presetDailyBudget{usage: map[string]presetDailyUsage{}, reviewed: map[string]struct{}{},
 		presets: map[string]presetOptions{}}
 	for rows.Next() {
-		var eventID, cardID, presetID string
+		var cardID, presetID string
 		var beforePayload []byte
-		if err = rows.Scan(&eventID, &cardID, &presetID, &beforePayload); err != nil {
+		if err = rows.Scan(&cardID, &presetID, &beforePayload); err != nil {
 			return nil, fmt.Errorf("scan flashcard daily preset usage: %w", err)
-		}
-		if _, found := undone[eventID]; found {
-			continue
 		}
 		if _, found := budget.reviewed[cardID]; found {
 			continue
@@ -167,20 +164,20 @@ func (budget *presetDailyBudget) selectCards(ctx context.Context, projection *Pr
 	return selected, nil
 }
 
-func (projection *Projection) limitStudyQueueByPreset(ctx context.Context, results []CardSearchResult,
-	start, end int64, reviewLimit int) ([]CardSearchResult, error) {
+func (projection *Projection) limitStudyQueueByPreset(ctx context.Context, results []studyCandidate,
+	start, end int64, reviewLimit int) ([]studyCandidate, error) {
 	budget, err := projection.dailyPresetBudget(ctx, start, end)
 	if err != nil {
 		return nil, err
 	}
 	allowed, err := budget.selectCards(ctx, projection, len(results), reviewLimit, func(i int) (string, string, string) {
 		item := &results[i]
-		return item.Card.ID, item.EffectivePresetID, item.ReviewState.State
+		return item.cardID, item.presetID, item.state
 	})
 	if err != nil {
 		return nil, err
 	}
-	selected := make([]CardSearchResult, 0, len(results))
+	selected := make([]studyCandidate, 0, len(results))
 	for i, ok := range allowed {
 		if ok {
 			selected = append(selected, results[i])
@@ -354,8 +351,9 @@ func (projection *Projection) eligibleCardsForSession(ctx context.Context, sessi
 	members := make(map[string]struct{})
 	matchSets := func(setIDs []string) error {
 		clear(members)
+		candidates := reviewSetCandidates(results)
 		for _, setID := range setIDs {
-			page, pageErr := projection.reviewSetCardPageWithEligible(ctx, setID, nil, options, results, true)
+			page, pageErr := projection.reviewSetCardPageWithEligible(ctx, setID, nil, options, candidates)
 			if errors.Is(pageErr, ErrReviewSetNotFound) || errors.Is(pageErr, errReviewSetConflict) {
 				continue
 			}

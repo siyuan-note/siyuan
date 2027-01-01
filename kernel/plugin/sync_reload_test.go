@@ -354,40 +354,89 @@ func raiseTestLimit(t *testing.T, limit *time.Duration) {
 
 // 已经为新的内容放弃了正在进行的启动，但获得锁时下一次同步正在写入，写入结束后又无法读取插件时，按放弃启动时的内容启动。
 func TestReloadPluginAfterLaterSyncWithUnreadableFile(t *testing.T) {
+	for _, test := range []struct {
+		name       string
+		moduleOnly bool
+	}{{"kernel changed", false}, {"module changed", true}} {
+		t.Run(test.name, func(t *testing.T) { testReloadPluginAfterLaterSyncWithUnreadableFile(t, test.moduleOnly) })
+	}
+}
+
+func testReloadPluginAfterLaterSyncWithUnreadableFile(t *testing.T, moduleOnly bool) {
 	readLog := setRuntimeTestWorkspace(t)
 	device := newSyncTestDevice(t)
 	raiseTestLimit(t, &pluginInterruptTimeout)
-	m := newSyncTestManager(t)
 	device.install("1.0.0", true)
-	device.write(map[string]string{"plugins/example/kernel.js": `
-		siyuan.logger.info("stuck started");
-		siyuan.plugin.lifecycle.onload = () => new Promise(() => {});`})
+	if moduleOnly {
+		device.write(map[string]string{"plugins/example/kernel.js": `
+			const version = require("./lib/a.js");
+			siyuan.rpc.bind("version", () => version);
+			if (version === "1.0.0") {
+				siyuan.logger.info("stuck started");
+				siyuan.plugin.lifecycle.onload = () => new Promise(() => {});
+			} else {
+				siyuan.logger.info("example started");
+			}`, "plugins/example/lib/a.js": `module.exports = "1.0.0";`})
+	} else {
+		device.write(map[string]string{"plugins/example/kernel.js": `
+			siyuan.logger.info("stuck started");
+			siyuan.plugin.lifecycle.onload = () => new Promise(() => {});`})
+	}
 	device.upload()
 	if err := model.SyncDataDownload(); err != nil {
 		t.Fatal(err)
 	}
+	m := newSyncTestManager(t)
 	m.startAll()
 	waitRuntimeTest(t, "stuck start", func() bool { return strings.Contains(readLog(), "stuck started") })
 	// 占用事件循环，使启动过程在下一次同步写入期间才能结束并释放锁。
 	entered, leave := make(chan struct{}), make(chan struct{})
 	release := sync.OnceFunc(func() { close(leave) })
 	defer release()
-	m.GetPlugin("example").worker.Run(func(*goja.Runtime) (any, error) { close(entered); <-leave; return nil, nil }, nil)
+	first := m.GetPlugin("example")
+	first.worker.Run(func(*goja.Runtime) (any, error) { close(entered); <-leave; return nil, nil }, nil)
 	<-entered
 
-	device.install("2.0.0", true)
+	// 模拟较早的重复通知，使它在新版本的通知之前读取旧版本并等候插件锁。
+	oldReloaded := make(chan struct{})
+	go func() { m.ReloadPlugin("example"); close(oldReloaded) }()
+	pluginMu := m.getPluginMu("example")
+	var oldRequested *model.Petal
+	waitRuntimeTest(t, "waiting old reload", func() bool {
+		oldRequested = pluginMu.reload.Load()
+		return oldRequested != nil && oldRequested.Version == "1.0.0"
+	})
+
+	wantVersion := "2.0.0"
+	if moduleOnly {
+		wantVersion = "1.0.0"
+		device.write(map[string]string{"plugins/example/lib/a.js": `module.exports = "2.0.0";`})
+	} else {
+		device.install("2.0.0", true)
+	}
 	device.upload()
 	if err := model.SyncData(true); err != nil {
 		t.Fatal(err)
 	}
-	waitRuntimeTest(t, "waiting reload", func() bool { return m.getPluginMu("example").reload.Load() != nil })
+	waitRuntimeTest(t, "waiting updated reload", func() bool {
+		p := pluginMu.reload.Load()
+		if p == nil || p == oldRequested || p.Version != wantVersion {
+			return false
+		}
+		select {
+		case <-first.stopRequested:
+			return true
+		default:
+			return false
+		}
+	})
 
 	device.write(map[string]string{"storage/other.json": "{}"})
 	device.upload()
 	removed := make(chan error, 1)
 	remove := sync.OnceFunc(func() {
 		release()
-		for deadline := time.Now().Add(20 * time.Second); !runtimeTestCalls("model.WaitWorkspaceWritable("); time.Sleep(5 * time.Millisecond) {
+		for deadline := time.Now().Add(20 * time.Second); pluginMu.reload.Load() != nil || first.State() != PluginStateStopped || !runtimeTestCalls("model.WaitWorkspaceWritable("); time.Sleep(5 * time.Millisecond) {
 			if time.Now().After(deadline) {
 				removed <- errors.New("the reload did not wait for the sync")
 				return
@@ -405,6 +454,10 @@ func TestReloadPluginAfterLaterSyncWithUnreadableFile(t *testing.T) {
 		t.Fatal(err)
 	}
 	waitRuntimeTest(t, "updated plugin", func() bool { return runningVersion(m) == "2.0.0" })
+	runtimeTestWithin(t, 5*time.Second, "old reload", func() { <-oldReloaded })
+	if started := strings.Count(readLog(), "stuck started"); started != 1 {
+		t.Fatalf("the old plugin was started %d times, want 1", started)
+	}
 }
 
 // 一次同步先恢复中断的下载再写入自己的变更时，不能因为它重新启动的插件尚未停止而失败。

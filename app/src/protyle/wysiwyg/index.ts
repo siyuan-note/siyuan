@@ -455,6 +455,7 @@ export class WYSIWYG {
     private disposeTouchCaret?: () => void;
     private disposeTouchBlockDragSelect?: () => void;
     private disposeListMarkerCaret?: () => void;
+    private disposeDocumentDragEnd?: () => void;
     private imageTitleEditor: ReturnType<typeof bindImageTitleEditor>;
     private disposeImageResize?: () => void;
 
@@ -655,7 +656,7 @@ export class WYSIWYG {
             this.largeListVirtualizer = new LargeListVirtualizer(protyle.element, this.element, protyle.id);
         }
         keydown(protyle, this.element);
-        dropEvent(protyle, this.element);
+        this.disposeDocumentDragEnd = dropEvent(protyle, this.element);
     }
 
     public destroy() {
@@ -672,6 +673,7 @@ export class WYSIWYG {
         this.disposeTouchCaret?.();
         this.disposeTouchBlockDragSelect?.();
         this.disposeListMarkerCaret?.();
+        this.disposeDocumentDragEnd?.();
         this.largeListVirtualizer?.destroy();
         this.largeTableVirtualizer?.destroy();
     }
@@ -1508,8 +1510,7 @@ export class WYSIWYG {
                 }
                 // 块间空白和文档末尾没有直接对应的块，需沿锚点方向解析终点
                 // https://github.com/siyuan-note/siyuan/issues/11960
-                const editableElement = nodeElement && getContenteditableElement(nodeElement);
-                const editableRect = editableElement?.getBoundingClientRect();
+                const editableRect = nodeElement && getContenteditableElement(nodeElement)?.getBoundingClientRect();
                 // 块的 padding 和 margin 可能仍命中内部元素，需根据实际可编辑区域判断是否使用坐标解析
                 const resolveTargetByPoint = !nodeElement || target === nodeElement || !editableRect ||
                     event.clientX < editableRect.left || event.clientX > editableRect.right ||
@@ -3207,9 +3208,8 @@ export class WYSIWYG {
                     });
                     countBlockWord(ids, protyle);
                     if (startsFromPadding && avDragSelectMode === "blocks" && !isMobile()) {
-                        // 在正文外松开时，后续 click 不会在编辑器内恢复光标，原生复制事件会发给 body。
                         const focus = getBlockDragSelectFocus(this.element, mouseUpEvent.target as Node, selectElement,
-                            mouseUpEvent.clientY < event.clientY);
+                            mouseUpEvent.clientY < event.clientY, isToggleBlockDrag);
                         if (focus) {
                             focusBlock(focus);
                             return;

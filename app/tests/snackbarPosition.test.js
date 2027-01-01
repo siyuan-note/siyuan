@@ -10,9 +10,9 @@ const cases = async (source, css, densityCSS, mobileCSS) => {
         .b3-snackbars, .b3-snackbar {transition:none}`;
     document.head.append(style);
     window.siyuan = {languages: {}, zIndex: 100};
-    const {initMessage, showMessage} = new Function("genUUID", "Constants", "getHostCapabilities", "sanitizeKernelHTML",
+    const {initMessage, showMessage} = new Function("genUUID", "Constants", "getHostCapabilities",
         source + "\nreturn {initMessage, showMessage};")(() => "notification", {SIYUAN_VERSION: "test", TIMEOUT_INPUT: 0},
-        () => ({ownsKernel: true}), html => html);
+        () => ({ownsKernel: true}));
     const gap = parseFloat(getComputedStyle(document.body).getPropertyValue("--b3-snackbar-gap"));
     const near = (actual, expected, message) =>
         check.ok(Math.abs(actual - expected) <= 1, `${message}: ${actual} vs ${expected}`);

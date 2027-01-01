@@ -7,7 +7,7 @@ import {browserSources, canRunBrowser, runBrowserCase} from "../../../datePicker
 test("table totals align with headers and fixed rows retain frozen columns across viewport changes", {
     timeout: 45000, skip: !canRunBrowser,
 }, async () => {
-    const sources = browserSources({render: "src/protyle/render/av/render.ts", row: "src/protyle/render/av/row.ts",
+    const sources = browserSources({escape: "src/util/escape.ts", render: "src/protyle/render/av/render.ts", row: "src/protyle/render/av/row.ts",
         frozen: "src/protyle/render/av/frozenColumns.ts"});
     Object.assign(sources, Object.fromEntries(["base", "mobile"].map(entry => [entry,
         compile(`src/assets/scss/${entry}.scss`, {logger: Logger.silent}).css])));
@@ -21,11 +21,13 @@ test("table totals align with headers and fixed rows retain frozen columns acros
         new Function("exports", sources.frozen)(frozen);
         const row = {} as typeof import("./row");
         new Function("exports", "require", sources.row)(row, () => ({...frozen, hasTopClosestByAttribute: () => false}));
+        const escape = {} as typeof import("../../../util/escape");
+        new Function("exports", sources.escape)(escape);
         const render = {} as {tableHTML: (data: unknown, element: HTMLElement, virtual?: unknown) => string};
         new Function("exports", "require", sources.render + "\nexports.tableHTML = getTableHTMLs;")(render, () => ({
             clampGroupTableVirtualData: (value: unknown) => value, getTableRowBudget: () => 100,
             GROUP_TABLE_INITIAL_ROW_BUDGET: 100, getColIconByType: () => "iconText",
-            escapeAttr: (value: string) => value, escapeHtml: (value: string) => value, getCalcValue: () => "Total",
+            ...escape, getCalcValue: () => "Total",
         }));
         Object.assign(window, {siyuan: {languages: {newCol: "Column", calc: "Calculate", newRow: "Add", loadMore: "More"}}});
         const style = document.createElement("style");
@@ -52,10 +54,11 @@ test("table totals align with headers and fixed rows retain frozen columns acros
                         const body = block.querySelector<HTMLElement>(".av__body");
                         const columns = [200, 120, 450].map((width, index) => ({id: `c${index}`, name: `C${index}`,
                             width: `${width}px`, type: index === 1 ? "lineNumber" : "text", pin: index === pin,
-                            calc: {operator: index === 1 ? "" : "count"}}));
+                            calc: {operator: index === 1 ? "" : 'count"&more'}}));
                         columns.splice(1, 0, {id: "hidden", name: "Hidden", width: "300px", type: "text", pin: false,
                             calc: {operator: ""}, ...{hidden: true}});
                         body.innerHTML = render.tableHTML({columns, rows: [], rowCount: 0}, block);
+                        check(body.querySelector<HTMLElement>("[data-operator]").dataset.operator === columns[0].calc.operator, "calculation operator");
                         const header = body.querySelector<HTMLElement>(".av__row--header");
                         const footer = body.querySelector<HTMLElement>(".av__row--footer");
                         const views = block.querySelector<HTMLElement>(".av__views");

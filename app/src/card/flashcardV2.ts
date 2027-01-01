@@ -1,3 +1,4 @@
+import type {FlashcardV2SourceBatchRequestInput} from "../types/api";
 import {withFlashcardLoading} from "./flashcardLoading";
 import {addClearButton} from "../util/addClearButton";
 import {openFlashcardV2CardHistory} from "./flashcardV2CardHistory";
@@ -62,7 +63,7 @@ import {setStorageVal} from "../protyle/util/compatibility";
 import {escapeAttr, escapeHtml} from "../util/escape";
 import {genUUID} from "../util/genID";
 import {openFlashcardV2DocumentHistory, openFlashcardV2SourceHistory} from "./flashcardV2SourceHistory";
-import {openFlashcardV2Cleanup} from "./flashcardV2Cleanup";
+import {flashcardReferenceRows, openFlashcardV2Cleanup} from "./flashcardV2Cleanup";
 import {abandonFlashcardV2ReviewResume, openFlashcardV2Preview, openFlashcardV2ReviewSession, openFlashcardV2SourceEditor} from "./flashcardV2Session";
 import {
     createFlashcardV2Operation,
@@ -718,7 +719,11 @@ const flashcardManagementQuery = (filters: IFlashcardManagementFilters, list = f
         add("leech", "equal", true);
     }
     if (filters.content) {
-        add("content", "contains", filters.content);
+        if (/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(filters.content)) {
+            add("cardID", "equal", filters.content.toLowerCase());
+        } else {
+            add("content", "contains", filters.content);
+        }
     }
     if (filters.notebookID) {
         add("notebookID", "equal", filters.notebookID);
@@ -2829,6 +2834,7 @@ interface IFlashcardManagementDialog {
     loadedPages?: number;
     membershipSubmission?: ReturnType<typeof createFlashcardV2MembershipSubmission>;
     batchPending?: symbol;
+    batchProgress?: string;
     batchOperation?: ReturnType<typeof createFlashcardV2Operation>;
     crossPageCards?: Map<string, IFlashcardSearchResult>;
     refreshBatch?: () => void;
@@ -2855,6 +2861,7 @@ interface IFlashcardPendingEditsState {
 let pendingEditsReturn: IFlashcardPendingEditsState & {reviewSetID: string};
 
 export interface IFlashcardManagementTabData {
+    cleanup?: boolean;
     allCardsTitle?: string;
     reviewSetID: string;
     name: string;
@@ -2964,7 +2971,9 @@ const openFlashcardManagement = async (reviewSetID: string, name: string, filter
 
 export const mountFlashcardManagement = (data: IFlashcardManagementTabData, mount: IFlashcardManagementMount) => {
     ensureFlashcardV2(() => {
-        if (data.pendingEdits) {
+        if (data.cleanup) {
+            openFlashcardV2Cleanup(() => notifyFlashcardV2ReviewChange("flashcard-review-card-removed"), mount);
+        } else if (data.pendingEdits) {
             openFlashcardPendingEditsView(data.reviewSetID, data.name, mount,
                 data.pendingEdits === true ? undefined : data.pendingEdits, data.layout);
         } else {
@@ -2977,7 +2986,7 @@ const openFlashcardManagementTab = async (data: IFlashcardManagementTabData, tit
     /// #if !MOBILE
     const {openFile} = await import("../editor/util");
     return openFile({app: window.siyuan.ws.app, openNewTab: true, removeCurrentTab: false, custom: {
-        id: "siyuan-card-management", icon: "iconRiffCard", title, data,
+        id: "siyuan-card-management", icon: data.cleanup ? "iconClear" : "iconRiffCard", title, data,
     }});
     /// #endif
 };
@@ -3083,7 +3092,8 @@ const openFlashcardV2ReviewSetCards = (reviewSetID: string, name: string, offset
             if (response.code !== 0) { return; }
             if (pageGrouped) {
                 sourceTotal = response.data.total;
-                if (pageOffset === 0) {
+                total = response.data.cardTotal;
+                if (pageOffset === 0 && total === undefined) {
                     const count = await fetchSyncPost("/api/flashcard/previewReviewSet", {
                         reviewSetID, query: listQuery, options: {...options, limit: 1},
                     }, undefined, true, signal);
@@ -3140,7 +3150,7 @@ const openFlashcardV2ReviewSetCards = (reviewSetID: string, name: string, offset
             pageOffset + count : undefined};
     };
 
-    const renderCards = (cards: IFlashcardSearchResult[], nextOffset: number | undefined, total: number | undefined) => {
+    const renderCards = (cards: IFlashcardSearchResult[], nextOffset: number | undefined, total: number | undefined, referenceRows = "") => {
             if (!isCurrent()) { return; }
             if (owner.dialog) {
                 owner.view.capture(owner.dialog.element, preserve);
@@ -3275,7 +3285,7 @@ ${section("tags", lang.flashcardTag, managementOptions.tags.length ? renderFlash
 <div class="card__v2-management-content">
 <div class="card__manage-results">
 <ul class="b3-list b3-list--background fn__flex-1 card__v2-management-list${cards.length ? " b3-list--with-header" : ""}" tabindex="-1">
-${cards.length ? `<li class="card__manage-select-compact"><label class="card__v2-checkbox"><input data-type="selectPage" type="checkbox"><span>${escapeHtml(lang.selectAll)}</span></label></li>` : ""}${cards.length === 0 ? `<li class="b3-list-item card__empty">${filters.editLater === "true" ? window.siyuan.languages.flashcardEditLaterEmpty : window.siyuan.languages.emptyContent}${filterCount ? `<button type="button" data-type="managementClearFilters" class="b3-button b3-button--text">${escapeHtml(lang.removeFilters)}</button>` : ""}</li>` : managedCardHeader(grouped, sort, columns) + renderManagedCards(cards, grouped, reviewSetID, selectedCardIDs, flagDefinitions, tagNames, openPendingSource)}
+${cards.length ? `<li class="card__manage-select-compact"><label class="card__v2-checkbox"><input data-type="selectPage" type="checkbox"><span>${escapeHtml(lang.selectAll)}</span></label></li>` : ""}${cards.length === 0 ? referenceRows || `<li class="b3-list-item card__empty">${filters.editLater === "true" ? window.siyuan.languages.flashcardEditLaterEmpty : window.siyuan.languages.emptyContent}${filterCount ? `<button type="button" data-type="managementClearFilters" class="b3-button b3-button--text">${escapeHtml(lang.removeFilters)}</button>` : ""}</li>` : managedCardHeader(grouped, sort, columns) + renderManagedCards(cards, grouped, reviewSetID, selectedCardIDs, flagDefinitions, tagNames, openPendingSource)}
 <li class="card__manage-page-end"${nextOffset === undefined ? " hidden" : ""}><button type="button" data-type="managementLoadMore" class="b3-button b3-button--text">
 ${escapeHtml(lang.more)}</button></li></ul>
 <span class="ft__on-surface card__manage-count" data-management-count>${escapeHtml(shown())}</span></div>
@@ -3681,7 +3691,7 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                     row.toggleAttribute("data-selected", selected);
                     row.querySelector<HTMLInputElement>('[data-type="selectCard"]').checked = selected;
                 });
-                batchMenu.textContent = `${lang.manage} (${batchCount})`;
+                batchMenu.textContent = owner.batchProgress || `${lang.manage} (${batchCount})`;
                 batchMenu.classList.toggle("fn__none", batchCount === 0 && !pending);
                 batchMenu.disabled = pending || batchCount === 0;
                 batchMenu.setAttribute("aria-busy", String(pending));
@@ -3743,12 +3753,27 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                 const card = visibleCards.get(id) || owner.crossPageCards?.get(id);
                 return card ? [card] : [];
             });
+            const flashcardSourceSelection = (cards: IFlashcardSearchResult[]) => {
+                const actions = new Map<string, "delete" | "purge" | "skip">();
+                for (const {card, sourceStatus, hasUnresolvedConflict} of cards) {
+                    const action = sourceStatus === "deleted" ? "purge" : "delete";
+                    const previous = actions.get(card.sourceID);
+                    actions.set(card.sourceID, hasUnresolvedConflict || (previous && previous !== action) ? "skip" : action);
+                }
+                const selection = {total: actions.size, delete: new Array<string>(), purge: new Array<string>()};
+                actions.forEach((action, id) => {
+                    if (action !== "skip") { selection[action].push(id); }
+                });
+                return selection;
+            };
             const applyBatchAction = (batchAction: string, target: HTMLElement, singleCard?: IFlashcardSearchResult) => {
                 if (isBatchPending() || listenerOptions.signal.aborted ||
                     !dialog.element.isConnected || dialog.element.dataset.dialogClosing === "true") { return; }
                 const [action, value] = batchAction.split(":");
                 if (action === "remove" && window.siyuan.config.readonly) { return; }
-                const matching = singleCard ? [singleCard] : selectedManagementCards();
+                const targets = singleCard ? [singleCard] : selectedManagementCards();
+                // 移除闪卡只让卡片退出复习，批量操作卡源走独立的预览和确认流程。
+                const matching = action === "remove" ? targets.filter(card => card.card.generationStatus !== "deleted") : targets;
                 const selectedCards = matching.filter(card => !card.hasUnresolvedConflict);
                 const selected = selectedCards.map((card) => card.card.id);
                 if (matching.length > selected.length) {
@@ -3801,6 +3826,7 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                 const release = () => {
                     if (owner.batchPending !== token) { return; }
                     owner.batchPending = undefined;
+                    owner.batchProgress = undefined;
                     owner.refreshBatch?.();
                 };
                 const execute = async () => {
@@ -3816,6 +3842,10 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                     let failureMessage = window.siyuan.languages.flashcardSaveFailed;
                     try {
                         for (let start = 0; start < selected.length; start += flashcardV2ManagementBatchSize) {
+                            if (action === "remove") {
+                                owner.batchProgress = `${lang.loading} ${completed}/${selected.length}`;
+                                owner.refreshBatch?.();
+                            }
                             const cardIDs = selected.slice(start, start + flashcardV2ManagementBatchSize);
                             const payload = {cardIDs, action, ...request};
                             owner.batchOperation ||= createFlashcardV2Operation();
@@ -3858,9 +3888,12 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                     });
                 } else if (action === "remove") {
                     const label = singleCard ? lang.flashcardReviewRemoveCard : lang.removeCard;
+                    const skipped = targets.length - matching.length;
+                    const tip = escapeHtml(lang.flashcardReviewRemoveTip);
                     confirmDialog({
                         title: label,
-                        text: singleCard ? escapeHtml(lang.flashcardReviewRemoveTip) : flashcardRemovalText(selected.length),
+                        text: singleCard ? tip : `${flashcardRemovalText(selected.length)}<br>${tip}` +
+                            (skipped ? `<br>${escapeHtml(lang.flashcardDeletedCards)} · ${escapeHtml(lang.flashcardSessionSkipped)} ${skipped}` : ""),
                         confirmLabel: label,
                         isDelete: true,
                         confirm: () => { void execute(); },
@@ -3870,6 +3903,90 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                     void execute();
                 }
             };
+            const applySourceBatch = async (action: "delete" | "purge", label: string) => {
+                const alive = () => !listenerOptions.signal.aborted && dialog.element.isConnected &&
+                    dialog.element.dataset.dialogClosing !== "true";
+                if (!alive() || isBatchPending() || window.siyuan.config.readonly) { return; }
+                const selection = flashcardSourceSelection(selectedManagementCards());
+                const ids = selection[action];
+                if (!ids.length) { return; }
+                const token = Symbol();
+                owner.batchPending = token;
+                let submitted = false;
+                let completed = 0;
+                const current = () => alive() && owner.batchPending === token && !window.siyuan.config.readonly;
+                const progress = (count: number) => {
+                    owner.batchProgress = `${lang.loading} ${count}/${ids.length}`;
+                    owner.refreshBatch?.();
+                };
+                const send = async (request: FlashcardV2SourceBatchRequestInput) => {
+                    const response = await withFetchTimeout(signal => fetchSyncPost(
+                        "/api/flashcard/manageSources", request, undefined, false, signal), undefined, 30000);
+                    if (response.code !== 0 || response.data.sourceCount !== request.sourceIDs.length) {
+                        throw new Error(response.msg || lang.flashcardSaveFailed);
+                    }
+                    return response.data;
+                };
+                try {
+                    // 先预览所有批次，再统一确认。按卡源计数，包含筛选和分页之外的同源卡片。
+                    const batches: Array<{sourceIDs: string[], token: string}> = [];
+                    let cards = 0;
+                    let reviews = 0;
+                    const batchSize = 100;
+                    for (let start = 0; start < ids.length; start += batchSize) {
+                        if (!current()) { return; }
+                        progress(start);
+                        const sourceIDs = ids.slice(start, start + batchSize);
+                        const {preview} = await send({sourceIDs, action: action === "purge" ? "previewPurge" : "previewDelete"});
+                        if (!preview?.token) { throw new Error(lang.flashcardSaveFailed); }
+                        cards += preview.cardCount;
+                        reviews += preview.reviewCount;
+                        batches.push({sourceIDs, token: preview.token});
+                    }
+                    if (!current()) { return; }
+                    const latest = flashcardSourceSelection(selectedManagementCards())[action];
+                    if (ids.length !== latest.length || ids.some((id, i) => id !== latest[i])) { return; }
+                    owner.batchProgress = undefined;
+                    owner.refreshBatch?.();
+                    const skipped = selection.total - ids.length;
+                    const tip = (action === "purge" ? lang.flashcardBatchPurgeSourcesTip : lang.flashcardBatchRemoveSourcesTip)
+                        .replace("${sources}", ids.length.toLocaleString()).replace("${cards}", cards.toLocaleString())
+                        .replace("${reviews}", reviews.toLocaleString());
+                    const confirmed = await new Promise<boolean>(resolve => confirmDialog({
+                        title: label, confirmLabel: label, isDelete: true,
+                        text: escapeHtml(tip) + (skipped ? `<br>${escapeHtml(lang.flashcardCardSource)} · ${escapeHtml(lang.flashcardSessionSkipped)} ${skipped}` : ""),
+                        confirm: () => { resolve(true); },
+                        cancel: () => { resolve(false); },
+                    }));
+                    if (!confirmed) { return; }
+                    for (const batch of batches) {
+                        if (!current()) { return; }
+                        progress(completed);
+                        submitted = true;
+                        await send({...batch, action, changedAt: Date.now()});
+                        completed += batch.sourceIDs.length;
+                    }
+                } catch (error) {
+                    if (alive()) {
+                        const message = error instanceof Error && error.message || lang.flashcardSaveFailed;
+                        showMessage(escapeHtml((submitted ? `${completed}/${ids.length} · ` : "") + message), 6000, "error");
+                    }
+                } finally {
+                    if (owner.batchPending === token) {
+                        owner.batchPending = undefined;
+                        owner.batchProgress = undefined;
+                        if (submitted) {
+                            selectedCardIDs.clear();
+                            owner.crossPageCards = undefined;
+                            owner.view.resetSelectionAnchor();
+                            void refreshFlashcardV2Badges();
+                            reloadPage();
+                        }
+                        owner.refreshBatch?.();
+                    }
+                }
+            };
+
             const openBatchMenu = (target: HTMLButtonElement, position?: {x: number, y: number}) => {
                 const lang = window.siyuan.languages;
                 const option = (value: string, label: string, icon?: string, description?: string): IMenu => ({
@@ -3897,7 +4014,19 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                     menu.addItem({label: lang.flashcardPriority, icon: "iconUp", submenu: ["", "exam", "learning", "retaining", "paused"]
                         .map(priority => option("setPriority:" + priority, priority ? priorityLabel(priority) : lang.default))});
                     if (!window.siyuan.config.readonly) {
-                        menu.addItem(option("remove", lang.removeCard, "iconTrashcan"));
+                        const cards = selectedManagementCards();
+                        if (cards.some(card => card.card.generationStatus !== "deleted")) {
+                            menu.addItem(option("remove", lang.removeCard, "iconTrashcan", lang.flashcardReviewRemoveTip));
+                        }
+                        const sources = flashcardSourceSelection(cards);
+                        if (sources.delete.length) {
+                            menu.addItem({label: lang.flashcardBatchRemoveSources, icon: "iconTrashcan",
+                                click: () => { void applySourceBatch("delete", lang.flashcardBatchRemoveSources); }});
+                        }
+                        if (sources.purge.length) {
+                            menu.addItem({label: lang.flashcardBatchPurgeSources, icon: "iconTrashcan",
+                                click: () => { void applySourceBatch("purge", lang.flashcardBatchPurgeSources); }});
+                        }
                     }
                     menu.addSeparator();
                     menu.addItem({label: lang.cancel, icon: "iconClose", click: () => {
@@ -4148,14 +4277,18 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                     }
                     return;
                 }
-                if (target.dataset.type === "cleanup") {
-                    openFlashcardV2Cleanup(reloadPage);
-                    return;
-                }
                 const type = target.dataset.type;
-                if (type === "managementTab") {
+                if (type === "managementTab" || type === "cleanup") {
                     const data: IFlashcardManagementTabData = {reviewSetID, name, layout: owner.layout};
-                    if (owner.pendingEdits) {
+                    if (type === "cleanup") {
+                        if (isMobile()) {
+                            openFlashcardV2Cleanup(reloadPage);
+                            return;
+                        }
+                        data.cleanup = true;
+                        data.name = lang.flashcardCleanup;
+                        data.reviewSetID = "";
+                    } else if (owner.pendingEdits) {
                         data.name = lang.flashcardPendingEdits;
                         data.pendingEdits = capturePendingEdits();
                     } else {
@@ -4164,10 +4297,15 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                         data.scope = owner.scope;
                         data.scopeSwitch = owner.scopeSwitch;
                     }
-                    void openFlashcardManagementTab(data, owner.pendingEdits ? data.name : title)
-                        .then(tab => {
-                            if (tab && dialog.element.isConnected && !listenerOptions.signal.aborted) { dialog.destroy(); }
-                        }).catch(error => console.error(error));
+                    void openFlashcardManagementTab(data, data.cleanup || owner.pendingEdits ? data.name : title)
+                        .catch(error => console.error(error)).then(tab => {
+                            if (listenerOptions.signal.aborted || !dialog.element.isConnected) { return; }
+                            if (tab && !owner.mount) {
+                                dialog.destroy();
+                            } else if (!tab && data.cleanup) {
+                                openFlashcardV2Cleanup(reloadPage);
+                            }
+                        });
                     return;
                 }
                 if (type === "managementLayout") {
@@ -4837,8 +4975,18 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                 cards.unshift(response.data.cards[0] as IFlashcardSearchResult);
             }
         }
+        // 缺少卡源或复习状态时，常规查询无法返回卡片。仅在全库按单个 ID 查询时显示只读诊断，避免越过其他筛选条件。
+        let referenceRows = "";
+        if (!cards.length && !reviewSetID && !orderedCardIDs && filters.content && managementQuery?.root.field === "cardID" &&
+            managementQuery.root.value === filters.content.toLowerCase()) {
+            const report = await fetchSyncPost("/api/flashcard/inspectInvalidSources", {referencesOnly: true});
+            if (!isCurrent()) { return; }
+            if (report.code === 0) {
+                referenceRows = flashcardReferenceRows(report.data.referenceIssues, managementQuery.root.value);
+            }
+        }
         owner.loadedPages = pages;
-        renderCards(cards, nextOffset, total);
+        renderCards(cards, nextOffset, total, referenceRows);
     })().catch(error => {
         if (isCurrent()) {
             console.error("Flashcard management query failed", error);

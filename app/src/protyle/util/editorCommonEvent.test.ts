@@ -84,6 +84,27 @@ const bindDropEvent = transpileModule(source.slice(source.indexOf("export const 
     compilerOptions: {target: ScriptTarget.ES2021},
 }).outputText;
 
+test("disposing a Lite editor before dragend leaves only the live editor's one-shot cleanup", () => {
+    const document = new EventTarget();
+    const cleaned: EventTarget[] = [];
+    const dropEvent = runInNewContext(bindDropEvent, {
+        document,
+        createListDragTarget: () => {},
+        cleanupDragIndicators: (scope: EventTarget) => cleaned.push(scope),
+    });
+    const disposeLive = dropEvent({}, new EventTarget());
+    for (let i = 0; i < 50; i++) {
+        const dispose = dropEvent({lite: true}, new EventTarget());
+        dispose();
+    }
+    assert.deepEqual(cleaned, []);
+    document.dispatchEvent(new Event("dragend"));
+    assert.deepEqual(cleaned, [document]);
+    document.dispatchEvent(new Event("dragend"));
+    assert.equal(cleaned.length, 1);
+    disposeLive();
+});
+
 test("agent block drop uses source block IDs and the reference caret", async () => {
     const Constants = {
         SIYUAN_DROP_BLOCK: "application/siyuan-block",

@@ -76,7 +76,8 @@ func TestAttributeViewBOMReadAndSave(t *testing.T) {
 			if err != nil || !bytes.Equal(actual, disk) {
 				t.Fatal("read changed source", err)
 			}
-			release := RecordSourceWrites(view, func() bool { return true }, func(_ string, before, after []byte) error {
+			var scope SourceWriteScope
+			scope.RecordSourceWrites(view, func() bool { return true }, func(_ string, before, after []byte) error {
 				if !bytes.Equal(before, disk) {
 					t.Fatal("recorder lost original bytes")
 				}
@@ -84,7 +85,7 @@ func TestAttributeViewBOMReadAndSave(t *testing.T) {
 			})
 			view.Name = "Saved database"
 			err = SaveAttributeView(view)
-			release()
+			scope.Close()
 			if err != nil {
 				t.Fatal(err)
 			}

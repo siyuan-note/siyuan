@@ -539,8 +539,8 @@ func matchRegexBlock(block *Block, exp *regexp.Regexp, name, alias, memo, ial bo
 }
 
 // QueryBlockNamesByRootIDInBox 按 rootID 在指定 box 的 db 里查块命名。
-func QueryBlockNamesByRootIDInBox(rootID, boxID string) (ret []string) {
-	sqlStmt := "SELECT DISTINCT name FROM blocks WHERE root_id = ? AND name != ''"
+func QueryBlockNamesByRootIDInBox(rootID, boxID string, accessible func(string) bool) (ret []string) {
+	sqlStmt := "SELECT id, name FROM blocks WHERE root_id = ? AND name != ''"
 	rows, err := queryForBox(boxID, sqlStmt, rootID)
 	if err != nil {
 		logging.LogErrorf("sql query [%s] failed: %s", sqlStmt, err)
@@ -548,16 +548,18 @@ func QueryBlockNamesByRootIDInBox(rootID, boxID string) (ret []string) {
 	}
 	defer rows.Close()
 	for rows.Next() {
-		var name string
-		rows.Scan(&name)
+		var id, name string
+		if rows.Scan(&id, &name) != nil || (accessible != nil && !accessible(id)) {
+			continue
+		}
 		ret = append(ret, name)
 	}
 	return
 }
 
 // QueryBlockAliasesInBox 按 rootID 在指定 box 的 db 里查块别名（按逗号拆分去重）。
-func QueryBlockAliasesInBox(rootID, boxID string) (ret []string) {
-	sqlStmt := "SELECT alias FROM blocks WHERE root_id = ? AND alias != ''"
+func QueryBlockAliasesInBox(rootID, boxID string, accessible func(string) bool) (ret []string) {
+	sqlStmt := "SELECT id, alias FROM blocks WHERE root_id = ? AND alias != ''"
 	rows, err := queryForBox(boxID, sqlStmt, rootID)
 	if err != nil {
 		logging.LogErrorf("sql query [%s] failed: %s", sqlStmt, err)
@@ -566,8 +568,10 @@ func QueryBlockAliasesInBox(rootID, boxID string) (ret []string) {
 	defer rows.Close()
 	var aliasesRows []string
 	for rows.Next() {
-		var name string
-		rows.Scan(&name)
+		var id, name string
+		if rows.Scan(&id, &name) != nil || (accessible != nil && !accessible(id)) {
+			continue
+		}
 		aliasesRows = append(aliasesRows, name)
 	}
 

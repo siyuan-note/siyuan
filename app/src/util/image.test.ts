@@ -21,6 +21,15 @@ describe("getCompressURL", () => {
         assert.equal(getCompressURL("assets/image.tiff?box=test#preview"), "assets/image.tiff?box=test&style=thumb#preview");
     });
 
+    it("handles root-relative and document-relative asset paths without rewriting the resource", () => {
+        for (const path of ["/assets/a.png", "./assets/a.jpg"]) {
+            const url = path + "?box=test#part";
+            assert.equal(getCompressURL(url), path + "?box=test&style=thumb#part");
+            assert.equal(removeCompressURL(getCompressURL(url)), url);
+        }
+        assert.equal(getCompressURL("https://example.com/assets/photo.png"), "https://example.com/assets/photo.png");
+    });
+
     it("preserves existing queries and fragments", () => {
         assert.equal(
             getCompressURL("assets/image.heic?box=20260816000000-test#preview"),

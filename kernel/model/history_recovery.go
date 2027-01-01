@@ -28,7 +28,7 @@ type attributeViewHistoryRecovery struct {
 	journal   *documentSourceJournal
 	files     map[string]*documentSourceFile
 	relations map[string]bool
-	releases  []func()
+	writes    av.SourceWriteScope
 	written   bool
 	committed bool
 }
@@ -114,6 +114,8 @@ func (recovery *attributeViewHistoryRecovery) readCurrent(id, boxID string) (*av
 	} else {
 		current = av.NewAttributeView(id)
 	}
+	recovery.writes.Lock()
+	defer recovery.writes.Unlock()
 	_, watched := recovery.files[filename]
 	file, err := recovery.remember(&documentSourceFile{Kind: "database", Box: boxID,
 		Path: "/storage/av/" + id + ".json", Before: bytes.Clone(stored), After: bytes.Clone(stored)})
@@ -127,20 +129,20 @@ func (recovery *attributeViewHistoryRecovery) readCurrent(id, boxID string) (*av
 			}
 		}
 		av.SetAVBoxID(id, boxID)
-		recovery.releases = append(recovery.releases, av.RecordHistorySourceWrites(current, func(_ string, before, after []byte) error {
+		recovery.writes.RecordHistorySourceWrites(current, func(_ string, before, after []byte) error {
 			return recovery.record(file, before, after)
-		}))
+		})
 	}
 	if !recovery.relations[boxID] {
 		recovery.relations[boxID] = true
-		recovery.releases = append(recovery.releases, av.RecordRelationWrites(boxID, func(box string, before, after []byte) error {
+		recovery.writes.RecordRelationWrites(boxID, func(box string, before, after []byte) error {
 			file, recordErr := recovery.remember(&documentSourceFile{Kind: "relations", Box: box,
 				Path: "/storage/av/relations.msgpack", Before: bytes.Clone(before), After: bytes.Clone(before)})
 			if recordErr != nil {
 				return recordErr
 			}
 			return recovery.record(file, before, after)
-		}))
+		})
 	}
 	if missing {
 		return nil, av.ErrViewNotFound
@@ -163,6 +165,8 @@ func (recovery *attributeViewHistoryRecovery) preserveOriginal(file *documentSou
 }
 
 func (recovery *attributeViewHistoryRecovery) recordTree(tree *parse.Tree, before, after []byte) error {
+	recovery.writes.Lock()
+	defer recovery.writes.Unlock()
 	file, err := recovery.remember(&documentSourceFile{Box: tree.Box, Path: tree.Path,
 		Before: bytes.Clone(before), After: bytes.Clone(before)})
 	if err != nil {
@@ -185,6 +189,7 @@ func (recovery *attributeViewHistoryRecovery) writeTree(tree *parse.Tree, write 
 }
 
 func (recovery *attributeViewHistoryRecovery) commit() error {
+	recovery.writes.Close()
 	if !recovery.written {
 		return nil
 	}
@@ -215,9 +220,7 @@ func (recovery *attributeViewHistoryRecovery) commit() error {
 
 func (tx *Transaction) finishHistoryRecovery(result *error) {
 	recovery := tx.historyRecovery
-	for _, release := range recovery.releases {
-		release()
-	}
+	recovery.writes.Close()
 	if *result != nil && recovery.written && !recovery.committed {
 		rollbackErr := recovery.journal.rollback()
 		if rollbackErr == nil {

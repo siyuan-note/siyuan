@@ -5,30 +5,39 @@
 package tools
 
 import (
+	"encoding/json"
 	"fmt"
+	"math"
 	"strings"
 
 	"github.com/siyuan-note/siyuan/kernel/model"
+	"github.com/siyuan-note/siyuan/kernel/sql"
 )
 
 var RefTool = &Tool{
 	Name:        "ref",
-	Description: "Reference/backlink operations. Actions: backlinks(id, keyword?, sort?), mentions(id, keyword?, sort?), refresh(id).",
+	Description: "Reference/backlink operations. Actions: backlinks(id, keyword?, sort?), mentions(id, keyword?, sort?), refresh(id), batch_query(ids, direction, page=1, pageSize=100, notebook?). batch_query reads exact block edges from the refs index without descendants or text. Returns references (sourceBlockID, sourceRootID, targetBlockID, type) sorted by source, target, type and root, with hasMore. Repeated references from one block to the same target are indexed once.",
 	EffectScope: EffectScopeLocal,
 	ActionEffects: map[string]ToolEffects{
-		"backlinks": {LocalRead: true},
-		"mentions":  {LocalRead: true},
-		"refresh":   {LocalWrite: true},
+		"batch_query": {LocalRead: true},
+		"backlinks":   {LocalRead: true},
+		"mentions":    {LocalRead: true},
+		"refresh":     {LocalWrite: true},
 	},
 	InputSchema: ToolSchema{
 		Type: "object",
 		Properties: map[string]Property{
-			"action":  {Type: "string", Description: "Operation", Enum: []string{"backlinks", "mentions", "refresh"}},
-			"id":      {Type: "string", Description: "Block ID"},
-			"keyword": {Type: "string", Description: "Filter by keyword"},
-			"sort":    {Type: "number", Description: "Sort mode for backlinks and mentions: 0=updated-desc 1=updated-asc 2=created-desc 3=created-asc 4=name-desc 5=name-asc 6=alphanum-desc 7=alphanum-asc (default 0)"},
+			"action":    {Type: "string", Description: "Operation", Enum: []string{"backlinks", "mentions", "refresh", "batch_query"}},
+			"id":        {Type: "string", Description: "Block ID required for backlinks, mentions and refresh"},
+			"ids":       {Type: "array", Items: &Property{Type: "string"}, Description: "1-100 exact block IDs for batch_query"},
+			"direction": {Type: "string", Enum: []string{"in", "out"}, Description: "Required for batch_query. in matches target IDs, out matches source IDs"},
+			"page":      {Type: "integer", Description: "Page number for batch_query, starting at 1"},
+			"pageSize":  {Type: "integer", Description: "References per page, 1-100 (default 100)"},
+			"notebook":  {Type: "string", Description: "For batch_query, pass the unlocked encrypted notebook ID to select its index. Omit for the normal index."},
+			"keyword":   {Type: "string", Description: "Filter by keyword"},
+			"sort":      {Type: "number", Description: "Document sort for backlinks and mentions: 0=name-asc (default) 1=name-desc 2=updated-asc 3=updated-desc 4=alphanum-asc 5=alphanum-desc 9=created-asc 10=created-desc. Backlinks only: 7=ref-count-asc 8=ref-count-desc."},
 		},
-		Required: []string{"action", "id"},
+		Required: []string{"action"},
 	},
 	Handler: refHandler,
 }
@@ -39,7 +48,14 @@ func init() {
 
 func refHandler(args map[string]any) (CallToolResult, error) {
 	action, _ := args["action"].(string)
+	if action != "batch_query" {
+		if id, _ := args["id"].(string); id == "" {
+			return blockToolError("id is required")
+		}
+	}
 	switch action {
+	case "batch_query":
+		return refBatchQuery(args)
 	case "backlinks":
 		return refBacklinks(args)
 	case "mentions":
@@ -48,9 +64,50 @@ func refHandler(args map[string]any) (CallToolResult, error) {
 		return refRefresh(args)
 	}
 	return CallToolResult{
-		Content: []ContentItem{{Type: "text", Text: "unknown action '" + action + "', expected one of: [backlinks, mentions, refresh]"}},
+		Content: []ContentItem{{Type: "text", Text: "unknown action '" + action + "', expected one of: [backlinks, mentions, refresh, batch_query]"}},
 		IsError: true,
 	}, nil
+}
+
+func refBatchQuery(args map[string]any) (CallToolResult, error) {
+	ids, err := readBatchIDs(args, "ids")
+	if err != nil {
+		return blockToolError(err.Error())
+	}
+	direction, _ := args["direction"].(string)
+	if direction != "in" && direction != "out" {
+		return blockToolError("direction must be in or out")
+	}
+	page, err := positiveInt(args, "page", 1)
+	if err != nil {
+		return blockToolError(err.Error())
+	}
+	pageSize, err := positiveInt(args, "pageSize", 100)
+	if err != nil || pageSize > 100 {
+		return blockToolError("pageSize must be between 1 and 100")
+	}
+	if page-1 > math.MaxInt/pageSize {
+		return blockToolError("page is too large")
+	}
+	boxID, release, err := beginBlockToolScope(args, false)
+	if err != nil {
+		return blockToolError(err.Error())
+	}
+	defer release()
+	refs, err := sql.QueryBlockRefEdges(boxID, ids, direction == "out", (page-1)*pageSize, pageSize+1)
+	if err != nil {
+		return blockToolError("reference index unavailable")
+	}
+	hasMore := len(refs) > pageSize
+	if hasMore {
+		refs = refs[:pageSize]
+	}
+	data := map[string]any{"source": "refs", "direction": direction, "references": refs, "page": page, "pageSize": pageSize, "hasMore": hasMore}
+	raw, err := json.Marshal(data)
+	if err != nil {
+		return CallToolResult{}, err
+	}
+	return textResult(string(raw), data), nil
 }
 
 func refBacklinks(args map[string]any) (CallToolResult, error) {

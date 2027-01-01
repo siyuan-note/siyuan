@@ -1,4 +1,12 @@
 {
+	"tagReference": "Referensi tag",
+	"skipExitSyncTip": "Jika Anda melewati sinkronisasi, perubahan yang belum disinkronkan hanya akan tersimpan di perangkat ini",
+	"flashcardBatchRemoveSources": "Hapus sumber",
+	"flashcardBatchPurgeSources": "Hapus sumber secara permanen",
+	"flashcardBatchRemoveSourcesTip": "Menghapus sumber (${sources}) akan mengeluarkan semua kartunya (${cards}), termasuk yang tidak dipilih, dari tinjauan. Saat sumber dipulihkan, jadwal dan catatan tinjauan (${reviews}) tetap tersimpan",
+	"flashcardBatchPurgeSourcesTip": "Hapus sumber (${sources}), semua kartunya (${cards}), termasuk yang tidak dipilih, jadwal, dan catatan tinjauan (${reviews}) secara permanen? Catatan asli, log sinkronisasi, dan cadangan tetap tersimpan. Tindakan ini tidak dapat dibatalkan",
+	"remoteIframeOrigins": "Situs iframe yang diizinkan",
+	"remoteIframeOriginsTip": "Masukkan alamat HTTPS eksternal tanpa jalur, dipisahkan dengan koma. Situs ini dapat menerima alamat IP Anda saat catatan dibuka. Kosongkan untuk memblokir semua",
 	"flashcardPurgeSource": "Hapus sumber secara permanen",
 	"flashcardPurgeSourceTip": "Sumber ini, semua kartunya (${cards}), jadwalnya, dan riwayat ulasan (${reviews}) akan dihapus secara permanen. Catatan, log sinkronisasi, dan cadangan tetap disimpan. Tindakan ini tidak dapat diurungkan",
 	"flashcardCleanupNoReviewState": "Status ulasan tidak ditemukan",
@@ -809,7 +817,6 @@
 	"docTreeBatchSize": "Jumlah dokumen per pemuatan pohon dokumen",
 	"docTreeBatchSizeTip": "Jumlah dokumen yang dimuat sekaligus; terus gulir untuk menelusuri semua dokumen",
 	"skipExitSync": "Lewati sinkronisasi dan keluar",
-	"skipExitSyncConfirm": "Sinkronisasi belum selesai. Lewati dan keluar? Perubahan yang belum disinkronkan akan tetap tersimpan di perangkat ini",
 	"automationCollectionReference": "Tujuan referensi",
 	"automationCollectionReferenceTip": "Tempel ID blok atau tautan blok; referensi blok dalam isi dikumpulkan menurut aturan tautan balik; tujuan dokumen mencakup blok isinya tanpa subdokumen",
 	"newItemTemplateOpenAfterCreate": "Buka item setelah dibuat",
@@ -4160,7 +4167,7 @@
 		"153": "File yang diunduh %d, potongan %d, byte yang diterima %s",
 		"154": "Cloud hanya dapat mendukung hingga 12 snapshot",
 		"155": "Direktori sinkronisasi cloud telah direset ke [main]",
-		"156": "Otentikasi kata sandi kunci layar gagal, harap muat ulang atau buka kembali <button type=\"button\" class=\"b3-button b3-button--white\" onclick=\"window.location.reload()\">muat ulang</button>",
+		"156": "Otentikasi kata sandi kunci layar gagal, harap muat ulang atau buka kembali <button type=\"button\" class=\"b3-button b3-button--white\" data-type=\"reload-window\">muat ulang</button>",
 		"157": "Kunci tidak dikenali, harap konfirmasi bahwa string kunci yang disalin benar",
 		"158": "Mengindeks repositori data, berjalan data %s",
 		"159": "Mengindeks repositori data, mendapatkan file terbaru %v/%v",
@@ -4515,6 +4522,7 @@
 		"509": "Memverifikasi catatan file versi lama %v/%v",
 		"510": "Verifikasi data sinkronisasi gagal",
 		"511": "Terlalu banyak permintaan. Coba lagi nanti atau kurangi jumlah permintaan serentak",
-		"512": "Berkas buku catatan berubah selama pemeriksaan kartu belajar. Silakan coba lagi"
+		"512": "Berkas buku catatan berubah selama pemeriksaan kartu belajar. Silakan coba lagi",
+		"513": "Beberapa versi lama tidak dapat disimpan ke riwayat lokal karena ada data yang hilang di cloud"
 	}
 }

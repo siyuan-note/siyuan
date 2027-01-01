@@ -90,7 +90,7 @@ for (const width of [400, 800]) {
             const stubs: Record<string, any> = {
                 "./view": {getFieldsByData: (data: any) => data.view.columns},
                 "./col": {getColIconByType: () => "iconCalendar"},
-                "../../../util/escape": {escapeHtml: String, escapeAttr: String},
+                "../../../util/escape": {escapeHtmlTextAndAttr: String, escapeHtml: String, escapeAttr: String},
                 "../../wysiwyg/transaction": {transaction: () => { state.transactions++; }},
                 "../../../util/fetch": {fetchSyncPost: async () => ({code: 0, data: {av: database}})},
                 "./conditionalColor": {getConditionalBackground: () => ""},

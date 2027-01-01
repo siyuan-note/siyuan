@@ -90,6 +90,44 @@ func TestFlashcardBlockMetadataInputsTrackCommittedSourceChanges(t *testing.T) {
 	}
 }
 
+func TestDueReviewBlockMetadata(t *testing.T) {
+	ctx := context.Background()
+	store := newGenerationTestStore(t, ctx)
+	defer store.Close()
+	const now int64 = 1786449600000
+	setupQueryFixtures(t, ctx, store, now)
+	p := store.Projection()
+	metadata := []BlockMetadata{
+		{BlockID: "block-query-1", NotebookID: "box", RootID: "doc", Path: "/doc.sy", HPath: "/Doc", Content: "one"},
+		{BlockID: "block-query-2", NotebookID: "box", RootID: "doc", Path: "/doc.sy", HPath: "/Doc", Content: "two"},
+	}
+	check := func(at int64, want []BlockMetadata) {
+		t.Helper()
+		got, err := p.DueReviewBlockMetadata(ctx, at)
+		if err != nil || (got == nil) != (want == nil) || len(got) != len(want) {
+			t.Fatalf("at %d: metadata=%+v want %+v err=%v", at, got, want, err)
+		}
+		for _, m := range want {
+			if !slices.Contains(got, m) {
+				t.Fatalf("missing %+v in %+v", m, got)
+			}
+		}
+	}
+	check(now, nil)
+	available := map[string]bool{"source-query-1": true, "source-query-2": true}
+	if err := p.ReplaceBlockMetadataAndSourceAvailability(ctx, metadata, available); err != nil {
+		t.Fatal(err)
+	}
+	check(now-1, []BlockMetadata{})
+	check(now, metadata[:1])
+	check(now+10000, metadata)
+	// 即使只有一张选择题到期，动态干扰项也可能读取其他卡源。
+	if _, err := p.db.ExecContext(ctx, "UPDATE card_sources SET source_type='choice' WHERE id='source-query-1'"); err != nil {
+		t.Fatal(err)
+	}
+	check(now, nil)
+}
+
 func TestReviewBlockMetadataScopesAndInvalidation(t *testing.T) {
 	ctx := context.Background()
 	store := newGenerationTestStore(t, ctx)

@@ -1,4 +1,4 @@
-import {getAllDocks, getAllModels} from "../getAll";
+import {getAllDocks, getAllModels, getAllTabs} from "../getAll";
 import {Tab} from "../Tab";
 import {Graph} from "./Graph";
 import {Outline} from "./Outline";
@@ -32,15 +32,33 @@ export const openBacklink = async (options: {
     useBlockId?: boolean,
     reveal?: boolean,
 }) => {
-    const backlink = getAllModels().backlink.find(item => {
-        if (item.blockId === options.blockId && item.type === "local") {
-            if (options.reveal) item.parent.parent.switchTab(item.parent.headElement, true);
-            else item.parent.parent.removeTab(item.parent.id);
+    const revealExisting = (blockId: string) => {
+        const existing = getAllModels().backlink.find(item => item.blockId === blockId && item.type === "local");
+        if (existing) {
+            existing.parent.parent.switchTab(existing.parent.headElement, true);
             return true;
         }
-    });
-    if (backlink) {
-        return;
+        // 恢复工作区时，尚未激活的反链页签可能只有初始化数据。
+        const restored = getAllTabs("Backlink").find(tab => {
+            if (tab.model) return false;
+            const data = JSON.parse(tab.headElement.getAttribute("data-initdata")) as {type?: string, blockId?: string};
+            return data.type === "local" && data.blockId === blockId;
+        });
+        if (restored) {
+            restored.parent.switchTab(restored.headElement, true);
+            return true;
+        }
+        return false;
+    };
+    if (options.reveal) {
+        const blockId = options.useBlockId || !options.rootId ? options.blockId : options.rootId;
+        if (revealExisting(blockId)) return true;
+    } else {
+        const backlink = getAllModels().backlink.find(item => item.blockId === options.blockId && item.type === "local");
+        if (backlink) {
+            backlink.parent.parent.removeTab(backlink.parent.id);
+            return true;
+        }
     }
     let wnd: Wnd = undefined;
     const element = document.querySelector(".layout__wnd--active");
@@ -55,8 +73,8 @@ export const openBacklink = async (options: {
             id: options.blockId,
             notebook: isEncryptedBox(options.notebookId) ? options.notebookId : undefined,
         });
-        if (response.code === -1) {
-            return;
+        if (response.code !== 0) {
+            return false;
         }
         options.rootId = response.data.rootID;
         options.useBlockId = response.data.rootID !== response.data.id;
@@ -66,11 +84,13 @@ export const openBacklink = async (options: {
             id: options.blockId,
             notebook: isEncryptedBox(options.notebookId) ? options.notebookId : undefined,
         });
-        if (response.code === -1) {
-            return;
+        if (response.code !== 0) {
+            return false;
         }
         options.title = getDocDisplayName(response.data.name, response.data.ial[Constants.CUSTOM_SY_TITLE_EMPTY] === "true");
     }
+    // 查询标题期间可能已有其他入口打开了同一反链页签。
+    if (options.reveal && revealExisting(options.useBlockId ? options.blockId : options.rootId)) return true;
     const newWnd = wnd.split("lr");
     newWnd.addTab(new Tab({
         icon: "iconLink",
@@ -87,6 +107,7 @@ export const openBacklink = async (options: {
             }));
         }
     }));
+    return true;
 };
 
 export const openGraph = async (options: {

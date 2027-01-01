@@ -72,11 +72,21 @@ test("connection history preserves corrupt or unsupported files and writes atomi
         fs.writeFileSync(file, JSON.stringify({version: 1, origins: ["https://example.com"], trustedOrigins: ["https://example.com"]}));
         assert.deepEqual(readConnections(file).trustedJSEmbedOrigins, []);
         assert.deepEqual(readConnections(file).trustedAppLinkOrigins, []);
+        const origin = "https://example.com";
+        const sites = ["https://player.example"];
+        const history = readConnections(file);
+        assert.deepEqual(history.trustedIframeOrigins, {});
+        writeConnections(file, {...history, trustedIframeOrigins: {[origin]: sites, [origin + ":8080"]: sites}});
+        assert.deepEqual(readConnections(file).trustedIframeOrigins, {[origin]: sites});
+        writeConnections(file, {...readConnections(file), origins: []});
+        assert.deepEqual(readConnections(file).trustedIframeOrigins, {});
         assert.deepEqual(fs.readdirSync(directory), ["connections.json"]);
         for (const contents of ["corrupt", '{"version":2,"origins":[]}',
             '{"version":1,"origins":["http://example.com"]}',
             '{"version":1,"origins":[],"trustedAppLinkOrigins":true}',
             '{"version":1,"origins":[],"trustedOrigins":true}',
+            '{"version":1,"origins":[],"trustedIframeOrigins":[]}',
+            '{"version":1,"origins":["https://a.example"],"trustedIframeOrigins":{"https://a.example":["http://video.example"]}}',
             '{"version":1,"origins":[],"trustedOrigins":["http://example.com"]}']) {
             fs.writeFileSync(file, contents);
             assert.throws(() => readConnections(file));
@@ -86,4 +96,16 @@ test("connection history preserves corrupt or unsupported files and writes atomi
         assert.equal(path.dirname(path.resolve(directory)), path.resolve(os.tmpdir()));
         fs.rmSync(directory, {recursive: true, force: true});
     }
+});
+
+test("iframe grants follow exactly one remote address and clear on switches and explicit revocation", () => {
+    const origin = "https://notes.example";
+    const sites = ["https://player.example", "https://video.example:8443"];
+    const flag = "--allowed-iframe-origins=" + sites.join(",");
+    const args = ["--remote=" + origin, flag];
+    assert.deepEqual(connectionArgs(args, {mode: "remote", origin}, origin), args);
+    assert.deepEqual(connectionArgs(args, {mode: "remote", origin, allowedIframeOrigins: []}, origin), [args[0]]);
+    assert.deepEqual(connectionArgs(args, {mode: "local"}, origin), []);
+    assert.deepEqual(connectionArgs(args, {mode: "remote", origin: origin + ":8443"}, origin), [args[0] + ":8443"]);
+    assert.deepEqual(connectionArgs([], {mode: "remote", origin, allowedIframeOrigins: sites}, ""), args);
 });

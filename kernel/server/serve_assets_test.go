@@ -5,6 +5,11 @@
 package server
 
 import (
+	"bytes"
+	"context"
+	"image"
+	"image/jpeg"
+	"image/png"
 	"mime"
 	"net/http"
 	"net/http/httptest"
@@ -499,5 +504,118 @@ func TestPublishReaderAssetCacheHeaders(t *testing.T) {
 	}
 	if recorder := request(false); recorder.Code != http.StatusForbidden || recorder.Body.Len() != 0 {
 		t.Fatalf("unauthorized asset response = %d, %q", recorder.Code, recorder.Body.String())
+	}
+}
+
+func assetTestEngine(t *testing.T) *gin.Engine {
+	t.Helper()
+	originalData, originalTemp, originalHistory, originalConf := util.DataDir, util.TempDir, util.HistoryDir, model.Conf
+	originalWorkspace := util.WorkspaceDir
+	originalRepo, originalConfDir := util.RepoDir, util.ConfDir
+	root := filepath.Join(t.TempDir(), "notes#1")
+	util.WorkspaceDir = root
+	util.DataDir, util.TempDir, util.HistoryDir = filepath.Join(root, "data"), filepath.Join(root, "temp"), filepath.Join(root, "history")
+	util.RepoDir, util.ConfDir = filepath.Join(root, "repo"), filepath.Join(root, "conf")
+	model.Conf = model.NewAppConf()
+	t.Cleanup(func() {
+		util.DataDir, util.TempDir, util.HistoryDir, model.Conf = originalData, originalTemp, originalHistory, originalConf
+		util.WorkspaceDir = originalWorkspace
+		util.RepoDir, util.ConfDir = originalRepo, originalConfDir
+	})
+	engine := gin.New()
+	engine.Use(func(c *gin.Context) {
+		c.Set(model.RoleContextKey, model.RoleAdministrator)
+		c.Next()
+	})
+	serveAssets(engine)
+	serveRepoDiff(engine)
+	return engine
+}
+
+func writeAssetTestFile(t *testing.T, path string, data []byte) {
+	t.Helper()
+	if err := os.MkdirAll(filepath.Dir(path), 0700); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(path, data, 0600); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func thumbnailPNG(t *testing.T, w, h int) []byte {
+	t.Helper()
+	var buf bytes.Buffer
+	if err := png.Encode(&buf, image.NewGray(image.Rect(0, 0, w, h))); err != nil {
+		t.Fatal(err)
+	}
+	return buf.Bytes()
+}
+
+func TestServeAssetThumbnail(t *testing.T) {
+	engine := assetTestEngine(t)
+	dir := filepath.Join(util.DataDir, "assets")
+	var photo bytes.Buffer
+	if err := jpeg.Encode(&photo, image.NewGray(image.Rect(0, 0, 900, 1200)), nil); err != nil {
+		t.Fatal(err)
+	}
+	for _, tc := range []struct {
+		name          string
+		source        []byte
+		width, height int
+	}{
+		{"small.png", thumbnailPNG(t, 80, 60), 80, 60},
+		{"compact.PNG", thumbnailPNG(t, 2400, 1800), 520, 390},
+		{"portrait.jpeg", photo.Bytes(), 390, 520},
+		{"oversized.png", thumbnailPNG(t, 4096, 3072), 0, 0},
+		{"broken.jpg", []byte("invalid"), 0, 0},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			writeAssetTestFile(t, filepath.Join(dir, tc.name), tc.source)
+			for _, q := range []string{"?style=thumb", "?style=thumb", "", "?style=thumb&download=TRUE"} {
+				rec := httptest.NewRecorder()
+				engine.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/assets/"+tc.name+q, nil))
+				if rec.Code != http.StatusOK {
+					t.Fatalf("%s status %d", q, rec.Code)
+				}
+				if q != "?style=thumb" || tc.name == "small.png" {
+					if !bytes.Equal(rec.Body.Bytes(), tc.source) {
+						t.Fatalf("original bytes changed for %q", q)
+					}
+				} else if tc.width == 0 {
+					if rec.Header().Get("Content-Type") != "image/svg+xml" || !strings.Contains(rec.Header().Get("Cache-Control"), "no-store") || !strings.HasPrefix(rec.Body.String(), "<svg ") {
+						t.Fatalf("expected uncached placeholder, got %v", rec.Header())
+					}
+				} else if cfg, _, err := image.DecodeConfig(rec.Body); err != nil || cfg.Width != tc.width || cfg.Height != tc.height {
+					t.Fatalf("preview %+v: %v", cfg, err)
+				}
+			}
+		})
+	}
+}
+
+func TestAssetThumbnailAdmission(t *testing.T) {
+	engine := assetTestEngine(t)
+	path := filepath.Join(util.DataDir, "assets", "preview.png")
+	source := thumbnailPNG(t, 1024, 768)
+	writeAssetTestFile(t, path, source)
+	request := func(ctx context.Context) *httptest.ResponseRecorder {
+		rec := httptest.NewRecorder()
+		engine.ServeHTTP(rec, httptest.NewRequestWithContext(ctx, http.MethodGet, "/assets/preview.png?style=thumb", nil))
+		return rec
+	}
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+	imagePreviewSlots <- struct{}{}
+	rec := request(ctx)
+	releaseImagePreviewSlot()
+	if rec.Body.Len() != 0 {
+		t.Fatal("cancelled preview fell through to the original")
+	}
+	first := request(context.Background())
+	imagePreviewSlots <- struct{}{}
+	cached := request(ctx)
+	releaseImagePreviewSlot()
+	if first.Body.Len() == 0 || bytes.Equal(first.Body.Bytes(), source) || !bytes.Equal(first.Body.Bytes(), cached.Body.Bytes()) {
+		t.Fatal("cached thumbnail waited for the decoder")
 	}
 }

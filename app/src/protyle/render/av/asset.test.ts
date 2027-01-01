@@ -1,3 +1,4 @@
+import * as imageLoading from "./imageLoading";
 import {describe, it} from "node:test";
 import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
@@ -71,6 +72,7 @@ const createHarness = (layout = "table", assetContent = "original.png") => {
         "../../../util/escape": escape,
         "../../../util/image": image,
         "../../../util/imageURL": imageURL,
+        "./imageLoading": imageLoading,
         "../../../util/pathName": pathNames,
         "../../../constants": {Constants: {SIYUAN_ASSETS_IMAGE: [".png"]}},
         "../../../dialog/message": {showMessage: () => {}},
@@ -227,6 +229,7 @@ describe("database asset menu", () => {
                 "../../../util/escape": escape,
                 "../../../util/image": image,
                 "../../../util/imageURL": imageURL,
+                "./imageLoading": imageLoading,
                 "dayjs": () => ({format: () => "20261126000000"}),
                 "../../wysiwyg/transaction": {transaction: (_protyle: unknown, ops: IOperation[], undo: IOperation[]) => {
                     const updated = ops[0].data as typeof value;

@@ -38,8 +38,14 @@ func backlinkPublishAccessChecker(c *gin.Context) func(string) bool {
 	}
 
 	publishAccess := model.GetPublishAccess()
+	checked := map[string]bool{}
 	return func(id string) bool {
-		return model.CheckBlockIdAccessableByPublishAccess(c, publishAccess, id)
+		if allowed, ok := checked[id]; ok {
+			return allowed
+		}
+		allowed := model.CheckBlockIdAccessableByPublishAccess(c, publishAccess, id)
+		checked[id] = allowed
+		return allowed
 	}
 }
 
@@ -78,7 +84,7 @@ var getBackmentionDoc = contractHandler(apicontract.GetBackmentionDoc, func(c *g
 	var backlinks []*model.Backlink
 	var keywords []string
 	accessible := backlinkPublishAccessChecker(c)
-	if encryptedNotebookDenied || !isBacklinkDocAccessible(c, refTreeID) {
+	if encryptedNotebookDenied || (accessible != nil && (!accessible(defID) || !accessible(refTreeID))) {
 		backlinks, keywords = []*model.Backlink{}, []string{}
 	} else if notebook != "" && model.IsEncryptedBox(notebook) {
 		backlinks, keywords = model.GetBackmentionDocInBox(defID, refTreeID, keyword, containChildren, highlight, notebook, accessible, notify)
@@ -162,7 +168,7 @@ var getBacklinkDoc = contractHandler(apicontract.GetBacklinkDoc, func(c *gin.Con
 	var backlinks []*model.Backlink
 	var keywords []string
 	accessible := backlinkPublishAccessChecker(c)
-	if encryptedNotebookDenied || !isBacklinkDocAccessible(c, refTreeID) {
+	if encryptedNotebookDenied || (accessible != nil && (!accessible(defID) || !accessible(refTreeID))) {
 		backlinks, keywords = []*model.Backlink{}, []string{}
 	} else if notebook != "" && model.IsEncryptedBox(notebook) {
 		backlinks, keywords = model.GetBacklinkDocInBoxWithSort(defID, refTreeID, keyword, containChildren, highlight, notebook, request.BlockSort, accessible, backlinkSourceFilterModel(request.SourceFilter))

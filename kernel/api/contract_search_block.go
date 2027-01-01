@@ -7,20 +7,29 @@ package api
 import (
 	"time"
 
+	"github.com/gin-gonic/gin"
 	"github.com/siyuan-note/siyuan/kernel/apicontract"
 	"github.com/siyuan-note/siyuan/kernel/model"
 )
 
 func searchBlockContracts(blocks []*model.Block) []*apicontract.SearchBlock {
-	return searchBlockContractsWithReader(blocks, false)
+	return searchBlockContractsWithReader(blocks, nil)
 }
 
-// searchReaderBlockContracts 转换只读角色的搜索结果，省略块备注和可能包含行级备注的编辑器 Markdown。
-func searchReaderBlockContracts(blocks []*model.Block) []*apicontract.SearchBlock {
-	return searchBlockContractsWithReader(blocks, true)
+// 同一请求中的搜索、书签和嵌套块共用访问规则。非读者不需要过滤。
+type searchReader struct {
+	ctx    *gin.Context
+	access model.PublishAccess
 }
 
-func searchBlockContractsWithReader(blocks []*model.Block, forReader bool) []*apicontract.SearchBlock {
+func searchReaderContext(c *gin.Context) *searchReader {
+	if model.IsReadOnlyRoleContext(c) {
+		return &searchReader{ctx: c, access: model.GetPublishAccess()}
+	}
+	return nil
+}
+
+func searchBlockContractsWithReader(blocks []*model.Block, reader *searchReader) []*apicontract.SearchBlock {
 	if blocks == nil {
 		return nil
 	}
@@ -30,16 +39,19 @@ func searchBlockContractsWithReader(blocks []*model.Block, forReader bool) []*ap
 			continue
 		}
 		memo, markdown, ial := block.Memo, block.Markdown, block.IAL
-		if forReader {
-			memo, markdown, ial = "", "", readerBlockIAL(block.IAL)
+		if reader != nil {
+			memo, markdown = "", ""
+			if ial != nil {
+				ial = model.FilterBlockAttrsByPublishAccess(reader.ctx, reader.access, ial)
+			}
 		}
 		converted := &apicontract.SearchBlock{
 			Box: block.Box, Path: block.Path, HPath: block.HPath, ID: block.ID, RootID: block.RootID,
 			ParentID: block.ParentID, Name: block.Name, Alias: block.Alias, Memo: memo, Tag: block.Tag,
 			Content: block.Content, Number: block.Number, FContent: block.FContent, Markdown: markdown,
 			Folded: block.Folded, Type: block.Type, SubType: block.SubType, RefText: block.RefText,
-			Refs: searchBlockContractsWithReader(block.Refs, forReader), DefID: block.DefID, DefPath: block.DefPath, IAL: ial,
-			Children: searchBlockContractsWithReader(block.Children, forReader), Depth: block.Depth, Count: block.Count,
+			Refs: searchBlockContractsWithReader(block.Refs, reader), DefID: block.DefID, DefPath: block.DefPath, IAL: ial,
+			Children: searchBlockContractsWithReader(block.Children, reader), Depth: block.Depth, Count: block.Count,
 			RefCount: block.RefCount, Sort: block.Sort, Created: block.Created, Updated: block.Updated,
 			RiffCardID: block.RiffCardID,
 		}
@@ -52,37 +64,18 @@ func searchBlockContractsWithReader(blocks []*model.Block, forReader bool) []*ap
 	return result
 }
 
-// readerBlockIAL 复制块属性并移除编辑器专属的备注，避免修改模型对象。
-func readerBlockIAL(value map[string]string) map[string]string {
-	if nil == value {
-		return nil
-	}
-	ret := make(map[string]string, len(value))
-	for key, val := range value {
-		if "memo" != key {
-			ret[key] = val
-		}
-	}
-	return ret
-}
-
 func searchPathContracts(values []*model.Path) []*apicontract.SearchPath {
-	return searchPathContractsWithReader(values, false)
+	return searchPathContractsWithReader(values, nil)
 }
 
-// searchReaderPathContracts 转换只读角色的文档大纲，剔除编辑器专属的块备注。
-func searchReaderPathContracts(values []*model.Path) []*apicontract.SearchPath {
-	return searchPathContractsWithReader(values, true)
-}
-
-func searchPathContractsWithReader(values []*model.Path, forReader bool) []*apicontract.SearchPath {
+func searchPathContractsWithReader(values []*model.Path, reader *searchReader) []*apicontract.SearchPath {
 	if values == nil {
 		return nil
 	}
 	result := make([]*apicontract.SearchPath, len(values))
 	for i, value := range values {
 		if value != nil {
-			result[i] = &apicontract.SearchPath{ID: value.ID, Box: value.Box, Name: value.Name, NameIsHTML: value.NameIsHTML, Number: value.Number, HPath: value.HPath, Type: value.Type, NodeType: value.NodeType, SubType: value.SubType, Blocks: searchBlockContractsWithReader(value.Blocks, forReader), Children: searchPathContractsWithReader(value.Children, forReader), Depth: value.Depth, Count: value.Count, Folded: value.Folded, Updated: value.Updated, Created: value.Created}
+			result[i] = &apicontract.SearchPath{ID: value.ID, Box: value.Box, Name: value.Name, NameIsHTML: value.NameIsHTML, Number: value.Number, HPath: value.HPath, Type: value.Type, NodeType: value.NodeType, SubType: value.SubType, Blocks: searchBlockContractsWithReader(value.Blocks, reader), Children: searchPathContractsWithReader(value.Children, reader), Depth: value.Depth, Count: value.Count, Folded: value.Folded, Updated: value.Updated, Created: value.Created}
 		}
 	}
 	return result

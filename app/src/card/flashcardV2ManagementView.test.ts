@@ -299,6 +299,25 @@ test("review set batches stay scoped, resolve one title per source, and advance 
     const members = ["first", "second"].map(id => ({card: {id, sourceID: "shared"}}));
     const summary = {sourceBlockID: "block", sourceTitle: "Title"};
     const listQuery = {version: 1, root: {operator: "predicate", field: "generationStatus", comparator: "notEqual", value: "deleted"}};
+    for (const cardTotal of [2, 0, undefined]) {
+        const requests: boolean[] = [];
+        const queryPage = runInNewContext(script, {
+            reviewSetID: "review-set", listQuery, options: {now: 1000}, grouped: true,
+            flashcardV2ManagementPageSize: 50, sort: undefined,
+            fetchSyncPost: async (route: string, {options}: {options: {groupBySource?: boolean}}) => {
+                assert.equal(route, "/api/flashcard/previewReviewSet");
+                requests.push(!!options.groupBySource);
+                return {code: 0, data: options.groupBySource ? {
+                    total: cardTotal === 0 ? 0 : 1, cardTotal,
+                    cards: cardTotal === 0 ? [] : members.map(card => ({...card, ...summary})),
+                } : {total: 2}};
+            },
+        });
+        const result = await queryPage(0);
+        assert.equal(result.total, cardTotal ?? 2);
+        assert.equal(result.nextOffset, undefined);
+        assert.deepEqual(requests, cardTotal === undefined ? [true, false] : [true]);
+    }
     for (const grouped of [false, true]) {
         for (const empty of [true, false]) {
             const requests: string[] = [];
@@ -339,7 +358,7 @@ test("management reuses its dialog and groups batch commands in the menu", () =>
     const studyStart = management.indexOf('if (type === "study")');
     const studyEnd = management.indexOf('if (type === "managementLoadMore"', studyStart);
     assert.ok(studyStart >= 0 && studyEnd > studyStart);
-    const openTabStart = management.indexOf('if (type === "managementTab")');
+    const openTabStart = management.indexOf('if (type === "managementTab" || type === "cleanup")');
     const openTabEnd = management.indexOf('if (type === "managementLayout")', openTabStart);
     assert.ok(openTabStart > 0 && openTabEnd > openTabStart && openTabEnd < studyStart);
     const openSourceStart = management.indexOf("const openPendingSourceInEditor =");

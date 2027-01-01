@@ -89,6 +89,13 @@ func TestUndoReviewRestoresReviewEffectsAndStatistics(t *testing.T) {
 	if reviews, queryErr := store.Projection().statisticsReviews(ctx, createdAt, request.UndoneAt+1, nil); queryErr != nil || len(reviews) != 0 {
 		t.Fatalf("undone review remained in statistics: reviews=%d err=%v", len(reviews), queryErr)
 	}
+	// 撤销发生在查询区间之后，仍须从原时段的额度和统计中排除这次复习。
+	if budget, budgetErr := store.Projection().dailyPresetBudget(ctx, createdAt, reviewedAt+1); budgetErr != nil || len(budget.reviewed) != 0 {
+		t.Fatalf("undone review still consumed the original budget: budget=%+v err=%v", budget, budgetErr)
+	}
+	if reviews, queryErr := store.Projection().statisticsReviews(ctx, createdAt, reviewedAt+1, []string{cardID}); queryErr != nil || len(reviews) != 0 {
+		t.Fatalf("undone review remained in scoped statistics: reviews=%d err=%v", len(reviews), queryErr)
+	}
 	history, err := store.Projection().CardHistory(ctx, cardID, 10, 0)
 	if err != nil || len(history) != 2 || history[0].EventType != EventReviewUndone ||
 		history[1].EventType != EventReview {

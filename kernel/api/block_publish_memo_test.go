@@ -310,4 +310,28 @@ func TestReaderRenderWithoutMemos(t *testing.T) {
 		!strings.Contains(adminEmbedDOM, inlineMemo) {
 		t.Fatalf("administrator DOM must keep memos in query results: %s", adminEmbedDOM)
 	}
+
+	query := fmt.Sprintf(`{"id":%q,"sort":1,"containChildren":false}`, refDocID)
+	before := post(model.RoleReader, "/api/ref/getGlobalBacklinks", query, getGlobalBacklinks)
+	snapshot := before["data"].(map[string]any)["snapshot"]
+	if !strings.Contains(fmt.Sprint(before), paragraphID) {
+		t.Fatalf("missing source: %v", before)
+	}
+	for _, rule := range (model.PublishAccess{{ID: paragraphID, Disable: true}, {ID: quoteID, Password: "locked"}}) {
+		if err := model.SetPublishAccess(model.PublishAccess{rule}); err != nil {
+			t.Fatal(err)
+		}
+		list := post(model.RoleReader, "/api/ref/getGlobalBacklinks", query, getGlobalBacklinks)
+		if list["data"].(map[string]any)["total"] != float64(0) {
+			t.Fatalf("restricted source counted: %v", list)
+		}
+		contexts := post(model.RoleReader, "/api/ref/getGlobalBacklinkContexts", fmt.Sprintf(`{"id":%q,"sort":1,"containChildren":false,"snapshot":%q,"ids":[%q]}`, refDocID, snapshot, paragraphID), getGlobalBacklinkContexts)
+		if contexts["data"].(map[string]any)["expired"] != true {
+			t.Fatalf("restricted snapshot: %v", contexts)
+		}
+		preview := post(model.RoleReader, "/api/ref/getBacklinkDoc", fmt.Sprintf(`{"defID":%q,"refTreeID":%q,"keyword":"visible"}`, refDocID, docID), getBacklinkDoc)
+		if preview["code"] != float64(0) || strings.Contains(fmt.Sprint(preview), visibleText) {
+			t.Fatalf("restricted preview: %v", preview)
+		}
+	}
 }

@@ -212,7 +212,7 @@ export const genTabHeaderHTML = (data: IAV, showSearch: boolean, editable: boole
                 <svg><use xlink:href="#iconSettings"></use></svg>
             </span>
             <div class="fn__space"></div>
-            ${data.isMirror ? `<span data-av-id="${data.id}" data-popover-url="/api/av/getMirrorDatabaseBlocks" class="popover__block block__icon block__icon--show ariaLabel" data-position="8south" aria-label="${window.siyuan.languages.mirrorTip}">
+            ${data.isMirror ? `<span data-av-id="${escapeHtmlTextAndAttr(data.id)}" data-popover-url="/api/av/getMirrorDatabaseBlocks" class="popover__block block__icon block__icon--show ariaLabel" data-position="8south" aria-label="${window.siyuan.languages.mirrorTip}">
                 <svg><use xlink:href="#iconSplitLR"></use></svg>
             </span><div class="fn__space"></div>` : ""}
             ${editingState.newItemHTML}
@@ -267,7 +267,7 @@ style="width: ${escapeAttr(column.width) || "200px"};">
             // lineNumber type 不参与计算操作
             calcHTML += `<div data-col-id="${escapeAttr(column.id)}" data-dtype="${escapeAttr(column.type)}" class="av__calc" style="width: ${escapeAttr(column.width) || "200px"}">&nbsp;</div>`;
         } else {
-            calcHTML += `<div class="av__calc${column.calc && column.calc.operator !== "" ? " av__calc--ashow" : ""}" data-col-id="${escapeAttr(column.id)}" data-dtype="${escapeAttr(column.type)}" data-operator="${column.calc?.operator || ""}" 
+            calcHTML += `<div class="av__calc${column.calc && column.calc.operator !== "" ? " av__calc--ashow" : ""}" data-col-id="${escapeAttr(column.id)}" data-dtype="${escapeAttr(column.type)}" data-operator="${escapeHtmlTextAndAttr(column.calc?.operator || "")}"
 style="width: ${escapeAttr(column.width) || "200px"}">${getCalcValue(column) || `<svg><use xlink:href="#iconDown"></use></svg><small>${window.siyuan.languages.calc}</small>`}</div>`;
         }
         if (column.calc && column.calc.operator !== "") {

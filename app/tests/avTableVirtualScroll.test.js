@@ -34,7 +34,7 @@ const browserCases = sources => {
     const virtual = load("./virtualScroll");
     const renderDependencies = {
         ...load("./groupTableVirtual"), getRowHTML, Constants,
-        escapeAttr: value => String(value || ""), escapeHtml: value => String(value || ""),
+        escapeHtmlTextAndAttr: value => String(value || ""), escapeAttr: value => String(value || ""), escapeHtml: value => String(value || ""),
         getColIconByType: () => "iconText", getCalcValue: () => "",
     };
     const renderTable = new Function(...Object.keys(renderDependencies), sources.render +

@@ -14,6 +14,7 @@ import {
     getRemoteKernelVersionStatus,
     shouldBlockRemoteFrameNavigation,
 } from "./remoteKernel";
+import {allowsIframeURL, restrictIframeResponse} from "./iframeOrigins";
 import {createRemoteDocumentContentSecurityPolicy} from "./remoteDocument";
 import type {KernelTarget} from "../shared/types";
 
@@ -27,13 +28,13 @@ type RemoteResponse = {
 
 type RemoteSession = {
     webRequest: {
-        onBeforeRequest: (listener: (details: {url: string; method: string; resourceType: string},
+        onBeforeRequest: (listener: (details: electron.OnBeforeRequestListenerDetails,
             callback: (response: {cancel: boolean}) => void) => void) => void;
     };
     protocol: {
         handle: (scheme: string, handler: (request: Request) => Promise<Response>) => void;
     };
-    fetch: (input: string | Request, init?: Record<string, unknown>) => Promise<RemoteResponse>;
+    fetch: (input: string | Request, init?: Record<string, unknown>) => Promise<Response>;
 };
 
 const PLAIN_TEXT_HEADERS = {"Content-Type": "text/plain; charset=utf-8"};
@@ -136,9 +137,30 @@ const installRemoteFrontendProtocol = (target: KernelTarget): void => {
     }
     const scheme = new URL(target.origin).protocol.slice(0, -1);
     const remoteSession = getRemoteSession(target) as unknown as RemoteSession;
+    const origins = target.allowedIframeOrigins;
     remoteSession.webRequest.onBeforeRequest((details, callback) => {
         const destination = getRemoteKernelWebRequestDestination(details.resourceType);
         let requestPolicy = "remote";
+        // 子框架只能载入指定的外部 HTTPS 页面。播放器的脚本和样式仅在已授权的子框架中放行。
+        if (destination === "frame") {
+            const parent = details.frame?.parent;
+            callback({cancel: !parent || parent.parent !== null ||
+                ![target.origin + APP_PAGE, target.origin + WINDOW_PAGE].includes(parent.url.split(/[?#]/, 1)[0]) ||
+                details.method !== "GET" || shouldBlockRemoteFrameNavigation({
+                    resourceType: details.resourceType, url: details.url, origins,
+                })});
+            return;
+        }
+        if (origins?.length && details.frame?.parent) {
+            try {
+                const resource = new URL(details.url);
+                callback({cancel: !allowsIframeURL(details.frame.url, origins) || resource.origin === target.origin ||
+                    resource.protocol !== "https:" || (destination !== "" && destination !== "script" && destination !== "style")});
+            } catch {
+                callback({cancel: true});
+            }
+            return;
+        }
         if (destination) {
             try {
                 const requestURL = new URL(details.url);
@@ -183,6 +205,13 @@ const installRemoteFrontendProtocol = (target: KernelTarget): void => {
             ? getLocalRemoteResource(requestURL.pathname)
             : undefined;
         const requestDestination = request.headers.get("sec-fetch-dest") || request.destination;
+        if (!isTargetOrigin && allowsIframeURL(request.url, origins) &&
+            ["", "iframe", "frame"].includes(requestDestination)) {
+            const response = await remoteSession.fetch(request, {
+                bypassCustomProtocolHandlers: true, redirect: "manual", credentials: "omit",
+            });
+            return restrictIframeResponse(response);
+        }
         const requestPolicy = getRemoteKernelRequestPolicy({
             method: request.method,
             pathname: requestPathname,
@@ -208,7 +237,7 @@ const installRemoteFrontendProtocol = (target: KernelTarget): void => {
             });
         }
         if (!isTargetOrigin) {
-            return forwardRequest() as unknown as Response;
+            return forwardRequest();
         }
         if (requestPolicy === "local") {
             if (localDocumentRequest && requestURL) {
@@ -267,7 +296,8 @@ const installRemoteFrontendProtocol = (target: KernelTarget): void => {
                     createRemoteDocumentContentSecurityPolicy(fs.readFileSync(localResource as string, "utf8"),
                         target.origin,
                         requestURL.pathname === "/check-auth" ? undefined : target.extensionScriptNonce,
-                        requestURL.pathname !== "/check-auth" && target.trustRemoteJSEmbeds));
+                        requestURL.pathname !== "/check-auth" && target.trustRemoteJSEmbeds,
+                        [APP_PAGE, WINDOW_PAGE].includes(requestURL.pathname) ? origins : []));
                 return new Response(localResponse.body, {
                     status: localResponse.status,
                     statusText: localResponse.statusText,
@@ -295,7 +325,7 @@ const installRemoteFrontendProtocol = (target: KernelTarget): void => {
             method: request.method,
         });
         if (redirectDecision.action === "none") {
-            return response as unknown as Response;
+            return response;
         }
         if (redirectDecision.action === "deny") {
             await response.body?.cancel();
@@ -326,7 +356,7 @@ const installRemoteFrontendProtocol = (target: KernelTarget): void => {
                 headers: PLAIN_TEXT_HEADERS,
             });
         }
-        return response as unknown as Response;
+        return response;
     });
     installedOrigin = target.origin;
     writeLog("installed local frontend handler for remote kernel [origin=" + target.origin + "]");

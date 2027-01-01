@@ -6,7 +6,7 @@
 		"id": "20200910201551-h4twhas",
 		"title": "书签和标签",
 		"type": "doc",
-		"updated": "20261229180145"
+		"updated": "20261231210251"
 	},
 	"Children": [
 		{
@@ -627,6 +627,47 @@
 				{
 					"Type": "NodeText",
 					"Data": "有多篇同名文档时，在预引用面板中选定目标，会关联这一组里该标签的所有预引用。普通预引用单独处理。"
+				}
+			]
+		},
+		{
+			"ID": "20261231210251-ybtsiqj",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261231210251-ybtsiqj",
+				"updated": "20261231210251"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "要单独指定一处标签的目标，输入 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "[["
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 搜索并插入文档引用，再从该引用的菜单中选择 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "转换为"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "标签引用"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。只有这处引用会变成标签，仍指向所选文档。标签显示完整文档标题，替换自定义锚文本。"
 				}
 			]
 		},

@@ -294,12 +294,20 @@ describe("getBlockDragSelectFocus", () => {
     const selected = [asElement(first), asElement(last)];
 
     it("keeps the copy target in the original selection when released over a title or another editor", () => {
-        assert.equal(getBlockDragSelectFocus(editor, asElement(new TestElement("title")), selected, true), selected[0]);
-        assert.equal(getBlockDragSelectFocus(editor, asElement(new TestElement("other", true)), selected, false), selected[1]);
+        const title = asElement(new TestElement("title"));
+        const other = asElement(new TestElement("other", true));
+        assert.equal(getBlockDragSelectFocus(editor, title, selected, true, false), selected[0]);
+        assert.equal(getBlockDragSelectFocus(editor, other, selected, false, true), selected[1]);
     });
 
-    it("leaves in-editor clicks and empty selections alone", () => {
-        assert.equal(getBlockDragSelectFocus(editor, selected[0], selected, true), undefined);
-        assert.equal(getBlockDragSelectFocus(editor, asElement(new TestElement("title")), [], true), undefined);
+    it("anchors subsequent Shift clicks at the drag endpoint when released inside the editor", () => {
+        assert.equal(getBlockDragSelectFocus(editor, editor, selected, false, false), selected[1]);
+        assert.equal(getBlockDragSelectFocus(editor, selected[0], selected, true, false), selected[0]);
+    });
+
+    it("leaves in-editor toggles and empty selections alone", () => {
+        assert.equal(getBlockDragSelectFocus(editor, selected[0], selected, true, true), undefined);
+        assert.equal(getBlockDragSelectFocus(editor, editor, [], true, false), undefined);
+        assert.equal(getBlockDragSelectFocus(editor, asElement(new TestElement("title")), [], false, true), undefined);
     });
 });

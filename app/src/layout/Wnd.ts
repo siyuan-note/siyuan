@@ -45,7 +45,7 @@ import {saveBackScroll, updateNavigationButtons} from "../util/backForward";
 import {Asset} from "../asset";
 import {newFile} from "../util/newFile";
 import {MenuItem} from "../menus/Menu";
-import {escapeHtml} from "../util/escape";
+import {escapeHtml, escapeHtmlTextAndAttr} from "../util/escape";
 import {getFrontend} from "../util/functions";
 import {hideAllElements} from "../protyle/ui/hideElements";
 import {focusByOffset} from "../protyle/util/selection";
@@ -935,7 +935,7 @@ export class Wnd {
                     if (iconElement) {
                         if (iconElement.firstElementChild?.tagName === "IMG") {
                             // 图标为图片的文档
-                            iconHTML = `<img src="${iconElement.firstElementChild.getAttribute("src")}"  class="b3-menu__icon">`;
+                            iconHTML = `<img src="${escapeHtmlTextAndAttr(iconElement.firstElementChild.getAttribute("src") || "")}" class="b3-menu__icon">`;
                         } else {
                             // 有图标的文档
                             iconHTML = `<span class="b3-menu__icon">${iconElement.innerHTML}</span>`;

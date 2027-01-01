@@ -71,7 +71,8 @@ func testRelationConfigurationTransactionRollback(t *testing.T, prepare func(*te
 			before[relations] = data
 			injected := errors.New("injected relation configuration save failure")
 			originalSaved := av.AttributeViewSaved
-			var release func()
+			var scope av.SourceWriteScope
+			failed := false
 			av.AttributeViewSaved = func(id, box string) {
 				var fail *av.AttributeView
 				if failure == "source-save" && id == oldTarget.ID {
@@ -81,14 +82,12 @@ func testRelationConfigurationTransactionRollback(t *testing.T, prepare func(*te
 					fail = target
 				}
 				if fail != nil {
-					release = av.RecordSourceWrites(fail, func() bool { return true }, func(string, []byte, []byte) error { release(); return injected })
+					scope.RecordSourceWrites(fail, func() bool { return !failed }, func(string, []byte, []byte) error { failed = true; return injected })
 				}
 			}
 			t.Cleanup(func() {
 				av.AttributeViewSaved = originalSaved
-				if release != nil {
-					release()
-				}
+				scope.Close()
 			})
 			op := &Operation{Action: "updateAttrViewColRelation", AvID: source.ID, ID: target.ID, KeyID: key,
 				Format: "Changed", IsTwoWay: true, BackRelationKeyID: newBack, Name: "New back"}

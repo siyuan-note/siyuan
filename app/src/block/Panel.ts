@@ -31,6 +31,7 @@ import {positionBlockPanel} from "./panelPosition";
 import {isBlockPanelTargetAvailable, registerBlockPanelOwner} from "./panelOwnership";
 /// #if !MOBILE
 import {BacklinkContent} from "../layout/dock/BacklinkContent";
+import {openBacklink} from "../layout/dock/util";
 /// #endif
 
 const BLOCK_PANEL_EDITOR_MIN_HEIGHT = 155;
@@ -58,6 +59,7 @@ export class BlockPanel {
     private refDefEditors = new Map<IRefDefs, Protyle>();
     private refDefInfos = new Map<IRefDefs, IBlockPanelItemInfo>();
     private destroying = false;
+    private openingBacklinkTab = false;
     private closing?: Promise<void>;
     private canShow: () => boolean;
     private readOnly?: boolean;
@@ -166,6 +168,10 @@ export class BlockPanel {
                         const id = this.refDefs[0].refID;
                         checkReferenceFold(id, zoomIn => openNewWindowById(id, {zoomIn}));
                         /// #endif
+                    /// #if !MOBILE
+                    } else if (type === "stickBacklinkTab") {
+                        void this.openBacklinkTab();
+                    /// #endif
                     } else if (type === "stickTab") {
                         checkReferenceFold(this.refDefs[0].refID, (zoomIn, action) => {
                             openFileById({
@@ -197,6 +203,23 @@ export class BlockPanel {
             this.pin();
         }
     }
+
+    /// #if !MOBILE
+    private async openBacklinkTab() {
+        if (!this.backlink || this.openingBacklinkTab || this.destroying) return;
+        this.openingBacklinkTab = true;
+        const {blockId, rootId, notebookId} = this.backlink;
+        try {
+            if (await openBacklink({app: this.app, blockId, rootId, notebookId, useBlockId: true, reveal: true})) {
+                await this.close();
+            }
+        } catch (error) {
+            showMessage(error.message);
+        } finally {
+            this.openingBacklinkTab = false;
+        }
+    }
+    /// #endif
 
     private pin() {
         const pinElement = this.element?.firstElementChild?.querySelector('[data-type="pin"]');
@@ -645,6 +668,12 @@ export class BlockPanel {
 <span class="fn__space"></span>`;
             /// #endif
         }
+        /// #if !MOBILE
+        if (backlink) {
+            openHTML = `<span data-type="stickBacklinkTab" class="block__icon block__icon--show b3-tooltips b3-tooltips__sw" aria-label="${window.siyuan.languages.openInNewTab}"><svg><use xlink:href="#iconOpen"></use></svg></span>
+<span class="fn__space"></span>`;
+        }
+        /// #endif
         let html = `<div class="block__icons block__icons--menu">
     <span class="fn__space fn__flex-1 resize__move"></span>${openHTML}
     <span data-type="pin" class="block__icon block__icon--show b3-tooltips b3-tooltips__sw" aria-label="${window.siyuan.languages.pin}"><svg><use xlink:href="#iconPin"></use></svg></span>

@@ -72,7 +72,7 @@ export const normalizeHTMLAssetIFrameSources = (
             changed = true;
         });
         root.querySelectorAll<Element>("*").forEach(item => {
-            // 远程桌面由宿主 CSP 和导航拦截禁用 iframe，保留属性可避免编辑时写回禁用状态。
+            // 远程桌面由宿主 CSP 和导航策略限制 iframe 来源，保留属性可避免编辑时写回禁用状态。
             if (item.tagName === "IFRAME") {
                 return;
             }

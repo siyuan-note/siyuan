@@ -118,6 +118,12 @@ func TestReaderBlockIALHidesDeniedAttributeViewBindings(t *testing.T) {
 		t.Fatalf("set publish access: %v", err)
 	}
 
+	bindings := publicAvID + "," + hiddenAvID
+	nested := &model.Block{IAL: map[string]string{av.NodeAttrNameAvs: bindings}}
+	results := searchBlockContractsWithReader([]*model.Block{{Children: []*model.Block{nested}, Refs: []*model.Block{nested}}}, &searchReader{ctx: &gin.Context{}, access: model.GetPublishAccess()})
+	if results[0].Children[0].IAL[av.NodeAttrNameAvs] != publicAvID || results[0].Refs[0].IAL[av.NodeAttrNameAvs] != publicAvID || nested.IAL[av.NodeAttrNameAvs] != bindings {
+		t.Fatal("reader search bindings must preserve only public views without modifying the original")
+	}
 	call := func(role model.Role, path, body string, handler gin.HandlerFunc) map[string]any {
 		t.Helper()
 		gin.SetMode(gin.TestMode)

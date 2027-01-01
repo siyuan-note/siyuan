@@ -511,6 +511,41 @@ const browserCases = async (sources: Record<string, string>, css: string, typogr
     }
     for (const touchMode of [true, false]) {
         mobile = touchMode;
+        for (const mode of ["row", "column"]) {
+            const f = fixture();
+            const cell = f.cell(1, 1);
+            f.invoke("selectFromCell", mode, cell, false, false);
+            f.invoke("openMenu", 0, 0);
+            const input = menuElement.querySelector<HTMLInputElement>('input[type="number"]');
+            pointer(input, "pointerdown");
+            input.focus();
+            const before = transactions.length;
+            const original = f.table.outerHTML;
+            const keydown = (key: string) => new KeyboardEvent("keydown", {key, bubbles: true, cancelable: true});
+            for (const key of ["Backspace", "Delete"]) {
+                check.ok(input.dispatchEvent(keydown(key)), `${key} must edit the insertion count`);
+            }
+            const anchor = getSelection().anchorNode;
+            for (const type of ["copy", "cut", "paste"]) {
+                check.ok(input.dispatchEvent(new ClipboardEvent(type, {
+                    bubbles: true, cancelable: true, clipboardData: new DataTransfer(),
+                })), `${type} belongs to the insertion count`);
+            }
+            check.equal(getSelection().anchorNode, anchor, "paste must not move the caret into the table");
+            check.equal(document.activeElement, input);
+            check.equal(f.table.outerHTML, original);
+            check.equal(transactions.length, before);
+            check.ok(f.core.getSelectedCells().includes(cell));
+            input.value = "2";
+            input.dispatchEvent(keydown("Enter"));
+            check.equal(transactions.length, before + 1);
+            check.equal(f.cell(mode === "row" ? 3 : 1, mode === "column" ? 3 : 1), cell,
+                "Enter inserts the requested count before the original selection");
+            f.invoke("selectFromCell", mode, cell, false, false);
+            check.equal(f.editor.dispatchEvent(keydown("Backspace")), false);
+            check.equal(transactions.length, before + 2, "Backspace still deletes a table selection outside the input");
+            f.dispose();
+        }
         {
             const typographyStyle = document.createElement("style");
             typographyStyle.textContent = typographyCSS;

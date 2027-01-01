@@ -426,6 +426,12 @@ export type AVBlockCollectionPreview = { "blocks": Array<AVBlockCollectionMatch 
 
 export type AVBlockCollectionPreviewRequestInput = { "avID": string; "page"?: number; "ruleID": string; };
 
+export type AVBlockCollectionScope = { "documentDepth"?: number; "documentIDs"?: Array<string>; "includeSelectedDocuments"?: boolean; "notebookIDs"?: Array<string>; };
+
+export type AVBlockCollectionScopeSummary = { "avID": string; "scopes": Array<AVBlockCollectionScope | null>; };
+
+export type AVBlockCollectionScopesRequestInput = { "encryptedNotebook"?: string; };
+
 export type AVBlockSourceInput = { "content"?: string | null; "id"?: string | null; "isDetached": boolean; "itemID"?: string | null; };
 
 export type AVCalendarRange = { "end": number; "start": number; "timeZone": string; };
@@ -1692,7 +1698,7 @@ export type FlashcardV2ReviewRequestInput = { "answerResult"?: JSONValue | null;
 
 export type FlashcardV2ReviewResult = { "afterState"?: FlashcardV2ReviewStateSnapshot; "batch": FlashcardV2OperationBatch; "beforeState": FlashcardV2ReviewStateSnapshot; "buriedSiblingIDs": Array<string> | null; "event": FlashcardV2Event; "leechTagged": boolean; "presetRevisionID": string; "schedulerVersion": string; "sessionCard"?: FlashcardV2SessionCard; "skippedSessionCardIDs": Array<string> | null; };
 
-export type FlashcardV2ReviewSetCardPage = { "cardIDs": Array<string> | null; "cards"?: Array<FlashcardV2CardSearchResult>; "total": number; };
+export type FlashcardV2ReviewSetCardPage = { "cardIDs": Array<string> | null; "cardTotal"?: number; "cards"?: Array<FlashcardV2CardSearchResult>; "total": number; };
 
 export type FlashcardV2ReviewSetMembership = { "cardID": string; "id": string; "mode": string; "reviewSetID": string; };
 
@@ -1726,6 +1732,10 @@ export type FlashcardV2SetTagAssignmentsRequestInput = { "changedAt"?: number | 
 
 export type FlashcardV2SetTagAssignmentsResult = { "assignments": Record<string, Array<string> | null> | null; "batch": FlashcardV2OperationBatch; };
 
+export type FlashcardV2SourceBatchRequestInput = { "action": "previewDelete" | "delete" | "previewPurge" | "purge"; "changedAt"?: number; "sourceIDs": Array<string>; "token"?: string; };
+
+export type FlashcardV2SourceBatchResult = { "preview"?: FlashcardV2SourcePurgePreview; "sourceCount": number; };
+
 export type FlashcardV2SourceHistoryList = { "versions": Array<FlashcardV2EntityRevision> | null; };
 
 export type FlashcardV2SourceHistoryRequestInput = { "limit"?: number | null; "offset"?: number | null; "revisionID"?: string | null; "sourceID"?: string | null; };
@@ -1754,7 +1764,7 @@ export type FlashcardV2StatisticsOverview = { "buried": number; "currentCards": 
 
 export type FlashcardV2StatisticsRecallPoint = { "days": number; "rate": number; };
 
-export type FlashcardV2StatisticsRequestInput = { "activeOnly"?: boolean | null; "bucket"?: string | null; "cardIDs"?: Array<string> | null; "dashboard"?: boolean | null; "from"?: number | null; "futureDays"?: number | null; "now"?: number | null; "query"?: FlashcardV2QueryASTInput | null; "reviewSetID"?: string | null; "timezoneOffsetMinutes"?: number | null; "to"?: number | null; };
+export type FlashcardV2StatisticsRequestInput = { "activeOnly"?: boolean | null; "bucket"?: string | null; "cardIDs"?: Array<string> | null; "compactDurability"?: boolean | null; "dashboard"?: boolean | null; "from"?: number | null; "futureDays"?: number | null; "now"?: number | null; "query"?: FlashcardV2QueryASTInput | null; "reviewSetID"?: string | null; "timeZone"?: string | null; "timezoneOffsetMinutes"?: number | null; "to"?: number | null; };
 
 export type FlashcardV2StatisticsResult = { "byHour": Array<FlashcardV2StatisticsHourPoint> | null; "dashboard"?: FlashcardV2StatisticsDashboard; "difficultyDistribution": Array<FlashcardV2StatisticsDistributionPoint> | null; "from": number; "futureDue": Array<FlashcardV2StatisticsDuePoint> | null; "history": FlashcardV2StatisticsHistory; "intervalDistribution": Array<FlashcardV2StatisticsDistributionPoint> | null; "overdue": number; "overview": FlashcardV2StatisticsOverview; "retrievabilityDistribution": Array<FlashcardV2StatisticsDistributionPoint> | null; "scope": string; "series": Array<FlashcardV2StatisticsTimePoint> | null; "stabilityDistribution": Array<FlashcardV2StatisticsDistributionPoint> | null; "to": number; };
 
@@ -4982,6 +4992,19 @@ export interface APIPOSTRoutes {
         /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
         authorization?: readonly ["authenticated","admin","writable"];
     };
+    /**
+     * 只读查询同一加密边界内全部启用的普通块收集规则范围，不返回行、条件或赋值。
+     * encryptedNotebook 省略或为空时查询普通笔记本共享的范围；非空必须是已解锁的加密笔记本 ID。
+     * 成功返回按 avID 排序的列表（无规则时为空数组）；未知范围以 scopes 中的 null 表示，不能排除此库。
+     * 无法完整读取时返回 code -1、data null；快照仅用于写入前辅助预检，不保证随后提交时规则不变。
+     */
+    "/api/av/getAttributeViewCollectionScopes": {
+        request: AVBlockCollectionScopesRequestInput;
+        response: { "code": 0; "data": Array<AVBlockCollectionScopeSummary>; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "structJSON";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin"];
+    };
     "/api/av/getAttributeViewFieldViews": {
         request: GetAttributeViewFieldViewsRequestInput;
         response: { "code": 0; "data": AVFieldViewsData; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
@@ -7357,7 +7380,10 @@ export interface APIPOSTRoutes {
     /**
      * 统计指定范围的卡片与复习历史。dashboard=true 时返回仪表板数据，分布仅统计已复习的有效卡片。
      * activeOnly 将卡片和历史限定为当前有效卡片；省略时保留原范围。created 按制卡时间和请求粒度汇总，ratingsByStage 按评分前的状态和排期间隔分组。
-     * 仪表板的近日趋势最多回溯 42 个历月，按间隔的留存仅统计有复习前状态的正常评分，原有历史汇总仍使用请求范围。
+     * timeZone 为可选的 IANA 时区名，按当地日历分组。省略或无法识别时沿用 timezoneOffsetMinutes 固定偏移。
+     * 仪表板的近日趋势最多回溯 42 个历月。retention 仅统计有评前快照且实际间隔至少 24 小时的正常复习和重学。
+     * history.trueRetention 保留原有汇总口径，包含缺少快照或未满 24 小时的记录。
+     * compactDurability=true 时仅返回最近 90 天、90 周、42 个月的期末状态（含当天），默认保留完整逐日数据。
      */
     "/api/flashcard/getStatistics": {
         request: FlashcardV2StatisticsRequestInput;
@@ -7448,6 +7474,20 @@ export interface APIPOSTRoutes {
         authorization?: readonly ["authenticated","admin","writable"];
     };
     /**
+     * 对 1 至 100 个不重复的 sourceIDs 批量操作。previewDelete 预览移除尚未移除的卡源，
+     * previewPurge 仅预览已移除卡源的永久删除。两者返回 sourceCount 和 preview（全部同源卡片数、复习记录数和 token），不写入。
+     * 确认后传相同的卡源集合、对应的 delete 或 purge、token 和正数 changedAt（毫秒）。delete 保留卡片排期和复习历史，
+     * purge 永久删除卡源、全部同源卡片、排期和复习历史，保留笔记原文、同步日志和备份。已提交的相同请求可幂等重试。
+     * 单次请求整批写入，成功只返回 sourceCount。状态不符、版本变化或关联记录冲突时整批拒绝，失败返回 code=-1 和空 data。
+     */
+    "/api/flashcard/manageSources": {
+        request: FlashcardV2SourceBatchRequestInput;
+        response: { "code": 0; "data": FlashcardV2SourceBatchResult; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "structJSON";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin","writable"];
+    };
+    /**
      * 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
      */
     "/api/flashcard/mutateEntities": {
@@ -7497,6 +7537,7 @@ export interface APIPOSTRoutes {
     /**
      * 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
      * 合并动态成员、纳入和排除后，按 queryCards 的同一规则排序再分页。
+     * 默认 total 为卡片总数。groupBySource=true 时 total 为卡源总数，另返回分页前的卡片总数 cardTotal。
      * orderedCardIDs 与卡包成员和查询条件取交集，再按相同规则排序和分页。
      * returnCards 和 includeReviewSetIDs 同时开启时按 queryCards 规则返回所有所属卡包的 reviewSetIDs，默认省略。
      */
@@ -8622,6 +8663,8 @@ export interface APIPOSTRoutes {
     /**
      * 提及数量提示使用可选请求头 X-SiYuan-App-ID 定向；无标识时广播，发布读者不发送提示。
      * 可选 sourceFilter.database 按单个数据库的字段筛选反链及数量，不影响提及或数据库原视图。
+     * sort 默认按更新时间降序。"7" 和 "8" 分别按筛选后每篇文档的反链条目数升序和降序排列，同数按名称升序。
+     * 全部来源沿用反链去重和父块合并规则。引用数排序不适用于提及的 mSort，也不改变文档内的引用顺序。
      * 发布读者无法访问目标块时返回空列表、空笔记本 ID 和零计数。
      * GetBacklink2 的发布读者筛选只匹配读者可见的内容。
      */

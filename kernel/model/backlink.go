@@ -206,6 +206,20 @@ func backmentionNotifier(notifiers []BackmentionNotifier) BackmentionNotifier {
 	return notifiers[0]
 }
 
+// 先校验引用双方，再合并父块、匹配关键字和计数。引用切片可能来自缓存，不原地修改。
+func accessibleBacklinkRefs(refs []*sql.Ref, accessible func(string) bool) []*sql.Ref {
+	if accessible == nil {
+		return refs
+	}
+	ret := make([]*sql.Ref, 0, len(refs))
+	for _, ref := range refs {
+		if ref != nil && accessible(ref.BlockID) && accessible(ref.DefBlockID) {
+			ret = append(ret, ref)
+		}
+	}
+	return ret
+}
+
 func GetBackmentionDoc(defID, refTreeID, keyword string, containChildren, highlight bool, accessible func(string) bool, notifiers ...BackmentionNotifier) (ret []*Backlink, keywords []string) {
 	keyword = strings.TrimSpace(keyword)
 	if "" != keyword {
@@ -220,9 +234,9 @@ func GetBackmentionDoc(defID, refTreeID, keyword string, containChildren, highli
 	rootID := sqlBlock.RootID
 
 	refs := sql.QueryRefsByDefID(defID, containChildren)
-	refs = removeDuplicatedRefs(refs)
+	refs = removeDuplicatedRefs(accessibleBacklinkRefs(refs, accessible))
 
-	linkRefs, _, excludeBacklinkIDs, originalRefBlockIDs := buildLinkRefsInBox(rootID, refs, keywords, "", accessible == nil)
+	linkRefs, _, excludeBacklinkIDs, originalRefBlockIDs := buildLinkRefsInBox(rootID, refs, keywords, "", accessible)
 	tmpMentions, mentionKeywords := buildTreeBackmention(sqlBlock, linkRefs, keyword, excludeBacklinkIDs, beforeLen, accessible, notifiers...)
 	luteEngine := util.NewLute()
 	var mentions []*Block
@@ -250,7 +264,7 @@ func GetBackmentionDoc(defID, refTreeID, keyword string, containChildren, highli
 	var refTree *parse.Tree
 	trees := filesys.LoadTrees(mentionBlockIDs)
 	for id, tree := range trees {
-		backlink := buildBacklink(id, tree, originalRefBlockIDs, mentionKeywords, highlight, luteEngine, nil, accessible != nil)
+		backlink := buildBacklink(id, tree, originalRefBlockIDs, mentionKeywords, highlight, luteEngine, nil, accessible)
 		if nil != backlink {
 			ret = append(ret, backlink)
 		}
@@ -306,6 +320,7 @@ func GetBacklinkDocWithSort(defID, refTreeID, keyword string, containChildren, h
 			}
 		}
 	}
+	tmpRefs = accessibleBacklinkRefs(tmpRefs, accessible)
 	var refs []*sql.Ref
 	for _, ref := range tmpRefs {
 		if ref.RootID == refTreeID {
@@ -314,7 +329,7 @@ func GetBacklinkDocWithSort(defID, refTreeID, keyword string, containChildren, h
 	}
 	refs = removeDuplicatedRefs(refs)
 
-	linkRefs, _, _, originalRefBlockIDs := buildLinkRefsInBox(rootID, refs, keywords, encBoxIDUsed, accessible == nil, filters...)
+	linkRefs, _, _, originalRefBlockIDs := buildLinkRefsInBox(rootID, refs, keywords, encBoxIDUsed, accessible, filters...)
 	if len(filters) > 0 {
 		linkRefs = filterBacklinkSourcesInBox(linkRefs, rootID, encBoxIDUsed, filters[0])
 	}
@@ -324,12 +339,12 @@ func GetBacklinkDocWithSort(defID, refTreeID, keyword string, containChildren, h
 		return
 	}
 
-	linkRefs = expandBacklinkDocumentEntries(linkRefs, tmpRefs, rootID, keywords, encBoxIDUsed, originalRefBlockIDs, blockSort, accessible == nil, filters...)
+	linkRefs = expandBacklinkDocumentEntries(linkRefs, tmpRefs, rootID, keywords, encBoxIDUsed, originalRefBlockIDs, blockSort, accessible, filters...)
 	anchorKeys := backlinkAnchorSortKeys(linkRefs, refTree, tmpRefs, originalRefBlockIDs, blockSort)
 	avTargets := backlinkAttributeViewTargets(refTree, tmpRefs, accessible)
 	luteEngine := util.NewLute()
 	for _, linkRef := range linkRefs {
-		backlink := buildBacklink(linkRef.ID, refTree, originalRefBlockIDs, keywords, highlight, luteEngine, avTargets, accessible != nil)
+		backlink := buildBacklink(linkRef.ID, refTree, originalRefBlockIDs, keywords, highlight, luteEngine, avTargets, accessible)
 		if nil != backlink {
 			ret = append(ret, backlink)
 		}
@@ -363,6 +378,7 @@ func GetBacklinkDocInBoxWithSort(defID, refTreeID, keyword string, containChildr
 	rootID := sqlBlock.RootID
 
 	tmpRefs := sql.QueryRefsByDefIDInBox(defID, containChildren, boxID)
+	tmpRefs = accessibleBacklinkRefs(tmpRefs, accessible)
 	var refs []*sql.Ref
 	for _, ref := range tmpRefs {
 		if ref.RootID == refTreeID {
@@ -371,7 +387,7 @@ func GetBacklinkDocInBoxWithSort(defID, refTreeID, keyword string, containChildr
 	}
 	refs = removeDuplicatedRefs(refs)
 
-	linkRefs, _, _, originalRefBlockIDs := buildLinkRefsInBox(rootID, refs, keywords, boxID, accessible == nil, filters...)
+	linkRefs, _, _, originalRefBlockIDs := buildLinkRefsInBox(rootID, refs, keywords, boxID, accessible, filters...)
 	if len(filters) > 0 {
 		linkRefs = filterBacklinkSourcesInBox(linkRefs, rootID, boxID, filters[0])
 	}
@@ -381,12 +397,12 @@ func GetBacklinkDocInBoxWithSort(defID, refTreeID, keyword string, containChildr
 		return
 	}
 
-	linkRefs = expandBacklinkDocumentEntries(linkRefs, tmpRefs, rootID, keywords, boxID, originalRefBlockIDs, blockSort, accessible == nil, filters...)
+	linkRefs = expandBacklinkDocumentEntries(linkRefs, tmpRefs, rootID, keywords, boxID, originalRefBlockIDs, blockSort, accessible, filters...)
 	anchorKeys := backlinkAnchorSortKeys(linkRefs, refTree, tmpRefs, originalRefBlockIDs, blockSort)
 	avTargets := backlinkAttributeViewTargets(refTree, tmpRefs, accessible)
 	luteEngine := util.NewLute()
 	for _, linkRef := range linkRefs {
-		backlink := buildBacklink(linkRef.ID, refTree, originalRefBlockIDs, keywords, highlight, luteEngine, avTargets, accessible != nil)
+		backlink := buildBacklink(linkRef.ID, refTree, originalRefBlockIDs, keywords, highlight, luteEngine, avTargets, accessible)
 		if nil != backlink {
 			ret = append(ret, backlink)
 		}
@@ -412,9 +428,9 @@ func GetBackmentionDocInBox(defID, refTreeID, keyword string, containChildren, h
 	rootID := sqlBlock.RootID
 
 	refs := sql.QueryRefsByDefIDInBox(defID, containChildren, boxID)
-	refs = removeDuplicatedRefs(refs)
+	refs = removeDuplicatedRefs(accessibleBacklinkRefs(refs, accessible))
 
-	linkRefs, _, excludeBacklinkIDs, originalRefBlockIDs := buildLinkRefsInBox(rootID, refs, keywords, boxID, accessible == nil)
+	linkRefs, _, excludeBacklinkIDs, originalRefBlockIDs := buildLinkRefsInBox(rootID, refs, keywords, boxID, accessible)
 	tmpMentions, mentionKeywords := buildTreeBackmentionInBox(sqlBlock, linkRefs, keyword, excludeBacklinkIDs, beforeLen, boxID, accessible, notifiers...)
 	luteEngine := util.NewLute()
 	var mentions []*Block
@@ -445,7 +461,7 @@ func GetBackmentionDocInBox(defID, refTreeID, keyword string, containChildren, h
 		if loadErr != nil || tree == nil {
 			continue
 		}
-		backlink := buildBacklink(id, tree, originalRefBlockIDs, mentionKeywords, highlight, luteEngine, nil, accessible != nil)
+		backlink := buildBacklink(id, tree, originalRefBlockIDs, mentionKeywords, highlight, luteEngine, nil, accessible)
 		if nil != backlink {
 			ret = append(ret, backlink)
 		}
@@ -490,28 +506,33 @@ func sortBacklinks(backlinks []*Backlink, tree *parse.Tree) {
 	})
 }
 
-func buildBacklink(refID string, refTree *parse.Tree, originalRefBlockIDs map[string]string, keywords []string, highlight bool, luteEngine *lute.Lute, avTargets map[string]*BacklinkAttributeViewTarget, forPublish bool) (ret *Backlink) {
+func buildBacklink(refID string, refTree *parse.Tree, originalRefBlockIDs map[string]string, keywords []string, highlight bool, luteEngine *lute.Lute, avTargets map[string]*BacklinkAttributeViewTarget, accessible func(string) bool) (ret *Backlink) {
 	node := treenode.GetNodeInTree(refTree, refID)
 	if nil == node {
 		return
 	}
 
 	renderNodes, expand := getBacklinkRenderNodes(node, originalRefBlockIDs)
+	if accessible != nil {
+		if !accessible(refID) {
+			return nil
+		}
+		if source := originalRefBlockIDs[refID]; source != "" && !accessible(source) {
+			return nil
+		}
+		access := &BlockDOMPublishAccess{allowsID: accessible}
+		renderNodes = access.filterRenderNodes(cleanRenderNodes(renderNodes, false))
+	}
 	if len(renderNodes) == 0 {
 		return nil
 	}
 	referenceBlockID := getBacklinkReferenceBlockID(node, renderNodes, originalRefBlockIDs[node.ID])
 	var blockPaths []*BlockPath
 	if (nil != node.Parent && ast.NodeDocument != node.Parent.Type) || (ast.NodeHeading != node.Type && 0 < treenode.HeadingLevel(node)) {
-		blockPaths = buildBlockBreadcrumb(node, nil, false)
+		blockPaths = backlinkBreadcrumb(node, accessible)
 	}
 	if 1 > len(blockPaths) {
 		blockPaths = []*BlockPath{}
-	}
-
-	if forPublish {
-		renderNodes = cleanRenderNodes(renderNodes, false)
-		clearPublishDOMMemos(renderNodes...)
 	}
 
 	if highlight && 0 < len(keywords) {
@@ -552,6 +573,20 @@ func buildBacklink(refID string, refTree *parse.Tree, originalRefBlockIDs map[st
 		appendBacklinkAttributeViewTargets(ret, renderNodes, avTargets)
 	}
 	return
+}
+
+func backlinkBreadcrumb(node *ast.Node, accessible func(string) bool) []*BlockPath {
+	paths := buildBlockBreadcrumb(node, nil, false)
+	if accessible == nil {
+		return paths
+	}
+	ret := paths[:0]
+	for _, entry := range paths {
+		if accessible(entry.ID) {
+			ret = append(ret, entry)
+		}
+	}
+	return ret
 }
 
 func getBacklinkRenderNodes(n *ast.Node, originalRefBlockIDs map[string]string) (ret []*ast.Node, expand bool) {
@@ -669,13 +704,13 @@ func getBacklink2InBox(id, keyword, mentionKeyword string, sortMode, mentionSort
 	}
 
 	refs := backlinkReferences(id, containChildren, boxID, accessible != nil, sourceFilter)
-	refs = removeDuplicatedRefs(refs)
+	refs = removeDuplicatedRefs(accessibleBacklinkRefs(refs, accessible))
 
-	linkRefs, linkRefsCount, excludeBacklinkIDs, _ := buildLinkRefsInBox(rootID, refs, keywords, boxID, accessible == nil)
+	linkRefs, linkRefsCount, excludeBacklinkIDs, _ := buildLinkRefsInBox(rootID, refs, keywords, boxID, accessible)
 	if includeBacklinks {
 		backlinkRefs := linkRefs
 		if sourceFilter != nil && sourceFilter.Database != nil {
-			backlinkRefs, _, _, _ = buildLinkRefsInBox(rootID, refs, keywords, boxID, accessible == nil, sourceFilter)
+			backlinkRefs, _, _, _ = buildLinkRefsInBox(rootID, refs, keywords, boxID, accessible, sourceFilter)
 		}
 		filteredLinkRefs := filterBacklinkSourcesInBox(backlinkRefs, rootID, boxID, sourceFilter)
 		if nil != NormalizeBacklinkSourceFilter(sourceFilter) {
@@ -704,6 +739,21 @@ func getBacklink2InBox(id, keyword, mentionKeyword string, sortMode, mentionSort
 			return util.NaturalCompare(backlinks[j].Name, backlinks[i].Name)
 		case util.SortModeAlphanumASC:
 			return util.NaturalCompare(backlinks[i].Name, backlinks[j].Name)
+		case util.SortModeRefCountASC, util.SortModeRefCountDESC:
+			left, right := backlinks[i], backlinks[j]
+			if left.Count != right.Count {
+				if sortMode == util.SortModeRefCountASC {
+					return left.Count < right.Count
+				}
+				return left.Count > right.Count
+			}
+			// 名称等价时 PinYinCompare 双向均返回 true，沿用下方的文档 ID 顺序。
+			if !util.PinYinCompare(left.Name, right.Name) {
+				return false
+			}
+			if !util.PinYinCompare(right.Name, left.Name) {
+				return true
+			}
 		}
 		return backlinks[i].ID > backlinks[j].ID
 	})
@@ -788,11 +838,11 @@ func backlinkListPaths(blocks []*Block, boxID string) (ret []*Path) {
 	return
 }
 
-func buildLinkRefsInBox(defRootID string, refs []*sql.Ref, keywords []string, boxID string, includeMemos bool, filters ...*BacklinkSourceFilter) (ret []*Block, refsCount int, excludeBacklinkIDs *hashset.Set, originalRefBlockIDs map[string]string) {
-	return buildLinkRefsInBoxWithDocumentGrouping(defRootID, refs, keywords, boxID, true, includeMemos, filters...)
+func buildLinkRefsInBox(defRootID string, refs []*sql.Ref, keywords []string, boxID string, accessible func(string) bool, filters ...*BacklinkSourceFilter) (ret []*Block, refsCount int, excludeBacklinkIDs *hashset.Set, originalRefBlockIDs map[string]string) {
+	return buildLinkRefsInBoxWithDocumentGrouping(defRootID, refs, keywords, boxID, true, accessible, filters...)
 }
 
-func buildLinkRefsInBoxWithDocumentGrouping(defRootID string, refs []*sql.Ref, keywords []string, boxID string, groupDocuments, includeMemos bool, filters ...*BacklinkSourceFilter) (ret []*Block, refsCount int, excludeBacklinkIDs *hashset.Set, originalRefBlockIDs map[string]string) {
+func buildLinkRefsInBoxWithDocumentGrouping(defRootID string, refs []*sql.Ref, keywords []string, boxID string, groupDocuments bool, accessible func(string) bool, filters ...*BacklinkSourceFilter) (ret []*Block, refsCount int, excludeBacklinkIDs *hashset.Set, originalRefBlockIDs map[string]string) {
 	// 数据库条件先约束实际引用来源，再合并父块，避免一个来源命中后放行同文档的其他引用。
 	refs = filterBacklinkDatabaseRefs(refs, boxID, filters...)
 	// 为了减少查询，组装好 IDs 后一次查出
@@ -877,14 +927,14 @@ func buildLinkRefsInBoxWithDocumentGrouping(defRootID string, refs []*sql.Ref, k
 		refBlocksByID[refBlock.ID] = refBlock
 	}
 	coveredRefIDs := map[string]bool{}
-	for _, mapping := range buildBacklinkParentMappingsWithDocumentGrouping(backlinkRefBlocks, boxID, groupDocuments) {
+	for _, mapping := range buildBacklinkParentMappingsWithAccess(backlinkRefBlocks, boxID, groupDocuments, accessible) {
 		originalRefBlockIDs[mapping.parent.ID] = mapping.refBlock.ID
 		mapping.parent.backlinkDocumentContext = mapping.parent.Type == "NodeDocument"
 		for refID := range mapping.coveredRefIDs {
 			coveredRefIDs[refID] = true
 		}
 
-		if !matchBacklinkParentMapping(mapping, refBlocksByID, keywords, boxID, includeMemos) {
+		if !matchBacklinkParentMapping(mapping, refBlocksByID, keywords, boxID, accessible) {
 			refsCount -= len(mapping.coveredRefIDs)
 			continue
 		}
@@ -898,7 +948,7 @@ func buildLinkRefsInBoxWithDocumentGrouping(defRootID string, refs []*sql.Ref, k
 				continue
 			}
 
-			if !matchBacklinkKeyword(ref, keywords, includeMemos) {
+			if !matchBacklinkKeyword(ref, keywords, accessible == nil) {
 				refsCount--
 				continue
 			}
@@ -928,11 +978,11 @@ func buildLinkRefsInBoxWithDocumentGrouping(defRootID string, refs []*sql.Ref, k
 			headingChildren = append(headingChildren, children...)
 		}
 		for _, child := range headingChildren {
-			if nil == child {
+			if nil == child || (accessible != nil && !accessible(child.ID)) {
 				continue
 			}
 
-			if matchBacklinkKeyword(child, keywords, includeMemos) {
+			if matchBacklinkKeyword(child, keywords, accessible == nil) {
 				heading := headingRefChildren[child.ParentID]
 				if nil != heading && !existBlock(heading, ret) {
 					ret = append(ret, heading)
@@ -1072,10 +1122,10 @@ func buildTreeBackmentionInBox(defSQLBlock *sql.Block, refBlocks []*Block, keywo
 	var fName, rootID string
 	if "d" == defSQLBlock.Type {
 		if confSearchSnapshot.BacklinkMentionName {
-			names = sql.QueryBlockNamesByRootIDInBox(defSQLBlock.ID, boxID)
+			names = sql.QueryBlockNamesByRootIDInBox(defSQLBlock.ID, boxID, accessible)
 		}
 		if confSearchSnapshot.BacklinkMentionAlias {
-			aliases = sql.QueryBlockAliasesInBox(defSQLBlock.ID, boxID)
+			aliases = sql.QueryBlockAliasesInBox(defSQLBlock.ID, boxID, accessible)
 		}
 		if confSearchSnapshot.BacklinkMentionDoc {
 			fName = defSQLBlock.Content
@@ -1125,6 +1175,15 @@ func buildTreeBackmentionInBox(defSQLBlock *sql.Block, refBlocks []*Block, keywo
 	mentionKeywords = excludeKeywords(mentionKeywords, Conf.Editor.Load().BacklinkMentionExclude)
 	mentionKeywords = prepareMarkKeywords(mentionKeywords)
 	mentionKeywords, ret = searchBackmentionWithMemoPolicy(mentionKeywords, keyword, excludeBacklinkIDs, rootID, beforeLen, boxID, accessible == nil, notifiers...)
+	if accessible != nil {
+		filtered := ret[:0]
+		for _, mention := range ret {
+			if accessible(mention.ID) {
+				filtered = append(filtered, mention)
+			}
+		}
+		ret = filtered
+	}
 	return
 }
 

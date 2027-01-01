@@ -38,7 +38,7 @@ var getGlobalBacklinks = contractHandler(apicontract.GetGlobalBacklinks, func(c 
 	if err != nil {
 		return apicontract.Failure[apicontract.GlobalBacklinkListData](1, err.Error())
 	}
-	token, items, total, start, expired, err := model.GetGlobalBacklinks(query, request.Snapshot, request.Offset, request.AnchorID, func(id string) bool { return isBacklinkDocAccessible(c, id) })
+	token, items, total, start, expired, err := model.GetGlobalBacklinks(query, request.Snapshot, request.Offset, request.AnchorID, backlinkPublishAccessChecker(c))
 	if err != nil {
 		return apicontract.Failure[apicontract.GlobalBacklinkListData](1, err.Error())
 	}
@@ -57,7 +57,7 @@ var getGlobalBacklinkContexts = contractHandler(apicontract.GetGlobalBacklinkCon
 	if len(request.IDs) > 20 {
 		return apicontract.Failure[apicontract.GlobalBacklinkContextData](-1, "too many backlink contexts")
 	}
-	items, expired, err := model.GetGlobalBacklinkContexts(query, request.Snapshot, request.IDs, func(id string) bool { return isBacklinkDocAccessible(c, id) })
+	items, expired, err := model.GetGlobalBacklinkContexts(query, request.Snapshot, request.IDs, backlinkPublishAccessChecker(c))
 	if err != nil {
 		return apicontract.Failure[apicontract.GlobalBacklinkContextData](1, err.Error())
 	}

@@ -6,7 +6,7 @@
 		"id": "20260903150000-3qa6edk",
 		"title": "連線至遠端核心",
 		"type": "doc",
-		"updated": "20261226140651"
+		"updated": "20261231091153"
 	},
 	"Children": [
 		{
@@ -303,6 +303,34 @@
 			]
 		},
 		{
+			"ID": "20261231091153-9nvp2di",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261231091153-9nvp2di",
+				"updated": "20261231091153"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "允許嵌入的網站（iframe）"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 只允許已有的 iframe 區塊載入指定的外部 HTTPS 來源。以半形逗號分隔多個來源，重新連線後生效。開啟筆記時，這些網站可能取得你的 IP 位址。清空清單並重新連線可全部禁止。網站本身仍可拒絕嵌入。命令列範例 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--allowed-iframe-origins=https://www.youtube.com,https://player.vimeo.com"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
+				}
+			]
+		},
+		{
 			"ID": "20260929104942-6kzfymp",
 			"Type": "NodeHeading",
 			"Properties": {
@@ -479,7 +507,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "HTML 區塊、SVG 區塊和資料庫範本中的指令碼不會執行，iframe 區塊無法使用。思源會過濾圖表、圖形和公式算繪結果中的不安全內容"
+									"Data": "HTML 區塊、SVG 區塊和資料庫範本中的指令碼不會執行。思源會過濾圖表、圖形和公式算繪結果中的不安全內容"
 								}
 							]
 						}

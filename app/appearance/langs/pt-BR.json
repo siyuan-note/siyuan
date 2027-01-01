@@ -1,4 +1,12 @@
 {
+	"tagReference": "Referência de etiqueta",
+	"skipExitSyncTip": "Se você pular a sincronização, as alterações não sincronizadas ficarão apenas neste dispositivo",
+	"flashcardBatchRemoveSources": "Remover fontes",
+	"flashcardBatchPurgeSources": "Excluir fontes permanentemente",
+	"flashcardBatchRemoveSourcesTip": "Ao remover as fontes (${sources}), todos os cartões associados (${cards}), inclusive os não selecionados, sairão da revisão. A restauração preserva os agendamentos e registros de revisão (${reviews})",
+	"flashcardBatchPurgeSourcesTip": "Excluir permanentemente as fontes (${sources}), todos os cartões associados (${cards}), inclusive os não selecionados, os agendamentos e registros de revisão (${reviews})? As notas, os logs de sincronização e os backups serão mantidos. Esta ação é irreversível",
+	"remoteIframeOrigins": "Sites permitidos em iframes",
+	"remoteIframeOriginsTip": "Insira endereços HTTPS externos sem caminho, separados por vírgulas. Esses sites podem receber seu endereço IP ao abrir uma nota. Deixe em branco para bloquear todos",
 	"flashcardPurgeSource": "Excluir fonte permanentemente",
 	"flashcardPurgeSourceTip": "A fonte, todos os seus cartões (${cards}), os agendamentos e os registros de revisão (${reviews}) serão excluídos permanentemente. A nota, os registros de sincronização e os backups serão mantidos. Esta ação não pode ser desfeita",
 	"flashcardCleanupNoReviewState": "Estado de revisão ausente",
@@ -809,7 +817,6 @@
 	"docTreeBatchSize": "Tamanho do lote na árvore de documentos",
 	"docTreeBatchSizeTip": "Quantidade de documentos carregados por vez; continue rolando para navegar por todos os documentos",
 	"skipExitSync": "Ignorar sincronização e sair",
-	"skipExitSyncConfirm": "A sincronização não terminou. Ignorar e sair? As alterações não sincronizadas permanecerão salvas neste dispositivo",
 	"automationCollectionReference": "Destino da referência",
 	"automationCollectionReferenceTip": "Cole um ID de bloco ou link de bloco; as referências no corpo são agrupadas pelas regras dos backlinks; um documento inclui seus blocos de conteúdo, sem os subdocumentos",
 	"newItemTemplateOpenAfterCreate": "Abrir o item após a criação",
@@ -4160,7 +4167,7 @@
 		"153": "Arquivos baixados %d, partes %d, bytes recebidos %s",
 		"154": "A nuvem só suporta backup de até 12 snapshots",
 		"155": "Diretório de sincronização na nuvem foi redefinido para [main]",
-		"156": "Falha na autenticação da senha de bloqueio de tela, por favor atualize ou reabra <button type=\"button\" class=\"b3-button b3-button--white\" onclick=\"window.location.reload()\">atualize</button>",
+		"156": "Falha na autenticação da senha de bloqueio de tela, por favor atualize ou reabra <button type=\"button\" class=\"b3-button b3-button--white\" data-type=\"reload-window\">atualize</button>",
 		"157": "A chave não é reconhecida, por favor confirme se a string de chave copiada está correta",
 		"158": "Indexando repositório de dados, percorrendo dados %s",
 		"159": "Indexando repositório de dados, obtendo o arquivo mais recente %v/%v",
@@ -4515,6 +4522,7 @@
 		"509": "Verificando registros de arquivos de versões anteriores %v/%v",
 		"510": "Falha na verificação dos dados de sincronização",
 		"511": "Muitas solicitações. Tente novamente mais tarde ou reduza o número de solicitações simultâneas",
-		"512": "Os arquivos do caderno foram alterados durante a verificação dos cartões. Tente novamente"
+		"512": "Os arquivos do caderno foram alterados durante a verificação dos cartões. Tente novamente",
+		"513": "Não foi possível salvar algumas versões anteriores no histórico local porque faltam dados na nuvem"
 	}
 }

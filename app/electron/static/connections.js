@@ -20,6 +20,8 @@ const restoreTrust = () => {
     element("trust").checked = entry?.trustRemoteExtensions === true;
     element("embeds").checked = entry?.trustRemoteJSEmbeds === true;
     element("appLinks").checked = entry?.trustRemoteAppLinks === true;
+    element("iframes").value = (entry?.allowedIframeOrigins || []).join(", ");
+    element("iframeOptions").open = !!element("iframes").value;
 };
 const message = (value) => { element("message").textContent = value || ""; };
 const reset = () => {
@@ -63,6 +65,16 @@ const renderHistory = (entries) => {
         });
         row.append(open);
         if (entry.mode === "remote") {
+            const edit = document.createElement("button");
+            edit.type = "button";
+            edit.textContent = languages.edit;
+            edit.addEventListener("click", () => {
+                reset();
+                element("origin").value = entry.origin;
+                restoreTrust();
+                element("origin").focus();
+            });
+            row.append(edit);
             const remove = document.createElement("button");
             remove.type = "button";
             remove.textContent = languages.remove;
@@ -124,6 +136,7 @@ element("origin").addEventListener("input", () => {
 element("trust").addEventListener("change", reset);
 element("embeds").addEventListener("change", reset);
 element("appLinks").addEventListener("change", reset);
+element("iframes").addEventListener("input", reset);
 ipcRenderer.on("siyuan-connection-target", (event, data) => {
     reset();
     if (data.origin) {
@@ -142,6 +155,8 @@ element("connectionForm").addEventListener("submit", async (event) => {
     const trustRemoteExtensions = element("trust").checked;
     const trustRemoteJSEmbeds = element("embeds").checked;
     const trustRemoteAppLinks = element("appLinks").checked;
+    const sites = element("iframes").value.trim();
+    const allowedIframeOrigins = sites ? sites.split(",") : [];
     element("connect").disabled = true;
     message(languages.checkingRemoteKernel);
     try {
@@ -163,7 +178,7 @@ element("connectionForm").addEventListener("submit", async (event) => {
             authenticated = result.authenticated;
         }
         if (authenticated) {
-            message((await invoke("open", {origin, trustRemoteExtensions, trustRemoteJSEmbeds, trustRemoteAppLinks})).error || languages.switchConnectionRestartTip);
+            message((await invoke("open", {origin, trustRemoteExtensions, trustRemoteJSEmbeds, trustRemoteAppLinks, allowedIframeOrigins})).error || languages.switchConnectionRestartTip);
         } else {
             message(result.error);
             element("auth").hidden = !checked;
@@ -206,6 +221,8 @@ void invoke("init").then(result => {
     element("embedsTip").textContent = languages.trustRemoteJSEmbedsTip;
     element("appLinksLabel").textContent = languages.trustRemoteAppLinks;
     element("appLinksTip").textContent = languages.trustRemoteAppLinksTip;
+    element("iframeLabel").textContent = languages.remoteIframeOrigins;
+    element("iframeTip").textContent = languages.remoteIframeOriginsTip;
     element("historyTitle").textContent = languages.remoteConnectionHistory;
     element("authCode").placeholder = languages._kernel["173"];
     element("authCode").ariaLabel = languages._kernel["173"];

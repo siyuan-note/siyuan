@@ -28,7 +28,7 @@ test("desktop filter dropdowns do not save on open or cancel and survive conditi
             "../../../util/functions": {isMobile: () => false},
             "./view": {getFieldsByData: (data: any) => data.view.columns},
             "./col": {getColIconByType: () => "iconCalendar"},
-            "../../../util/escape": {escapeHtml: String, escapeAttr: String},
+            "../../../util/escape": {escapeHtmlTextAndAttr: String, escapeHtml: String, escapeAttr: String},
             "../../../dialog/message": {showMessage() {}},
             dayjs: {default: (value: number) => ({isValid: () => Number.isFinite(value),
                 format: () => new Date(value).toISOString().slice(0, 10)})},

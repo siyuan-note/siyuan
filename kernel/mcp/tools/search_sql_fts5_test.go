@@ -7,6 +7,7 @@
 package tools
 
 import (
+	"encoding/json"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -100,6 +101,7 @@ func TestSearchSQLQueries(t *testing.T) {
 	if output["rowCount"] != 1 || output["rows"].([]map[string]any)[0]["content"] != "inline|text" {
 		t.Fatalf("SQL structured rows: %+v", output)
 	}
+	t.Run("exact block references", checkRefBatchQuery)
 	const boxID = "20260915000000-mcpsql1"
 	boxDir := filepath.Join(util.DataDir, boxID, ".siyuan")
 	if err := os.MkdirAll(boxDir, 0755); err != nil {
@@ -112,6 +114,70 @@ func TestSearchSQLQueries(t *testing.T) {
 		got, err := searchHandler(map[string]any{"action": "fulltext", "method": float64(2), "query": "SELECT id FROM blocks", "notebook": notebooks})
 		if err != nil || !got.IsError || len(got.Content) != 1 || !strings.Contains(got.Content[0].Text, "encrypted") {
 			t.Fatalf("encrypted search was not rejected: %+v, %v", got, err)
+		}
+	}
+}
+
+func checkRefBatchQuery(t *testing.T) {
+	const a, b, c = "20261201000000-source1", "20261201000000-source2", "20261201000000-source3"
+	const x, y, root = "20261201000000-target1", "20261201000000-target2", "20261201000000-root001"
+	for _, id := range []string{a, b, c, x, y} {
+		if err := sql.Exec("INSERT INTO blocks (id,root_id,parent_id,content) VALUES (?,?,?,?)", id, root, x, "private text"); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for _, edge := range [][2]string{{b, x}, {a, x}, {a, x}, {c, y}, {a, y}, {a, "20261201000000-missing"}, {"20261201000000-missing", x}} {
+		if err := sql.Exec("INSERT INTO refs (block_id,root_id,def_block_id,type,content) VALUES (?,?,?,?,?)", edge[0], root, edge[1], "textmark", "private text"); err != nil {
+			t.Fatal(err)
+		}
+	}
+	validator, err := CompileToolValidator(RefTool)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if effect, ok := RefTool.EffectsFor("batch_query"); !ok || effect != (ToolEffects{LocalRead: true}) {
+		t.Fatal(effect)
+	}
+	check := func(direction string, ids []any, page, size int, more bool, want ...[2]string) {
+		t.Helper()
+		args := map[string]any{"action": "batch_query", "ids": ids, "direction": direction, "page": float64(page), "pageSize": float64(size)}
+		if err := validator.ValidateInput(args); err != nil {
+			t.Fatal(err)
+		}
+		result, err := refHandler(args)
+		if err != nil || result.IsError {
+			t.Fatalf("%+v %v", result, err)
+		}
+		raw, err := json.Marshal(result.StructuredContent)
+		var out struct {
+			Source, Direction string
+			Page, PageSize    int
+			HasMore           bool
+			References        []sql.BlockRefEdge
+		}
+		if err != nil || string(raw) != result.Content[0].Text || strings.Contains(string(raw), "private text") || json.Unmarshal(raw, &out) != nil ||
+			out.Source != "refs" || out.Direction != direction || out.Page != page || out.PageSize != size || out.HasMore != more || out.References == nil || len(out.References) != len(want) {
+			t.Fatalf("unexpected page: %s", raw)
+		}
+		for i, pair := range want {
+			if out.References[i] != (sql.BlockRefEdge{SourceBlockID: pair[0], SourceRootID: root, TargetBlockID: pair[1], Type: "textmark"}) {
+				t.Fatalf("unexpected edge: %s", raw)
+			}
+		}
+	}
+	check("in", []any{x, x}, 1, 1, true, [2]string{a, x})
+	check("in", []any{x}, 2, 1, false, [2]string{b, x})
+	check("in", []any{x}, 3, 1, false)
+	check("in", []any{y, x}, 1, 100, false, [2]string{a, x}, [2]string{a, y}, [2]string{b, x}, [2]string{c, y})
+	check("out", []any{c, a}, 1, 100, false, [2]string{a, x}, [2]string{a, y}, [2]string{c, y})
+	for _, args := range []map[string]any{
+		{"action": "backlinks"}, {"action": "mentions"}, {"action": "refresh"},
+		{"action": "batch_query", "ids": []any{x}}, {"action": "batch_query", "direction": "in"},
+		{"action": "batch_query", "ids": []any{x}, "direction": "out", "page": 1.5},
+		{"action": "batch_query", "ids": []any{x}, "direction": "in", "pageSize": 101},
+	} {
+		if got, err := refHandler(args); err != nil || !got.IsError {
+			t.Fatalf("accepted %+v", args)
 		}
 	}
 }

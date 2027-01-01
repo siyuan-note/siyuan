@@ -48,8 +48,11 @@ export const getBlockDragSelectBlock = (element: Element, boundaryElement: Eleme
     return block;
 };
 
-export const getBlockDragSelectFocus = (editor: Element, target: Node, selected: ArrayLike<Element>, upwards: boolean) => {
-    if (selected.length > 0 && !editor.contains(target)) {
+export const getBlockDragSelectFocus = (editor: Element, target: Node, selected: ArrayLike<Element>, upwards: boolean,
+                                        toggle: boolean) => {
+    // 普通框选清空了原生选区，需在拖动终点恢复光标，否则后续 Shift 点击可能从文档首块开始扩选。
+    // Ctrl/Command 框选可能取消选中终点块，仅在编辑器外松开时恢复复制所需的焦点。
+    if (selected.length > 0 && (!toggle || !editor.contains(target))) {
         return selected[upwards ? 0 : selected.length - 1];
     }
 };

@@ -25,7 +25,7 @@ const entries: Record<string, number> = {
     "layout/dock/Inbox.ts": 1,
     "layout/dock/agent/AgentChat.ts": 3,
     "dialog/processSystem.ts": 4,
-    "dialog/exitRequest.ts": 2,
+    "dialog/exitRequest.ts": 1,
 };
 
 test("mobile business dialogs explicitly opt in, including nested and failure entries", () => {

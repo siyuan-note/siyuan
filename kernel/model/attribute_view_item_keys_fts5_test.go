@@ -26,7 +26,7 @@ func setupAttributeViewItemKeysTest(t *testing.T) *databaseBlockTransactionTestF
 	util.TempDir = t.TempDir()
 	t.Cleanup(func() { util.TempDir = oldTempDir })
 	fixture := setupDatabaseBlockTransactionTest(t, true)
-	// 面板读取会保存字段顺序并刷新引用索引，需要独立的 SQL 和队列生命周期。
+	// 绑定块查询需要独立的 SQL 和队列生命周期。
 	setupNotebookDocumentImportDatabase(t)
 	treenode.UpsertBlockTree(fixture.tree)
 	return fixture
@@ -115,7 +115,7 @@ func TestAttributeViewItemKeysKeepComputedValuesAndPositions(t *testing.T) {
 		&av.KeyValues{Key: textKey, Values: []*av.Value{
 			{ID: ast.NewNodeID(), KeyID: textKey.ID, BlockID: itemID, Type: textKey.Type, Text: &av.ValueText{Content: "Fresh"}},
 		}}, &av.KeyValues{Key: templateKey})
-	database.KeyIDs = []string{blockValues.Key.ID, templateKey.ID, textKey.ID}
+	database.KeyIDs = []string{blockValues.Key.ID, templateKey.ID, ast.NewNodeID()}
 	fixture.tableView.ItemIDs = []string{otherID, itemID}
 	fixture.tableView.Table.Columns = append(fixture.tableView.Table.Columns,
 		&av.ViewTableColumn{BaseField: &av.BaseField{ID: textKey.ID}},
@@ -132,6 +132,14 @@ func TestAttributeViewItemKeysKeepComputedValuesAndPositions(t *testing.T) {
 	}
 	cache.RemoveBlockIAL(fixture.tree.ID)
 	t.Cleanup(func() { cache.RemoveBlockIAL(fixture.tree.ID) })
+	// 模拟同一数据库正在编辑，即使字段顺序缺失，读取也不应写入事务的恢复记录。
+	writes := 0
+	var scope av.SourceWriteScope
+	scope.RecordSourceWrites(database, func() bool { return true }, func(string, []byte, []byte) error {
+		writes++
+		return nil
+	})
+	defer scope.Close()
 	for _, read := range []struct {
 		name string
 		get  func() []*BlockAttributeViewKeys
@@ -144,6 +152,9 @@ func TestAttributeViewItemKeysKeepComputedValuesAndPositions(t *testing.T) {
 	} {
 		t.Run(read.name, func(t *testing.T) {
 			keys := read.get()
+			if writes != 0 {
+				t.Fatalf("reading item fields triggered %d database writes", writes)
+			}
 			if len(keys) != 1 || keys[0].AvID != database.ID || !reflect.DeepEqual(keys[0].ItemPositions, wantPositions) {
 				t.Fatalf("database or item positions changed: %+v", keys)
 			}
@@ -159,5 +170,17 @@ func TestAttributeViewItemKeysKeepComputedValuesAndPositions(t *testing.T) {
 				}
 			}
 		})
+	}
+	scope.Close()
+	// 显式排序仍需持久化，并在落盘时修复过期的字段列表。
+	if err := SortAttributeViewKey(database.ID, textKey.ID, blockValues.Key.ID); err != nil {
+		t.Fatal(err)
+	}
+	current, err := av.ParseAttributeView(database.ID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !reflect.DeepEqual(current.KeyIDs, []string{blockValues.Key.ID, textKey.ID, templateKey.ID}) {
+		t.Fatalf("explicit field order was not saved: %v", current.KeyIDs)
 	}
 }

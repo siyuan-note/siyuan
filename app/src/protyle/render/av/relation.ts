@@ -503,7 +503,7 @@ style="${primaryCell.bgColor ? `--b3-av-cell-background:${primaryCell.bgColor};`
 </span>`;
         } else {
             const text = cell?.value ? getCellValueText(cell.value, column) : "";
-            html += `<div data-relation-column="${escapeAttr(column.id)}" data-dtype="${column.type}" data-wrap="false" title="${escapeAttr(text)}" class="av__relation-table-cell"
+            html += `<div data-relation-column="${escapeAttr(column.id)}" data-dtype="${escapeHtmlTextAndAttr(column.type)}" data-wrap="false" title="${escapeAttr(text)}" class="av__relation-table-cell"
 style="${cell?.bgColor ? `background-color:${cell.bgColor};` : ""}${cell?.color ? `color:${cell.color};` : ""}">${cell?.value ?
                 column.type === "text" ? `<span class="av__celltext">${escapeHtmlTextAndAttr(text)}</span>` :
                     renderCell(cell.value, 0, true, "table", column.options, column.dateFormat, column.renderTemplate, false) : ""}</div>`;

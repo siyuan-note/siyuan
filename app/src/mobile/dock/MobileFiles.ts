@@ -1,4 +1,6 @@
 import {renderDocTreeRow, renderDocTreeRowHTML} from "../../layout/dock/docTree/row";
+import {canOpenMobileDocTreeBacklinks, updateMobileDocTreeReferenceCount} from "../../layout/dock/docTree/referenceCount";
+import {openMobileDocumentBacklinks} from "../util/openBacklinks";
 import {updateNotebookBreadcrumbIcon} from "../../protyle/breadcrumb/iconRefresh";
 import {getDocTreeItem, isEncryptedDocTreeItem, notebookTreeItem, partitionNotebookTree} from "../../layout/dock/docTree/rowData";
 import {DocTreeController, getActiveDocTreeController} from "../../layout/dock/docTree/DocTreeController";
@@ -45,6 +47,28 @@ export class MobileFiles extends Model {
     public element: HTMLElement;
     public docTree: DocTreeController;
     private scrollElement: HTMLElement;
+
+    public updateReferenceCount(id: string, count: number) {
+        this.element.querySelectorAll<HTMLElement>(`li[data-node-id="${CSS.escape(id)}"]`).forEach(row => {
+            const item = this.docTree.getItemFromElement(row);
+            if (!item) return;
+            if (item.file) item.file.count = count;
+            updateMobileDocTreeReferenceCount(row, count, canOpenMobileDocTreeBacklinks(item, id));
+        });
+    }
+
+    private handleReferenceCountClick(event: MouseEvent, target: HTMLElement, item?: IDocTreeItem) {
+        const button = target.closest<HTMLElement>('button[data-type="docTreeBacklinks"]');
+        if (!button) return false;
+        this.parentDocClick.cancel();
+        event.preventDefault();
+        event.stopPropagation();
+        const id = button.closest("li[data-tree-key]")?.getAttribute("data-node-id");
+        if (item && item.id === id && canOpenMobileDocTreeBacklinks(item, id)) {
+            void openMobileDocumentBacklinks(this.app, id, item.notebookId);
+        }
+        return true;
+    }
 
     public getSelectedItems(): {id: string, path: string, notebookId: string}[] {
         const controller = getActiveDocTreeController(this.scrollElement.parentElement) || this.docTree;
@@ -177,6 +201,7 @@ export class MobileFiles extends Model {
         filesElement.addEventListener("click", (event: MouseEvent & { target: HTMLElement }) => {
             let target = event.target as HTMLElement;
             const item = this.docTree.getItemFromElement(target);
+            if (this.handleReferenceCountClick(event, target, item)) return;
             if (item?.unavailable && item.kind === "notebook") {
                 this.parentDocClick.cancel();
                 event.preventDefault();
@@ -392,7 +417,7 @@ export class MobileFiles extends Model {
 
             const touch = event.touches[0];
             const target = touch.target as HTMLElement;
-            if (this.pinnedDocs.element.contains(target)) return;
+            if (this.pinnedDocs.element.contains(target) || target.closest('button[data-type="docTreeBacklinks"]')) return;
             const liElement = target.closest(".b3-list-item") as HTMLElement;
             if (!liElement) return;
 

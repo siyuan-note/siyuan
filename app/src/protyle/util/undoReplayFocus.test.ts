@@ -283,6 +283,7 @@ test("undo replay restores recorded carets across paragraphs, table cells and em
     const methods = tableClass.members.filter(member => methodNames.includes(getNameOfDeclaration(member)?.getText(tableSource)));
     assert.equal(methods.length, methodNames.length);
     const source = compile(`class TableCutControl {${methods.map(method => method.getText(tableSource)).join("\n")}}`) +
+        extract("tableControl.ts", ["isMenuInput"]) +
         extract("tableCellRich.ts", ["clearTableCellContent"]) +
         compile(readFileSync(path.join(__dirname, "hasClosest.ts"), "utf8")) +
         moduleSource("longTextWrap.ts", ["unwrapLongTextRuns"]) +

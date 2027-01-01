@@ -229,19 +229,76 @@ func TestNormalSessionRejectsCardReviewedInAnotherSession(t *testing.T) {
 	}
 }
 
+func TestStudyCandidatesMatchEligibleCards(t *testing.T) {
+	ctx := context.Background()
+	store := newGenerationTestStore(t, ctx)
+	defer store.Close()
+	const now int64 = 1786449600000
+	setupQueryFixtures(t, ctx, store, now)
+	p := store.Projection()
+	for _, mode := range []string{"normal", "reinforcement"} {
+		options := CardSearchOptions{Now: now, ForStudy: true, IncludeSuspended: mode == "reinforcement", IncludeBuried: mode == "reinforcement"}
+		cards, err := p.SearchCards(ctx, nil, options)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var want []studyCandidate
+		for _, item := range cards {
+			card, state := item.Card, item.ReviewState
+			if mode == "normal" && state.Due > now {
+				continue
+			}
+			want = append(want, studyCandidate{cardID: card.ID, sourceID: card.SourceID, createdAt: card.CreatedAt, state: state.State,
+				due: state.Due, stateRevisionID: state.StateRevisionID, difficulty: state.Difficulty, lapses: state.Lapses,
+				priority: item.EffectivePriority, presetID: item.EffectivePresetID})
+		}
+		got, err := p.studyCandidates(ctx, nil, options, nil, mode)
+		if err != nil || len(want) == 0 || !slices.Equal(got, want) {
+			t.Fatalf("%s: got %+v, want %+v, err %v", mode, got, want, err)
+		}
+	}
+}
+
+func TestStudyCandidatesWithDeckAndCardConflicts(t *testing.T) {
+	ctx := context.Background()
+	store := newGenerationTestStore(t, ctx)
+	defer store.Close()
+	const now int64 = 1786449600000
+	setupQueryFixtures(t, ctx, store, now)
+	p := store.Projection()
+	for _, item := range []struct {
+		kind EntityType
+		id   string
+		want int
+	}{
+		{EntityReviewSet, "review-set-query", 1},
+		{EntityCard, "card-query-1", 0},
+	} {
+		if _, err := p.db.ExecContext(ctx, `INSERT INTO entity_conflicts
+            (entity_type,entity_id,revision_id,selected_revision_id,detected_at) VALUES (?,?, 'other','current',?)`,
+			item.kind, item.id, now); err != nil {
+			t.Fatal(err)
+		}
+		got, err := p.studyCandidates(ctx, nil, CardSearchOptions{ForStudy: true, Now: now}, nil, "normal")
+		if err != nil || len(got) != item.want || len(got) > 0 && got[0].cardID != "card-query-1" {
+			t.Fatalf("%s conflict: %+v, %v", item.kind, got, err)
+		}
+	}
+}
+
 func TestReviewSetQueueOrdersAreStable(t *testing.T) {
-	fixtures := []CardSearchResult{
-		{Card: Card{ID: "card-a", CreatedAt: 30}, ReviewState: ReviewState{ReviewStateSnapshot: ReviewStateSnapshot{Due: 10}}, EffectivePriority: "retaining"},
-		{Card: Card{ID: "card-b", CreatedAt: 10}, ReviewState: ReviewState{ReviewStateSnapshot: ReviewStateSnapshot{Due: 30}}, EffectivePriority: "exam"},
-		{Card: Card{ID: "card-c", CreatedAt: 20}, ReviewState: ReviewState{ReviewStateSnapshot: ReviewStateSnapshot{Due: 20}}, EffectivePriority: "learning"},
+	fixtures := []studyCandidate{
+		{cardID: "card-a", createdAt: 30, due: 10, priority: "retaining"},
+		{cardID: "card-b", createdAt: 10, due: 30, priority: "exam"},
+		{cardID: "card-c", createdAt: 20, due: 20, priority: "learning"},
 	}
 	assertOrder := func(mode string, expected []string) {
 		t.Helper()
-		results := append([]CardSearchResult(nil), fixtures...)
+		results := append([]studyCandidate(nil), fixtures...)
 		sortStudyQueue(results, ReviewSetOrder{Mode: mode}, "stable-seed", true)
 		actual := make([]string, len(results))
 		for index := range results {
-			actual[index] = results[index].Card.ID
+			actual[index] = results[index].cardID
 		}
 		for index := range expected {
 			if actual[index] != expected[index] {
@@ -252,12 +309,12 @@ func TestReviewSetQueueOrdersAreStable(t *testing.T) {
 	assertOrder(ReviewSetOrderPriorityDue, []string{"card-b", "card-c", "card-a"})
 	assertOrder(ReviewSetOrderDue, []string{"card-a", "card-c", "card-b"})
 	assertOrder(ReviewSetOrderAdded, []string{"card-b", "card-c", "card-a"})
-	randomFirst := append([]CardSearchResult(nil), fixtures...)
-	randomSecond := append([]CardSearchResult(nil), fixtures...)
+	randomFirst := append([]studyCandidate(nil), fixtures...)
+	randomSecond := append([]studyCandidate(nil), fixtures...)
 	sortStudyQueue(randomFirst, ReviewSetOrder{Mode: ReviewSetOrderRandom}, "stable-seed", true)
 	sortStudyQueue(randomSecond, ReviewSetOrder{Mode: ReviewSetOrderRandom}, "stable-seed", true)
 	for index := range randomFirst {
-		if randomFirst[index].Card.ID != randomSecond[index].Card.ID {
+		if randomFirst[index].cardID != randomSecond[index].cardID {
 			t.Fatalf("random review set order changed for the same seed: first=%v second=%v", randomFirst, randomSecond)
 		}
 	}
@@ -267,11 +324,10 @@ func TestReviewSetQueueOrdersAreStable(t *testing.T) {
 }
 
 func TestDefaultSpacedReviewQueueRanksStatesBeforeDue(t *testing.T) {
-	card := func(id, state, priority string, due, createdAt int64) CardSearchResult {
-		return CardSearchResult{Card: Card{ID: id, CreatedAt: createdAt}, EffectivePriority: priority,
-			ReviewState: ReviewState{ReviewStateSnapshot: ReviewStateSnapshot{State: state, Due: due}}}
+	card := func(id, state, priority string, due, createdAt int64) studyCandidate {
+		return studyCandidate{cardID: id, createdAt: createdAt, priority: priority, state: state, due: due}
 	}
-	fixtures := []CardSearchResult{
+	fixtures := []studyCandidate{
 		card("legacy-new-b", "new", "", 0, 2),
 		card("review", "review", "", 10, 3),
 		card("learning", "learning", "", 20, 4),
@@ -299,14 +355,14 @@ func TestDefaultSpacedReviewQueueRanksStatesBeforeDue(t *testing.T) {
 			sortStudyQueue(queue, ReviewSetOrder{Mode: test.mode}, "stable-seed", test.spaced)
 			got := make([]string, len(queue))
 			for index, item := range queue {
-				got[index] = item.Card.ID
+				got[index] = item.cardID
 			}
 			if !slices.Equal(got, test.want) {
 				t.Fatalf("got %v, want %v", got, test.want)
 			}
 			if test.mode == ReviewSetOrderPriorityDue && test.spaced {
 				picked := limitStudyQueue(queue, 2, 1)
-				if len(picked) != 3 || picked[1].Card.ID != "relearning" {
+				if len(picked) != 3 || picked[1].cardID != "relearning" {
 					t.Fatalf("old-card quota did not go to a due learning card: %+v", picked)
 				}
 			}

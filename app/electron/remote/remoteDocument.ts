@@ -1,5 +1,6 @@
 // 远端内核文档的内联脚本识别与内容安全策略：从内核返回的 HTML 里取出事件处理器与内联脚本，
 // 再用它们的散列生成 CSP，使未经授权的内联脚本无法执行。
+import {normalizeIframeOrigins} from "./iframeOrigins";
 import * as crypto from "node:crypto";
 
 type HTMLAttribute = {name: string; value?: string};
@@ -152,7 +153,8 @@ const getRemoteDocumentInlineScriptSources = (html: string): RemoteDocumentInlin
 };
 
 const createRemoteDocumentContentSecurityPolicy = (html: string, origin: string,
-    extensionScriptNonce?: string, trustRemoteJSEmbeds = false): string => {
+    extensionScriptNonce?: string, trustRemoteJSEmbeds = false, iframeOrigins: string[] = []): string => {
+    const frames = normalizeIframeOrigins(iframeOrigins, origin);
     const {inlineScripts} = getRemoteDocumentInlineScriptSources(html);
     const hashes = [...new Set(inlineScripts.map((source) =>
         "'sha256-" + crypto.createHash("sha256").update(source, "utf8").digest("base64") + "'"))];
@@ -172,7 +174,7 @@ const createRemoteDocumentContentSecurityPolicy = (html: string, origin: string,
     return [
         "base-uri " + new URL("/", origin).href,
         "child-src 'none'",
-        "frame-src 'none'",
+        "frame-src " + (frames.join(" ") || "'none'"),
         "object-src 'none'",
         "script-src " + scriptSources.join(" "),
         "script-src-attr 'none'",

@@ -1,4 +1,12 @@
 {
+	"tagReference": "Референца преко ознаке",
+	"skipExitSyncTip": "Ако прескочите синхронизацију, несинхронизоване измене ће остати само на овом уређају",
+	"flashcardBatchRemoveSources": "Уклони изворе",
+	"flashcardBatchPurgeSources": "Трајно избриши изворе",
+	"flashcardBatchRemoveSourcesTip": "Уклањањем извора (${sources}) све њихове картице (${cards}), укључујући неизабране, искључују се из понављања. При враћању извора остају распореди и записи понављања (${reviews})",
+	"flashcardBatchPurgeSourcesTip": "Трајно избрисати изворе (${sources}), све њихове картице (${cards}), укључујући неизабране, распореде и записе понављања (${reviews})? Белешке, дневници синхронизације и резервне копије остају. Ова радња се не може опозвати",
+	"remoteIframeOrigins": "Дозвољени сајтови за iframe",
+	"remoteIframeOriginsTip": "Унесите спољне HTTPS адресе без путање, одвојене зарезима. При отварању белешке сајтови могу добити вашу IP адресу. Оставите празно да блокирате све",
 	"flashcardPurgeSource": "Трајно избриши извор",
 	"flashcardPurgeSourceTip": "Извор, све његове картице (${cards}), њихови распореди и записи о понављању (${reviews}) биће трајно избрисани. Белешка, евиденције синхронизације и резервне копије биће сачуване. Ова радња се не може опозвати",
 	"flashcardCleanupNoReviewState": "Недостаје стање понављања",
@@ -809,7 +817,6 @@
 	"docTreeBatchSize": "Broj dokumenata koji se učitavaju odjednom",
 	"docTreeBatchSizeTip": "Broj dokumenata učitanih odjednom; nastavite da pomerate prikaz da biste pregledali sve dokumente",
 	"skipExitSync": "Прескочи синхронизацију и изађи",
-	"skipExitSyncConfirm": "Синхронизација није завршена. Прескочити је и изаћи? Несинхронизоване измене остаће сачуване на овом уређају",
 	"automationCollectionReference": "Циљ референце",
 	"automationCollectionReferenceTip": "Налепите ID блока или везу ка блоку; референце у садржају се групишу по правилима повратних веза; документ обухвата своје блокове садржаја, без поддокумената",
 	"newItemTemplateOpenAfterCreate": "Отвори ставку након креирања",
@@ -4160,7 +4167,7 @@
 		"153": "Preuzeto fajlova %d, delova %d, bajtova %s",
 		"154": "Oblak može da čuva najviše 12 snimaka",
 		"155": "Direktorijum za sinhronizaciju u oblaku je vraćen na [main]",
-		"156": "Provera lozinke za zaključan ekran nije uspela, osvežite ili ponovo otvorite <button type=\"button\" class=\"b3-button b3-button--white\" onclick=\"window.location.reload()\">osvežite</button>",
+		"156": "Provera lozinke za zaključan ekran nije uspela, osvežite ili ponovo otvorite <button type=\"button\" class=\"b3-button b3-button--white\" data-type=\"reload-window\">osvežite</button>",
 		"157": "Ključ nije prepoznat, proverite da li je kopiran ispravno",
 		"158": "Indeksiranje riznice podataka, obilazak podataka %s",
 		"159": "Indeksiranje riznice podataka, učitavanje najnovijeg fajla %v/%v",
@@ -4515,6 +4522,7 @@
 		"509": "Provera zapisa o datotekama iz ranijih verzija %v/%v",
 		"510": "Provera podataka za sinhronizaciju nije uspela",
 		"511": "Previše zahteva. Pokušajte ponovo kasnije ili smanjite broj istovremenih zahteva",
-		"512": "Датотеке свеске су промењене током провере картица. Покушајте поново"
+		"512": "Датотеке свеске су промењене током провере картица. Покушајте поново",
+		"513": "Неке старије верзије нису могле да се сачувају у локалној историји јер недостају подаци у облаку"
 	}
 }

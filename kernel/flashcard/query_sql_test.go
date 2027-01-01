@@ -398,7 +398,7 @@ func TestReviewSetCombinesDynamicMembersIncludesAndExclusions(t *testing.T) {
 	page, err = store.Projection().ReviewSetCardPageWithQuery(ctx, "review-set-query", &filter, CardSearchOptions{
 		Now: now, IncludeInactive: true, IncludeSuspended: true, IncludeBuried: true, Limit: 1, Offset: 1,
 	})
-	if err != nil || page.Total != 2 || len(page.CardIDs) != 1 || page.CardIDs[0] != "card-query-5" {
+	if err != nil || page.Total != 2 || page.CardTotal != nil || len(page.CardIDs) != 1 || page.CardIDs[0] != "card-query-5" {
 		t.Fatalf("review set filter was not applied before pagination: page=%+v err=%v", page, err)
 	}
 	if _, err = store.SetReviewSetMemberships(ctx, SetReviewSetMembershipsRequest{
@@ -411,14 +411,16 @@ func TestReviewSetCombinesDynamicMembersIncludesAndExclusions(t *testing.T) {
 		Now: now, IncludeInactive: true, IncludeSuspended: true, IncludeBuried: true, IncludePaused: true,
 		GroupBySource: true, Limit: 1,
 	})
-	if err != nil || page.Total != 2 || len(page.CardIDs) != 1 || page.CardIDs[0] != "card-query-2" {
+	if err != nil || page.Total != 2 || page.CardTotal == nil || *page.CardTotal != 4 ||
+		len(page.CardIDs) != 1 || page.CardIDs[0] != "card-query-2" {
 		t.Fatalf("review set did not paginate complete source groups: page=%+v err=%v", page, err)
 	}
 	page, err = store.Projection().ReviewSetCardPage(ctx, "review-set-query", CardSearchOptions{
 		Now: now, IncludeInactive: true, IncludeSuspended: true, IncludeBuried: true, IncludePaused: true,
 		GroupBySource: true, ReturnCards: true, Limit: 1, Offset: 1,
 	})
-	if err != nil || page.Total != 2 || len(page.CardIDs) != 3 || len(page.Cards) != 3 {
+	if err != nil || page.Total != 2 || page.CardTotal == nil || *page.CardTotal != 4 ||
+		len(page.CardIDs) != 3 || len(page.Cards) != 3 {
 		t.Fatalf("review set split a source group across pages: page=%+v err=%v", page, err)
 	}
 	for index, cardID := range page.CardIDs {
@@ -557,6 +559,27 @@ func TestReviewSetSummariesSkipConflictedSetsUntilResolved(t *testing.T) {
 	if _, err = store.StartStudySession(ctx, StudyQueueRequest{OperationID: "blocked-study", SessionID: "blocked",
 		ReviewSetID: set.ID, Now: now}); !errors.Is(err, errReviewSetConflict) {
 		t.Fatalf("expected conflicted study to be blocked: %v", err)
+	}
+	// 多选时冲突卡包的独有卡片不能混进来，也不能妨碍正常卡包复习。
+	request := StudyQueueRequest{OperationID: "mixed", SessionID: "mixed", ReviewSetIDs: ids, Now: now,
+		ReviewMode: "reinforcement", ReinforcementLimit: 10, IncludeBuried: true}
+	mixed, err := store.StartStudySession(ctx, request)
+	if err != nil || len(mixed.SessionCards) != 2 || !slices.Equal(mixed.Session.ReviewSetIDs, ids) {
+		t.Fatalf("mixed review: %+v, %v", mixed.SessionCards, err)
+	}
+	for _, card := range mixed.SessionCards {
+		if card.CardID != "card-query-3" && card.CardID != "card-query-4" {
+			t.Fatalf("card available only through conflicted set: %s", card.CardID)
+		}
+	}
+	request.OperationID, request.SessionID = "only-conflict", "only-conflict"
+	request.ReviewSetIDs = ids[:1]
+	if _, err = store.StartStudySession(ctx, request); !errors.Is(err, errReviewSetConflict) {
+		t.Fatalf("selection with no healthy set: %v", err)
+	}
+	request.ReviewSetIDs = append(ids, "missing-set")
+	if _, err = store.StartStudySession(ctx, request); !errors.Is(err, ErrReviewSetNotFound) {
+		t.Fatalf("missing set silently accepted: %v", err)
 	}
 	groups, err := projection.ListEntityConflicts(ctx, 1, set.ID)
 	if err != nil || len(groups) != 1 || groups[0].EntityID != set.ID || len(groups[0].Revisions) != 2 {

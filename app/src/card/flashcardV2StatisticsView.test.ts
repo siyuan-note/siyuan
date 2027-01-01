@@ -12,10 +12,41 @@ Object.defineProperty(globalThis, "window", {value: {siyuan: {languages: {
 }}}});
 
 test("statistics time buckets use local midnight and the start of the local week or month", () => {
-    const time = Date.UTC(2026, 10, 30, 21);
-    assert.equal(statisticsBucketStart(time, "day", 480), Date.UTC(2026, 10, 30, 16));
-    assert.equal(statisticsBucketStart(time, "week", 480), Date.UTC(2026, 10, 29, 16));
-    assert.equal(statisticsBucketStart(time, "month", 480), Date.UTC(2026, 10, 30, 16));
+    const time = new Date(2026, 11, 1, 5).getTime();
+    assert.equal(statisticsBucketStart(time, "day"), Date.UTC(2026, 11, 1));
+    assert.equal(statisticsBucketStart(time, "week"), Date.UTC(2026, 10, 30));
+    assert.equal(statisticsBucketStart(time, "month"), Date.UTC(2026, 11, 1));
+});
+
+const midnight = (year: number, month: number, day: number) => new Date(year, month - 1, day).getTime();
+
+test("calendar uses whole local dates and can show a custom week older than the trend window", () => {
+    const today = new Date(2026, 11, 31, 12).getTime();
+    const first = {start: midnight(2026, 1, 1), reviews: 2};
+    const stats = {from: first.start, to: midnight(2027, 1, 1), dashboard: {studyDays: [first]}} as FlashcardV2StatisticsResult;
+    const options = {section: "calendar", bucket: "month", today} as IStatisticsViewOptions;
+    assert.deepEqual(statisticsCharts(stats, options).charts[0].calendar, {
+        start: "2026-01-01", end: "2026-12-31", data: [["2026-01-01", 2]],
+    });
+    const old = {from: midnight(2021, 3, 12), to: midnight(2021, 3, 19), dashboard: {studyDays: [first]},
+        series: [{start: midnight(2021, 3, 12), reviews: 1}, {start: midnight(2021, 3, 18), reviews: 3}]} as FlashcardV2StatisticsResult;
+    const charts = statisticsCharts(old, {...options, bucket: "day"}).charts;
+    assert.deepEqual(charts[0].calendar.data, [["2021-03-12", 1], ["2021-03-18", 3]]);
+    assert.deepEqual(charts[1].series[0].data, [1, 0, 0, 0, 0, 0, 3]);
+});
+
+test("retention totals use weighted interval samples and creation dates include empty months", () => {
+    const stats = {from: 0, to: midnight(2026, 4, 1), history: {trueRetention: 0.9, retentionReviews: 100},
+        dashboard: {created: [{start: midnight(2026, 1, 1), cards: 1}, {start: midnight(2026, 3, 1), cards: 2}],
+            retention: [{minDays: 1, maxDays: 1, reviews: 1, passed: 0},
+                {minDays: 2, maxDays: 3, reviews: 3, passed: 3}]}} as FlashcardV2StatisticsResult;
+    const options = {section: "retention", bucket: "month", today: midnight(2026, 4, 1)} as IStatisticsViewOptions;
+    const view = statisticsCharts(stats, options);
+    const percent = (0.75).toLocaleString(undefined, {style: "percent"});
+    assert.ok(view.details.includes(`<td>4</td>\n<td>${percent}</td></tr></tfoot>`));
+    assert.deepEqual(view.charts[2].series[0].data, [1, 0, 2]);
+    stats.dashboard.retention = [];
+    assert.match(statisticsCharts(stats, options).details, /<tfoot>.*<td>0<\/td>\s*<td>—<\/td>/);
 });
 
 test("distribution trimming preserves zero bins and removes the same count from each tail", () => {
@@ -45,7 +76,7 @@ test("the forecast window is independent of history and only stacks prior-day ov
     const today = Date.UTC(2026, 10, 30);
     const stats = {from: today - 7 * 86400000, to: today, futureDue: Array.from({length: 90}, (_, i) =>
         ({start: today + i * 86400000, cards: 3})), dashboard: {pastDue: 4}} as FlashcardV2StatisticsResult;
-    const options = {section: "forecast", forecastDays: 30, offsetMinutes: 0, today} as IStatisticsViewOptions;
+    const options = {section: "forecast", forecastDays: 30, bucket: "day", today} as IStatisticsViewOptions;
     const chart = statisticsCharts(stats, options).charts[0];
     assert.equal(chart.labels.length, 30);
     assert.deepEqual(chart.series[0].data.slice(0, 2), [3, 3]);

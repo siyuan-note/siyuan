@@ -9,16 +9,15 @@ import (
 	"github.com/siyuan-note/siyuan/kernel/model"
 )
 
-func bookmarkContracts(values *model.Bookmarks, forReader bool) []*apicontract.Bookmark {
+func bookmarkContracts(values *model.Bookmarks, reader *searchReader) []*apicontract.Bookmark {
 	if values == nil || *values == nil {
 		return nil
 	}
 	result := make([]*apicontract.Bookmark, len(*values))
 	for i, value := range *values {
 		if value != nil {
-			blocks := searchBlockContracts(value.Blocks)
-			if forReader {
-				blocks = searchReaderBlockContracts(value.Blocks)
+			blocks := searchBlockContractsWithReader(value.Blocks, reader)
+			if reader != nil {
 				// markdown 与 fcontent 由 SQL 索引生成，可能带出行级备注，读者只读取渲染后的 content
 				for _, block := range blocks {
 					if nil != block {

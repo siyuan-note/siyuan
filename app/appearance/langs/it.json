@@ -1,4 +1,12 @@
 {
+	"tagReference": "Riferimento tramite tag",
+	"skipExitSyncTip": "Se salti la sincronizzazione, le modifiche non sincronizzate rimarranno solo su questo dispositivo",
+	"flashcardBatchRemoveSources": "Rimuovi fonti",
+	"flashcardBatchPurgeSources": "Elimina definitivamente le fonti",
+	"flashcardBatchRemoveSourcesTip": "Rimuovendo le fonti (${sources}), tutte le relative carte (${cards}), anche quelle non selezionate, saranno escluse dal ripasso. Il ripristino conserva la pianificazione e i dati di ripasso (${reviews})",
+	"flashcardBatchPurgeSourcesTip": "Eliminare definitivamente le fonti (${sources}), tutte le carte associate (${cards}), anche quelle non selezionate, la pianificazione e i dati di ripasso (${reviews})? Note, registri di sincronizzazione e backup saranno conservati. L’operazione è irreversibile",
+	"remoteIframeOrigins": "Siti consentiti negli iframe",
+	"remoteIframeOriginsTip": "Inserisci indirizzi HTTPS esterni senza percorso, separati da virgole. Questi siti possono ricevere il tuo indirizzo IP quando apri una nota. Lascia vuoto per bloccarli tutti",
 	"flashcardPurgeSource": "Elimina definitivamente la fonte",
 	"flashcardPurgeSourceTip": "La fonte, tutte le sue schede (${cards}), le relative pianificazioni e le registrazioni dei ripassi (${reviews}) verranno eliminate definitivamente. La nota, i registri di sincronizzazione e i backup verranno conservati. L’operazione è irreversibile",
 	"flashcardCleanupNoReviewState": "Stato di ripasso mancante",
@@ -809,7 +817,6 @@
 	"docTreeBatchSize": "Dimensione del lotto nell'albero dei documenti",
 	"docTreeBatchSizeTip": "Numero di documenti caricati alla volta; continua a scorrere per visualizzare tutti i documenti",
 	"skipExitSync": "Salta la sincronizzazione ed esci",
-	"skipExitSyncConfirm": "La sincronizzazione non è terminata. Saltarla e uscire? Le modifiche non sincronizzate rimarranno salvate su questo dispositivo",
 	"automationCollectionReference": "Destinazione del riferimento",
 	"automationCollectionReferenceTip": "Incolla un ID di blocco o un collegamento al blocco; i riferimenti nel corpo vengono raggruppati secondo le regole dei collegamenti inversi; un documento include i suoi blocchi di contenuto, esclusi i documenti secondari",
 	"newItemTemplateOpenAfterCreate": "Apri l’elemento dopo la creazione",
@@ -4160,7 +4167,7 @@
 		"153": "File scaricati %d, blocchi %d, byte ricevuti %s",
 		"154": "Il cloud può supportare solo il backup fino a 12 snapshot",
 		"155": "La directory di sincronizzazione cloud è stata ripristinata a [principale]",
-		"156": "Autenticazione password di blocco schermo fallita, per favore aggiorna o riapri <button type=\"button\" class=\"b3-button b3-button--white\" onclick=\"window.location.reload()\">aggiorna</button>",
+		"156": "Autenticazione password di blocco schermo fallita, per favore aggiorna o riapri <button type=\"button\" class=\"b3-button b3-button--white\" data-type=\"reload-window\">aggiorna</button>",
 		"157": "La chiave non è riconosciuta, si prega di confermare che la stringa della chiave copiata sia corretta",
 		"158": "Indicizzazione del repository dati, elaborando dati %s",
 		"159": "Indicizzazione del repository dati, ottenendo il file più recente %v/%v",
@@ -4515,6 +4522,7 @@
 		"509": "Verifica dei record dei file delle versioni precedenti %v/%v",
 		"510": "Verifica dei dati di sincronizzazione non riuscita",
 		"511": "Troppe richieste. Riprova più tardi o riduci il numero di richieste simultanee",
-		"512": "I file del taccuino sono cambiati durante il controllo delle schede. Riprova"
+		"512": "I file del taccuino sono cambiati durante il controllo delle schede. Riprova",
+		"513": "Non è stato possibile salvare alcune versioni precedenti nella cronologia locale perché mancano dati nel cloud"
 	}
 }

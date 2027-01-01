@@ -12,6 +12,7 @@ import (
 	"github.com/siyuan-note/siyuan/kernel/av"
 	"github.com/siyuan-note/siyuan/kernel/model"
 	"github.com/siyuan-note/siyuan/kernel/templatehttp"
+	"github.com/siyuan-note/siyuan/kernel/util"
 )
 
 var runAttributeViewAutomation = contractHandler(apicontract.RunAttributeViewAutomation,
@@ -101,6 +102,39 @@ func runAttributeViewAutomationRows(c *gin.Context, request apicontract.RunAttri
 	}
 	return apicontract.Success(result)
 }
+
+var getAttributeViewCollectionScopes = contractHandler(apicontract.GetAttributeViewCollectionScopes,
+	func(c *gin.Context, request apicontract.AVBlockCollectionScopesRequest) apicontract.Response[[]apicontract.AVBlockCollectionScopeSummary] {
+		boxID := request.EncryptedNotebook
+		if boxID != "" {
+			if util.ValidateID(boxID) != nil || !model.IsEncryptedBox(boxID) {
+				return apicontract.Failure[[]apicontract.AVBlockCollectionScopeSummary](-1, "encrypted notebook is unavailable")
+			}
+			if err := holdEncryptedBoxRequest(c, boxID); err != nil {
+				return apicontract.Failure[[]apicontract.AVBlockCollectionScopeSummary](-1, err.Error())
+			}
+		}
+		index, err := av.BlockCollectionIndexInBox(boxID)
+		if err != nil {
+			return apicontract.Failure[[]apicontract.AVBlockCollectionScopeSummary](-1, "failed to read complete collection scopes")
+		}
+		result := make([]apicontract.AVBlockCollectionScopeSummary, 0)
+		for id, scopes := range index.Scopes() {
+			result = append(result, apicontract.AVBlockCollectionScopeSummary{
+				AvID: id,
+				Scopes: avContractSlice(scopes, func(scope *av.AutomationBlockSource) *apicontract.AVBlockCollectionScope {
+					if scope == nil {
+						return nil
+					}
+					return &apicontract.AVBlockCollectionScope{
+						NotebookIDs: scope.NotebookIDs, DocumentIDs: scope.DocumentIDs,
+						DocumentDepth: scope.DocumentDepth, IncludeSelectedDocuments: scope.IncludeSelectedDocuments,
+					}
+				}),
+			})
+		}
+		return apicontract.Success(result)
+	})
 
 var previewAttributeViewCollection = contractHandler(apicontract.PreviewAttributeViewCollection,
 	func(c *gin.Context, request apicontract.AVBlockCollectionPreviewRequest) apicontract.Response[*apicontract.AVBlockCollectionPreview] {

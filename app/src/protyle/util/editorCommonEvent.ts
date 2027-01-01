@@ -3251,12 +3251,14 @@ export const dropEvent = (protyle: IProtyle, editorElement: HTMLElement) => {
         hideDragTip();
         window.siyuan.dragTitle = "";
     });
-    // Fallback: document-level cleanup in case dragend doesn't bubble
-    document.addEventListener("dragend", () => {
+    // 拖拽可能在编辑器外结束，销毁时也要解除尚未触发的文档监听。
+    const onDocumentDragEnd = () => {
         clearKanbanGroupDragover();
         kanbanGroupDragHeight = "";
         clearBlockDragoverTarget(document);
-    }, {once: true});
+    };
+    document.addEventListener("dragend", onDocumentDragEnd, {once: true});
+    return () => document.removeEventListener("dragend", onDocumentDragEnd);
 };
 
 const highlightByLevel = (editorElement: HTMLElement, liElement: HTMLElement) => {

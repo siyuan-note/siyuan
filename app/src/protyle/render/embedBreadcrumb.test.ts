@@ -72,15 +72,21 @@ test("SQL and JS embed rendering use global preferences and per-result document 
         editor.embedBlockBreadcrumbParentPath = global;
         for (const [value, content] of [null, "false", "true"].flatMap(value =>
             ["select 1", "//!js\nreturn ['block'];"].map(content => [value, content] as const))) {
-            const attributes = new Map<string, string>([["data-type", "NodeBlockQueryEmbed"], ["data-content", content]]);
+            const attributes = new Map<string, string>([["data-type", "NodeBlockQueryEmbed"], ["data-content", content], ["data-node-id", "embed"]]);
             if (value) attributes.set(attribute, value);
             const item = {
+                matches: () => true,
                 getAttribute: (name: string) => attributes.get(name) ?? null,
                 setAttribute: (name: string, value: string) => attributes.set(name, value),
                 closest: (): null => null, querySelector: (): null => null, querySelectorAll: (): Element[] => [],
                 firstElementChild: {insertAdjacentHTML: noop}, style: {},
             };
             breadcrumbs.length = 0;
+            const before = requests.length;
+            api.blockRender({block: {rootID: "host"}}, {...item, matches: () => false});
+            await new Promise(setImmediate);
+            assert.equal(requests.length, before);
+            assert.equal(attributes.has("data-render"), false);
             api.blockRender({block: {rootID: "host"}}, item);
             await new Promise(setImmediate);
             assert.equal(requests.at(-1).breadcrumb, true);

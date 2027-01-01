@@ -44,8 +44,16 @@ func TestRemoveUnusedAttributeView(t *testing.T) {
 	sql.InitHistoryDatabase(true)
 	t.Cleanup(sql.CloseDatabase)
 	const id = "20260913000000-unused1"
-	if err := av.SaveAttributeView(av.NewAttributeView(id)); err != nil {
+	view := av.NewAttributeView(id)
+	view.Automations = &av.AutomationConfig{Spec: 5, Rules: []*av.AutomationRule{{
+		ID: ast.NewNodeID(), Enabled: true, Trigger: "block", BlockSource: &av.AutomationBlockSource{NotebookIDs: []string{fixture.box.ID}},
+	}}}
+	if err := av.SaveAttributeView(view); err != nil {
 		t.Fatal(err)
+	}
+	index, err := av.BlockCollectionIndexInBox("")
+	if err != nil || index.Empty() {
+		t.Fatal("enabled rule missing before cleanup", err)
 	}
 	source := filepath.Join(util.DataDir, "storage", "av", id+".json")
 	original, err := os.ReadFile(source)
@@ -99,6 +107,10 @@ func TestRemoveUnusedAttributeView(t *testing.T) {
 	if GlobalUndoLog.Peek(tree.ID) != nil {
 		t.Fatal("database cleanup left stale undo history")
 	}
+	index, err = av.BlockCollectionIndexInBox("")
+	if err != nil || !index.Empty() {
+		t.Fatal("deleted database remains in collection scopes", err)
+	}
 	if _, err = os.Stat(source); !os.IsNotExist(err) {
 		t.Fatalf("unused database remains: %v", err)
 	}
@@ -112,8 +124,12 @@ func TestRemoveUnusedAttributeView(t *testing.T) {
 	if err = RemoveUnusedAttributeView(id); err == nil {
 		t.Fatal("missing database was accepted")
 	}
-	if err = av.SaveAttributeView(av.NewAttributeView(id)); err != nil {
+	if err = av.SaveAttributeView(view); err != nil {
 		t.Fatal(err)
+	}
+	index, err = av.BlockCollectionIndexInBox("")
+	if err != nil || index.Empty() {
+		t.Fatal("resaved database missing from collection scopes", err)
 	}
 	GlobalUndoLog.Record(history)
 	if removed, removeErr := RemoveUnusedAttributeViews(); removeErr != nil || len(removed) != 1 {
@@ -121,6 +137,10 @@ func TestRemoveUnusedAttributeView(t *testing.T) {
 	}
 	if GlobalUndoLog.Peek(tree.ID) != nil {
 		t.Fatal("batch database cleanup left stale undo history")
+	}
+	index, err = av.BlockCollectionIndexInBox("")
+	if err != nil || !index.Empty() {
+		t.Fatal("batch-deleted database remains in collection scopes", err)
 	}
 	// 笔记本级数据库不参与全局清理。
 	encryptedPath := filepath.Join(util.DataDir, fixture.box.ID, "storage", "av", id+".json")

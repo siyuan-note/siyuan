@@ -1,3 +1,4 @@
+import * as imageLoading from "./imageLoading";
 import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {join} from "node:path";
@@ -26,7 +27,7 @@ for (const {mobile, related} of [false, true].flatMap(mobile =>
         });
         const block = document.createElement("div");
         block.innerHTML = `<span data-type="av-search"> Alpha </span>
-<div class="av__body" data-group-id="first"><div class="av__cell"><img class="av__cellassetimg" src="assets/first.png"></div></div>
+<div class="av__body" data-group-id="first"><div class="av__cell"><img class="av__cellassetimg" data-av-src="assets/first.png?style=thumb"></div></div>
 <div class="av__body" data-group-id="second"><div class="av__cell"><img class="av__cellassetimg" src="assets/second.png"></div></div>`;
         block.setAttribute("data-av-id", "av");
         block.setAttribute("data-type", "NodeAttributeView");
@@ -64,7 +65,7 @@ for (const {mobile, related} of [false, true].flatMap(mobile =>
             readonly element = document.createElement("div");
         }
         const dependencies = new Proxy({
-            ...host,
+            ...host, ...imageLoading,
             Constants: {CUSTOM_SY_AV_VIEW: "custom-sy-av-view"}, Menu, MenuItem,
             isMobile: () => mobile,
             hasClosestByClassName: (element: DOMElement, name: string) => element.closest("." + name),
@@ -73,7 +74,7 @@ for (const {mobile, related} of [false, true].flatMap(mobile =>
             removeCompressURL: (src: string) => src,
             getAVBatchEditMode: () => "replace",
             genCellValueByElement: (type: TAVCol, cell: DOMElement): IAVCellValue => ({type,
-                mAsset: [{type: "image", name: "", content: cell.querySelector("img").getAttribute("src")}],
+                mAsset: [{type: "image", name: "", content: imageLoading.getAVImageOriginal(cell.querySelector("img") as unknown as Element)}],
             }),
             isBrowserRenderableImagePath: () => true,
             openMenu: (): unknown[] => [],
@@ -95,18 +96,19 @@ for (const {mobile, related} of [false, true].flatMap(mobile =>
         const panel = load<typeof import("./panels/asset")>(sources.panel, {"../asset": asset});
         for (const cell of block.querySelectorAll(".av__cell")) {
             const image = cell.querySelector("img");
+            const original = cell.closest(".av__body").dataset.groupId === "first" ? "assets/first.png" : "assets/second.png";
             const event = {target: image, preventDefault() {}, stopPropagation() {}};
             const protyle = {app: {}, disabled: false} as IProtyle;
             assert.equal(action.avClick(protyle, event as unknown as MouseEvent & {target: HTMLElement}), true);
             asset.editAssetItem({protyle, blockElement: block as unknown as Element,
-                cellElements: [cell as unknown as HTMLElement], content: image.getAttribute("src"),
+                cellElements: [cell as unknown as HTMLElement], content: original,
                 type: "image", name: "", index: 0, rect: cell.getBoundingClientRect() as DOMRect});
-            assert.equal(assetMenuPaths.at(-1), image.getAttribute("src"));
+            assert.equal(assetMenuPaths.at(-1), original);
             const menuPreview = items.get("cardPreview").click;
             menuPreview();
             const target = document.createElement("span");
             target.dataset.type = "image";
-            target.dataset.content = image.getAttribute("src");
+            target.dataset.content = original;
             const button = document.createElement("span");
             target.append(button);
             const context = {avID: "av", options: {protyle, blockElement: block, cellElements: [cell]}};
@@ -117,10 +119,10 @@ for (const {mobile, related} of [false, true].flatMap(mobile =>
             if (related) {
                 assert.deepEqual(previews, [], "related previews never request the entire target database");
                 assert.deepEqual(scopedPreviews.splice(0), Array.from({length: 3}, () => [
-                    ["assets/first.png", "assets/second.png"], image.getAttribute("src"),
+                    ["assets/first.png", "assets/second.png"], original,
                 ]));
             } else {
-                assert.deepEqual(previews.splice(0), Array.from({length: 3}, () => [image.getAttribute("src"),
+                assert.deepEqual(previews.splice(0), Array.from({length: 3}, () => [original,
                     "av", "carrier", "view", "Alpha", cell.closest(".av__body").dataset.groupId]));
                 assert.deepEqual(scopedPreviews, []);
             }

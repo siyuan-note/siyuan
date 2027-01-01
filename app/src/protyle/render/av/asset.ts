@@ -1,3 +1,4 @@
+import {getAVImageAttributes, getAVImageOriginal} from "./imageLoading";
 import {isTableLikeView} from "./viewType";
 import {Menu} from "../../../plugin/Menu";
 import {transaction} from "../../wysiwyg/transaction";
@@ -24,7 +25,7 @@ import {
     updateCellsValue
 } from "./cell";
 import {writeText} from "../../util/compatibility";
-import {escapeAriaLabel, escapeAttr, escapeHtml, escapeHtmlTextAndAttr} from "../../../util/escape";
+import {escapeAriaLabel, escapeHtml, escapeHtmlTextAndAttr} from "../../../util/escape";
 import {renameAsset} from "../../../editor/rename";
 import dayjs from "dayjs";
 import {getColId} from "./col";
@@ -45,7 +46,7 @@ export const previewAVAssetImages = (currentSrc: string, blockElement: Element, 
     if (relationHost || (blockElement as HTMLElement).dataset?.avHost) {
         if (!relationHost || !blockElement.isConnected || !relationHost.active || !relationHost.available) return;
         previewImages(Array.from(blockElement.querySelectorAll<HTMLImageElement>(".av__cellassetimg"))
-            .map(image => image.getAttribute("src")), currentSrc);
+            .map(getAVImageOriginal), currentSrc);
         return;
     }
     previewAttrViewImages(currentSrc, blockElement.getAttribute("data-av-id"),
@@ -119,7 +120,7 @@ export const getAssetHTML = (cellElements: HTMLElement[]) => {
         let contentHTML;
         if (item.type === "image" && isBrowserRenderableImagePath(item.content)) {
             contentHTML = `<span data-type="openAssetItem" class="fn__flex-1 ariaLabel" aria-label="${escapeAriaLabel(item.content)}">
-    <img style="max-height: 180px;max-width: 360px;border-radius: var(--b3-border-radius);margin: 4px 0;" src="${escapeAttr(getCompressURL(item.content))}"/>
+    <img style="max-height: 180px;max-width: 360px;border-radius: var(--b3-border-radius);margin: 4px 0;" ${getAVImageAttributes(getCompressURL(item.content))}/>
 </span>`;
         } else {
             contentHTML = `<span data-type="openAssetItem" class="fn__ellipsis b3-menu__label ariaLabel" aria-label="${escapeAriaLabel(item.content)}" style="max-width: 360px">${escapeHtml(item.name || item.content)}</span>`;
@@ -312,7 +313,7 @@ export const updateAssetCell = (options: {
 
 export const showReadonlyAVAssetMenu = (asset: HTMLElement, block: Element, cell: HTMLElement, position: IPosition) => {
     const image = asset.tagName === "IMG";
-    const src = removeCompressURL(asset.getAttribute(image ? "src" : "data-url"));
+    const src = image ? getAVImageOriginal(asset) : asset.getAttribute("data-url");
     if (!src) {
         return;
     }

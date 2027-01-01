@@ -7,7 +7,7 @@ const sources = mobile => {
     const ts = require("../src/testSupport/typescript.mts");
     const {parse} = require("ifdef-loader/preprocessor");
     const root = path.join(__dirname, "../src/protyle/render/av");
-    return Object.fromEntries(["relatedView", "host", "action", "cell", "cellValue", "cellEditor", "asset", "blockAttr", "openMenuPanel", "panels/asset", "../../preview/image"].map(name => [name,
+    return Object.fromEntries(["relatedView", "host", "action", "cell", "cellValue", "cellEditor", "imageLoading", "asset", "blockAttr", "openMenuPanel", "panels/asset", "../../preview/image"].map(name => [name,
         ts.transpileModule(parse(readFileSync(path.join(root, name + ".ts"), "utf8"), {MOBILE: mobile, BROWSER: !mobile}), {
             compilerOptions: {target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS},
         }).outputText]));
@@ -136,7 +136,7 @@ const cases = async (compiled, mobile) => {
         ]}], editor, "source-carrier");
         api.syncRelatedAVViews(source);
         const host = source.querySelector("[data-av-host]");
-        host.innerHTML = '<div class="av__container"><div class="av__views"><span data-type="av-filter">Filter</span><span data-type="av-more">Settings</span><button data-type="set-page-size">Page size</button></div><div class="av__scroll"><div class="av__body" data-group-id="group"><div class="av__row av__row--header"><div data-col-id="image" data-dtype="mAsset"></div></div><div class="av__row" data-id="member"><div class="av__colsticky"></div><div class="av__cell" data-col-id="image" data-id="value"><img class="av__cellassetimg" src="assets/member.png"></div></div></div></div></div>';
+        host.innerHTML = '<div class="av__container"><div class="av__views"><span data-type="av-filter">Filter</span><span data-type="av-more">Settings</span><button data-type="set-page-size">Page size</button></div><div class="av__scroll"><div class="av__body" data-group-id="group"><div class="av__row av__row--header"><div data-col-id="image" data-dtype="mAsset"></div></div><div class="av__row" data-id="member"><div class="av__colsticky"></div><div class="av__cell" data-col-id="image" data-id="value"><img class="av__cellassetimg" data-av-src="assets/member.png"></div></div></div></div></div>';
         const value = {type: "mAsset", mAsset: [
             {type: "image", content: "assets/member.png", name: ""},
         ]};

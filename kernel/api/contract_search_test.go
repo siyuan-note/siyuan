@@ -39,6 +39,7 @@ func TestAPIContractSearchPermissions(t *testing.T) {
 		{"fullTextSearchBlock", `{"method":2}`, model.RoleEditor, false, -1, `null`},
 		{"fullTextSearchAssetContent", `{"method":2}`, model.RoleReader, false, -1, `null`},
 		{"fullTextSearchBlock", `{"method":2}`, model.RoleAdministrator, true, -1, `{"closeTimeout":5000}`},
+		{"fullTextSearchAssetContent", `{"method":2}`, model.RoleAdministrator, true, -1, `{"closeTimeout":5000}`},
 		{"updateEmbedBlock", `invalid JSON`, model.RoleReader, false, 0, `null`},
 		{"searchRefBlock", `{"reqId":{"sequence":12},"rootID":false}`, model.RoleEditor, false, 0, `{"reqId":{"sequence":12}}`},
 	} {
@@ -171,14 +172,14 @@ func TestAPIContractSearchEmbedConversion(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		actual, err := json.Marshal(embedBlockContracts(blocks, false))
+		actual, err := json.Marshal(embedBlockContracts(blocks, nil))
 		if err != nil || string(actual) != string(expected) {
 			t.Fatalf("embed serialization changed: %s != %s, %v", actual, expected, err)
 		}
 	}
 	value := []*model.EmbedBlock{{Block: &model.Block{ID: "child", RootID: "document"},
 		BlockPaths: []*model.BlockPath{{ID: "document", Name: "Notebook/Parent/Title / Section", DocumentTitle: "Title / Section"}}}}
-	converted := embedBlockContracts(value, false)
+	converted := embedBlockContracts(value, nil)
 	if converted[0].BlockPaths[0].DocumentTitle != "Title / Section" || converted[0].BlockPaths[0].Name != value[0].BlockPaths[0].Name {
 		t.Fatalf("embed document title conversion lost data: %+v", converted[0].BlockPaths[0])
 	}
@@ -403,7 +404,7 @@ func TestReaderSearchBlockContractsRedactMemo(t *testing.T) {
 		Refs:     []*model.Block{{ID: "ref", Memo: "REF_MEMO_CANARY", IAL: map[string]string{"memo": "REF_MEMO_CANARY"}}},
 		Children: []*model.Block{{ID: "child", Memo: "CHILD_MEMO_CANARY", IAL: map[string]string{"memo": "CHILD_MEMO_CANARY"}}},
 	}}
-	reader := searchReaderBlockContracts(blocks)
+	reader := searchBlockContractsWithReader(blocks, &searchReader{})
 	if 1 != len(reader) || "" != reader[0].Memo || "" != reader[0].IAL["memo"] {
 		t.Fatalf("reader received block memo: %#v", reader)
 	}
@@ -428,7 +429,7 @@ func TestReaderSearchBlockContractsRedactMemo(t *testing.T) {
 		Blocks:   []*model.Block{{ID: "heading", Memo: "PATH_MEMO_CANARY", IAL: map[string]string{"memo": "PATH_MEMO_CANARY"}}},
 		Children: []*model.Path{{Blocks: []*model.Block{{ID: "child-heading", Memo: "CHILD_PATH_MEMO_CANARY"}}}},
 	}}
-	readerPaths := searchReaderPathContracts(paths)
+	readerPaths := searchPathContractsWithReader(paths, &searchReader{})
 	if "" != readerPaths[0].Blocks[0].Memo || "" != readerPaths[0].Blocks[0].IAL["memo"] ||
 		"" != readerPaths[0].Children[0].Blocks[0].Memo {
 		t.Fatalf("reader received outline block memo: %#v", readerPaths)

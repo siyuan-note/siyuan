@@ -1,4 +1,12 @@
 {
+	"tagReference": "Tag-Verweis",
+	"skipExitSyncTip": "Wenn du die Synchronisierung überspringst, bleiben nicht synchronisierte Änderungen nur auf diesem Gerät",
+	"flashcardBatchRemoveSources": "Quellen entfernen",
+	"flashcardBatchPurgeSources": "Quellen endgültig löschen",
+	"flashcardBatchRemoveSourcesTip": "Beim Entfernen der Quellen (${sources}) werden alle zugehörigen Karten (${cards}) einschließlich nicht ausgewählter Karten von der Wiederholung ausgeschlossen. Beim Wiederherstellen bleiben Zeitpläne und Wiederholungsprotokolle (${reviews}) erhalten",
+	"flashcardBatchPurgeSourcesTip": "Quellen (${sources}), alle zugehörigen Karten (${cards}) einschließlich nicht ausgewählter Karten, Zeitpläne und Wiederholungsprotokolle (${reviews}) endgültig löschen? Notizen, Synchronisierungsprotokolle und Sicherungen bleiben erhalten. Dies kann nicht rückgängig gemacht werden",
+	"remoteIframeOrigins": "Zugelassene iframe-Websites",
+	"remoteIframeOriginsTip": "Externe HTTPS-Adressen ohne Pfad durch Kommas trennen. Die Websites können beim Öffnen einer Notiz deine IP-Adresse erhalten. Leer lassen, um alle zu blockieren",
 	"flashcardPurgeSource": "Quelle endgültig löschen",
 	"flashcardPurgeSourceTip": "Die Quelle, alle zugehörigen Karten (${cards}), deren Zeitpläne und die Wiederholungen (${reviews}) werden endgültig gelöscht. Notiztext, Synchronisierungsprotokolle und Sicherungen bleiben erhalten. Dies lässt sich nicht rückgängig machen",
 	"flashcardCleanupNoReviewState": "Wiederholungsstatus fehlt",
@@ -809,7 +817,6 @@
 	"docTreeBatchSize": "Lademenge im Dokumentbaum",
 	"docTreeBatchSizeTip": "Anzahl der gleichzeitig geladenen Dokumente; weiter scrollen, um alle Dokumente anzuzeigen",
 	"skipExitSync": "Synchronisierung überspringen und beenden",
-	"skipExitSyncConfirm": "Die Synchronisierung ist noch nicht abgeschlossen. Überspringen und beenden? Nicht synchronisierte Änderungen bleiben auf diesem Gerät gespeichert",
 	"automationCollectionReference": "Referenzziel",
 	"automationCollectionReferenceTip": "Block-ID oder Blocklink einfügen; Blockreferenzen im Text werden nach den Rückverweisregeln gruppiert; ein Dokumentziel umfasst seine Inhaltsblöcke, aber keine Unterdokumente",
 	"newItemTemplateOpenAfterCreate": "Eintrag nach dem Erstellen öffnen",
@@ -4160,7 +4167,7 @@
 		"153": "Heruntergeladene Dateien %d, Chunks %d, empfangene Bytes %s",
 		"154": "Die Cloud kann nur bis zu 12 Momentaufnahmen unterstützen",
 		"155": "Das Cloud-Synchronisationsverzeichnis wurde auf [main] zurückgesetzt",
-		"156": "Bildschirmsperrpasswort-Authentifizierung fehlgeschlagen, bitte aktualisieren oder erneut öffnen <button type=\"button\" class=\"b3-button b3-button--white\" onclick=\"window.location.reload()\">aktualisieren</button>",
+		"156": "Bildschirmsperrpasswort-Authentifizierung fehlgeschlagen, bitte aktualisieren oder erneut öffnen <button type=\"button\" class=\"b3-button b3-button--white\" data-type=\"reload-window\">aktualisieren</button>",
 		"157": "Der Schlüssel wird nicht erkannt, bitte bestätigen Sie, dass die kopierte Schlüsselzeichenfolge korrekt ist",
 		"158": "Indizierung des Daten-Repositories, gehn die Daten %s",
 		"159": "Indizierung des Daten-Repositorys, die neueste Datei abrufen %v/%v",
@@ -4515,6 +4522,7 @@
 		"509": "Alte Dateieinträge werden geprüft %v/%v",
 		"510": "Überprüfung der Synchronisierungsdaten fehlgeschlagen",
 		"511": "Zu viele Anfragen. Versuchen Sie es später erneut oder reduzieren Sie die Anzahl gleichzeitiger Anfragen",
-		"512": "Während der Karteikartenprüfung wurden Notizbuchdateien geändert. Bitte versuche es erneut"
+		"512": "Während der Karteikartenprüfung wurden Notizbuchdateien geändert. Bitte versuche es erneut",
+		"513": "Einige ältere Versionen konnten wegen fehlender Daten in der Cloud nicht im lokalen Verlauf gespeichert werden"
 	}
 }

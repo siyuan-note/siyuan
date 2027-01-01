@@ -1,3 +1,4 @@
+import {getAVImageOriginal} from "./imageLoading";
 import {getAVCellShowIcon} from "./entryIcon";
 import {isTableLikeView} from "./viewType";
 import {prepareAVColumnWindow} from "./columnWindow";
@@ -63,7 +64,6 @@ import {scrollCenter} from "../../../util/highlightById";
 import {escapeHtml} from "../../../util/escape";
 import {editGalleryItem, openGalleryItemMenu} from "./gallery/util";
 import {clearSelect} from "../../util/clear";
-import {removeCompressURL} from "../../../util/image";
 import {callMobileAppShowKeyboard} from "../../../mobile/util/mobileAppUtil";
 import {createAttributeViewItem, createAttributeViewItemDocs, openNewItemTemplateMenu} from "./newItemTemplate";
 import {openDatabaseRowByData} from "./openDatabaseRow";
@@ -835,14 +835,14 @@ export const avClick = (protyle: IProtyle, event: MouseEvent & { target: HTMLEle
         } else if (target.classList.contains("av__cellassetimg")) {
             if (getAVRelationHost(blockElement)) {
                 previewImages(Array.from(blockElement.querySelectorAll<HTMLImageElement>(".av__cellassetimg"))
-                    .map(image => removeCompressURL(image.getAttribute("src"))),
-                removeCompressURL((target as HTMLImageElement).getAttribute("src")));
+                    .map(getAVImageOriginal),
+                getAVImageOriginal(target));
                 event.preventDefault();
                 event.stopPropagation();
                 return true;
             }
             previewAttrViewImages(
-                removeCompressURL((target as HTMLImageElement).getAttribute("src")),
+                getAVImageOriginal(target),
                 blockElement.getAttribute("data-av-id"),
                 blockElement.getAttribute("data-node-id"),
                 blockElement.getAttribute(Constants.CUSTOM_SY_AV_VIEW),

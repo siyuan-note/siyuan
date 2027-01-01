@@ -9,7 +9,9 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
+	"errors"
 	"fmt"
+	"io"
 	"os"
 	"path/filepath"
 	"reflect"
@@ -174,6 +176,13 @@ func TestDocumentSourceJournalEnvelopeCompatibility(t *testing.T) {
 					{Box: ast.NewNodeID(), Path: "/" + ast.NewNodeID() + ".sy", Before: []byte{0, 255, '<', '>', '&', '\n'}, After: bytes.Repeat([]byte("changed source"), 1000)},
 					{Box: ast.NewNodeID(), Path: "/" + ast.NewNodeID() + ".sy", Before: nil, After: []byte{}},
 				}}
+				if !forward {
+					j.Files = append(j.Files,
+						&documentSourceFile{Kind: "database", Path: "/storage/av/" + ast.NewNodeID() + ".json", Before: bytes.Repeat([]byte{0xff}, 1<<18), After: []byte{1, 2}},
+						&documentSourceFile{Kind: "relations", Path: "/storage/av/relations.msgpack", Before: []byte{}, After: nil})
+					j.Move = &documentSourceMove{Box: j.Files[0].Box, From: "/" + ast.NewNodeID(), To: "/" + ast.NewNodeID()}
+					j.Recovered = []string{j.Files[1].Box}
+				}
 				persisted := *j
 				if forward {
 					persisted.Files = make([]*documentSourceFile, len(j.Files))
@@ -210,6 +219,70 @@ func TestDocumentSourceJournalEnvelopeCompatibility(t *testing.T) {
 					t.Fatal("saving mutated in-memory source images")
 				}
 			})
+		}
+	}
+}
+
+type journalTestWriter struct {
+	remaining int
+	largest   int
+}
+
+func (w *journalTestWriter) Write(p []byte) (int, error) {
+	w.largest = max(w.largest, len(p))
+	if len(p) > w.remaining {
+		return w.remaining, io.ErrShortWrite
+	}
+	w.remaining -= len(p)
+	return len(p), nil
+}
+
+func TestDocumentSourceJournalStreamsSnapshots(t *testing.T) {
+	j := documentSourceJournal{Version: 1, ID: ast.NewNodeID(), State: "committed", Files: []*documentSourceFile{
+		{Kind: "database", Path: "/storage/av/" + ast.NewNodeID() + ".json", Before: make([]byte, 1<<20), After: make([]byte, 1<<20)},
+	}}
+	const limit = 4 << 20
+	dst := &journalTestWriter{remaining: limit}
+	if err := j.writeEnvelope(dst); err != nil {
+		t.Fatal(err)
+	}
+	size := limit - dst.remaining
+	if size < 2<<20 || dst.largest > 64<<10 {
+		t.Fatalf("expected bounded snapshot writes, total %d, largest %d", size, dst.largest)
+	}
+	// 分别在写入快照和最后刷新缓冲区时失败，均不能继续替换恢复记录。
+	for _, n := range []int{0, size / 2, size - 1} {
+		if err := j.writeEnvelope(&journalTestWriter{remaining: n}); !errors.Is(err, io.ErrShortWrite) {
+			t.Fatalf("write failed after %d bytes, got %v", n, err)
+		}
+	}
+}
+
+func TestDocumentSourceJournalReadCompatibility(t *testing.T) {
+	j := &documentSourceJournal{Version: 1, ID: ast.NewNodeID(), State: "pending", Files: []*documentSourceFile{
+		{Box: ast.NewNodeID(), Path: "/" + ast.NewNodeID() + ".sy", Before: []byte("old"), After: []byte("new")},
+	}}
+	payload, err := json.Marshal(j)
+	if err != nil {
+		t.Fatal(err)
+	}
+	digest := sha256.Sum256(payload)
+	compact := fmt.Appendf(nil, `{"data":%s,"sha256":"%x"}`, payload, digest)
+	reordered := fmt.Appendf(nil, `{"sha256": "%x", "data": %s}`, digest, payload)
+	for _, data := range [][]byte{compact, reordered} {
+		decoded, err := parseDocumentSourceJournal(data, j.ID+".json")
+		if err != nil || !reflect.DeepEqual(decoded, j) {
+			t.Fatalf("failed to load existing recovery record: %v", err)
+		}
+		changed := bytes.Replace(data, []byte("pending"), []byte("committed"), 1)
+		if _, err := parseDocumentSourceJournal(changed, j.ID+".json"); err == nil {
+			t.Fatal("accepted a recovery record with a stale checksum")
+		}
+		if _, err := parseDocumentSourceJournal(data[:len(data)-1], j.ID+".json"); err == nil {
+			t.Fatal("accepted a truncated recovery record")
+		}
+		if _, err := parseDocumentSourceJournal(data, ast.NewNodeID()+".json"); err == nil {
+			t.Fatal("accepted a recovery record with a different ID")
 		}
 	}
 }

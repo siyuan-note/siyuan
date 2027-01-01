@@ -1,4 +1,12 @@
 {
+	"tagReference": "태그 참조",
+	"skipExitSyncTip": "동기화를 건너뛰면 동기화되지 않은 변경 사항은 이 기기에만 남습니다",
+	"flashcardBatchRemoveSources": "카드 원본 일괄 제거",
+	"flashcardBatchPurgeSources": "카드 원본 일괄 영구 삭제",
+	"flashcardBatchRemoveSourcesTip": "원본 ${sources}개를 제거하면 선택하지 않은 카드까지 총 ${cards}장이 복습에서 제외됩니다. 원본을 복원하면 기존 일정과 복습 기록 ${reviews}건이 유지됩니다",
+	"flashcardBatchPurgeSourcesTip": "원본 ${sources}개, 선택하지 않은 카드를 포함한 전체 카드 ${cards}장, 일정 및 복습 기록 ${reviews}건을 영구 삭제합니다. 노트 원문, 동기화 로그 및 백업은 유지됩니다. 실행 취소할 수 없습니다",
+	"remoteIframeOrigins": "iframe 허용 사이트",
+	"remoteIframeOriginsTip": "경로가 없는 외부 HTTPS 주소를 쉼표로 구분하여 입력하세요. 노트를 열면 해당 사이트에 IP 주소가 전송될 수 있습니다. 모두 차단하려면 비워 두세요",
 	"flashcardPurgeSource": "카드 원본 영구 삭제",
 	"flashcardPurgeSourceTip": "이 카드 원본과 모든 관련 카드(${cards}개), 복습 일정 및 복습 기록(${reviews}건)이 영구 삭제됩니다. 원본 노트, 동기화 로그 및 백업은 유지됩니다. 이 작업은 취소할 수 없습니다",
 	"flashcardCleanupNoReviewState": "복습 상태가 없음",
@@ -809,7 +817,6 @@
 	"docTreeBatchSize": "문서 트리 일괄 로드 수",
 	"docTreeBatchSizeTip": "한 번에 로드할 문서 수이며, 계속 스크롤하면 모든 문서를 볼 수 있습니다",
 	"skipExitSync": "동기화를 건너뛰고 종료",
-	"skipExitSyncConfirm": "동기화가 완료되지 않았습니다. 건너뛰고 종료할까요? 동기화되지 않은 변경 사항은 이 기기에 저장된 상태로 유지됩니다",
 	"automationCollectionReference": "참조 대상",
 	"automationCollectionReferenceTip": "블록 ID 또는 블록 링크를 붙여넣으세요. 본문의 블록 참조는 백링크 규칙에 따라 묶이며, 문서를 대상으로 지정하면 내부 콘텐츠 블록도 포함하지만 하위 문서는 제외합니다",
 	"newItemTemplateOpenAfterCreate": "생성 후 항목 열기",
@@ -4160,7 +4167,7 @@
 		"153": "다운로드된 파일 %d, 청크 %d, 수신된 바이트 %s",
 		"154": "클라우드는 최대 12개의 스냅샷 백업만 지원할 수 있습니다",
 		"155": "클라우드 동기화 디렉토리가 [main]으로 재설정되었습니다",
-		"156": "화면 잠금 비밀번호 인증 실패, 새로 고침하거나 다시 여세요 <button type=\"button\" class=\"b3-button b3-button--white\" onclick=\"window.location.reload()\">새로 고침</button>",
+		"156": "화면 잠금 비밀번호 인증 실패, 새로 고침하거나 다시 여세요 <button type=\"button\" class=\"b3-button b3-button--white\" data-type=\"reload-window\">새로 고침</button>",
 		"157": "키가 인식되지 않습니다. 복사한 키 문자열이 올바른지 확인하세요",
 		"158": "데이터 저장소 인덱싱, 데이터 순회 %s",
 		"159": "데이터 저장소 인덱싱, 최신 파일 가져오기 %v/%v",
@@ -4515,6 +4522,7 @@
 		"509": "이전 버전의 파일 기록 %v/%v 확인 중",
 		"510": "동기화 데이터 검증에 실패했습니다",
 		"511": "요청이 너무 많습니다. 잠시 후 다시 시도하거나 동시 요청 수를 줄이세요",
-		"512": "플래시카드를 검사하는 동안 노트북 파일이 변경되었습니다. 다시 시도해 주세요"
+		"512": "플래시카드를 검사하는 동안 노트북 파일이 변경되었습니다. 다시 시도해 주세요",
+		"513": "클라우드에 일부 데이터가 누락되어 일부 이전 버전을 로컬 기록에 저장하지 못했습니다"
 	}
 }

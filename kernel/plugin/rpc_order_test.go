@@ -20,13 +20,24 @@ import (
 )
 
 // rpcOrderTestMethods 注册记录开始顺序的方法，hold 在 finish(name) 之后才完成。
-const rpcOrderTestMethods = `
+const rpcOrderTestMethods = `(async () => {
 	globalThis.started = [];
 	globalThis.held = {};
 	globalThis.finish = (name) => { held[name](name); };
-	siyuan.rpc.bind("mark", (name) => { started.push(name); return name; });
-	siyuan.rpc.bind("hold", (name) => { started.push(name); return new Promise((resolve) => { held[name] = resolve; }); });
-	0`
+	await Promise.all([
+		siyuan.rpc.bind("mark", (name) => { started.push(name); return name; }),
+		siyuan.rpc.bind("hold", (name) => { started.push(name); return new Promise((resolve) => { held[name] = resolve; }); })
+	]);
+	return "ready";
+})()`
+
+func initRPCOrderTestMethods(t *testing.T, p *KernelPlugin) {
+	t.Helper()
+	// RPC 方法异步注册，必须等待两个方法均注册成功后再发送请求。
+	if got := evalRuntimeTestAsync(t, p, rpcOrderTestMethods); got != "ready" {
+		t.Fatalf("RPC methods not registered: %s", got)
+	}
+}
 
 func writeRPCOrderTest(t *testing.T, conn *websocket.Conn, message string) {
 	t.Helper()
@@ -58,7 +69,7 @@ func rpcOrderTestLeases(p *KernelPlugin) (count int) {
 func TestRPCWebSocketSlowCallDoesNotBlockLaterCalls(t *testing.T) {
 	setRuntimeTestWorkspace(t)
 	p, dial := startRPCSocketTest(t)
-	evalRuntimeTest(t, p, rpcOrderTestMethods)
+	initRPCOrderTestMethods(t, p)
 	conn := dial()
 
 	writeRPCOrderTest(t, conn, `{"jsonrpc":"2.0","method":"hold","params":["slow"],"id":"slow"}`)
@@ -87,7 +98,7 @@ func TestRPCWebSocketStartsCallsInOrder(t *testing.T) {
 	for _, kind := range []string{"notification", "call", "mixed", "batch"} {
 		t.Run(kind, func(t *testing.T) {
 			p, dial := startRPCSocketTest(t)
-			evalRuntimeTest(t, p, rpcOrderTestMethods)
+			initRPCOrderTestMethods(t, p)
 			conn := dial()
 
 			var messages, replies, order []string
@@ -141,7 +152,7 @@ func TestRPCWebSocketConcurrentCallsKeepLeases(t *testing.T) {
 	util.Langs = map[string]map[int]string{"en": {34: "Read only"}}
 	t.Cleanup(func() { util.ReadOnly, util.Langs = oldReadOnly, oldLangs })
 	p, dial := startRPCSocketTest(t)
-	evalRuntimeTest(t, p, rpcOrderTestMethods)
+	initRPCOrderTestMethods(t, p)
 	conn := dial()
 
 	for _, name := range []string{"first", "second", "third"} {
@@ -186,7 +197,7 @@ func TestRPCWebSocketConcurrentCallsKeepLeases(t *testing.T) {
 func TestRPCWebSocketConcurrentCallsEndWithPlugin(t *testing.T) {
 	setRuntimeTestWorkspace(t)
 	p, dial := startRPCSocketTest(t)
-	evalRuntimeTest(t, p, rpcOrderTestMethods)
+	initRPCOrderTestMethods(t, p)
 	conn := dial()
 	for i := range 3 {
 		writeRPCOrderTest(t, conn, fmt.Sprintf(`{"jsonrpc":"2.0","method":"hold","params":["%d"],"id":%d}`, i, i))

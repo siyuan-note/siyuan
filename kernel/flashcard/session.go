@@ -243,7 +243,7 @@ func (store *Store) StartStudySession(ctx context.Context, request StudyQueueReq
 		for index, cardID := range request.CardIDs {
 			positions[cardID] = index
 		}
-		sort.Slice(results, func(i, j int) bool { return positions[results[i].Card.ID] < positions[results[j].Card.ID] })
+		sort.Slice(results, func(i, j int) bool { return positions[results[i].cardID] < positions[results[j].cardID] })
 	}
 	order := request.NormalOrder
 	if mode == "reinforcement" {
@@ -252,7 +252,7 @@ func (store *Store) StartStudySession(ctx context.Context, request StudyQueueReq
 	if order != "" {
 		sortTemporaryStudyQueue(results, order, seed)
 	}
-	var eligibleBeforeDailyLimit []CardSearchResult
+	var eligibleBeforeDailyLimit []studyCandidate
 	if mode == "normal" {
 		eligibleBeforeDailyLimit = results
 		results, err = store.projection.limitStudyQueueByPreset(ctx, results, request.ReviewDayStart, request.ReviewDayEnd, reviewLimit)
@@ -260,7 +260,7 @@ func (store *Store) StartStudySession(ctx context.Context, request StudyQueueReq
 			return StudyQueueResult{}, err
 		}
 	}
-	var selected []CardSearchResult
+	var selected []studyCandidate
 	reinforcementTotal := 0
 	if request.ReinforcementLimit > 0 {
 		reinforcementTotal = len(results)
@@ -276,7 +276,7 @@ func (store *Store) StartStudySession(ctx context.Context, request StudyQueueReq
 	}
 	cardIDs := make([]string, len(selected))
 	for index := range selected {
-		cardIDs[index] = selected[index].Card.ID
+		cardIDs[index] = selected[index].cardID
 	}
 	if request.ValidateCardIDs != nil {
 		if err = request.ValidateCardIDs(ctx, cardIDs); err != nil {
@@ -304,13 +304,13 @@ func (store *Store) StartStudySession(ctx context.Context, request StudyQueueReq
 	changes := []Change{{Kind: RecordEntityRevision, Revision: &sessionRevision}}
 	sessionCards := make([]SessionCard, 0, len(selected))
 	for index, result := range selected {
-		optionOrder, dynamicOptions, optionErr := store.sessionCardChoiceOptions(ctx, result.Card, seed, request.Now, request.ValidateBlockIDs)
+		optionOrder, dynamicOptions, optionErr := store.sessionCardChoiceOptions(ctx, result, seed, request.Now, request.ValidateBlockIDs)
 		if optionErr != nil {
 			return StudyQueueResult{}, optionErr
 		}
 		sessionCard := SessionCard{
-			ID: DeterministicID("session-card", session.ID, result.Card.ID), SessionID: session.ID,
-			CardID: result.Card.ID, StateRevisionID: result.ReviewState.StateRevisionID,
+			ID: DeterministicID("session-card", session.ID, result.cardID), SessionID: session.ID,
+			CardID: result.cardID, StateRevisionID: result.stateRevisionID,
 			Sort: index, Status: "queued", OptionOrder: optionOrder,
 			DynamicOptions: dynamicOptions,
 		}
@@ -333,15 +333,62 @@ func (store *Store) StartStudySession(ctx context.Context, request StudyQueueReq
 		ConflictBlocked: conflictBlocked, MigrationLimitConflict: migrationLimitConflict}, nil
 }
 
-func (projection *Projection) studyCandidates(ctx context.Context, query *QueryAST, options CardSearchOptions,
-	setIDs []string, mode string) ([]CardSearchResult, error) {
-	results, err := projection.SearchCards(ctx, query, options)
+// studyCandidate 只保存队列排序、额度分配和会话快照需要的字段。
+type studyCandidate struct {
+	cardID, sourceID, state, stateRevisionID string
+	createdAt, due                           int64
+	difficulty                               float64
+	lapses                                   uint64
+	priority, presetID                       string
+}
+
+// 沿用管理查询的范围和可用性检查，普通复习在读取候选时就排除未到期卡。
+// 不提前截取新旧卡数量，排序、卡包成员和预设剩余额度都可能改变入选结果。
+func (projection *Projection) queryStudyCandidates(ctx context.Context, query *QueryAST,
+	options CardSearchOptions, mode string) ([]studyCandidate, error) {
+	where, args, err := compileCardSearchFilter(query, options)
 	if err != nil {
 		return nil, err
 	}
+	if mode == "normal" {
+		where = append(where, "rs.due <= ?")
+		args = append(args, options.Now)
+	}
+	statement := `SELECT c.id, c.source_id, c.created_at, rs.state, rs.state_revision_id, rs.due, rs.difficulty, rs.lapses,
+		` + effectivePrioritySQL + ", " + effectivePresetSQL + " " + cardSearchFromSQL +
+		" WHERE " + strings.Join(where, " AND ") + " ORDER BY c.id LIMIT ?"
+	args = append(args, maxCardSearchLimit)
+	rows, err := projection.db.QueryContext(ctx, statement, append([]any{EntityCard, EntityReviewState}, args...)...)
+	if err != nil {
+		return nil, fmt.Errorf("query flashcard study candidates: %w", err)
+	}
+	defer rows.Close()
+	var results []studyCandidate
+	for rows.Next() {
+		var item studyCandidate
+		if err = rows.Scan(&item.cardID, &item.sourceID, &item.createdAt, &item.state, &item.stateRevisionID, &item.due, &item.difficulty,
+			&item.lapses, &item.priority, &item.presetID); err != nil {
+			return nil, fmt.Errorf("scan flashcard study candidate: %w", err)
+		}
+		results = append(results, item)
+	}
+	return results, rows.Err()
+}
+
+func (projection *Projection) studyCandidates(ctx context.Context, query *QueryAST, options CardSearchOptions,
+	setIDs []string, mode string) ([]studyCandidate, error) {
+	results, err := projection.queryStudyCandidates(ctx, query, options, mode)
+	if err != nil || len(setIDs) == 0 {
+		return results, err
+	}
 	members := map[string]bool{}
+	conflicted := 0
 	for _, id := range setIDs {
 		ids, setErr := projection.ReviewSetCardIDs(ctx, id, options)
+		if errors.Is(setErr, errReviewSetConflict) {
+			conflicted++
+			continue
+		}
 		if setErr != nil {
 			return nil, setErr
 		}
@@ -349,9 +396,13 @@ func (projection *Projection) studyCandidates(ctx context.Context, query *QueryA
 			members[cardID] = true
 		}
 	}
+	// 多选时只合并无冲突卡包的成员。所选卡包全部冲突时保留原有报错，不能扩大到全局复习。
+	if conflicted > 0 && conflicted == len(setIDs) {
+		return nil, errReviewSetConflict
+	}
 	filtered := results[:0]
 	for _, result := range results {
-		if len(setIDs) > 0 && !members[result.Card.ID] || mode == "normal" && result.ReviewState.Due > options.Now {
+		if !members[result.cardID] {
 			continue
 		}
 		filtered = append(filtered, result)
@@ -359,9 +410,9 @@ func (projection *Projection) studyCandidates(ctx context.Context, query *QueryA
 	return filtered, nil
 }
 
-func (store *Store) sessionCardChoiceOptions(ctx context.Context, card Card, seed string,
+func (store *Store) sessionCardChoiceOptions(ctx context.Context, card studyCandidate, seed string,
 	now int64, validateBlockIDs func([]string) error) ([]string, []SessionChoiceOption, error) {
-	sourceRevision, found, err := store.projection.CurrentEntity(ctx, EntityCardSource, card.SourceID)
+	sourceRevision, found, err := store.projection.CurrentEntity(ctx, EntityCardSource, card.sourceID)
 	if err != nil {
 		return nil, nil, err
 	}
@@ -409,11 +460,11 @@ func (store *Store) sessionCardChoiceOptions(ctx context.Context, card Card, see
 		orderConfig.Options = append(orderConfig.Options,
 			ChoiceOption{ID: option.ID, DisplayOrder: len(config.Options) + index})
 	}
-	order, err := ChoiceOptionOrder(orderConfig, seed, card.ID)
+	order, err := ChoiceOptionOrder(orderConfig, seed, card.cardID)
 	return order, dynamicOptions, err
 }
 
-func (store *Store) dynamicChoiceOptions(ctx context.Context, card Card, source CardSource,
+func (store *Store) dynamicChoiceOptions(ctx context.Context, card studyCandidate, source CardSource,
 	config ChoiceGenerationConfig, seed string, now int64) ([]SessionChoiceOption, error) {
 	if config.DynamicDistractorCount == 0 {
 		return nil, nil
@@ -466,8 +517,8 @@ func (store *Store) dynamicChoiceOptions(ctx context.Context, card Card, source 
 			continue
 		}
 		value := candidate{option: SessionChoiceOption{
-			ID: DeterministicID("dynamic-choice-option", card.ID, blockID), EntityType: "block", EntityID: blockID,
-		}, score: DeterministicID("dynamic-choice-order", seed, card.ID, candidateCardID, blockID)}
+			ID: DeterministicID("dynamic-choice-option", card.cardID, blockID), EntityType: "block", EntityID: blockID,
+		}, score: DeterministicID("dynamic-choice-order", seed, card.cardID, candidateCardID, blockID)}
 		if len(selected) < config.DynamicDistractorCount {
 			selected = append(selected, value)
 			continue
@@ -604,8 +655,8 @@ func (request *StudyQueueRequest) validate() error {
 	return nil
 }
 
-func effectiveQueuePriority(result CardSearchResult) int {
-	switch result.EffectivePriority {
+func effectiveQueuePriority(result studyCandidate) int {
+	switch result.priority {
 	case "exam":
 		return 0
 	case "learning":
@@ -628,22 +679,22 @@ func studyQueueStateRank(state string) int {
 	}
 }
 
-func sortStudyQueue(results []CardSearchResult, order ReviewSetOrder, seed string, spacedReview bool) {
+func sortStudyQueue(results []studyCandidate, order ReviewSetOrder, seed string, spacedReview bool) {
 	sort.Slice(results, func(i, j int) bool {
 		left := results[i]
 		right := results[j]
 		switch order.Mode {
 		case ReviewSetOrderDue:
-			if left.ReviewState.Due != right.ReviewState.Due {
-				return left.ReviewState.Due < right.ReviewState.Due
+			if left.due != right.due {
+				return left.due < right.due
 			}
 		case ReviewSetOrderAdded:
-			if left.Card.CreatedAt != right.Card.CreatedAt {
-				return left.Card.CreatedAt < right.Card.CreatedAt
+			if left.createdAt != right.createdAt {
+				return left.createdAt < right.createdAt
 			}
 		case ReviewSetOrderRandom:
-			leftScore := DeterministicID("study-queue-order", seed, left.Card.ID)
-			rightScore := DeterministicID("study-queue-order", seed, right.Card.ID)
+			leftScore := DeterministicID("study-queue-order", seed, left.cardID)
+			rightScore := DeterministicID("study-queue-order", seed, right.cardID)
 			if leftScore != rightScore {
 				return leftScore < rightScore
 			}
@@ -654,20 +705,20 @@ func sortStudyQueue(results []CardSearchResult, order ReviewSetOrder, seed strin
 				return leftPriority < rightPriority
 			}
 			if spacedReview {
-				leftState := studyQueueStateRank(left.ReviewState.State)
-				rightState := studyQueueStateRank(right.ReviewState.State)
+				leftState := studyQueueStateRank(left.state)
+				rightState := studyQueueStateRank(right.state)
 				if leftState != rightState {
 					return leftState < rightState
 				}
 			}
-			if left.ReviewState.Due != right.ReviewState.Due {
-				return left.ReviewState.Due < right.ReviewState.Due
+			if left.due != right.due {
+				return left.due < right.due
 			}
-			if spacedReview && left.Card.CreatedAt != right.Card.CreatedAt {
-				return left.Card.CreatedAt < right.Card.CreatedAt
+			if spacedReview && left.createdAt != right.createdAt {
+				return left.createdAt < right.createdAt
 			}
 		}
-		return left.Card.ID < right.Card.ID
+		return left.cardID < right.cardID
 	})
 }
 
@@ -680,30 +731,31 @@ func validStudyOrder(order string) bool {
 }
 
 // sortTemporaryStudyQueue 在应用额度前排序，数值相同的卡片保留原顺序。
-func sortTemporaryStudyQueue(results []CardSearchResult, order, seed string) {
+func sortTemporaryStudyQueue(results []studyCandidate, order, seed string) {
 	if order == "random" {
 		sortStudyQueue(results, ReviewSetOrder{Mode: ReviewSetOrderRandom}, seed, false)
 		return
 	}
 	sort.SliceStable(results, func(i, j int) bool {
-		left, right := results[i].ReviewState, results[j].ReviewState
+		left, right := results[i], results[j]
 		switch order {
 		case "due":
-			return left.Due < right.Due
+			return left.due < right.due
 		case "difficulty":
-			return left.Difficulty > right.Difficulty
+			return left.difficulty > right.difficulty
 		default:
-			return left.Lapses > right.Lapses
+			return left.lapses > right.lapses
 		}
 	})
 }
 
-func limitStudyQueue(results []CardSearchResult, newLimit, reviewLimit int) []CardSearchResult {
-	ret := make([]CardSearchResult, 0, len(results))
+func limitStudyQueue(results []studyCandidate, newLimit, reviewLimit int) []studyCandidate {
+	capacity := min(newLimit, len(results)) + min(reviewLimit, len(results))
+	ret := make([]studyCandidate, 0, min(capacity, len(results)))
 	newCount := 0
 	reviewCount := 0
 	for _, result := range results {
-		if result.ReviewState.State == "new" {
+		if result.state == "new" {
 			if newCount >= newLimit {
 				continue
 			}
@@ -715,6 +767,9 @@ func limitStudyQueue(results []CardSearchResult, newLimit, reviewLimit int) []Ca
 			reviewCount++
 		}
 		ret = append(ret, result)
+		if newCount == newLimit && reviewCount == reviewLimit {
+			break
+		}
 	}
 	return ret
 }

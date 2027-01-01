@@ -235,3 +235,53 @@ test("mobile canceled locates leave a newer viewport and saved state alone", asy
     complete();
     assert.equal(await result, undefined);
 });
+
+test("mobile reference count clicks act on the tree document without navigating or expanding it", () => {
+    const calls: unknown[] = [];
+    const app = {};
+    const adapter = loadMethods(["handleReferenceCountClick"], {
+        canOpenMobileDocTreeBacklinks: (item: {unavailable?: boolean, file?: {specTooNew?: boolean}}, id: string) =>
+            !!id && !item.unavailable && !item.file?.specTooNew,
+        openMobileDocumentBacklinks: (...args: unknown[]) => calls.push(args),
+    }) as {app: object, parentDocClick: {cancel: () => void},
+        handleReferenceCountClick: (event: object, target: object, item?: object) => boolean};
+    adapter.app = app;
+    adapter.parentDocClick = {cancel: () => { calls.push("cancel"); }};
+    const event = {preventDefault: () => calls.push("prevent"), stopPropagation: () => calls.push("stop")};
+    const row = {getAttribute: () => "tree-doc"};
+    const button = {closest: () => row};
+    const target = {closest: () => button};
+    const item = {id: "tree-doc", notebookId: "tree-box"};
+    assert.equal(adapter.handleReferenceCountClick(event, target, item), true);
+    assert.deepEqual(calls, ["cancel", "prevent", "stop", [app, "tree-doc", "tree-box"]]);
+    for (const stale of [undefined, {...item, id: "other"}, {...item, unavailable: true}, {...item, file: {specTooNew: true}}]) {
+        calls.length = 0;
+        assert.equal(adapter.handleReferenceCountClick(event, target, stale), true);
+        assert.deepEqual(calls, ["cancel", "prevent", "stop"]);
+    }
+    calls.length = 0;
+    assert.equal(adapter.handleReferenceCountClick(event, {closest: (): null => null}, item), false);
+    assert.deepEqual(calls, []);
+});
+
+test("mobile live reference count updates only mounted document tree rows", () => {
+    const calls: unknown[] = [];
+    const file = {count: 1};
+    const doc = {id: "doc", file};
+    const row = {};
+    const pinned = {};
+    const adapter = loadMethods(["updateReferenceCount"], {
+        CSS: {escape: (id: string) => id},
+        canOpenMobileDocTreeBacklinks: () => true,
+        updateMobileDocTreeReferenceCount: (...args: unknown[]) => calls.push(args),
+    }) as {element: {querySelectorAll: (selector: string) => object[]}, docTree: {getItemFromElement: (el: object) => object},
+        updateReferenceCount: (id: string, count: number) => void};
+    adapter.element = {querySelectorAll: selector => {
+        assert.equal(selector, 'li[data-node-id="doc"]');
+        return [row, pinned];
+    }};
+    adapter.docTree = {getItemFromElement: el => el === row ? doc : undefined};
+    adapter.updateReferenceCount("doc", 5);
+    assert.equal(file.count, 5);
+    assert.deepEqual(calls, [[row, 5, true]]);
+});

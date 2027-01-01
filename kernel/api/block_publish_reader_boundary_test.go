@@ -214,6 +214,19 @@ func TestPublishReaderBoundary(t *testing.T) {
 		}
 	})
 
+	// 块顺序和直接读取都必须遵守块级访问限制。
+	body := fmt.Sprintf(`{"id":%q}`, docID)
+	orders := postAs(model.RoleReader, "/api/block/getDocBlocksOrders", body, getDocBlocksOrders).Body.String()
+	if strings.Contains(orders, disabledID) || strings.Contains(orders, quoteLeafID) || !strings.Contains(orders, siblingID) {
+		t.Fatalf("reader orders: %s", orders)
+	}
+	for path, handler := range map[string]gin.HandlerFunc{"/api/block/getRefText": getRefText, "/api/block/getBlockBreadcrumb": getBlockBreadcrumb} {
+		response := postAs(model.RoleReader, path, fmt.Sprintf(`{"id":%q}`, disabledID), handler)
+		if strings.Contains(response.Body.String(), privateText) {
+			t.Fatalf("%s returned restricted text", path)
+		}
+	}
+
 	// 面包屑子块标签只保留可见文字
 	children := post("/api/block/getBlockBreadcrumbChildren",
 		fmt.Sprintf(`{"id":%q,"offset":0,"limit":64,"excludeTypes":[]}`, docID), getBlockBreadcrumbChildren)

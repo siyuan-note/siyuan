@@ -1,4 +1,12 @@
 {
+	"tagReference": "Taggreferens",
+	"skipExitSyncTip": "Om du hoppar över synkroniseringen finns osynkroniserade ändringar kvar bara på den här enheten",
+	"flashcardBatchRemoveSources": "Ta bort källor",
+	"flashcardBatchPurgeSources": "Radera källor permanent",
+	"flashcardBatchRemoveSourcesTip": "När källorna (${sources}) tas bort undantas alla tillhörande kort (${cards}) från repetition, även om de inte är markerade. Vid återställning behålls scheman och repetitionshistorik (${reviews})",
+	"flashcardBatchPurgeSourcesTip": "Radera källorna (${sources}), alla tillhörande kort (${cards}), även om de inte är markerade, scheman och repetitionshistorik (${reviews}) permanent? Anteckningar, synkroniseringsloggar och säkerhetskopior behålls. Detta går inte att ångra",
+	"remoteIframeOrigins": "Tillåtna webbplatser för iframe",
+	"remoteIframeOriginsTip": "Ange externa HTTPS-adresser utan sökväg, separerade med kommatecken. Webbplatserna kan få din IP-adress när du öppnar en anteckning. Lämna tomt för att blockera alla",
 	"flashcardPurgeSource": "Ta bort källan permanent",
 	"flashcardPurgeSourceTip": "Källan, alla dess kort (${cards}), deras scheman och repetitionshistoriken (${reviews} poster) tas bort permanent. Anteckningen, synkroniseringsloggar och säkerhetskopior sparas. Åtgärden kan inte ångras",
 	"flashcardCleanupNoReviewState": "Repetitionsstatus saknas",
@@ -809,7 +817,6 @@
 	"docTreeBatchSize": "Inläsningsmängd i dokumentträdet",
 	"docTreeBatchSizeTip": "Antal dokument som läses in åt gången; fortsätt rulla för att bläddra bland alla dokument",
 	"skipExitSync": "Hoppa över synkronisering och avsluta",
-	"skipExitSyncConfirm": "Synkroniseringen har inte slutförts. Hoppa över den och avsluta? Osynkroniserade ändringar förblir sparade på den här enheten",
 	"automationCollectionReference": "Referensmål",
 	"automationCollectionReferenceTip": "Klistra in ett block-ID eller en blocklänk; blockreferenser i brödtexten samlas in enligt bakåtlänksgruppering; ett dokumentmål omfattar sina innehållsblock, exklusive underdokument",
 	"newItemTemplateOpenAfterCreate": "Öppna post efter skapande",
@@ -4160,7 +4167,7 @@
 		"153": "Nedladdade filer %d, blockdelar %d, mottagna byte %s",
 		"154": "Molnet stöder säkerhetskopiering av högst 12 ögonblicksbilder",
 		"155": "Katalogen för molnsynkronisering har återställts till [main]",
-		"156": "Autentiseringen med lösenord för skärmlås misslyckades; uppdatera eller öppna igen <button type=\"button\" class=\"b3-button b3-button--white\" onclick=\"window.location.reload()\">uppdatera</button>",
+		"156": "Autentiseringen med lösenord för skärmlås misslyckades; uppdatera eller öppna igen <button type=\"button\" class=\"b3-button b3-button--white\" data-type=\"reload-window\">uppdatera</button>",
 		"157": "Nyckeln känns inte igen; kontrollera att den kopierade nyckelsträngen är korrekt",
 		"158": "Indexerar dataarkiv, går igenom data %s",
 		"159": "Indexerar dataarkiv, hämtar senaste filen %v/%v",
@@ -4515,6 +4522,7 @@
 		"509": "Verifierar filposter från tidigare versioner %v/%v",
 		"510": "Det gick inte att verifiera synkroniseringsdata",
 		"511": "För många förfrågningar. Försök igen senare eller minska antalet samtidiga förfrågningar",
-		"512": "Filer i anteckningsboken ändrades medan minneskorten kontrollerades. Försök igen"
+		"512": "Filer i anteckningsboken ändrades medan minneskorten kontrollerades. Försök igen",
+		"513": "Vissa äldre versioner kunde inte sparas i den lokala historiken eftersom det saknas data i molnet"
 	}
 }

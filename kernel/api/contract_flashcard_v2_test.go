@@ -49,6 +49,20 @@ func TestAPIContractFlashcardReferenceInspection(t *testing.T) {
 	}
 }
 
+func TestAPIContractFlashcardStatisticsOptions(t *testing.T) {
+	for _, body := range []string{`{}`, `{"timeZone":null,"compactDurability":null}`, `{"timeZone":"America/New_York","compactDurability":true}`} {
+		input, err := apicontract.GetFlashcardStatistics.Decode(strings.NewReader(body))
+		if err != nil {
+			t.Fatal(err)
+		}
+		request, err := convertFlashcardPayload[flashcardv2.StatisticsRequest](input)
+		enabled := strings.Contains(body, "America/New_York")
+		if err != nil || request.CompactDurability != enabled || (request.TimeZone == "America/New_York") != enabled {
+			t.Fatalf("unexpected statistics request: %+v, %v", request, err)
+		}
+	}
+}
+
 func TestAPIContractFlashcardMigratedRequestCompatibility(t *testing.T) {
 	request, err := apicontract.QueryFlashcards.Decode(strings.NewReader(
 		`{"options":{"sortBy":"interval","sortDescending":true,"limit":20,"offset":40}}`))
@@ -178,6 +192,9 @@ func TestAPIContractFlashcardMigratedResponseCompatibility(t *testing.T) {
 			{SourceID: "empty", Reason: "missingPrimaryRef", CardIDs: []string{}},
 			{SourceID: "pending", Reason: "missingReviewState", CardIDs: []string{"pending-card"}},
 		}})
+	cardTotal := 3
+	compareFlashcardResponse[apicontract.FlashcardV2ReviewSetCardPage](t, "/api/flashcard/previewReviewSet",
+		flashcardv2.ReviewSetCardPage{CardIDs: []string{"one", "two"}, Total: 2, CardTotal: &cardTotal})
 	compareFlashcardResponse[apicontract.FlashcardV2ReviewSetCardPage](t, "/api/flashcard/previewReviewSet",
 		flashcardv2.ReviewSetCardPage{CardIDs: []string{"card"}, Total: 1, Cards: []flashcardv2.CardSearchResult{
 			{Card: flashcardv2.Card{ID: "card", GenerationStatus: flashcardv2.GenerationActive}, ReviewSetIDs: []string{"one", "two"}},
@@ -227,6 +244,15 @@ func TestAPIContractFlashcardPurgeSource(t *testing.T) {
 		compareFlashcardResponse[apicontract.FlashcardV2SourceLifecycleResult](t, "/api/flashcard/manageSourceLifecycle",
 			flashcardv2.SourceLifecycleResult{PurgePreview: preview, SourceRevision: flashcardv2.EntityRevision{
 				EntityType: flashcardv2.EntityCardSource, EntityID: "source", RevisionID: "rev", Payload: json.RawMessage(`{}`)}})
+	}
+}
+
+func TestAPIContractFlashcardSourceBatch(t *testing.T) {
+	compareFlashcardRequest[apicontract.FlashcardV2SourceBatchRequest, apicontract.FlashcardV2SourceBatchResult, flashcardv2.SourceBatchRequest](t, apicontract.ManageFlashcardSources, []string{
+		`{"sourceIDs":["a","b"],"action":"previewDelete"}`, `{"sourceIDs":["a","b"],"action":"purge","token":"t","changedAt":1}`, `{"sourceIDs":[false]}`,
+	})
+	for _, preview := range []*flashcardv2.SourcePurgePreview{nil, {Token: "t", CardCount: 3, ReviewCount: 4}} {
+		compareFlashcardResponse[apicontract.FlashcardV2SourceBatchResult](t, "/api/flashcard/manageSources", flashcardv2.SourceBatchResult{SourceCount: 2, Preview: preview})
 	}
 }
 

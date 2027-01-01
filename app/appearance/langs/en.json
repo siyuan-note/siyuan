@@ -1,4 +1,12 @@
 {
+	"tagReference": "Tag reference",
+	"skipExitSyncTip": "If you skip sync, unsynced changes stay on this device only",
+	"flashcardBatchRemoveSources": "Remove sources",
+	"flashcardBatchPurgeSources": "Permanently delete sources",
+	"flashcardBatchRemoveSourcesTip": "Removing these sources (${sources}) takes all their cards (${cards}) out of review, including unselected cards. Restoring the sources keeps their schedules and review records (${reviews})",
+	"flashcardBatchPurgeSourcesTip": "Permanently delete these sources (${sources}), all their cards (${cards}), including unselected cards, their schedules and review records (${reviews})? Notes, sync logs and backups are kept. This cannot be undone",
+	"remoteIframeOrigins": "Allowed iframe sites",
+	"remoteIframeOriginsTip": "Enter external HTTPS origins without paths, separated by commas. These sites may receive your IP address when you open a note. Leave blank to block all",
 	"flashcardPurgeSource": "Permanently delete source",
 	"flashcardPurgeSourceTip": "This will permanently delete the source, all its cards (${cards}), their schedules and review records (${reviews}). The note, sync logs and backups will be kept. This cannot be undone",
 	"flashcardCleanupNoReviewState": "Missing review state",
@@ -809,7 +817,6 @@
 	"docTreeBatchSize": "Document tree batch size",
 	"docTreeBatchSizeTip": "Number of documents loaded at a time; keep scrolling to browse all documents",
 	"skipExitSync": "Skip sync and exit",
-	"skipExitSyncConfirm": "Synchronization has not finished. Skip it and exit? Unsynced changes will remain saved on this device",
 	"automationCollectionReference": "Reference target",
 	"automationCollectionReferenceTip": "Paste a block ID or block link; body block references are collected using backlink grouping; a document target includes its content blocks, excluding child documents",
 	"newItemTemplateOpenAfterCreate": "Open item after creation",
@@ -4160,7 +4167,7 @@
 		"153": "Downloaded files %d, chunks %d, received bytes %s",
 		"154": "The cloud can only support backup up to 12 snapshots",
 		"155": "Cloud sync directory has been reset to [main]",
-		"156": "Lock screen password authentication failed, please refresh or reopen <button type=\"button\" class=\"b3-button b3-button--white\" onclick=\"window.location.reload()\">refresh</button>",
+		"156": "Lock screen password authentication failed, please refresh or reopen <button type=\"button\" class=\"b3-button b3-button--white\" data-type=\"reload-window\">refresh</button>",
 		"157": "The key is not recognized, please confirm that the copied key string is correct",
 		"158": "Indexing data repo, walking data %s",
 		"159": "Indexing data repo, getting the latest file %v/%v",
@@ -4515,6 +4522,7 @@
 		"509": "Verifying legacy file records %v/%v",
 		"510": "Sync data verification failed",
 		"511": "Too many requests. Try again later or reduce the number of concurrent requests",
-		"512": "Notebook files changed during the flashcard check. Please try again"
+		"512": "Notebook files changed during the flashcard check. Please try again",
+		"513": "Some older versions could not be saved to local history because data is missing from the cloud"
 	}
 }

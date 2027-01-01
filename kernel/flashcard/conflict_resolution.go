@@ -12,7 +12,6 @@ import (
 	"fmt"
 	"reflect"
 	"slices"
-	"sort"
 	"strings"
 )
 
@@ -41,14 +40,14 @@ func (projection *Projection) ListEntityConflicts(ctx context.Context, limit int
 	if limit <= 0 || limit > 1000 {
 		return nil, errors.New("flashcard conflict limit is invalid")
 	}
-	query := `SELECT entity_type, entity_id, selected_revision_id,
+	query := `SELECT entity_type, entity_id,
 		MAX(detected_at) FROM entity_conflicts WHERE resolved = 0`
 	var args []any
 	if reviewSetID != "" {
 		query += " AND entity_type = ? AND entity_id = ?"
 		args = append(args, EntityReviewSet, reviewSetID)
 	}
-	query += ` GROUP BY entity_type, entity_id, selected_revision_id
+	query += ` GROUP BY entity_type, entity_id
 		ORDER BY CASE WHEN entity_type = ? THEN 0 ELSE 1 END, MAX(detected_at), entity_type, entity_id LIMIT ?`
 	rows, err := projection.db.QueryContext(ctx, query, append(args, EntityReviewSet, limit)...)
 	if err != nil {
@@ -58,8 +57,7 @@ func (projection *Projection) ListEntityConflicts(ctx context.Context, limit int
 	groups := make([]EntityConflictGroup, 0)
 	for rows.Next() {
 		var group EntityConflictGroup
-		if err = rows.Scan(&group.EntityType, &group.EntityID, &group.SelectedRevisionID,
-			&group.DetectedAt); err != nil {
+		if err = rows.Scan(&group.EntityType, &group.EntityID, &group.DetectedAt); err != nil {
 			return nil, fmt.Errorf("scan flashcard entity conflict: %w", err)
 		}
 		groups = append(groups, group)
@@ -67,25 +65,63 @@ func (projection *Projection) ListEntityConflicts(ctx context.Context, limit int
 	if err = rows.Err(); err != nil {
 		return nil, fmt.Errorf("iterate flashcard entity conflicts: %w", err)
 	}
-	for index := range groups {
-		revisionIDs, queryErr := projection.conflictRevisionIDs(ctx, groups[index].EntityType,
-			groups[index].EntityID)
+	pending := groups[:0]
+	for _, group := range groups {
+		_, _, queryErr := projection.loadConflictBranches(ctx, &group)
 		if queryErr != nil {
 			return nil, queryErr
 		}
-		groups[index].Revisions = make([]EntityRevision, 0, len(revisionIDs))
-		for _, revisionID := range revisionIDs {
-			revision, found, revisionErr := projection.entityRevisionByID(ctx, revisionID)
-			if revisionErr != nil {
-				return nil, revisionErr
-			}
-			if !found {
-				return nil, fmt.Errorf("flashcard conflict revision [%s] was not found", revisionID)
-			}
-			groups[index].Revisions = append(groups[index].Revisions, revision)
+		if len(group.Revisions) > 0 {
+			pending = append(pending, group)
 		}
 	}
-	return groups, nil
+	return pending, nil
+}
+
+// 冲突登记后，同步仍可能推进某条分支。展示和保存都以现行修订和各分支末端为准，
+// 同时保留原冲突修订作为合并父节点，检查卡源引用时也不能跳过已被后继取代的版本。
+func (projection *Projection) loadConflictBranches(ctx context.Context, group *EntityConflictGroup) (
+	parents []string, preservesSourceRef bool, err error) {
+	rows, err := projection.db.QueryContext(ctx, `WITH pending AS (
+		SELECT revision_id FROM entity_conflicts WHERE entity_type = ?1 AND entity_id = ?2 AND resolved = 0
+	), branches AS (
+		SELECT revision_id FROM pending UNION
+		SELECT revision_id FROM entities WHERE entity_type = ?1 AND entity_id = ?2 AND EXISTS (SELECT 1 FROM pending)
+	)
+	SELECT e.revision_id, r.revision_id, r.parent_revision_ids, r.updated_at, r.deleted, r.payload,
+		NOT EXISTS (SELECT 1 FROM revision_parents p WHERE p.parent_revision_id = b.revision_id)
+	FROM branches b JOIN entities e ON e.entity_type = ?1 AND e.entity_id = ?2
+	LEFT JOIN entity_revisions r ON r.revision_id = b.revision_id
+	ORDER BY b.revision_id`, group.EntityType, group.EntityID)
+	if err != nil {
+		return nil, false, fmt.Errorf("query flashcard conflict branches: %w", err)
+	}
+	defer rows.Close()
+	preservesSourceRef = group.EntityType == EntityCardSourceRef
+	var firstPayload []byte
+	for rows.Next() {
+		revision := EntityRevision{EntityType: group.EntityType, EntityID: group.EntityID}
+		var parentsJSON, payload []byte
+		var leaf bool
+		if err = rows.Scan(&group.SelectedRevisionID, &revision.RevisionID, &parentsJSON, &revision.UpdatedAt,
+			&revision.Deleted, &payload, &leaf); err != nil {
+			return nil, false, fmt.Errorf("scan flashcard conflict branch: %w", err)
+		}
+		if len(parents) == 0 {
+			firstPayload = payload
+		}
+		preservesSourceRef = preservesSourceRef && !revision.Deleted && bytes.Equal(firstPayload, payload)
+		parents = append(parents, revision.RevisionID)
+		if !leaf && revision.RevisionID != group.SelectedRevisionID {
+			continue
+		}
+		if err = json.Unmarshal(parentsJSON, &revision.ParentRevisionIDs); err != nil {
+			return nil, false, fmt.Errorf("decode flashcard conflict parents: %w", err)
+		}
+		revision.Payload = payload
+		group.Revisions = append(group.Revisions, revision)
+	}
+	return parents, preservesSourceRef, rows.Err()
 }
 
 // ResolveEntityConflict 生成包含全部冲突父修订的合并修订，所选分支决定实体内容。
@@ -106,43 +142,27 @@ func (store *Store) ResolveEntityConflict(ctx context.Context,
 	} else if found {
 		return store.conflictResolutionFromBatch(ctx, existing, request)
 	}
-	revisionIDs, err := store.projection.conflictRevisionIDs(ctx, request.EntityType, request.EntityID)
+	group := EntityConflictGroup{EntityType: request.EntityType, EntityID: request.EntityID}
+	revisionIDs, preservesSourceRef, err := store.projection.loadConflictBranches(ctx, &group)
 	if err != nil {
 		return EntityRevision{}, err
 	}
 	if len(revisionIDs) < 2 {
 		return EntityRevision{}, errors.New("flashcard entity has no unresolved conflict")
 	}
-	sort.Strings(revisionIDs)
-	selectedFound := false
-	var selected EntityRevision
-	for _, revisionID := range revisionIDs {
-		if revisionID != request.SelectedRevision {
-			continue
-		}
-		selectedFound = true
-		selected, _, err = store.projection.entityRevisionByID(ctx, revisionID)
-		if err != nil {
-			return EntityRevision{}, err
-		}
-		break
-	}
-	if !selectedFound {
+	index := slices.IndexFunc(group.Revisions, func(revision EntityRevision) bool {
+		return revision.RevisionID == request.SelectedRevision
+	})
+	if index < 0 {
 		return EntityRevision{}, errors.New("selected flashcard conflict revision is not an unresolved branch")
 	}
+	selected := group.Revisions[index]
 	if selected.EntityType == EntitySchedulerPreset && selected.EntityID == legacyPresetID && selected.Deleted {
 		return EntityRevision{}, errDeleteDefaultPreset
 	}
 	if request.ValidateSelected != nil {
-		currentRef, refErr := store.projection.unchangedSourceRefRevision(ctx, selected, revisionIDs)
-		if refErr != nil {
-			return EntityRevision{}, refErr
-		}
-		if err = request.ValidateSelected(selected, currentRef != ""); err != nil {
+		if err = request.ValidateSelected(selected, preservesSourceRef); err != nil {
 			return EntityRevision{}, err
-		}
-		if currentRef != "" && !slices.Contains(revisionIDs, currentRef) {
-			revisionIDs = append(revisionIDs, currentRef)
 		}
 	}
 	payload, err := conflictResolutionPayload(request.OperationID, selected)
@@ -169,27 +189,6 @@ func (store *Store) ResolveEntityConflict(ctx context.Context,
 		return EntityRevision{}, err
 	}
 	return merge, nil
-}
-
-// unchangedSourceRefRevision 仅在当前引用与全部待合并分支完全一致时返回当前修订。
-func (projection *Projection) unchangedSourceRefRevision(ctx context.Context, selected EntityRevision, revisionIDs []string) (string, error) {
-	if selected.EntityType != EntityCardSourceRef || selected.Deleted {
-		return "", nil
-	}
-	current, found, err := projection.CurrentEntity(ctx, selected.EntityType, selected.EntityID)
-	if err != nil || !found || current.Deleted || !bytes.Equal(current.Payload, selected.Payload) {
-		return "", err
-	}
-	for _, revisionID := range revisionIDs {
-		if revisionID == current.RevisionID || revisionID == selected.RevisionID {
-			continue
-		}
-		revision, found, err := projection.entityRevisionByID(ctx, revisionID)
-		if err != nil || !found || revision.Deleted || !bytes.Equal(revision.Payload, selected.Payload) {
-			return "", err
-		}
-	}
-	return current.RevisionID, nil
 }
 
 func (store *Store) conflictResolutionFromBatch(ctx context.Context, batch OperationBatch,

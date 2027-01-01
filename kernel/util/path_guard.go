@@ -16,7 +16,7 @@ import (
 // IsForbiddenAbsPath 判断绝对路径是否为敏感路径，HTTP 文件 API（kernel/api/file.go 的 refuseToAccess）
 // 与 MCP 文件工具（kernel/mcp/tools/file.go 的 resolvePath）共用同一黑名单：
 // conf 目录下的 conf.json 与 TLS 密钥材料、data/snippets/conf.json、data/templates 目录、
-// data/.siyuan/publishAccess.json、笔记本目录下的 .siyuan 内部文件以及 temp 目录下的 siyuan.log 日志文件。
+// data/.siyuan/publishAccess.json、笔记本目录下的 .siyuan 内部文件以及 temp 目录下的内核日志和崩溃现场。
 func IsForbiddenAbsPath(abs string) bool {
 	if IsPluginDevelopmentRawPathForbidden(abs, false) {
 		return true
@@ -31,6 +31,12 @@ func IsForbiddenAbsPath(abs string) bool {
 	// 禁止访问日志文件 siyuan.log：Timing 中间件可能把含 API token 的查询串写入日志（如慢查询告警），
 	// 日志被任意已认证用户读取即等于泄露管理员凭据，因此即使日志不再记录查询串也保持拦截
 	if "" != LogPath && fileNorm == NormalizeAndResolve(LogPath) {
+		return true
+	}
+
+	// 崩溃输出可能包含用户数据，与普通内核日志一样仅通过系统日志导出。
+	if TempDir != "" && (fileNorm == NormalizeAndResolve(filepath.Join(TempDir, KernelCrashLogName)) ||
+		fileNorm == NormalizeAndResolve(filepath.Join(TempDir, kernelCrashPending))) {
 		return true
 	}
 

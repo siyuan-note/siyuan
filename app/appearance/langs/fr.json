@@ -1,4 +1,12 @@
 {
+	"tagReference": "Référence par étiquette",
+	"skipExitSyncTip": "Si vous ignorez la synchronisation, les modifications non synchronisées resteront uniquement sur cet appareil",
+	"flashcardBatchRemoveSources": "Retirer les sources",
+	"flashcardBatchPurgeSources": "Supprimer définitivement les sources",
+	"flashcardBatchRemoveSourcesTip": "Le retrait de ces sources (${sources}) exclut toutes leurs cartes (${cards}) des révisions, même celles non sélectionnées. La restauration conserve les calendriers et les historiques de révision (${reviews})",
+	"flashcardBatchPurgeSourcesTip": "Supprimer définitivement ces sources (${sources}), toutes leurs cartes (${cards}), même celles non sélectionnées, les calendriers et les historiques de révision (${reviews}) ? Les notes, journaux de synchronisation et sauvegardes sont conservés. Cette action est irréversible",
+	"remoteIframeOrigins": "Sites autorisés dans les iframes",
+	"remoteIframeOriginsTip": "Saisissez des adresses HTTPS externes sans chemin, séparées par des virgules. Ces sites peuvent recevoir votre adresse IP à l’ouverture d’une note. Laissez vide pour tout bloquer",
 	"flashcardPurgeSource": "Supprimer définitivement la source",
 	"flashcardPurgeSourceTip": "La source, toutes ses cartes (${cards}), leur planification et les entrées de révision (${reviews}) seront définitivement supprimées. La note, les journaux de synchronisation et les sauvegardes seront conservés. Cette action est irréversible",
 	"flashcardCleanupNoReviewState": "État de révision manquant",
@@ -809,7 +817,6 @@
 	"docTreeBatchSize": "Nombre de documents chargés par lot",
 	"docTreeBatchSizeTip": "Nombre de documents chargés à la fois ; continuez à faire défiler pour parcourir tous les documents",
 	"skipExitSync": "Ignorer la synchronisation et quitter",
-	"skipExitSyncConfirm": "La synchronisation n’est pas terminée. L’ignorer et quitter ? Les modifications non synchronisées resteront enregistrées sur cet appareil",
 	"automationCollectionReference": "Cible de référence",
 	"automationCollectionReferenceTip": "Collez un ID de bloc ou un lien de bloc ; les références du corps sont regroupées selon les règles des liens retour ; un document inclut ses blocs de contenu, sans les sous-documents",
 	"newItemTemplateOpenAfterCreate": "Ouvrir l’élément après sa création",
@@ -4160,7 +4167,7 @@
 		"153": "Fichiers chargés %d, morceaux %d, octets reçus %s",
 		"154": "Le cloud ne peut prendre en charge que la sauvegarde jusqu'à 12 instantanés",
 		"155": "Le répertoire de synchronisation du cloud a été réinitialisé sur [main]",
-		"156": "Échec de l'authentification du mot de passe de verrouillage d'écran, veuillez actualiser ou rouvrir <button type=\"button\" class=\"b3-button b3-button--white\" onclick=\"window.location.reload()\">actualiser</button>",
+		"156": "Échec de l'authentification du mot de passe de verrouillage d'écran, veuillez actualiser ou rouvrir <button type=\"button\" class=\"b3-button b3-button--white\" data-type=\"reload-window\">actualiser</button>",
 		"157": "La clé n'est pas reconnue, veuillez confirmer que la chaîne de clé copiée est correcte",
 		"158": "Indexation du référentiel de données, données de marche %s",
 		"159": "Indexation du référentiel de données, obtention du dernier fichier %v/%v",
@@ -4515,6 +4522,7 @@
 		"509": "Vérification des enregistrements de fichiers des versions précédentes %v/%v",
 		"510": "Échec de la vérification des données de synchronisation",
 		"511": "Trop de requêtes. Réessayez plus tard ou réduisez le nombre de requêtes simultanées",
-		"512": "Des fichiers du carnet ont changé pendant la vérification des cartes mémoire. Veuillez réessayer"
+		"512": "Des fichiers du carnet ont changé pendant la vérification des cartes mémoire. Veuillez réessayer",
+		"513": "Certaines versions antérieures n’ont pas pu être enregistrées dans l’historique local, car des données manquent dans le cloud"
 	}
 }

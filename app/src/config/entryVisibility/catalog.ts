@@ -1169,6 +1169,7 @@ export const entryCatalog: IEntryCatalogSection[] = [
                     node("originalToRef", lang("originalToRef")),
                     node("originalToEmbed", lang("originalToEmbed")),
                 ]),
+                node("tagReference", lang("tagReference")),
             ]),
             node("copy", lang("copy")),
             node("cut", lang("cut")),

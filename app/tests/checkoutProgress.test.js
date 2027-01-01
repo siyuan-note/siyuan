@@ -18,7 +18,10 @@ const run = async () => {
     const progressContent = compile("dialog/progress.ts");
     const languageDirectory = path.join(__dirname, "../appearance/langs");
     const exitLabels = readdirSync(languageDirectory).filter(name => name.endsWith(".json"))
-        .map(name => [name, JSON.parse(readFileSync(path.join(languageDirectory, name), "utf8")).skipExitSync]);
+        .map(name => {
+            const {skipExitSync, skipExitSyncTip} = JSON.parse(readFileSync(path.join(languageDirectory, name), "utf8"));
+            return [name, skipExitSync, skipExitSyncTip];
+        });
     const sass = require("sass");
     const css = ["component/_dialog.scss", "component/_button.scss", "component/_sync-checkout.scss", "util/_function.scss"]
         .map(file => sass.compile(path.join(__dirname, "../src/assets/scss", file)).css).join("\n");
@@ -83,11 +86,19 @@ const run = async () => {
                 progressExports.progressLoading({code:2},"standard-progress");
                 assert.ok(document.getElementById("other-progress"),"closing sync progress removed another task");
                 progressExports.progressLoading({code:2},"other-progress");
-                for (const [language, label] of ${JSON.stringify(exitLabels)}) {
-                    progressExports.progressLoading({code:1,msg:"Waiting"},"localized-exit", {label,callback() {}});
+                for (const [language, label, description] of ${JSON.stringify(exitLabels)}) {
+                    progressExports.progressLoading({code:1,msg:"Waiting"},"localized-exit", {label,description,callback() {}});
                     const panel = document.querySelector("#localized-exit .b3-dialog__loading").getBoundingClientRect();
                     const button = document.querySelector("#localized-exit button");
                     const bounds = button.getBoundingClientRect();
+                    const tip = document.getElementById(button.getAttribute("aria-describedby"));
+                    const tipBounds = tip.getBoundingClientRect();
+                    assert.equal(tip.innerText,description);
+                    assert.ok(tip.scrollWidth <= tip.clientWidth + 1 && tipBounds.left >= panel.left &&
+                        tipBounds.right <= panel.right,language+": exit description overflowed");
+                    assert.ok(tipBounds.bottom <= bounds.top || (tipBounds.right < bounds.left &&
+                        Math.abs(tipBounds.top + tipBounds.height / 2 - bounds.top - bounds.height / 2) <= 1),
+                        language+": exit description and button are misaligned");
                     assert.ok(button.classList.contains("b3-button--wrap"),language+": missing shared wrapping modifier");
                     assert.ok(bounds.left >= panel.left && bounds.right <= panel.right && bounds.left >= 0 &&
                         bounds.right <= innerWidth && bounds.bottom <= innerHeight,language+": exit action overflowed");

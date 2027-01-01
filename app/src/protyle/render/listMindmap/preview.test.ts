@@ -106,6 +106,7 @@ const cases = async (source: string, css: string, formulas: string[]) => {
     api.htmlRender(htmlPreview);
 
     const embed = block("NodeBlockQueryEmbed");
+    embed.classList.add("render-node");
     embed.dataset.content = "select * from blocks limit 1";
     const embedPreview = preview(embed);
     api.blockRender(protyle, root);

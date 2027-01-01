@@ -300,3 +300,116 @@ func TestPurgeRejectsConflictingCard(t *testing.T) {
 		t.Fatal("allowed conflicting card", err)
 	}
 }
+
+func TestPurgeOrphanedAnkiRequiresEveryCardToRemainInvalid(t *testing.T) {
+	ctx := context.Background()
+	store := newGenerationTestStore(t, ctx)
+	defer store.Close()
+	const now int64 = 1786431600000
+	setupLegacyCompatibilityBuiltins(t, ctx, store, now)
+	writer := &ankiImportTestWriter{}
+	request := AnkiImportRequest{OperationID: "import", PackagePath: createAnkiImportPackageForTest(t),
+		TargetID: "notebook", ImportedAt: now + 1, Writer: writer}
+	if _, err := store.ImportAnkiPackage(ctx, request); err != nil || len(writer.notes) != 1 {
+		t.Fatal("import", err)
+	}
+	sourceID := writer.notes[0].SourceID
+	preview := SourceLifecycleRequest{SourceID: sourceID, Action: SourceActionPreviewPurgeOrphanedAnki}
+	reject := func(req SourceLifecycleRequest) {
+		t.Helper()
+		before := len(store.journal.Batches())
+		if _, err := store.ManageSourceLifecycle(ctx, req); !errors.Is(err, ErrRevisionConflict) || len(store.journal.Batches()) != before {
+			t.Fatalf("expected conflict without writes for %s: %v", req.Action, err)
+		}
+	}
+	reject(preview)
+	setSourceStatusForTest(t, ctx, store, "orphan", sourceID, "orphaned", now+2)
+	reject(preview)
+
+	// 模拟同一笔记的另一张卡尚未同步到复习状态。不能连带删除第一张引用完整的卡。
+	page, err := store.Projection().ListEntities(ctx, EntityCard, EntityListOptions{})
+	if err != nil || page.Total != 1 {
+		t.Fatal(page.Total, err)
+	}
+	originalID := page.Entities[0].EntityID
+	var card Card
+	if err = decodeStrictJSON(page.Entities[0].Payload, &card); err != nil {
+		t.Fatal(err)
+	}
+	card.VariantKey = "anki-card:21"
+	card.ID = GeneratedCardID(sourceID, card.TemplateID, card.VariantKey)
+	rev, err := NewOperationEntityRevision("partial", EntityCard, card.ID, nil, now+3, false, card)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err = store.Apply(ctx, "partial", []Change{{Kind: RecordEntityRevision, Revision: &rev}}); err != nil {
+		t.Fatal(err)
+	}
+	reject(preview)
+
+	// 共享模板恢复不会改变删除令牌，提交时必须重新检查引用。
+	removeTemplate := func() {
+		t.Helper()
+		if _, err := store.projection.db.ExecContext(ctx, "DELETE FROM card_templates WHERE id = ?", card.TemplateID); err != nil {
+			t.Fatal(err)
+		}
+	}
+	removeTemplate()
+	reject(SourceLifecycleRequest{SourceID: sourceID, Action: SourceActionPreviewPurgeActive})
+	reject(SourceLifecycleRequest{SourceID: sourceID, Action: SourceActionPreviewPurge})
+	before := len(store.journal.Batches())
+	plan, err := store.ManageSourceLifecycle(ctx, preview)
+	if err != nil || plan.PurgePreview == nil || plan.PurgePreview.CardCount != 2 || plan.PurgePreview.ReviewCount != 1 || len(store.journal.Batches()) != before {
+		t.Fatal(plan, err)
+	}
+	req := SourceLifecycleRequest{Action: SourceActionPurgeOrphanedAnki, SourceID: sourceID, ChangedAt: now + 4,
+		OperationID: "purge", ExpectedRevision: plan.SourceRevision.RevisionID, PurgeToken: plan.PurgePreview.Token}
+	if err = store.RebuildProjection(ctx); err != nil {
+		t.Fatal(err)
+	}
+	reject(req)
+	removeTemplate()
+	stale := req
+	stale.PurgeToken = "stale"
+	reject(stale)
+	for range 2 {
+		result, err := store.ManageSourceLifecycle(ctx, req)
+		if err != nil || !result.SourceRevision.Deleted || len(store.journal.Batches()) != before+1 {
+			t.Fatal(result, err)
+		}
+	}
+	if err = store.RebuildProjection(ctx); err != nil {
+		t.Fatal(err)
+	}
+	if page, err = store.Projection().ListEntities(ctx, EntityCard, EntityListOptions{}); err != nil || page.Total != 0 {
+		t.Fatal(page.Total, err)
+	}
+	if history, err := store.Projection().CardHistory(ctx, originalID, 10, 0); err != nil || len(history) != 0 {
+		t.Fatal(history, err)
+	}
+}
+
+func TestPurgeOrphanedAnkiRejectsOtherSources(t *testing.T) {
+	ctx := context.Background()
+	store := newGenerationTestStore(t, ctx)
+	defer store.Close()
+	setupLegacyCompatibilityBuiltins(t, ctx, store, 100)
+	created, err := store.CreateQuickSources(ctx, QuickSourceRequest{OperationID: "create", BlockIDs: []string{"block"}, CreatedAt: 101})
+	if err != nil {
+		t.Fatal(err)
+	}
+	setSourceStatusForTest(t, ctx, store, "orphan", created.SourceIDs[0], "orphaned", 102)
+	if _, err = store.projection.db.ExecContext(ctx, "DELETE FROM review_states WHERE card_id = ?", created.CardIDs[0]); err != nil {
+		t.Fatal(err)
+	}
+	empty := testGenerationSource("empty", "missing", "anki", mustRawJSON(t, ImportedGenerationConfig{
+		CollectionID: "collection", Variants: []ImportedVariant{{TemplateID: "template", Key: "anki-card:20"}},
+	}))
+	empty.Status = "orphaned"
+	applyGenerationEntities(t, ctx, store, "empty", 103, empty)
+	for _, id := range []string{created.SourceIDs[0], empty.ID} {
+		if _, err = store.ManageSourceLifecycle(ctx, SourceLifecycleRequest{Action: SourceActionPreviewPurgeOrphanedAnki, SourceID: id}); !errors.Is(err, ErrRevisionConflict) {
+			t.Fatalf("unexpected preview for %s: %v", id, err)
+		}
+	}
+}

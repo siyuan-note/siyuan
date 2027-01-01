@@ -23,7 +23,7 @@ const harness = (id: string, buried = false) => {
         compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
     }).outputText;
     let item: {icon?: string, accelerator?: string, label: string, click: () => void | Promise<void>};
-    let confirm: () => void;
+    let confirm: () => void | Promise<boolean>;
     let query: (response: unknown) => void;
     let queryData: {query: {root: {field: string, value: string}}, options: {includeConflicts: boolean}};
     let message = "";
@@ -32,15 +32,35 @@ const harness = (id: string, buried = false) => {
     const history: string[] = [];
     const current = {card: {id: "card", sourceID: "source"}, reviewState: {buriedUntil: buried ? Date.now() + 86400000 : 0, suspended: false}};
     const recordMutation = (ids: string[], action: string) => mutations.push({ids, action});
+    const management = readFileSync("src/card/flashcardV2.ts", "utf8");
+    const purge = management.slice(management.indexOf("const confirmFlashcardSourcePurge ="),
+        management.indexOf("const addPurgeSourceAction ="));
+    const purgeRequests: Array<{action: string, sourceID: string, expectedRevision?: string, purgeToken?: string}> = [];
     const state = {
+        Constants: {ZWSP: "\u200b"}, managementLifecycle: new AbortController(), renderGeneration: 1, reviewDisposed: false, sourceBlockID: "block",
+        initialNewCardIDs: new Set(["card", "sibling", "other"]), deferredCardIDs: ["sibling", "other"],
+        invalidateUndo: mock.fn(), weakCards: {restore: mock.fn()}, updateUndoButton: mock.fn(), nextCard: mock.fn(),
+        trackReviewWrite: (write: Promise<boolean>) => write, genUUID: () => "op", refreshFlashcardV2Badges: mock.fn(),
+        failPurge: false, purgeRequests,
+        fetchSyncPost: async (url: string, data: typeof purgeRequests[number]) => {
+            assert.equal(url, "/api/flashcard/manageSourceLifecycle");
+            purgeRequests.push(data);
+            if (data.action === "previewPurgeActive") {
+                return {code: 0, data: {sourceRevision: {revisionID: "rev"}, purgePreview: {token: "token", cardCount: 3, reviewCount: 7}}};
+            }
+            assert.equal(data.action, "purgeActive");
+            return {code: state.failPurge ? -1 : 0};
+        },
         current, queue: [current] as Array<{card: {id: string, sourceID: string}}>, index: 0, sessionFinished: false, requestPending: false,
         suspendLabel: "Suspend", buried, buryLabel: buried ? "Unbury" : "Bury",
-        dialog: {element: {isConnected: true, dataset: {}}},
+        dialog: {element: {isConnected: true, dataset: {}, querySelector: () => ({innerText: "Current\n prompt\u200b"})}},
         lang: {flashcardReviewHistory: "Review history", flashcardReviewRemoveCard: "Remove card", selected: "Selected"},
         canUseReviewActions: () => !state.requestPending && !state.sessionFinished,
         require: (path: string) => {
             assert.equal(path, "./flashcardV2");
-            return {confirmFlashcardSourceRemoval: (id: string, saved: () => void, _signal: unknown, canRemove: () => boolean) => {
+            return {confirmFlashcardSourcePurge: runInNewContext(transpileModule(purge + "\nconfirmFlashcardSourcePurge;", {
+                compilerOptions: {target: ScriptTarget.ES2021},
+            }).outputText, state), confirmFlashcardSourceRemoval: (id: string, saved: () => void, _signal: unknown, canRemove: () => boolean) => {
                 assert.equal(id, "source");
                 confirm = () => { if (canRemove()) { saved(); } };
             }};
@@ -56,7 +76,8 @@ const harness = (id: string, buried = false) => {
         window: {siyuan: {config: {readonly: false, keymap: {general: {
             flashcardBuryCurrent: {custom: "⌥1"}, flashcardSuspendCurrent: {custom: "⌥2"},
             flashcardResetCurrent: {custom: "⌥3"}, flashcardRemoveCurrent: {custom: "⌥4"},
-        }}}, languages: {reset: "Reset", resetCardTip: "Reset ${x}", flashcardReviewRemoveCard: "Remove card", selected: "Selected",
+        }}}, languages: {flashcardPurgeSource: "Purge source",
+            flashcardPurgeSourceTip: "Cards ${cards}, reviews ${reviews}", reset: "Reset", resetCardTip: "Reset ${x}", flashcardReviewRemoveCard: "Remove card", selected: "Selected",
             flashcardSuspendSource: "Suspend source", flashcardSourceActionCounts: "Process ${affected}, skip ${skipped} due to conflicts",
             flashcardLoadFailed: "Load failed", emptyContent: "Empty"}}},
         menu: {addItem: (value: typeof item) => { item = value; }},
@@ -218,6 +239,49 @@ test("removing a card requires confirmation and affects only that card", () => {
     stale.state.queue = [{card: {id: "another", sourceID: "source"}}];
     stale.confirm();
     assert.equal(stale.mutations.length, 0);
+});
+
+test("purging during review confirms the full scope and advances without writing deleted session cards", async () => {
+    const h = harness("flashcardV2PurgeSource");
+    const {state} = h;
+    state.queue.push({card: {id: "sibling", sourceID: "source"}}, {card: {id: "other", sourceID: "different"}});
+    await h.click();
+    assert.match(h.message(), /Current prompt.*Cards 3, reviews 7/);
+    assert.deepEqual(state.purgeRequests.map(r => r.action), ["previewPurgeActive"]);
+    assert.equal(state.nextCard.mock.callCount(), 0);
+    state.failPurge = true;
+    assert.equal(await h.confirm(), false);
+    assert.equal(state.requestPending, false);
+    assert.equal(state.queue.length, 3);
+    assert.equal(state.invalidateUndo.mock.callCount(), 0);
+    state.failPurge = false;
+    assert.equal(await h.confirm(), true);
+    const submitted = state.purgeRequests[2];
+    assert.equal(submitted.sourceID, "source");
+    assert.equal(submitted.expectedRevision, "rev");
+    assert.equal(submitted.purgeToken, "token");
+    assert.equal(state.nextCard.mock.callCount(), 1);
+    assert.deepEqual(h.history, ["flashcard-review-card-removed"]);
+    assert.equal(h.mutations.length, 0);
+    assert.deepEqual(Array.from(state.queue, item => item.card.id), ["other"]);
+    assert.deepEqual(state.deferredCardIDs, ["other"]);
+    assert.deepEqual([...state.initialNewCardIDs], ["other"]);
+    assert.deepEqual(Array.from(state.invalidateUndo.mock.calls[0].arguments[0]), ["card", "sibling"]);
+    assert.deepEqual(state.weakCards.restore.mock.calls.map(call => call.arguments[0]), ["card", "sibling"]);
+});
+
+test("a stale, closed or read-only review cannot confirm permanent deletion", async () => {
+    for (const change of ["readonly", "closed", "rendered", "moved"]) {
+        const h = harness("flashcardV2PurgeSource");
+        await h.click();
+        if (change === "readonly") { h.state.window.siyuan.config.readonly = true; }
+        if (change === "closed") { h.state.managementLifecycle.abort(); }
+        if (change === "rendered") { h.state.renderGeneration++; }
+        if (change === "moved") { h.state.index++; }
+        assert.equal(await h.confirm(), false);
+        assert.equal(h.state.purgeRequests.length, 1);
+        assert.equal(h.state.nextCard.mock.callCount(), 0);
+    }
 });
 
 test("confirmed source removal skips only that source in the active queue", async () => {

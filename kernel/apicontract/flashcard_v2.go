@@ -850,7 +850,8 @@ type FlashcardV2SourceHistoryConfig struct {
 }
 
 // FlashcardV2SourceLifecycleRequest 保留 delete 和 restore 的可恢复行为。
-// previewPurge 仅需 sourceID，返回已移除卡源的确认范围，不写入批次。purge 要求传入预览返回的
+// previewPurge 预览已移除的卡源，previewPurgeActive 预览活动卡源。均仅需 sourceID，不写入批次。
+// 分别用 purge 和 purgeActive 提交，要求传入预览返回的
 // expectedRevision（sourceRevision.revisionID）、purgeToken、唯一 operationID 和正数 changedAt。
 // 确认后永久删除同源卡片、排期及复习历史，保留笔记、同步日志和备份。版本变化或冲突时重新预览。
 type FlashcardV2SourceLifecycleRequest struct {

@@ -13,10 +13,12 @@ import (
 )
 
 const (
-	SourceActionDelete       = "delete"
-	SourceActionRestore      = "restore"
-	SourceActionPreviewPurge = "previewPurge"
-	SourceActionPurge        = "purge"
+	SourceActionDelete             = "delete"
+	SourceActionRestore            = "restore"
+	SourceActionPreviewPurge       = "previewPurge"
+	SourceActionPurge              = "purge"
+	SourceActionPreviewPurgeActive = "previewPurgeActive"
+	SourceActionPurgeActive        = "purgeActive"
 )
 
 // SourceLifecycleRequest 描述卡源移除、恢复和永久删除操作。
@@ -219,7 +221,8 @@ func (store *Store) ManageSourceLifecycle(ctx context.Context,
 	if store.closed {
 		return SourceLifecycleResult{}, errors.New("flashcard store is closed")
 	}
-	if request.Action == SourceActionPreviewPurge || request.Action == SourceActionPurge {
+	switch request.Action {
+	case SourceActionPreviewPurge, SourceActionPurge, SourceActionPreviewPurgeActive, SourceActionPurgeActive:
 		return store.purgeSourceLocked(ctx, request)
 	}
 	if strings.TrimSpace(request.OperationID) == "" || strings.TrimSpace(request.SourceID) == "" ||

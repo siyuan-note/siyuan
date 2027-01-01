@@ -867,7 +867,7 @@ test("the source preview ignores a superseded request and a response after the m
 const managementRenderers = () => {
     const source = readFileSync("src/card/flashcardV2.ts", "utf8");
     const script = source.slice(source.indexOf("const managedCardMetrics ="),
-        source.indexOf("export const confirmFlashcardSourceRemoval =")) +
+        source.indexOf("export const confirmFlashcardSourcePurge =")) +
         source.slice(source.indexOf("const renderManagedCard ="), source.indexOf("const setFlashcardV2ReviewSetMembership ="));
     return runInNewContext(transpileModule(script + "\n[managedCardHeader, renderManagedCards];", {
         compilerOptions: {target: ScriptTarget.ES2021},

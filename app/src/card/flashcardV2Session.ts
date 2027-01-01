@@ -1808,7 +1808,7 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
             let undoRequest: {operationID: string, reviewEventID: string, cardID: string, undoneAt: number};
             let reviewDisposed = false;
             let pendingReviewWrite: Promise<unknown>;
-            const trackReviewWrite = (operation: Promise<unknown>) => {
+            const trackReviewWrite = <T>(operation: Promise<T>) => {
                 const pending = operation.finally(() => {
                     if (pendingReviewWrite === pending) { pendingReviewWrite = undefined; }
                 });
@@ -2752,6 +2752,56 @@ ${sessionCompletionActions(waiting.due ? weakCount : 0, {waiting: true, early: w
                     if (!loaded) { requestPending = false; }
                 });
             };
+            const currentCardSummary = (fallback: string) => {
+                const front = dialog.element.querySelector<HTMLElement>("[data-flashcard-front]");
+                const text = front?.innerText.replaceAll(Constants.ZWSP, "").replace(/\s+/g, " ").trim() ||
+                    front?.querySelector("img")?.getAttribute("alt")?.trim() || fallback;
+                const preview = Array.from(text);
+                return preview.length > 100 ? preview.slice(0, 100).join("") + "..." : text;
+            };
+            const purgeReviewSource = async (current: IFlashcardV2SessionQueueCard) => {
+                const generation = renderGeneration;
+                const {sourceID} = current.card;
+                const canPurge = () => canUseReviewActions() && !window.siyuan.config.readonly && !reviewDisposed &&
+                    dialog.element.isConnected && dialog.element.dataset.dialogClosing !== "true" &&
+                    generation === renderGeneration && queue[index]?.card.id === current.card.id;
+                if (!canPurge()) { return; }
+                const commit = async (purge: () => Promise<boolean>) => {
+                    requestPending = true;
+                    updateUndoButton();
+                    let saved = false;
+                    try {
+                        saved = await purge();
+                    } finally {
+                        if (!saved) {
+                            requestPending = false;
+                            updateUndoButton();
+                        }
+                    }
+                    if (!saved) { return false; }
+                    // 内核已删除同源的会话记录，不能再向这些记录写入跳过状态。
+                    const removed = queue.filter(item => item.card.sourceID === sourceID).map(item => item.card.id);
+                    invalidateUndo(removed);
+                    for (const id of removed) {
+                        initialNewCardIDs.delete(id);
+                        weakCards.restore(id);
+                        const position = deferredCardIDs.indexOf(id);
+                        if (position >= 0) { deferredCardIDs.splice(position, 1); }
+                    }
+                    queue = queue.filter(item => item.card.sourceID !== sourceID);
+                    index = queue.length;
+                    notifyFlashcardV2ReviewChange("flashcard-review-card-removed");
+                    if (!reviewDisposed && !sessionFinished) { nextCard(); }
+                    return true;
+                };
+                const title = currentCardSummary(sourceBlockID || sourceID);
+                const {confirmFlashcardSourcePurge} = await import("./flashcardV2");
+                await confirmFlashcardSourcePurge({
+                    sourceID, title, status: "active",
+                    signal: managementLifecycle.signal, canPurge,
+                    onConfirm: purge => trackReviewWrite(commit(purge)),
+                });
+            };
             const setCurrentDue = () => {
                 if (!canUseReviewActions() || window.siyuan.config.readonly) { return false; }
                 const current = queue[index];
@@ -3005,6 +3055,8 @@ ${sessionCompletionActions(waiting.due ? weakCount : 0, {waiting: true, early: w
                                         skipManagedSessionCards(siblings.map(item => item.card.id), "sourceRemoved");
                                     }, undefined, canRemove);
                                 }});
+                            menu.addItem({id: "flashcardV2PurgeSource", label: lang.flashcardPurgeSource, icon: "iconTrashcan",
+                                disabled: window.siyuan.config.readonly, click: () => purgeReviewSource(current)});
                             if (!dialog.mount && outline.available()) {
                                 menu.addItem({
                                     id: "flashcardV2WorkspaceOutline",
@@ -3227,11 +3279,7 @@ ${sessionCompletionActions(waiting.due ? weakCount : 0, {waiting: true, early: w
                     const reviewedIndex = index;
                     const requeueAgain = reinforcement && ratingElement.dataset.rating === "again";
                     const learnAhead = !reinforcement && canLearnFlashcardV2Ahead(queue[reviewedIndex], reviewedAt);
-                    const front = dialog.element.querySelector<HTMLElement>("[data-flashcard-front]");
-                    const text = front?.innerText.replace(/\s+/g, " ").trim() ||
-                        front?.querySelector("img")?.getAttribute("alt")?.trim() || window.siyuan.languages.riffCard;
-                    const preview = Array.from(text);
-                    const summary = preview.length > 100 ? preview.slice(0, 100).join("") + "..." : text;
+                    const summary = currentCardSummary(window.siyuan.languages.riffCard);
                     const submittedAnswerResult = snapshotFlashcardV2AnswerResult(answerResult);
                     emitFlashcardV2Lifecycle(app, "flashcard-review-rating-submitted", {
                         cardID: currentModel?.card.id,

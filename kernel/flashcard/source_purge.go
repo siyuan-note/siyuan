@@ -28,7 +28,8 @@ type sourcePurgeHistory struct {
 
 func (store *Store) purgeSourceLocked(ctx context.Context, request SourceLifecycleRequest) (SourceLifecycleResult, error) {
 	var result SourceLifecycleResult
-	commit := request.Action == SourceActionPurge
+	commit := request.Action == SourceActionPurge || request.Action == SourceActionPurgeActive
+	active := request.Action == SourceActionPreviewPurgeActive || request.Action == SourceActionPurgeActive
 	if strings.TrimSpace(request.SourceID) == "" || commit && (strings.TrimSpace(request.OperationID) == "" || request.ChangedAt <= 0 || request.ExpectedRevision == "" || request.PurgeToken == "") {
 		return result, errors.New("invalid flashcard source purge request")
 	}
@@ -62,7 +63,12 @@ func (store *Store) purgeSourceLocked(ctx context.Context, request SourceLifecyc
 	if err = decodeStrictJSON(source.Payload, &value); err != nil {
 		return result, err
 	}
-	if value.Status != "deleted" || commit && source.RevisionID != request.ExpectedRevision {
+	// 复习中的卡源可以直接确认永久删除，管理页仍要求先移除。两条路径都不能跨状态提交。
+	requiredStatus := "deleted"
+	if active {
+		requiredStatus = "active"
+	}
+	if value.Status != requiredStatus || commit && source.RevisionID != request.ExpectedRevision {
 		return result, ErrRevisionConflict
 	}
 	targets, history, preview, err := store.projection.sourcePurgePlan(ctx, source)

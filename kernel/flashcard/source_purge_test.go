@@ -38,6 +38,11 @@ func TestPurgeRemovedSource(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	if _, err = store.ManageSourceLifecycle(ctx, SourceLifecycleRequest{
+		SourceID: sourceID, Action: SourceActionPreviewPurgeActive,
+	}); !errors.Is(err, ErrRevisionConflict) {
+		t.Fatal("review preview accepted a removed source", err)
+	}
 	planned, err := store.ManageSourceLifecycle(ctx, preview)
 	if err != nil || planned.PurgePreview == nil || planned.PurgePreview.CardCount != 1 || planned.PurgePreview.ReviewCount != 1 || planned.Batch != nil {
 		t.Fatal(planned, err)
@@ -198,6 +203,72 @@ func TestPurgeSourceRequiresCurrentPlanAndPreservesSharedEntities(t *testing.T) 
 	}
 	if queue, err := store.projection.SessionQueue(ctx, "session"); err != nil || len(queue) != 0 {
 		t.Fatal(queue, err)
+	}
+}
+
+func TestPurgeActiveSourceDuringReview(t *testing.T) {
+	ctx := context.Background()
+	store := newGenerationTestStore(t, ctx)
+	defer store.Close()
+	const now int64 = 1786431600000
+	setupLegacyCompatibilityBuiltins(t, ctx, store, now)
+	created, err := store.CreateQuickSources(ctx, QuickSourceRequest{OperationID: "create", BlockIDs: []string{"keep"}, CreatedAt: now})
+	if err != nil {
+		t.Fatal(err)
+	}
+	const sourceID = "active"
+	_, err = store.CreateBasicSource(ctx, BasicSourceRequest{OperationID: "basic", SourceID: sourceID,
+		BlockIDs: []string{"prompt", "answer"}, Direction: BasicDirectionBidirectional, CreatedAt: now})
+	if err != nil {
+		t.Fatal(err)
+	}
+	cardID := BasicForwardCardID(sourceID)
+	session, err := store.StartStudySession(ctx, StudyQueueRequest{OperationID: "study", SessionID: "session",
+		CardIDs: []string{cardID, created.CardIDs[0]}, ReviewMode: "normal", Seed: "stable", Now: now + 1, NewLimit: 5, ReviewLimit: 5})
+	if err != nil || len(session.SessionCards) != 2 {
+		t.Fatal(session, err)
+	}
+	before := len(store.journal.Batches())
+	preview := SourceLifecycleRequest{SourceID: sourceID, Action: SourceActionPreviewPurgeActive}
+	plan, err := store.ManageSourceLifecycle(ctx, preview)
+	if err != nil || plan.PurgePreview == nil || plan.PurgePreview.CardCount != 2 ||
+		plan.PurgePreview.ReviewCount != 0 || before != len(store.journal.Batches()) {
+		t.Fatal(plan, err)
+	}
+	req := SourceLifecycleRequest{SourceID: sourceID, OperationID: "purge-active", Action: SourceActionPurge, ChangedAt: now + 3,
+		ExpectedRevision: plan.SourceRevision.RevisionID, PurgeToken: plan.PurgePreview.Token}
+	if _, err = store.ManageSourceLifecycle(ctx, req); !errors.Is(err, ErrRevisionConflict) {
+		t.Fatal("wrong source status", err)
+	}
+	req.Action = SourceActionPurgeActive
+	if _, err = store.ReviewCard(ctx, ReviewRequest{OperationID: "review", CardID: cardID, Rating: ReviewGood,
+		ReviewMode: "normal", ReviewedAt: now + 2}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err = store.ManageSourceLifecycle(ctx, req); !errors.Is(err, ErrRevisionConflict) {
+		t.Fatal("stale confirmation", err)
+	}
+	plan, err = store.ManageSourceLifecycle(ctx, preview)
+	if err != nil || plan.PurgePreview == nil || plan.PurgePreview.ReviewCount != 1 {
+		t.Fatal(plan, err)
+	}
+	req.PurgeToken = plan.PurgePreview.Token
+	before = len(store.journal.Batches())
+	for range 2 {
+		result, err := store.ManageSourceLifecycle(ctx, req)
+		if err != nil || !result.SourceRevision.Deleted || len(store.journal.Batches()) != before+1 {
+			t.Fatal(result, err)
+		}
+	}
+	if err = store.RebuildProjection(ctx); err != nil {
+		t.Fatal(err)
+	}
+	queue, err := store.projection.SessionQueue(ctx, "session")
+	if err != nil || len(queue) != 1 || queue[0].Card.ID != created.CardIDs[0] {
+		t.Fatal(queue, err)
+	}
+	if history, err := store.projection.CardHistory(ctx, cardID, 50, 0); err != nil || len(history) != 0 {
+		t.Fatal(history, err)
 	}
 }
 

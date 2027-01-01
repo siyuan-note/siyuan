@@ -1347,40 +1347,58 @@ ${!grouped && "sortable" in column ? `<button type="button" data-type="sortColum
     }).join("")}</li>`;
 };
 
-const addPurgeSourceAction = (menu: Menu, card: IFlashcardSearchResult, refresh: () => void, signal: AbortSignal, icon?: string) => {
-    if (card?.sourceStatus !== "deleted") { return; }
+export const confirmFlashcardSourcePurge = async (options: {
+    sourceID: string;
+    title: string;
+    status: "active" | "deleted";
+    signal: AbortSignal;
+    canPurge?: () => boolean;
+    onConfirm: (purge: () => Promise<boolean>) => Promise<boolean>;
+}) => {
+    const {sourceID, title, signal, status} = options;
+    const canPurge = () => !signal.aborted && !window.siyuan.config.readonly && (!options.canPurge || options.canPurge());
+    if (!canPurge()) { return; }
+    const response = await fetchSyncPost("/api/flashcard/manageSourceLifecycle",
+        {sourceID, action: status === "active" ? "previewPurgeActive" : "previewPurge"}, undefined, true, signal);
+    if (!canPurge() || response.code !== 0 || !response.data.purgePreview) { return; }
+    const {cardCount, reviewCount, token} = response.data.purgePreview;
+    const request = {
+        operationID: genUUID(), sourceID, action: status === "active" ? "purgeActive" : "purge",
+        changedAt: Date.now(), purgeToken: token, expectedRevision: response.data.sourceRevision.revisionID,
+    };
     const lang = window.siyuan.languages;
-    const sourceID = card.card.sourceID;
-    menu.addItem({
-        icon,
-        label: lang.flashcardPurgeSource,
-        disabled: window.siyuan.config.readonly || card.hasUnresolvedConflict,
-        click: async () => {
-            const response = await fetchSyncPost("/api/flashcard/manageSourceLifecycle",
-                {sourceID, action: "previewPurge"}, undefined, true, signal);
-            if (signal.aborted || response.code !== 0 || !response.data.purgePreview) { return; }
-            const {cardCount, reviewCount, token} = response.data.purgePreview;
-            const operationID = genUUID();
-            const changedAt = Date.now();
-            const tip = lang.flashcardPurgeSourceTip.replace("${cards}", String(cardCount)).replace("${reviews}", String(reviewCount));
-            confirmDialog({
-                title: lang.flashcardPurgeSource,
-                text: `<strong>${escapeHtml(card.sourceTitle || card.sourceBlockID || sourceID)}</strong><div class="fn__hr"></div>${escapeHtml(tip)}`,
-                isDelete: true,
-                confirmLabel: lang.flashcardPurgeSource,
-                confirm: async () => {
-                    if (signal.aborted || window.siyuan.config.readonly) { return false; }
-                    const result = await fetchSyncPost("/api/flashcard/manageSourceLifecycle", {
-                        operationID, sourceID, action: "purge", changedAt, purgeToken: token,
-                        expectedRevision: response.data.sourceRevision.revisionID,
-                    });
-                    if (result.code !== 0) { return false; }
-                    void refreshFlashcardV2Badges();
-                    refresh();
-                    return true;
-                },
+    const tip = lang.flashcardPurgeSourceTip.replace("${cards}", String(cardCount)).replace("${reviews}", String(reviewCount));
+    confirmDialog({
+        title: lang.flashcardPurgeSource,
+        text: `<strong>${escapeHtml(title || sourceID)}</strong><div class="fn__hr"></div>${escapeHtml(tip)}`,
+        isDelete: true,
+        confirmLabel: lang.flashcardPurgeSource,
+        confirm: async () => {
+            if (!canPurge()) { return false; }
+            return options.onConfirm(async () => {
+                const result = await fetchSyncPost("/api/flashcard/manageSourceLifecycle", request);
+                if (result.code !== 0) { return false; }
+                void refreshFlashcardV2Badges();
+                return true;
             });
         },
+    });
+};
+
+const addPurgeSourceAction = (menu: Menu, card: IFlashcardSearchResult, refresh: () => void, signal: AbortSignal, icon?: string) => {
+    if (card?.sourceStatus !== "deleted") { return; }
+    menu.addItem({
+        icon,
+        label: window.siyuan.languages.flashcardPurgeSource,
+        disabled: window.siyuan.config.readonly || card.hasUnresolvedConflict,
+        click: () => confirmFlashcardSourcePurge({
+            sourceID: card.card.sourceID, title: card.sourceTitle || card.sourceBlockID, status: "deleted", signal,
+            onConfirm: async purge => {
+                if (!await purge()) { return false; }
+                refresh();
+                return true;
+            },
+        }),
     });
 };
 

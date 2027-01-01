@@ -133,9 +133,20 @@ func TestAttributeViewRelationItemEncrypted(t *testing.T) {
 		Data: AttributeViewRelationItemsChange{AddItemIDs: []string{created.ItemID}}}}}); err != nil {
 		t.Fatal(err)
 	}
+	// 加密索引中残留的关联源在普通工作区有同名文件，刷新时只能检查加密笔记本中的路径。
+	missingID := ast.NewNodeID()
+	if err = os.WriteFile(filepath.Join(util.DataDir, "storage", "av", missingID+".json"), []byte("{"), 0600); err != nil {
+		t.Fatal(err)
+	}
+	if err = av.UpsertAvBackRelInBoxWithErr(missingID, fixture.target.ID, boxID); err != nil {
+		t.Fatal(err)
+	}
 	if err = PerformTxSync(&Transaction{DoOperations: []*Operation{{Action: "updateAttrViewCell", AvID: fixture.target.ID,
 		BlockID: fixture.sourceBlockID, RowID: created.ItemID, KeyID: fixture.textKeyID, RelationContext: detailContext,
 		Data: &av.Value{Type: av.KeyTypeText, Text: &av.ValueText{Content: "Encrypted scoped edit"}}}}}); err != nil {
+		t.Fatal(err)
+	}
+	if err = av.RemoveAvRelInBoxWithErr(missingID, fixture.target.ID, boxID); err != nil {
 		t.Fatal(err)
 	}
 	detailView, _, _, err := RenderAttributeViewWithTargetOptions(fixture.sourceBlockID, fixture.target.ID, "", "", 1, 50, nil,

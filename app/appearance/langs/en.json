@@ -1,4 +1,5 @@
 {
+	"flashcardSpreadDue": "Spread cards evenly from tomorrow through the selected date",
 	"flashcardEditInSequence": "Edit cards one by one",
 	"tagReference": "Tag reference",
 	"skipExitSyncTip": "If you skip sync, unsynced changes stay on this device only",

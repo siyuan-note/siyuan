@@ -1,4 +1,5 @@
 {
+	"flashcardSpreadDue": "Karten von morgen bis zum gewählten Datum gleichmäßig verteilen",
 	"flashcardEditInSequence": "Karten nacheinander bearbeiten",
 	"tagReference": "Tag-Verweis",
 	"skipExitSyncTip": "Wenn du die Synchronisierung überspringst, bleiben nicht synchronisierte Änderungen nur auf diesem Gerät",

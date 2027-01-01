@@ -1,4 +1,5 @@
 {
+	"flashcardSpreadDue": "從明天到所選日期按天均分卡片",
 	"flashcardEditInSequence": "逐張編輯",
 	"tagReference": "標籤引用",
 	"skipExitSyncTip": "略過後，未同步的變更只會保留在本機",

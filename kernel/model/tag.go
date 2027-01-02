@@ -242,11 +242,9 @@ func naturalTagLess(left, right string) bool {
 func SearchTags(keyword string) (ret []string) {
 	ret = []string{}
 
-	sql.FlushQueue()
-
-	labels := labelBlocksByKeyword(keyword)
+	labels := SearchTagLabels(keyword)
 	keyword = strings.Join(strings.Split(keyword, " "), search.TermSep)
-	for label := range labels {
+	for _, label := range labels {
 		if "" == keyword {
 			ret = append(ret, util.EscapeHTML(label))
 			continue
@@ -254,6 +252,19 @@ func SearchTags(keyword string) (ret []string) {
 
 		_, t := search.MarkText(label, keyword, 1024, Conf.Search.Load().CaseSensitive)
 		ret = append(ret, t)
+	}
+	sort.Strings(ret)
+	return
+}
+
+// SearchTagLabels 返回匹配关键字的标签原文，不做 HTML 转义，也不加搜索高亮。
+func SearchTagLabels(keyword string) (ret []string) {
+	ret = []string{}
+
+	sql.FlushQueue()
+
+	for label := range labelBlocksByKeyword(keyword) {
+		ret = append(ret, label)
 	}
 	sort.Strings(ret)
 	return

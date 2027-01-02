@@ -57,7 +57,7 @@ func tagHandler(args map[string]any) (CallToolResult, error) {
 
 func tagList(args map[string]any) (CallToolResult, error) {
 	keyword, _ := args["keyword"].(string)
-	tags := model.SearchTags(keyword)
+	tags := model.SearchTagLabels(keyword)
 
 	if len(tags) == 0 {
 		return CallToolResult{Content: []ContentItem{{Type: "text", Text: "no tags found"}}}, nil

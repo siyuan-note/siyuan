@@ -21,7 +21,7 @@ import (
 
 var DocumentTool = &Tool{
 	Name:        "document",
-	Description: "Document operations. Actions: get(id), create(notebook, parentID, title, markdown?), list(notebook, parentID=notebook root by default, page=1, pageSize=128), delete(id, dryRun?), rename(id, title), move(id, notebook, parentID, dryRun?), duplicate(id), search_docs(keyword), info(id). Use block.get for individual block content and block.get_kramdown for document body or stored block Markdown. document.get provides metadata and the document title, not the document body. Use export for export-formatted output. search_docs discovers documents by title path (hPath) or exact document ID, also matching notebook names and configured name/alias/memo fields; use search.fulltext for block content and sql.query for structured filters or statistics. list returns at most 128 visible direct child documents, excluding hidden documents, not a recursive tree, and reports truncation when more children exist. Increment page while hasMore is true. Use parentID=\"\" for the notebook root. Titles are independent literal text. The legacy path=hPath parameter checks each candidate ancestor chain; ambiguous paths, empty or slash-containing ancestor titles and unavailable indexes return explicit errors. Never derive identity or hierarchy from a display hPath.",
+	Description: "Document operations. Actions: get(id), create(notebook, parentID, title, markdown?), list(notebook, parentID=notebook root by default, page=1, pageSize=128), delete(id, dryRun?), rename(id, title), move(id, notebook, parentID, dryRun?), duplicate(id), search_docs(keyword), info(id). Use block.get for individual block content and block.get_kramdown for document body or stored block Markdown. document.get provides metadata and the document title, not the document body. Use export for export-formatted output. search_docs discovers documents by title path (hPath) or exact document ID, also matching notebook names and configured name/alias/memo fields; use search.fulltext for block content and sql.query for structured filters or statistics. search_docs returns a limited number of documents and reports hasMore when others match. list returns at most 128 visible direct child documents, excluding hidden documents, not a recursive tree, and reports truncation when more children exist. Increment page while hasMore is true. Use parentID=\"\" for the notebook root. Titles are independent literal text. The legacy path=hPath parameter checks each candidate ancestor chain; ambiguous paths, empty or slash-containing ancestor titles and unavailable indexes return explicit errors. Never derive identity or hierarchy from a display hPath.",
 	EffectScope: EffectScopeLocal,
 	ActionEffects: map[string]ToolEffects{
 		"get":         {LocalRead: true},
@@ -369,14 +369,18 @@ func documentSearchDocs(args map[string]any) (CallToolResult, error) {
 		return CallToolResult{Content: []ContentItem{{Type: "text", Text: "keyword is required"}}, IsError: true}, nil
 	}
 
-	docs := model.SearchDocs(keyword, false, nil)
+	docs, hasMore := model.SearchDocsWithLimitInfo(keyword, false, nil)
 	items := make([]map[string]any, 0, len(docs))
 	if len(docs) == 0 {
-		return textResult("no documents found", map[string]any{"documents": items, "count": len(items)}), nil
+		return textResult("no documents found", map[string]any{"documents": items, "count": len(items), "hasMore": hasMore}), nil
 	}
 
 	var sb strings.Builder
-	fmt.Fprintf(&sb, "Search results matching '%s' (%d):\n\n", keyword, len(docs))
+	if hasMore {
+		fmt.Fprintf(&sb, "Search results matching '%s' (showing first %d):\n\n", keyword, len(docs))
+	} else {
+		fmt.Fprintf(&sb, "Search results matching '%s' (%d):\n\n", keyword, len(docs))
+	}
 	for _, d := range docs {
 		typ, id, name := model.SearchDocDisplayFields(d)
 		items = append(items, map[string]any{"type": typ, "id": id, "name": name, "box": d["box"], "hPath": d["hPath"]})
@@ -386,7 +390,10 @@ func documentSearchDocs(args map[string]any) (CallToolResult, error) {
 			fmt.Fprintf(&sb, "- [%s] %s (id: %s, notebook: %s, hPath: %s)\n", typ, name, id, d["box"], d["hPath"])
 		}
 	}
-	return textResult(sb.String(), map[string]any{"documents": items, "count": len(items)}), nil
+	if hasMore {
+		sb.WriteString("\nTruncated: more documents match. This is not a complete listing. Use a more specific keyword to find the others.\n")
+	}
+	return textResult(sb.String(), map[string]any{"documents": items, "count": len(items), "hasMore": hasMore}), nil
 }
 
 func documentInfo(args map[string]any) (CallToolResult, error) {

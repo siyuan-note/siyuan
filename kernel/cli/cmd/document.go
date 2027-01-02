@@ -408,7 +408,7 @@ var documentSearchCmd = &cobra.Command{
 		if keyword == "" {
 			return fmt.Errorf("keyword is required")
 		}
-		docs := model.SearchDocs(keyword, false, nil)
+		docs, hasMore := model.SearchDocsWithLimitInfo(keyword, false, nil)
 		switch outputFormat {
 		case "json":
 			data, _ := json.MarshalIndent(docs, "", "  ")
@@ -425,7 +425,11 @@ var documentSearchCmd = &cobra.Command{
 				fmt.Fprintf(w, "%s\t%s\t%s\t%s\n", typ, id, name, d["hPath"])
 			}
 			w.Flush()
-			fmt.Printf("\n%d document(s)\n", len(docs))
+			if hasMore {
+				fmt.Printf("\nShowing first %d document(s); use a more specific keyword to find the others\n", len(docs))
+			} else {
+				fmt.Printf("\n%d document(s)\n", len(docs))
+			}
 		}
 		return nil
 	},

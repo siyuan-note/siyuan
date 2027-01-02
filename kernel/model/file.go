@@ -261,6 +261,12 @@ func (box *Box) moveCorruptedData(filePath string) {
 }
 
 func SearchDocs(keyword string, flashcard bool, excludeIDs []string) (ret []map[string]string) {
+	ret, _ = SearchDocsWithLimitInfo(keyword, flashcard, excludeIDs)
+	return
+}
+
+// SearchDocsWithLimitInfo 搜索文档，并返回是否还有因搜索结果数上限而未列出的文档。
+func SearchDocsWithLimitInfo(keyword string, flashcard bool, excludeIDs []string) (ret []map[string]string, hasMore bool) {
 	confSearchSnapshot := Conf.LoadSearch()
 
 	ret = []map[string]string{}
@@ -344,7 +350,13 @@ func SearchDocs(keyword string, flashcard bool, excludeIDs []string) (ret []map[
 			}
 
 			condition, args := buildSearchDocsCondition(keywords, excludeIDs, confSearchSnapshot)
-			rootBlocks = queryRootBlocks(condition, keyword, confSearchSnapshot.Limit, args...)
+			// 不显示的笔记本文档不占用结果数，多查一篇用于判断是否还有更多文档
+			boxDocFilter, boxDocArgs := buildRootIDExclusionFilter(hiddenBoxDocRootIDs())
+			args = append(args, boxDocArgs...)
+			rootBlocks = queryRootBlocks(condition+boxDocFilter, keyword, confSearchSnapshot.Limit+1, args...)
+			if hasMore = len(rootBlocks) > confSearchSnapshot.Limit; hasMore {
+				rootBlocks = rootBlocks[:confSearchSnapshot.Limit]
+			}
 		} else {
 			for _, box := range boxes {
 				data := map[string]string{"path": "/", "hPath": box.Name + "/", "title": box.Name, "box": box.ID, "boxIcon": box.Icon}

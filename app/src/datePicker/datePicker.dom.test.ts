@@ -120,6 +120,39 @@ const browserCases = async (sources: Record<string, string>, css: string) => {
     equal(await keyboard.result, {type: "confirm", value: "2024-02-05", changed: true});
     await tick();
 
+    const start = makeInput();
+    start.value = "2026-12-14";
+    const startBinding = api.bindDatePicker(start);
+    const typeDate = (value: string) => {
+        const input = texts(current())[0];
+        input.focus();
+        input.select();
+        for (const data of value) {
+            input.dispatchEvent(new InputEvent("beforeinput", {bubbles: true, cancelable: true, inputType: "insertText", data}));
+        }
+        return input;
+    };
+    for (const day of ["1", "2", "3", "21", "02"]) {
+        startBinding.open();
+        const input = typeDate("2026-12-" + day);
+        const expected = "2026-12-" + day.padStart(2, "0");
+        equal(input.value, expected);
+        equal(input.getAttribute("aria-invalid"), "false", "The displayed day can be confirmed");
+        ok(!current().querySelector<HTMLButtonElement>('[data-action="confirm"]').disabled);
+        press("Enter"); await tick();
+        equal(start.value, expected);
+        ok(!api.isDatePickerOpen(start));
+    }
+    start.min = "2026-01-02";
+    startBinding.open();
+    for (const value of ["2026-01-1", "2026-12-0", "2026-12-", "2026-02-29"]) {
+        equal(typeDate(value).getAttribute("aria-invalid"), "true", value);
+        press("Enter"); await tick();
+        ok(api.isDatePickerOpen(start));
+        equal(start.value, "2026-12-02");
+    }
+    startBinding.destroy(); start.remove(); await tick();
+
     const stepped = open({value: "2024-02-03", min: "2024-02-01", max: "2024-02-10", step: "2"});
     const steppedRoot = current();
     document.activeElement.dispatchEvent(new KeyboardEvent("keydown", {key: "ArrowRight", bubbles: true, cancelable: true}));

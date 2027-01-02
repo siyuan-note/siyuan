@@ -278,6 +278,15 @@ test("date segments keep their width when navigated, cleared and edited", browse
         assert.equal(shortDate.date, "0002-01-01");
         assert.deepEqual(shortDate.dateSelection, [8, 10]);
         assert.equal(shortDate.valid, false);
+
+        await webContents.executeJavaScript("dateCase.date.select()");
+        for (const text of "2026-12-2") { await webContents.debugger.sendCommand("Input.insertText", {text}); }
+        const singleDay = await read();
+        assert.equal(singleDay.value, "2026-12-02T10:12");
+        assert.equal(singleDay.valid, true);
+        assert.equal(singleDay.focus, "date");
+        await webContents.debugger.sendCommand("Input.insertText", {text: "1"});
+        assert.equal((await read()).value, "2026-12-21T10:12");
         return "";
     });
 });

@@ -10,7 +10,12 @@ const currentSegmentDraft = (input: HTMLInputElement) => {
     return state?.display === input.value ? state : undefined;
 };
 
-export const getDateInputDraft = (input: HTMLInputElement) => currentSegmentDraft(input)?.draft ?? input.value;
+export const getDateInputDraft = (input: HTMLInputElement) => {
+    const segment = currentSegmentDraft(input);
+    // 默认日期格式的日只有一位时，按显示值校验和提交，分段编辑仍保留原始数字供续输。
+    if (segment && /^\d{4,}-\d{2}-\d$/.test(segment.draft)) { return segment.display; }
+    return segment?.draft ?? input.value;
+};
 
 export const setDateInputDraft = (input: HTMLInputElement, value: string) => {
     segmentDrafts.delete(input);

@@ -6626,6 +6626,33 @@ func addAttributeViewBlock0(attrView *av.AttributeView, now int64, avID, dbBlock
 		addingBlockContent = util.UnescapeHTML(addingBlockContent)
 	}
 
+	// 在追加行或重新绑定已有行之前校验目标视图和分组。
+	viewBlockID := dbBlockID
+	if databaseScope {
+		viewBlockID = ""
+	}
+	view, err := getAttrViewViewByBlockID(attrView, viewBlockID)
+	if nil != err {
+		logging.LogErrorf("get view by block ID [%s] failed: %s", dbBlockID, err)
+		return
+	}
+
+	if "" != viewID {
+		view = attrView.GetView(viewID)
+		if nil == view {
+			logging.LogErrorf("get view by view ID [%s] failed", viewID)
+			return av.ErrViewNotFound
+		}
+	}
+
+	groupView := view
+	if "" != groupID {
+		groupView = view.GetGroupByID(groupID)
+		if nil == groupView {
+			return fmt.Errorf("attribute view group [%s] not found", groupID)
+		}
+	}
+
 	// 检查是否重复添加相同的块
 	blockValues := attrView.GetBlockKeyValues()
 	if nil == blockValues || nil == blockValues.Key {
@@ -6675,29 +6702,6 @@ func addAttributeViewBlock0(attrView *av.AttributeView, now int64, avID, dbBlock
 	}
 
 	blockValues.Values = append(blockValues.Values, blockValue)
-
-	viewBlockID := dbBlockID
-	if databaseScope {
-		viewBlockID = ""
-	}
-	view, err := getAttrViewViewByBlockID(attrView, viewBlockID)
-	if nil != err {
-		logging.LogErrorf("get view by block ID [%s] failed: %s", dbBlockID, err)
-		return
-	}
-
-	if "" != viewID {
-		view = attrView.GetView(viewID)
-		if nil == view {
-			logging.LogErrorf("get view by view ID [%s] failed", viewID)
-			return av.ErrViewNotFound
-		}
-	}
-
-	groupView := view
-	if "" != groupID {
-		groupView = view.GetGroupByID(groupID)
-	}
 
 	useGroupDefault := "" != groupID
 	var filterContext *av.FilterContext

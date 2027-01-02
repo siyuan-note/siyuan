@@ -6539,6 +6539,7 @@ func addAttributeViewBlocks(tx *Transaction, srcs []map[string]any, avID, dbBloc
 			tree, err = LoadTreeByBlockID(id)
 		}
 		if err != nil {
+			err = fmt.Errorf("%w: %s", err, id)
 			return
 		}
 		if err = tx.validateAttributeViewBinding(avID, tree); err != nil {
@@ -8728,13 +8729,13 @@ func updateAttributeViewValue0(tx *Transaction, attrView *av.AttributeView, keyI
 	} else {
 		keyValues = context.keyValues[keyID]
 		if nil == keyValues {
-			err = av.ErrKeyNotFound
+			err = fmt.Errorf("%w: %s", av.ErrKeyNotFound, keyID)
 			return
 		}
 		blockVal = context.blockValues[itemID]
 	}
 	if nil == blockVal {
-		err = av.ErrItemNotFound
+		err = fmt.Errorf("%w: %s", av.ErrItemNotFound, itemID)
 		return
 	}
 

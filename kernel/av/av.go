@@ -1417,7 +1417,7 @@ func (av *AttributeView) GetKey(keyID string) (ret *Key, err error) {
 			return
 		}
 	}
-	err = ErrKeyNotFound
+	err = fmt.Errorf("%w: %s", ErrKeyNotFound, keyID)
 	return
 }
 
@@ -1452,7 +1452,7 @@ func (av *AttributeView) GetKeyValues(keyID string) (ret *KeyValues, err error) 
 			return
 		}
 	}
-	err = ErrKeyNotFound
+	err = fmt.Errorf("%w: %s", ErrKeyNotFound, keyID)
 	return
 }
 

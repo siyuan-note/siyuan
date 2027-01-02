@@ -7,6 +7,8 @@ package tools
 import (
 	"encoding/json"
 	"fmt"
+	"slices"
+	"strings"
 
 	"github.com/88250/lute/ast"
 )
@@ -58,6 +60,27 @@ func positiveInt(args map[string]any, key string, fallback int) (int, error) {
 		return 0, fmt.Errorf("%s must be a positive integer", key)
 	}
 	return n, nil
+}
+
+// CheckOption 校验只接受固定编号的参数，供 MCP 和 CLI 共用。其他数字必须报错，不能当作默认值处理。
+func CheckOption(name string, value int, allowed ...int) error {
+	if slices.Contains(allowed, value) {
+		return nil
+	}
+	return fmt.Errorf("%s must be one of %s", name, strings.Join(strings.Fields(strings.Trim(fmt.Sprint(allowed), "[]")), ", "))
+}
+
+// optionInt 读取只接受固定编号的整数参数，未传入时返回 0。
+func optionInt(args map[string]any, key string, allowed ...int) (int, error) {
+	value, found := args[key]
+	if !found {
+		return 0, nil
+	}
+	n, ok := toInt(value)
+	if f, isFloat := value.(float64); !ok || isFloat && float64(n) != f {
+		n = -1
+	}
+	return n, CheckOption(key, n, allowed...)
 }
 
 func pageData(page, pageSize, total, pageCount int) map[string]any {

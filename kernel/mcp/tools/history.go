@@ -46,6 +46,11 @@ func init() {
 
 func historyHandler(args map[string]any) (CallToolResult, error) {
 	action, _ := args["action"].(string)
+	if action == "list" || action == "search" {
+		if _, err := optionInt(args, "type", 0, 1, 2, 3, 4); err != nil {
+			return blockToolError(err.Error())
+		}
+	}
 	switch action {
 	case "list":
 		return historyList(args)

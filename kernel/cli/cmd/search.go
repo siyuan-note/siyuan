@@ -5,11 +5,13 @@
 package cmd
 
 import (
+	"cmp"
 	"encoding/json"
 	"fmt"
 	"os"
 	"text/tabwriter"
 
+	"github.com/siyuan-note/siyuan/kernel/mcp/tools"
 	"github.com/siyuan-note/siyuan/kernel/model"
 
 	"github.com/spf13/cobra"
@@ -35,6 +37,9 @@ var searchCmd = &cobra.Command{
 
 		// --asset 切换到资源文件内容搜索模式
 		if assetMode, _ := cmd.Flags().GetBool("asset"); assetMode {
+			if err := checkSearchOptions(method, orderBy, 0, 3, 3); err != nil {
+				return err
+			}
 			return runAssetSearch(cmd, query, method, orderBy, page, pageSize)
 		}
 
@@ -48,6 +53,9 @@ var searchCmd = &cobra.Command{
 		typeFlags, _ := cmd.Flags().GetStringArray("type")
 		subtypeFlags, _ := cmd.Flags().GetStringArray("subtype")
 		groupBy, _ := cmd.Flags().GetInt("group-by")
+		if err := checkSearchOptions(method, orderBy, groupBy, 4, 7); err != nil {
+			return err
+		}
 
 		types := stringSliceToMap(typeFlags)
 		subTypes := stringSliceToMap(subtypeFlags)
@@ -93,6 +101,16 @@ var searchCmd = &cobra.Command{
 		}
 		return nil
 	},
+}
+
+// checkSearchOptions 校验搜索方式、排序和分组的编号，两种搜索模式的最大编号不同。
+func checkSearchOptions(method, orderBy, groupBy, maxMethod, maxOrderBy int) error {
+	options := []int{0, 1, 2, 3, 4, 5, 6, 7}
+	return cmp.Or(
+		tools.CheckOption("--method", method, options[:maxMethod+1]...),
+		tools.CheckOption("--order-by", orderBy, options[:maxOrderBy+1]...),
+		tools.CheckOption("--group-by", groupBy, options[:2]...),
+	)
 }
 
 func runAssetSearch(cmd *cobra.Command, query string, method, orderBy, page, pageSize int) error {

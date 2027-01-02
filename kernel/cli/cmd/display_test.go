@@ -4,7 +4,12 @@
 
 package cmd
 
-import "testing"
+import (
+	"fmt"
+	"testing"
+
+	"github.com/spf13/cobra"
+)
 
 func TestResolvePath(t *testing.T) {
 	paths := map[string]string{
@@ -184,5 +189,28 @@ func TestTruncate(t *testing.T) {
 				t.Fatalf("truncate(%q, %d) = %q, want %q", test.value, test.length, got, test.want)
 			}
 		})
+	}
+}
+
+func TestSearchOptionNumbers(t *testing.T) {
+	for _, test := range []struct {
+		method, orderBy, groupBy int
+		want                     string
+	}{
+		{0, 0, 0, ""}, {3, 7, 1, ""},
+		{5, 0, 0, "--method must be one of 0, 1, 2, 3, 4"},
+		{0, -1, 0, "--order-by must be one of 0, 1, 2, 3, 4, 5, 6, 7"},
+		{0, 8, 0, "--order-by must be one of 0, 1, 2, 3, 4, 5, 6, 7"},
+		{0, 0, 2, "--group-by must be one of 0, 1"},
+	} {
+		command := &cobra.Command{}
+		command.Flags().Int("method", test.method, "")
+		command.Flags().Int("order-by", test.orderBy, "")
+		command.Flags().Int("group-by", test.groupBy, "")
+		// 空查询直接返回，不需要准备索引。
+		err := searchCmd.RunE(command, []string{""})
+		if got := fmt.Sprint(err); test.want == "" && err != nil || test.want != "" && got != test.want {
+			t.Errorf("%+v: %v", test, err)
+		}
 	}
 }

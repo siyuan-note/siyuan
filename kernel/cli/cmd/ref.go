@@ -10,6 +10,7 @@ import (
 	"os"
 	"text/tabwriter"
 
+	"github.com/siyuan-note/siyuan/kernel/mcp/tools"
 	"github.com/siyuan-note/siyuan/kernel/model"
 	"github.com/siyuan-note/siyuan/kernel/treenode"
 
@@ -36,6 +37,9 @@ var refBacklinksCmd = &cobra.Command{
 
 		keyword, _ := cmd.Flags().GetString("keyword")
 		sortMode, _ := cmd.Flags().GetInt("sort")
+		if err := tools.CheckOption("--sort", sortMode, 0, 1, 2, 3, 4, 5, 7, 8, 9, 10); err != nil {
+			return err
+		}
 
 		_, backlinks, _, count, _ := model.GetBacklink2(id, keyword, "", sortMode, 0, model.Conf.Editor.Load().BacklinkContainChildren)
 
@@ -67,6 +71,9 @@ var refMentionsCmd = &cobra.Command{
 
 		keyword, _ := cmd.Flags().GetString("keyword")
 		sortMode, _ := cmd.Flags().GetInt("sort")
+		if err := tools.CheckOption("--sort", sortMode, 0, 1, 2, 3, 4, 5, 9, 10); err != nil {
+			return err
+		}
 
 		_, _, backmentions, _, count := model.GetBacklink2(id, "", keyword, 0, sortMode, model.Conf.Editor.Load().BacklinkContainChildren)
 

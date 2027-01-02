@@ -8,6 +8,7 @@ import (
 	"encoding/json"
 	"fmt"
 
+	"github.com/siyuan-note/siyuan/kernel/mcp/tools"
 	"github.com/siyuan-note/siyuan/kernel/model"
 	"github.com/siyuan-note/siyuan/kernel/treenode"
 	"github.com/siyuan-note/siyuan/kernel/util"
@@ -47,6 +48,9 @@ func runHistoryQuery(query string, cmd *cobra.Command) error {
 	page, _ := cmd.Flags().GetInt("page")
 	if page < 1 {
 		page = 1
+	}
+	if err := tools.CheckOption("--type", typ, 0, 1, 2, 3, 4); err != nil {
+		return err
 	}
 
 	timestamps, pageCount, totalCount := model.FullTextSearchHistory(query, box, op, typ, page)

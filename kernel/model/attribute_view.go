@@ -6937,11 +6937,46 @@ func RemoveAttributeViewBlock(srcIDs []string, avID string) (err error) {
 	return
 }
 
+// RemoveAttributeViewBlockWithResult 只删除存在的行，按首次出现的顺序返回未匹配的 ID。
+// 统计和删除使用同一份数据库数据，全部未命中时不写入数据库和历史。
+func RemoveAttributeViewBlockWithResult(srcIDs []string, avID string) (removedCount int, unresolved []string, err error) {
+	attrView := GetAttributeView(avID)
+	if attrView == nil {
+		return 0, nil, av.ErrAttributeViewNotFound
+	}
+	existing := attrView.PrimaryItemIDs()
+	seen := make(map[string]bool, len(srcIDs))
+	matched := make([]string, 0, len(srcIDs))
+	unresolved = []string{}
+	for _, id := range srcIDs {
+		if seen[id] {
+			continue
+		}
+		seen[id] = true
+		if _, ok := existing[id]; ok {
+			matched = append(matched, id)
+		} else {
+			unresolved = append(unresolved, id)
+		}
+	}
+	if len(matched) == 0 {
+		return
+	}
+	if err = removeAttributeViewBlock0(attrView, matched, avID, "", nil); err != nil {
+		return
+	}
+	return len(matched), unresolved, nil
+}
+
 func removeAttributeViewBlock(srcIDs []string, avID, blockID string, tx *Transaction) (err error) {
 	attrView, err := tx.parseAttributeViewForOperation(avID, blockID)
 	if err != nil {
 		return
 	}
+	return removeAttributeViewBlock0(attrView, srcIDs, avID, blockID, tx)
+}
+
+func removeAttributeViewBlock0(attrView *av.AttributeView, srcIDs []string, avID, blockID string, tx *Transaction) (err error) {
 	if err = attrView.PromoteSubItemsForRemoval(srcIDs); err != nil {
 		return
 	}

@@ -8,6 +8,7 @@ import (
 	"encoding/json"
 	"os"
 	"path/filepath"
+	"slices"
 	"testing"
 
 	"github.com/88250/lute/ast"
@@ -209,4 +210,64 @@ func TestDatabaseSubItemsLifecycle(t *testing.T) {
 	checkParent(parent)
 	call("items_reparent", map[string]any{"itemIDs": []any{child}, "parentItemID": ""}, false)
 	checkParent("")
+}
+
+func TestDatabaseItemRemoveCountsExistingRows(t *testing.T) {
+	previousHistoryDir := util.HistoryDir
+	t.Cleanup(func() { util.HistoryDir = previousHistoryDir })
+	view := databaseItemsTestView(t)
+	missing, other := ast.NewNodeID(), ast.NewNodeID()
+	rows := []string{ast.NewNodeID(), ast.NewNodeID(), ast.NewNodeID()}
+	for _, id := range rows {
+		view.KeyValues[0].Values = append(view.KeyValues[0].Values, &av.Value{ID: ast.NewNodeID(), KeyID: view.KeyValues[0].Key.ID, BlockID: id,
+			Type: av.KeyTypeBlock, IsDetached: true, Block: &av.ValueBlock{Content: "Row"}})
+	}
+	if err := av.SaveAttributeView(view); err != nil {
+		t.Fatal(err)
+	}
+	for _, test := range []struct {
+		itemIDs, unresolved, left []string
+		removed                   int
+	}{
+		{[]string{missing, missing}, []string{missing}, rows, 0},
+		{[]string{rows[0], missing, rows[0], other, missing}, []string{missing, other}, rows[1:], 1},
+		{[]string{rows[0]}, []string{rows[0]}, rows[1:], 0},
+		{rows[1:], []string{}, []string{}, 2},
+	} {
+		util.HistoryDir = t.TempDir()
+		result, err := databaseHandler(map[string]any{"action": "item_remove", "id": view.ID, "itemIDs": test.itemIDs})
+		if err != nil || result.IsError {
+			t.Fatalf("remove %v: %+v, %v", test.itemIDs, result, err)
+		}
+		var output struct {
+			Data struct {
+				ItemIDs           []string `json:"itemIDs"`
+				RemovedCount      int      `json:"removedCount"`
+				UnresolvedItemIDs []string `json:"unresolvedItemIDs"`
+			} `json:"data"`
+		}
+		if err = json.Unmarshal([]byte(result.Content[0].Text), &output); err != nil {
+			t.Fatal(err)
+		}
+		if output.Data.RemovedCount != test.removed || !slices.Equal(output.Data.ItemIDs, test.itemIDs) ||
+			output.Data.UnresolvedItemIDs == nil || !slices.Equal(output.Data.UnresolvedItemIDs, test.unresolved) {
+			t.Errorf("remove %v returned %s", test.itemIDs, result.Content[0].Text)
+		}
+		stored, err := av.ParseAttributeView(view.ID)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if test.removed == 0 {
+			if entries, readErr := os.ReadDir(util.HistoryDir); readErr != nil || len(entries) != 0 {
+				t.Fatalf("unexpected history for missing rows: %v, %v", entries, readErr)
+			}
+		}
+		left := []string{}
+		for _, value := range stored.KeyValues[0].Values {
+			left = append(left, value.BlockID)
+		}
+		if !slices.Equal(left, test.left) {
+			t.Errorf("rows left after removing %v: %v, want %v", test.itemIDs, left, test.left)
+		}
+	}
 }

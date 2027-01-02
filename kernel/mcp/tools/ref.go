@@ -117,7 +117,7 @@ func refBacklinks(args map[string]any) (CallToolResult, error) {
 		return blockToolError(err.Error())
 	}
 	keyword, _ := args["keyword"].(string)
-	sortMode, err := optionInt(args, "sort", 0, 1, 2, 3, 4, 5, 7, 8, 9, 10)
+	sortMode, err := optionInt(args, "sort", 0, 0, 1, 2, 3, 4, 5, 7, 8, 9, 10)
 	if err != nil {
 		return blockToolError(err.Error())
 	}
@@ -142,7 +142,7 @@ func refMentions(args map[string]any) (CallToolResult, error) {
 		return blockToolError(err.Error())
 	}
 	keyword, _ := args["keyword"].(string)
-	sortMode, err := optionInt(args, "sort", 0, 1, 2, 3, 4, 5, 9, 10)
+	sortMode, err := optionInt(args, "sort", 0, 0, 1, 2, 3, 4, 5, 9, 10)
 	if err != nil {
 		return blockToolError(err.Error())
 	}

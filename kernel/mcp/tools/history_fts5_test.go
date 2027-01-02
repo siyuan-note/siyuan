@@ -86,6 +86,15 @@ func TestHistoryReportsLimitedGroups(t *testing.T) {
 			}
 		}
 	}
+	// 显式选择资源文件历史时不能退回默认的文档内容搜索。
+	for _, action := range []string{"list", "search"} {
+		for _, typ := range []any{2, int64(2), float64(2)} {
+			result, err := historyHandler(map[string]any{"action": action, "query": "Plan", "type": typ})
+			if err != nil || result.IsError || !strings.HasPrefix(result.Content[0].Text, "no history found") {
+				t.Errorf("%s type %T: %+v, %v", action, typ, result, err)
+			}
+		}
+	}
 	// 每个已有的操作类型都能筛选，不存在的类型必须报错，不能当作没有历史。
 	for _, action := range []string{"list", "search"} {
 		for _, op := range []string{"", "all", "clean", "update", "delete", "format", "sync", "replace", "outline", "create"} {

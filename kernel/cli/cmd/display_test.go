@@ -192,6 +192,27 @@ func TestTruncate(t *testing.T) {
 	}
 }
 
+func TestAssetAndHistoryOptionNumbers(t *testing.T) {
+	for _, test := range []struct {
+		source *cobra.Command
+		flag   string
+		value  int
+		want   string
+	}{
+		{searchCmd, "method", 4, "--method must be one of 0, 1, 2, 3"},
+		{searchCmd, "order-by", 4, "--order-by must be one of 0, 1, 2, 3"},
+		{historyListCmd, "type", -1, "--type must be one of 0, 1, 2, 3, 4"},
+		{historySearchCmd, "type", 77, "--type must be one of 0, 1, 2, 3, 4"},
+	} {
+		command := &cobra.Command{}
+		command.Flags().Bool("asset", true, "")
+		command.Flags().Int(test.flag, test.value, "")
+		if err := test.source.RunE(command, []string{"Plan"}); err == nil || err.Error() != test.want {
+			t.Errorf("%s --%s=%d: %v", test.source.Name(), test.flag, test.value, err)
+		}
+	}
+}
+
 func TestSearchOptionNumbers(t *testing.T) {
 	for _, test := range []struct {
 		method, orderBy, groupBy int

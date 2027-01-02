@@ -76,8 +76,8 @@ func TestOptionsOutsideTheListAreRejected(t *testing.T) {
 		{searchHandler, "asset", "orderBy", []float64{0, 3}, []float64{-1, 4}, "0, 1, 2, 3"},
 		{refHandler, "backlinks", "sort", []float64{0, 8, 10}, []float64{-1, 6, 11}, "0, 1, 2, 3, 4, 5, 7, 8, 9, 10"},
 		{refHandler, "mentions", "sort", []float64{0, 10}, []float64{-1, 7, 11}, "0, 1, 2, 3, 4, 5, 9, 10"},
-		{historyHandler, "list", "type", []float64{0, 4}, []float64{-1, 5}, "0, 1, 2, 3, 4"},
-		{historyHandler, "search", "type", []float64{0, 4}, []float64{-1, 5}, "0, 1, 2, 3, 4"},
+		{historyHandler, "list", "type", []float64{0, 4}, []float64{-1, 1.5, 5}, "0, 1, 2, 3, 4"},
+		{historyHandler, "search", "type", []float64{0, 4}, []float64{-1, 1.5, 5}, "0, 1, 2, 3, 4"},
 	} {
 		for _, value := range append(test.valid, test.invalid...) {
 			result, err := test.handler(map[string]any{"action": test.action, "id": tree.ID, "query": "Saw", test.key: value})

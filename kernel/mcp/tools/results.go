@@ -67,18 +67,30 @@ func CheckOption(name string, value int, allowed ...int) error {
 	if slices.Contains(allowed, value) {
 		return nil
 	}
+	return optionError(name, allowed)
+}
+
+func optionError(name string, allowed []int) error {
 	return fmt.Errorf("%s must be one of %s", name, strings.Join(strings.Fields(strings.Trim(fmt.Sprint(allowed), "[]")), ", "))
 }
 
-// optionInt 读取只接受固定编号的整数参数，未传入时返回 0。
-func optionInt(args map[string]any, key string, allowed ...int) (int, error) {
+// optionInt 读取只接受固定编号的整数参数，未传入时使用调用方指定的默认值。
+func optionInt(args map[string]any, key string, fallback int, allowed ...int) (int, error) {
 	value, found := args[key]
 	if !found {
-		return 0, nil
+		return fallback, nil
 	}
 	n, ok := toInt(value)
-	if f, isFloat := value.(float64); !ok || isFloat && float64(n) != f {
-		n = -1
+	switch v := value.(type) {
+	case float64:
+		ok = float64(n) == v
+	case float32:
+		ok = float32(n) == v
+	case int64:
+		ok = int64(n) == v
+	}
+	if !ok {
+		return 0, optionError(key, allowed)
 	}
 	return n, CheckOption(key, n, allowed...)
 }

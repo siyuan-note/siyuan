@@ -85,12 +85,12 @@ func fulltextSearch(args map[string]any) (CallToolResult, error) {
 	paths := parseStringSlice(args["path"])
 	types := parseStringSet(args["type"])
 	subtypes := parseStringSet(args["subtype"])
-	method, err := optionInt(args, "method", 0, 1, 2, 3)
+	method, err := optionInt(args, "method", 0, 0, 1, 2, 3)
 	orderBy, groupBy := 0, 0
 	if err == nil && method != 2 {
 		// SQL 模式忽略排序和分组
-		if orderBy, err = optionInt(args, "orderBy", 0, 1, 2, 3, 4, 5, 6, 7); err == nil {
-			groupBy, err = optionInt(args, "groupBy", 0, 1)
+		if orderBy, err = optionInt(args, "orderBy", 0, 0, 1, 2, 3, 4, 5, 6, 7); err == nil {
+			groupBy, err = optionInt(args, "groupBy", 0, 0, 1)
 		}
 	}
 	if err != nil {
@@ -221,11 +221,11 @@ func assetSearch(args map[string]any) (CallToolResult, error) {
 		types[e] = true
 	}
 
-	method, err := optionInt(args, "method", 0, 1, 2, 3)
+	method, err := optionInt(args, "method", 0, 0, 1, 2, 3)
 	if err != nil {
 		return blockToolError(err.Error())
 	}
-	orderBy, err := optionInt(args, "orderBy", 0, 1, 2, 3)
+	orderBy, err := optionInt(args, "orderBy", 0, 0, 1, 2, 3)
 	if err != nil {
 		return blockToolError(err.Error())
 	}

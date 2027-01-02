@@ -6,6 +6,7 @@ package tools
 
 import (
 	"fmt"
+	"os"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -93,6 +94,40 @@ func TestGrepUnlimitedContextAndAuthorization(t *testing.T) {
 		result, err = fileGrep(map[string]any{"path": "conf", "pattern": "match", "limit": limit})
 		if err != nil || result.IsError || strings.Contains(probeText(result), "secret") {
 			t.Fatalf("unlimited query exposed protected content: %v, %s", err, probeText(result))
+		}
+	}
+}
+
+func TestFileQueryStartPath(t *testing.T) {
+	workspace := setupProbeWorkspace(t)
+	hidden := filepath.Join(workspace, "data", "plugins", ".demo")
+	writeProbeFile(t, filepath.Join(hidden, "visible.txt"), "match\n")
+	writeProbeFile(t, filepath.Join(hidden, ".nested", "skipped.txt"), "match\n")
+	writeProbeFile(t, filepath.Join(workspace, "data", ".siyuan", "publishAccess.json"), `{"password":"match"}`)
+	if err := os.MkdirAll(filepath.Join(workspace, "data", "empty"), 0755); err != nil {
+		t.Fatal(err)
+	}
+	for name, query := range map[string]func(map[string]any) (CallToolResult, error){"find": fileFind, "grep": fileGrep} {
+		for _, tc := range []struct {
+			path    string
+			count   int
+			isError bool
+		}{
+			{"data/missing", 0, true},
+			{"data/empty", 0, false},
+			{"data/plugins", 0, false},
+			{"data/plugins/.demo", 1, false},
+			{"data/plugins/.demo/visible.txt", 1, false},
+			{"data/.siyuan", 0, false},
+		} {
+			result, err := query(map[string]any{"path": tc.path, "pattern": "match"})
+			if err != nil || result.IsError != tc.isError {
+				t.Fatalf("%s %s: %v, %s", name, tc.path, err, probeText(result))
+			}
+			text := probeText(result)
+			if strings.Count(text, "visible.txt") != tc.count || strings.Contains(text, "skipped.txt") || strings.Contains(text, "publishAccess") {
+				t.Errorf("%s %s returned: %s", name, tc.path, text)
+			}
 		}
 	}
 }

@@ -961,10 +961,13 @@ func grepGuarded(root, include, pattern string, context, maxResults int) ([]*gul
 
 	err = filepath.WalkDir(root, func(path string, d os.DirEntry, walkErr error) error {
 		if walkErr != nil {
+			if path == root {
+				return walkErr
+			}
 			return nil
 		}
 		if d.IsDir() {
-			if skipTraversalDir(d.Name()) {
+			if path != root && skipTraversalDir(d.Name()) {
 				return filepath.SkipDir
 			}
 			return nil
@@ -1063,7 +1066,7 @@ func grepGuardedFile(path string, re *regexp.Regexp, context int, results *[]*gu
 	}
 }
 
-// skipTraversalDir 判断遍历时是否跳过该目录，与 Gulu 的隐藏目录跳过规则保持一致。
+// skipTraversalDir 判断遍历时是否跳过该目录，与 Gulu 的隐藏目录跳过规则保持一致。调用方明确给出的起始目录不跳过。
 func skipTraversalDir(name string) bool {
 	return name == ".git" || name == ".svn" || name == ".hg" || strings.HasPrefix(name, ".")
 }
@@ -1086,10 +1089,14 @@ func fileFind(args map[string]any) (CallToolResult, error) {
 	total := 0
 	err = filepath.WalkDir(abs, func(path string, d os.DirEntry, err error) error {
 		if err != nil {
+			if path == abs {
+				// 起始路径不存在或无法读取时必须报错，不能当作没有文件
+				return err
+			}
 			return nil
 		}
 		if d.IsDir() {
-			if skipTraversalDir(d.Name()) {
+			if path != abs && skipTraversalDir(d.Name()) {
 				return filepath.SkipDir
 			}
 			return nil

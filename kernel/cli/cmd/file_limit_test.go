@@ -92,3 +92,45 @@ func TestFileQueryLimits(t *testing.T) {
 		}
 	}
 }
+
+func TestFileFindStartPath(t *testing.T) {
+	workspace := t.TempDir()
+	originalWorkspace, originalData, originalFormat := util.WorkspaceDir, util.DataDir, outputFormat
+	util.WorkspaceDir, util.DataDir, outputFormat = workspace, filepath.Join(workspace, "data"), "json"
+	t.Cleanup(func() {
+		util.WorkspaceDir, util.DataDir, outputFormat = originalWorkspace, originalData, originalFormat
+	})
+	hidden := filepath.Join(workspace, ".demo")
+	if err := os.Mkdir(hidden, 0755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(hidden, "visible.txt"), nil, 0644); err != nil {
+		t.Fatal(err)
+	}
+	if err := fileFindCmd.RunE(fileFindCmd, []string{"missing"}); err == nil {
+		t.Fatal("missing start path was reported as an empty result")
+	}
+	output, err := os.CreateTemp(t.TempDir(), "output-")
+	if err != nil {
+		t.Fatal(err)
+	}
+	originalStdout := os.Stdout
+	os.Stdout = output
+	defer func() { os.Stdout = originalStdout }()
+	err = fileFindCmd.RunE(fileFindCmd, []string{".demo"})
+	os.Stdout = originalStdout
+	if closeErr := output.Close(); closeErr != nil {
+		t.Fatal(closeErr)
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	data, err := os.ReadFile(output.Name())
+	if err != nil {
+		t.Fatal(err)
+	}
+	var results []string
+	if err = json.Unmarshal(data, &results); err != nil || len(results) != 1 || results[0] != filepath.Join(".demo", "visible.txt") {
+		t.Fatalf("hidden start path returned %s, %v", data, err)
+	}
+}

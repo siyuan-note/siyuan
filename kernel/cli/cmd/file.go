@@ -307,10 +307,17 @@ var fileFindCmd = &cobra.Command{
 		total := 0
 		err = filepath.WalkDir(abs, func(path string, d os.DirEntry, err error) error {
 			if err != nil {
+				if path == abs {
+					// 起始路径不存在或无法读取时必须报错，不能当作没有文件
+					return err
+				}
 				return nil
 			}
 			if d.IsDir() {
 				name := d.Name()
+				if path == abs {
+					return nil
+				}
 				if name == ".git" || name == ".svn" || name == ".hg" || strings.HasPrefix(name, ".") {
 					return filepath.SkipDir
 				}

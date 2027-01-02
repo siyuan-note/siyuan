@@ -59,6 +59,9 @@ var searchCmd = &cobra.Command{
 			blocks, matchedBlockCount, matchedRootCount, pageCount =
 				model.SemanticSearchBlock(query, notebooks, paths, types, subTypes, page, pageSize, nil, nil)
 		} else {
+			if err := model.CheckSearchQuery(query, method, ""); err != nil {
+				return fmt.Errorf("invalid search query: %w", err)
+			}
 			blocks, matchedBlockCount, matchedRootCount, pageCount, docMode =
 				model.FullTextSearchBlock(model.BlockSearchOptions{
 					Query:    query,
@@ -95,6 +98,9 @@ var searchCmd = &cobra.Command{
 func runAssetSearch(cmd *cobra.Command, query string, method, orderBy, page, pageSize int) error {
 	extFlags, _ := cmd.Flags().GetStringArray("ext")
 	types := stringSliceToMap(extFlags)
+	if err := model.CheckAssetContentQuery(query, method); err != nil {
+		return fmt.Errorf("invalid search query: %w", err)
+	}
 
 	assetContents, matchedAssetCount, pageCount, err := model.FullTextSearchAssetContent(query, types, method, orderBy, page, pageSize)
 	if err != nil {

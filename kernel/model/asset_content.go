@@ -115,6 +115,22 @@ func GetAssetContentByPath(path string) (ret *AssetContent) {
 	return
 }
 
+// CheckAssetContentQuery 校验资源文件内容搜索的查询语法（1）和正则表达式（3），用途与 CheckSearchQuery 一致。
+func CheckAssetContentQuery(query string, method int) (err error) {
+	query = filterQueryInvisibleChars(strings.TrimSpace(query))
+	if "" == query {
+		return
+	}
+	switch method {
+	case 1:
+		table := "asset_contents_fts_case_insensitive"
+		_, err = sql.QueryAssetContentNoLimitArgs("SELECT rowid FROM "+table+" WHERE "+table+" MATCH ? LIMIT 1", buildAssetContentColumnFilter()+":("+query+")")
+	case 3:
+		_, err = regexp.Compile(query)
+	}
+	return
+}
+
 // FullTextSearchAssetContent 搜索资源文件内容。
 //
 // method：0：关键字，1：查询语法，2：SQL，3：正则表达式

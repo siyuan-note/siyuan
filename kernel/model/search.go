@@ -1751,6 +1751,25 @@ type BlockSearchOptions struct {
 	MergeDatabaseMirrors bool
 }
 
+// CheckSearchQuery 校验查询语法（1）和正则表达式（3）。搜索本身不返回错误，MCP 和 CLI 需先校验，避免把无效查询当成没有结果。
+func CheckSearchQuery(query string, method int, boxID string) (err error) {
+	query = filterQueryInvisibleChars(query)
+	if "" == query {
+		return
+	}
+	switch method {
+	case 1:
+		if !ast.IsNodeIDPattern(query) {
+			columns := ftsColumnFilter(ftsSearchColumns(Conf.LoadSearch(), true))
+			// 与实际搜索使用相同的笔记本索引。
+			_, err = sql.QueryNoLimitArgsInBox("SELECT rowid FROM blocks_fts WHERE blocks_fts MATCH ? LIMIT 1", boxID, columns+":("+query+")")
+		}
+	case 3:
+		_, err = regexp.Compile(query)
+	}
+	return
+}
+
 // 数据库和查询嵌入块的索引混合了不同来源的内容，无法按发布读者的权限逐项筛选。
 const publishSearchBlockTypeFilter = "type NOT IN ('av', 'query_embed')"
 

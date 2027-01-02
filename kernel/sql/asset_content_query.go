@@ -70,6 +70,7 @@ func queryAssetContentRawStmt(stmt string, args []any, limit int) (ret []map[str
 			break
 		}
 	}
+	err = rows.Err()
 	return
 }
 

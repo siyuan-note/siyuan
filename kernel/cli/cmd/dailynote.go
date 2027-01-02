@@ -74,15 +74,13 @@ var dailynoteAppendCmd = &cobra.Command{
 			return err
 		}
 		parentID := util.GetTreeID(p)
-		transactions := []*model.Transaction{{
-			DoOperations: []*model.Operation{{
-				Action:   "appendInsert",
-				Data:     dom,
-				ParentID: parentID,
-			}},
-		}}
-		model.PerformTransactions(&transactions)
-		model.WaitForTransactions(transactions)
+		if _, err = model.PerformBlockOperation(&model.Operation{
+			Action:   "appendInsert",
+			Data:     dom,
+			ParentID: parentID,
+		}); err != nil {
+			return err
+		}
 		model.AppendPushReloadProtyleEntry(parentID)
 		fmt.Println(parentID)
 		return nil
@@ -117,15 +115,13 @@ var dailynotePrependCmd = &cobra.Command{
 			return err
 		}
 		parentID := util.GetTreeID(p)
-		transactions := []*model.Transaction{{
-			DoOperations: []*model.Operation{{
-				Action:   "prependInsert",
-				Data:     dom,
-				ParentID: parentID,
-			}},
-		}}
-		model.PerformTransactions(&transactions)
-		model.WaitForTransactions(transactions)
+		if _, err = model.PerformBlockOperation(&model.Operation{
+			Action:   "prependInsert",
+			Data:     dom,
+			ParentID: parentID,
+		}); err != nil {
+			return err
+		}
 		model.AppendPushReloadProtyleEntry(parentID)
 		fmt.Println(parentID)
 		return nil

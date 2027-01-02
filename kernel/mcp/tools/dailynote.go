@@ -93,29 +93,24 @@ func dailynoteAppend(ctx context.Context, args map[string]any) (CallToolResult, 
 		return CallToolResult{Content: []ContentItem{{Type: "text", Text: "notebook is required"}}, IsError: true}, nil
 	}
 
+	data, err := prepareBlockWriteData(data, dataType)
+	if err != nil {
+		return blockToolError("prepare block data failed: " + err.Error())
+	}
+
 	p, _, err := model.CreateDailyNote(notebook)
 	if err != nil {
 		return CallToolResult{Content: []ContentItem{{Type: "text", Text: fmt.Sprintf("create daily note failed: %s", err)}}, IsError: true}, nil
 	}
 
-	if dataType == "markdown" {
-		data, err = markdownToBlockDOM(data)
-		if err != nil {
-			return CallToolResult{Content: []ContentItem{{Type: "text", Text: "convert markdown failed: " + err.Error()}}, IsError: true}, nil
-		}
-	}
-
 	parentID := util.GetTreeID(p)
-	transactions := []*model.Transaction{{
-		DoOperations: []*model.Operation{{
-			Action:   "appendInsert",
-			Data:     markAgentWriteDOM(ctx, data),
-			ParentID: parentID,
-		}},
-	}}
-
-	model.PerformTransactions(&transactions)
-	model.WaitForTransactions(transactions)
+	if _, err = model.PerformBlockOperation(&model.Operation{
+		Action:   "appendInsert",
+		Data:     markAgentWriteDOM(ctx, data),
+		ParentID: parentID,
+	}); err != nil {
+		return blockToolError("append block failed: " + err.Error())
+	}
 	util.PushReloadProtyle(parentID)
 	return CallToolResult{Content: []ContentItem{{Type: "text", Text: fmt.Sprintf("block appended to daily note: %s", parentID)}}}, nil
 }
@@ -131,29 +126,24 @@ func dailynotePrepend(ctx context.Context, args map[string]any) (CallToolResult,
 		return CallToolResult{Content: []ContentItem{{Type: "text", Text: "notebook is required"}}, IsError: true}, nil
 	}
 
+	data, err := prepareBlockWriteData(data, dataType)
+	if err != nil {
+		return blockToolError("prepare block data failed: " + err.Error())
+	}
+
 	p, _, err := model.CreateDailyNote(notebook)
 	if err != nil {
 		return CallToolResult{Content: []ContentItem{{Type: "text", Text: fmt.Sprintf("create daily note failed: %s", err)}}, IsError: true}, nil
 	}
 
-	if dataType == "markdown" {
-		data, err = markdownToBlockDOM(data)
-		if err != nil {
-			return CallToolResult{Content: []ContentItem{{Type: "text", Text: "convert markdown failed: " + err.Error()}}, IsError: true}, nil
-		}
-	}
-
 	parentID := util.GetTreeID(p)
-	transactions := []*model.Transaction{{
-		DoOperations: []*model.Operation{{
-			Action:   "prependInsert",
-			Data:     markAgentWriteDOM(ctx, data),
-			ParentID: parentID,
-		}},
-	}}
-
-	model.PerformTransactions(&transactions)
-	model.WaitForTransactions(transactions)
+	if _, err = model.PerformBlockOperation(&model.Operation{
+		Action:   "prependInsert",
+		Data:     markAgentWriteDOM(ctx, data),
+		ParentID: parentID,
+	}); err != nil {
+		return blockToolError("prepend block failed: " + err.Error())
+	}
 	util.PushReloadProtyle(parentID)
 	return CallToolResult{Content: []ContentItem{{Type: "text", Text: fmt.Sprintf("block prepended to daily note: %s", parentID)}}}, nil
 }

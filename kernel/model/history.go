@@ -1578,6 +1578,15 @@ func fullReindexHistory() {
 
 var validOps = []string{HistoryOpClean, HistoryOpUpdate, HistoryOpDelete, HistoryOpFormat, HistoryOpSync, HistoryOpReplace, HistoryOpOutline}
 
+// CheckHistoryOp 校验历史操作类型筛选值，空值和 all 表示不筛选。
+func CheckHistoryOp(op string) error {
+	op = strings.TrimSpace(op)
+	if op == "" || op == "all" || gulu.Str.Contains(op, validOps) {
+		return nil
+	}
+	return fmt.Errorf("unknown op '%s', expected one of: [%s]", op, strings.Join(validOps, ", "))
+}
+
 const (
 	HistoryTypeDocName  = 0 // Search docs by doc name
 	HistoryTypeDoc      = 1 // Search docs by doc name and content

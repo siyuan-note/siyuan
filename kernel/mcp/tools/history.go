@@ -30,7 +30,7 @@ var HistoryTool = &Tool{
 			"action":   {Type: "string", Description: "Operation", Enum: []string{"list", "search", "get", "rollback", "clear"}},
 			"query":    {Type: "string", Description: "Search query (for list, search)"},
 			"notebook": {Type: "string", Description: "Notebook ID filter (for list, search)"},
-			"op":       {Type: "string", Description: "Operation filter: delete/update/create (for list, search)"},
+			"op":       {Type: "string", Description: "Operation filter: clean/update/delete/format/sync/replace/outline (for list, search)"},
 			"type":     {Type: "number", Description: "Search type: 0=name,1=content,2=asset,3=docID,4=database (default 1)"},
 			"page":     {Type: "number", Description: "Page number (default 1)"},
 			"path":     {Type: "string", Description: "History path relative to workspace directory (for get, rollback). Obtained from list/search output, e.g. history/2024-03-15-.../docid/..."},
@@ -68,6 +68,9 @@ func historyList(args map[string]any) (CallToolResult, error) {
 	query, _ := args["query"].(string)
 	notebook, _ := args["notebook"].(string)
 	op, _ := args["op"].(string)
+	if err := model.CheckHistoryOp(op); err != nil {
+		return CallToolResult{Content: []ContentItem{{Type: "text", Text: err.Error()}}, IsError: true}, nil
+	}
 	typ := 1
 	if v, ok := args["type"].(float64); ok {
 		typ = int(v)
@@ -130,6 +133,9 @@ func historySearch(args map[string]any) (CallToolResult, error) {
 	}
 	box, _ := args["notebook"].(string)
 	op, _ := args["op"].(string)
+	if err := model.CheckHistoryOp(op); err != nil {
+		return CallToolResult{Content: []ContentItem{{Type: "text", Text: err.Error()}}, IsError: true}, nil
+	}
 	typ := 1
 	if v, ok := args["type"].(float64); ok {
 		typ = int(v)

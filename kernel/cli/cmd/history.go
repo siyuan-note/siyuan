@@ -40,6 +40,9 @@ var historySearchCmd = &cobra.Command{
 func runHistoryQuery(query string, cmd *cobra.Command) error {
 	box, _ := cmd.Flags().GetString("notebook")
 	op, _ := cmd.Flags().GetString("op")
+	if err := model.CheckHistoryOp(op); err != nil {
+		return err
+	}
 	typ, _ := cmd.Flags().GetInt("type")
 	page, _ := cmd.Flags().GetInt("page")
 	if page < 1 {
@@ -142,12 +145,12 @@ var historyClearCmd = &cobra.Command{
 
 func init() {
 	historyListCmd.Flags().String("notebook", "", "notebook ID filter")
-	historyListCmd.Flags().String("op", "", "operation filter (delete, update, create)")
+	historyListCmd.Flags().String("op", "", "operation filter (clean, update, delete, format, sync, replace, outline)")
 	historyListCmd.Flags().IntP("type", "t", 1, "type: 0=doc-name 1=doc-content 2=asset 3=doc-id 4=database")
 	historyListCmd.Flags().IntP("page", "p", 1, "page number")
 
 	historySearchCmd.Flags().String("notebook", "", "notebook ID filter")
-	historySearchCmd.Flags().String("op", "", "operation filter (delete, update, create)")
+	historySearchCmd.Flags().String("op", "", "operation filter (clean, update, delete, format, sync, replace, outline)")
 	historySearchCmd.Flags().IntP("type", "t", 1, "type: 0=doc-name 1=doc-content 2=asset 3=doc-id 4=database")
 	historySearchCmd.Flags().IntP("page", "p", 1, "page number")
 

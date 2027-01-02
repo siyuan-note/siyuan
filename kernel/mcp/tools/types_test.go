@@ -62,8 +62,9 @@ func TestMCPInputSchemaPreservesReferencesAndConstraints(t *testing.T) {
 		"$defs": map[string]any{
 			"format": map[string]any{"type": "string", "description": `Allowed values: ["full",""]`},
 		},
-		"properties": schema["properties"],
-		"oneOf":      schema["oneOf"],
+		"properties":           schema["properties"],
+		"additionalProperties": false,
+		"oneOf":                schema["oneOf"],
 	}
 	if !reflect.DeepEqual(got, want) {
 		t.Fatalf("unexpected MCP input schema: %#v", got)

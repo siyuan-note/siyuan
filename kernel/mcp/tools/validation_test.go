@@ -7,6 +7,7 @@ package tools
 import (
 	"context"
 	"errors"
+	"strings"
 	"testing"
 	"time"
 )
@@ -51,6 +52,49 @@ func TestToolValidatorValidatesInputAndOutput(t *testing.T) {
 		StructuredContentSet: true,
 	}); err == nil {
 		t.Fatal("expected invalid structured content to fail")
+	}
+}
+
+func TestNativeToolRejectsUnknownParameters(t *testing.T) {
+	for _, tc := range []struct {
+		tool, unknown string
+		args          map[string]any
+	}{
+		{"document", "dry_run", map[string]any{"action": "delete", "id": "20270101172831-dvsrec2", "dry_run": true}},
+		{"document", "parentId", map[string]any{"action": "list", "notebook": "20270101172831-9o342bl", "parentId": "20270101172831-dvsrec2"}},
+		{"file", "glob", map[string]any{"action": "find", "path": "data/public", "glob": "*.txt"}},
+		{"asset", "file", map[string]any{"action": "clean", "file": "assets/a.png"}},
+	} {
+		tool, validator := LookupToolWithValidator(tc.tool)
+		schema, ok := tool.MCPInputSchema().(map[string]any)
+		if !ok || schema["additionalProperties"] != false {
+			t.Errorf("%s does not advertise its parameter name restriction", tc.tool)
+		}
+		err := validator.ValidateInput(tc.args)
+		if want := `unknown parameter "` + tc.unknown + `" for ` + tc.tool + `, expected one of: [action, `; err == nil || !strings.HasPrefix(err.Error(), want) {
+			t.Errorf("%s with %s: %v", tc.tool, tc.unknown, err)
+		}
+		delete(tc.args, tc.unknown)
+		tc.args["_sessionID"], tc.args["_toolCallID"] = "session", "call"
+		if err = validator.ValidateInput(tc.args); err != nil {
+			t.Errorf("%s without %s: %v", tc.tool, tc.unknown, err)
+		}
+	}
+
+	// 插件和外部 MCP 工具的参数仍由其自身的 schema 决定。
+	schema := ToolSchema{Type: "object", Properties: map[string]Property{"id": {Type: "string"}}}
+	for _, source := range []string{"plugin", "mcp"} {
+		tool := &Tool{Name: "external", Source: source, InputSchema: schema}
+		if _, ok := tool.MCPInputSchema().(ToolSchema); !ok {
+			t.Fatalf("%s tool schema was rewritten", source)
+		}
+		validator, err := CompileToolValidator(tool)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err = validator.ValidateInput(map[string]any{"id": "a", "extra": true}); err != nil {
+			t.Errorf("%s tool: %v", source, err)
+		}
 	}
 }
 

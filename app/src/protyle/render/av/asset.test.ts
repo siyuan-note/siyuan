@@ -179,6 +179,14 @@ describe("database resource upload consumers", () => {
 });
 
 describe("database asset menu", () => {
+    it("keeps imported asset types inside the data attribute", () => {
+        const harness = createHarness();
+        Object.assign(harness.cell.value.mAsset[0], {type: 'file" data-extra="A&B'});
+        const html = harness.api.getAssetHTML([harness.element as unknown as HTMLElement]);
+        assert.ok(html.includes('data-type="file&quot; data-extra=&quot;A&amp;B"'));
+        assert.ok(!html.includes(' data-extra="'));
+    });
+
     it("escapes quote-bearing image sources", () => {
         const harness = createHarness("table", "assets/poc.png?x=1\" onerror=\"require('child_process')\"");
         const html = harness.api.getAssetHTML([harness.element as unknown as HTMLElement]);

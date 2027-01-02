@@ -444,7 +444,7 @@ export const refMenu = (protyle: IProtyle, element: HTMLElement) => {
                 inputElement.addEventListener("input", () => {
                     if (inputElement.value) {
                         // 不能使用 textContent，否则 < 会变为 &lt;
-                        element.innerHTML = escapeHtmlTextAndAttr(inputElement.value).trim() || refBlockId;
+                        element.innerHTML = escapeHtmlTextAndAttr(inputElement.value.trim() || refBlockId);
                     } else {
                         const type = element.dataset.type;
                         fetchPost("/api/block/getRefText", {id: refBlockId}, (response) => {
@@ -652,7 +652,7 @@ export const refMenu = (protyle: IProtyle, element: HTMLElement) => {
             label: window.siyuan.languages.hyperlink,
             iconHTML: "",
             click() {
-                element.outerHTML = `<span data-type="a" data-href="siyuan://blocks/${element.getAttribute("data-id")}">${element.innerHTML}</span><wbr>`;
+                element.outerHTML = `<span data-type="a" data-href="siyuan://blocks/${escapeHtmlTextAndAttr(refBlockId)}">${element.innerHTML}</span><wbr>`;
                 nodeElement.setAttribute("updated", dayjs().format("YYYYMMDDHHmmss"));
                 updateTransaction(protyle, nodeElement, oldHTML);
                 focusByWbr(nodeElement, protyle.toolbar.range);
@@ -665,7 +665,8 @@ export const refMenu = (protyle: IProtyle, element: HTMLElement) => {
                 iconHTML: "",
                 label: window.siyuan.languages.blockEmbed,
                 click() {
-                    nodeElement.insertAdjacentHTML("afterend", `<div data-content="select * from blocks where id='${refBlockId}'" data-node-id="${id}" data-type="NodeBlockQueryEmbed" class="render-node" updated="${dayjs().format("YYYYMMDDHHmmss")}">${nodeElement.querySelector(".protyle-attr").outerHTML}</div>`);
+                    const query = `select * from blocks where id='${refBlockId.replaceAll("'", "''")}'`;
+                    nodeElement.insertAdjacentHTML("afterend", `<div data-content="${escapeHtmlTextAndAttr(query)}" data-node-id="${escapeHtmlTextAndAttr(id)}" data-type="NodeBlockQueryEmbed" class="render-node" updated="${dayjs().format("YYYYMMDDHHmmss")}">${nodeElement.querySelector(".protyle-attr").outerHTML}</div>`);
                     nodeElement = nodeElement.nextElementSibling as HTMLElement;
                     nodeElement.previousElementSibling.remove();
                     updateTransaction(protyle, nodeElement, oldHTML);

@@ -1,5 +1,6 @@
 import {confirmDialog} from "../../dialog/confirmDialog";
 import {Constants} from "../../constants";
+import {escapeHtml} from "../../util/escape";
 import {fetchPost} from "../../util/fetch";
 import {showMessage} from "../../dialog/message";
 import {waitForPendingTransactions} from "../util/transactionQueue";
@@ -326,7 +327,7 @@ export const requestUndo = async (protyle: IProtyle, rootID?: string) => {
                     confirmDialog({
                         titleIcon: "iconTriangleAlert",
                         title: window.siyuan.languages.undo,
-                        text: `<div data-undo-confirmation="true">${window.siyuan.languages.undoCrossDocConfirm}<div style="margin-top: 8px;">${names.map(n => `• ${n}`).join("<br>")}</div></div>`,
+                        text: `<div data-undo-confirmation="true">${window.siyuan.languages.undoCrossDocConfirm}<div style="margin-top: 8px;">${names.map(n => `• ${escapeHtml(n)}`).join("<br>")}</div></div>`,
                         confirm: () => resolve(true),
                         cancel: () => resolve(false),
                     });

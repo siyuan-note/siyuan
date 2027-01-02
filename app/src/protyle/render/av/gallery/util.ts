@@ -1,4 +1,5 @@
 import {transaction} from "../../../wysiwyg/transaction";
+import {escapeHtml} from "../../../../util/escape";
 import {Menu} from "../../../../plugin/Menu";
 import {openViewSettingMenu} from "../viewSettingMenu";
 import {hasClosestByClassName} from "../../../util/hasClosest";
@@ -112,7 +113,7 @@ export const setGalleryCover = (options: {
             menu.addItem({
                 iconHTML: item.icon ? unicode2Emoji(item.icon, "b3-menu__icon", true) : `<svg class="b3-menu__icon"><use xlink:href="#${getColIconByType(item.type)}"></use></svg>`,
                 checked: options.view.coverFrom === 2 && options.view.coverFromAssetKeyID === item.id,
-                label: item.name,
+                label: escapeHtml(item.name),
                 click() {
                     transaction(options.protyle, [{
                         action: "setAttrViewCoverFrom",

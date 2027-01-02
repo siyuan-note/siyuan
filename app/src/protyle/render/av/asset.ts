@@ -126,7 +126,7 @@ export const getAssetHTML = (cellElements: HTMLElement[]) => {
             contentHTML = `<span data-type="openAssetItem" class="fn__ellipsis b3-menu__label ariaLabel" aria-label="${escapeAriaLabel(item.content)}" style="max-width: 360px">${escapeHtml(item.name || item.content)}</span>`;
         }
 
-        html += `<button class="b3-menu__item" draggable="true" data-index="${index}" data-name="${escapeHtmlTextAndAttr(item.name ?? "")}" data-type="${item.type}" data-content="${escapeHtmlTextAndAttr(item.content)}">
+        html += `<button class="b3-menu__item" draggable="true" data-index="${index}" data-name="${escapeHtmlTextAndAttr(item.name ?? "")}" data-type="${escapeHtmlTextAndAttr(item.type)}" data-content="${escapeHtmlTextAndAttr(item.content)}">
 <svg class="b3-menu__icon fn__grab"><use xlink:href="#iconDrag"></use></svg>
 ${contentHTML}
 ${batchMode === "replace" ? '<svg class="b3-menu__action" data-type="editAssetItem"><use xlink:href="#iconEdit"></use></svg>' : ""}
@@ -136,7 +136,7 @@ ${batchMode === "replace" ? '<svg class="b3-menu__action" data-type="editAssetIt
     cellElements.forEach(item => {
         ids.push(item.dataset.id);
     });
-    return `<div class="b3-menu__items" data-ids="${ids}">
+    return `<div class="b3-menu__items" data-ids="${escapeHtmlTextAndAttr(ids.join(","))}">
     ${html}
     <button data-type="addAssetExist" class="b3-menu__item b3-menu__item--current">
         <svg class="b3-menu__icon"><use xlink:href="#iconImage"></use></svg>

@@ -1,3 +1,4 @@
+import {escapeHtml} from "../../../util/escape";
 import {Menu} from "../../../plugin/Menu";
 import {toggleMenu} from "../../../menus/menuToggle";
 import {hasAVCapability} from "./capabilities";
@@ -30,7 +31,7 @@ export const openReadonlyAVSortMenu = (element: HTMLElement, protyle: IProtyle, 
             menu.addItem({type: "readonly", label: window.siyuan.languages.avTemporarySort});
             fields.forEach(field => {
                 menu.addItem({
-                    label: field.name,
+                    label: escapeHtml(field.name),
                     icon: getColIconByType(field.type),
                     checked: sort?.column === field.id,
                     type: "submenu",

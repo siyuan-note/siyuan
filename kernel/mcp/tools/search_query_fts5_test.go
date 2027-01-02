@@ -59,6 +59,16 @@ func TestSearchReportsInvalidQuery(t *testing.T) {
 	sql.UpsertTreeQueue(tree)
 	sql.FlushQueue()
 
+	// 加密笔记本索引不可用时，语法检查也不能回退到全局索引。
+	boxID := ast.NewNodeID()
+	previous := sql.IsEncryptedBoxFn
+	sql.IsEncryptedBoxFn = func(id string) bool { return id == boxID }
+	err := model.CheckSearchQuery("Saw", 1, boxID)
+	sql.IsEncryptedBoxFn = previous
+	if err == nil || !strings.Contains(err.Error(), boxID) {
+		t.Fatalf("expected the unavailable notebook index to be reported, got %v", err)
+	}
+
 	// 关键字方式把符号当作普通文本，只有查询语法和正则表达式需要校验。
 	for _, test := range []struct {
 		method  int
@@ -67,6 +77,7 @@ func TestSearchReportsInvalidQuery(t *testing.T) {
 	}{
 		{0, `"Saw (`, false}, {0, "Saw", false},
 		{1, `"Saw`, true}, {1, "Saw AND", true}, {1, "missing : Saw", true}, {1, `"Saw" NOT cut`, false}, {1, "", false}, {1, tree.ID, false},
+		{1, "Absent", false}, {3, "Absent", false},
 		{3, "(", true}, {3, "S[a", true}, {3, "S.w", false}, {3, "", false},
 	} {
 		for _, action := range []string{"fulltext", "asset"} {

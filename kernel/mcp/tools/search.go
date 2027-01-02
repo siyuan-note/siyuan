@@ -123,7 +123,7 @@ func fulltextSearch(args map[string]any) (CallToolResult, error) {
 		}
 		return sqlQuery(input)
 	}
-	if err := model.CheckSearchQuery(query, method); err != nil {
+	if err := model.CheckSearchQuery(query, method, encryptedNotebook); err != nil {
 		return CallToolResult{Content: []ContentItem{{Type: "text", Text: "invalid search query: " + err.Error()}}, IsError: true}, nil
 	}
 	blocks, matchedCount, matchedRootCount, pageCount, docMode := model.FullTextSearchBlock(model.BlockSearchOptions{

@@ -59,7 +59,7 @@ var searchCmd = &cobra.Command{
 			blocks, matchedBlockCount, matchedRootCount, pageCount =
 				model.SemanticSearchBlock(query, notebooks, paths, types, subTypes, page, pageSize, nil, nil)
 		} else {
-			if err := model.CheckSearchQuery(query, method); err != nil {
+			if err := model.CheckSearchQuery(query, method, ""); err != nil {
 				return fmt.Errorf("invalid search query: %w", err)
 			}
 			blocks, matchedBlockCount, matchedRootCount, pageCount, docMode =

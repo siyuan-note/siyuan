@@ -183,6 +183,14 @@ const browserCases = ({css, mobile, inboxDetailHTML}) => {
                                 `${label} functional and native SVG icons share their vertical center`);
                         }
                     }
+                    if (platform === "linux") {
+                        const toolbar = document.querySelector("#toolbar");
+                        check.equal(getComputedStyle(toolbar).paddingLeft, "5px", `${platform}/${density}/${fused} left padding`);
+                        check.equal(getComputedStyle(toolbar).paddingRight, "0px", `${platform}/${density}/${fused} default right padding`);
+                        toolbar.classList.add("toolbar--no-right-controls");
+                        check.equal(getComputedStyle(toolbar).paddingLeft, "5px", `${platform}/${density}/${fused} no-right-controls left padding`);
+                        check.equal(getComputedStyle(toolbar).paddingRight, "5px", `${platform}/${density}/${fused} no-right-controls right padding`);
+                    }
                 }
             }
         }

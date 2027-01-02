@@ -39,15 +39,36 @@ interface IStubItem {
     classList: {add: (name: string) => void};
 }
 
+interface IStubToolbar {
+    classes: Set<string>;
+    classList: {toggle: (name: string, force?: boolean) => boolean};
+}
+
 interface IStubContainer {
     children: IStubItem[];
+    toolbar?: IStubToolbar;
+    closest: (selector: string) => IStubToolbar | null;
     querySelector: (selector: string) => IStubItem | undefined;
     append: (item: IStubItem) => void;
 }
 
-const createContainer = (ids: string[] = []): IStubContainer => {
+const createContainer = (ids: string[] = [], withToolbar = false): IStubContainer => {
+    const toolbarClasses = new Set<string>();
+    const toolbar: IStubToolbar | undefined = withToolbar ? {
+        classes: toolbarClasses,
+        classList: {
+            toggle: (name: string, force?: boolean) => {
+                const active = force === undefined ? !toolbarClasses.has(name) : force;
+                if (active) toolbarClasses.add(name);
+                else toolbarClasses.delete(name);
+                return active;
+            },
+        },
+    } : undefined;
     const container: IStubContainer = {
         children: [],
+        toolbar,
+        closest: (selector: string) => selector === ".toolbar" ? (toolbar || null) : null,
         querySelector: (selector: string) => container.children.find(item => "#" + item.id === selector),
         append: (item: IStubItem) => {
             item.remove();
@@ -81,7 +102,7 @@ test("window buttons follow the desktop layout on both sides of the title bar", 
     const ids = ["minWindow", "maxWindow", "restoreWindow", "closeWindow"];
     const order = (container: IStubContainer) => container.children.map(item => item.id);
 
-    const right = createContainer(ids);
+    const right = createContainer(ids, true);
     const left = createContainer();
     placeWindowButtons(right as unknown as HTMLElement, {left: ["close", "minimize", "maximize"], right: []},
         () => left as unknown as HTMLElement);
@@ -90,9 +111,10 @@ test("window buttons follow the desktop layout on both sides of the title bar", 
     assert.deepEqual(marked(left, "toolbar__item--kde-start"), ["closeWindow"]);
     assert.deepEqual(marked(left, "toolbar__item--kde-end"), []);
     assert.deepEqual(order(right), []);
+    assert.equal(right.toolbar.classes.has("toolbar--no-right-controls"), true);
 
     // 布局中缺少的按钮被移除，左侧没有按钮时不创建左侧容器。
-    const onlyRight = createContainer(ids);
+    const onlyRight = createContainer(ids, true);
     let created = 0;
     placeWindowButtons(onlyRight as unknown as HTMLElement, {left: [], right: ["maximize", "close"]}, () => {
         created++;
@@ -101,14 +123,27 @@ test("window buttons follow the desktop layout on both sides of the title bar", 
     assert.equal(created, 0);
     assert.deepEqual(order(onlyRight), ["maxWindow", "restoreWindow", "closeWindow"]);
     assert.deepEqual(marked(onlyRight, "toolbar__item--kde-end"), ["closeWindow"]);
+    assert.equal(onlyRight.toolbar.classes.has("toolbar--no-right-controls"), false);
 
     // 无左侧容器时左侧按钮按原顺序排在右侧按钮之前。
-    const fallback = createContainer(ids);
+    const fallback = createContainer(ids, true);
     placeWindowButtons(fallback as unknown as HTMLElement, {left: ["close"], right: ["minimize", "maximize"]});
     assert.deepEqual(order(fallback), ["closeWindow", "minWindow", "maxWindow", "restoreWindow"]);
     // 最大化与还原成对标记，切换显示后外侧边距不变。
     assert.deepEqual(marked(fallback, "toolbar__item--kde-end"), ["maxWindow", "restoreWindow"]);
     assert.deepEqual(marked(fallback, "toolbar__item--kde-start"), []);
+    assert.equal(fallback.toolbar.classes.has("toolbar--no-right-controls"), false);
+
+    const fallbackLeftOnly = createContainer(ids, true);
+    placeWindowButtons(fallbackLeftOnly as unknown as HTMLElement, {left: ["close"], right: []});
+    assert.deepEqual(order(fallbackLeftOnly), ["closeWindow"]);
+    assert.equal(fallbackLeftOnly.toolbar.classes.has("toolbar--no-right-controls"), false);
+
+    // 左右均无窗口按钮时，工具栏仍恢复右侧留白。
+    const empty = createContainer(ids, true);
+    placeWindowButtons(empty as unknown as HTMLElement, {left: [], right: []}, () => createContainer() as unknown as HTMLElement);
+    assert.deepEqual(order(empty), []);
+    assert.equal(empty.toolbar.classes.has("toolbar--no-right-controls"), true);
 
     assert.equal(normalizeWindowButtonLayout(undefined), undefined);
     assert.equal(normalizeWindowButtonLayout({}), undefined);

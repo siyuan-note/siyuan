@@ -42,7 +42,7 @@ var repoListCmd = &cobra.Command{
 				data, _ := json.MarshalIndent(snapshots, "", "  ")
 				fmt.Println(string(data))
 			default:
-				printSnapshotTable(snapshots)
+				printSnapshotTable(snapshots, true)
 			}
 		} else {
 			snapshots, pageCount, totalCount, err := model.GetRepoSnapshots(page)
@@ -59,7 +59,7 @@ var repoListCmd = &cobra.Command{
 				data, _ := json.MarshalIndent(result, "", "  ")
 				fmt.Println(string(data))
 			default:
-				printSnapshotTable(snapshots)
+				printSnapshotTable(snapshots, false)
 				fmt.Printf("\nPage %d/%d, %d total\n", page, pageCount, totalCount)
 			}
 		}
@@ -325,15 +325,24 @@ var repoFileExportCmd = &cobra.Command{
 	},
 }
 
-func printSnapshotTable(snapshots []*model.Snapshot) {
+// printSnapshotTable 输出快照表格。tagged 为 true 时每行对应一个标记，并显示标记名称。
+func printSnapshotTable(snapshots []*model.Snapshot, tagged bool) {
 	if len(snapshots) == 0 {
 		fmt.Println("No snapshots found.")
 		return
 	}
 	w := tabwriter.NewWriter(os.Stdout, 0, 0, 2, ' ', 0)
-	fmt.Fprintln(w, "ID\tCREATED\tMEMO")
+	header := "ID\tCREATED\tMEMO"
+	if tagged {
+		header = "ID\tCREATED\tTAG\tMEMO"
+	}
+	fmt.Fprintln(w, header)
 	for _, s := range snapshots {
-		fmt.Fprintf(w, "%s\t%s\t%s\n", s.ID, time.UnixMilli(s.Created).Format("2006-01-02 15:04"), s.Memo)
+		fmt.Fprintf(w, "%s\t%s\t", s.ID, time.UnixMilli(s.Created).Format("2006-01-02 15:04"))
+		if tagged {
+			fmt.Fprintf(w, "%s\t", s.Tag)
+		}
+		fmt.Fprintf(w, "%s\n", s.Memo)
 	}
 	w.Flush()
 }

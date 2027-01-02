@@ -117,6 +117,11 @@ body {
       padding: 0 0 0 5px;
     }
 
+    // 桌面环境将窗口按钮移出右侧后，恢复与 macOS 一致的右侧留白。
+    .toolbar--no-right-controls:not(.toolbar--browser) {
+      padding-right: 5px;
+    }
+
     // 前端形态条件不增加优先级，独立窗口继续使用自身的窗口控件占位。
     :where(html[data-frontend="desktop"]) &,
     :where(html[data-frontend="desktop-window"]) & {

@@ -83,6 +83,8 @@ export const placeWindowButtons = (container: HTMLElement, layout: IWindowButton
     if (rightButtons.length > 0) {
         elements(rightButtons[rightButtons.length - 1]).forEach(item => item.classList.add("toolbar__item--kde-end"));
     }
+    // 右侧不再有窗口按钮时，恢复工具栏右侧留白，避免最右侧图标贴近窗口边缘。
+    container.closest(".toolbar")?.classList.toggle("toolbar--no-right-controls", rightButtons.length === 0);
 };
 
 // KDE Breeze 窗口装饰按钮的图形，坐标与 Breeze 绘制按钮时使用的 18×18 网格一致：

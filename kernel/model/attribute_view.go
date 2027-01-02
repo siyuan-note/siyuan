@@ -6697,6 +6697,9 @@ func addAttributeViewBlock0(attrView *av.AttributeView, now int64, avID, dbBlock
 	groupView := view
 	if "" != groupID {
 		groupView = view.GetGroupByID(groupID)
+		if nil == groupView {
+			return fmt.Errorf("attribute view group [%s] not found", groupID)
+		}
 	}
 
 	useGroupDefault := "" != groupID

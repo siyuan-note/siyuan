@@ -84,3 +84,19 @@ func TestDatabaseBindings(t *testing.T) {
 		}
 	}
 }
+
+func TestDatabaseItemAddRejectsMissingGroup(t *testing.T) {
+	view := databaseItemsTestView(t)
+	missing := ast.NewNodeID()
+	for _, ignoreDefaultFill := range []bool{false, true} {
+		result, err := databaseHandler(map[string]any{"action": "item_add", "id": view.ID, "detached": true, "content": "Row",
+			"groupID": missing, "ignoreDefaultFill": ignoreDefaultFill})
+		if err != nil || !result.IsError || !strings.Contains(result.Content[0].Text, "attribute view group ["+missing+"] not found") {
+			t.Errorf("ignoreDefaultFill=%v: %+v, %v", ignoreDefaultFill, result, err)
+		}
+	}
+	stored, err := av.ParseAttributeView(view.ID)
+	if err != nil || len(stored.KeyValues[0].Values) != 0 {
+		t.Fatalf("rejected row was stored: %+v, %v", stored.KeyValues[0].Values, err)
+	}
+}

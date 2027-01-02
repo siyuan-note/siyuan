@@ -10,6 +10,7 @@ import (
 	"testing"
 
 	"github.com/siyuan-note/siyuan/kernel/av"
+	"github.com/spf13/cobra"
 )
 
 func TestWriteRenderedDatabaseView(t *testing.T) {
@@ -80,6 +81,24 @@ func TestWriteGroupedDatabaseView(t *testing.T) {
 		}
 		if result := output.String(); !strings.Contains(result, "[Todo]") || !strings.Contains(result, "Task") {
 			t.Fatalf("unexpected grouped database output for %s: %q", view.GetType(), result)
+		}
+	}
+}
+
+func TestDatabaseItemAddRejectsInvalidBlockID(t *testing.T) {
+	previousDryRun := dryRun
+	dryRun = true
+	t.Cleanup(func() { dryRun = previousDryRun })
+	for _, test := range []struct {
+		blockID string
+		invalid bool
+	}{{"garbage", true}, {"20260806000000-item001", false}} {
+		command := &cobra.Command{}
+		command.Flags().String("av", "20260806000000-view001", "")
+		command.Flags().String("block", test.blockID, "")
+		err := databaseItemAddCmd.RunE(command, nil)
+		if !test.invalid && err != nil || test.invalid && (err == nil || err.Error() != "invalid bound block ID ["+test.blockID+"]") {
+			t.Errorf("block ID %s: %v", test.blockID, err)
 		}
 	}
 }

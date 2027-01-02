@@ -286,3 +286,25 @@ func TestDatabaseKeyTemplatePersistence(t *testing.T) {
 		}
 	}
 }
+
+func TestDatabaseItemAddRejectsInvalidBlockID(t *testing.T) {
+	view := databaseItemsTestView(t)
+	for _, blockID := range []string{"garbage", " " + ast.NewNodeID()} {
+		result, err := databaseHandler(map[string]any{"action": "item_add", "id": view.ID, "blockID": blockID})
+		if err != nil || !result.IsError || result.Content[0].Text != "invalid bound block ID ["+blockID+"]" {
+			t.Errorf("block ID %q: %+v, %v", blockID, result, err)
+		}
+	}
+	// 游离行不绑定块，不受块 ID 校验影响。
+	result, err := databaseHandler(map[string]any{"action": "item_add", "id": view.ID, "detached": true, "content": "Row"})
+	if err != nil || result.IsError {
+		t.Fatalf("detached row: %+v, %v", result, err)
+	}
+	stored, err := av.ParseAttributeView(view.ID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(stored.KeyValues[0].Values) != 1 {
+		t.Fatalf("stored rows: %+v", stored.KeyValues[0].Values)
+	}
+}

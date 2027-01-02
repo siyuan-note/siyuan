@@ -267,6 +267,9 @@ var databaseItemAddCmd = &cobra.Command{
 		if !isDetached && blockID == "" {
 			return fmt.Errorf("--block is required for non-detached rows")
 		}
+		if !isDetached && !ast.IsNodeIDPattern(blockID) {
+			return fmt.Errorf("invalid bound block ID [%s]", blockID)
+		}
 
 		if dryRun {
 			fmt.Printf("[dry-run] Would add row to database %s\n", avID)

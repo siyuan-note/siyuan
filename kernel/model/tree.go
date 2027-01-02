@@ -267,6 +267,18 @@ func LoadTreeByBlockID(id string) (ret *parse.Tree, err error) {
 	return loadTreeByBlockIDInBox(id, "")
 }
 
+// LoadTreeByDocID 按文档 ID 加载文档。普通块的 ID 会报错，避免把针对单个块的操作应用到整篇文档。
+func LoadTreeByDocID(id string) (ret *parse.Tree, err error) {
+	ret, err = LoadTreeByBlockID(id)
+	if err != nil {
+		return
+	}
+	if ret.Root.ID != id {
+		return nil, fmt.Errorf("[%s] is not a document, it is a block in document [%s]", id, ret.Root.ID)
+	}
+	return
+}
+
 // LoadTreeByBlockIDInExactBox 只在指定笔记本边界内加载块所在文档，boxID 为空时不遍历加密笔记本。
 func LoadTreeByBlockIDInExactBox(id, boxID string) (ret *parse.Tree, err error) {
 	if !ast.IsNodeIDPattern(id) {

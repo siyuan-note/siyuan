@@ -286,7 +286,7 @@ func documentDelete(args map[string]any) (CallToolResult, error) {
 		return CallToolResult{Content: []ContentItem{{Type: "text", Text: "id is required"}}, IsError: true}, nil
 	}
 
-	tree, err := model.LoadTreeByBlockID(id)
+	tree, err := model.LoadTreeByDocID(id)
 	if err != nil {
 		return CallToolResult{Content: []ContentItem{{Type: "text", Text: fmt.Sprintf("load doc failed: %s", err)}}, IsError: true}, nil
 	}
@@ -307,7 +307,7 @@ func documentRename(args map[string]any) (CallToolResult, error) {
 		return CallToolResult{Content: []ContentItem{{Type: "text", Text: "id and title are required"}}, IsError: true}, nil
 	}
 
-	tree, err := model.LoadTreeByBlockID(id)
+	tree, err := model.LoadTreeByDocID(id)
 	if err != nil {
 		return CallToolResult{Content: []ContentItem{{Type: "text", Text: fmt.Sprintf("load doc failed: %s", err)}}, IsError: true}, nil
 	}
@@ -329,7 +329,7 @@ func documentMove(args map[string]any) (CallToolResult, error) {
 	if err != nil {
 		return documentTargetFailure(err), nil
 	}
-	tree, err := model.LoadTreeByBlockID(id)
+	tree, err := model.LoadTreeByDocID(id)
 	if err != nil {
 		return CallToolResult{Content: []ContentItem{{Type: "text", Text: fmt.Sprintf("load doc failed: %s", err)}}, IsError: true}, nil
 	}
@@ -350,7 +350,7 @@ func documentDuplicate(args map[string]any) (CallToolResult, error) {
 		return CallToolResult{Content: []ContentItem{{Type: "text", Text: "id is required"}}, IsError: true}, nil
 	}
 
-	tree, err := model.LoadTreeByBlockID(id)
+	tree, err := model.LoadTreeByDocID(id)
 	if err != nil {
 		return CallToolResult{Content: []ContentItem{{Type: "text", Text: fmt.Sprintf("load doc failed: %s", err)}}, IsError: true}, nil
 	}

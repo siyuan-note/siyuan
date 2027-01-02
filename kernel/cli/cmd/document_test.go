@@ -5,13 +5,19 @@
 package cmd
 
 import (
+	"bytes"
 	"errors"
+	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 
+	"github.com/88250/lute/ast"
 	"github.com/88250/lute/parse"
+	"github.com/siyuan-note/siyuan/kernel/cache"
 	"github.com/siyuan-note/siyuan/kernel/conf"
 	"github.com/siyuan-note/siyuan/kernel/documentaddressing"
+	"github.com/siyuan-note/siyuan/kernel/filesys"
 	"github.com/siyuan-note/siyuan/kernel/model"
 	"github.com/siyuan-note/siyuan/kernel/treenode"
 	"github.com/siyuan-note/siyuan/kernel/util"
@@ -95,5 +101,48 @@ func TestStructuredTitlesCLI(t *testing.T) {
 	}
 	if got, err := documentParentPath(cmd, box.ID); err != nil || got != "/" {
 		t.Fatal(got, err)
+	}
+}
+
+func TestDocumentCommandsRejectOrdinaryBlock(t *testing.T) {
+	previousData, previousDB, previousConf, previousDryRun := util.DataDir, util.BlockTreeDBPath, model.Conf, dryRun
+	util.DataDir = t.TempDir()
+	util.BlockTreeDBPath = filepath.Join(util.DataDir, "blocktree.db")
+	model.Conf = model.NewAppConf()
+	model.Conf.FileTree.Store(conf.NewFileTree())
+	treenode.InitBlockTree(true)
+	t.Cleanup(func() {
+		cache.ClearTreeCache()
+		treenode.CloseDatabase()
+		util.DataDir, util.BlockTreeDBPath, model.Conf, dryRun = previousData, previousDB, previousConf, previousDryRun
+		if previousDB != "" {
+			treenode.InitBlockTree(false)
+		}
+	})
+	boxID := ast.NewNodeID()
+	tree := treenode.NewTree(boxID, "/"+ast.NewNodeID()+".sy", "/Document", "Document")
+	if _, err := filesys.WriteTree(tree); err != nil {
+		t.Fatal(err)
+	}
+	treenode.UpsertBlockTree(tree)
+	docPath := filepath.Join(util.DataDir, boxID, tree.Path)
+	before, err := os.ReadFile(docPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, source := range []*cobra.Command{documentRemoveCmd, documentRenameCmd, documentMoveCmd, documentDuplicateCmd} {
+		for _, dry := range []bool{true, false} {
+			dryRun = dry
+			command := &cobra.Command{}
+			for name, value := range map[string]string{"id": tree.Root.FirstChild.ID, "title": "Renamed", "notebook": boxID, "path": "", "hpath": "", "parent": ""} {
+				command.Flags().String(name, value, "")
+			}
+			if err := source.RunE(command, nil); err == nil || !strings.Contains(err.Error(), "is not a document") {
+				t.Fatalf("%s accepted a block that is not a document (dry-run=%v): %v", source.Name(), dry, err)
+			}
+			if after, err := os.ReadFile(docPath); err != nil || !bytes.Equal(before, after) {
+				t.Fatalf("rejected %s changed the document", source.Name())
+			}
+		}
 	}
 }

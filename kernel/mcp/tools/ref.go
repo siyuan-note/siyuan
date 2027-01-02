@@ -117,9 +117,9 @@ func refBacklinks(args map[string]any) (CallToolResult, error) {
 		return blockToolError(err.Error())
 	}
 	keyword, _ := args["keyword"].(string)
-	sortMode := 0
-	if v, ok := args["sort"].(float64); ok {
-		sortMode = int(v)
+	sortMode, err := optionInt(args, "sort", 0, 0, 1, 2, 3, 4, 5, 7, 8, 9, 10)
+	if err != nil {
+		return blockToolError(err.Error())
 	}
 
 	_, backlinks, _, _, _ := model.GetBacklink2(id, keyword, "", sortMode, 0, model.Conf.Editor.Load().BacklinkContainChildren)
@@ -142,9 +142,9 @@ func refMentions(args map[string]any) (CallToolResult, error) {
 		return blockToolError(err.Error())
 	}
 	keyword, _ := args["keyword"].(string)
-	sortMode := 0
-	if v, ok := args["sort"].(float64); ok {
-		sortMode = int(v)
+	sortMode, err := optionInt(args, "sort", 0, 0, 1, 2, 3, 4, 5, 9, 10)
+	if err != nil {
+		return blockToolError(err.Error())
 	}
 
 	_, _, mentions, _, _ := model.GetBacklink2(id, "", keyword, 0, sortMode, model.Conf.Editor.Load().BacklinkContainChildren)

@@ -71,9 +71,9 @@ func historyList(args map[string]any) (CallToolResult, error) {
 	if err := model.CheckHistoryOp(op); err != nil {
 		return CallToolResult{Content: []ContentItem{{Type: "text", Text: err.Error()}}, IsError: true}, nil
 	}
-	typ := 1
-	if v, ok := args["type"].(float64); ok {
-		typ = int(v)
+	typ, err := optionInt(args, "type", 1, 0, 1, 2, 3, 4)
+	if err != nil {
+		return blockToolError(err.Error())
 	}
 	page := 1
 	if v, ok := args["page"].(float64); ok {
@@ -136,9 +136,9 @@ func historySearch(args map[string]any) (CallToolResult, error) {
 	if err := model.CheckHistoryOp(op); err != nil {
 		return CallToolResult{Content: []ContentItem{{Type: "text", Text: err.Error()}}, IsError: true}, nil
 	}
-	typ := 1
-	if v, ok := args["type"].(float64); ok {
-		typ = int(v)
+	typ, err := optionInt(args, "type", 1, 0, 1, 2, 3, 4)
+	if err != nil {
+		return blockToolError(err.Error())
 	}
 	page := 1
 	if v, ok := args["page"].(float64); ok {

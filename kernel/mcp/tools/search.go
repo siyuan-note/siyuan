@@ -85,17 +85,16 @@ func fulltextSearch(args map[string]any) (CallToolResult, error) {
 	paths := parseStringSlice(args["path"])
 	types := parseStringSet(args["type"])
 	subtypes := parseStringSet(args["subtype"])
-	method := 0
-	if v, ok := args["method"].(float64); ok {
-		method = int(v)
+	method, err := optionInt(args, "method", 0, 0, 1, 2, 3)
+	orderBy, groupBy := 0, 0
+	if err == nil && method != 2 {
+		// SQL 模式忽略排序和分组
+		if orderBy, err = optionInt(args, "orderBy", 0, 0, 1, 2, 3, 4, 5, 6, 7); err == nil {
+			groupBy, err = optionInt(args, "groupBy", 0, 0, 1)
+		}
 	}
-	orderBy := 0
-	if v, ok := args["orderBy"].(float64); ok {
-		orderBy = int(v)
-	}
-	groupBy := 0
-	if v, ok := args["groupBy"].(float64); ok {
-		groupBy = int(v)
+	if err != nil {
+		return blockToolError(err.Error())
 	}
 
 	encryptedNotebook := encryptedSearchNotebook(notebooks)
@@ -222,13 +221,13 @@ func assetSearch(args map[string]any) (CallToolResult, error) {
 		types[e] = true
 	}
 
-	method := 0
-	if v, ok := args["method"].(float64); ok {
-		method = int(v)
+	method, err := optionInt(args, "method", 0, 0, 1, 2, 3)
+	if err != nil {
+		return blockToolError(err.Error())
 	}
-	orderBy := 0
-	if v, ok := args["orderBy"].(float64); ok {
-		orderBy = int(v)
+	orderBy, err := optionInt(args, "orderBy", 0, 0, 1, 2, 3)
+	if err != nil {
+		return blockToolError(err.Error())
 	}
 
 	if err := model.CheckAssetContentQuery(query, method); err != nil {

@@ -124,7 +124,7 @@ var DatabaseTool = &Tool{
 			"detached":           {Type: "boolean", Description: "Create detached row (for item_add, optional)"},
 			"ignoreDefaultFill":  {Type: "boolean", Description: "Skip filling default values (for item_add, optional)"},
 			"itemID":             {Type: "string", Description: "Item ID (for item_update)"},
-			"itemIDs":            {Type: "array", Description: "Row IDs for item_remove, items_reparent, bindings or rows (1-100 for reads). The rows action returns exact matches in input order, including repeats. It ignores view filters, groups, sorting and pagination. The selected view (default first) defines fields. Check data.view.rows and data.unresolvedItemIDs. item_remove lists IDs that match no row in data.unresolvedItemIDs.", Items: &Property{Type: "string"}},
+			"itemIDs":            {Type: "array", Description: "Row IDs for item_remove, items_reparent, bindings or rows (1-100 for reads). The rows action returns exact matches in input order, including repeats. It ignores view filters, groups, sorting and pagination. The selected view (default first) defines fields. Check data.view.rows and data.unresolvedItemIDs. item_remove counts each removed row once in data.removedCount and lists each missing ID once in data.unresolvedItemIDs.", Items: &Property{Type: "string"}},
 			"value":              databaseCellValueProperty,
 			"items":              databaseItemsProperty,
 			"parentItemID":       {Type: "string", Description: "Parent database item ID for item_add or items_reparent. For items_reparent pass an empty string to move the items to the root"},
@@ -508,28 +508,20 @@ func databaseItemRemove(args map[string]any) (CallToolResult, error) {
 	if id == "" || 1 > len(itemIDs) {
 		return CallToolResult{Content: []ContentItem{{Type: "text", Text: "id and itemIDs are required"}}, IsError: true}, nil
 	}
-	attrView := model.GetAttributeView(id)
-	if attrView == nil {
+	removed, unresolved, err := model.RemoveAttributeViewBlockWithResult(itemIDs, id)
+	if errors.Is(err, av.ErrAttributeViewNotFound) {
 		return CallToolResult{Content: []ContentItem{{Type: "text", Text: "attribute view not found: " + id}}, IsError: true}, nil
 	}
-	// 只统计实际存在的行，重复或不存在的 ID 不能算作已删除
-	removed := map[string]bool{}
-	unresolved := []string{}
-	for _, itemID := range itemIDs {
-		if attrView.GetBlockValue(itemID) != nil {
-			removed[itemID] = true
-		} else if !slices.Contains(unresolved, itemID) {
-			unresolved = append(unresolved, itemID)
-		}
-	}
-	if err := model.RemoveAttributeViewBlock(itemIDs, id); err != nil {
+	if err != nil {
 		return CallToolResult{Content: []ContentItem{{Type: "text", Text: "remove items failed: " + err.Error()}}, IsError: true}, nil
 	}
-	model.ReloadAttrView(id)
+	if removed > 0 {
+		model.ReloadAttrView(id)
+	}
 	return databaseSuccess("item_remove", map[string]any{
 		"id":                id,
 		"itemIDs":           itemIDs,
-		"removedCount":      len(removed),
+		"removedCount":      removed,
 		"unresolvedItemIDs": unresolved,
 	})
 }

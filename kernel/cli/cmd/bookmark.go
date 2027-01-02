@@ -40,7 +40,7 @@ var bookmarkLabelsCmd = &cobra.Command{
 	Use:   "labels",
 	Short: "List bookmark labels",
 	RunE: func(cmd *cobra.Command, args []string) error {
-		labels := model.BookmarkLabels()
+		labels := model.PlainBookmarkLabels()
 		switch outputFormat {
 		case "json":
 			data, _ := json.MarshalIndent(labels, "", "  ")

@@ -67,7 +67,7 @@ func bookmarkList(_ map[string]any) (CallToolResult, error) {
 }
 
 func bookmarkLabels(_ map[string]any) (CallToolResult, error) {
-	labels := model.BookmarkLabels()
+	labels := model.PlainBookmarkLabels()
 	if len(labels) == 0 {
 		return CallToolResult{Content: []ContentItem{{Type: "text", Text: "no bookmark labels found"}}}, nil
 	}

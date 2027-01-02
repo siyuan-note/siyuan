@@ -86,4 +86,19 @@ func TestHistoryReportsLimitedGroups(t *testing.T) {
 			}
 		}
 	}
+	// 每个已有的操作类型都能筛选，不存在的类型必须报错，不能当作没有历史。
+	for _, action := range []string{"list", "search"} {
+		for _, op := range []string{"", "all", "clean", "update", "delete", "format", "sync", "replace", "outline", "create"} {
+			result, err := historyHandler(map[string]any{"action": action, "query": "Plan", "op": op})
+			expected := "no history found"
+			if op == "" || op == "all" || op == "delete" {
+				expected = "(4 total, page 1/1)"
+			} else if op == "create" {
+				expected = "unknown op 'create', expected one of: [clean, update, delete, format, sync, replace, outline]"
+			}
+			if err != nil || result.IsError != (op == "create") || !strings.Contains(result.Content[0].Text, expected) {
+				t.Errorf("%s with op %q: %+v, %v", action, op, result, err)
+			}
+		}
+	}
 }

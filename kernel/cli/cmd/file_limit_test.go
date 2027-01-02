@@ -17,7 +17,7 @@ import (
 	"github.com/spf13/cobra"
 )
 
-func TestFileGrepNegativeContext(t *testing.T) {
+func TestFileGrepContextOutOfRange(t *testing.T) {
 	workspace := t.TempDir()
 	originalWorkspace, originalData := util.WorkspaceDir, util.DataDir
 	util.WorkspaceDir, util.DataDir = workspace, filepath.Join(workspace, "data")
@@ -25,13 +25,15 @@ func TestFileGrepNegativeContext(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(workspace, "lines.txt"), []byte("before\nmatch\nafter\n"), 0644); err != nil {
 		t.Fatal(err)
 	}
-	command := &cobra.Command{}
-	command.Flags().String("pattern", "match", "")
-	command.Flags().String("path", "lines.txt", "")
-	command.Flags().Int("context", -2, "")
-	command.Flags().Int("limit", 200, "")
-	if err := fileGrepCmd.RunE(command, nil); err != nil {
-		t.Fatal(err)
+	for _, context := range []int{-2, int(^uint(0) >> 1)} {
+		command := &cobra.Command{}
+		command.Flags().String("pattern", "match", "")
+		command.Flags().String("path", "lines.txt", "")
+		command.Flags().Int("context", context, "")
+		command.Flags().Int("limit", 200, "")
+		if err := fileGrepCmd.RunE(command, nil); err != nil {
+			t.Fatalf("context %d: %v", context, err)
+		}
 	}
 }
 

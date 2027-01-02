@@ -895,7 +895,11 @@ func fileGrep(args map[string]any) (CallToolResult, error) {
 	}
 
 	include, _ := args["include"].(string)
-	ctx := max(int(getFloat64Arg(args, "context")), 0)
+	requested := getFloat64Arg(args, "context")
+	ctx := math.MaxInt
+	if requested < float64(math.MaxInt) {
+		ctx = int(max(requested, 0))
+	}
 	max := resolveLimit(args, 200)
 
 	// 多取一行，用于判断是否还有更多结果
@@ -903,7 +907,7 @@ func fileGrep(args map[string]any) (CallToolResult, error) {
 	if max > 0 {
 		scanLimit++
 	}
-	results, err := grepGuarded(abs, include, pattern, ctx, scanLimit)
+	results, err := GrepWorkspaceFiles(abs, include, pattern, ctx, scanLimit, authorizeFinalPath)
 	if err != nil {
 		return CallToolResult{Content: []ContentItem{{Type: "text", Text: "grep failed: " + err.Error()}}, IsError: true}, nil
 	}
@@ -938,9 +942,8 @@ func fileGrep(args map[string]any) (CallToolResult, error) {
 	return CallToolResult{Content: []ContentItem{{Type: "text", Text: sb.String()}}}, nil
 }
 
-// grepGuarded 在 Gulu grep 语义（跳过隐藏目录、include 过滤、上下文行、结果上限）之上，
-// 对每个即将打开的文件做最终路径授权：被拒绝的后代静默跳过，避免经允许目录递归读出敏感文件内容。
-func grepGuarded(root, include, pattern string, context, maxResults int) ([]*gulu.GrepResult, error) {
+// GrepWorkspaceFiles 供 MCP 和 CLI 共用，逐个校验即将打开的文件，跳过未授权的后代。
+func GrepWorkspaceFiles(root, include, pattern string, context, maxResults int, authorize func(string) error) ([]*gulu.GrepResult, error) {
 	re, err := regexp.Compile(pattern)
 	if err != nil {
 		return nil, err
@@ -952,7 +955,7 @@ func grepGuarded(root, include, pattern string, context, maxResults int) ([]*gul
 		return nil, err
 	}
 	if !info.IsDir() {
-		if err = authorizeFinalPath(root); err != nil {
+		if err = authorize(root); err != nil {
 			return nil, err
 		}
 		grepGuardedFile(root, re, context, &results, maxResults)
@@ -975,8 +978,7 @@ func grepGuarded(root, include, pattern string, context, maxResults int) ([]*gul
 		if include != "" && !util.MatchGlob(d.Name(), include) {
 			return nil
 		}
-		if authorizeFinalPath(path) != nil {
-			// 敏感、加密或逃逸工作区的后代直接跳过，不中断整次搜索也不返回其内容
+		if authorize(path) != nil {
 			return nil
 		}
 		grepGuardedFile(path, re, context, &results, maxResults)

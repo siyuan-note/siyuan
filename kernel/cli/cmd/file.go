@@ -33,10 +33,17 @@ func absPath(rel string) (string, error) {
 	if !gulu.File.IsSubPath(util.WorkspaceDir, abs) {
 		return "", fmt.Errorf("path escapes workspace: %s", rel)
 	}
-	if boxID := model.EncryptedRawPathBoxID(abs); boxID != "" {
-		return "", fmt.Errorf("path belongs to encrypted notebook [%s]: %s", boxID, rel)
+	if err := checkEncryptedFilePath(abs, rel); err != nil {
+		return "", err
 	}
 	return abs, nil
+}
+
+func checkEncryptedFilePath(abs, display string) error {
+	if boxID := model.EncryptedRawPathBoxID(abs); boxID != "" {
+		return fmt.Errorf("path belongs to encrypted notebook [%s]: %s", boxID, display)
+	}
+	return nil
 }
 
 var fileListCmd = &cobra.Command{
@@ -263,11 +270,10 @@ var fileGrepCmd = &cobra.Command{
 		include, _ := cmd.Flags().GetString("include")
 		ctx, _ := cmd.Flags().GetInt("context")
 		ctx = max(ctx, 0)
-		max, _ := cmd.Flags().GetInt("limit")
-		if max <= 0 {
-			max = int(^uint(0) >> 1)
-		}
-		results, err := gulu.File.Grep(abs, include, pattern, ctx, max)
+		limit, _ := cmd.Flags().GetInt("limit")
+		results, err := tools.GrepWorkspaceFiles(abs, include, pattern, ctx, limit, func(path string) error {
+			return checkEncryptedFilePath(path, path)
+		})
 		if err != nil {
 			return err
 		}

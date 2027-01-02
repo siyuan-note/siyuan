@@ -87,7 +87,7 @@ func TestGrepContextOutOfRange(t *testing.T) {
 	for _, tc := range []struct {
 		context float64
 		lines   int
-	}{{-2, 1}, {-1, 1}, {0, 1}, {1, 3}, {1 << 50, 3}} {
+	}{{-2, 1}, {-1, 1}, {0, 1}, {1, 3}, {1 << 50, 3}, {1e30, 3}} {
 		result, err := fileGrep(map[string]any{"path": "data/lines.txt", "pattern": "match", "context": tc.context})
 		if err != nil || result.IsError || strings.Count(probeText(result), "lines.txt:") != tc.lines {
 			t.Fatalf("grep with context %v: %v, %s", tc.context, err, probeText(result))

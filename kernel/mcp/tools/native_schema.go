@@ -14,12 +14,16 @@ func NativeModelSchema(value any) any {
 	return projectNativeSchema(value, true)
 }
 
-// MCPInputSchema 仅对内置工具声明做空字符串枚举兼容，保留引用、组合约束和插件原始声明。
+// MCPInputSchema 对内置工具声明做空字符串枚举兼容并标明顶层参数限制，保留引用、组合约束和插件原始声明。
 func (tool *Tool) MCPInputSchema() any {
 	if tool.Source != "native" && tool.Source != "" {
 		return tool.InputSchema
 	}
-	return projectNativeSchema(tool.InputSchema, false)
+	schema := projectNativeSchema(tool.InputSchema, false)
+	if root, ok := schema.(map[string]any); ok && tool.Source == "native" {
+		root["additionalProperties"] = false
+	}
+	return schema
 }
 
 func projectNativeSchema(value any, forAgent bool) any {

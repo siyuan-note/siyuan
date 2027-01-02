@@ -65,7 +65,11 @@ func TestNativeToolRejectsUnknownParameters(t *testing.T) {
 		{"file", "glob", map[string]any{"action": "find", "path": "data/public", "glob": "*.txt"}},
 		{"asset", "file", map[string]any{"action": "clean", "file": "assets/a.png"}},
 	} {
-		_, validator := LookupToolWithValidator(tc.tool)
+		tool, validator := LookupToolWithValidator(tc.tool)
+		schema, ok := tool.MCPInputSchema().(map[string]any)
+		if !ok || schema["additionalProperties"] != false {
+			t.Errorf("%s does not advertise its parameter name restriction", tc.tool)
+		}
 		err := validator.ValidateInput(tc.args)
 		if want := `unknown parameter "` + tc.unknown + `" for ` + tc.tool + `, expected one of: [action, `; err == nil || !strings.HasPrefix(err.Error(), want) {
 			t.Errorf("%s with %s: %v", tc.tool, tc.unknown, err)
@@ -80,7 +84,11 @@ func TestNativeToolRejectsUnknownParameters(t *testing.T) {
 	// 插件和外部 MCP 工具的参数仍由其自身的 schema 决定。
 	schema := ToolSchema{Type: "object", Properties: map[string]Property{"id": {Type: "string"}}}
 	for _, source := range []string{"plugin", "mcp"} {
-		validator, err := CompileToolValidator(&Tool{Name: "external", Source: source, InputSchema: schema})
+		tool := &Tool{Name: "external", Source: source, InputSchema: schema}
+		if _, ok := tool.MCPInputSchema().(ToolSchema); !ok {
+			t.Fatalf("%s tool schema was rewritten", source)
+		}
+		validator, err := CompileToolValidator(tool)
 		if err != nil {
 			t.Fatal(err)
 		}

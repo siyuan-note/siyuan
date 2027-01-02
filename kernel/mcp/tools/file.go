@@ -871,6 +871,13 @@ func typeLabel(isDir bool) string {
 	return "FILE"
 }
 
+func fileQueryUnit(count int, singular string) string {
+	if count == 1 {
+		return singular
+	}
+	return singular + "s"
+}
+
 func fileGrep(args map[string]any) (CallToolResult, error) {
 	pattern, _ := args["pattern"].(string)
 	if pattern == "" {
@@ -906,11 +913,12 @@ func fileGrep(args map[string]any) (CallToolResult, error) {
 		results = results[:max]
 	}
 
+	unit := fileQueryUnit(len(results), "line")
 	var sb strings.Builder
 	if limited {
-		fmt.Fprintf(&sb, "Found more than %d lines (showing first %d):\n\n", max, max)
+		fmt.Fprintf(&sb, "Found more than %d %s (showing first %d):\n\n", max, unit, max)
 	} else {
-		fmt.Fprintf(&sb, "Found %d lines:\n\n", len(results))
+		fmt.Fprintf(&sb, "Found %d %s:\n\n", len(results), unit)
 	}
 	for _, r := range results {
 		rel, relErr := filepath.Rel(util.WorkspaceDir, r.File)
@@ -924,7 +932,7 @@ func fileGrep(args map[string]any) (CallToolResult, error) {
 		fmt.Fprintf(&sb, "%s:%d%s %s\n", rel, r.Line, sep, r.Text)
 	}
 	if limited {
-		fmt.Fprintf(&sb, "\n...output limited to %d lines. Use limit parameter to adjust.", max)
+		fmt.Fprintf(&sb, "\n...output limited to %d %s. Use the limit parameter to adjust.", max, unit)
 	}
 
 	return CallToolResult{Content: []ContentItem{{Type: "text", Text: sb.String()}}}, nil
@@ -972,6 +980,9 @@ func grepGuarded(root, include, pattern string, context, maxResults int) ([]*gul
 			return nil
 		}
 		grepGuardedFile(path, re, context, &results, maxResults)
+		if maxResults > 0 && len(results) >= maxResults {
+			return filepath.SkipAll
+		}
 		return nil
 	})
 	if err != nil {
@@ -1113,18 +1124,19 @@ func fileFind(args map[string]any) (CallToolResult, error) {
 		return CallToolResult{Content: []ContentItem{{Type: "text", Text: "find failed: " + err.Error()}}, IsError: true}, nil
 	}
 
+	unit := fileQueryUnit(len(results), "file")
 	var sb strings.Builder
 	if max > 0 && max < total {
-		fmt.Fprintf(&sb, "Found more than %d files (showing first %d):\n\n", max, max)
+		fmt.Fprintf(&sb, "Found more than %d %s (showing first %d):\n\n", max, unit, max)
 	} else {
-		fmt.Fprintf(&sb, "Found %d files:\n\n", len(results))
+		fmt.Fprintf(&sb, "Found %d %s:\n\n", len(results), unit)
 	}
 	for _, r := range results {
 		sb.WriteString(r)
 		sb.WriteString("\n")
 	}
 	if max > 0 && max < total {
-		fmt.Fprintf(&sb, "\n...output limited to %d files. Use limit parameter to adjust.", max)
+		fmt.Fprintf(&sb, "\n...output limited to %d %s. Use the limit parameter to adjust.", max, unit)
 	}
 
 	return CallToolResult{Content: []ContentItem{{Type: "text", Text: sb.String()}}}, nil

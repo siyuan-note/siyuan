@@ -28,6 +28,7 @@ func TestFileQueryLimits(t *testing.T) {
 			{"default", nil, 200},
 			{"zero", float64(0), 205},
 			{"negative", float64(-1), 205},
+			{"one", float64(1), 1},
 			{"positive", float64(3), 3},
 			{"exact", float64(205), 205},
 		} {
@@ -65,6 +66,15 @@ func TestFileQueryLimits(t *testing.T) {
 				}
 				if limited := strings.Contains(text, "output limited to"); limited != (tc.count < 205) {
 					t.Fatalf("limited notice = %t for %d of 205 results", limited, tc.count)
+				}
+				if tc.count == 1 && operation != "list" {
+					unit := "line"
+					if operation == "find" {
+						unit = "file"
+					}
+					if !strings.HasPrefix(text, "Found more than 1 "+unit+" (") || !strings.Contains(text, "output limited to 1 "+unit+".") {
+						t.Fatalf("unexpected single-result notice: %s", text)
+					}
 				}
 			})
 		}

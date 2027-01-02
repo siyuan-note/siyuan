@@ -411,6 +411,9 @@ var documentSearchCmd = &cobra.Command{
 		docs, hasMore := model.SearchDocsWithLimitInfo(keyword, false, nil)
 		switch outputFormat {
 		case "json":
+			if hasMore {
+				cmd.PrintErrln("Document search results truncated. Use a more specific keyword to find the others.")
+			}
 			data, _ := json.MarshalIndent(docs, "", "  ")
 			fmt.Println(string(data))
 		default:
@@ -426,7 +429,7 @@ var documentSearchCmd = &cobra.Command{
 			}
 			w.Flush()
 			if hasMore {
-				fmt.Printf("\nShowing first %d document(s); use a more specific keyword to find the others\n", len(docs))
+				fmt.Printf("\nShowing %d result(s). More documents match. Use a more specific keyword to find the others\n", len(docs))
 			} else {
 				fmt.Printf("\n%d document(s)\n", len(docs))
 			}

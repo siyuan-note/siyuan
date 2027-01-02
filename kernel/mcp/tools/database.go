@@ -468,6 +468,10 @@ func databaseItemAdd(args map[string]any) (CallToolResult, error) {
 	if !isDetached && blockID == "" {
 		return CallToolResult{Content: []ContentItem{{Type: "text", Text: "blockID is required for non-detached rows"}}, IsError: true}, nil
 	}
+	if !isDetached && !ast.IsNodeIDPattern(blockID) {
+		// 添加时会跳过无效的块 ID，需先拒绝，避免返回并不存在的行
+		return CallToolResult{Content: []ContentItem{{Type: "text", Text: "invalid bound block ID [" + blockID + "]"}}, IsError: true}, nil
+	}
 	content, _ := args["content"].(string)
 	viewID, _ := args["viewID"].(string)
 	groupID, _ := args["groupID"].(string)

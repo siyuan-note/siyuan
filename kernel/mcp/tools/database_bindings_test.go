@@ -96,7 +96,10 @@ func TestDatabaseItemAddRejectsMissingGroup(t *testing.T) {
 		}
 	}
 	stored, err := av.ParseAttributeView(view.ID)
-	if err != nil || len(stored.KeyValues[0].Values) != 0 {
-		t.Fatalf("rejected row was stored: %+v, %v", stored.KeyValues[0].Values, err)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(stored.KeyValues[0].Values) != 0 {
+		t.Fatalf("rejected row was stored: %+v", stored.KeyValues[0].Values)
 	}
 }

@@ -20,6 +20,19 @@ import (
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
 
+func TestMissingGroupPreservesAttributeViewRows(t *testing.T) {
+	fixture := setupDatabaseBlockTransactionTest(t, false)
+	view := fixture.attrView
+	missing := ast.NewNodeID()
+	rows := view.GetBlockKeyValues()
+	before := len(rows.Values)
+	err := addAttributeViewBlock0(view, 0, view.ID, "", "", missing, "", ast.NewNodeID(),
+		"", "Row", map[string]any{}, true, true, false, nil, nil, &insertAttrViewBlockResult{})
+	if err == nil || !strings.Contains(err.Error(), missing) || len(rows.Values) != before {
+		t.Fatalf("missing group changed rows or returned the wrong error: %d -> %d, %v", before, len(rows.Values), err)
+	}
+}
+
 func TestAttributeViewBindingBatchPreflight(t *testing.T) {
 	fixture := setupDatabaseBlockTransactionTest(t, false)
 	foreign := treenode.NewTree(fixture.tree.Box, "/"+ast.NewNodeID()+".sy", "/Foreign", "Foreign")

@@ -85,13 +85,25 @@ func historyList(args map[string]any) (CallToolResult, error) {
 	var sb strings.Builder
 	fmt.Fprintf(&sb, "History (%d total, page %d/%d):\n\n", totalCount, page, pageCount)
 	for _, ts := range results {
-		items := model.FullTextSearchHistoryItems(ts, query, notebook, op, typ)
-		fmt.Fprintf(&sb, "--- %s (%d items) ---\n", ts, len(items))
-		for _, item := range items {
-			fmt.Fprintf(&sb, "  - [%s] %s (path: %s)\n", item.Op, item.Title, item.Path)
-		}
+		writeHistoryGroup(&sb, ts, query, notebook, op, typ)
 	}
 	return CallToolResult{Content: []ContentItem{{Type: "text", Text: sb.String()}}}, nil
+}
+
+// writeHistoryGroup 输出同一时间的历史条目。一组最多返回一页，条目更多时必须说明，避免把部分结果当成全部。
+func writeHistoryGroup(sb *strings.Builder, created, query, box, op string, typ int) {
+	items, _, total := model.FullTextSearchHistoryItemsPage(created, query, box, op, typ, 1)
+	if total > len(items) {
+		fmt.Fprintf(sb, "--- %s (%d items, showing first %d) ---\n", created, total, len(items))
+	} else {
+		fmt.Fprintf(sb, "--- %s (%d items) ---\n", created, len(items))
+	}
+	for _, item := range items {
+		fmt.Fprintf(sb, "  - [%s] %s (path: %s)\n", item.Op, item.Title, item.Path)
+	}
+	if total > len(items) {
+		sb.WriteString("  ...use a more specific query to find the other items.\n")
+	}
 }
 
 func historyGet(args map[string]any) (CallToolResult, error) {
@@ -135,11 +147,7 @@ func historySearch(args map[string]any) (CallToolResult, error) {
 	var sb strings.Builder
 	fmt.Fprintf(&sb, "Search '%s' (%d total, page %d/%d):\n\n", query, totalCount, page, pageCount)
 	for _, ts := range timestamps {
-		items := model.FullTextSearchHistoryItems(ts, query, box, op, typ)
-		fmt.Fprintf(&sb, "--- %s (%d items) ---\n", ts, len(items))
-		for _, item := range items {
-			fmt.Fprintf(&sb, "  - [%s] %s (path: %s)\n", item.Op, item.Title, item.Path)
-		}
+		writeHistoryGroup(&sb, ts, query, box, op, typ)
 	}
 	return CallToolResult{Content: []ContentItem{{Type: "text", Text: sb.String()}}}, nil
 }

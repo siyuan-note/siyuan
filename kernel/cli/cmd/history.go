@@ -63,8 +63,12 @@ func runHistoryQuery(query string, cmd *cobra.Command) error {
 			return nil
 		}
 		for _, ts := range timestamps {
-			items := model.FullTextSearchHistoryItems(ts, query, box, op, typ)
-			fmt.Printf("[%s] %d item(s)\n", ts, len(items))
+			items, _, total := model.FullTextSearchHistoryItemsPage(ts, query, box, op, typ, 1)
+			if total > len(items) {
+				fmt.Printf("[%s] %d item(s), showing first %d\n", ts, total, len(items))
+			} else {
+				fmt.Printf("[%s] %d item(s)\n", ts, len(items))
+			}
 			for _, item := range items {
 				fmt.Printf("  %-8s %s  %s\n", item.Op, truncate(item.Title, 60), item.Path)
 			}

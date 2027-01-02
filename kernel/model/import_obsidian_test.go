@@ -697,3 +697,20 @@ func pathDirForTest(relPath string) string {
 	}
 	return relPath[:index+1]
 }
+
+func TestObsidianImportedQueries(t *testing.T) {
+	doc := newObsidianTestDoc("Current")
+	stats := &obsidianTransformStats{ReservedIDs: map[string]bool{}}
+	tree, err := parseObsidianMd([]byte("{{//!js Notes}}\n\n{{select 1}}"), nil, doc, stats)
+	if err != nil {
+		t.Fatal(err)
+	}
+	code := tree.Root.ChildByType(ast.NodeCodeBlock)
+	query := tree.Root.ChildByType(ast.NodeBlockQueryEmbed)
+	if code == nil || code.ID == "" || code.ChildByType(ast.NodeCodeBlockCode).TokensStr() != "//!js Notes" {
+		t.Fatal("expected a code block with the original query text and a block ID")
+	}
+	if query == nil || query.ChildByType(ast.NodeBlockQueryEmbedScript).TokensStr() != "select 1" {
+		t.Fatal("ordinary query was lost")
+	}
+}

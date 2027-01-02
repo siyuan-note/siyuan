@@ -2212,6 +2212,7 @@ func parseObsidianMd(markdown []byte, vault *obsidianVaultContext, doc *obsidian
 	parse.NestedInlines2FlattedSpansHybrid(tree, false)
 	markObsidianFootnoteRefs(tree, stats)
 	rewriteObsidianMarkdownLinks(tree, vault, doc, stats)
+	sanitizeImportedTree(tree)
 	assignObsidianTreeIDs(tree, doc, stats.ReservedIDs)
 	return tree, nil
 }

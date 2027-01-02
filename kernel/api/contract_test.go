@@ -191,7 +191,7 @@ func TestAPIContractHandlers(t *testing.T) {
 		{"/api/block/getHeadingChildrenDOM", getHeadingChildrenDOM},
 	}
 	domText := request("POST", "/api/block/getDOMText", `{"dom":"<div>text</div>"}`, admin, getDOMText)
-	if domText["code"] != float64(0) || domText["data"] != model.GetDOMText("<div>text</div>") {
+	if domText["code"] != float64(0) || domText["data"] != model.GetDOMText(model.NewLute().BlockDOM2Tree("<div>text</div>")) {
 		t.Fatalf("DOM text response changed: %+v", domText)
 	}
 	for _, method := range []string{"GET", "POST"} {

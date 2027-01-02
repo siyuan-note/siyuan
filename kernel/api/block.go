@@ -423,10 +423,11 @@ var getRecentUpdatedBlocks = contractHandler(apicontract.GetRecentUpdatedBlocks,
 })
 
 var getContentWordCount = contractHandler(apicontract.GetContentWordCount, func(c *gin.Context, request apicontract.ContentWordCountRequest) apicontract.Response[apicontract.WordCountData] {
-	if err := filesys.ValidateContentStatContent(request.Content); nil != err {
+	tree, err := filesys.ParseRequestBlockDOM(request.Content, util.NewLute())
+	if err != nil {
 		return apicontract.Failure[apicontract.WordCountData](-1, err.Error())
 	}
-	return apicontract.Success(apicontract.WordCountData{ReqID: request.ReqID, Stat: blockStatContract(filesys.ContentStat(request.Content))})
+	return apicontract.Success(apicontract.WordCountData{ReqID: request.ReqID, Stat: blockStatContract(filesys.ContentStat(tree))})
 })
 
 var getBlocksWordCount = contractHandler(apicontract.GetBlocksWordCount, func(c *gin.Context, request apicontract.BlocksWordCountRequest) apicontract.Response[apicontract.WordCountData] {
@@ -460,10 +461,14 @@ var getTreeStat = contractHandler(apicontract.GetTreeStat, func(c *gin.Context, 
 })
 
 var getDOMText = contractHandler(apicontract.GetDOMText, func(c *gin.Context, request apicontract.DOMTextRequest) apicontract.Response[string] {
-	if model.IsReadOnlyRoleContext(c) {
-		return apicontract.Success(model.GetDOMTextForPublish(c, request.DOM))
+	tree, err := filesys.ParseRequestBlockDOM(request.DOM, model.NewLute())
+	if err != nil {
+		return apicontract.Failure[string](-1, err.Error())
 	}
-	return apicontract.Success(model.GetDOMText(request.DOM))
+	if model.IsReadOnlyRoleContext(c) {
+		return apicontract.Success(model.GetDOMTextForPublish(c, tree))
+	}
+	return apicontract.Success(model.GetDOMText(tree))
 })
 
 var getRefText = contractHandler(apicontract.GetRefText, func(c *gin.Context, request apicontract.BlockQueryRequest) apicontract.Response[string] {

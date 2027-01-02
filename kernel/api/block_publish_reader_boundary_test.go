@@ -303,12 +303,17 @@ func TestPublishReaderBoundary(t *testing.T) {
 		t.Fatalf("newDoc differs between protected and missing title: %v vs %v", protData, missingData)
 	}
 
-	// 深层 BlockDOM 在进入解析器前被有界拒绝，普通文本仍可统计
+	// 深层 BlockDOM 在解析时即被拒绝，普通文本仍可统计
 	deep := strings.Repeat("<div>", 300) + "x" + strings.Repeat("</div>", 300)
 	deepBody, _ := json.Marshal(map[string]any{"content": deep})
 	deepResponse := post("/api/block/getContentWordCount", string(deepBody), getContentWordCount)
 	if deepResponse["code"] != float64(-1) {
 		t.Fatalf("deeply nested content was not rejected: %v", deepResponse)
+	}
+
+	domBody, _ := json.Marshal(map[string]string{"dom": deep})
+	if response := post("/api/block/getDOMText", string(domBody), getDOMText); response["code"] != float64(-1) {
+		t.Fatalf("deeply nested DOM was not rejected: %v", response)
 	}
 
 	flatBody, _ := json.Marshal(map[string]any{"content": strings.Repeat("x", 1<<20)})

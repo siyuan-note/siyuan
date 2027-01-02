@@ -399,7 +399,7 @@ ${this.host.readonly() ? "" : `<button type="button" class="b3-button b3-button-
         toggleMenu({target, build: () => {
             const menu = new Menu();
             data.views.filter(view => view.type === "table").forEach(view => menu.addItem({
-                label: view.name, icon: "iconTable", checked: view.id === this.host.viewID,
+                label: escapeHtmlTextAndAttr(view.name), icon: "iconTable", checked: view.id === this.host.viewID,
                 click: () => {
                     if (!this.host.active) return;
                     this.host.viewID = view.id;
@@ -418,7 +418,7 @@ ${this.host.readonly() ? "" : `<button type="button" class="b3-button b3-button-
         const menu = new Menu();
         menu.addItem({type: "readonly", label: window.siyuan.languages._attrView.relatedDatabaseViewTemporarySort});
         getFieldsByData(data).filter(field => hasAVCapability(field.type, "sortable")).forEach(field => menu.addItem({
-            label: field.name, icon: getColIconByType(field.type), submenu: (["ASC", "DESC"] as const).map(order => ({
+            label: escapeHtmlTextAndAttr(field.name), icon: getColIconByType(field.type), submenu: (["ASC", "DESC"] as const).map(order => ({
                 label: window.siyuan.languages[order === "ASC" ? "asc" : "desc"],
                 checked: this.host.temporarySort?.column === field.id && this.host.temporarySort.order === order,
                 click: () => { this.host.temporarySort = {column: field.id, order}; this.invalidate("presentation"); },

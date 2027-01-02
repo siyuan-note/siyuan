@@ -1,4 +1,9 @@
 {
+	"flashcardCardSourceRef": "Card source reference",
+	"flashcardResolvingConflicts": "Resolving conflicts ${completed}/${total}",
+	"flashcardResolvedConflicts": "Resolved ${completed} of ${total} conflicts",
+	"flashcardSpreadDue": "Spread cards evenly from tomorrow through the selected date",
+	"flashcardEditInSequence": "Edit cards one by one",
 	"tagReference": "Tag reference",
 	"skipExitSyncTip": "If you skip sync, unsynced changes stay on this device only",
 	"flashcardBatchRemoveSources": "Remove sources",

@@ -871,6 +871,13 @@ func typeLabel(isDir bool) string {
 	return "FILE"
 }
 
+func fileQueryUnit(count int, singular string) string {
+	if count == 1 {
+		return singular
+	}
+	return singular + "s"
+}
+
 func fileGrep(args map[string]any) (CallToolResult, error) {
 	pattern, _ := args["pattern"].(string)
 	if pattern == "" {
@@ -891,13 +898,28 @@ func fileGrep(args map[string]any) (CallToolResult, error) {
 	ctx := int(getFloat64Arg(args, "context"))
 	max := resolveLimit(args, 200)
 
-	results, err := grepGuarded(abs, include, pattern, ctx, max)
+	// 多取一行，用于判断是否还有更多结果
+	scanLimit := max
+	if max > 0 {
+		scanLimit++
+	}
+	results, err := grepGuarded(abs, include, pattern, ctx, scanLimit)
 	if err != nil {
 		return CallToolResult{Content: []ContentItem{{Type: "text", Text: "grep failed: " + err.Error()}}, IsError: true}, nil
 	}
 
+	limited := max > 0 && len(results) > max
+	if limited {
+		results = results[:max]
+	}
+
+	unit := fileQueryUnit(len(results), "line")
 	var sb strings.Builder
-	fmt.Fprintf(&sb, "Found %d lines:\n\n", len(results))
+	if limited {
+		fmt.Fprintf(&sb, "Found more than %d %s (showing first %d):\n\n", max, unit, max)
+	} else {
+		fmt.Fprintf(&sb, "Found %d %s:\n\n", len(results), unit)
+	}
 	for _, r := range results {
 		rel, relErr := filepath.Rel(util.WorkspaceDir, r.File)
 		if relErr != nil {
@@ -908,6 +930,9 @@ func fileGrep(args map[string]any) (CallToolResult, error) {
 			sep = "-:"
 		}
 		fmt.Fprintf(&sb, "%s:%d%s %s\n", rel, r.Line, sep, r.Text)
+	}
+	if limited {
+		fmt.Fprintf(&sb, "\n...output limited to %d %s. Use the limit parameter to adjust.", max, unit)
 	}
 
 	return CallToolResult{Content: []ContentItem{{Type: "text", Text: sb.String()}}}, nil
@@ -955,6 +980,9 @@ func grepGuarded(root, include, pattern string, context, maxResults int) ([]*gul
 			return nil
 		}
 		grepGuardedFile(path, re, context, &results, maxResults)
+		if maxResults > 0 && len(results) >= maxResults {
+			return filepath.SkipAll
+		}
 		return nil
 	})
 	if err != nil {
@@ -1085,7 +1113,8 @@ func fileFind(args map[string]any) (CallToolResult, error) {
 			}
 			results = append(results, rel)
 		}
-		if max > 0 && total >= max {
+		if max > 0 && total > max {
+			// 已知还有更多文件，不再继续遍历
 			return filepath.SkipAll
 		}
 		return nil
@@ -1095,18 +1124,19 @@ func fileFind(args map[string]any) (CallToolResult, error) {
 		return CallToolResult{Content: []ContentItem{{Type: "text", Text: "find failed: " + err.Error()}}, IsError: true}, nil
 	}
 
+	unit := fileQueryUnit(len(results), "file")
 	var sb strings.Builder
 	if max > 0 && max < total {
-		fmt.Fprintf(&sb, "Found %d files (showing first %d):\n\n", total, max)
+		fmt.Fprintf(&sb, "Found more than %d %s (showing first %d):\n\n", max, unit, max)
 	} else {
-		fmt.Fprintf(&sb, "Found %d files:\n\n", len(results))
+		fmt.Fprintf(&sb, "Found %d %s:\n\n", len(results), unit)
 	}
 	for _, r := range results {
 		sb.WriteString(r)
 		sb.WriteString("\n")
 	}
 	if max > 0 && max < total {
-		fmt.Fprintf(&sb, "\n...output limited to %d of %d files. Use limit parameter to adjust.", max, total)
+		fmt.Fprintf(&sb, "\n...output limited to %d %s. Use the limit parameter to adjust.", max, unit)
 	}
 
 	return CallToolResult{Content: []ContentItem{{Type: "text", Text: sb.String()}}}, nil

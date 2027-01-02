@@ -237,6 +237,10 @@ func TestAPIContractFlashcardPurgeSource(t *testing.T) {
 		t, apicontract.ManageFlashcardSourceLifecycle, []string{
 			`{"sourceID":"source","action":"delete","operationID":"delete","changedAt":1}`,
 			`{"sourceID":"source","action":"previewPurge"}`,
+			`{"sourceID":"source","action":"previewPurgeActive"}`,
+			`{"sourceID":"source","action":"previewPurgeOrphanedAnki"}`,
+			`{"sourceID":"source","action":"purgeOrphanedAnki","expectedRevision":"rev","purgeToken":"token","operationID":"op","changedAt":2}`,
+			`{"sourceID":"source","action":"purgeActive","expectedRevision":"rev","purgeToken":"token","operationID":"op","changedAt":2}`,
 			`{"sourceID":"source","action":"purge","expectedRevision":"rev","purgeToken":"token","operationID":"op","changedAt":2}`,
 			`{"purgeToken":false}`,
 		})

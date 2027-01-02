@@ -1787,6 +1787,23 @@ const browserCases = async (sources: Record<string, string>, css: string, typogr
         check.ok(scrollerRect.width < f.root.clientWidth / 2);
         check.ok(Math.abs(x - (tableRect.left + tableRect.width / 2)) < 1,
             `${touch} centers the handle over the narrow table`);
+        const ratio = window.devicePixelRatio;
+        const edge = Math.round(scrollerRect.bottom * ratio) / ratio;
+        check.ok(Math.abs(y - edge) < 0.02, `${touch} centers the hit area on the bottom edge`);
+        // 只让可见短线参与命中，检查 3px 手柄在 1px 底边线上下各伸出 1px。
+        const gripStyle = document.createElement("style");
+        gripStyle.textContent = ".protyle-table-control__table-height{pointer-events:none}" +
+            ".protyle-table-control__table-height::before{pointer-events:auto}";
+        document.head.append(gripStyle);
+        check.deepEqual([-3, -2, -1, 0, 1].map(offset => document.elementFromPoint(x, edge + offset) === handle),
+            [false, true, true, true, false], `${touch} centers the visible grip on the bottom border`);
+        gripStyle.remove();
+        if (!touch) {
+            check.equal(document.elementFromPoint(x, y), handle);
+            handle.dispatchEvent(new PointerEvent("pointermove", {bubbles: true, clientX: x, clientY: y}));
+            f.render();
+            check.ok(!handle.classList.contains("fn__none"), "hovering the grip does not replace it with the add row bar");
+        }
         const startHeight = scroller.offsetHeight;
         const count = attributeTransactions.length;
         handle.click();
@@ -2014,7 +2031,7 @@ const browserCases = async (sources: Record<string, string>, css: string, typogr
             const rowButton = f.touch("[data-type='add-row']");
             moveAt(Math.floor(scrollbarTop) - 24);
             const heightGrip = f.touch(".protyle-table-control__table-height");
-            check.ok(!heightGrip.classList.contains("fn__none") && heightGrip.getBoundingClientRect().bottom <= scrollbarTop,
+            check.ok(!heightGrip.classList.contains("fn__none") && heightGrip.getBoundingClientRect().bottom === Math.floor(scrollbarTop),
                 styleName + " the height grip also leaves the track available");
 
             paragraph.style.marginTop = "24px";

@@ -3477,7 +3477,13 @@ func (tx *Transaction) commit() (err error) {
 	tx.relatedAvIDs = gulu.Str.RemoveDuplicatedElem(tx.relatedAvIDs)
 	for _, avID := range tx.relatedAvIDs {
 		destAv, parseErr := tx.parseAttributeViewForOperation(avID, "")
-		if _, scoped := tx.attributeViewStorageContexts[avID]; scoped && parseErr != nil {
+		if boxID, scoped := tx.attributeViewStorageContexts[avID]; scoped && parseErr != nil {
+			// 反向关联索引可能仍指向已删除的数据库。仅跳过当前存储范围内确认缺失且未参与本次读写的刷新项。
+			if errors.Is(parseErr, av.ErrViewNotFound) && tx.sourceDatabaseBefore[boxID+"/"+avID] == nil {
+				if _, statErr := os.Lstat(filepath.Join(util.DataDir, boxID, "storage", "av", avID+".json")); os.IsNotExist(statErr) {
+					continue
+				}
+			}
 			return parseErr
 		}
 		if nil == destAv {

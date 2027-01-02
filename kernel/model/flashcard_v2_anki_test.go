@@ -176,3 +176,22 @@ func TestAnkiPackageNumberedChildren(t *testing.T) {
 		}
 	}
 }
+
+func TestAnkiImportedQueries(t *testing.T) {
+	note, err := prepareAnkiContentNote(flashcardv2.AnkiContentNote{
+		Fields: []flashcardv2.AnkiContentField{{Value: "{{//!js Notes}}"}, {Value: "{{select 1}}"}},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	script, query := note.fields[0].dom, note.fields[1].dom
+	if !strings.Contains(script, `data-type="NodeCodeBlock"`) || !strings.Contains(script, "Notes") || strings.Contains(script, "NodeBlockQueryEmbed") {
+		t.Fatalf("expected a plain code block, got %s", script)
+	}
+	if !strings.Contains(query, "NodeBlockQueryEmbed") || !strings.Contains(query, "select 1") {
+		t.Fatalf("ordinary query was lost: %s", query)
+	}
+	if name := escapeAnkiMarkdownText("Type\r\nField\nName\rTitle"); name != "Type Field Name Title" {
+		t.Fatalf("expected a single heading, got %q", name)
+	}
+}

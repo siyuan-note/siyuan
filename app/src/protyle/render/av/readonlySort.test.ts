@@ -1,6 +1,7 @@
 import * as assert from "node:assert/strict";
 import {test} from "node:test";
 import {ScriptTarget} from "../../../testSupport/typescript.mjs";
+import * as escape from "../../../util/escape";
 import {loadModule} from "../../../testSupport/loadModule";
 
 test("locked sorting uses checked field submenus, refreshes without transactions and rejects stale clicks", () => {
@@ -15,6 +16,7 @@ test("locked sorting uses checked field submenus, refreshes without transactions
         window: {siyuan: {languages: {asc: "Ascending", desc: "Descending", avRestoreDefaultSort: "Restore"}}},
         require: (name: string) => {
             const mocks: Record<string, unknown> = {
+                "../../../util/escape": escape,
                 "../../../plugin/Menu": {Menu: class {
                     addItem(item: IMenu) { items.push(item); }
                     addSeparator() {}
@@ -31,7 +33,7 @@ test("locked sorting uses checked field submenus, refreshes without transactions
                 "./render": {avRender: (_element: HTMLElement, _protyle: IProtyle, _cb: unknown, _all: boolean,
                     _data: unknown, mode: unknown) => { assert.equal(mode, "presentation"); renders++; }},
                 "./virtualScroll": {getAVData: () => data},
-                "./view": {getFieldsByData: () => [{id: "created", type: "created", name: "Created"},
+                "./view": {getFieldsByData: () => [{id: "created", type: "created", name: "<Created> & Date"},
                     {id: "updated", type: "updated", name: "Updated"}, {id: "line", type: "lineNumber"}]},
                 "./viewVisibility": {getAVCurrentViewID: () => viewID},
             };
@@ -41,6 +43,7 @@ test("locked sorting uses checked field submenus, refreshes without transactions
     }, ScriptTarget.ES2022);
     api.openReadonlyAVSortMenu(element, protyle, {getBoundingClientRect: () => ({})} as HTMLElement);
     assert.equal(items.length, 4);
+    assert.equal(items[1].label, "&lt;Created> &amp; Date");
     assert.equal(items[1].type, "submenu");
     assert.equal(items[1].submenu[1].checked, true);
     items[2].submenu[0].click(element, undefined);

@@ -1,4 +1,9 @@
 {
+	"flashcardCardSourceRef": "הפניה למקור הכרטיס",
+	"flashcardResolvingConflicts": "פותרים התנגשויות ${completed}/${total}",
+	"flashcardResolvedConflicts": "נפתרו ${completed} מתוך ${total} התנגשויות",
+	"flashcardSpreadDue": "פיזור הכרטיסים באופן שווה ממחר ועד התאריך שנבחר",
+	"flashcardEditInSequence": "עריכת כרטיסים בזה אחר זה",
 	"tagReference": "הפניה באמצעות תגית",
 	"skipExitSyncTip": "אם תדלג על הסנכרון, השינויים שלא סונכרנו יישמרו במכשיר זה בלבד",
 	"flashcardBatchRemoveSources": "הסרת מקורות",

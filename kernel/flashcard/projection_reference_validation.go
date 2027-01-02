@@ -224,6 +224,21 @@ func validateMembershipReferences(ctx context.Context, tx *sql.Tx, changes []Cha
 }
 
 func validateBusinessReferences(ctx context.Context, tx *sql.Tx, changes []Change) error {
+	// 冲突窗口逐条保存引用。主引用的删除和转移已由 validateSourceReferences 校验，
+	// 单条引用只需再核对它指向的卡源，避免每次都遍历全库的卡片、预设和标签。
+	if len(changes) == 1 && changes[0].Revision != nil && changes[0].Revision.EntityType == EntityCardSourceRef {
+		id := changes[0].Revision.EntityID
+		var missing bool
+		err := tx.QueryRowContext(ctx, `SELECT EXISTS (SELECT 1 FROM card_source_refs r
+			LEFT JOIN card_sources s ON s.id = r.source_id WHERE r.id = ? AND s.id IS NULL)`, id).Scan(&missing)
+		if err != nil {
+			return fmt.Errorf("validate card source reference: %w", err)
+		}
+		if missing {
+			return fmt.Errorf("flashcard card source reference is invalid for entity [%s]", id)
+		}
+		return nil
+	}
 	for _, check := range businessReferenceChecks {
 		var args []any
 		if check.scope != "" {

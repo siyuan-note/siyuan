@@ -15,7 +15,7 @@ const browserCases = async (sources: Record<string, string>, css: string, mobile
     const box = "20260101000000-aaaaaaa", otherBox = "20260101000000-bbbbbbb";
     const doc = "20260101000000-ccccccc", otherDoc = "20260101000000-ddddddd";
     const files = [doc, otherDoc].map((id): IFile => ({id, path: `/${id}.sy`, name: `Title ${id}`, subFileCount: 0,
-        icon: "", count: 0, name1: "", alias: "", memo: "", bookmark: "", hMtime: "", hCtime: "", hSize: "",
+        icon: "", count: 2, name1: "", alias: "", memo: "", bookmark: "", hMtime: "", hCtime: "", hSize: "",
         childrenSortMode: null}));
     const events: {type: string, items: {
         id: string, path: string, notebookId: string, effectiveSortMode: number, childrenSortMode?: number | null,
@@ -186,6 +186,10 @@ const browserCases = async (sources: Record<string, string>, css: string, mobile
             check.equal(element.isConnected, false);
             check.equal(getDocTreeItem(element).notebookId, items[index].notebookId);
             check.equal(element.dataset.type, items[index].id ? "navigation-file" : "navigation-root");
+            if (items[index].id) {
+                check.equal(element.querySelector(".counter")?.textContent, "2");
+                check.equal(!!element.querySelector('button[data-type="docTreeBacklinks"]'), mobile);
+            }
         });
         check.equal(tree.outerHTML, initialTree);
         check.equal(treeAccess, 0);
@@ -312,6 +316,7 @@ for (const mobile of [false, true]) {
             "menus/menuMouseScroll", "menus/overlayOwnership",
             "menus/menuGroup", "menus/sheetOpen", "menus/sheetActions", "mobile/util/mobileSheetGesture", "mobile/util/keyboardSheetState",
             "util/setPosition", "protyle/util/hasClosest", "layout/dock/docTree/row", "layout/dock/docTree/rowData",
+            "layout/dock/docTree/referenceCount",
             "protyle/render/av/addToDatabase", "protyle/render/av/relation", "protyle/render/av/relationPosition"]
             .map(name => [name, transpileModule(parse(readFileSync(path.join(__dirname, "..", name + ".ts"), "utf8"),
                 {MOBILE: mobile, BROWSER: true}, false, true, name + ".ts"), {

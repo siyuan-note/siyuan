@@ -25,7 +25,7 @@ var tagListCmd = &cobra.Command{
 	Short: "List tags",
 	RunE: func(cmd *cobra.Command, args []string) error {
 		keyword, _ := cmd.Flags().GetString("keyword")
-		tags := model.SearchTags(keyword)
+		tags := model.SearchTagLabels(keyword)
 
 		switch outputFormat {
 		case "json":

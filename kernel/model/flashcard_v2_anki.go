@@ -198,7 +198,7 @@ func prepareAnkiContentNote(note flashcardv2.AnkiContentNote) (preparedAnkiConte
 		if err != nil {
 			return ret, err
 		}
-		contentDOM := util.NewLute().Md2BlockDOM(markdown, false)
+		contentDOM := documentMarkdown2BlockDOM(util.NewLute(), markdown, true)
 		if strings.TrimSpace(contentDOM) == "" {
 			contentDOM = util.NewLute().Md2BlockDOM("\u200b", false)
 		}
@@ -415,7 +415,7 @@ func ankiSuperBlockDOM(id, layout, children, attributes string) string {
 }
 
 func escapeAnkiMarkdownText(value string) string {
-	replacer := strings.NewReplacer("\\", "\\\\", "`", "\\`", "*", "\\*", "_", "\\_", "[", "\\[",
+	replacer := strings.NewReplacer("\r\n", " ", "\r", " ", "\n", " ", "\\", "\\\\", "`", "\\`", "*", "\\*", "_", "\\_", "[", "\\[",
 		"]", "\\]", "<", "\\<", ">", "\\>", "#", "\\#")
 	return replacer.Replace(strings.TrimSpace(value))
 }

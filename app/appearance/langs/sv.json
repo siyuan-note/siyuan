@@ -1,4 +1,9 @@
 {
+	"flashcardCardSourceRef": "Referens till kortkälla",
+	"flashcardResolvingConflicts": "Löser konflikter (${completed}/${total})",
+	"flashcardResolvedConflicts": "${completed} av ${total} konflikter lösta",
+	"flashcardSpreadDue": "Fördela korten jämnt från och med i morgon till och med valt datum",
+	"flashcardEditInSequence": "Redigera kort ett i taget",
 	"tagReference": "Taggreferens",
 	"skipExitSyncTip": "Om du hoppar över synkroniseringen finns osynkroniserade ändringar kvar bara på den här enheten",
 	"flashcardBatchRemoveSources": "Ta bort källor",

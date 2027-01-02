@@ -1,4 +1,9 @@
 {
+	"flashcardCardSourceRef": "Посилання на джерело картки",
+	"flashcardResolvingConflicts": "Розв’язання конфліктів (${completed}/${total})",
+	"flashcardResolvedConflicts": "Розв’язано конфліктів ${completed} з ${total}",
+	"flashcardSpreadDue": "Рівномірно розподілити картки від завтра до вибраної дати включно",
+	"flashcardEditInSequence": "Редагувати картки по черзі",
 	"tagReference": "Посилання через тег",
 	"skipExitSyncTip": "Якщо пропустити синхронізацію, несинхронізовані зміни залишаться лише на цьому пристрої",
 	"flashcardBatchRemoveSources": "Прибрати джерела",

@@ -132,3 +132,32 @@ func TestExportPreviewDropsInlineHandlerIAL(t *testing.T) {
 		t.Fatalf("preview lost the inline markup: %s", html)
 	}
 }
+
+func TestImportedDocumentHTML(t *testing.T) {
+	engine := util.NewLute()
+	tree := parse.Parse("", []byte("> [!NOTE] Title\n> Content"), engine.ParseOptions)
+	callout := tree.Root.FirstChild
+	if callout.Type != ast.NodeCallout {
+		t.Fatal("expected a callout")
+	}
+	callout.CalloutIcon = "<icon>"
+	callout.CalloutTitle = "**Title** <label>"
+	mark := &ast.Node{Type: ast.NodeTextMark, TextMarkType: "strong", TextMarkTextContent: "<value> &lt;text&gt;"}
+	callout.FirstChild.AppendChild(mark)
+	editor := engine.Tree2BlockDOM(tree, engine.RenderOptions, engine.ParseOptions)
+	previewTree := normalizeExportPreviewTree(tree, engine)
+	filterHandlerIALInTree(previewTree.Root)
+	preview := engine.ProtylePreview(previewTree, engine.RenderOptions, engine.ParseOptions)
+	for name, output := range map[string]string{"editor": editor, "preview": preview} {
+		for _, raw := range []string{"<icon>", "<label>", "<value>", "&amp;lt;text&amp;gt;"} {
+			if strings.Contains(output, raw) {
+				t.Errorf("%s: unexpected %q in %s", name, raw, output)
+			}
+		}
+		for _, want := range []string{"Title", "&lt;label&gt;", "&lt;value&gt;", "&lt;text&gt;"} {
+			if !strings.Contains(output, want) {
+				t.Errorf("%s: missing %q in %s", name, want, output)
+			}
+		}
+	}
+}

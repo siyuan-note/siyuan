@@ -846,22 +846,31 @@ func isSensitivePath(p string, htmlAsset bool) bool {
 	// 把内核用户家目录下的凭据复制进工作空间后外泄：Git push token、HTTP/API 凭据、Postgres 密码、
 	// K8s/Docker/容器仓库配置、GPG 私钥环、云厂商 CLI 凭据、包管理器 token 等。
 	homeDirs := sensitiveHomeDirs()
-	homeCheckPaths := []string{toCheckPathLower}
+	type homeCheckPath struct {
+		lowerPath, workspace string
+	}
+	homeCheckPaths := []homeCheckPath{{toCheckPathLower, workspaceDir}}
 	// 工作空间别名可能位于自定义主目录中，但指向系统主目录中的敏感位置。
 	// 只映射工作空间根目录，保留对尚未创建的目标及工作空间内路径的检查。
 	if inWorkspace && workspaceDir == WorkspaceDir {
 		if resolved, err := ResolveRealPath(workspaceDir); err == nil && resolved != workspaceDir {
 			if rel, err := filepath.Rel(workspaceDir, p); err == nil {
-				homeCheckPaths = append(homeCheckPaths, strings.ToLower(filepath.Join(resolved, rel)))
+				homeCheckPaths = append(homeCheckPaths, homeCheckPath{strings.ToLower(filepath.Join(resolved, rel)), resolved})
 			}
 		}
 	}
 	for _, homeDir := range homeDirs {
 		for _, name := range sensitiveHomeDotEntries {
 			for _, checkPath := range homeCheckPaths {
-				if strings.HasPrefix(checkPath, strings.ToLower(filepath.Join(homeDir, name))) {
-					return true
+				if !strings.HasPrefix(checkPath.lowerPath, strings.ToLower(filepath.Join(homeDir, name))) {
+					continue
 				}
+				// 只放行 Linux 用户数据目录下独立工作空间中的资源，不能因工作空间覆盖家目录而放行整个 .local。
+				if runtime.GOOS == "linux" && inWorkspace && name == ".local" &&
+					strings.HasPrefix(filepath.Clean(checkPath.workspace), filepath.Join(homeDir, ".local", "share")+string(filepath.Separator)) {
+					continue
+				}
+				return true
 			}
 		}
 		// 仅豁免工作空间所在的平台应用数据目录，私有目录和凭据规则仍然生效。
@@ -870,15 +879,13 @@ func isSensitivePath(p string, htmlAsset bool) bool {
 		}
 		for _, entry := range platformSensitiveHomeEntries[runtime.GOOS] {
 			prefix := strings.ToLower(filepath.Join(homeDir, entry.name))
-			for _, checkPath := range homeCheckPaths {
-				if !strings.HasPrefix(checkPath, prefix) {
-					continue
-				}
-				if entry.exemptSystemTemp && isSystemTempPath(checkPath) {
-					continue
-				}
-				return true
+			if !strings.HasPrefix(toCheckPathLower, prefix) {
+				continue
 			}
+			if entry.exemptSystemTemp && isSystemTempPath(toCheckPathLower) {
+				continue
+			}
+			return true
 		}
 	}
 

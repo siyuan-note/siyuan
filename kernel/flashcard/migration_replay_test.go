@@ -684,6 +684,120 @@ func TestLegacyMigrationDifferentLimits(t *testing.T) {
 	}
 }
 
+func TestLegacyMigrationIdenticalSourceReferences(t *testing.T) {
+	ctx := t.Context()
+	legacy, options := legacyMigrationReplayFixture(t)
+	var plans []LegacyMigrationPlan
+	var refs []EntityRevision
+	for i := range 2 {
+		writeMsgpack(t, filepath.Join(legacy, "replay.cards"), map[string]*riff.FSRSCard{
+			"old-card": legacyFSRSCard("old-card", replayBlock, replayReview+int64(i)*86400000, uint64(3+i)),
+		})
+		plan, err := PrepareLegacyMigration(ctx, legacy, options)
+		if err != nil {
+			t.Fatal(err)
+		}
+		plans = append(plans, plan)
+		for _, change := range plan.Changes {
+			if r := change.Revision; r != nil && r.EntityType == EntityCardSourceRef {
+				refs = append(refs, *r)
+			}
+		}
+	}
+	if len(refs) != 2 || refs[0].UpdatedAt >= refs[1].UpdatedAt || !bytes.Equal(refs[0].Payload, refs[1].Payload) {
+		t.Fatalf("expected identical references with different review times: %+v", refs)
+	}
+	for _, order := range [][]int{{0, 1}, {1, 0}} {
+		store := newGenerationTestStore(t, ctx)
+		defer store.Close()
+		for _, index := range order {
+			if _, err := store.Apply(ctx, plans[index].OperationID, plans[index].Changes); err != nil {
+				t.Fatal(err)
+			}
+		}
+		check := func(p *Projection) {
+			t.Helper()
+			current, found, err := p.CurrentEntity(ctx, EntityCardSourceRef, refs[0].EntityID)
+			if err != nil || !found || current.RevisionID != refs[1].RevisionID {
+				t.Fatalf("unexpected reference after replay: %+v, %v", current, err)
+			}
+			if pending, err := p.entityHasUnresolvedConflict(ctx, EntityCardSourceRef, refs[0].EntityID); err != nil || pending {
+				t.Fatalf("identical migrated references still conflict: %v", err)
+			}
+			if pending, err := p.entityHasUnresolvedConflict(ctx, EntityReviewState, LegacyQuickCardID(replayBlock)); err != nil || !pending {
+				t.Fatalf("lost independent schedules: %v", err)
+			}
+			for _, ref := range refs {
+				if _, found, err := p.entityRevisionByID(ctx, ref.RevisionID); err != nil || !found {
+					t.Fatalf("lost original reference revision: %v", err)
+				}
+			}
+		}
+		check(store.Projection())
+		if err := store.RebuildProjection(ctx); err != nil {
+			t.Fatal(err)
+		}
+		check(store.Projection())
+		// 模拟旧投影保留的两条冲突记录，两者都没有后继。
+		tx, err := store.Projection().db.BeginTx(ctx, nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err = recordEntityConflicts(ctx, tx, &refs[1], refs[1].RevisionID, []string{refs[0].RevisionID, refs[1].RevisionID}); err != nil {
+			_ = tx.Rollback()
+			t.Fatal(err)
+		}
+		if err = tx.Commit(); err != nil {
+			t.Fatal(err)
+		}
+		path := store.projectionPath
+		if err = store.Close(); err != nil {
+			t.Fatal(err)
+		}
+		p, err := OpenProjection(path)
+		if err != nil {
+			t.Fatal(err)
+		}
+		check(p)
+		if err = p.Close(); err != nil {
+			t.Fatal(err)
+		}
+	}
+	// 两个迁移根等价，但在其上独立产生的修改和删除仍须供用户选择。
+	store := newGenerationTestStore(t, ctx)
+	defer store.Close()
+	var children []string
+	for i, plan := range plans {
+		if _, err := store.Apply(ctx, plan.OperationID, plan.Changes); err != nil {
+			t.Fatal(err)
+		}
+		op := []string{"edit-ref", "delete-ref"}[i]
+		var ref CardSourceRef
+		if err := decodeStrictJSON(refs[i].Payload, &ref); err != nil {
+			t.Fatal(err)
+		}
+		ref.EntityID = "another-block"
+		payload := mustRawJSON(t, ref)
+		if i == 1 {
+			payload = json.RawMessage(`{}`)
+		}
+		child, err := NewOperationEntityRevision(op, EntityCardSourceRef, ref.ID, []string{refs[i].RevisionID},
+			refs[i].UpdatedAt+1, i == 1, payload)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if _, err = store.Apply(ctx, op, []Change{{Kind: RecordEntityRevision, Revision: &child}}); err != nil {
+			t.Fatal(err)
+		}
+		children = append(children, child.RevisionID)
+	}
+	slices.Sort(children)
+	ids, err := store.Projection().conflictRevisionIDs(ctx, EntityCardSourceRef, refs[0].EntityID)
+	if err != nil || !slices.Equal(ids, children) {
+		t.Fatalf("independent changes to equivalent roots were lost: %v, %v", ids, err)
+	}
+}
+
 func TestLegacyMigrationSchedulerConflictBlocksOnlyMatchingQueues(t *testing.T) {
 	ctx := context.Background()
 	legacy, options := legacyMigrationReplayFixture(t)

@@ -77,7 +77,7 @@ test("source restoration keeps the original source identity and lifecycle endpoi
 });
 
 test("only removed sources offer a purge and the confirmed preview is bound to its revision", async () => {
-    const snippet = source.slice(source.indexOf("const addPurgeSourceAction ="), source.indexOf("export const confirmFlashcardSourceRemoval"));
+    const snippet = source.slice(source.indexOf("const confirmFlashcardSourcePurge ="), source.indexOf("export const confirmFlashcardSourceRemoval"));
     const requests: Array<{action: string, sourceID: string, purgeToken?: string, expectedRevision?: string}> = [];
     const controller = new AbortController();
     let dialog: {text: string, isDelete: boolean, confirm: () => Promise<boolean>};

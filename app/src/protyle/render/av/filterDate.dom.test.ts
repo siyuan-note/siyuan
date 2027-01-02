@@ -378,9 +378,15 @@ for (const [width, scheme, frontend] of [[400, "daylight", "browser-desktop"], [
                 await waitFor(() => popup.classList.contains("b3-dialog--open") && popup.contains(document.activeElement),
                     kind + " opens and focuses its popup");
                 await nextFrame();
-                await waitFor(() => popup.getAnimations({subtree: true}).every(animation =>
-                    !Number.isFinite(animation.effect?.getComputedTiming().endTime) || animation.playState !== "running"),
-                kind + " finishes opening before layout checks");
+                // 等待实际的有限动画结束，避免隐藏窗口在繁忙的 Windows 主机上因固定轮询期限误报。
+                const openingAnimations = () => popup.getAnimations({subtree: true}).filter(animation =>
+                    Number.isFinite(animation.effect?.getComputedTiming().endTime) && (animation.pending || animation.playState === "running"));
+                let animations = openingAnimations();
+                while (animations.length > 0) {
+                    await Promise.allSettled(animations.map(animation => animation.finished));
+                    await nextFrame();
+                    animations = openingAnimations();
+                }
                 ok(popup.isConnected, kind + " keeps its popup open for layout checks");
                 const scroll = menu.querySelector<HTMLElement>(".b3-menu__items");
                 ok(getComputedStyle(menu).fontSize === "24px", kind + " uses the large menu font");

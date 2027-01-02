@@ -1,4 +1,9 @@
 {
+	"flashcardCardSourceRef": "Référence de la source de la carte",
+	"flashcardResolvingConflicts": "Résolution des conflits (${completed}/${total})",
+	"flashcardResolvedConflicts": "Conflits résolus (${completed}/${total})",
+	"flashcardSpreadDue": "Répartir les cartes uniformément de demain à la date sélectionnée incluse",
+	"flashcardEditInSequence": "Modifier les cartes une par une",
 	"tagReference": "Référence par étiquette",
 	"skipExitSyncTip": "Si vous ignorez la synchronisation, les modifications non synchronisées resteront uniquement sur cet appareil",
 	"flashcardBatchRemoveSources": "Retirer les sources",

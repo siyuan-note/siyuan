@@ -1,4 +1,9 @@
 {
+	"flashcardCardSourceRef": "Odkaz na zdroj karty",
+	"flashcardResolvingConflicts": "Riešenie konfliktov (${completed}/${total})",
+	"flashcardResolvedConflicts": "Vyriešené konflikty (${completed}/${total})",
+	"flashcardSpreadDue": "Rovnomerne rozdeliť karty od zajtra do zvoleného dátumu vrátane",
+	"flashcardEditInSequence": "Upravovať karty po jednej",
 	"tagReference": "Odkaz cez značku",
 	"skipExitSyncTip": "Ak preskočíte synchronizáciu, nesynchronizované zmeny zostanú iba v tomto zariadení",
 	"flashcardBatchRemoveSources": "Odstrániť zdroje",

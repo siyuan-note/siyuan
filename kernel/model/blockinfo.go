@@ -304,16 +304,11 @@ func GetBlockRefText(id string) string {
 	return getNodeRefText(node)
 }
 
-func GetDOMText(dom string) (ret string) {
-	luteEngine := NewLute()
-	tree := luteEngine.BlockDOM2Tree(dom)
-	ret = renderBlockText(tree.Root.FirstChild, nil, true)
-	return
+func GetDOMText(tree *parse.Tree) string {
+	return renderBlockText(tree.Root.FirstChild, nil, true)
 }
 
-func GetDOMTextForPublish(c *gin.Context, dom string) string {
-	luteEngine := NewLute()
-	tree := luteEngine.BlockDOM2Tree(dom)
+func GetDOMTextForPublish(c *gin.Context, tree *parse.Tree) string {
 	node := tree.Root.FirstChild
 	if node != nil && node.Type == ast.NodeAttributeView {
 		if !CheckAttributeViewAccessableByPublishAccess(c, GetPublishAccess(), node.AttributeViewID) {

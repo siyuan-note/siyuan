@@ -78,10 +78,15 @@ func reconcileRevisionBranches(ctx context.Context, tx *sql.Tx, revision *Entity
 			payload = normalizedState
 		}
 		key := rootKey{input, r.UpdatedAt, string(payload)}
+		// 旧版卡源引用的时间来自卡包或最后一次复习。不同快照全量迁移出的同一引用只比较完整内容，
+		// 排期、删除和后续编辑仍按各自的修订处理。
+		if r.EntityType == EntityCardSourceRef && !r.Deleted {
+			key = rootKey{payload: string(payload)}
+		}
 		previous, found := roots[key]
 		merged = merged || found
 		previous.hasChild = previous.hasChild || hasChild
-		if r.RevisionID > previous.root.RevisionID {
+		if !found || revisionWins(r.Deleted, r.UpdatedAt, r.RevisionID, previous.root.Deleted, previous.root.UpdatedAt, previous.root.RevisionID) {
 			previous.root = r
 		}
 		roots[key] = previous

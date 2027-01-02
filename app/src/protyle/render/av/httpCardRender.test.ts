@@ -1,5 +1,6 @@
 import * as assert from "node:assert/strict";
 import {test} from "node:test";
+import {withFetchTimeout} from "../../../util/fetchTimeout";
 import {compileModule, evaluateModule} from "../../../testSupport/loadModule";
 
 for (const [initialLayout, resolvedLayout] of [["gallery", "gallery"], ["kanban", "kanban"],
@@ -10,7 +11,7 @@ for (const [initialLayout, resolvedLayout] of [["gallery", "gallery"], ["kanban"
         let header = false;
         let finished = 0;
         const attributes = new Map<string, string>([["data-av-type", initialLayout]]);
-        const block = {isConnected: true, firstElementChild: {innerHTML: "loading"}, style: {},
+        const block = {isConnected: true, closest: (): null => null, firstElementChild: {innerHTML: "loading"}, style: {},
             getAttribute: (key: string) => attributes.get(key) || "",
             querySelector: (query: string) => query === ".av__header" ? header : {after() {}},
             querySelectorAll: (): [] => [],
@@ -42,6 +43,7 @@ for (const [initialLayout, resolvedLayout] of [["gallery", "gallery"], ["kanban"
                        preview: IAV, automaticRefresh: boolean, renderToken: symbol) =>
                 methods[attributes.get("data-av-type")]({blockElement: element, protyle, cb, renderAll,
                     data: preview, automaticRefresh, renderToken}),
+            withFetchTimeout,
             fetchSyncPost: async (_url: string, request: typeof requests[number]) => {
                 requests.push(request);
                 return request.deferHTTPTemplates ? {code: 0, data: {...data, pendingHTTPTemplates: ["template"]}} : final;

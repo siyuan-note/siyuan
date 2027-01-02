@@ -1,8 +1,17 @@
 import {fetchSyncPost} from "../../../util/fetch";
+import {withFetchTimeout} from "../../../util/fetchTimeout";
 import {isAVRenderData} from "./renderData";
 import type {RenderAttributeViewRequestInput} from "../../../types/api";
 
 export type AVAutomaticRefresh = boolean | "presentation";
+
+export const avRenderRequestError = (error: Error): {code: -1; msg: string; data: null} => {
+    if (error?.name !== "AbortError") {
+        console.error(error);
+    }
+    return {code: -1, msg: error?.name === "AbortError" ? "" : window.siyuan.languages.flashcardLoadFailed, data: null};
+};
+
 const loadingOwners = new WeakMap<HTMLElement, symbol>();
 
 const waitForVisibleAV = (owner: HTMLElement, signal: AbortSignal) => new Promise<void>(resolve => {
@@ -36,11 +45,18 @@ export const fetchAVRender = async (request: RenderAttributeViewRequestInput, si
     if (!firstRender) {
         return fetchSyncPost("/api/av/renderAttributeView", request, undefined, false, signal);
     }
-    const initial = await fetchSyncPost("/api/av/renderAttributeView", {...request, deferHTTPTemplates: true},
-        undefined, false, signal);
+    // 只限制首屏数据请求的等待时间，后续模板可能需要等待用户确认。
+    const initial = await withFetchTimeout(requestSignal => fetchSyncPost("/api/av/renderAttributeView",
+        {...request, deferHTTPTemplates: true}, undefined, false, requestSignal), signal, 60000);
     if (!isCurrent() || signal.aborted || initial.code !== 0 || !isAVRenderData(initial.data) ||
         !("pendingHTTPTemplates" in initial.data) || !initial.data.pendingHTTPTemplates?.length) {
         return initial;
+    }
+    if (owner.closest(".fn__none")) {
+        await waitForVisibleAV(owner, signal);
+        if (!isCurrent() || signal.aborted) {
+            return initial;
+        }
     }
     await preview(initial.data as IAV);
     if (!isCurrent() || signal.aborted) {

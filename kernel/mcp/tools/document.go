@@ -15,6 +15,7 @@ import (
 	"github.com/88250/lute/ast"
 	"github.com/88250/lute/parse"
 	"github.com/siyuan-note/siyuan/kernel/model"
+	"github.com/siyuan-note/siyuan/kernel/treenode"
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
 
@@ -111,7 +112,7 @@ func documentGet(args map[string]any) (CallToolResult, error) {
 
 	return textResult(fmt.Sprintf(
 		"ID: %s\nTitle: %s\nHPath: %s\nBox: %s\nContent: %s\nMarkdown: %s\nType: %s\nCreated: %s\nUpdated: %s",
-		b.ID, b.Name, b.HPath, b.Box, b.Content, b.Markdown, b.Type, b.Created, b.Updated,
+		b.ID, treenode.ReadDocumentTitle(tree.Root).Text, b.HPath, b.Box, b.Content, b.Markdown, b.Type, b.Created, b.Updated,
 	), blockReadData(b)), nil
 }
 

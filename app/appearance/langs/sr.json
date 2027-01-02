@@ -1,4 +1,9 @@
 {
+	"flashcardCardSourceRef": "Референца на извор картице",
+	"flashcardResolvingConflicts": "Решавање сукоба (${completed}/${total})",
+	"flashcardResolvedConflicts": "Решени сукоби (${completed}/${total})",
+	"flashcardSpreadDue": "Равномерно распоредите картице од сутра до изабраног датума",
+	"flashcardEditInSequence": "Уреди картице редом",
 	"tagReference": "Референца преко ознаке",
 	"skipExitSyncTip": "Ако прескочите синхронизацију, несинхронизоване измене ће остати само на овом уређају",
 	"flashcardBatchRemoveSources": "Уклони изворе",

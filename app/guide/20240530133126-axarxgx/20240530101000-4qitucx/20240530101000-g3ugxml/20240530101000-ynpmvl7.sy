@@ -1682,7 +1682,25 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " で元の設定に戻ります。キューの末尾への移動は今回の順序だけを変え、期限は変えません。"
+					"Data": " で元の設定に戻ります。編集待ちのカードだけを選び、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "管理"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "カードを順番に編集"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " でメモを確認しながら内容を編集できます。カードを切り替えても、編集待ちの状態や復習予定は変わりません。キューの末尾への移動は今回の順序だけを変え、期限は変えません。"
 				}
 			]
 		},

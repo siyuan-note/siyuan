@@ -5444,6 +5444,7 @@ const browserCases = async (sourceCode: string, css: string, taskSource: string,
     const noop = () => {};
     const absent = () => false;
     const selectedCounts: string[][] = [];
+    const focusTargets: HTMLElement[] = [];
     const services = {
         Constants: {ZWSP: "\u200b"},
         getAVTemplateInteractiveElement: absent, getAVSelectionRoot: absent, isAVDragSelectSupported: absent,
@@ -5451,6 +5452,10 @@ const browserCases = async (sourceCode: string, css: string, taskSource: string,
         shouldOpenListItemAttr: absent, isHiddenTabContent: absent,
         isOnlyMeta: (event: MouseEvent) => (event.ctrlKey || event.metaKey) && !event.shiftKey && !event.altKey,
         repairHiddenTabSelection: noop, clearSelect: noop, hideAllElements: noop, globalClickHideMenu: noop,
+        focusBlock: (block: HTMLElement) => {
+            check.ok(dragEditor.contains(block));
+            focusTargets.push(block);
+        },
         dragOverScroll: noop, stopScrollAnimation: noop, countBlockWord: (ids: string[]) => selectedCounts.push(ids),
     };
     const dragOwner = {
@@ -5535,6 +5540,7 @@ const browserCases = async (sourceCode: string, css: string, taskSource: string,
     check.deepEqual(selectedIDs(), [dragList.dataset.nodeId]);
     check.deepEqual(dragErrors, []);
     window.removeEventListener("error", collectDragError);
+    check.ok(focusTargets.length > 0, "releasing a drag restores focus to an editor block");
     dragView.destroy();
     dragParent.remove();
     taskStyle.remove();

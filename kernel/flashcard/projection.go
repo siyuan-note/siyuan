@@ -567,12 +567,15 @@ func selectCurrentRevision(ctx context.Context, tx *sql.Tx, revision *EntityRevi
 	return recordEntityConflicts(ctx, tx, revision, selectedID, []string{currentID, revision.RevisionID})
 }
 
-// 旧投影可能在补齐父链后仍保留冲突。只复查已有后继的待选修订，不改写权威日志。
+// 旧投影可能在补齐父链后仍保留冲突。重复迁移的卡源引用可能都没有后继，也需要复查。
 func repairConvergedConflicts(ctx context.Context, tx *sql.Tx) error {
 	rows, err := tx.QueryContext(ctx, `SELECT DISTINCT e.entity_type, e.entity_id, e.revision_id
 		FROM entity_conflicts c JOIN entities e ON e.entity_type = c.entity_type AND e.entity_id = c.entity_id
-		WHERE c.resolved = 0 AND EXISTS (
-			SELECT 1 FROM revision_parents p WHERE p.parent_revision_id = c.revision_id)`)
+		WHERE c.resolved = 0 AND (EXISTS (
+			SELECT 1 FROM revision_parents p WHERE p.parent_revision_id = c.revision_id)
+			OR (c.entity_type = 'cardSourceRef' AND EXISTS (
+				SELECT 1 FROM entity_revisions r JOIN legacy_migration_batches m ON m.batch_id = r.batch_id
+				WHERE r.revision_id = c.revision_id)))`)
 	if err != nil {
 		return err
 	}

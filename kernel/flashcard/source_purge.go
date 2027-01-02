@@ -26,9 +26,8 @@ type sourcePurgeHistory struct {
 	RevisionIDs []string `json:"revisionIDs"`
 }
 
-func (store *Store) purgeSourceLocked(ctx context.Context, request SourceLifecycleRequest) (SourceLifecycleResult, error) {
+func (store *Store) purgeSourceLocked(ctx context.Context, request SourceLifecycleRequest, requiredStatus string, commit bool) (SourceLifecycleResult, error) {
 	var result SourceLifecycleResult
-	commit := request.Action == SourceActionPurge
 	if strings.TrimSpace(request.SourceID) == "" || commit && (strings.TrimSpace(request.OperationID) == "" || request.ChangedAt <= 0 || request.ExpectedRevision == "" || request.PurgeToken == "") {
 		return result, errors.New("invalid flashcard source purge request")
 	}
@@ -62,12 +61,20 @@ func (store *Store) purgeSourceLocked(ctx context.Context, request SourceLifecyc
 	if err = decodeStrictJSON(source.Payload, &value); err != nil {
 		return result, err
 	}
-	if value.Status != "deleted" || commit && source.RevisionID != request.ExpectedRevision {
+	if value.Status != requiredStatus || commit && source.RevisionID != request.ExpectedRevision {
 		return result, ErrRevisionConflict
 	}
 	targets, history, preview, err := store.projection.sourcePurgePlan(ctx, source)
 	if err != nil {
 		return result, err
+	}
+	if requiredStatus == "orphaned" {
+		if value.SourceType != "anki" || preview.CardCount == 0 {
+			return result, ErrRevisionConflict
+		}
+		if err = store.projection.checkOrphanedAnkiCards(ctx, source.EntityID, preview.CardCount); err != nil {
+			return result, err
+		}
 	}
 	if !commit {
 		return SourceLifecycleResult{SourceRevision: source, PurgePreview: &preview}, nil
@@ -88,6 +95,22 @@ func (store *Store) purgeSourceLocked(ctx context.Context, request SourceLifecyc
 		return result, err
 	}
 	return SourceLifecycleResult{Batch: &batch, SourceRevision: *changes[0].Revision}, nil
+}
+
+// 原文暂不可用不代表闪卡引用异常。共享卡型和模板不在删除计划内，预览和提交时都要复核全部同源卡。
+func (projection *Projection) checkOrphanedAnkiCards(ctx context.Context, sourceID string, cardCount int) error {
+	var invalid int
+	err := projection.db.QueryRowContext(ctx, `SELECT COUNT(*) FROM cards c
+		JOIN card_sources s ON s.id = c.source_id
+		WHERE c.source_id = ? AND c.generation_status <> 'deleted'
+		AND NOT (`+sourceReferencesReadySQL+` AND `+cardTemplateReadySQL+` AND `+cardReviewStateReadySQL+`)`, sourceID).Scan(&invalid)
+	if err != nil {
+		return err
+	}
+	if invalid != cardCount {
+		return ErrRevisionConflict
+	}
+	return nil
 }
 
 func sourcePurgeChanges(operationID string, changedAt int64, targets []EntityRevision, history sourcePurgeHistory, token string) ([]Change, error) {

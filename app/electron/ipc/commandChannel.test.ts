@@ -1,6 +1,6 @@
 import * as assert from "node:assert/strict";
 import {EventEmitter, once} from "node:events";
-import {mkdir, mkdtemp, rm, writeFile} from "node:fs/promises";
+import {mkdir, mkdtemp, realpath, rm, symlink, writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {pathToFileURL} from "node:url";
@@ -12,7 +12,7 @@ import {configureRuntime, paths} from "../shared/runtime";
 import type {Workspace} from "../shared/types";
 import {addWorkspace, forgetKernelTarget, removeWorkspace, setWindowKernelTarget} from "../window/windowRegistry";
 
-test("desktop opening confirms by default and only exempts recognized local documents in the optional mode", async t => {
+test("desktop opening confirms by default and only exempts plain folders and recognized local documents in the optional mode", async t => {
     t.after(resetElectronStub);
     const previousPaths = {...paths};
     configureRuntime({...paths, appDir: process.cwd()});
@@ -194,9 +194,15 @@ test("desktop opening confirms by default and only exempts recognized local docu
         send("openPath", filePath);
         assert.deepEqual(await pending, [expected]);
     };
+    const folder = path.join(temp, "插件数据");
+    const alias = path.join(temp, "alias");
+    await mkdir(folder);
+    await symlink(folder, alias, process.platform === "win32" ? "junction" : "dir");
     await saveMode();
+    await check(folder, "prompt");
     await check(text, "prompt");
     await saveMode("all");
+    await check(folder, "prompt");
     await check(text, "prompt");
     await check(markdown, "prompt");
     await check(sourceFiles[0], "prompt");
@@ -205,6 +211,19 @@ test("desktop opening confirms by default and only exempts recognized local docu
         await check(filePath, "prompt");
     }
     await saveMode("risky-or-unknown");
+    await check(folder, "open");
+    await check(pathToFileURL(folder + path.sep).href, "open");
+    assert.equal(opened.at(-1), await realpath(folder));
+    await check(alias, "prompt");
+    await check(path.join(temp, "missing"), "prompt");
+    if (process.platform === "darwin") {
+        const bundle = path.join(temp, "Example.app");
+        await mkdir(bundle);
+        await check(bundle, "prompt");
+        await mkdir(path.join(folder, "Contents"));
+        await writeFile(path.join(folder, "Contents", "Info.plist"), "");
+        await check(folder, "prompt");
+    }
     await check(text, "open");
     await check(pathToFileURL(text).href, "open");
     await check(markdown, "open");

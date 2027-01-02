@@ -1,5 +1,5 @@
 import {updateAVViewShowIcon} from "./entryIcon";
-import {fetchAVRender, AVAutomaticRefresh} from "./httpRender";
+import {avRenderRequestError, fetchAVRender, AVAutomaticRefresh} from "./httpRender";
 import {isAVSelectType} from "./capabilities";
 import {guardTemplateHTTPRequest} from "../../../template/http";
 import {clearSubItemsViewportAnchor, getSubItemsRequest, prepareSubItemsViewport, reconcileSubItems, restoreSubItemsView} from "./subItemsState";
@@ -794,7 +794,7 @@ export const avRender = async (element: Element, protyle: IProtyle, cb?: (data: 
                 temporaryFilters: relationHost?.temporaryFilters,
                 relationContext: relationHost?.relationContext,
             }, requestGuard.signal, e, () => isCurrentAVRender(e, renderToken),
-            preview => avRender(e, protyle, undefined, true, preview, automaticRefresh, renderToken))).finally(requestGuard.dispose);
+            preview => avRender(e, protyle, undefined, true, preview, automaticRefresh, renderToken))).catch(avRenderRequestError).finally(requestGuard.dispose);
             if (!isCurrentAVRender(e, renderToken)) {
                 continue;
             }
@@ -803,7 +803,7 @@ export const avRender = async (element: Element, protyle: IProtyle, cb?: (data: 
                     relationHost.failed(response.msg);
                     continue;
                 }
-                if (failAVRender(e, response)) {
+                if (failAVRender(e, response, () => avRender(e, protyle, cb, true, undefined, automaticRefresh))) {
                     await avRender(e, protyle, cb, renderAll, undefined, automaticRefresh);
                 }
                 continue;

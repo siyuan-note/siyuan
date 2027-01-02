@@ -3,6 +3,7 @@ import {readFileSync} from "node:fs";
 import test from "node:test";
 import {runInNewContext} from "node:vm";
 import {ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
+import {escapeHtml} from "../../util/escape";
 import {isUndoViewportPreserved, preserveUndoViewport} from "./viewport";
 
 const compiled = transpileModule(readFileSync("src/protyle/undo/globalUndo.ts", "utf8")
@@ -102,4 +103,25 @@ test("undo and redo publish pending state across documents and release it after 
             assert.deepEqual(states.at(-1), {canUndo: false, canRedo: false, pending: false});
         }
     }
+});
+
+test("cross-document undo displays paths and fallback IDs as text", async () => {
+    let message = "";
+    const api = load({
+        escapeHtml, window: {siyuan: {languages: {undoCrossDocConfirm: "Confirm"}}},
+        fetchPost: async (url: string, data: {id: string}, reply: (response: unknown) => void) => {
+            if (url.endsWith("undoState")) {
+                reply({data: {canUndo: true, peekMutatedRootIDs: ["doc", "<missing>"]}});
+            } else {
+                reply(data.id === "doc" ? {code: 0, data: "/A & <B>"} : {code: -1});
+            }
+        },
+        confirmDialog: (options: {text: string, cancel: () => void}) => {
+            message = options.text;
+            options.cancel();
+        },
+    });
+    const owner = {block: {rootID: "doc"}, wysiwyg: {element: {addEventListener() {}, removeEventListener() {}}}};
+    await api.requestUndo(owner as unknown as IProtyle, "doc");
+    assert.ok(message.includes("• /A &amp; &lt;B><br>• &lt;missing>"));
 });

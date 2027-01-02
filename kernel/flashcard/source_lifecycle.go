@@ -13,10 +13,14 @@ import (
 )
 
 const (
-	SourceActionDelete       = "delete"
-	SourceActionRestore      = "restore"
-	SourceActionPreviewPurge = "previewPurge"
-	SourceActionPurge        = "purge"
+	SourceActionDelete                   = "delete"
+	SourceActionRestore                  = "restore"
+	SourceActionPreviewPurge             = "previewPurge"
+	SourceActionPurge                    = "purge"
+	SourceActionPreviewPurgeActive       = "previewPurgeActive"
+	SourceActionPurgeActive              = "purgeActive"
+	SourceActionPreviewPurgeOrphanedAnki = "previewPurgeOrphanedAnki"
+	SourceActionPurgeOrphanedAnki        = "purgeOrphanedAnki"
 )
 
 // SourceLifecycleRequest 描述卡源移除、恢复和永久删除操作。
@@ -219,8 +223,13 @@ func (store *Store) ManageSourceLifecycle(ctx context.Context,
 	if store.closed {
 		return SourceLifecycleResult{}, errors.New("flashcard store is closed")
 	}
-	if request.Action == SourceActionPreviewPurge || request.Action == SourceActionPurge {
-		return store.purgeSourceLocked(ctx, request)
+	switch request.Action {
+	case SourceActionPreviewPurge, SourceActionPurge:
+		return store.purgeSourceLocked(ctx, request, "deleted", request.Action == SourceActionPurge)
+	case SourceActionPreviewPurgeActive, SourceActionPurgeActive:
+		return store.purgeSourceLocked(ctx, request, "active", request.Action == SourceActionPurgeActive)
+	case SourceActionPreviewPurgeOrphanedAnki, SourceActionPurgeOrphanedAnki:
+		return store.purgeSourceLocked(ctx, request, "orphaned", request.Action == SourceActionPurgeOrphanedAnki)
 	}
 	if strings.TrimSpace(request.OperationID) == "" || strings.TrimSpace(request.SourceID) == "" ||
 		request.ChangedAt <= 0 || (request.Action != SourceActionDelete && request.Action != SourceActionRestore) {

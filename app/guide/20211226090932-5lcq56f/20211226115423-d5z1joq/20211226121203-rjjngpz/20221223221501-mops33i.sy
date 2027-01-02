@@ -1705,7 +1705,25 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 可恢復原設定。移到隊尾只會改變本輪順序，到期時間不變。"
+					"Data": " 可恢復原設定。只勾選待編輯的卡片，在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "管理"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "逐張編輯"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中逐張查看備註、編輯內容。切換卡片不會清除待編輯標記，也不會改變排程。移到隊尾只會改變本輪順序，到期時間不變。"
 				}
 			]
 		},

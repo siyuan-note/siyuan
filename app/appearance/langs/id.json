@@ -1,4 +1,9 @@
 {
+	"flashcardCardSourceRef": "Referensi sumber kartu",
+	"flashcardResolvingConflicts": "Menyelesaikan konflik ${completed}/${total}",
+	"flashcardResolvedConflicts": "${completed} dari ${total} konflik diselesaikan",
+	"flashcardSpreadDue": "Sebarkan kartu secara merata mulai besok hingga tanggal yang dipilih",
+	"flashcardEditInSequence": "Edit kartu satu per satu",
 	"tagReference": "Referensi tag",
 	"skipExitSyncTip": "Jika Anda melewati sinkronisasi, perubahan yang belum disinkronkan hanya akan tersimpan di perangkat ini",
 	"flashcardBatchRemoveSources": "Hapus sumber",

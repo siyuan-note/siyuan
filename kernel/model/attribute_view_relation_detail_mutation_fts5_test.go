@@ -344,6 +344,51 @@ func TestRelationDetailMutationRollbackAndScope(t *testing.T) {
 	}
 }
 
+func TestRelationDetailEditWithMissingRefreshSource(t *testing.T) {
+	f, ids, context := setupRelationDetailMutation(t)
+	key, _ := f.target.GetKey(f.textKeyID)
+	key.Type = av.KeyTypeSelect
+	key.Options = []*av.SelectOption{{Name: "Ready", Color: "1"}, {Name: "Done", Color: "2"}}
+	if err := av.SaveAttributeView(f.target); err != nil {
+		t.Fatal(err)
+	}
+	if err := PerformTxSync(&Transaction{DoOperations: []*Operation{detailChange(f, context, ids[:1], nil)}}); err != nil {
+		t.Fatal(err)
+	}
+	edit := func(option *av.SelectOption) error {
+		return PerformTxSync(&Transaction{DoOperations: []*Operation{{Action: "updateAttrViewCell", AvID: f.target.ID,
+			BlockID: f.sourceBlockID, RowID: ids[0], KeyID: key.ID, RelationContext: context,
+			Data: &av.Value{Type: av.KeyTypeSelect, MSelect: []*av.ValueSelect{{Content: option.Name, Color: option.Color}}}}}})
+	}
+	checkSelection := func() {
+		t.Helper()
+		value := readAttributeViewItemsTest(t, f.target.ID).GetValue(key.ID, ids[0])
+		if value == nil || len(value.MSelect) != 1 || value.MSelect[0].Content != "Ready" {
+			t.Fatalf("unexpected stored selection: %+v", value)
+		}
+	}
+	missingID := ast.NewNodeID()
+	if err := av.UpsertAvBackRelInBoxWithErr(missingID, f.target.ID, ""); err != nil {
+		t.Fatal(err)
+	}
+	if err := edit(key.Options[0]); err != nil {
+		t.Fatal(err)
+	}
+	checkSelection()
+	filename := filepath.Join(util.DataDir, "storage", "av", missingID+".json")
+	if _, err := os.Lstat(filename); !os.IsNotExist(err) {
+		t.Fatalf("refresh recreated a missing database: %v", err)
+	}
+	// 同一条索引记录指向已存在但损坏的文件时，不能忽略读取错误。
+	if err := os.WriteFile(filename, []byte("{"), 0600); err != nil {
+		t.Fatal(err)
+	}
+	if err := edit(key.Options[1]); err == nil {
+		t.Fatal("corrupt refresh source did not roll back the edit")
+	}
+	checkSelection()
+}
+
 func TestRelationDetailCandidateAdmissionAndExistingMembers(t *testing.T) {
 	f, ids, context := setupRelationDetailMutation(t)
 	if err := PerformTxSync(&Transaction{DoOperations: []*Operation{detailChange(f, context, ids[:1], nil)}}); err != nil {

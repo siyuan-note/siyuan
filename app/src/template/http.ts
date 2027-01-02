@@ -98,10 +98,14 @@ export const guardTemplateHTTPRequest = (isCurrent: () => boolean, owner?: Eleme
     }};
 };
 
-export const beginTemplateHTTPRequest = (url: string, data: {id?: string; blockID?: string; ignoreRows?: boolean; rows?: boolean},
+export const beginTemplateHTTPRequest = (url: string, data: {id?: string; blockID?: string; ignoreRows?: boolean; rows?: boolean; deferHTTPTemplates?: boolean},
                                          headers?: Record<string, string>, signal?: AbortSignal) => {
     if (!["/api/template/render", "/api/av/renderAttributeView", "/api/av/getAttributeViewKeys", "/api/av/runAttributeViewAutomation", "/api/filetree/createDailyNote"].includes(url) ||
         window.siyuan.isPublish || signal?.aborted) {
+        return undefined;
+    }
+    // 首屏预览不执行联网模板，仅由数据库渲染请求控制取消，避免切换页签或主连接断开时丢弃首屏。
+    if (url === "/api/av/renderAttributeView" && data?.deferHTTPTemplates === true) {
         return undefined;
     }
     const socket = window.siyuan.ws?.ws;

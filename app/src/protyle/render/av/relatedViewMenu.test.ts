@@ -1,5 +1,6 @@
 import * as assert from "node:assert/strict";
 import {test} from "node:test";
+import * as escape from "../../../util/escape";
 import {compileModule, evaluateModule} from "../../../testSupport/loadModule";
 
 const relatedSource = compileModule("src/protyle/render/av/relatedView.ts") +
@@ -53,6 +54,7 @@ const fixture = (sheet = false) => {
     });
     const toggleAPI = evaluateModule<typeof import("../../../menus/menuToggle")>(toggleSource, context);
     const imports: Record<string, unknown> = {
+        "../../../util/escape": escape,
         "../../../menus/menuClick": clickAPI,
         "../../../menus/menuToggle": toggleAPI,
         "../../../plugin/Menu": {Menu: class {
@@ -61,8 +63,8 @@ const fixture = (sheet = false) => {
             public addSeparator() {}
             public open() { visible = true; }
         }},
-        "./virtualScroll": {getAVData: () => ({views: [{id: "table", type: "table", name: "Table"}]})},
-        "./view": {getFieldsByData: () => [{id: "notes", name: "Notes", type: "text"}]},
+        "./virtualScroll": {getAVData: () => ({views: [{id: "table", type: "table", name: "<Table>"}]})},
+        "./view": {getFieldsByData: () => [{id: "notes", name: "Notes & <Title>", type: "text"}]},
         "./col": {getColIconByType: () => "iconText"},
         "./capabilities": {hasAVCapability: () => true},
     };
@@ -101,12 +103,14 @@ for (const sheet of [false, true]) {
         f.click(new Target("av-sort"));
         const switcher = new Target("av-switcher");
         f.click(new Target(undefined, switcher));
+        assert.equal(f.items[0].label, "&lt;Table&gt;");
         assert.equal(f.menu.data, switcher);
         assert.equal(f.isVisible(), true);
         f.click(new Target("av-sort"));
         f.dismiss(f.inside as unknown as HTMLElement);
         assert.equal(f.isVisible(), true);
         const sortItem = f.items.find(item => item.submenu);
+        assert.equal(sortItem.label, "Notes &amp; &lt;Title&gt;");
         (sortItem.submenu[0].click as () => void)();
         assert.equal(f.view.host.temporarySort.column, "notes");
         assert.equal(f.view.host.temporarySort.order, "ASC");

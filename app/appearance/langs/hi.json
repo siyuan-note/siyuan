@@ -1,4 +1,9 @@
 {
+	"flashcardCardSourceRef": "कार्ड स्रोत का संदर्भ",
+	"flashcardResolvingConflicts": "विरोध सुलझाए जा रहे हैं (${completed}/${total})",
+	"flashcardResolvedConflicts": "${total} में से ${completed} विरोध सुलझाए गए",
+	"flashcardSpreadDue": "कल से चुनी गई तारीख तक कार्ड समान रूप से बाँटें",
+	"flashcardEditInSequence": "कार्ड एक-एक करके संपादित करें",
 	"tagReference": "टैग संदर्भ",
 	"skipExitSyncTip": "सिंक छोड़ने पर बिना सिंक किए गए बदलाव सिर्फ़ इस डिवाइस पर रहेंगे",
 	"flashcardBatchRemoveSources": "स्रोत हटाएँ",

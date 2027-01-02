@@ -1,4 +1,9 @@
 {
+	"flashcardCardSourceRef": "卡片來源引用",
+	"flashcardResolvingConflicts": "正在解決衝突 ${completed}/${total}",
+	"flashcardResolvedConflicts": "已解決衝突 ${completed}/${total}",
+	"flashcardSpreadDue": "從明天到所選日期按天均分卡片",
+	"flashcardEditInSequence": "逐張編輯",
 	"tagReference": "標籤引用",
 	"skipExitSyncTip": "略過後，未同步的變更只會保留在本機",
 	"flashcardBatchRemoveSources": "批次移除卡源",

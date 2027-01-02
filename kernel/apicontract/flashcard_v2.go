@@ -850,7 +850,9 @@ type FlashcardV2SourceHistoryConfig struct {
 }
 
 // FlashcardV2SourceLifecycleRequest 保留 delete 和 restore 的可恢复行为。
-// previewPurge 仅需 sourceID，返回已移除卡源的确认范围，不写入批次。purge 要求传入预览返回的
+// previewPurge 预览已移除的卡源，previewPurgeActive 预览活动卡源。
+// previewPurgeOrphanedAnki 仅预览 orphaned 状态的 Anki 卡源，预览和提交时均须有卡且全部同源卡均有引用异常。
+// 预览仅需 sourceID 和 action，不写入批次。分别用 purge、purgeActive 和 purgeOrphanedAnki 提交，要求传入预览返回的
 // expectedRevision（sourceRevision.revisionID）、purgeToken、唯一 operationID 和正数 changedAt。
 // 确认后永久删除同源卡片、排期及复习历史，保留笔记、同步日志和备份。版本变化或冲突时重新预览。
 type FlashcardV2SourceLifecycleRequest struct {

@@ -17,7 +17,7 @@ import type {Workspace} from "../shared/types";
 import {Channel} from "../shared/channels";
 import {handleAgentNotification} from "./agentNotifications";
 import {loadAppMenuLanguages} from "../shared/language";
-import {getLocalDocumentToOpen} from "./localDocument";
+import {getLocalPathToOpen} from "./localDocument";
 import {getConnectionManager} from "../remote/connectionRuntime";
 import {confirmLocalFile} from "../window/localFileDialog";
 
@@ -159,13 +159,13 @@ const commands: Record<string, CommandHandler> = {
                 item.kernelTarget.mode === "local" && item.kernelTarget.origin === target.origin && item.workspaceDir) : undefined;
             if (workspace?.workspaceDir) {
                 const workspaceDir = workspace.workspaceDir;
-                const documentPath = await getLocalDocumentToOpen(filePath, workspaceDir);
+                const localPath = await getLocalPathToOpen(filePath, workspaceDir);
                 if (window.isDestroyed() || sender.mainFrame !== senderFrame || getWindowKernelTarget(sender.id) !== target ||
                     !state.workspaces.includes(workspace) || workspace.workspaceDir !== workspaceDir) {
                     return;
                 }
-                if (documentPath) {
-                    await electron.shell.openPath(documentPath);
+                if (localPath) {
+                    await electron.shell.openPath(localPath);
                     return;
                 }
             }

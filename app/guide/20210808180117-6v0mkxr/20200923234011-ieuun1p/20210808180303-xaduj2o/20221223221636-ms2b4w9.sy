@@ -1701,7 +1701,25 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to restore its original settings. Moving a card to the end of the queue changes its position in this session without changing its due date."
+					"Data": " to restore its original settings. Select only cards with pending edits and choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Manage"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Edit cards one by one"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to see each note and edit the card. Moving between cards keeps them pending and leaves their schedules unchanged. Moving a card to the end of the queue changes its position in this session without changing its due date."
 				}
 			]
 		},

@@ -7461,8 +7461,11 @@ export interface APIPOSTRoutes {
     };
     /**
      * delete 移除卡源，restore 恢复卡源，均保留卡片排期和复习历史。
-     * 对已移除的卡源，用 sourceID 和 previewPurge 读取 purgePreview 的卡片数、复习记录数和令牌，不写入批次。
-     * 用户确认后用 purge 提交相同 sourceID、purgeToken（token）、expectedRevision（sourceRevision.revisionID）、
+     * 已移除的卡源用 previewPurge 预览、purge 提交。活动卡源用 previewPurgeActive 预览、purgeActive 直接永久删除。
+     * 仅对 orphaned 状态的 Anki 卡源，可用 previewPurgeOrphanedAnki 预览、purgeOrphanedAnki 提交。
+     * 两次都要求至少有一张卡且全部同源卡均有引用异常。请先确认同步已完成，排除暂时缺失的情况。
+     * 预览仅需 sourceID 和 action，返回 purgePreview 的卡片数、复习记录数和令牌，不写入批次。
+     * 用户确认后提交相同 sourceID、purgeToken（token）、expectedRevision（sourceRevision.revisionID）、
      * operationID 和正数 changedAt。永久删除卡源及全部同源卡片、排期和复习历史，保留笔记原文、同步日志和备份。
      * 版本、关联记录变化或存在冲突时拒绝提交。重试使用原请求。失败返回 code=-1 和空 data。
      */

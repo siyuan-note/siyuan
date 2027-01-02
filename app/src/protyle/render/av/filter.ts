@@ -191,7 +191,7 @@ export const addFilter = (options: {
         // 行号类型列不可筛选
         if (hasAVCapability(column.type, "filterable")) {
             menu.addItem({
-                label: column.name,
+                label: escapeHtml(column.name),
                 iconHTML: column.icon ? unicode2Emoji(column.icon, "b3-menu__icon", true) : `<svg class="b3-menu__icon"><use xlink:href="#${getColIconByType(column.type)}"></use></svg>`,
                 click: () => {
                     const {operator, value} = genEmptyFilterValue(column);

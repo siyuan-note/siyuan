@@ -1705,7 +1705,25 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 可恢复原设置。移到队尾只改变本轮顺序，到期时间不变。"
+					"Data": " 可恢复原设置。只勾选待编辑的卡片，在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "管理"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "逐张编辑"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中逐张查看备注、编辑内容。切换卡片不会清除待编辑标记，也不会改变排期。移到队尾只改变本轮顺序，到期时间不变。"
 				}
 			]
 		},

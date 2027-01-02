@@ -169,6 +169,24 @@ func runToolCommand(cmd *cobra.Command, tool *tools.Tool, input map[string]any) 
 			}
 		}
 	}
+	// 精确批量读取的块 ID 来自已解析的 JSON 数组，不能按原始标志字符串拆分；行 ID 不属于块 ID。
+	var blockIDsKey string
+	switch {
+	case tool == tools.DatabaseTool && action == "bindings":
+		blockIDsKey = "blockIDs"
+	case tool == tools.RefTool && action == "batch_query":
+		blockIDsKey = "ids"
+	}
+	if blockIDsKey != "" {
+		ids, _ := input[blockIDsKey].([]any)
+		for _, id := range ids {
+			if blockID, ok := id.(string); ok {
+				if err := rejectEncryptedBlockID(strings.TrimSpace(blockID)); err != nil {
+					return err
+				}
+			}
+		}
+	}
 	if tool.BoxLeaseResolver != nil {
 		for _, id := range tool.BoxLeaseResolver(input) {
 			if model.IsEncryptedBox(id) {

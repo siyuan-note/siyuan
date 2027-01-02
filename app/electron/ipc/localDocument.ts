@@ -1,5 +1,5 @@
 import {constants} from "node:fs";
-import {lstat, open, readFile, realpath} from "node:fs/promises";
+import {lstat, open, readFile, realpath, statfs} from "node:fs/promises";
 import type {FileHandle} from "node:fs/promises";
 import * as path from "node:path";
 import type {Readable} from "node:stream";
@@ -280,10 +280,29 @@ const isComparableLocalPath = (filePath: string) => path.isAbsolute(filePath) &&
     (process.platform === "win32" ? /^[a-z]:[\\/]/i.test(filePath) && !filePath.slice(2).includes(":") :
         !filePath.startsWith("//"));
 
-export const getLocalDocumentToOpen = async (filePath: string, workspaceDir: string): Promise<string | undefined> => {
-    const ext = path.extname(filePath).toLowerCase();
-    if (!isComparableLocalPath(filePath) ||
-        (!extensionMatches.has(ext) && !officeMainPart.has(ext) && !legacyOfficeExtensions.has(ext) && !textExtensions.has(ext))) {
+// macOS 可将带扩展名的目录作为应用或文稿包打开。挂载的共享卷和无法判断的文件系统仍需确认。
+const isPlainDirectory = async (resolvedPath: string) => {
+    if (process.platform === "darwin") {
+        if (path.extname(resolvedPath) || /^\/(?:Volumes|Network)(?:\/|$)/i.test(resolvedPath)) {
+            return false;
+        }
+        try {
+            await lstat(path.join(resolvedPath, "Contents", "Info.plist"));
+            return false;
+        } catch (error) {
+            return (error as NodeJS.ErrnoException).code === "ENOENT";
+        }
+    }
+    if (process.platform === "linux") {
+        // ext、XFS、Btrfs、tmpfs、overlayfs、F2FS 和 ZFS。
+        const {type} = await statfs(resolvedPath);
+        return [0xef53, 0x58465342, 0x9123683e, 0x01021994, 0x794c7630, 0xf2f52010, 0x2fc12fc1].includes(type >>> 0);
+    }
+    return process.platform === "win32" && !/\.\{[^}]+\}$/.test(resolvedPath);
+};
+
+export const getLocalPathToOpen = async (filePath: string, workspaceDir: string): Promise<string | undefined> => {
+    if (!isComparableLocalPath(filePath)) {
         return;
     }
     try {
@@ -293,8 +312,21 @@ export const getLocalDocumentToOpen = async (filePath: string, workspaceDir: str
             return;
         }
         const resolvedPath = await realpath(filePath);
-        if (!isComparableLocalPath(resolvedPath) || path.extname(resolvedPath).toLowerCase() !== ext ||
-            !(await lstat(resolvedPath)).isFile()) {
+        const ext = path.extname(filePath).toLowerCase();
+        if (!isComparableLocalPath(resolvedPath) || path.extname(resolvedPath).toLowerCase() !== ext) {
+            return;
+        }
+        const target = await lstat(resolvedPath);
+        if (target.isDirectory()) {
+            const original = await lstat(path.resolve(filePath));
+            if (original.isDirectory() && original.dev === target.dev && original.ino === target.ino &&
+                await isPlainDirectory(resolvedPath)) {
+                return resolvedPath;
+            }
+            return;
+        }
+        if (!target.isFile() ||
+            (!extensionMatches.has(ext) && !officeMainPart.has(ext) && !legacyOfficeExtensions.has(ext) && !textExtensions.has(ext))) {
             return;
         }
         const flags = constants.O_RDONLY | (process.platform === "win32" ? 0 : constants.O_NONBLOCK);

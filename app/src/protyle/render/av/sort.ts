@@ -36,7 +36,7 @@ export const addSort = (options: {
 
         if (!hasSort) {
             menu.addItem({
-                label: column.name,
+                label: escapeHtml(column.name),
                 iconHTML: column.icon ? unicode2Emoji(column.icon, "b3-menu__icon", true) : `<svg class="b3-menu__icon"><use xlink:href="#${getColIconByType(column.type)}"></use></svg>`,
                 click: () => {
                     const oldSorts = Object.assign([], options.data.view.sorts);

@@ -301,7 +301,10 @@ func TestDatabaseItemAddRejectsInvalidBlockID(t *testing.T) {
 		t.Fatalf("detached row: %+v, %v", result, err)
 	}
 	stored, err := av.ParseAttributeView(view.ID)
-	if err != nil || len(stored.KeyValues[0].Values) != 1 {
-		t.Fatalf("stored rows: %+v, %v", stored.KeyValues[0].Values, err)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(stored.KeyValues[0].Values) != 1 {
+		t.Fatalf("stored rows: %+v", stored.KeyValues[0].Values)
 	}
 }

@@ -97,7 +97,7 @@ func TestDatabaseItemAddRejectsInvalidBlockID(t *testing.T) {
 		command.Flags().String("av", "20260806000000-view001", "")
 		command.Flags().String("block", test.blockID, "")
 		err := databaseItemAddCmd.RunE(command, nil)
-		if test.invalid != (err != nil && strings.Contains(err.Error(), "invalid bound block ID ["+test.blockID+"]")) {
+		if !test.invalid && err != nil || test.invalid && (err == nil || err.Error() != "invalid bound block ID ["+test.blockID+"]") {
 			t.Errorf("block ID %s: %v", test.blockID, err)
 		}
 	}

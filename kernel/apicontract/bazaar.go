@@ -362,6 +362,8 @@ type BazaarAppearanceTheme struct {
 	Name      string   `json:"name"`                // 主题名称
 	Label     string   `json:"label"`               // 显示名称
 	Frontends []string `json:"frontends,omitempty"` // 支持的前端
+	Version   string   `json:"version"`             // 主题包版本
+	HasJS     bool     `json:"hasJS"`               // 主题包是否包含 theme.js
 }
 type BazaarAppearanceIcon struct {
 	Name  string `json:"name"`  // 图标名称

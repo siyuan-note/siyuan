@@ -26,7 +26,7 @@ import {getWorkspaceName} from "./processTitle";
 import {ensureSelectedCustomFonts, getExportCustomFontStyle} from "./customFont";
 import {getGlobalFontStyle} from "./globalFont";
 import {getEmojiFontStyle} from "./emojiFont";
-import {isCurrentThemeSupported} from "./themeCompatibility";
+import {getCurrentAppearanceTheme, isCurrentThemeSupported} from "./themeCompatibility";
 import {
     getInlineStylesCSS,
     loadInlineStyles
@@ -141,11 +141,26 @@ export const refreshThemeStyle = (themeAddress: string) => {
     }
 };
 
-export const loadAssets = async (appearance: Config.IAppearance) => {
-    // 跟随当前前端的系统模式，仅更新运行时状态，避免共用内核的不同设备反复写回配置。
-    if (appearance.modeOS) {
-        appearance.mode = window.matchMedia("(prefers-color-scheme: dark)").matches ? 1 : 0;
+// 共用内核的前端可能使用不同配色。仅在本机解析模式和对应主题的资源，不写回共享配置。
+export const resolveSystemTheme = (appearance: Config.IAppearance) => {
+    if (!appearance.modeOS) {
+        return;
     }
+    const mode = window.matchMedia("(prefers-color-scheme: dark)").matches ? 1 : 0;
+    if (appearance.mode === mode) {
+        return;
+    }
+    appearance.mode = mode;
+    if (appearance.themeLight === appearance.themeDark) {
+        return;
+    }
+    const theme = getCurrentAppearanceTheme(appearance);
+    // 旧内核未提供各主题的资源信息，不能沿用另一模式的脚本标记和版本。
+    appearance.themeJS = theme?.hasJS ?? false;
+    appearance.themeVer = theme?.version ?? "";
+};
+
+export const loadAssets = async (appearance: Config.IAppearance) => {
     initSelectionStyle();
     const scriptLoads: Promise<unknown>[] = [];
     setBodyHighlight(appearance.bodyGradient);

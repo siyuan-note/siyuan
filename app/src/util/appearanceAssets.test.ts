@@ -4,6 +4,7 @@ import {resolve} from "node:path";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
 import {ModuleKind, transpileModule} from "../testSupport/typescript.mjs";
+import {createSectionRuntime} from "../config/util/sectionRuntime";
 import * as themeCompatibility from "./themeCompatibility";
 import * as browserCompatibility from "../protyle/util/browserCompatibility";
 import type {TBrowserNavigator} from "../protyle/util/browserCompatibility";
@@ -105,6 +106,7 @@ const createAssets = (ensureLute: () => Promise<void> = async () => {}, client: 
         enqueueAppearanceUpdate?: (apply: () => Promise<void>) => Promise<void>;
         markAppearanceReloadPending?: () => void;
         invalidateAppearancePackages?: (themes: string[], icons: string[], revision: string) => {themes: string[]; icons: string[]};
+        resolveSystemTheme?: (data: unknown) => void;
         loadAssets?: (data: unknown) => Promise<void>;
     } = {};
     const errors: string[] = [];
@@ -278,6 +280,7 @@ for (const mobile of [false, true]) {
                 for (let notification = 0; notification < 3; notification++) {
                     // 手机与浏览器共用内核，收到的模式可能与当前前端的系统模式相反。
                     appearance.mode = dark ? 0 : 1;
+                    assets.resolveSystemTheme(appearance);
                     await assets.loadAssets(appearance);
                     assert.equal(appearance.mode, dark ? 1 : 0);
                     assert.equal(html.getAttribute("data-theme-mode"), dark ? "dark" : "light");
@@ -288,10 +291,58 @@ for (const mobile of [false, true]) {
             });
         }
     }
+    for (const dark of [false, true]) {
+        test(`system theme uses local resources across startup and settings refresh (mobile=${mobile}, dark=${dark})`, async () => {
+            const {assets, appearance, scriptURLs, writes, elements, errors} = createAssets(undefined, {mobile, dark});
+            const saved = {
+                ...appearance, modeOS: true, mode: dark ? 0 : 1, themeJS: dark, themeVer: dark ? "2.0" : "1.0",
+                lightThemes: [{...appearance.lightThemes[0], version: "2.0", hasJS: true}],
+                darkThemes: [{name: "midnight", label: "Midnight", version: "1.0", hasJS: false}],
+            };
+            Object.assign(appearance, structuredClone(saved));
+            const siyuan = {config: {appearance}};
+            const calls: string[] = [];
+            const source = readFileSync(resolve(process.cwd(), "src/config/tabs/appearanceRuntime.ts"), "utf8");
+            const processed = parse(source, {MOBILE: mobile, BROWSER: true}, false, true);
+            const code = transpileModule(processed, {compilerOptions: {module: ModuleKind.CommonJS}}).outputText;
+            const runtime: {appearanceConfigApi?: {apply: (value: unknown) => Promise<void>}} = {};
+            runInNewContext(code, {
+                exports: runtime,
+                window: {siyuan, location: {reload: () => calls.push("reload")}},
+                document: {getElementById: (): HTMLElement | null => null},
+                require: (name: string) => {
+                    if (name === "../util/sectionRuntime") return {createSectionRuntime};
+                    if (name === "../util/namespaceApi") {
+                        return {createConfigNamespaceApi: (options: {setConfig: (data: unknown) => void}) => ({apply: options.setConfig})};
+                    }
+                    if (name === "../../util/themeCompatibility") return themeCompatibility;
+                    if (name === "../../util/functions") return {getFrontend: () => mobile ? "browser-mobile" : "browser-desktop"};
+                    if (name === "../../util/assets") {
+                        return {...assets, unloadThemeScript: () => { calls.push("unload"); return false; }};
+                    }
+                    if (name === "../../layout/util") return {reloadUI: () => calls.push("reload")};
+                    return new Proxy({}, {get: () => () => false});
+                },
+            });
+            await runtime.appearanceConfigApi.apply(appearance);
+            const refreshed = structuredClone(saved);
+            await runtime.appearanceConfigApi.apply(refreshed);
+            assert.deepEqual(errors, []);
+            assert.equal(siyuan.config.appearance, refreshed);
+            assert.deepEqual(calls, []);
+            assert.deepEqual(writes, []);
+            assert.equal(siyuan.config.appearance.mode, dark ? 1 : 0);
+            assert.equal(siyuan.config.appearance.themeJS, !dark);
+            assert.equal(siyuan.config.appearance.themeVer, dark ? "1.0" : "2.0");
+            assert.deepEqual(scriptURLs, dark ? [] : ["/appearance/themes/custom/theme.js?v=2.0"]);
+            if (!dark) assert.equal(elements.themeStyle.href, "/appearance/themes/custom/theme.css?v=2.0");
+        });
+    }
     test(`manual theme mode takes precedence over the system (mobile=${mobile})`, async () => {
         const {assets, appearance, elements, html, writes} = createAssets(undefined, {mobile, dark: true});
         elements.themeDefaultStyle.setAttribute("href", "/appearance/themes/daylight/theme.css?v=3.8.5");
         html.setAttribute("data-theme-mode", "light");
+        assets.resolveSystemTheme(appearance);
         await assets.loadAssets(appearance);
         assert.equal(appearance.mode, 0);
         assert.equal(html.getAttribute("data-theme-mode"), "light");
@@ -299,6 +350,17 @@ for (const mobile of [false, true]) {
         assert.deepEqual(writes, []);
     });
 }
+
+test("older kernels can reuse script metadata only for the same theme package", () => {
+    for (const themeDark of ["custom", "midnight"]) {
+        const {assets, appearance} = createAssets(undefined, {dark: true});
+        Object.assign(appearance, {modeOS: true, themeDark, themeJS: true});
+        assets.resolveSystemTheme(appearance);
+        assert.equal(appearance.mode, 1);
+        assert.equal(appearance.themeJS, themeDark === "custom");
+        assert.equal(appearance.themeVer, themeDark === "custom" ? "1.0.0" : "");
+    }
+});
 
 test("appearance exposes the kernel backend and the browser frontend independently", async () => {
     const cases = [

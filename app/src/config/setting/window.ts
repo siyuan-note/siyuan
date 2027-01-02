@@ -14,7 +14,7 @@ import {ensureLute} from "../../protyle/util/lute";
 import {loadDesktopHostConnection, initDesktopHost} from "../../boot/onGetConfig";
 import {loadLanguages} from "../../boot/loadLanguages";
 import {systemConfig} from "../systemConfig";
-import {loadAssets, setInlineStyle, initAssets, reloadInlineStyles, refreshThemeStyle} from "../../util/assets";
+import {loadAssets, resolveSystemTheme, setInlineStyle, initAssets, reloadInlineStyles, refreshThemeStyle} from "../../util/assets";
 import {initMessage} from "../../dialog/message";
 import {processSync, downloadProgress} from "../../dialog/processSystem";
 import {progressLoading} from "../../dialog/progress";
@@ -215,6 +215,7 @@ const initialize = async () => {
     applyWindowState(fullscreen ? "enter-full-screen" : "leave-full-screen");
     applyWindowState(maximized ? "maximize" : "unmaximize");
     await waitForWindowPaint(async () => {
+        resolveSystemTheme(window.siyuan.config.appearance);
         await loadAssets(window.siyuan.config.appearance);
         if (!isActive()) return;
         await setInlineStyle();

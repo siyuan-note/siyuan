@@ -607,6 +607,8 @@ type SettingAppearanceTheme struct {
 	Name      string   `json:"name" api:"optional,nullable"`
 	Label     string   `json:"label" api:"optional,nullable"`
 	Frontends []string `json:"frontends,omitempty" api:"optional,nullable"`
+	Version   string   `json:"version" api:"optional,nullable"` // 主题包版本
+	HasJS     bool     `json:"hasJS" api:"optional,nullable"`   // 主题包是否包含 theme.js
 }
 
 type SettingAppearanceIcon struct {

@@ -201,9 +201,10 @@ func LoadThemes() {
 	var daylightTheme, midnightTheme *conf.AppearanceTheme
 	var themeVer string
 	var themeJS bool
-	mode := confAppearanceSnapshot.Mode
-	themeLight := confAppearanceSnapshot.ThemeLight
-	themeDark := confAppearanceSnapshot.ThemeDark
+	selected := confAppearanceSnapshot.ThemeLight
+	if confAppearanceSnapshot.Mode == 1 {
+		selected = confAppearanceSnapshot.ThemeDark
+	}
 	for _, name := range themeNames {
 		themePath := util.AppearancePackagePath("themes", name)
 		themeConf, parseErr := bazaar.ParsePackageJSON(filepath.Join(themePath, "theme.json"))
@@ -212,12 +213,18 @@ func LoadThemes() {
 			continue
 		}
 
+		hasJS := gulu.File.IsExist(filepath.Join(themePath, "theme.js"))
+		if name == selected {
+			themeVer, themeJS = themeConf.Version, hasJS
+		}
 		var modes []string
 		if nil != themeConf.Modes {
 			modes = *themeConf.Modes
 		}
 		for _, mode := range modes {
-			t := &conf.AppearanceTheme{Name: name, Frontends: themeConf.Frontends}
+			t := &conf.AppearanceTheme{
+				Name: name, Frontends: themeConf.Frontends, Version: themeConf.Version, HasJS: hasJS,
+			}
 			if isBuiltInTheme(name) {
 				t.Label = name + Conf.Language(281)
 			} else {
@@ -245,18 +252,6 @@ func LoadThemes() {
 				darkThemes = append(darkThemes, t)
 			} else if "light" == mode {
 				lightThemes = append(lightThemes, t)
-			}
-		}
-
-		if 0 == mode {
-			if themeLight == name {
-				themeVer = themeConf.Version
-				themeJS = gulu.File.IsExist(filepath.Join(themePath, "theme.js"))
-			}
-		} else {
-			if themeDark == name {
-				themeVer = themeConf.Version
-				themeJS = gulu.File.IsExist(filepath.Join(themePath, "theme.js"))
 			}
 		}
 	}

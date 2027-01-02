@@ -643,6 +643,8 @@ func bazaarAppearanceTheme(value *conf.AppearanceTheme) *apicontract.BazaarAppea
 	ret.Name = value.Name
 	ret.Label = value.Label
 	ret.Frontends = value.Frontends
+	ret.Version = value.Version
+	ret.HasJS = value.HasJS
 	return ret
 }
 func bazaarAppearanceIcon(value *conf.AppearanceIcon) *apicontract.BazaarAppearanceIcon {

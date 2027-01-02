@@ -1096,6 +1096,8 @@ var GetInstalledTheme = define[GetInstalledThemeRequest, BazaarPackagesData]("ge
 
 // 安装完成提示使用可选请求头 X-SiYuan-App-ID 定向；外观刷新事件仍广播。
 // 请求取消会中止下载、解压及尚未提交的替换；已提交的安装不会回滚，仍完成运行时刷新。
+// lightThemes 和 darkThemes 中的 version、hasJS 来自各主题包。themeVer 和 themeJS 仍对应内核保存的 mode。
+// 跟随系统时，前端按本机配色选择主题及其版本和脚本状态。
 var InstallBazaarTheme = define[InstallBazaarThemeRequest, BazaarAppearancePackagesData]("installBazaarTheme", "/api/bazaar/installBazaarTheme", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{AdditionalCodes: []int{1}}, "POST")
 var UninstallBazaarTheme = define[UninstallBazaarThemeRequest, BazaarAppearancePackagesData]("uninstallBazaarTheme", "/api/bazaar/uninstallBazaarTheme", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{AdditionalCodes: []int{1}}, "POST")
 
@@ -1748,6 +1750,8 @@ var SetSearch = define[SetSearchRequest, *SettingSearch]("setSearch", "/api/sett
 // langOS 为 true 时按内核所在系统的语言偏好解析 lang，无法匹配时使用 en。单独提交非空 lang 时固定语言。
 // 新工作空间默认跟随系统，旧配置保留已保存的语言，langOS 为 null 时恢复跟随系统。
 // entryVisibility 省略时保持当前方案，null 还原默认显隐方案。
+// lightThemes 和 darkThemes 中的 version、hasJS 来自各主题包。themeVer 和 themeJS 仍对应内核保存的 mode。
+// 跟随系统时，前端按本机配色选择主题及其版本和脚本状态。
 var SetAppearance = define[SetAppearanceRequest, *SettingAppearance]("setAppearance", "/api/setting/setAppearance", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{Setting: SettingWrite{Namespace: "appearance", Merge: true}}, "POST")
 
 // SetEntryVisibility 的版本 7 方案可用 defaults 指定 simple 或 full，未覆盖的显隐跟随该内置方案。
@@ -2192,6 +2196,8 @@ var SystemExportTLSCACert = define[EmptyRequest, SystemPathData]("exportTLSCACer
 var SystemGetChangelog = define[SystemChangelogRequest, SystemChangelogData]("getChangelog", "/api/system/getChangelog", AuthenticatedAccess|AdminAccess|WritableAccess, LegacyOptionalBody, ResponseOptions{Setting: SettingWrite{Namespace: "system", Mode: SettingSilent}}, "POST")
 
 // 发布读者的文档树设置清空新建文档、块引新建文档和闪念速记的保存目标及模板路径。
+// lightThemes 和 darkThemes 中的 version、hasJS 来自各主题包。themeVer 和 themeJS 仍对应内核保存的 mode。
+// 跟随系统时，前端按本机配色选择主题及其版本和脚本状态。
 var SystemGetConf = define[EmptyRequest, SystemConfData]("getConf", "/api/system/getConf", AuthenticatedAccess, NoBody, ResponseOptions{}, "POST")
 var SystemGetCustomFonts = define[EmptyRequest, []*SystemCustomFont]("getCustomFonts", "/api/system/getCustomFonts", AuthenticatedAccess, NoBody, ResponseOptions{}, "POST")
 

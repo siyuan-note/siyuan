@@ -72,6 +72,44 @@ func prepareAppearanceSetting(t *testing.T) {
 	write(filepath.Join(util.WorkingDir, "appearance", "emojis", "conf.json"), "[]")
 }
 
+func TestAPIContractAppearanceThemeResourcesFollowEachPackage(t *testing.T) {
+	prepareAppearanceSetting(t)
+	dir := filepath.Join(util.ThemesPath, "custom")
+	if err := os.WriteFile(filepath.Join(dir, "theme.json"), []byte(`{"name":"custom","version":"2.0.0","modes":["light","dark"]}`), 0644); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(dir, "theme.js"), []byte("// theme"), 0644); err != nil {
+		t.Fatal(err)
+	}
+
+	code, message, data := settingContractRequest(t, "setAppearance", setAppearance, `{"modeOS":true,"mode":0,"themeLight":"custom","themeDark":"midnight"}`)
+	if code != 0 {
+		t.Fatalf("setAppearance failed: %d %s", code, message)
+	}
+	check := func(data []byte) {
+		t.Helper()
+		var value conf.Appearance
+		if err := json.Unmarshal(data, &value); err != nil {
+			t.Fatal(err)
+		}
+		if !value.ModeOS || value.Mode != 0 || !value.ThemeJS || value.ThemeVer != "2.0.0" {
+			t.Fatalf("saved mode metadata changed: %+v", value)
+		}
+		for builtin, themes := range map[string][]*conf.AppearanceTheme{"daylight": value.LightThemes, "midnight": value.DarkThemes} {
+			if len(themes) != 2 || themes[0].Name != builtin || themes[0].HasJS || themes[0].Version != "1.0.0" ||
+				themes[1].Name != "custom" || !themes[1].HasJS || themes[1].Version != "2.0.0" {
+				t.Fatalf("unexpected resources for %s: %s", builtin, data)
+			}
+		}
+	}
+	check(data)
+	bazaar, err := json.Marshal(bazaarAppearance(model.Conf.Appearance.Load()))
+	if err != nil {
+		t.Fatal(err)
+	}
+	check(bazaar)
+}
+
 func TestAPIContractAppearanceSameSelectionRefreshesPackages(t *testing.T) {
 	for _, endpoint := range []string{"setAppearance", "patch"} {
 		t.Run(endpoint, func(t *testing.T) {

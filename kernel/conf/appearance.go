@@ -236,6 +236,8 @@ type AppearanceTheme struct {
 	Name      string   `json:"name"`                // daylight
 	Label     string   `json:"label"`               // i18n display name
 	Frontends []string `json:"frontends,omitempty"` // 支持的前端
+	Version   string   `json:"version"`             // 主题包版本
+	HasJS     bool     `json:"hasJS"`               // 主题包是否包含 theme.js
 }
 
 type AppearanceIcon struct {

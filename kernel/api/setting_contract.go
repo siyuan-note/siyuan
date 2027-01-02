@@ -752,6 +752,8 @@ func settingAppearanceThemePayload(value *conf.AppearanceTheme) *apicontract.Set
 	result.Name = value.Name
 	result.Label = value.Label
 	result.Frontends = value.Frontends
+	result.Version = value.Version
+	result.HasJS = value.HasJS
 	return result
 }
 

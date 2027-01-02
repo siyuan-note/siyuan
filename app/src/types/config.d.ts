@@ -464,6 +464,10 @@ declare namespace Config {
         label: string;
         name: string;
         frontends?: string[];
+        /** Installed package version. Older kernels may omit this field. */
+        version?: string;
+        /** Whether this package contains theme.js, independent of the kernel's saved mode. */
+        hasJS?: boolean;
     }
 
     export interface IEntryVisibilityProfile {

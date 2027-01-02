@@ -916,7 +916,7 @@ export type BazaarAppearanceIcon = { "label": string; "name": string; };
 
 export type BazaarAppearancePackagesData = { "appearance": BazaarAppearance | null; "packages": Array<BazaarPackage | null> | null; };
 
-export type BazaarAppearanceTheme = { "frontends"?: Array<string>; "label": string; "name": string; };
+export type BazaarAppearanceTheme = { "frontends"?: Array<string>; "hasJS": boolean; "label": string; "name": string; "version": string; };
 
 export type BazaarBodyGradient = { "dark": BazaarBodyGradientColor; "light": BazaarBodyGradientColor; "mode": string; };
 
@@ -2680,9 +2680,9 @@ export type SettingAppearanceIconInput = { "label"?: string | null; "name"?: str
 
 export type SettingAppearanceInput = { "bodyGradient"?: SettingBodyGradientInput | null; "closeButtonBehavior"?: number | null; "codeBlockThemeDark"?: string | null; "codeBlockThemeLight"?: string | null; "compactMode"?: boolean | null; "darkThemes"?: Array<SettingAppearanceThemeInput | null> | null; "entryVisibility"?: SettingEntryVisibilityInput | null; "globalFontFamilies"?: Array<SettingEditorFontInput | null> | null; "hideStatusBar"?: boolean | null; "hideToolbar"?: boolean | null; "icon"?: string | null; "iconVer"?: string | null; "icons"?: Array<SettingAppearanceIconInput | null> | null; "lang"?: string | null; "langOS"?: boolean | null; "lightThemes"?: Array<SettingAppearanceThemeInput | null> | null; "lockScreenWallpaper"?: boolean | null; "menuMouseScroll"?: boolean | null; "mobileBars"?: SettingMobileBarsInput | null; "mode"?: number | null; "modeOS"?: boolean | null; "notifications"?: SettingNotificationsInput | null; "outlineKeepCurrentExpand"?: boolean | null; "pdfTheme"?: SettingPDFThemeInput | null; "showFloatingDockBar"?: boolean | null; "showFloatingStatusBar"?: boolean | null; "statusBar"?: SettingStatusBarInput | null; "themeDark"?: string | null; "themeJS"?: boolean | null; "themeLight"?: string | null; "themeVer"?: string | null; };
 
-export type SettingAppearanceTheme = { "frontends"?: Array<string>; "label": string; "name": string; };
+export type SettingAppearanceTheme = { "frontends"?: Array<string>; "hasJS": boolean; "label": string; "name": string; "version": string; };
 
-export type SettingAppearanceThemeInput = { "frontends"?: Array<string> | null; "label"?: string | null; "name"?: string | null; };
+export type SettingAppearanceThemeInput = { "frontends"?: Array<string> | null; "hasJS"?: boolean | null; "label"?: string | null; "name"?: string | null; "version"?: string | null; };
 
 export type SettingApprovalPolicy = { "default": string; "overrides": Record<string, SettingCapabilityApproval | null> | null; };
 
@@ -5480,6 +5480,8 @@ export interface APIPOSTRoutes {
     /**
      * 安装完成提示使用可选请求头 X-SiYuan-App-ID 定向；外观刷新事件仍广播。
      * 请求取消会中止下载、解压及尚未提交的替换；已提交的安装不会回滚，仍完成运行时刷新。
+     * lightThemes 和 darkThemes 中的 version、hasJS 来自各主题包。themeVer 和 themeJS 仍对应内核保存的 mode。
+     * 跟随系统时，前端按本机配色选择主题及其版本和脚本状态。
      */
     "/api/bazaar/installBazaarTheme": {
         request: InstallBazaarThemeRequestInput;
@@ -9371,6 +9373,8 @@ export interface APIPOSTRoutes {
      * langOS 为 true 时按内核所在系统的语言偏好解析 lang，无法匹配时使用 en。单独提交非空 lang 时固定语言。
      * 新工作空间默认跟随系统，旧配置保留已保存的语言，langOS 为 null 时恢复跟随系统。
      * entryVisibility 省略时保持当前方案，null 还原默认显隐方案。
+     * lightThemes 和 darkThemes 中的 version、hasJS 来自各主题包。themeVer 和 themeJS 仍对应内核保存的 mode。
+     * 跟随系统时，前端按本机配色选择主题及其版本和脚本状态。
      */
     "/api/setting/setAppearance": {
         request: SetAppearanceRequestInput;
@@ -10279,6 +10283,8 @@ export interface APIPOSTRoutes {
     };
     /**
      * 发布读者的文档树设置清空新建文档、块引新建文档和闪念速记的保存目标及模板路径。
+     * lightThemes 和 darkThemes 中的 version、hasJS 来自各主题包。themeVer 和 themeJS 仍对应内核保存的 mode。
+     * 跟随系统时，前端按本机配色选择主题及其版本和脚本状态。
      */
     "/api/system/getConf": {
         request: EmptyRequestInput;

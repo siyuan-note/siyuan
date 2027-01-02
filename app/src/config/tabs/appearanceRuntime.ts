@@ -14,6 +14,7 @@ import {
     loadAssets,
     markAppearanceReloadPending,
     refreshHeadingNumberMeasurements,
+    resolveSystemTheme,
     setBodyHighlight,
     setInlineStyle,
     unloadThemeScript
@@ -83,6 +84,8 @@ const applyAppearanceConfig = async (data: Config.IAppearance, refresh?: IAppear
         return;
     }
 
+    // 比较前先解析传入配置，保留上次实际加载的主题用于判断是否需要卸载。
+    resolveSystemTheme(data);
     const prevAppearance = window.siyuan.config.appearance;
     const changedPackages = refresh && invalidateAppearancePackages(refresh.themes || [], refresh.icons || [], refresh.revision);
     const themeChanged = changedPackages?.themes.some(name => name === getCurrentThemeName(prevAppearance) ||

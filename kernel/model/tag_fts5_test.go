@@ -7,10 +7,12 @@
 package model
 
 import (
+	"slices"
 	"strings"
 	"testing"
 
 	"github.com/88250/lute/ast"
+	"github.com/88250/lute/html"
 	"github.com/siyuan-note/siyuan/kernel/conf"
 	"github.com/siyuan-note/siyuan/kernel/filesys"
 	"github.com/siyuan-note/siyuan/kernel/sql"
@@ -82,5 +84,36 @@ func TestGlobalTagMutationsIncludeInlineTitles(t *testing.T) {
 				t.Fatalf("title tags = %v, want %q", tags, wantTag)
 			}
 		})
+	}
+}
+
+func TestRemoveTagComparesPlainLabels(t *testing.T) {
+	fixture := setupStructureTransactionTest(t)
+	setupFoldTransactionDatabase(t, fixture)
+	Conf.Search.Store(conf.NewSearch())
+	tree, err := LoadTreeByBlockID(fixture.sourceID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	// 后两个标签只差一层转义，只能删除指定的那个。
+	labels := []string{"R&D", "x&amp;y", "x&y"}
+	paragraph := treenode.NewParagraph(ast.NewNodeID())
+	for _, label := range labels {
+		paragraph.AppendChild(&ast.Node{Type: ast.NodeTextMark, TextMarkType: "tag", TextMarkTextContent: html.EscapeHTMLStr(label)})
+	}
+	tree.Root.AppendChild(paragraph)
+	if err = writeTreeUpsertQueue(tree); err != nil {
+		t.Fatal(err)
+	}
+	treenode.UpsertBlockTree(tree)
+	sql.FlushQueue()
+
+	for i, label := range labels[:2] {
+		if err = RemoveTag(label); err != nil {
+			t.Fatal(err)
+		}
+		if actual := SearchTagLabels(""); !slices.Equal(actual, labels[i+1:]) {
+			t.Fatalf("tags after removing %q: %q, want %q", label, actual, labels[i+1:])
+		}
 	}
 }

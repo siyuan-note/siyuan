@@ -193,12 +193,15 @@ func CheckReadonlyStatementInBox(stmt, boxID string) error {
 	return checkReadonlyStatement(stmt, targetDB)
 }
 
+// ErrNotReadonlyStatement 表示语句本身不是只读查询，用于和语法错误、表不存在等准备失败区分。
+var ErrNotReadonlyStatement = errors.New("SQL statement is not a read-only query")
+
 func checkReadonlyStatement(stmt string, targetDB *sql.DB) error {
 	if strings.TrimSpace(stmt) == "" {
 		return errors.New("SQL statement is empty")
 	}
 	if !isReadonlyQueryStatement(stmt) {
-		return errors.New("SQL statement is not a read-only query")
+		return ErrNotReadonlyStatement
 	}
 	if nil == targetDB {
 		return errors.New("database is nil")
@@ -226,7 +229,7 @@ func checkReadonlyStatement(stmt string, targetDB *sql.DB) error {
 			return fmt.Errorf("SQL driver statement type is unexpected: %T", ds)
 		}
 		if !sst.Readonly() {
-			return errors.New("SQL statement is not read-only")
+			return ErrNotReadonlyStatement
 		}
 		return nil
 	})

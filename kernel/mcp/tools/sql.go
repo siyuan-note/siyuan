@@ -5,6 +5,7 @@
 package tools
 
 import (
+	"errors"
 	"fmt"
 	"sort"
 	"strings"
@@ -73,10 +74,10 @@ func sqlQuery(args map[string]any) (CallToolResult, error) {
 	boxID, _ := args["notebook"].(string)
 	if boxID == "" {
 		if err := sql.CheckReadonlyStatement(stmt); err != nil {
-			return CallToolResult{Content: []ContentItem{{Type: "text", Text: "readonly SQL required: " + err.Error()}}, IsError: true}, nil
+			return sqlCheckError(err)
 		}
 	} else if err := sql.CheckReadonlyStatementInBox(stmt, boxID); err != nil {
-		return CallToolResult{Content: []ContentItem{{Type: "text", Text: "readonly SQL required: " + err.Error()}}, IsError: true}, nil
+		return sqlCheckError(err)
 	}
 
 	limit, err := positiveInt(args, "limit", sqlQueryDefaultLimit)
@@ -96,6 +97,14 @@ func sqlQuery(args map[string]any) (CallToolResult, error) {
 	}
 
 	return sqlQueryResult(rows, info, boxID), nil
+}
+
+// sqlCheckError 只对非只读语句提示需要只读 SQL，语法错误、表或列不存在等按查询失败报告。
+func sqlCheckError(err error) (CallToolResult, error) {
+	if errors.Is(err, sql.ErrNotReadonlyStatement) {
+		return blockToolError("readonly SQL required: " + err.Error())
+	}
+	return blockToolError("query failed: " + err.Error())
 }
 
 func sqlQueryResult(rows []map[string]any, info sql.QueryLimitInfo, boxID string) CallToolResult {

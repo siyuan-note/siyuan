@@ -112,6 +112,10 @@ func refBatchQuery(args map[string]any) (CallToolResult, error) {
 
 func refBacklinks(args map[string]any) (CallToolResult, error) {
 	id, _ := args["id"].(string)
+	model.FlushTxQueue()
+	if _, err := loadExistingToolBlock(id); err != nil {
+		return blockToolError(err.Error())
+	}
 	keyword, _ := args["keyword"].(string)
 	sortMode := 0
 	if v, ok := args["sort"].(float64); ok {
@@ -133,6 +137,10 @@ func refBacklinks(args map[string]any) (CallToolResult, error) {
 
 func refMentions(args map[string]any) (CallToolResult, error) {
 	id, _ := args["id"].(string)
+	model.FlushTxQueue()
+	if _, err := loadExistingToolBlock(id); err != nil {
+		return blockToolError(err.Error())
+	}
 	keyword, _ := args["keyword"].(string)
 	sortMode := 0
 	if v, ok := args["sort"].(float64); ok {

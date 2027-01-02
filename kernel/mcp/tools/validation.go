@@ -8,6 +8,8 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"maps"
+	"slices"
 	"strings"
 	"time"
 
@@ -111,6 +113,9 @@ func (validator *ToolValidator) ValidateInputContext(ctx context.Context, argume
 	if validator == nil || validator.input == nil {
 		return nil
 	}
+	if err := validator.checkParameterNames(arguments); err != nil {
+		return err
+	}
 	if validator.nativeName != "" && arguments["dryRun"] == true {
 		action, _ := arguments["action"].(string)
 		if !SupportsDryRun(validator.nativeName, action) {
@@ -122,6 +127,22 @@ func (validator *ToolValidator) ValidateInputContext(ctx context.Context, argume
 		return err
 	}
 	return validateResolved(ctx, validator.validationSlots, validator.input, value)
+}
+
+// checkParameterNames 拒绝内置工具未声明的参数。拼错的参数若被忽略，调用的含义会改变，例如 dry_run 会让预演变成真正的删除。
+// 智能体注入的 _sessionID 和 _toolCallID 除外，因为有的工具会在注入后再次校验。
+func (validator *ToolValidator) checkParameterNames(arguments map[string]any) error {
+	if validator.nativeName == "" {
+		return nil
+	}
+	declared := validator.input.Schema().Properties
+	for _, name := range slices.Sorted(maps.Keys(arguments)) {
+		if _, ok := declared[name]; !ok && name != "_sessionID" && name != "_toolCallID" {
+			return fmt.Errorf("unknown parameter %q for %s, expected one of: [%s]", name, validator.nativeName,
+				strings.Join(slices.Sorted(maps.Keys(declared)), ", "))
+		}
+	}
+	return nil
 }
 
 func (validator *ToolValidator) ValidateOutput(result CallToolResult) error {

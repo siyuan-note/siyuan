@@ -1,5 +1,5 @@
 export const flashcardV2ConflictSummary = (payload: unknown, language: Record<string, string>,
-    versions: unknown[] = [payload]) => {
+    versions: unknown[] = [payload], entityType?: string) => {
     const object = (value: unknown): Record<string, unknown> => value && typeof value === "object" &&
         !Array.isArray(value) ? value as Record<string, unknown> : {};
     const value = object(payload);
@@ -10,6 +10,9 @@ export const flashcardV2ConflictSummary = (payload: unknown, language: Record<st
         ["reviewLimit", value.includeNewInReviewLimit === true ? "flashcardDailyTotalLimit" : "flashcardReviewCardLimit"],
         ["requestRetention", "flashcardTargetRetention"],
     ];
+    if (entityType === "cardSourceRef" && compared.every(version => !("entityID" in version) || version.entityType === "block")) {
+        fields.push(["entityID", "targetBlockID"]);
+    }
     return fields.flatMap(([key, label]) => {
         const field = value[key];
         if (!language[label] || !compared.some(version =>
@@ -25,17 +28,16 @@ export const flashcardV2ConflictSummary = (payload: unknown, language: Record<st
 };
 
 export class FlashcardV2ConflictProgress {
-    private readonly completed = new Set<number>();
+    private completed = 0;
 
-    public has(index: number) {
-        return this.completed.has(index);
+    public get count() {
+        return this.completed;
     }
 
     public async resolve(count: number, save: (index: number) => Promise<boolean>) {
-        for (let index = 0; index < count; index++) {
-            if (this.completed.has(index)) { continue; }
-            if (!await save(index)) { return false; }
-            this.completed.add(index);
+        while (this.completed < count) {
+            if (!await save(this.completed)) { return false; }
+            this.completed++;
         }
         return true;
     }

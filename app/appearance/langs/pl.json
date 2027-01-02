@@ -1,4 +1,7 @@
 {
+	"flashcardCardSourceRef": "Odwołanie do źródła karty",
+	"flashcardResolvingConflicts": "Rozwiązywanie konfliktów (${completed}/${total})",
+	"flashcardResolvedConflicts": "Rozwiązane konflikty (${completed}/${total})",
 	"flashcardSpreadDue": "Rozłóż karty równomiernie od jutra do wybranej daty włącznie",
 	"flashcardEditInSequence": "Edytuj karty po kolei",
 	"tagReference": "Odwołanie przez tag",

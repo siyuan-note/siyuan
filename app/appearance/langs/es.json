@@ -1,4 +1,7 @@
 {
+	"flashcardCardSourceRef": "Referencia de la fuente de la tarjeta",
+	"flashcardResolvingConflicts": "Resolviendo conflictos ${completed}/${total}",
+	"flashcardResolvedConflicts": "Conflictos resueltos ${completed}/${total}",
 	"flashcardSpreadDue": "Repartir las tarjetas de manera uniforme desde mañana hasta la fecha seleccionada",
 	"flashcardEditInSequence": "Editar tarjetas una a una",
 	"tagReference": "Referencia de etiqueta",

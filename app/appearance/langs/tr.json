@@ -1,4 +1,7 @@
 {
+	"flashcardCardSourceRef": "Kart kaynağı başvurusu",
+	"flashcardResolvingConflicts": "Çakışmalar çözülüyor (${completed}/${total})",
+	"flashcardResolvedConflicts": "Çözülen çakışmalar (${completed}/${total})",
 	"flashcardSpreadDue": "Kartları yarından seçilen tarihe kadar eşit olarak dağıt",
 	"flashcardEditInSequence": "Kartları tek tek düzenle",
 	"tagReference": "Etiket başvurusu",

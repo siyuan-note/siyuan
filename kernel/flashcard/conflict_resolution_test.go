@@ -170,6 +170,43 @@ func TestResolveCardSourceReferenceConflictPreservesIdenticalBranches(t *testing
 	}
 }
 
+func TestResolveReferenceValidatesOnlyAffectedSource(t *testing.T) {
+	ctx := t.Context()
+	store := newGenerationTestStore(t, ctx)
+	defer store.Close()
+	setupQueryFixtures(t, ctx, store, 1786431600000)
+	// 模拟同步时引用先于卡源到达。无关引用未补齐时仍能保存当前选择。
+	var chosen string
+	for i, source := range []string{"pending-source", "source-query-2"} {
+		ref := CardSourceRef{ID: "extra-ref", SourceID: source, EntityType: "block", EntityID: "block", Role: "content"}
+		revision, err := NewOperationEntityRevision(source, EntityCardSourceRef, ref.ID, nil, int64(i+1), false, ref)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if _, err = store.Apply(ctx, source, []Change{{Kind: RecordEntityRevision, Revision: &revision}}); err != nil {
+			t.Fatal(err)
+		}
+		chosen = revision.RevisionID
+	}
+	request := ConflictResolutionRequest{OperationID: "resolve-ref", EntityType: EntityCardSourceRef, EntityID: "extra-ref",
+		SelectedRevision: OperationRevisionID("pending-source", EntityCardSourceRef, "extra-ref"), ResolvedAt: 3}
+	if _, err := store.ResolveEntityConflict(ctx, request); err == nil {
+		t.Fatal("accepted a reference to a missing source")
+	}
+	unrelated := CardSourceRef{ID: "unrelated", SourceID: "missing", EntityType: "block", EntityID: "another-block", Role: "content"}
+	other, err := NewOperationEntityRevision("other", EntityCardSourceRef, unrelated.ID, nil, 4, false, unrelated)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err = store.Apply(ctx, "other", []Change{{Kind: RecordEntityRevision, Revision: &other}}); err != nil {
+		t.Fatal(err)
+	}
+	request.SelectedRevision = chosen
+	if _, err = store.ResolveEntityConflict(ctx, request); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestEntityConflictCanBeListedAndResolvedBySelectedBranch(t *testing.T) {
 	ctx := context.Background()
 	store := newGenerationTestStore(t, ctx)

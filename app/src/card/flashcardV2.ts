@@ -2763,11 +2763,13 @@ const openFlashcardV2Conflicts = (callback: () => void, reviewSetID?: string) =>
         const conflicts = response.data as IFlashcardEntityConflict[];
         const progress = new FlashcardV2ConflictProgress();
         const operations = conflicts.map(() => createFlashcardV2Operation());
-        let changed = false;
+        const progressText = (template: string) => template.replace("${completed}", String(progress.count))
+            .replace("${total}", String(conflicts.length));
         const entityLabels: Record<string, string> = {
             reviewSet: window.siyuan.languages.flashcardReviewSet,
             schedulerPreset: window.siyuan.languages.flashcardPreset,
             cardSource: window.siyuan.languages.flashcardCardSource,
+            cardSourceRef: window.siyuan.languages.flashcardCardSourceRef,
             card: window.siyuan.languages.riffCard,
             tag: window.siyuan.languages.flashcardTag,
             flagDefinition: window.siyuan.languages.flashcardFlag,
@@ -2778,28 +2780,31 @@ const openFlashcardV2Conflicts = (callback: () => void, reviewSetID?: string) =>
             width: isMobile() ? "96vw" : "760px",
             height: "70vh",
             beforeClose: () => dialog.element.getAttribute("aria-busy") !== "true",
-            destroyCallback: () => { if (changed || (reviewSetID && conflicts.length === 0)) { callback(); } },
+            destroyCallback: () => { if (progress.count || (reviewSetID && conflicts.length === 0)) { callback(); } },
             content: `<div class="b3-dialog__content card__v2-conflicts">
 ${conflicts.length === 0 ? `<div class="card__empty">${window.siyuan.languages.emptyContent}</div>` : conflicts.map((conflict, conflictIndex) => `<div class="card__v2-conflict" data-conflict-index="${conflictIndex}">
 <div class="card__v2-section-title">${escapeHtml(entityLabels[conflict.entityType] || conflict.entityType)}</div>
 ${conflict.revisions.map((revision) => {
                 const payload = JSON.stringify(revision.payload, undefined, 2);
                 const summary = flashcardV2ConflictSummary(revision.payload, window.siyuan.languages,
-                    conflict.revisions.map(item => item.payload));
+                    conflict.revisions.map(item => item.payload), conflict.entityType);
                 return `<div class="card__v2-conflict-revision"><label class="fn__flex-center"><input type="radio" name="flashcardConflict${conflictIndex}" value="${escapeAttr(revision.revisionID)}"${revision.revisionID === conflict.selectedRevisionID ? " checked" : ""}><span class="fn__space"></span><span class="fn__flex-1">${new Date(revision.updatedAt).toLocaleString()}</span>${revision.deleted ? `<span class="ft__error">${window.siyuan.languages.delete}</span>` : ""}</label>
-${summary.map(field => `<div class="fn__flex"><span class="ft__secondary">${escapeHtml(field.label)}</span><span class="fn__space"></span>${field.different ? `<mark>${escapeHtml(field.value)}</mark>` : `<span>${escapeHtml(field.value)}</span>`}</div>`).join("")}
+${summary.map(field => `<div class="ft__breakword"><span class="ft__secondary">${escapeHtml(field.label)}</span> ${field.different ? `<mark>${escapeHtml(field.value)}</mark>` : `<span>${escapeHtml(field.value)}</span>`}</div>`).join("")}
 <details class="card__v2-disclosure"><summary>${flashcardV2DisclosureIcon}<span>JSON</span></summary><div class="ft__secondary">${escapeHtml(conflict.entityID)} / ${escapeHtml(revision.revisionID)}</div><pre class="fn__code">${escapeHtml(payload || "null")}</pre></details></div>`;
             }).join("")}
 </div>`).join("")}
-</div><div class="b3-dialog__action"><button class="b3-button b3-button--cancel">${window.siyuan.languages.cancel}</button><div class="fn__space"></div><button class="b3-button b3-button--text"${conflicts.length === 0 ? " disabled" : ""}>${window.siyuan.languages.confirm}</button></div>`,
+</div><div class="b3-dialog__action"><span role="status" class="fn__flex-1 ft__breakword"></span>
+<button class="b3-button b3-button--cancel">${window.siyuan.languages.cancel}</button><div class="fn__space"></div><button class="b3-button b3-button--text"${conflicts.length === 0 ? " disabled" : ""}>${window.siyuan.languages.confirm}</button></div>`,
         });
+        const groups = dialog.element.querySelectorAll<HTMLElement>("[data-conflict-index]");
+        const status = dialog.element.querySelector<HTMLElement>('.b3-dialog__action [role="status"]');
         const buttons = dialog.element.querySelectorAll<HTMLButtonElement>(".b3-dialog__action .b3-button");
         buttons[0].addEventListener("click", () => dialog.destroy());
         buttons[1].addEventListener("click", () => {
             void submitFlashcardV2Form(dialog.element, async () => {
                 const complete = await progress.resolve(conflicts.length, async (index) => {
-                    const selected = dialog.element.querySelector<HTMLInputElement>(
-                        `input[name="flashcardConflict${index}"]:checked`);
+                    status.textContent = progressText(window.siyuan.languages.flashcardResolvingConflicts);
+                    const selected = groups[index].querySelector<HTMLInputElement>("input:checked");
                     if (!selected) {
                         return false;
                     }
@@ -2812,21 +2817,22 @@ ${summary.map(field => `<div class="fn__flex"><span class="ft__secondary">${esca
                     let saved = false;
                     await fetchPost("/api/flashcard/resolveConflict", {
                         ...payload, operationID: operation.operationID, resolvedAt: operation.changedAt,
-                    }, () => { saved = true; changed = true; }, undefined, undefined, undefined, 30000);
+                    }, () => { saved = true; }, undefined, undefined, undefined, 30000);
                     return saved;
                 });
                 if (complete) {
                     dialog.element.removeAttribute("aria-busy");
                     dialog.destroy();
+                    showMessage(progressText(window.siyuan.languages.flashcardResolvedConflicts));
                 }
                 return complete;
             }).then(() => {
-                conflicts.forEach((_conflict, index) => {
-                    if (progress.has(index)) {
-                        dialog.element.querySelectorAll<HTMLInputElement>(`input[name="flashcardConflict${index}"]`)
-                            .forEach(input => input.disabled = true);
-                    }
-                });
+                if (progress.count === conflicts.length || dialog.element.getAttribute("aria-busy") === "true") { return; }
+                status.textContent = progressText(window.siyuan.languages.flashcardResolvedConflicts);
+                for (let index = 0; index < progress.count; index++) {
+                    groups[index].querySelectorAll("input").forEach(input => input.disabled = true);
+                }
+                groups[progress.count].scrollIntoView({block: "nearest"});
             });
         });
     });

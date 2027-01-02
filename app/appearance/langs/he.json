@@ -1,4 +1,7 @@
 {
+	"flashcardCardSourceRef": "הפניה למקור הכרטיס",
+	"flashcardResolvingConflicts": "פותרים התנגשויות ${completed}/${total}",
+	"flashcardResolvedConflicts": "נפתרו ${completed} מתוך ${total} התנגשויות",
 	"flashcardSpreadDue": "פיזור הכרטיסים באופן שווה ממחר ועד התאריך שנבחר",
 	"flashcardEditInSequence": "עריכת כרטיסים בזה אחר זה",
 	"tagReference": "הפניה באמצעות תגית",

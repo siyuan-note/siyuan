@@ -1,4 +1,7 @@
 {
+	"flashcardCardSourceRef": "مرجع مصدر البطاقة",
+	"flashcardResolvingConflicts": "جارٍ حل التعارضات ${completed}/${total}",
+	"flashcardResolvedConflicts": "تم حل ${completed} من ${total} من التعارضات",
 	"flashcardSpreadDue": "توزيع البطاقات بالتساوي من الغد حتى التاريخ المحدد",
 	"flashcardEditInSequence": "تحرير البطاقات بالتتابع",
 	"tagReference": "مرجع وسم",

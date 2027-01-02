@@ -1,4 +1,7 @@
 {
+	"flashcardCardSourceRef": "Tham chiếu nguồn thẻ",
+	"flashcardResolvingConflicts": "Đang giải quyết xung đột (${completed}/${total})",
+	"flashcardResolvedConflicts": "Đã giải quyết ${completed}/${total} xung đột",
 	"flashcardSpreadDue": "Chia đều các thẻ từ ngày mai đến hết ngày đã chọn",
 	"flashcardEditInSequence": "Chỉnh sửa từng thẻ",
 	"tagReference": "Tham chiếu thẻ",

@@ -1,4 +1,7 @@
 {
+	"flashcardCardSourceRef": "卡源引用",
+	"flashcardResolvingConflicts": "正在解决冲突 ${completed}/${total}",
+	"flashcardResolvedConflicts": "已解决冲突 ${completed}/${total}",
 	"flashcardSpreadDue": "从明天到所选日期按天均分卡片",
 	"flashcardEditInSequence": "逐张编辑",
 	"tagReference": "标签引用",

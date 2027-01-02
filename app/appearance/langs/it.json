@@ -1,4 +1,7 @@
 {
+	"flashcardCardSourceRef": "Riferimento all’origine della scheda",
+	"flashcardResolvingConflicts": "Risoluzione dei conflitti (${completed}/${total})",
+	"flashcardResolvedConflicts": "Conflitti risolti (${completed}/${total})",
 	"flashcardSpreadDue": "Distribuisci le carte uniformemente da domani alla data selezionata inclusa",
 	"flashcardEditInSequence": "Modifica le carte una alla volta",
 	"tagReference": "Riferimento tramite tag",

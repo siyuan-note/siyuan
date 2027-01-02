@@ -1,4 +1,7 @@
 {
+	"flashcardCardSourceRef": "카드 원본 참조",
+	"flashcardResolvingConflicts": "충돌 해결 중 (${completed}/${total})",
+	"flashcardResolvedConflicts": "충돌 ${total}건 중 ${completed}건 해결됨",
 	"flashcardSpreadDue": "내일부터 선택한 날짜까지 카드를 균등하게 분배",
 	"flashcardEditInSequence": "카드를 하나씩 편집",
 	"tagReference": "태그 참조",

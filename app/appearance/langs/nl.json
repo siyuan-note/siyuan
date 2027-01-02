@@ -1,4 +1,7 @@
 {
+	"flashcardCardSourceRef": "Verwijzing naar kaartbron",
+	"flashcardResolvingConflicts": "Conflicten oplossen (${completed}/${total})",
+	"flashcardResolvedConflicts": "${completed} van ${total} conflicten opgelost",
 	"flashcardSpreadDue": "Kaarten gelijkmatig verdelen vanaf morgen tot en met de gekozen datum",
 	"flashcardEditInSequence": "Kaarten één voor één bewerken",
 	"tagReference": "Tagverwijzing",

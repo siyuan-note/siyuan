@@ -1,4 +1,7 @@
 {
+	"flashcardCardSourceRef": "カードソースの参照",
+	"flashcardResolvingConflicts": "競合を解決中（${completed}/${total}）",
+	"flashcardResolvedConflicts": "解決済みの競合（${completed}/${total}）",
 	"flashcardSpreadDue": "明日から指定日までカードを均等に割り振る",
 	"flashcardEditInSequence": "カードを順番に編集",
 	"tagReference": "タグ参照",

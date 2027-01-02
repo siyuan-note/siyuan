@@ -129,6 +129,19 @@ func TestDocumentStructuredAddressing(t *testing.T) {
 			t.Fatalf("preview %s: %+v %v", action, result, err)
 		}
 	}
+	// 普通块的 ID 不能代表所在文档，否则删除一个段落会删除整篇文档。
+	for _, action := range []string{"delete", "rename", "move", "duplicate"} {
+		for _, dryRun := range []bool{true, false} {
+			args := map[string]any{"action": action, "id": source.Root.FirstChild.ID, "notebook": box.ID, "parentID": literal.ID, "title": "Renamed"}
+			if dryRun && SupportsDryRun("document", action) {
+				args["dryRun"] = true
+			}
+			result, err := documentHandler(args)
+			if err != nil || !result.IsError || !strings.Contains(result.Content[0].Text, "is not a document") {
+				t.Fatalf("%s accepted a block that is not a document: %+v %v", action, result, err)
+			}
+		}
+	}
 	md := filepath.Join(t.TempDir(), "sample.md")
 	if err := os.WriteFile(md, []byte("sample"), 0644); err != nil {
 		t.Fatal(err)

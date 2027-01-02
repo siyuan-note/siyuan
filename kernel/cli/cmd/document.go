@@ -172,15 +172,16 @@ var documentRemoveCmd = &cobra.Command{
 			return fmt.Errorf("--id is required")
 		}
 
+		tree, err := model.LoadTreeByDocID(id)
+		if err != nil {
+			return err
+		}
+
 		if dryRun {
 			fmt.Printf("[dry-run] Would remove document %s\n", id)
 			return nil
 		}
 
-		tree, err := model.LoadTreeByBlockID(id)
-		if err != nil {
-			return err
-		}
 		if err = model.RemoveDoc(tree.Box, tree.Path); err != nil {
 			return err
 		}
@@ -207,15 +208,16 @@ var documentRenameCmd = &cobra.Command{
 			return fmt.Errorf("--title is required")
 		}
 
+		tree, err := model.LoadTreeByDocID(id)
+		if err != nil {
+			return err
+		}
+
 		if dryRun {
 			fmt.Printf("[dry-run] Would rename document %s to \"%s\"\n", id, title)
 			return nil
 		}
 
-		tree, err := model.LoadTreeByBlockID(id)
-		if err != nil {
-			return err
-		}
 		if err := model.RenameDoc(tree.Box, tree.Path, title); err != nil {
 			return err
 		}
@@ -240,7 +242,7 @@ var documentMoveCmd = &cobra.Command{
 			return fmt.Errorf("--id and --notebook are required")
 		}
 
-		tree, err := model.LoadTreeByBlockID(id)
+		tree, err := model.LoadTreeByDocID(id)
 		if err != nil {
 			return err
 		}
@@ -272,15 +274,16 @@ var documentDuplicateCmd = &cobra.Command{
 			return fmt.Errorf("--id is required")
 		}
 
+		tree, err := model.LoadTreeByDocID(id)
+		if err != nil {
+			return err
+		}
+
 		if dryRun {
 			fmt.Printf("[dry-run] Would duplicate document %s\n", id)
 			return nil
 		}
 
-		tree, err := model.LoadTreeByBlockID(id)
-		if err != nil {
-			return err
-		}
 		if err = model.DuplicateDoc(tree); err != nil {
 			return err
 		}

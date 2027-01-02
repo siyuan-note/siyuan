@@ -6,7 +6,7 @@ const path = require("node:path");
 const {promisify} = require("node:util");
 
 // 使用真实样式验证前端形态与设备平台组合，保留原生窗口占位和浏览器安全区。
-const browserCases = ({css, mobile, inboxDetailHTML}) => {
+const browserCases = ({css, mobile, inboxDetailHTML, bottomHTML}) => {
     const check = require("node:assert/strict");
     const style = document.createElement("style");
     style.textContent = css;
@@ -44,6 +44,26 @@ const browserCases = ({css, mobile, inboxDetailHTML}) => {
             document.body.innerHTML = '<div class="mobile-safe-area"></div><div class="mobile-topbar"></div>';
             check.equal(getComputedStyle(document.querySelector(".mobile-safe-area")).height, scenario.inset + "px", label);
             check.equal(getComputedStyle(document.querySelector(".mobile-topbar")).top, scenario.inset + "px", label);
+            if (platform === "ios") {
+                document.body.innerHTML += bottomHTML;
+                const status = document.querySelector(".status");
+                const bar = document.querySelector(".mobile-bottom-bar");
+                bar.classList.remove("fn__none");
+                const editor = document.createElement("div");
+                editor.id = "editor";
+                editor.innerHTML = '<div class="protyle-content"></div>';
+                document.body.append(editor);
+                const spacer = () => getComputedStyle(editor.firstElementChild, "::after").height;
+                const initialHeight = spacer();
+                check.equal(getComputedStyle(bar).bottom, "42px", label);
+                status.classList.add("status--show");
+                check.equal(status.getBoundingClientRect().bottom, innerHeight - 34, label);
+                check.equal(status.getBoundingClientRect().top - bar.getBoundingClientRect().bottom, 8, label);
+                check.equal(spacer(), initialHeight, "status updates preserve the editor scroll range");
+                status.classList.remove("status--show");
+                check.equal(getComputedStyle(bar).bottom, "42px", label);
+                check.equal(status.getBoundingClientRect().top, innerHeight, label);
+            }
             if (frontend === "mobile" && platform === "android") {
                 check.equal(getComputedStyle(document.body).getPropertyValue("--android-navigation-overlay").trim(), "1");
                 document.body.innerHTML += '<div class="mobile-bottom-bar"></div><div class="b3-dialog"></div><div class="b3-menu b3-menu--fullscreen"><div class="b3-menu__items--menu"></div></div><div id="sidebar" class="side-panel"><div class="b3-list--mobile"><div data-type="sidebar-file"><div class="fn__flex-1"></div></div></div></div>';
@@ -213,8 +233,10 @@ if (process.versions.electron && process.type === "browser") {
             await win.loadURL("about:blank");
             win.webContents.debugger.attach("1.3");
             await win.webContents.debugger.sendCommand("Emulation.setSafeAreaInsetsOverride", {
-                insets: {top: 32, left: 0, right: 0, bottom: 0},
+                insets: {top: 32, left: 0, right: 0, bottom: 34},
             });
+            const template = readFileSync(path.join(__dirname, "../src/assets/template/mobile/index.tpl"), "utf8");
+            const bottomHTML = template.slice(template.indexOf('<div id="status"'), template.indexOf('<div id="keyboardToolbar"'));
             const inboxSource = readFileSync(path.join(__dirname, "../src/layout/dock/Inbox.ts"), "utf8");
             const detailTemplate = inboxSource.match(/return sanitizeKernelHTML\(`(<div class="toolbar">[\s\S]*?)`\);/);
             assert.ok(detailTemplate, "mobile inbox detail template exists");
@@ -227,7 +249,7 @@ if (process.versions.electron && process.type === "browser") {
                 }).css;
                 await win.loadURL("data:text/html,<html><head><meta name='viewport' content='width=device-width, initial-scale=1, viewport-fit=cover'></head><body></body></html>");
                 const error = await win.webContents.executeJavaScript(`(() => {
-                    try { (${browserCases.toString()})(${JSON.stringify({css, mobile, inboxDetailHTML})}); }
+                    try { (${browserCases.toString()})(${JSON.stringify({css, mobile, inboxDetailHTML, bottomHTML})}); }
                     catch (error) { return error.stack; }
                 })()`);
                 assert.equal(error, undefined);

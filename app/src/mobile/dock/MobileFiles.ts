@@ -741,6 +741,7 @@ export class MobileFiles extends Model {
         this.closeElement.lastElementChild.innerHTML = closed.map(item => this.genNotebook(item)).join("");
         this.closeElement.querySelector(".counter").textContent = String(closed.length);
         this.closeElement.classList.toggle("fn__none", closed.length === 0);
+        this.closeElement.parentElement.classList.toggle("file-tree--has-closed", closed.length > 0);
         if (init) {
             void restoreDocTreeState(this.docTree);
             const hasOpen = roots.length > 0;

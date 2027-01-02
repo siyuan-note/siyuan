@@ -68,16 +68,13 @@ export const onMessage = (app: App, data: IWebSocketData) => {
                 redirectToCheckAuth();
                 break;
             case "backgroundtask":
-                if (!document.querySelector("#keyboardToolbar").classList.contains("fn__none") ||
-                    window.siyuan.config.appearance.hideStatusBar) {
-                    return;
-                }
                 if (data.data.tasks.length === 0) {
-                    statusElement.style.bottom = "";
-                } else {
+                    statusElement.classList.remove("status--show");
+                } else if (document.querySelector("#keyboardToolbar").classList.contains("fn__none") &&
+                    !window.siyuan.config.appearance.hideStatusBar) {
                     clearTimeout(statusTimeout);
                     statusElement.innerHTML = `<div class="fn__flex">${sanitizeKernelHTML(data.data.tasks[0].action)}<div class="fn__progress"><div></div></div>`;
-                    statusElement.style.bottom = "var(--android-navigation-bar-height, 0px)";
+                    statusElement.classList.add("status--show");
                 }
                 break;
             case "setAppearance":
@@ -250,9 +247,9 @@ export const onMessage = (app: App, data: IWebSocketData) => {
                 }
                 clearTimeout(statusTimeout);
                 statusElement.innerHTML = sanitizeKernelHTML(data.msg);
-                statusElement.style.bottom = "var(--android-navigation-bar-height, 0px)";
+                statusElement.classList.add("status--show");
                 statusTimeout = window.setTimeout(() => {
-                    statusElement.style.bottom = "";
+                    statusElement.classList.remove("status--show");
                 }, 12000);
                 break;
         }

@@ -659,6 +659,8 @@ body.mobile-keyboard--open {
   opacity: var(--mobile-bar-opacity, 1);
   transform: translate3d(0, var(--mobile-bar-translate-y, 0), 0);
   will-change: opacity, transform;
+  transition: var(--b3-transition);
+  transition-property: bottom;
   -webkit-user-select: none;
   user-select: none;
 
@@ -1058,9 +1060,14 @@ body.mobile-topbar--merged {
       position: relative;
     }
 
-    // 留白随列表内容滚动，避免在滚动视口底部形成固定空白。
-    > [data-type="sidebar-file"] > .fn__flex-1::after,
-    > [data-type="sidebar-file"] > .b3-list > .fn__flex-1::after {
+    // 有已关闭笔记本时，整个固定底栏都要避开手势区，展开后不再给列表重复留白。
+    > .file-tree--has-closed {
+      box-sizing: border-box;
+      padding-bottom: var(--mobile-bottom-bar-safe-area);
+    }
+
+    > [data-type="sidebar-file"]:not(.file-tree--has-closed) > .fn__flex-1::after,
+    > [data-type="sidebar-file"]:not(.file-tree--has-closed) > .b3-list > .fn__flex-1::after {
       display: block;
       height: var(--mobile-bottom-bar-safe-area);
       content: "";
@@ -2050,13 +2057,22 @@ body.mobile-topbar--merged {
   transition: var(--b3-transition);
   font-size: 12px;
   color: var(--b3-theme-on-surface);
-  padding: 4px;
+  padding: 4px max(4px, env(safe-area-inset-right)) 4px max(4px, env(safe-area-inset-left));
   white-space: nowrap;
   width: 100%;
   box-sizing: border-box;
   background-color: var(--b3-theme-background);
   @extend .fn__ellipsis;
   z-index: 2;
+
+  &--show {
+    bottom: var(--mobile-bottom-bar-safe-area);
+
+    // 仅在提示可见时为其让出空间，不改变编辑器滚动范围。
+    + .mobile-bottom-bar {
+      bottom: calc(var(--mobile-bottom-bar-safe-area) + var(--mobile-status-height) + var(--mobile-bottom-bar-gap));
+    }
+  }
 }
 
 .protyle {

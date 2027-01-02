@@ -9,7 +9,15 @@ const compiled = transpileModule(readFileSync("src/mobile/util/onMessage.ts", "u
 }).outputText;
 
 const createStatusHarness = () => {
-    const statusElement = {style: {bottom: ""}, innerHTML: ""};
+    const classes = new Set<string>();
+    const statusElement = {
+        classList: {
+            add: (name: string) => classes.add(name),
+            remove: (name: string) => classes.delete(name),
+            contains: (name: string) => classes.has(name),
+        },
+        innerHTML: "",
+    };
     const state = {keyboardOpen: false, hideStatusBar: false};
     const timers = new Map<number, {callback: () => void, delay: number}>();
     const exitMessages: string[] = [];
@@ -42,25 +50,34 @@ const createStatusHarness = () => {
 test("mobile status messages appear at the bottom and hide after the timeout", () => {
     const {statusElement, timers, send} = createStatusHarness();
     send({cmd: "statusbar", msg: "Index updated"});
-    assert.equal(statusElement.style.bottom, "var(--android-navigation-bar-height, 0px)");
+    assert.equal(statusElement.classList.contains("status--show"), true);
     assert.equal(statusElement.innerHTML, "Index updated");
     assert.equal(timers.size, 1);
     const timer = timers.values().next().value;
     assert.equal(timer.delay, 12000);
     timer.callback();
-    assert.equal(statusElement.style.bottom, "");
+    assert.equal(statusElement.classList.contains("status--show"), false);
 });
 
 test("mobile background progress stays at the bottom until tasks finish", () => {
     const {statusElement, timers, send} = createStatusHarness();
     send({cmd: "statusbar", msg: "Index updated"});
     send({cmd: "backgroundtask", data: {tasks: [{action: "Indexing"}]}});
-    assert.equal(statusElement.style.bottom, "var(--android-navigation-bar-height, 0px)");
+    assert.equal(statusElement.classList.contains("status--show"), true);
     assert.match(statusElement.innerHTML, /Indexing/);
     assert.match(statusElement.innerHTML, /fn__progress/);
     assert.equal(timers.size, 0);
     send({cmd: "backgroundtask", data: {tasks: []}});
-    assert.equal(statusElement.style.bottom, "");
+    assert.equal(statusElement.classList.contains("status--show"), false);
+});
+
+test("finishing a background task releases status space while the keyboard is open", () => {
+    const {statusElement, state, send} = createStatusHarness();
+    send({cmd: "backgroundtask", data: {tasks: [{action: "Indexing"}]}});
+    assert.equal(statusElement.classList.contains("status--show"), true);
+    state.keyboardOpen = true;
+    send({cmd: "backgroundtask", data: {tasks: []}});
+    assert.equal(statusElement.classList.contains("status--show"), false);
 });
 
 test("mobile status messages and progress respect keyboard and visibility settings", () => {
@@ -69,7 +86,7 @@ test("mobile status messages and progress respect keyboard and visibility settin
         state[reason] = true;
         send({cmd: "statusbar", msg: "Index updated"});
         send({cmd: "backgroundtask", data: {tasks: [{action: "Indexing"}]}});
-        assert.equal(statusElement.style.bottom, "");
+        assert.equal(statusElement.classList.contains("status--show"), false);
         assert.equal(statusElement.innerHTML, "");
         assert.equal(timers.size, 0);
         assert.deepEqual(exitMessages, ["Index updated"], "exit feedback must not depend on status bar visibility");

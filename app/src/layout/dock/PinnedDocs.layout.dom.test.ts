@@ -116,6 +116,21 @@ const checkLayout = async (markup: string, mobile: boolean, sources: Record<stri
     check.ok(bottom(files.querySelector("li:last-child")) <= bottom(scroll) + 1, "the same scrollbar reaches the last notebook row");
     check.ok(bottom(pins.querySelector("[data-pin-heading]")) < top(scroll), "the pin heading scrolls with its rows");
 
+    if (mobile) {
+        panel.classList.add("file-tree--has-closed");
+        for (const inset of [34, 21, 0]) {
+            document.body.style.setProperty("--mobile-bottom-bar-safe-area", inset + "px");
+            for (const expanded of [false, true, false]) {
+                closed.style.height = expanded ? "40%" : "42px";
+                closed.lastElementChild.classList.toggle("fn__none", !expanded);
+                check.equal(bottom(panel) - bottom(closed), inset, "closed notebooks clear the home indicator");
+                check.ok(bottom(closed.firstElementChild as HTMLElement) <= bottom(panel) - inset);
+                check.equal(getComputedStyle(scroll, "::after").content, "none", "no duplicate inset above closed notebooks");
+            }
+        }
+        document.body.style.removeProperty("--mobile-bottom-bar-safe-area");
+        panel.classList.remove("file-tree--has-closed");
+    }
     const expandedHeight = scroll.clientHeight;
     closed.style.height = "40%";
     check.ok(scroll.clientHeight < expandedHeight, "expanding closed notebooks reduces the space above");

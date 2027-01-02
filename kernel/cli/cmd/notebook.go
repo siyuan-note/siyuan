@@ -89,6 +89,10 @@ var notebookRemoveCmd = &cobra.Command{
 			return fmt.Errorf("--id is required")
 		}
 
+		if model.Conf.GetBox(id) == nil {
+			return fmt.Errorf("notebook not found: %s", id)
+		}
+
 		if dryRun {
 			fmt.Printf("[dry-run] Would remove notebook %s\n", id)
 			return nil
@@ -170,6 +174,10 @@ var notebookCloseCmd = &cobra.Command{
 		id, _ := cmd.Flags().GetString("id")
 		if id == "" {
 			return fmt.Errorf("--id is required")
+		}
+
+		if model.Conf.GetBox(id) == nil {
+			return fmt.Errorf("notebook not found: %s", id)
 		}
 
 		if dryRun {

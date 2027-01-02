@@ -12,6 +12,7 @@ import (
 
 	"github.com/88250/gulu"
 	"github.com/88250/lute/ast"
+	"github.com/88250/lute/html"
 	"github.com/emirpasic/gods/sets/hashset"
 	"github.com/siyuan-note/logging"
 	"github.com/siyuan-note/siyuan/kernel/search"
@@ -85,7 +86,8 @@ func removeTag(label string, beforeCommit func()) (err error) {
 			nodeTags := node.ChildrenByType(ast.NodeTextMark)
 			for _, nodeTag := range nodeTags {
 				if nodeTag.IsTextMarkType("tag") {
-					if label == nodeTag.TextMarkTextContent {
+					// 行级元素存储的是 HTML 转义后的文本，标签为原文，需还原后比较
+					if label == html.UnescapeHTMLStr(nodeTag.TextMarkTextContent) {
 						unlinks = append(unlinks, nodeTag)
 					}
 				}

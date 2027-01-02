@@ -228,6 +228,16 @@ func filterBookmarkLabelsByPublishAccess(c *gin.Context, publishAccess PublishAc
 	return
 }
 
+// PlainBookmarkLabels 返回书签标签原文，不做 HTML 转义。
+func PlainBookmarkLabels() (ret []string) {
+	ret = BookmarkLabels()
+	for i, label := range ret {
+		ret[i] = html.UnescapeString(label)
+	}
+	sort.Strings(ret)
+	return
+}
+
 // BuildBookmark 构造书签面板数据；forReader 为 true 时不输出编辑器私有的行级备注。
 func BuildBookmark(forReader bool) (ret *Bookmarks) {
 	FlushTxQueue()

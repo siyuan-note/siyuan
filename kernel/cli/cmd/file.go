@@ -262,6 +262,7 @@ var fileGrepCmd = &cobra.Command{
 		}
 		include, _ := cmd.Flags().GetString("include")
 		ctx, _ := cmd.Flags().GetInt("context")
+		ctx = max(ctx, 0)
 		max, _ := cmd.Flags().GetInt("limit")
 		if max <= 0 {
 			max = int(^uint(0) >> 1)

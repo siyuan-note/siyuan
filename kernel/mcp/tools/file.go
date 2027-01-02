@@ -895,7 +895,7 @@ func fileGrep(args map[string]any) (CallToolResult, error) {
 	}
 
 	include, _ := args["include"].(string)
-	ctx := int(getFloat64Arg(args, "context"))
+	ctx := max(int(getFloat64Arg(args, "context")), 0)
 	max := resolveLimit(args, 200)
 
 	// 多取一行，用于判断是否还有更多结果
@@ -1013,7 +1013,8 @@ func grepGuardedFile(path string, re *regexp.Regexp, context int, results *[]*gu
 		text    string
 	}
 
-	beforeBuf := make([]bufEntry, 0, context+1)
+	// 上下文行数由调用方给出，不能据此预分配容量。负数或过大的容量会引发 panic，使内核退出。
+	var beforeBuf []bufEntry
 	afterRemaining := 0
 
 	flushBeforeBuf := func() {

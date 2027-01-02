@@ -81,6 +81,20 @@ func TestFileQueryLimits(t *testing.T) {
 	}
 }
 
+func TestGrepContextOutOfRange(t *testing.T) {
+	workspace := setupProbeWorkspace(t)
+	writeProbeFile(t, filepath.Join(workspace, "data", "lines.txt"), "before\nmatch\nafter\n")
+	for _, tc := range []struct {
+		context float64
+		lines   int
+	}{{-2, 1}, {-1, 1}, {0, 1}, {1, 3}, {1 << 50, 3}} {
+		result, err := fileGrep(map[string]any{"path": "data/lines.txt", "pattern": "match", "context": tc.context})
+		if err != nil || result.IsError || strings.Count(probeText(result), "lines.txt:") != tc.lines {
+			t.Fatalf("grep with context %v: %v, %s", tc.context, err, probeText(result))
+		}
+	}
+}
+
 func TestGrepUnlimitedContextAndAuthorization(t *testing.T) {
 	workspace := setupProbeWorkspace(t)
 	writeProbeFile(t, filepath.Join(workspace, "data", "query", "lines.txt"), strings.Repeat("before\nmatch\nafter\n", 100))

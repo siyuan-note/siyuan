@@ -138,6 +138,10 @@ func notebookRemove(args map[string]any) (CallToolResult, error) {
 		return CallToolResult{Content: []ContentItem{{Type: "text", Text: "id is required"}}, IsError: true}, nil
 	}
 
+	// 删除不存在的笔记本不会出错，需先校验，避免把拼错的 ID 当成已删除
+	if model.Conf.GetBox(id) == nil {
+		return CallToolResult{Content: []ContentItem{{Type: "text", Text: "notebook not found: " + id}}, IsError: true}, nil
+	}
 	if err := model.RemoveBox(id); err != nil {
 		return CallToolResult{Content: []ContentItem{{Type: "text", Text: "remove notebook failed: " + err.Error()}}, IsError: true}, nil
 	}
@@ -181,6 +185,9 @@ func notebookClose(args map[string]any) (CallToolResult, error) {
 		return CallToolResult{Content: []ContentItem{{Type: "text", Text: "id is required"}}, IsError: true}, nil
 	}
 
+	if model.Conf.GetBox(id) == nil {
+		return CallToolResult{Content: []ContentItem{{Type: "text", Text: "notebook not found: " + id}}, IsError: true}, nil
+	}
 	model.Unmount(id)
 
 	time.Sleep(1 * time.Second)

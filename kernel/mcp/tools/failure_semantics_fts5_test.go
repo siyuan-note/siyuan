@@ -77,6 +77,10 @@ func TestToolFailureSemantics(t *testing.T) {
 		assertResult("missing attributes", result, err, true, "block not found: "+id)
 		result, err = refRefresh(map[string]any{"id": id})
 		assertResult("missing reference target", result, err, true, "block not found: "+id)
+		for _, action := range []string{"backlinks", "mentions"} {
+			result, err = refHandler(map[string]any{"action": action, "id": id})
+			assertResult("missing "+action+" target", result, err, true, "block not found: "+id)
+		}
 		result, err = outlineGet(map[string]any{"id": id})
 		assertResult("missing outline", result, err, true, "document not found: "+id)
 	}
@@ -84,6 +88,10 @@ func TestToolFailureSemantics(t *testing.T) {
 	assertResult("missing reference ID", result, err, true, "id is required")
 	result, err = refRefresh(map[string]any{"id": docID})
 	assertResult("existing reference target", result, err, false, "backlink refreshed for: "+docID)
+	for _, action := range []string{"backlinks", "mentions"} {
+		result, err = refHandler(map[string]any{"action": action, "id": docID})
+		assertResult("empty "+action, result, err, false, "no "+action+" found")
+	}
 	result, err = outlineGet(map[string]any{"id": docID})
 	assertResult("empty outline", result, err, false, "document has no headings")
 

@@ -11,6 +11,7 @@ import (
 	"text/tabwriter"
 
 	"github.com/siyuan-note/siyuan/kernel/model"
+	"github.com/siyuan-note/siyuan/kernel/treenode"
 
 	"github.com/spf13/cobra"
 )
@@ -27,6 +28,10 @@ var refBacklinksCmd = &cobra.Command{
 		id, _ := cmd.Flags().GetString("id")
 		if id == "" {
 			return fmt.Errorf("--id is required")
+		}
+
+		if treenode.GetBlockTree(id) == nil {
+			return fmt.Errorf("block not found: %s", id)
 		}
 
 		keyword, _ := cmd.Flags().GetString("keyword")
@@ -56,6 +61,10 @@ var refMentionsCmd = &cobra.Command{
 			return fmt.Errorf("--id is required")
 		}
 
+		if treenode.GetBlockTree(id) == nil {
+			return fmt.Errorf("block not found: %s", id)
+		}
+
 		keyword, _ := cmd.Flags().GetString("keyword")
 		sortMode, _ := cmd.Flags().GetInt("sort")
 
@@ -81,6 +90,10 @@ var refRefreshCmd = &cobra.Command{
 		id, _ := cmd.Flags().GetString("id")
 		if id == "" {
 			return fmt.Errorf("--id is required")
+		}
+
+		if treenode.GetBlockTree(id) == nil {
+			return fmt.Errorf("block not found: %s", id)
 		}
 
 		if dryRun {

@@ -6462,7 +6462,7 @@ func (tx *Transaction) doInsertAttrViewBlock(operation *Operation) (ret *TxErr) 
 			return &TxErr{code: TxErrHandleAttributeView, id: operation.AvID, msg: err.Error()}
 		}
 		if operation.ParentID != "" && (!parentView.HasSubItems() || parentView.GetBlockValue(operation.ParentID) == nil) {
-			return &TxErr{code: TxErrHandleAttributeView, id: operation.AvID, msg: "database parent entry does not exist"}
+			return &TxErr{code: TxErrHandleAttributeView, id: operation.AvID, msg: "database parent entry does not exist: " + operation.ParentID}
 		}
 		if _, err = tx.readAttributeViewForMutation(operation.AvID, operation.BlockID, av.GetAVBoxID(operation.AvID)); err != nil {
 			return &TxErr{code: TxErrHandleAttributeView, id: operation.AvID, msg: err.Error()}
@@ -6616,7 +6616,7 @@ func addAttributeViewBlock0(attrView *av.AttributeView, now int64, avID, dbBlock
 		}
 		node = treenode.GetNodeInTree(tree, addingBoundBlockID)
 		if nil == node {
-			err = ErrBlockNotFound
+			err = fmt.Errorf("%w: %s", ErrBlockNotFound, addingBoundBlockID)
 			return
 		}
 	} else {

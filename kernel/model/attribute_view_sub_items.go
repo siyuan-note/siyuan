@@ -240,7 +240,7 @@ func subItemSelectionRoots(index *av.SubItemsIndex, ids []string) ([]string, err
 	selected := map[string]bool{}
 	for _, id := range ids {
 		if _, ok := index.Parents[id]; !ok {
-			return nil, av.ErrItemNotFound
+			return nil, fmt.Errorf("%w: %s", av.ErrItemNotFound, id)
 		}
 		selected[id] = true
 	}
@@ -559,7 +559,7 @@ func subItemsCellChanges(source *av.AttributeView, cells []*AttrViewCellUpdate) 
 			continue
 		}
 		if _, exists := index.Parents[cell.RowID]; !exists {
-			return nil, av.ErrItemNotFound
+			return nil, fmt.Errorf("%w: %s", av.ErrItemNotFound, cell.RowID)
 		}
 		encoded, err := json.Marshal(cell.Data)
 		if err != nil {

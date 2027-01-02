@@ -231,11 +231,11 @@ func (a *AttributeView) SetSubItemsParents(changes map[string]string) error {
 	}
 	for id, parent := range changes {
 		if _, exists := index.Parents[id]; !exists {
-			return ErrItemNotFound
+			return fmt.Errorf("%w: %s", ErrItemNotFound, id)
 		}
 		if parent != "" {
 			if _, exists := index.Parents[parent]; !exists {
-				return ErrItemNotFound
+				return fmt.Errorf("%w: %s", ErrItemNotFound, parent)
 			}
 		}
 		index.Parents[id] = parent

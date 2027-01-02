@@ -33,6 +33,17 @@ func TestMissingGroupPreservesAttributeViewRows(t *testing.T) {
 	}
 }
 
+func TestAttributeViewMissingBoundNodeReportsID(t *testing.T) {
+	fixture := setupDatabaseBlockTransactionTest(t, false)
+	missing := ast.NewNodeID()
+	view := fixture.attrView
+	err := addAttributeViewBlock0(view, 0, view.ID, "", "", "", "", ast.NewNodeID(),
+		missing, "", map[string]any{}, false, false, false, fixture.tree, nil, &insertAttrViewBlockResult{})
+	if !errors.Is(err, ErrBlockNotFound) || !strings.Contains(err.Error(), missing) {
+		t.Fatalf("unexpected missing node error: %v", err)
+	}
+}
+
 func TestAttributeViewBindingBatchPreflight(t *testing.T) {
 	fixture := setupDatabaseBlockTransactionTest(t, false)
 	foreign := treenode.NewTree(fixture.tree.Box, "/"+ast.NewNodeID()+".sy", "/Foreign", "Foreign")

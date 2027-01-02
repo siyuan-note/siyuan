@@ -9,6 +9,7 @@ import (
 	"os"
 	"path/filepath"
 	"slices"
+	"strings"
 	"testing"
 
 	"github.com/88250/lute/ast"
@@ -181,6 +182,19 @@ func TestDatabaseSubItemsLifecycle(t *testing.T) {
 		}
 	}
 	checkParent(parent)
+	missing := ast.NewNodeID()
+	for _, args := range []map[string]any{
+		{"action": "items_reparent", "itemIDs": []any{missing}, "parentItemID": parent},
+		{"action": "items_reparent", "itemIDs": []any{child}, "parentItemID": missing},
+		{"action": "item_add", "detached": true, "parentItemID": missing},
+	} {
+		args["id"] = view.ID
+		result, err := databaseHandler(args)
+		if err != nil || !result.IsError || !strings.Contains(result.Content[0].Text, missing) {
+			t.Fatalf("missing row in %v: %+v, %v", args, result, err)
+		}
+		checkParent(parent)
+	}
 	result, err := databaseRender(map[string]any{"id": view.ID, "viewID": viewID, "nested": map[string]any{"expandedIDs": []string{parent}}})
 	if err != nil || result.IsError {
 		t.Fatalf("nested render: %+v, %v", result, err)

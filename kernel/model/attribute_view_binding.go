@@ -32,7 +32,7 @@ func preflightAttributeViewCellBindings(tx *Transaction, attrView *av.AttributeV
 		if value == nil {
 			original := attrView.GetBlockValue(cell.RowID)
 			if original == nil {
-				return av.ErrItemNotFound
+				return fmt.Errorf("%w: %s", av.ErrItemNotFound, cell.RowID)
 			}
 			value = original.Clone()
 			if value == nil {
@@ -51,9 +51,12 @@ func preflightAttributeViewCellBindings(tx *Transaction, attrView *av.AttributeV
 			if value.Block == nil {
 				return ErrBlockNotFound
 			}
-			_, tree, loadErr := getNodeByBlockID(tx, value.Block.ID)
+			node, tree, loadErr := getNodeByBlockID(tx, value.Block.ID)
 			if loadErr != nil {
-				return loadErr
+				return fmt.Errorf("%w: %s", loadErr, value.Block.ID)
+			}
+			if node == nil {
+				return fmt.Errorf("%w: %s", ErrBlockNotFound, value.Block.ID)
 			}
 			if err = tx.validateAttributeViewBinding(attrView.ID, tree); err != nil {
 				return err

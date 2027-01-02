@@ -255,3 +255,27 @@ func TestDatabaseKeyUpdateRejectsInvalidConfigWithoutWriting(t *testing.T) {
 		}
 	}
 }
+
+func TestDatabaseErrorsNameWhatIsMissing(t *testing.T) {
+	view := databaseItemsTestView(t)
+	missing, missingKey := ast.NewNodeID(), ast.NewNodeID()
+	value := map[string]any{"number": map[string]any{"content": 1, "isNotEmpty": true}}
+	// 事务错误会在方括号中附上数据库 ID，还必须指出实际缺失的对象。
+	for _, test := range []struct {
+		args     map[string]any
+		expected string
+	}{
+		{map[string]any{"action": "item_update", "keyID": "number", "itemID": missing, "value": value}, "update cell failed: item not found: " + missing + " [" + view.ID + "]"},
+		{map[string]any{"action": "item_update", "keyID": missingKey, "itemID": missing, "value": value}, "update cell failed: key not found: " + missingKey},
+		{map[string]any{"action": "item_update", "keyID": view.GetBlockKey().ID, "itemID": missing, "value": map[string]any{"block": map[string]any{"content": "Row"}}}, "update cell failed: item not found: " + missing + " [" + view.ID + "]"},
+		{map[string]any{"action": "items_add", "items": []any{map[string]any{"detached": true}, map[string]any{"blockID": missing}}}, "batch write failed: block not found: " + missing + " [" + view.ID + "]"},
+		{map[string]any{"action": "item_add", "blockID": missing}, "add item failed: block not found: " + missing + " [" + view.ID + "]"},
+		{map[string]any{"action": "key_remove", "keyID": missing}, "remove key failed: key not found: " + missing},
+	} {
+		test.args["id"] = view.ID
+		result, err := databaseHandler(test.args)
+		if err != nil || !result.IsError || result.Content[0].Text != test.expected {
+			t.Errorf("%v: %+v, %v, want %q", test.args, result, err, test.expected)
+		}
+	}
+}

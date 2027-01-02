@@ -191,6 +191,10 @@ func (s Bookmarks) Swap(i, j int)      { s[i], s[j] = s[j], s[i] }
 func (s Bookmarks) Less(i, j int) bool { return s[i].Name < s[j].Name }
 
 func BookmarkLabels() (ret []string) {
+	// 与书签列表一致，先写完索引队列，避免漏掉刚设置的书签
+	FlushTxQueue()
+	sql.FlushQueue()
+
 	ret = sql.QueryBookmarkLabels()
 	return
 }

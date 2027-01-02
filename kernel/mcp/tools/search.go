@@ -123,6 +123,9 @@ func fulltextSearch(args map[string]any) (CallToolResult, error) {
 		}
 		return sqlQuery(input)
 	}
+	if err := model.CheckSearchQuery(query, method); err != nil {
+		return CallToolResult{Content: []ContentItem{{Type: "text", Text: "invalid search query: " + err.Error()}}, IsError: true}, nil
+	}
 	blocks, matchedCount, matchedRootCount, pageCount, docMode := model.FullTextSearchBlock(model.BlockSearchOptions{
 		Query:    query,
 		Boxes:    notebooks,
@@ -228,6 +231,9 @@ func assetSearch(args map[string]any) (CallToolResult, error) {
 		orderBy = int(v)
 	}
 
+	if err := model.CheckAssetContentQuery(query, method); err != nil {
+		return CallToolResult{Content: []ContentItem{{Type: "text", Text: "invalid search query: " + err.Error()}}, IsError: true}, nil
+	}
 	assetContents, matchedAssetCount, pageCount, err := model.FullTextSearchAssetContent(query, types, method, orderBy, page, pageSize)
 	if err != nil {
 		return CallToolResult{Content: []ContentItem{{Type: "text", Text: err.Error()}}, IsError: true}, nil

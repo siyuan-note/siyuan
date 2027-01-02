@@ -6,6 +6,7 @@ package model
 
 import (
 	"fmt"
+	"math"
 	"path/filepath"
 	"sort"
 	"strings"
@@ -132,8 +133,6 @@ func removeTag(label string, beforeCommit func()) (err error) {
 	return
 }
 
-type TagBlocks []*Block
-
 type Tag struct {
 	Name     string `json:"name"`
 	Label    string `json:"label"`
@@ -244,7 +243,7 @@ func naturalTagLess(left, right string) bool {
 func SearchTags(keyword string) (ret []string) {
 	ret = []string{}
 
-	labels := SearchTagLabels(keyword)
+	labels := searchTagLabels(keyword, Conf.Search.Load().Limit)
 	keyword = strings.Join(strings.Split(keyword, " "), search.TermSep)
 	for _, label := range labels {
 		if "" == keyword {
@@ -259,57 +258,25 @@ func SearchTags(keyword string) (ret []string) {
 	return
 }
 
-// SearchTagLabels 返回匹配关键字的标签原文，不做 HTML 转义，也不加搜索高亮。
+// SearchTagLabels 返回匹配关键字的全部标签原文，不做 HTML 转义，也不加搜索高亮。
 func SearchTagLabels(keyword string) (ret []string) {
+	return searchTagLabels(keyword, math.MaxInt)
+}
+
+// searchTagLabels 的数量上限只用于编辑器的搜索菜单，列出标签时不能截断。
+func searchTagLabels(keyword string, limit int) (ret []string) {
 	ret = []string{}
 
 	sql.FlushQueue()
 
-	for label := range labelBlocksByKeyword(keyword) {
-		ret = append(ret, label)
+	labels := hashset.New()
+	for _, tag := range sql.QueryTagSpansByKeyword(keyword, limit) {
+		labels.Add(tag.Content)
+	}
+	for _, label := range labels.Values() {
+		ret = append(ret, label.(string))
 	}
 	sort.Strings(ret)
-	return
-}
-
-func labelBlocksByKeyword(keyword string) (ret map[string]TagBlocks) {
-	ret = map[string]TagBlocks{}
-
-	tags := sql.QueryTagSpansByKeyword(keyword, Conf.Search.Load().Limit)
-	set := hashset.New()
-	for _, tag := range tags {
-		set.Add(tag.BlockID)
-	}
-	var blockIDs []string
-	for _, v := range set.Values() {
-		blockIDs = append(blockIDs, v.(string))
-	}
-	sort.SliceStable(blockIDs, func(i, j int) bool {
-		return blockIDs[i] > blockIDs[j]
-	})
-
-	sqlBlocks := sql.GetBlocks(blockIDs)
-	blockMap := map[string]*sql.Block{}
-	for _, block := range sqlBlocks {
-		if nil == block {
-			continue
-		}
-
-		blockMap[block.ID] = block
-	}
-
-	for _, tag := range tags {
-		label := tag.Content
-
-		parentSQLBlock := blockMap[tag.BlockID]
-		block := fromSQLBlock(parentSQLBlock, "", 0)
-		if blocks, ok := ret[label]; ok {
-			blocks = append(blocks, block)
-			ret[label] = blocks
-		} else {
-			ret[label] = []*Block{block}
-		}
-	}
 	return
 }
 

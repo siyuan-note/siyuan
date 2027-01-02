@@ -7,9 +7,11 @@
 package tools
 
 import (
+	"fmt"
 	"os"
 	"os/exec"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	"github.com/88250/lute/ast"
@@ -84,5 +86,32 @@ func TestTagListHasNoSearchHighlight(t *testing.T) {
 		if actual := result.Content[0].Text; actual != test.expected {
 			t.Errorf("tags with keyword %q:\n%s\nexpected:\n%s", test.keyword, actual, test.expected)
 		}
+	}
+
+	// 搜索结果数上限不能截断标签列表。
+	many := treenode.NewTree(box.ID, "/"+ast.NewNodeID()+".sy", "/Many", "Many")
+	for i := range model.Conf.Search.Load().Limit + 1 {
+		many.Root.FirstChild.AppendChild(&ast.Node{Type: ast.NodeTextMark, TextMarkType: "tag", TextMarkTextContent: fmt.Sprintf("topic%03d", i)})
+	}
+	if _, err := filesys.WriteTree(many); err != nil {
+		t.Fatal(err)
+	}
+	treenode.UpsertBlockTree(many)
+	sql.UpsertTreeQueue(many)
+	sql.FlushQueue()
+	for _, test := range []struct {
+		keyword string
+		count   int
+	}{{"", 67}, {"topic", 65}, {"topic06", 5}} {
+		result, err := tagHandler(map[string]any{"action": "list", "keyword": test.keyword})
+		if err != nil || result.IsError {
+			t.Fatalf("list tags with keyword %q: %v %v", test.keyword, err, result)
+		}
+		if text := result.Content[0].Text; !strings.HasPrefix(text, fmt.Sprintf("Tags (%d):\n", test.count)) || strings.Count(text, "\n- ") != test.count {
+			t.Errorf("tags with keyword %q, want %d:\n%s", test.keyword, test.count, text)
+		}
+	}
+	if menu := model.SearchTags("topic"); len(menu) != model.Conf.Search.Load().Limit {
+		t.Errorf("the search menu returned %d tags", len(menu))
 	}
 }

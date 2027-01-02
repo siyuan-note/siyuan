@@ -29,12 +29,15 @@ var databaseSearchCmd = &cobra.Command{
 	Short: "Search databases by name",
 	Args:  cobra.MinimumNArgs(1),
 	RunE: func(cmd *cobra.Command, args []string) error {
-		results := model.SearchAttributeView(args[0], nil, "", "")
+		results, hasMore := model.SearchAttributeViewWithLimitInfo(model.SearchAttributeViewOptions{Keyword: args[0]})
 		switch outputFormat {
 		case "json":
 			return printJSON(results)
 		default:
 			printAvSearchResults(results)
+			if hasMore {
+				fmt.Printf("\nShowing first %d database(s); use a more specific keyword to find the others\n", len(results))
+			}
 		}
 		return nil
 	},

@@ -3396,15 +3396,6 @@ func sortAndLimitAttributeViewSearchResults(results []*AvSearchTempResult, keywo
 	return results
 }
 
-func SearchAttributeView(keyword string, excludeAvIDs []string, currentAvID, currentBlockID string) []*AvSearchResult {
-	return SearchAttributeViewWithOptions(SearchAttributeViewOptions{
-		Keyword:        keyword,
-		ExcludeAvIDs:   excludeAvIDs,
-		CurrentAvID:    currentAvID,
-		CurrentBlockID: currentBlockID,
-	})
-}
-
 func boundAttributeViewExclusions(blockIDs []string, boxID string) map[string]bool {
 	if len(blockIDs) == 0 {
 		return nil
@@ -3454,6 +3445,12 @@ func boundAttributeViewExclusions(blockIDs []string, boxID string) map[string]bo
 }
 
 func SearchAttributeViewWithOptions(options SearchAttributeViewOptions) (ret []*AvSearchResult) {
+	ret, _ = SearchAttributeViewWithLimitInfo(options)
+	return
+}
+
+// SearchAttributeViewWithLimitInfo 搜索数据库，并返回是否还有因结果数上限而未列出的数据库。
+func SearchAttributeViewWithLimitInfo(options SearchAttributeViewOptions) (ret []*AvSearchResult, hasMore bool) {
 	searchStart := time.Now()
 	var waitSyncElapsed, readDirElapsed, getBlockRelsElapsed, scanElapsed, readNameElapsed time.Duration
 	var readFileInfoElapsed, sortElapsed, resolveElapsed, loadTreeElapsed, findNodeElapsed time.Duration
@@ -3602,6 +3599,7 @@ func SearchAttributeViewWithOptions(options SearchAttributeViewOptions) (ret []*
 	sortStart := time.Now()
 	matchedCount = len(avSearchTmpResults)
 	avSearchTmpResults = sortAndLimitAttributeViewSearchResults(avSearchTmpResults, keyword)
+	hasMore = matchedCount > len(avSearchTmpResults)
 	sortElapsed = time.Since(sortStart)
 
 	resolveStart := time.Now()

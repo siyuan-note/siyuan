@@ -78,7 +78,7 @@ var DatabaseTool = &Tool{
 			"dryRun":         {Type: "boolean", Description: "Preview clean without writing. Normal permissions still apply."},
 			"action":         {Type: "string", Description: "Operation", Enum: databaseActions},
 			"notebook":       {Type: "string", Description: "Owning notebook ID for create, bindings and rows. Required for encrypted notebooks."},
-			"keyword":        {Type: "string", Description: "Search keyword (for search)"},
+			"keyword":        {Type: "string", Description: "Search keyword (for search). Only the best matches are returned; when data.hasMore is true, use a more specific keyword to find the others."},
 			"id":             {Type: "string", Description: "Attribute view ID for database and view actions"},
 			"parentID":       {Type: "string", Description: "Parent block ID for the new database (for create)"},
 			"nextID":         {Type: "string", Description: "Next sibling block ID for positioning the new database (for create, optional)"},
@@ -280,10 +280,11 @@ func databaseSearch(args map[string]any) (CallToolResult, error) {
 		return CallToolResult{Content: []ContentItem{{Type: "text", Text: "keyword is required"}}, IsError: true}, nil
 	}
 
-	results := model.SearchAttributeView(keyword, nil, "", "")
+	results, hasMore := model.SearchAttributeViewWithLimitInfo(model.SearchAttributeViewOptions{Keyword: keyword})
 	return databaseSuccess("search", map[string]any{
 		"keyword": keyword,
 		"count":   len(results),
+		"hasMore": hasMore,
 		"results": results,
 	})
 }

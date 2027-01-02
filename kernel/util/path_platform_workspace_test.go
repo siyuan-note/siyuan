@@ -24,19 +24,23 @@ func TestIsSensitivePathPlatformWorkspace(t *testing.T) {
 		}
 	})
 
-	// 注入各平台的目录规则，使所有运行平台都能验证 macOS 和 Windows 的工作空间布局。
+	// 注入各平台的应用数据目录规则。
 	for _, layout := range []struct {
 		name      string
 		platform  string
 		workspace string
 		external  string
 	}{
+		{"Linux XDG data", "linux", ".local/share/siyuan-data", ".local/share/systemd/user/example.service"},
 		{"macOS default", "darwin", "Library/Application Support/SiYuan", "Library/Keychains/login.keychain-db"},
 		{"macOS iCloud", "darwin", "Library/Mobile Documents/SiYuan", "Library/Keychains/login.keychain-db"},
 		{"Windows roaming", "windows", "AppData/Roaming/SiYuan", "AppData/Roaming/gcloud/token.db"},
 		{"Windows local", "windows", "AppData/Local/SiYuan", "AppData/Local/Google/Chrome/profile.db"},
 	} {
 		t.Run(layout.name, func(t *testing.T) {
+			if layout.platform == "linux" && runtime.GOOS != "linux" {
+				t.Skip("Linux 主目录规则仅在 Linux 上生效")
+			}
 			entries := originalEntries
 			if layout.platform != runtime.GOOS {
 				entries = platformSensitiveHomeEntries[layout.platform]
@@ -111,5 +115,24 @@ func TestIsSensitivePathPlatformWorkspace(t *testing.T) {
 				checkPaths(t, realWorkspace)
 			})
 		})
+	}
+}
+
+func TestIsSensitivePathLocalShareWorkspaceBoundary(t *testing.T) {
+	originalHome, originalWorkspace := HomeDir, WorkspaceDir
+	t.Cleanup(func() { HomeDir, WorkspaceDir = originalHome, originalWorkspace })
+	HomeDir = sensitiveTestHome()
+	for _, test := range []struct{ workspace, target string }{
+		{".", ".local/share/systemd/user/example.service"},
+		{".local", "bin/helper"},
+		{".local/share", "systemd/user/example.service"},
+		{".local/shared/SiYuan", "data/assets/image.png"},
+		{".local/bin/SiYuan", "data/assets/image.png"},
+	} {
+		WorkspaceDir = filepath.Join(HomeDir, test.workspace)
+		p := filepath.Join(WorkspaceDir, test.target)
+		if !IsSensitivePath(p) || !IsSensitiveHTMLAssetPath(p) {
+			t.Errorf("unexpected access to %q in workspace %q", p, WorkspaceDir)
+		}
 	}
 }

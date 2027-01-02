@@ -84,6 +84,13 @@ func TestDatabaseSearchReportsLimit(t *testing.T) {
 	}
 	treenode.UpsertBlockTree(tree)
 
+	// 失效的块关系不能挤占有效结果，也不能在正好 12 个有效结果时误报截断。
+	staleID := ast.NewNodeID()
+	if err := av.SaveAttributeView(&av.AttributeView{ID: staleID, Spec: av.PlainTextSpec, Name: "Stock shelf"}); err != nil {
+		t.Fatal(err)
+	}
+	av.UpsertBlockRel(staleID, ast.NewNodeID())
+
 	for _, test := range []struct {
 		keyword string
 		count   int

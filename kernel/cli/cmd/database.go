@@ -32,6 +32,9 @@ var databaseSearchCmd = &cobra.Command{
 		results, hasMore := model.SearchAttributeViewWithLimitInfo(model.SearchAttributeViewOptions{Keyword: args[0]})
 		switch outputFormat {
 		case "json":
+			if hasMore {
+				cmd.PrintErrln("Database search results truncated. Use a more specific keyword to find the others.")
+			}
 			return printJSON(results)
 		default:
 			printAvSearchResults(results)

@@ -3379,7 +3379,9 @@ func matchAttributeViewSearchName(name string, keywords []string) (score float64
 	return
 }
 
-func sortAndLimitAttributeViewSearchResults(results []*AvSearchTempResult, keyword string) []*AvSearchTempResult {
+const attributeViewSearchLimit = 12
+
+func sortAttributeViewSearchResults(results []*AvSearchTempResult, keyword string) {
 	if keyword == "" {
 		sort.Slice(results, func(i, j int) bool { return results[i].AvUpdated > results[j].AvUpdated })
 	} else {
@@ -3390,10 +3392,6 @@ func sortAndLimitAttributeViewSearchResults(results []*AvSearchTempResult, keywo
 			return results[i].Score > results[j].Score
 		})
 	}
-	if 12 < len(results) {
-		return results[:12]
-	}
-	return results
 }
 
 func boundAttributeViewExclusions(blockIDs []string, boxID string) map[string]bool {
@@ -3445,12 +3443,16 @@ func boundAttributeViewExclusions(blockIDs []string, boxID string) map[string]bo
 }
 
 func SearchAttributeViewWithOptions(options SearchAttributeViewOptions) (ret []*AvSearchResult) {
-	ret, _ = SearchAttributeViewWithLimitInfo(options)
+	ret, _ = searchAttributeView(options, false)
 	return
 }
 
 // SearchAttributeViewWithLimitInfo 搜索数据库，并返回是否还有因结果数上限而未列出的数据库。
 func SearchAttributeViewWithLimitInfo(options SearchAttributeViewOptions) (ret []*AvSearchResult, hasMore bool) {
+	return searchAttributeView(options, true)
+}
+
+func searchAttributeView(options SearchAttributeViewOptions, checkMore bool) (ret []*AvSearchResult, hasMore bool) {
 	searchStart := time.Now()
 	var waitSyncElapsed, readDirElapsed, getBlockRelsElapsed, scanElapsed, readNameElapsed time.Duration
 	var readFileInfoElapsed, sortElapsed, resolveElapsed, loadTreeElapsed, findNodeElapsed time.Duration
@@ -3598,8 +3600,11 @@ func SearchAttributeViewWithLimitInfo(options SearchAttributeViewOptions) (ret [
 
 	sortStart := time.Now()
 	matchedCount = len(avSearchTmpResults)
-	avSearchTmpResults = sortAndLimitAttributeViewSearchResults(avSearchTmpResults, keyword)
-	hasMore = matchedCount > len(avSearchTmpResults)
+	sortAttributeViewSearchResults(avSearchTmpResults, keyword)
+	// 保持编辑器搜索的候选数上限。需要判断截断时，跳过失效的块关系，直到找到额外的有效结果。
+	if !checkMore && matchedCount > attributeViewSearchLimit {
+		avSearchTmpResults = avSearchTmpResults[:attributeViewSearchLimit]
+	}
 	sortElapsed = time.Since(sortStart)
 
 	resolveStart := time.Now()
@@ -3643,6 +3648,10 @@ func SearchAttributeViewWithLimitInfo(options SearchAttributeViewOptions) (ret [
 		}
 		if searchInfo == nil {
 			continue
+		}
+		if len(ret) == attributeViewSearchLimit {
+			hasMore = true
+			break
 		}
 		if tmpResult.AvName == "" {
 			tmpResult.AvName = searchInfo.Name

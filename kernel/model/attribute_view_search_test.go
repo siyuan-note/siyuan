@@ -37,15 +37,15 @@ func TestMatchAttributeViewSearchName(t *testing.T) {
 	}
 }
 
-func TestSortAndLimitAttributeViewSearchResults(t *testing.T) {
+func TestSortAttributeViewSearchResults(t *testing.T) {
 	var results []*AvSearchTempResult
 	for i := range 15 {
 		results = append(results, &AvSearchTempResult{AvID: string(rune('a' + i)), AvUpdated: int64(i)})
 	}
 
-	results = sortAndLimitAttributeViewSearchResults(results, "")
-	if len(results) != 12 {
-		t.Fatalf("expected 12 results, got %d", len(results))
+	sortAttributeViewSearchResults(results, "")
+	if len(results) != 15 {
+		t.Fatalf("expected 15 candidates, got %d", len(results))
 	}
 	if results[0].AvUpdated != 14 || results[11].AvUpdated != 3 {
 		t.Fatalf("unexpected result order: first=%d, last=%d", results[0].AvUpdated, results[11].AvUpdated)
@@ -56,7 +56,7 @@ func TestSortAndLimitAttributeViewSearchResults(t *testing.T) {
 		{AvID: "second", AvUpdated: 1, Score: 2},
 		{AvID: "third", AvUpdated: 5, Score: 1},
 	}
-	results = sortAndLimitAttributeViewSearchResults(results, "keyword")
+	sortAttributeViewSearchResults(results, "keyword")
 	if results[0].AvID != "second" || results[1].AvID != "third" || results[2].AvID != "first" {
 		t.Fatalf("unexpected keyword result order: %s, %s, %s", results[0].AvID, results[1].AvID, results[2].AvID)
 	}

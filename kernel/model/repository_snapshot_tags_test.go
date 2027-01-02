@@ -71,7 +71,11 @@ func TestRepoSnapshotTags(t *testing.T) {
 			t.Fatalf("tag view lost aliases: %+v", snapshot)
 		}
 	}
-	if err := repo.RemoveTag("first"); err != nil {
+	if err := RemoveTagSnapshot("group/first"); err == nil {
+		t.Fatal("removing a tag with a path separator must fail")
+	}
+	query([]string{"alias", "first"})
+	if err := RemoveTagSnapshot("first"); err != nil {
 		t.Fatal(err)
 	}
 	query([]string{"alias"})

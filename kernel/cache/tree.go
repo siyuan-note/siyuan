@@ -31,9 +31,10 @@ var (
 		MaxCost:     treeCacheMaxCost,
 		BufferItems: 64,
 	})
-	treeCacheKeys       = map[string]map[string]uint64{}
-	treeCacheKeysMu     sync.Mutex
-	treeCacheGeneration uint64
+	treeCacheKeys         = map[string]map[string]uint64{}
+	treeCacheKeysMu       sync.Mutex
+	treeCacheGeneration   uint64
+	treeCacheLastMutation uint64
 )
 
 func treeCacheKey(rootID, boxID string) string {
@@ -103,19 +104,20 @@ func TreeDataReadVersion() uint64 {
 	return treeCacheGeneration
 }
 
-func SetTreeDataFromReadInBox(rootID, boxID string, raw []byte, version uint64) bool {
+// SetTreeDataFromReadInBox 返回本次回填分配的版本，未接纳时返回 0。复用前仍需核对缓存当前版本。
+func SetTreeDataFromReadInBox(rootID, boxID string, raw []byte, version uint64) uint64 {
 	return setTreeDataInBox(rootID, boxID, raw, &version)
 }
 
-func setTreeDataInBox(rootID, boxID string, raw []byte, expected *uint64) bool {
+func setTreeDataInBox(rootID, boxID string, raw []byte, expected *uint64) uint64 {
 	if raw == nil {
-		return false
+		return 0
 	}
 	if len(raw) >= treeCacheMaxCost {
 		if expected == nil {
 			RemoveTreeDataInBox(rootID, boxID)
 		}
-		return false
+		return 0
 	}
 	entry := &treeCacheEntry{rawSize: len(raw)}
 	// 小文档不压缩；只有实际减少驻留字节时才保存压缩结果。
@@ -132,10 +134,15 @@ func setTreeDataInBox(rootID, boxID string, raw []byte, expected *uint64) bool {
 	key := treeCacheKey(rootID, boxID)
 	treeCacheKeysMu.Lock()
 	defer treeCacheKeysMu.Unlock()
-	if expected != nil && *expected != treeCacheGeneration {
-		return false
+	if expected != nil {
+		// 并发读取不同文档可以分别回填。写入、删除和清空仍使所有在途读取失效，同一来源只接纳最新版本。
+		if *expected < treeCacheLastMutation || *expected > treeCacheGeneration || *expected < treeCacheKeys[rootID][key] {
+			return 0
+		}
+		treeCacheGeneration++
+	} else {
+		advanceTreeCacheMutation()
 	}
-	treeCacheGeneration++
 	entry.generation = treeCacheGeneration
 	keys := treeCacheKeys[rootID]
 	if keys == nil {
@@ -143,13 +150,22 @@ func setTreeDataInBox(rootID, boxID string, raw []byte, expected *uint64) bool {
 		treeCacheKeys[rootID] = keys
 	}
 	keys[key] = entry.generation
-	return treeCache.Set(key, entry, int64(cap(entry.raw))+64)
+	if !treeCache.Set(key, entry, int64(cap(entry.raw))+64) {
+		return 0
+	}
+	return entry.generation
+}
+
+// 调用方持有 treeCacheKeysMu。
+func advanceTreeCacheMutation() {
+	treeCacheGeneration++
+	treeCacheLastMutation = treeCacheGeneration
 }
 
 func RemoveTreeData(rootID string) {
 	treeCacheKeysMu.Lock()
 	defer treeCacheKeysMu.Unlock()
-	treeCacheGeneration++
+	advanceTreeCacheMutation()
 	keys := treeCacheKeys[rootID]
 	delete(treeCacheKeys, rootID)
 
@@ -164,7 +180,7 @@ func RemoveTreeDataInBox(rootID, boxID string) {
 	key := treeCacheKey(rootID, boxID)
 	treeCacheKeysMu.Lock()
 	defer treeCacheKeysMu.Unlock()
-	treeCacheGeneration++
+	advanceTreeCacheMutation()
 	treeCache.Del(key)
 	if keys := treeCacheKeys[rootID]; keys != nil {
 		delete(keys, key)
@@ -177,7 +193,7 @@ func RemoveTreeDataInBox(rootID, boxID string) {
 func ClearTreeCache() {
 	treeCacheKeysMu.Lock()
 	defer treeCacheKeysMu.Unlock()
-	treeCacheGeneration++
+	advanceTreeCacheMutation()
 	treeCacheKeys = map[string]map[string]uint64{}
 	treeCache.Clear()
 }

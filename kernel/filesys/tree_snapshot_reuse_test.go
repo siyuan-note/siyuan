@@ -16,6 +16,7 @@ import (
 
 	"github.com/88250/lute/ast"
 	"github.com/88250/lute/render"
+	"github.com/siyuan-note/siyuan/kernel/cache"
 	"github.com/siyuan-note/siyuan/kernel/treenode"
 	"github.com/siyuan-note/siyuan/kernel/util"
 	"golang.org/x/net/html"
@@ -108,6 +109,21 @@ func TestTreeSnapshotReuseMatchesReparsedSource(t *testing.T) {
 					again, _, err := LoadTreeSnapshot(box, tree.Path, engine)
 					if err != nil || again.Root.IALAttr("tags") == "independent" {
 						t.Fatal("snapshot shares mutable state", err)
+					}
+
+					// 正常读取也应复用校验结果，订正时则从最终字节重建。
+					cache.RemoveTreeDataInBox(tree.Root.ID, box)
+					loaded, fixedOnRead, version, err := LoadTreeWithSourceVersion(box, tree.Path, engine, 0)
+					if err != nil || fixedOnRead != repair {
+						t.Fatalf("load repair mismatch: %t, %v", fixedOnRead, err)
+					}
+					if encrypted && version != 0 || !encrypted && version == 0 {
+						t.Fatalf("unexpected initial source version %d for encrypted=%t", version, encrypted)
+					}
+					actual := render.NewJSONRenderer(loaded, engine.RenderOptions, engine.ParseOptions).Render()
+					if !bytes.Equal(actual, expected) || loaded.ID != want.ID || loaded.Box != want.Box ||
+						loaded.Path != want.Path || loaded.HPath != want.HPath || loaded.Hash != want.Hash {
+						t.Fatal("loaded tree differs from fully reparsed source")
 					}
 				})
 			}

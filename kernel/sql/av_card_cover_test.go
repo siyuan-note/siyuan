@@ -20,12 +20,8 @@ func TestTIFFAssetFieldCardCovers(t *testing.T) {
 					{Type: av.AssetTypeImage, Content: source},
 				}}},
 			}}}
-			view := &av.View{Gallery: av.NewLayoutGallery(), Kanban: av.NewLayoutKanban()}
-			view.Gallery.CoverFrom, view.Gallery.CoverFromAssetKeyID = av.CoverFromAssetField, "assets"
-			view.Kanban.CoverFrom, view.Kanban.CoverFromAssetKeyID = av.CoverFromAssetField, "assets"
-			gallery, kanban := &av.GalleryCard{}, &av.KanbanCard{}
-			fillAttributeViewGalleryCardCover(attrView, view, nil, gallery, "row", nil, nil)
-			fillAttributeViewKanbanCardCover(attrView, view, nil, kanban, "row", nil, nil)
+			gallery, kanban := &av.GalleryCard{ID: "row"}, &av.KanbanCard{ID: "row"}
+			prepareCardCoversAndAttrs(attrView, []av.Item{gallery, kanban}, av.CoverFromAssetField, "assets", nil, NewAttributeViewRenderContext())
 			if gallery.CoverURL != source || kanban.CoverURL != source {
 				t.Fatalf("TIFF asset cover missing: gallery=%q kanban=%q", gallery.CoverURL, kanban.CoverURL)
 			}

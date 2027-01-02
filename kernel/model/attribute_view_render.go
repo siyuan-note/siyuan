@@ -737,6 +737,7 @@ func renderAttributeViewWithOptions(attrView *av.AttributeView, nodeID, viewID, 
 	if options.ScopeFilter != nil {
 		renderQuery = ""
 	}
+	renderContext.DeferCardCovers = !ignoreRows && options.ScopeFilter == nil && !options.historicalSource
 	templatePlan := planAttributeViewTemplates(attrView, view, query, ignoreRows)
 	deferTemplateValues := templatePlan != nil
 	timing.Stage("fields")
@@ -802,6 +803,9 @@ func renderAttributeViewWithOptions(attrView *av.AttributeView, nodeID, viewID, 
 		if err = renderContext.HTTPTemplateError(); err != nil {
 			return nil, err
 		}
+	}
+	if renderContext.DeferCardCovers && err == nil {
+		sql.FillAttributeViewPageCovers(attrView, viewable)
 	}
 	if writable && nil == err && attrView.HasCardCoverPositionChanges() {
 		if err = av.SaveAttributeView(attrView); nil != err {
@@ -1327,8 +1331,8 @@ func renderViewableInstanceWithOrder(viewable av.Viewable, view *av.View, attrVi
 	}
 	if rowRenderContext.cachedAttrViews == nil {
 		rowRenderContext.cachedAttrViews = map[string]*av.AttributeView{}
-		rowRenderContext.rollupFurtherCollections = sql.GetFurtherCollectionsWithContext(
-			attrView, rowRenderContext.cachedAttrViews, renderContext)
+		rowRenderContext.rollupFurtherCollections = renderContext.ViewRollups(
+			attrView, viewable.(av.Collection), rowRenderContext.cachedAttrViews)
 	}
 	cachedAttrViews := rowRenderContext.cachedAttrViews
 	rollupFurtherCollections := rowRenderContext.rollupFurtherCollections

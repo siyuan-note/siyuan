@@ -11,6 +11,29 @@ import (
 	"github.com/siyuan-note/siyuan/kernel/av"
 )
 
+type preparedViewRollups struct {
+	source  av.Collection
+	targets map[string]*av.AttributeView
+	rollups map[string]*av.RollupRenderContext
+}
+
+// ViewRollups 只在同一次渲染中将完整的跨库汇总交给原集合的筛选、分组和条件颜色使用。
+func (context *AttributeViewRenderContext) ViewRollups(database *av.AttributeView, source av.Collection,
+	targets map[string]*av.AttributeView) map[string]*av.RollupRenderContext {
+	if context != nil && context.preparedRollups != nil && context.preparedRollups.source == source {
+		prepared := context.preparedRollups
+		for _, values := range database.KeyValues {
+			if values.Key.Type == av.KeyTypeRollup && values.Key.Rollup != nil && prepared.rollups[values.Key.ID] == nil {
+				// 部分字段未参与条目构建时，仍需补齐筛选依赖。
+				return GetFurtherCollectionsWithContext(database, targets, context)
+			}
+		}
+		maps.Copy(targets, prepared.targets)
+		return prepared.rollups
+	}
+	return GetFurtherCollectionsWithContext(database, targets, context)
+}
+
 type rollupTargetID struct {
 	avID  string
 	keyID string

@@ -242,14 +242,22 @@ func LoadTreeWithSourceVersion(boxID, p string, luteEngine *lute.Lute, previous 
 		return
 	}
 
-	data, needFix, err = fixTreeJSONDataInMode(boxID, p, data, luteEngine, dek, encrypted, true, mode)
+	data, needFix, ret, err = prepareTreeJSONDataInMode(boxID, p, data, luteEngine, dek, encrypted, true, mode)
 	if nil != err {
 		return
 	}
 
-	ret, err = loadTreeByDataWithParentRecovery(data, boxID, p, luteEngine, mode, true, !encrypted)
+	// 未订正的文档已在校验阶段生成完整树，只有订正后才需要从最终字节重新解析。
+	if ret != nil {
+		ret, err = finishLoadedTree(ret, boxID, p, luteEngine, mode, true)
+	} else {
+		ret, err = loadTreeByDataWithParentRecovery(data, boxID, p, luteEngine, mode, true, !encrypted)
+	}
 	if nil == err {
-		cache.SetTreeDataFromReadInBox(rootID, boxID, data, readVersion)
+		// 记录这次读盘得到的版本，避免首次切换视图时为获取版本再次解析正文。
+		if published := cache.SetTreeDataFromReadInBox(rootID, boxID, data, readVersion); !encrypted {
+			version = published
+		}
 	}
 	return
 }

@@ -442,3 +442,57 @@ func nestedRollupTestKeyValues(t *testing.T, attrView *av.AttributeView, keyID s
 	}
 	return values
 }
+
+func TestTemplateRollupsShareOnlyCompleteTargetsWithinRender(t *testing.T) {
+	target := newItemRenderTestDatabase()
+	first, _ := target.GetKey("leaf-value")
+	second := &av.Key{ID: "second", Name: "Second", Type: av.KeyTypeTemplate, Template: "second-.action{.Text}"}
+	target.KeyValues = append(target.KeyValues, &av.KeyValues{Key: second})
+	view := target.Views[0]
+	view.Table.Columns = append(view.Table.Columns, &av.ViewTableColumn{BaseField: &av.BaseField{ID: second.ID}})
+	view.LayoutType = av.LayoutTypeGallery
+	view.Gallery = av.NewLayoutGallery()
+	for _, col := range view.Table.Columns {
+		view.Gallery.CardFields = append(view.Gallery.CardFields, &av.ViewGalleryCardField{BaseField: col.BaseField})
+	}
+
+	source, a := newNestedRollupTestLevel("outer", target, first, false)
+	b := addNestedRollupTestFields(source, target, second, false)
+	itemID := source.GetBlockKeyValues().Values[0].BlockID
+	cache := map[string]*av.AttributeView{source.ID: source, target.ID: target}
+	for _, text := range []string{"before", "after"} {
+		target.KeyValues[1].Values[0].Text.Content = text
+		context := NewAttributeViewRenderContext()
+		context.DeferCardCovers = true
+		depth := 1
+		table := renderView(source, source.Views[0], "", &depth, cache, false, false, context).(*av.Table)
+		targets := map[string]*av.AttributeView{}
+		results := context.ViewRollups(source, table, targets)
+		if targets[target.ID] != target || results[a.ID] == nil || results[b.ID] == nil ||
+			results[a.ID].FurtherCollection == nil || results[a.ID].FurtherCollection != results[b.ID].FurtherCollection {
+			t.Fatal("the two rollups and filter preparation did not reuse the same target")
+		}
+		if table.GetValue(itemID, a.ID).String(true) != text || table.GetValue(itemID, b.ID).String(true) != "second-"+text {
+			t.Fatal("rollup did not reflect the latest template inputs")
+		}
+		table.Filters = []*av.ViewFilter{{Column: b.ID, Operator: av.FilterOperatorIsEqual, Qualifier: av.FilterQuantifierAny,
+			Value: &av.Value{Type: av.KeyTypeRollup, Rollup: &av.ValueRollup{Contents: []*av.Value{{
+				Type: av.KeyTypeTemplate, Template: &av.ValueTemplate{Content: "second-" + text},
+			}}}}}}
+		av.Filter(table, source, results, targets)
+		if len(table.Rows) != 1 || table.Rows[0].ID != itemID {
+			t.Fatal("filter did not use the current target values")
+		}
+	}
+
+	// 两个字段分别关联不同行，单条渲染不能让第二个字段复用第一个字段的行范围。
+	nestedRollupTestKeyValues(t, source, b.Rollup.RelationKeyID).Values[0].Relation.BlockIDs = []string{target.GetBlockKeyValues().Values[1].BlockID}
+	context := NewAttributeViewRenderContext()
+	context.itemScope = true
+	depth := 1
+	scoped := renderView(source, attributeViewItemScope(source.Views[0], []string{itemID}), "", &depth, cache, false, false, context).(*av.Table)
+	if context.preparedRollups != nil || scoped.GetValue(itemID, a.ID).String(true) != "after" ||
+		scoped.GetValue(itemID, b.ID).String(true) != "second-fresh-1" {
+		t.Fatal("scoped rollups leaked target records or reused a partial set")
+	}
+}

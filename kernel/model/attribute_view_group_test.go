@@ -69,9 +69,9 @@ func TestRenderAttributeViewGroupsReuseRollupDependencies(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		// 字段生成和筛选各读取一次目标数据库，各分组共用筛选依赖。
-		if loads != 2 {
-			t.Fatalf("target database loaded %d times for one grouped render, want 2", loads)
+		// 字段生成、筛选和各分组的条件颜色共用同一次目标数据库读取。
+		if loads != 1 {
+			t.Fatalf("target database loaded %d times for one grouped render, want 1", loads)
 		}
 		rows := 0
 		for _, group := range av.TableFromViewable(instance).Groups {

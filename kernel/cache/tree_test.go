@@ -28,7 +28,7 @@ func TestTreeCacheRejectsStaleDiskRead(t *testing.T) {
 			ClearTreeCache()
 			version := TreeDataReadVersion()
 			mutate()
-			if SetTreeDataFromReadInBox("document", "box", []byte("old disk bytes"), version) {
+			if SetTreeDataFromReadInBox("document", "box", []byte("old disk bytes"), version) != 0 {
 				t.Fatal("stale disk read was admitted after a cache mutation")
 			}
 			treeCache.Wait()
@@ -36,7 +36,7 @@ func TestTreeCacheRejectsStaleDiskRead(t *testing.T) {
 				t.Fatalf("stale disk read replaced current cache: %q", data)
 			}
 			version = TreeDataReadVersion()
-			if !SetTreeDataFromReadInBox("document", "box", []byte("fresh disk bytes"), version) {
+			if SetTreeDataFromReadInBox("document", "box", []byte("fresh disk bytes"), version) == 0 {
 				t.Fatal("unchanged source read was rejected")
 			}
 			treeCache.Wait()
@@ -250,5 +250,32 @@ func TestTreeCacheRemovalKeepsNotebookIsolation(t *testing.T) {
 		if _, ok := GetTreeDataInBox("document", box); ok {
 			t.Fatalf("document cache remained readable in notebook %q", box)
 		}
+	}
+}
+
+func TestTreeCacheIndependentReadsShareMutationBoundary(t *testing.T) {
+	ClearTreeCache()
+	t.Cleanup(ClearTreeCache)
+	version := TreeDataReadVersion()
+	versions := map[string]uint64{}
+	for _, id := range []string{"a", "b", "c"} {
+		versions[id] = SetTreeDataFromReadInBox(id, "box", []byte(id), version)
+		if versions[id] == 0 {
+			t.Fatalf("a different document blocked the read of %s", id)
+		}
+	}
+	if SetTreeDataFromReadInBox("a", "box", []byte("stale"), version) != 0 {
+		t.Fatal("a late read replaced the same source")
+	}
+	treeCache.Wait()
+	for _, id := range []string{"a", "b", "c"} {
+		if data, got, ok := GetTreeDataWithVersionInBox(id, "box"); !ok || string(data) != id || got != versions[id] {
+			t.Fatalf("unexpected entry for %s: %s", id, data)
+		}
+	}
+	version = TreeDataReadVersion()
+	SetTreeDataInBox("other", "box", []byte("mutation"))
+	if SetTreeDataFromReadInBox("new", "box", []byte("stale"), version) != 0 {
+		t.Fatal("a write did not invalidate the in-flight read")
 	}
 }

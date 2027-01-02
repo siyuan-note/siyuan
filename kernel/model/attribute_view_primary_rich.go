@@ -9,7 +9,10 @@ import (
 	"fmt"
 	"io"
 	"reflect"
+	"runtime"
+	"slices"
 	"strings"
+	"sync"
 
 	"github.com/88250/lute/ast"
 	"github.com/88250/lute/editor"
@@ -202,13 +205,10 @@ func refreshAttributeViewPrimarySources(database *av.AttributeView) (changed boo
 			}
 		}
 	}
+	var roots []*treenode.BlockTree
 	for _, doc := range documents {
 		if doc.rootOnly && boxID == "" {
-			if root := loadAttributeViewDocumentPrimarySource(doc.block); root != nil {
-				for _, value := range rows[root.ID] {
-					changed = refreshAttributeViewPrimarySource(value, root, database.ID) || changed
-				}
-			}
+			roots = append(roots, doc.block)
 			continue
 		}
 		tree, err := loadTreeByBlockTree(doc.block)
@@ -223,6 +223,28 @@ func refreshAttributeViewPrimarySources(database *av.AttributeView) (changed boo
 			}
 			return ast.WalkContinue
 		})
+	}
+	// 普通笔记本首次打开时可能需要解析大量独立文档。分批限制同时持有的正文，主键仍在当前协程依次更新。
+	for batch := range slices.Chunk(roots, min(runtime.GOMAXPROCS(0), 8)) {
+		loaded := make([]*ast.Node, len(batch))
+		var wg sync.WaitGroup
+		for i, block := range batch {
+			if len(batch) == 1 {
+				loaded[i] = loadAttributeViewDocumentPrimarySource(block)
+			} else {
+				wg.Go(func() {
+					loaded[i] = loadAttributeViewDocumentPrimarySource(block)
+				})
+			}
+		}
+		wg.Wait()
+		for _, root := range loaded {
+			if root != nil {
+				for _, value := range rows[root.ID] {
+					changed = refreshAttributeViewPrimarySource(value, root, database.ID) || changed
+				}
+			}
+		}
 	}
 	return
 }

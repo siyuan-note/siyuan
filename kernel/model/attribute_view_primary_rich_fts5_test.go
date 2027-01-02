@@ -16,6 +16,7 @@ import (
 	"github.com/siyuan-note/siyuan/kernel/av"
 	"github.com/siyuan-note/siyuan/kernel/cache"
 	"github.com/siyuan-note/siyuan/kernel/filesys"
+	"github.com/siyuan-note/siyuan/kernel/sql"
 	"github.com/siyuan-note/siyuan/kernel/treenode"
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
@@ -111,5 +112,75 @@ func TestPrimaryDocumentSourceReuseFollowsWritesAndMoves(t *testing.T) {
 	}
 	if root := loadAttributeViewDocumentPrimarySource(block); root != nil {
 		t.Fatal("summary was reused after the source path moved")
+	}
+}
+
+func TestBoundDocumentPrimariesAndPagedCardCovers(t *testing.T) {
+	fixture, database, _, _ := setupAttributeViewItemsTest(t, false)
+	values := database.GetBlockKeyValues().Values
+	for i, id := range []string{fixture.sourceID, fixture.targetID} {
+		tree, err := LoadTreeByBlockID(id)
+		if err != nil {
+			t.Fatal(err)
+		}
+		tree.Root.SetIALAttr("name", "doc-"+id)
+		tree.Root.SetIALAttr("title-img", "background-image: url(assets/"+id+".png)")
+		if _, err = filesys.WriteTree(tree); err != nil {
+			t.Fatal(err)
+		}
+		treenode.UpsertBlockTree(tree)
+		values[i].IsDetached, values[i].Block.ID = false, id
+	}
+	if !refreshAttributeViewPrimarySources(database) || values[0].Block.Content != "doc-"+fixture.sourceID ||
+		values[1].Block.Content != "doc-"+fixture.targetID || values[2].Block.Content != "Primary" {
+		t.Fatal("parallel document refresh mixed up the bound or detached rows")
+	}
+
+	for _, layout := range []av.LayoutType{av.LayoutTypeGallery, av.LayoutTypeKanban} {
+		t.Run(string(layout), func(t *testing.T) {
+			view := &av.View{ID: ast.NewNodeID(), ItemIDs: database.Views[0].ItemIDs, LayoutType: layout}
+			field := &av.BaseField{ID: database.GetBlockKey().ID}
+			if layout == av.LayoutTypeGallery {
+				view.Gallery = av.NewLayoutGallery()
+				view.Gallery.CoverFrom = av.CoverFromContentImage
+				view.Gallery.CardFields = []*av.ViewGalleryCardField{{BaseField: field}}
+			} else {
+				view.Kanban = av.NewLayoutKanban()
+				view.Kanban.CoverFrom = av.CoverFromContentImage
+				view.Kanban.Fields = []*av.ViewKanbanField{{BaseField: field}}
+			}
+			context := sql.NewAttributeViewRenderContext()
+			context.DeferCardCovers = true
+			image := "assets/" + fixture.targetID + ".png"
+			database.SetCardCoverPosition(values[1].BlockID, av.CardCoverSourceContent, &av.CardCoverPosition{Image: image, X: 0.3})
+			database.SetCardCoverPosition(values[0].BlockID, av.CardCoverSourceContent, &av.CardCoverPosition{Image: "off-page"})
+			rendered := sql.RenderViewWithContext(database, view, "", false, context)
+			cards := rendered.(av.Collection)
+			items := cards.GetItems()
+			if len(items) != 4 || items[1].GetID() != values[1].BlockID {
+				t.Fatal("unexpected card order")
+			}
+			if layout == av.LayoutTypeGallery {
+				cards.SetItems(items[1:2])
+			} else {
+				group := &av.Kanban{BaseInstance: &av.BaseInstance{}, Cards: []*av.KanbanCard{items[1].(*av.KanbanCard)}}
+				rendered.SetGroups([]av.Viewable{group})
+				cards.SetItems(nil)
+			}
+			sql.FillAttributeViewPageCovers(database, rendered)
+			cover := func(item av.Item) (string, *av.CardCoverPosition) {
+				if card, ok := item.(*av.GalleryCard); ok {
+					return card.CoverURL, card.CoverPosition
+				}
+				card := item.(*av.KanbanCard)
+				return card.CoverURL, card.CoverPosition
+			}
+			if url, position := cover(items[1]); url != image || position == nil || position.X != 0.3 {
+				t.Fatalf("visible cover or position missing: %s %+v", url, position)
+			}
+			if url, _ := cover(items[0]); url != "" || database.CardCoverPositions[values[0].BlockID][av.CardCoverSourceContent] == nil {
+				t.Fatal("an off-page cover was rendered or its position was cleared")
+			}
+		})
 	}
 }
